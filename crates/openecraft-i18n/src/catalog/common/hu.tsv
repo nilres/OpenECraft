@@ -173,6 +173,7 @@ Control	Vezérlés
 Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
 Cooling	Hűtés
+Copies keep it too. A format that writes a number before the letters itself replaces it.	A másolatok is megtartják. Az a formátum, amely maga ír számot a betűk elé, felváltja.
 Copper	Réz
 Copper bars	Rézsínek
 Copy	Másolás
@@ -378,6 +379,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-rendszer
 Identifier	Azonosító
 Identifying letter	Kódbetű
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Ha a formátum számjegyes számlálóval végződik. -K1a és -K1b együtt marad.
 Illuminance of the ceiling	A mennyezet megvilágítása
 Illuminance of the walls	A falak megvilágítása
 Image	Kép
@@ -421,6 +423,8 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
+Keep the letters behind the number (-K3a)	A szám utáni betűk megtartása (-K3a)
+Keep the number before the identifying letters (-1CR2)	Az azonosító betűk előtti szám megtartása (-1CR2)
 Keep the tags	Azonosítók megtartása
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
@@ -960,6 +964,7 @@ Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
+Sign before the name, per identifying letter	Jel a név előtt, azonosító betűnként
 Sign in	Bejelentkezés
 Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…

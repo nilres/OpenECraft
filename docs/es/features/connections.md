@@ -708,6 +708,15 @@ vuelve a asignar, salvo que se elija *Rellenar los huecos de dispositivos borrad
 cada designación asignada automáticamente queda marcada en el historial. Comandos:
 `device_tags`, `next_device_tag`.
 
+El contador se puede rellenar con otro carácter que `0` (`pad(n, 3, "_")`) o contar en letras (`alpha(n)`: de A a Z,
+luego AA), detrás de las letras de código y un separador. Un formato que incumple una regla se rechaza con el motivo:
+necesita las letras de código, tiene el contador como máximo una vez y sin cifras justo detrás, y no contiene signos de la
+estructura ni un paréntesis sin su pareja. Las letras de código son las de la norma de letras elegida para el proyecto.
+*Conservar el número delante de las letras de código* convierte `-1CR7` en `-1CR1` al renumerar y una copia suya en
+`-1CR8`; *Conservar las letras detrás del número* convierte `-K7a` y `-K7b` en `-K1a` y `-K1b`. *Signo delante del nombre,
+por letra de código* cambia lo que las páginas muestran en lugar de `-` (`W1` para cables); el proyecto, los navegadores y
+las listas conservan el `-`. Comandos: `device_tags` con `keep_prefix`, `keep_letters` y `signs`.
+
 *Al colocar un símbolo* elige entre un número, un identificador para numerar después (`-K1?`, no se gasta
 ningún número) y ningún identificador. Sin identificador, un dispositivo y sus contactos quedan sin nombre;
 bornes, empalmes, conectores, tarjetas PLC, cajas de dispositivo y artículos colocados reciben siempre uno, igual que

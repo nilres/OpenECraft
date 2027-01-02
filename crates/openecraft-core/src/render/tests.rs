@@ -2678,6 +2678,13 @@ fn a_symbol_with_a_tag_field_writes_its_tag_once() {
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
     assert_eq!(d.texts.iter().filter(|t| t.1 == "-B1").count(), 1);
     assert_eq!(d.texts.iter().filter(|t| t.1 == "Level").count(), 1);
+    // The sign of its device group in place of the usual one.
+    prj.device_tags.signs.insert("B".into(), "*".into());
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    assert_eq!(d.texts.iter().filter(|t| t.1 == "*B1").count(), 1);
+    assert_eq!(prj.pages[0].symbols[0].tag, "-B1");
 }
 
 /// The tag fields parse the stored tag and show their part in the notation of the project

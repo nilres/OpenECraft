@@ -637,8 +637,9 @@ nuevos* y los identificadores elegidos en un comando tienen prioridad. Comando: 
 
 Cuando los identificadores llevan un número delante de las letras (`-2K5`, `-1CR`), el mismo cuadro de diálogo puede
 hacer que las copias con identificadores nuevos cuenten ese número: `-2K5` pasa a `-3K5` y `-2K6` a su lado a `-3K6`, en
-lugar del siguiente identificador `-K` sin él. Los identificadores sin ese número se numeran como antes. Comando:
-`device_tags` con `paste_prefix`.
+lugar del siguiente identificador `-K` sin él. Los identificadores sin ese número se numeran como antes. Esto tiene
+prioridad sobre conservar el número (*Conservar el número delante de las letras de código*). Comando: `device_tags` con
+`paste_prefix`.
 
 ## Textos
 

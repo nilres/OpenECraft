@@ -135,6 +135,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`), whether the editor asks at a paste (`paste_ask`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
+- What tags keep when they are numbered again and the signs pages show before them (`DeviceTags::keep_prefix`, `keep_letters`, `signs`, F25.7), left out at their defaults. 0.1.8 reads a format with `alpha(n)` or a filler as none and numbers by letters and counter.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 - Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).

@@ -2445,6 +2445,7 @@ Pages in the structure of their group	ページをグループの構造に置く
 Pages of revision {}	リビジョン {} のページ
 Pages of the panel layout and of buildings stay in their project	盤レイアウトと建物のページはそのプロジェクトに残ります
 Pages of the selected block	選択したブロックのページ
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	ページは - の代わりにこの記号を表示します。記号がない場合、構造を表示する識別記号は - を保持します。プロジェクト自体は常に保持します。
 Pages sorted by designation	識別子順に並べ替えたページ
 Pages, panel layout and plans	ページ、盤レイアウト、図面
 Pair cross-reference	ペア相互参照
@@ -4026,6 +4027,7 @@ Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：平面図 · 敷地境界の頂点をドラッグ
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	ホイール: ズーム · 右クリック: キャンセル · 図形は 0.5 mm、接続ポイントは 4 mm グリッドにスナップ
+When devices are numbered again	デバイスの番号を付け直すとき
 When it differs from the page	ページと異なる場合
 Where	位置
 Where it is on its way; drag to put it there by hand	行程上の現在位置。ドラッグすると手動でその位置に移動できます
@@ -4229,6 +4231,7 @@ not translated into {}	{} に未翻訳
 only here: taking over removes it	こちらのみ: 反映すると削除されます
 only there: taking over adds it	相手側のみ: 反映すると追加されます
 own class	独自のクラス
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") は 0 以外の文字で埋め、alpha(n) は区切り文字の後に文字で数えます（A から Z、次に AA）: letter & page & \".\" & alpha(n)。
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) はページ 9 を 09 と書き、pad(n, 3) はカウンターを 3 桁で書きます。
 part number	部品番号
 part {} not found	部品 {} が見つかりません

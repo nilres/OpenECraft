@@ -3720,6 +3720,7 @@ Pages in the structure of their group	Seiten in der Struktur ihrer Gruppe	Pages 
 Pages of revision {}	Seiten der Revision {}	Pages de la révision {}	Páginas de la revisión {}
 Pages of the panel layout and of buildings stay in their project	Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Les pages d'implantation et des bâtiments restent dans leur projet	Las páginas de montaje y de edificios permanecen en su proyecto
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Seiten zeigen dieses Vorzeichen statt -. Ohne Vorzeichen behält ein Kennzeichen, das eine Struktur zeigt, das -. Das Projekt selbst behält es immer.	Les pages montrent ce signe à la place de -. Sans signe, un repère qui montre une structure garde le -. Le projet lui-même le garde toujours.	Las páginas muestran este signo en lugar de -. Sin signo, una designación que muestra una estructura conserva el -. El proyecto mismo siempre lo conserva.
 Pages sorted by designation	Seiten nach Kennzeichnung sortiert	Pages triées par désignation	Páginas ordenadas por designación
 Pages that look different, are new or were removed: {}	Seiten, die anders aussehen, neu sind oder entfernt wurden: {}	Pages dont l'aspect diffère, nouvelles ou supprimées : {}	Páginas que se ven distintas, son nuevas o se eliminaron: {}
 Pages to change: {}	Zu ändernde Seiten: {}	Pages à modifier : {}	Páginas por cambiar: {}
@@ -6251,6 +6252,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Mausrad: Zoom · Zi
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rad: Zoom · Ziehen: verschieben · Klick auf einen Raum: sein Grundriss · Ecke der Grundstücksgrenze ziehen	Molette : zoom · glisser : déplacer · clic sur une pièce : son plan · glisser un sommet de la limite du terrain	Rueda: zoom · arrastrar: mover · clic en una sala: su plano · arrastrar una esquina del límite de la parcela
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Mausrad: Zoom · Rechtsklick: abbrechen · Grafik rastet auf 0,5 mm ein, Anschlusspunkte auf das 4-mm-Raster	Molette : zoom · clic droit : annuler · les graphiques s'alignent sur 0,5 mm, les points de connexion sur la grille de 4 mm	Rueda: zoom · clic derecho: cancelar · los gráficos se ajustan a 0,5 mm, los puntos de conexión a la cuadrícula de 4 mm
 When another user changed a part of the last step: takes back what nobody else changed	Wenn ein anderer Benutzer einen Teil des letzten Schritts geändert hat: nimmt zurück, was sonst niemand geändert hat	Quand un autre utilisateur a modifié une partie de la dernière étape : annule ce que personne d'autre n'a modifié	Cuando otro usuario cambió una parte del último paso: deshace lo que nadie más cambió
+When devices are numbered again	Wenn Betriebsmittel neu nummeriert werden	Quand les appareils sont renumérotés	Al renumerar dispositivos
 When it differs from the page	Wenn sie von der Seite abweicht	Si elle diffère de la page	Si difiere de la página
 When {} is active	Wenn {} aktiv ist	Lorsque {} est actif	Cuando {} está activo
 Where	Lage	Emplacement	Ubicación
@@ -6563,6 +6565,7 @@ or an earlier commit that is not on this computer	oder ein früherer Commit, der
 outgoing	abgehend	sortant	saliente
 own class	eigene Klasse	classe propre	clase propia
 own part	eigener Artikel	article propre	artículo propio
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") füllt ihn mit einem anderen Zeichen als 0 auf, und alpha(n) zählt in Buchstaben (A bis Z, dann AA) hinter einem Trennzeichen: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") le complète par un autre caractère que 0, et alpha(n) compte en lettres (A à Z, puis AA) derrière un séparateur : letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") lo rellena con otro carácter que 0, y alpha(n) cuenta en letras (de A a Z, luego AA) detrás de un separador: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) schreibt Seite 9 als 09, pad(n, 3) den Zähler mit drei Ziffern.	pad_digits(page, 2) écrit la page 9 comme 09, pad(n, 3) le compteur sur trois chiffres.	pad_digits(page, 2) escribe la página 9 como 09, pad(n, 3) el contador con tres cifras.
 part number	Artikelnummer	numéro d'article	número de artículo
 part of the strip	Artikel der Leiste	article du bornier	artículo de la regleta

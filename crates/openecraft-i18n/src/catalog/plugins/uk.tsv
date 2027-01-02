@@ -9,6 +9,8 @@ A connection needs two different connection points	З'єднанню потрі�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Залежність задає, як два елементи шафи розташовані один відносно одного. Елементи можна зсунути: самі вони за нею не рухаються. Рішення: поверніть елементи на місце, змініть значення залежності або видаліть її.
 A copper bar needs at least one segment	Мідній шині потрібна щонайменше одна ділянка
 A device cannot join itself	Пристрій не можна об'єднати із самим собою
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Перенумерований пристрій зберігає літери після номера (-K3a), якщо формат закінчується цифровим лічильником; пристрої, що відрізняються лише ними, залишаються разом (типово вимкнено)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Перенумерований або скопійований пристрій зберігає номер перед літерним кодом (-1CR2), якщо формат не пише там свій (типово вимкнено)
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
@@ -1887,6 +1889,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменти за порядком: об'єкти з ключем key (сегмент points порівнюється з точками підключення елемента), показуваною назвою name (типово назва постаченого сегмента з цим ключем) і кроком step нових номерів (типово 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Частка денного світла, яку забруднення залишає на склі вікон, понад 0 до 1 (типово 0,9)
 The share of the wire's length must be from 0 to 1	Частка довжини проводу має бути від 0 до 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Знак, який сторінки показують перед іменами групи пристроїв замість -: об'єкт із літерних кодів і знаків (порожньо: без знака), який замінює попередній. Знак пропускається лише там, де позначення не показує структуру; проєкт зберігає -
 The standard of the project whose items are sent, to its own master library; default: general	Стандарт проєкту, елементи якого надсилаються, до його власної основної бібліотеки; типово: general
 The standard to copy it from (default: the one it resolves from)	Стандарт, з якого копіювати (типово: той, з якого він знаходиться)
 The standard to copy it into	Стандарт, до якого копіювати
@@ -2154,6 +2157,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above або below у власній орієнтації символу чи auto
 left, right, above or below on the page, or auto (default)	left, right, above або below на сторінці чи auto (за замовчуванням)
 letter = format, one per line, e.g. Q = letter & page & column	літера = формат, по одному в рядку, напр. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	літера = знак, по одному в рядку, наприклад W = для відсутності знака; сторінки показують його замість -
 limit must be at least 1 and offset at least 0	limit має бути не менше 1, а offset не менше 0
 main (default), supplementary or functional	main (за замовчуванням), supplementary або functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десяткові дюйми) або fraction (дюйми з дробами до 1/16)

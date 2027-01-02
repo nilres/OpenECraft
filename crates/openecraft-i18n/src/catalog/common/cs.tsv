@@ -172,6 +172,7 @@ Control	Řízení
 Control voltage	Řídicí napětí
 Controller	Řídicí systém
 Cooling	Chlazení
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopie si ho ponechají také. Formát, který sám zapisuje číslo před písmena, ho nahradí.
 Copper	Měď
 Copper bars	Měděné přípojnice
 Copy	Kopírovat
@@ -375,6 +376,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Soustava IT
 Identifier	Identifikátor
 Identifying letter	Kódové písmeno
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Pokud formát končí číselným čítačem. -K1a a -K1b zůstanou spolu.
 Illuminance of the ceiling	Osvětlenost stropu
 Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
@@ -418,6 +420,8 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
+Keep the letters behind the number (-K3a)	Ponechat písmena za číslem (-K3a)
+Keep the number before the identifying letters (-1CR2)	Ponechat číslo před identifikačními písmeny (-1CR2)
 Keep the tags	Ponechat označení
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
@@ -956,6 +960,7 @@ Show the logos of the catalogs	Zobrazit loga katalogů
 Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
+Sign before the name, per identifying letter	Znak před názvem podle identifikačního písmene
 Sign in	Přihlásit se
 Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…

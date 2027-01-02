@@ -196,7 +196,7 @@ pub fn symbol_fields(prj: &Project, page_i: usize, def: &SymbolDef, s: &SymbolIn
         };
         let set = placed.user_defined.texts.get(&key).cloned().unwrap_or_default();
         let (pos, style) = user_defined(s, &set, symbol.0, symbol.1);
-        out.push(SymbolField { key, kind: *kind, text: field_text(&shown, *kind, Some(&prj.structures.notation)), pos, style, given, set, by_hand, covers: hand.is_some() && !by_hand });
+        out.push(SymbolField { key, kind: *kind, text: field_text(&shown, *kind, Some(prj)), pos, style, given, set, by_hand, covers: hand.is_some() && !by_hand });
     }
     out
 }

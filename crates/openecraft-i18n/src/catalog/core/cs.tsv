@@ -1,4 +1,5 @@
 # English<TAB>Čeština – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' nemůže být znakem {}: nejvýše dva znaky, bez písmen, číslic, mezer a znaků struktury
 (any)	(libovolné)
 (missing main function)	(chybí hlavní funkce)
 (no part)	(bez artiklu)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Kontrolní bod potřebuje název
 A column of a view has only a header, a format and a width	Sloupec pohledu má jen záhlaví, formát a šířku
 A corner of the region is no finite number	Roh oblasti není konečné číslo
 A corner of the region lies more than {} mm from the origin	Roh oblasti leží dál než {} mm od počátku
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Písmenný čítač stojí za identifikačními písmeny, s oddělovačem mezi ním a jinými písmeny
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Činitel denní osvětlenosti leží mezi 0 a 100 %; 0 převezme hodnotu využití
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Přístroj nebo kabel má označení s otazníkem, nebo přístroj nemá žádné označení: byl umístěn nebo vložen k pozdějšímu očíslování a žádný výkaz přístroj bez označení neuvádí. Náprava: spusťte pro ně číslování přístrojů nebo číslování kabelů, nebo označení zadejte ručně.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
@@ -2496,7 +2498,9 @@ The coordinates of the reference point must be numbers	Souřadnice referenčníh
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
 The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvýše polovina kratší strany: {} mm
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
+The counter cannot be filled with '{}'	Čítač nelze doplnit znakem '{}'
 The counter has at most 9 digits	Čítač má nejvýše 9 číslic
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Čítač n stojí na konci, nebo za ním následuje oddělovač: číslice hned za ním by se četly jako část čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
 The device pages have the property {} twice	Stránky přístrojů mají vlastnost {} dvakrát
@@ -2530,6 +2534,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Formulář výkazu {} pochází z normy {}, níže v seznamu než {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Formulář výkazu {} pochází z normy {}: chcete-li změnit formulář projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The format ended with an error	Formát skončil chybou
+The format has a bracket without its counterpart	Formát má závorku bez protějšku
 The formula ends too early	Vzorec končí příliš brzy
 The frame takes 0 to less than 1 of a window	Rám zabírá 0 až méně než 1 okna
 The function definition needs a key and a name	Definice funkce potřebuje klíč a název

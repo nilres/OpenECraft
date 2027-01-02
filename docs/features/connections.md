@@ -657,6 +657,16 @@ again. Numbers once given are not given again unless *Fill the gaps of deleted d
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
 
+The counter can be filled with another character than `0` (`pad(n, 3, "_")`) or count in letters (`alpha(n)`:
+A to Z, then AA), behind the identifying letters and a separator. A format is refused with the reason when it breaks
+a rule: it needs the identifying letters, has the counter at most once and no digits right after it, and holds no
+signs of the structure and no bracket without its counterpart. The identifying letters are those of the letter codes
+chosen for the project. *Keep the number before the identifying letters* lets `-1CR7` become `-1CR1` when devices are
+numbered again and a copy of it `-1CR8`; *Keep the letters behind the number* lets `-K7a` and `-K7b` become `-K1a` and
+`-K1b`. *Sign before the name, per identifying letter* changes what the pages show in place of `-` (`W1` for cables);
+the project, the navigators and the lists keep the `-`. Commands: `device_tags` with `keep_prefix`, `keep_letters`
+and `signs`.
+
 *When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
 up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, splices, plugs, PLC cards, device
 boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with

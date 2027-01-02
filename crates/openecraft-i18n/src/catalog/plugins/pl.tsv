@@ -9,6 +9,8 @@ A connection needs two different connection points	Połączenie wymaga dwóch r�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Wiązanie mówi, jak dwa elementy szafy leżą względem siebie. Elementy można odsunąć: nic nie podąża samo. Rozwiązanie: przesuń elementy z powrotem, zmień wartość wiązania lub usuń je.
 A copper bar needs at least one segment	Szyna miedziana wymaga co najmniej jednego odcinka
 A device cannot join itself	Urządzenie nie może zostać połączone samo ze sobą
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Urządzenie numerowane ponownie zachowuje litery za numerem (-K3a), jeśli format kończy się licznikiem cyfrowym; urządzenia różniące się tylko nimi pozostają razem (domyślnie wyłączone)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Urządzenie numerowane ponownie lub kopiowane zachowuje numer przed literami identyfikacyjnymi (-1CR2), chyba że format zapisuje tam własny (domyślnie wyłączone)
 A mounting plane cannot be parallel to {}	Płaszczyzna montażowa nie może być równoległa do {}
 A new formula {} needs its formula	Nowa formuła {} wymaga podania formuły
 A new page type needs the built-in type it is based on: {}	Nowy typ strony wymaga wbudowanego typu, na którym się opiera: {}
@@ -1889,6 +1891,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty w kolejności: obiekty z kluczem key (segment points jest porównywany z punktami przyłączeniowymi elementu), wyświetlaną nazwą name (domyślnie: dostarczonego segmentu o tym kluczu) i krokiem step nowych numerów (domyślnie 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Udział światła dziennego, który zabrudzenie pozostawia na szybie okien, powyżej 0 do 1 (domyślnie 0,9)
 The share of the wire's length must be from 0 to 1	Udział długości przewodu musi wynosić od 0 do 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Znak, który strony pokazują przed nazwami grupy urządzeń zamiast -: obiekt z literami identyfikacyjnymi i znakami (pusty: brak), który zastępuje poprzedni. Znak jest pomijany tylko tam, gdzie oznaczenie nie pokazuje struktury; projekt zachowuje -
 The standard of the project whose items are sent, to its own master library; default: general	Norma projektu, której elementy są wysyłane, do jej własnej biblioteki głównej; domyślnie: general
 The standard to copy it from (default: the one it resolves from)	Norma, z której kopiować (domyślnie: ta, z której jest rozwiązywany)
 The standard to copy it into	Norma, do której kopiować
@@ -2158,6 +2161,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above lub below we własnej orientacji symbolu albo auto
 left, right, above or below on the page, or auto (default)	left, right, above lub below na stronie albo auto (domyślnie)
 letter = format, one per line, e.g. Q = letter & page & column	litera = format, po jednym w wierszu, np. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	litera = znak, po jednym w wierszu, np. W = dla braku; strony pokazują go zamiast -
 limit must be at least 1 and offset at least 0	limit musi wynosić co najmniej 1, a offset co najmniej 0
 main (default), supplementary or functional	main (domyślnie), supplementary lub functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (cale dziesiętnie) lub fraction (cale z ułamkami do 1/16)

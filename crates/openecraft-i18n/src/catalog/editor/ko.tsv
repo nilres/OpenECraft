@@ -2443,6 +2443,7 @@ Pages in the structure of their group	페이지를 그룹의 구조에 배치
 Pages of revision {}	개정 {}의 페이지
 Pages of the panel layout and of buildings stay in their project	패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
 Pages of the selected block	선택한 블록의 페이지
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	페이지는 - 대신 이 기호를 표시합니다. 기호가 없으면 구조를 표시하는 식별 기호는 -를 유지합니다. 프로젝트 자체는 항상 유지합니다.
 Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
 Pair cross-reference	쌍 상호 참조
@@ -4022,6 +4023,7 @@ Wheel and touch	휠 및 터치
 Wheel: zoom · drag: move · click on a room: its floor plan	휠: 확대/축소 · 끌기: 이동 · 실 클릭: 평면도
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	휠: 확대/축소 · 드래그: 이동 · 실 클릭: 평면도 · 부지 경계의 꼭짓점 드래그
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	휠: 확대/축소 · 오른쪽 클릭: 취소 · 그래픽은 0.5mm, 연결 지점은 4mm 그리드에 맞춰짐
+When devices are numbered again	장치 번호를 다시 매길 때
 When it differs from the page	페이지와 다를 때
 Where	위치
 Where it is on its way; drag to put it there by hand	이동 경로상의 현재 위치. 끌어서 수동으로 해당 위치에 놓을 수 있습니다
@@ -4225,6 +4227,7 @@ not translated into {}	{}(으)로 번역되지 않음
 only here: taking over removes it	여기에만 있음: 가져오면 제거됨
 only there: taking over adds it	저기에만 있음: 가져오면 추가됨
 own class	자체 클래스
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\")는 0 대신 다른 문자로 채우고, alpha(n)은 구분 기호 뒤에서 문자로 셉니다(A~Z, 다음 AA): letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2)는 페이지 9를 09로, pad(n, 3)는 카운터를 세 자리로 씁니다.
 part number	부품 번호
 part {} not found	부품 {}을(를) 찾을 수 없음

@@ -172,6 +172,7 @@ Control	Comandă
 Control voltage	Tensiune de comandă
 Controller	Controler
 Cooling	Răcire
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Și copiile îl păstrează. Un format care scrie el însuși un număr înaintea literelor îl înlocuiește.
 Copper	Cupru
 Copper bars	Bare de cupru
 Copy	Copiere
@@ -375,6 +376,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Schemă IT
 Identifier	Identificator
 Identifying letter	Literă de identificare
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Dacă formatul se termină cu un contor în cifre. -K1a și -K1b rămân împreună.
 Illuminance of the ceiling	Iluminarea tavanului
 Illuminance of the walls	Iluminarea pereților
 Image	Imagine
@@ -418,6 +420,8 @@ Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
 Jumper	Punte
+Keep the letters behind the number (-K3a)	Păstrează literele de după număr (-K3a)
+Keep the number before the identifying letters (-1CR2)	Păstrează numărul dinaintea literelor de identificare (-1CR2)
 Keep the tags	Păstrează identificatorii
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
@@ -956,6 +960,7 @@ Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the page that was open last in the reopened project	Afișează în proiectul redeschis pagina deschisă ultima dată
 Show the row after the column	Afișare rând după coloană
 Side	Parte
+Sign before the name, per identifying letter	Semn înaintea numelui, pentru fiecare literă de identificare
 Sign in	Conectare
 Sign in with Cloudflare Access	Autentificare cu Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare Access în browserul web…

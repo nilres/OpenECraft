@@ -255,6 +255,9 @@ const DEVICES: &[Field] = &[
     field("paste_ask", tr_const!("Ask at each paste, with this choice first"), "", Edit::Flag),
     field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
     field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(DEVICE_GROUPS)),
+    field("keep_prefix", tr_const!("Keep the number before the identifying letters (-1CR2)"), tr_const!("Copies keep it too. A format that writes a number before the letters itself replaces it."), Edit::Flag),
+    field("keep_letters", tr_const!("Keep the letters behind the number (-K3a)"), tr_const!("If the format ends with a counter of digits. -K1a and -K1b stay together."), Edit::Flag),
+    field("signs", tr_const!("Sign before the name, per identifying letter"), tr_const!("letter = sign, one per line, e.g. W = for none; pages show it in place of -"), Edit::Map),
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).

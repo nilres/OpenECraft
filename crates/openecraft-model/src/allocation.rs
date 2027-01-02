@@ -45,15 +45,15 @@ impl Project {
             }
             None => format.fill(letter, "", "", ""),
         };
-        let counter = |prefix: String, suffix: String, digits: usize, start: u64| {
-            let mut c = Counter { group: DEVICE.into(), prefix, suffix, digits, start, step: settings.step.max(1).into(), reuse: settings.reuse, key: None };
+        let counter = |prefix: String, suffix: String, count: Count, start: u64| {
+            let mut c = Counter { group: DEVICE.into(), prefix, suffix, count, start: count.first(start), step: settings.step.max(1).into(), reuse: settings.reuse, key: None };
             c.key = scope_by_ids(&self.structures, &c.pattern());
             c
         };
         let head = format!("{structure}-{}", filled.head);
         match filled.counter {
-            Some((digits, suffix)) => TagPlan::Counted(counter(head, suffix, digits, settings.start.into())),
-            None => TagPlan::Fixed(head.clone(), Counter { step: 1, ..counter(format!("{head}."), String::new(), 0, 2) }),
+            Some((count, suffix)) => TagPlan::Counted(counter(head, suffix, count, settings.start.into())),
+            None => TagPlan::Fixed(head.clone(), Counter { step: 1, ..counter(format!("{head}."), String::new(), Count::default(), 2) }),
         }
     }
 
@@ -64,7 +64,9 @@ impl Project {
         match plan {
             TagPlan::Fixed(tag, _) if !names().any(|t| t == tag) && !self.numbering.given.iter().any(|g| g.value == tag) => (tag, None),
             TagPlan::Fixed(_, c) | TagPlan::Counted(c) => {
-                let n = self.numbering.preview(&c, names());
+                // `-K1a` has the number 1 too, for a counter that ends the tag with digits.
+                let lettered = names().filter(|_| c.suffix.is_empty() && !c.count.alpha).map(|t| self.numbered_tag(t));
+                let n = self.numbering.preview(&c, names().chain(lettered));
                 (c.value(n), Some((c, n)))
             }
         }
@@ -176,7 +178,7 @@ impl Project {
         }
         // Leading zeros give the width.
         let digits = if name.starts_with('0') { digits } else { 0 };
-        let mut c = Counter { group: DEVICE.into(), prefix: format!("{structure}-"), suffix: suffix.into(), digits, start: 1, step: 1, reuse: self.device_tags.reuse, key: None };
+        let mut c = Counter { group: DEVICE.into(), prefix: format!("{structure}-"), suffix: suffix.into(), count: Count::wide(digits), start: 1, step: 1, reuse: self.device_tags.reuse, key: None };
         c.key = scope_by_ids(&self.structures, &c.pattern());
         Some(self.allocate_by(TagPlan::Counted(c), reserved))
     }

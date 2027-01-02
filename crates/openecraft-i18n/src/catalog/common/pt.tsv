@@ -172,6 +172,7 @@ Control	Comando
 Control voltage	Tensão de comando
 Controller	Controlador
 Cooling	Refrigeração
+Copies keep it too. A format that writes a number before the letters itself replaces it.	As cópias também o mantêm. Um formato que escreve ele mesmo um número antes das letras o substitui.
 Copper	Cobre
 Copper bars	Barras de cobre
 Copy	Copiar
@@ -375,6 +376,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Esquema IT
 Identifier	Identificador
 Identifying letter	Letra de identificação
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Se o formato termina com um contador em dígitos. -K1a e -K1b ficam juntos.
 Illuminance of the ceiling	Iluminância do teto
 Illuminance of the walls	Iluminância das paredes
 Image	Imagem
@@ -418,6 +420,8 @@ Its MPP tracker (input), from 1	O seu rastreador MPP (entrada), a partir de 1
 Job	Ordem de serviço
 Join the Discord server	Entrar no servidor Discord
 Jumper	Ponte
+Keep the letters behind the number (-K3a)	Manter as letras depois do número (-K3a)
+Keep the number before the identifying letters (-1CR2)	Manter o número antes das letras de identificação (-1CR2)
 Keep the tags	Manter os identificadores
 Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
@@ -956,6 +960,7 @@ Show the logos of the catalogs	Mostrar os logotipos dos catálogos
 Show the page that was open last in the reopened project	Mostrar a página aberta por último no projeto reaberto
 Show the row after the column	Mostrar a linha após a coluna
 Side	Lado
+Sign before the name, per identifying letter	Sinal antes do nome, por letra de identificação
 Sign in	Entrar
 Sign in with Cloudflare Access	Entrar com Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Login com Cloudflare Access no navegador…

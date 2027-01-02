@@ -1,4 +1,5 @@
 # English<TAB>Magyar – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' nem lehet {} jele: legfeljebb két karakter, betű, számjegy, szóköz és a struktúra jelei nélkül
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Az ellenőrzőpontnak nevet kell adni
 A column of a view has only a header, a format and a width	Egy nézet oszlopának csak fejléce, formátuma és szélessége van
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
+A counter in letters comes after the identifying letters, with a separator between it and other letters	A betűs számláló az azonosító betűk után áll, elválasztóval közte és más betűk között
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van, vagy egy készüléknek nincs azonosítója: későbbi számozásra helyezték el vagy illesztették be, és egyetlen kimutatás sem sorol fel azonosító nélküli készüléket. Megoldás: futtassa rájuk a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
@@ -2492,7 +2494,9 @@ The coordinates of the reference point must be numbers	A referenciapont koordin�
 The coordinates of the reference point {} are not valid	A(z) {} referenciapont koordinátái érvénytelenek
 The corner radius is at most half the short side: {} mm	A sarokrádiusz legfeljebb a rövid oldal fele: {} mm
 The corners of the plot boundary must be numbers	A telekhatár sarkainak számoknak kell lenniük
+The counter cannot be filled with '{}'	A számláló nem tölthető ki ezzel: '{}'
 The counter has at most 9 digits	A számláló legfeljebb 9 jegyű
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Az n számláló a végén áll, vagy elválasztó követi: a közvetlenül mögötte álló számjegyek a szám részének olvasódnának
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A telek nappali fénye egy időpontra van állítva, és a vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
 The device pages have the property {} twice	Az eszközök oldalain a(z) {} tulajdonság kétszer szerepel
@@ -2526,6 +2530,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	A(z) {} kimutatás űrlapja a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} kimutatás űrlapja a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The format ended with an error	A formátum hibával ért véget
+The format has a bracket without its counterpart	A formátumban pár nélküli zárójel van
 The formula ends too early	A képlet túl korán véget ér
 The frame takes 0 to less than 1 of a window	A keret az ablak 0-tól 1 alatti részét foglalja el
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges

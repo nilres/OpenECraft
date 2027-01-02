@@ -1,4 +1,5 @@
 # English<TAB>Svenska – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' kan inte vara tecknet för {}: högst två tecken, inga bokstäver, siffror, blanksteg eller tecken för strukturen
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
@@ -35,6 +36,7 @@ A checkpoint needs a name	En kontrollpunkt behöver ett namn
 A column of a view has only a header, a format and a width	En kolumn i en vy har bara en rubrik, ett format och en bredd
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
+A counter in letters comes after the identifying letters, with a separator between it and other letters	En räknare i bokstäver kommer efter identifieringsbokstäverna, med en avgränsare mellan den och andra bokstäver
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	En apparat eller en kabel har en beteckning med frågetecken, eller en apparat saknar beteckning: den placerades eller klistrades in för att numreras senare, och ingen rapport tar upp en apparat utan beteckning. Åtgärd: kör apparatnumreringen eller kabelnumreringen för dem, eller ange en beteckning manuellt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
@@ -2500,7 +2502,9 @@ The coordinates of the reference point must be numbers	Referenspunktens koordina
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
 The corner radius is at most half the short side: {} mm	Hörnradien är högst halva kortsidan: {} mm
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
+The counter cannot be filled with '{}'	Räknaren kan inte fyllas ut med '{}'
 The counter has at most 9 digits	Räknaren har högst 9 siffror
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Räknaren n kommer sist, eller följs av en avgränsare: siffror direkt efter skulle läsas som en del av numret
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The device pages have the property {} twice	Apparaternas sidor har egenskapen {} två gånger
@@ -2534,6 +2538,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Formuläret för rapporten {} kommer från standarden {}, längre ner i listan än {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Formuläret för rapporten {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The format ended with an error	Formatet avslutades med ett fel
+The format has a bracket without its counterpart	Formatet har en parentes utan motsvarighet
 The formula ends too early	Formeln slutar för tidigt
 The frame takes 0 to less than 1 of a window	Karmen tar 0 till mindre än 1 av ett fönster
 The function definition needs a key and a name	Funktionsdefinitionen behöver en nyckel och ett namn

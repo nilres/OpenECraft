@@ -9,6 +9,8 @@ A connection needs two different connection points	O conexiune are nevoie de dou
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	O constrângere spune cum stau două elemente ale unui dulap unul față de altul. Elementele pot fi mutate: nimic nu le urmează singur. Remediu: mutați elementele la loc, schimbați valoarea constrângerii sau ștergeți-o.
 A copper bar needs at least one segment	O bară de cupru necesită cel puțin un segment
 A device cannot join itself	Un dispozitiv nu poate fi unit cu el însuși
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Un dispozitiv renumerotat păstrează literele de după numărul său (-K3a), dacă formatul se termină cu un contor în cifre; dispozitivele care diferă doar prin ele rămân împreună (implicit dezactivat)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Un dispozitiv renumerotat sau copiat păstrează numărul dinaintea literelor sale de identificare (-1CR2), dacă formatul nu scrie unul acolo (implicit dezactivat)
 A mounting plane cannot be parallel to {}	Un plan de montaj nu poate fi paralel cu {}
 A new formula {} needs its formula	O formulă nouă {} are nevoie de formula sa
 A new page type needs the built-in type it is based on: {}	Un tip de pagină nou are nevoie de tipul încorporat pe care se bazează: {}
@@ -1887,6 +1889,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmentele în ordinea lor: obiecte cu o cheie key (un segment points este comparat cu punctele de conexiune ale elementului), un nume afișat name (implicit: cel al segmentului livrat cu această cheie) și pasul step al numerelor noi (implicit 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Ponderea luminii naturale pe care o lasă murdăria de pe sticla ferestrelor, peste 0 până la 1 (implicit 0,9)
 The share of the wire's length must be from 0 to 1	Fracțiunea din lungimea conductorului trebuie să fie între 0 și 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Semnul pe care paginile îl arată înaintea numelor unui grup de dispozitive în loc de -: un obiect cu litere de identificare și semne (gol: niciunul), care îl înlocuiește pe cel dinainte. Semnul este omis doar acolo unde o etichetă nu arată nicio structură; proiectul păstrează -
 The standard of the project whose items are sent, to its own master library; default: general	Standardul proiectului ale cărui elemente se trimit, în propria bibliotecă principală; implicit: general
 The standard to copy it from (default: the one it resolves from)	Standardul din care se copiază (implicit: cel din care este rezolvat)
 The standard to copy it into	Standardul în care se copiază
@@ -2154,6 +2157,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above sau below în orientarea proprie a simbolului, sau auto
 left, right, above or below on the page, or auto (default)	left, right, above sau below pe pagină, sau auto (implicit)
 letter = format, one per line, e.g. Q = letter & page & column	literă = format, unul pe linie, de ex. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	literă = semn, câte unul pe linie, de ex. W = pentru niciunul; paginile îl arată în loc de -
 limit must be at least 1 and offset at least 0	limit trebuie să fie cel puțin 1 și offset cel puțin 0
 main (default), supplementary or functional	main (implicit), supplementary sau functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (inci zecimali) sau fraction (inci cu fracții până la 1/16)

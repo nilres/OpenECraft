@@ -573,7 +573,8 @@ Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `termin
 
 Where tags carry a number in front of the letters (`-2K5`, `-1CR`), the same dialog can let copies with new tags count
 that number: `-2K5` becomes `-3K5` and `-2K6` beside it `-3K6`, instead of the next `-K` tag without it. Tags without
-such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
+such a number are numbered as before. This goes before keeping the number (*Keep the number before the identifying
+letters*). Command: `device_tags` with `paste_prefix`.
 
 ## Texts
 

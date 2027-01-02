@@ -3,7 +3,7 @@ use super::*;
 fn tag(format: &str, letter: &str, page: &str, column: &str, row: &str, n: u64) -> String {
     let filled = TagFormat::parse(format).unwrap().fill(letter, page, column, row);
     match filled.counter {
-        Some((digits, after)) => format!("{}{n:0digits$}{after}", filled.head),
+        Some((count, after)) => format!("{}{}{after}", filled.head, count.text(n)),
         None => filled.head,
     }
 }
@@ -54,7 +54,7 @@ fn converted_formats_give_the_tags_of_the_old_syntax() {
 #[test]
 fn the_counter_splits_the_tag() {
     let f = TagFormat::parse("letter & page & \".\" & pad(n, 2) & row").unwrap();
-    assert_eq!(f.fill("K", "3", "4", "B"), Filled { head: "K3.".into(), counter: Some((2, "B".into())) });
+    assert_eq!(f.fill("K", "3", "4", "B"), Filled { head: "K3.".into(), counter: Some((Count::wide(2), "B".into())) });
     assert_eq!(TagFormat::parse("letter & page").unwrap().fill("K", "3", "", ""), Filled { head: "K3".into(), counter: None });
     // A whole expression around the names.
     let f = TagFormat::parse("if row = \"A\" { letter } else { lower(letter) & row }").unwrap();
@@ -74,4 +74,49 @@ fn formats_that_cannot_give_tags_are_refused() {
     assert!(refused("letter & \" \"").contains(' '));
     assert!(refused("{letter}-{n}").contains('-'));
     assert!(TagFormat::parse("letter & (").is_err());
+}
+
+#[test]
+fn a_counter_has_digits_with_a_filler_or_letters() {
+    assert_eq!(tag("letter & pad(n, 3)", "K", "1", "1", "A", 7), "K007");
+    assert_eq!(tag("letter & pad(n, 3, \"_\")", "K", "1", "1", "A", 7), "K__7");
+    assert_eq!(tag("letter & pad(n, 3, \"_\")", "K", "1", "1", "A", 1234), "K1234");
+    let alpha = |n| tag("letter & page & \".\" & alpha(n)", "K", "3", "1", "A", n);
+    assert_eq!([1, 2, 26, 27, 52, 53, 702, 703].map(alpha), ["K3.A", "K3.B", "K3.Z", "K3.AA", "K3.AZ", "K3.BA", "K3.ZZ", "K3.AAA"]);
+    // What is written is read again.
+    for count in [Count::default(), Count::wide(3), Count { fill: '_', ..Count::wide(3) }, Count { alpha: true, ..Count::default() }] {
+        for n in [1, 9, 26, 27, 702, 703, 18278, 18279, u64::from(u32::MAX), u64::from(u32::MAX) + 1, u64::MAX] {
+            assert_eq!(count.number(&count.text(n)), Some(n), "{count:?}");
+        }
+        assert_eq!(count.number(""), None);
+        assert_eq!(count.number("x"), None);
+    }
+    assert_eq!(Count { alpha: true, ..Count::default() }.number(&"Z".repeat(20)), None, "too large to count");
+    assert_eq!((Count::default().number("A"), Count { alpha: true, ..Count::default() }.number("1")), (None, None));
+}
+
+#[test]
+fn fillers_and_letter_counters_a_tag_cannot_be_read_with_are_refused() {
+    for bad in ["letter & pad(n, 3, \"x\")", "letter & pad(n, 3, \"5\")", "letter & pad(n, 3, \" \")", "letter & pad(n, 3, \"-\")", "letter & pad(n, 3, \"__\")", "letter & pad(n, 3, \"(\")", "letter & pad(n, 3, row)"] {
+        assert!(TagFormat::parse(bad).is_err(), "{bad}");
+    }
+    for bad in ["letter & alpha(n)", "letter & page & alpha(n) & row", "alpha(n) & \".\" & letter", "letter & \".\" & lower(alpha(n))"] {
+        assert!(TagFormat::parse(bad).is_err(), "{bad}");
+    }
+    assert!(TagFormat::parse("letter & page & alpha(n)").is_ok());
+}
+
+#[test]
+fn a_format_that_breaks_a_rule_is_refused_with_the_reason() {
+    let check = |s: &str| TagFormat::parse(s).unwrap().check();
+    for good in ["letter & n", "page & column & letter", "letter & page & \".\" & pad(n, 2) & row", "letter & n & \".\" & page", "letter & \"(\" & n & \")\"", "n & letter"] {
+        assert_eq!(check(good), Ok(()), "{good}");
+    }
+    assert!(check("letter & n & page").unwrap_err().contains("comes last"));
+    assert!(check("letter & n & \"2\"").unwrap_err().contains("comes last"));
+    assert!(check("letter & \"(\" & n").unwrap_err().contains("bracket"));
+    assert!(check("letter & \"(\" & n & \"]\"").unwrap_err().contains("bracket"));
+    for c in [";", "|", ",", ":", "?"] {
+        assert!(check(&format!("letter & \"{c}\" & n")).unwrap_err().contains(c), "{c}");
+    }
 }

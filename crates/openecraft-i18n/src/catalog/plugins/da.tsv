@@ -9,6 +9,8 @@ A connection needs two different connection points	En forbindelse kræver to for
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	En betingelse siger, hvordan to elementer i en tavle ligger i forhold til hinanden. Elementer kan flyttes væk: intet følger med af sig selv. Løsning: flyt elementerne tilbage, ret betingelsens værdi, eller slet den.
 A copper bar needs at least one segment	En kobberskinne skal have mindst ét afsnit
 A device cannot join itself	En enhed kan ikke sammenlægges med sig selv
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	En enhed, der nummereres igen, beholder bogstaverne efter sit nummer (-K3a), hvis formatet slutter med en tæller i cifre; enheder, der kun er forskellige i dem, bliver sammen (slået fra som standard)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	En enhed, der nummereres igen eller kopieres, beholder nummeret før sine kendingsbogstaver (-1CR2), medmindre formatet skriver et der (slået fra som standard)
 A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidetype skal have den indbyggede type, den bygger på: {}
@@ -1888,6 +1890,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenterne i rækkefølge: objekter med en nøgle key (et segment points sammenlignes med elementets tilslutningspunkter), et vist navn name (standard: det medleverede segments med nøglen) og trinnet step for nye numre (standard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel af dagslyset, som snavs efterlader på vinduernes glas, over 0 op til 1 (standard 0.9)
 The share of the wire's length must be from 0 to 1	Andelen af ledningens længde skal være mellem 0 og 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Tegnet, som siderne viser før navnene i en enhedsgruppe i stedet for -: et objekt af kendingsbogstaver og tegn (tomt: intet), som erstatter det tidligere. Tegnet udelades kun, hvor et mærke ikke viser nogen struktur; projektet beholder -
 The standard of the project whose items are sent, to its own master library; default: general	Den standard i projektet, hvis elementer sendes, til dens eget hovedbibliotek; standard: general
 The standard to copy it from (default: the one it resolves from)	Standarden, der kopieres fra (standard: den, den findes fra)
 The standard to copy it into	Standarden, der kopieres til
@@ -2155,6 +2158,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolets egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på siden, eller auto (standard)
 letter = format, one per line, e.g. Q = letter & page & column	bogstav = format, ét pr. linje, f.eks. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	bogstav = tegn, ét pr. linje, f.eks. W = for intet; siderne viser det i stedet for -
 limit must be at least 1 and offset at least 0	limit skal være mindst 1 og offset mindst 0
 main (default), supplementary or functional	main (standard), supplementary eller functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale tommer) eller fraction (tommer med brøker ned til 1/16)

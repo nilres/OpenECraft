@@ -9,6 +9,8 @@ A connection needs two different connection points	接続には異なる 2 つ�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	制約は、盤内の 2 つの要素の位置関係を示します。要素は移動でき、自動では追従しません。対処: 要素を元に戻すか、制約の値を変更するか、制約を削除します。
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
 A device cannot join itself	デバイスを自分自身と結合することはできません
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	形式が数字のカウンターで終わる場合、番号を付け直したデバイスは番号の後の文字を保持します（-K3a）。その文字だけが異なるデバイスは一緒のままです（既定はオフ）
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	番号を付け直した、またはコピーしたデバイスは識別文字の前の番号を保持します（-1CR2）。形式がそこに番号を書く場合を除きます（既定はオフ）
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
@@ -1862,6 +1864,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
 The share of the wire's length must be from 0 to 1	電線の長さの割合は 0 から 1 の範囲で指定してください
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	ページがデバイスグループの名前の前に - の代わりに表示する記号。識別文字と記号のオブジェクト（空: なし）で、以前の設定を置き換えます。記号が省略されるのは構造を表示しない場合だけです。プロジェクトは - を保持します
 The standard of the project whose items are sent, to its own master library; default: general	項目を送信するプロジェクトの規格。その規格のマスターライブラリに送信されます。既定: general
 The standard to copy it from (default: the one it resolves from)	コピー元の規格 (既定: 解決元の規格)
 The standard to copy it into	コピー先の規格
@@ -2129,6 +2132,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 letter = format, one per line, e.g. Q = letter & page & column	文字 = 書式、1行に1つ。例: Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	文字 = 記号、1 行に 1 つ、例: W = はなし。ページは - の代わりに表示します
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります
 main (default), supplementary or functional	main (既定)、supplementary または functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）

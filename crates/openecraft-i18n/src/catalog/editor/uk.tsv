@@ -2507,6 +2507,7 @@ Pages in the structure of their group	Сторінки у структурі с�
 Pages of revision {}	Сторінки ревізії {}
 Pages of the panel layout and of buildings stay in their project	Сторінки компонування шафи та будівель залишаються у своєму проєкті
 Pages of the selected block	Сторінки вибраного блоку
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Сторінки показують цей знак замість -. Без знака позначення, яке показує структуру, зберігає -. Сам проєкт зберігає його завжди.
 Pages sorted by designation	Сторінки відсортовані за позначенням
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
 Pair cross-reference	Парне посилання
@@ -4136,6 +4137,7 @@ Wheel and touch	Коліщатко та дотик
 Wheel: zoom · drag: move · click on a room: its floor plan	Коліщатко: масштаб · перетягування: зсув · клац по приміщенню: його план
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Коліщатко: масштаб · перетягування: зсув · клацання по приміщенню: його план · перетягніть кут межі ділянки
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Коліщатко: масштаб · правий клік: скасувати · графіка прив’язується до 0,5 мм, точки підключення – до сітки 4 мм
+When devices are numbered again	Під час перенумерації пристроїв
 When it differs from the page	Якщо відрізняється від сторінки
 Where	Положення
 Where it is on its way; drag to put it there by hand	Положення на шляху; перетягніть, щоб задати його вручну
@@ -4346,6 +4348,7 @@ not translated into {}	не перекладено мовою {}
 only here: taking over removes it	лише тут: перенесення вилучає його
 only there: taking over adds it	лише там: перенесення додає його
 own class	власний клас
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") доповнює його іншим символом, а не 0, а alpha(n) рахує літерами (від A до Z, потім AA) після роздільника: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) записує сторінку 9 як 09, pad(n, 3) — лічильник трьома цифрами.
 part number	номер виробу
 part {} not found	виріб {} не знайдено

@@ -1,4 +1,5 @@
 # English<TAB>Русский – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' не может быть знаком {}: не более двух символов, без букв, цифр, пробелов и знаков структуры
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Контрольной точке нужно имя
 A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Буквенный счётчик стоит после буквенного кода, с разделителем между ним и другими буквами
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком, или у устройства нет обозначения: оно размещено или вставлено для последующей нумерации, и ни один отчёт не содержит устройств без обозначения. Решение: выполните для них нумерацию устройств или нумерацию кабелей либо задайте обозначение вручную.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
@@ -2493,7 +2495,9 @@ The coordinates of the reference point must be numbers	Координаты оп
 The coordinates of the reference point {} are not valid	Координаты опорной точки {} недействительны
 The corner radius is at most half the short side: {} mm	Радиус угла не больше половины короткой стороны: {} мм
 The corners of the plot boundary must be numbers	Углы границы участка должны быть числами
+The counter cannot be filled with '{}'	Счётчик нельзя дополнять символом '{}'
 The counter has at most 9 digits	Счётчик имеет не более 9 цифр
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Счётчик n стоит последним, или за ним следует разделитель: цифры сразу за ним читались бы как часть номера
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Дневной свет участка задан на момент времени, а у его опорной точки нет широты и долготы: солнце нельзя разместить
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстрационный проект: входы и выходы ПЛК, компоновка шкафа с рейками, кабель-каналами и устройствами на двери, жгут двери и кабель двигателя.
 The device pages have the property {} twice	Страницы устройств содержат свойство {} дважды
@@ -2527,6 +2531,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Форма отчёта {} взята из стандарта {}, ниже по списку, чем {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Форма отчёта {} взята из стандарта {}: чтобы изменить форму проекта, удалите её из стандарта или уберите стандарт из списка
 The format ended with an error	Формат завершился с ошибкой
+The format has a bracket without its counterpart	В формате есть скобка без пары
 The formula ends too early	Формула заканчивается слишком рано
 The frame takes 0 to less than 1 of a window	Рама занимает от 0 до менее 1 окна
 The function definition needs a key and a name	Для определения функции требуются ключ и имя

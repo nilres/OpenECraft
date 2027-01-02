@@ -206,6 +206,7 @@ Control	Ohjaus
 Control voltage	Ohjausjännite
 Controller	Ohjain
 Cooling	Jäähdytys
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Myös kopiot säilyttävät sen. Muoto, joka itse kirjoittaa numeron kirjainten eteen, korvaa sen.
 Copper	Kupari
 Copper bars	Kuparikiskot
 Copy	Kopioi
@@ -440,6 +441,7 @@ ID of the other system	Toisen järjestelmän tunniste
 IT system	IT-järjestelmä
 Identifier	Tunniste
 Identifying letter	Tunnuskirjain
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Jos muoto päättyy numeroin laskevaan laskuriin. -K1a ja -K1b pysyvät yhdessä.
 Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
@@ -495,6 +497,8 @@ Join {} ({}) as reader? Compare the code {} first.	Liitytäänkö kohteeseen {} 
 Join {} ({}) as reader? Compare the host's key first: {}	Liitytäänkö kohteeseen {} ({}) lukijana? Vertaa ensin isännän avainta: {}
 Jumper	Silta
 Junction	Liitospiste
+Keep the letters behind the number (-K3a)	Säilytä numeron perässä olevat kirjaimet (-K3a)
+Keep the number before the identifying letters (-1CR2)	Säilytä tunnuskirjainten edessä oleva numero (-1CR2)
 Keep the tags	Säilytä tunnukset
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
@@ -1113,6 +1117,7 @@ Show the logos of the catalogs	Näytä luetteloiden logot
 Show the page that was open last in the reopened project	Näytä uudelleen avatussa projektissa viimeksi auki ollut sivu
 Show the row after the column	Näytä rivi sarakkeen jälkeen
 Side	Puoli
+Sign before the name, per identifying letter	Merkki nimen edessä tunnuskirjaimittain
 Sign in	Kirjaudu sisään
 Sign in with Cloudflare Access	Kirjaudu Cloudflare Access-palvelulla
 Sign in with Cloudflare Access in the web browser…	Cloudflare Access-kirjautuminen verkkoselaimessa…

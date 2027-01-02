@@ -602,19 +602,29 @@ pub fn page_matches(page: &Page, dt: &Dt, codes: &BTreeMap<String, String>) -> b
 /// Splits the device name of a tag (`-K12`, `-1CR2`) into the identifying letters
 /// (`K`, `CR`); None if it has none. A number before the letters may be that of a sub-page (`-2.12F`).
 pub fn letters_of(name: &str) -> Option<String> {
-    let number = |s: &str| s.len() - s.trim_start_matches(|c: char| c.is_ascii_digit()).len();
-    let mut s = name.trim_start_matches('-');
-    let mut digits = number(s);
-    while digits > 0 {
-        s = &s[digits..];
-        // The next part of the page name: a point and a number.
-        digits = match s.strip_prefix('.').map_or(0, number) {
-            0 => 0,
-            n => n + 1,
-        };
-    }
+    let s = &name.trim_start_matches('-')[prefix_of(name).len()..];
     let l: String = s.chars().take_while(|c| c.is_alphabetic()).collect();
     (!l.is_empty()).then_some(l)
+}
+
+/// The number a device name has before its identifying letters (`1` of `-1CR2`, `2.12` of `-2.12F`).
+pub fn prefix_of(name: &str) -> &str {
+    let number = |s: &str| s.len() - s.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    let name = name.trim_start_matches('-');
+    let mut end = number(name);
+    // The next part of a page name: a point and a number.
+    while let Some(digits) = name[end..].strip_prefix('.').map(number).filter(|digits| end > 0 && *digits > 0) {
+        end += digits + 1;
+    }
+    &name[..end]
+}
+
+/// The letters a device name has right behind its number (`a` of `-K3a` and `-K3a?`), empty without.
+pub fn counter_letters_of(name: &str) -> &str {
+    let body = &name.trim_start_matches('-')[prefix_of(name).len()..];
+    let counted = body.trim_start_matches(char::is_alphabetic).trim_end_matches('?');
+    let number = counted.trim_end_matches(char::is_alphabetic);
+    if number.ends_with(|c: char| c.is_ascii_digit()) { &counted[number.len()..] } else { "" }
 }
 
 /// Whether a device or cable tag is still to be numbered: a `?` in its name (`-K1?`, `-W?`), not one that
@@ -645,6 +655,32 @@ impl Structures {
 }
 
 impl Project {
+    /// The identifying letters `letters` the device of the name `name` is counted with when it gets a new number: behind the
+    /// prefix of the name where the project keeps it (`DeviceTags::keep_prefix`).
+    pub fn letters_kept(&self, name: &str, letters: &str) -> String {
+        let keeps = self.device_tags.keep_prefix && letters_of(name).is_some();
+        format!("{}{letters}", if keeps { prefix_of(name) } else { "" })
+    }
+
+    /// The tag whose number `tag` has: without the letters behind it where the project keeps those (`-K1` of `-K1a`,
+    /// `DeviceTags::keep_letters`). One to be numbered later has no number and stays as it is.
+    pub fn numbered_tag<'t>(&self, tag: &'t str) -> &'t str {
+        let letters = tag.rfind('-').filter(|_| self.device_tags.keep_letters).map_or("", |at| counter_letters_of(&tag[at..]));
+        tag.strip_suffix(letters).unwrap_or(tag)
+    }
+
+    /// A tag as the pages show it: in the notation of the project, with the sign of its device group before the name
+    /// (`DeviceTags::signs`). The sign is left out only from a tag without a structure, which would run into the name.
+    pub fn printed_tag(&self, tag: &str) -> String {
+        let notation = &self.structures.notation;
+        let signed = |(structure, name): (&str, &str)| {
+            let sign = self.device_tags.sign_of(&letters_of(name)?)?;
+            (structure.is_empty() || !sign.is_empty()).then(|| format!("{}{sign}{}", notation.show(structure), notation.label(Aspect::Product, &name[1..])))
+        };
+        let at = tag.rfind('-').filter(|_| !self.device_tags.signs.is_empty());
+        at.and_then(|at| signed(tag.split_at(at))).unwrap_or_else(|| notation.show(tag))
+    }
+
     /// The designation that names a page: its aspects and page aspects without those that only describe it.
     pub fn page_designation(&self, page: &Page) -> String {
         if self.structures.describing.is_empty() {

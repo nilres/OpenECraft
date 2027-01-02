@@ -421,3 +421,55 @@ fn devices_placed_without_a_tag_get_theirs_from_the_run() {
     prj.pages[0].locked = true;
     assert!(plan_devices(&prj, &how).is_empty());
 }
+
+#[test]
+fn prefixes_and_counter_letters_of_device_names() {
+    use structure::{counter_letters_of, prefix_of};
+    assert_eq!(["-K12", "-1CR2", "-2.12F", "-2.1.12CR3", "-12", "-.F1", ""].map(prefix_of), ["", "1", "2.12", "2.1.12", "12", "", ""]);
+    assert_eq!(["-K3a", "-K3", "-1CR2ab", "-K3a?", "-K", "-2.12F", "-12", "-K3.A", ""].map(counter_letters_of), ["a", "", "ab", "a", "", "", "", "", ""]);
+}
+
+#[test]
+fn a_tag_with_a_prefix_keeps_it_when_the_project_keeps_prefixes() {
+    let all = DeviceNumbering::default();
+    let mut prj = row(&["-1CR7", "-2CR9", "-1CR8", "-CR5"]);
+    assert_eq!(plan_devices(&prj, &all), pairs(&[("-1CR7", "-CR1"), ("-2CR9", "-CR2"), ("-1CR8", "-CR3"), ("-CR5", "-CR4")]));
+    prj.device_tags.keep_prefix = true;
+    // Each prefix counts on its own.
+    assert_eq!(plan_devices(&prj, &all), pairs(&[("-1CR7", "-1CR1"), ("-2CR9", "-2CR1"), ("-1CR8", "-1CR2"), ("-CR5", "-CR1")]));
+    // A format that writes a number there itself replaces it, so a second run changes nothing.
+    let by_page = DeviceNumbering { format: "page & letter & n".into(), ..Default::default() };
+    renumber_devices(&mut prj, &by_page);
+    assert_eq!(tags(&prj), ["-1CR1", "-1CR2", "-1CR3", "-1CR4"]);
+    assert!(renumber_devices(&mut prj, &by_page).is_empty());
+}
+
+#[test]
+fn letters_behind_the_number_stay_when_the_project_keeps_them() {
+    let all = DeviceNumbering::default();
+    let mut prj = row(&["-K7a", "-K7b", "-K3", "-K9a"]);
+    assert_eq!(plan_devices(&prj, &all), pairs(&[("-K7a", "-K1"), ("-K7b", "-K2"), ("-K9a", "-K4")]));
+    prj.device_tags.keep_letters = true;
+    assert_eq!(plan_devices(&prj, &all), pairs(&[("-K7a", "-K1a"), ("-K7b", "-K1b"), ("-K3", "-K2"), ("-K9a", "-K3a")]));
+    // A number a device outside the run has is not given with letters behind it.
+    let one = DeviceNumbering { devices: BTreeSet::from(["-K9a".to_string()]), ..Default::default() };
+    prj.pages[0].symbols[2].set_tag("-K1");
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K9a", "-K2a")]));
+}
+
+#[test]
+fn a_run_counts_in_letters() {
+    let prj = row(&["-K7", "-K8", "-Q3"]);
+    let alpha = DeviceNumbering { format: "letter & page & \".\" & alpha(n)".into(), start: 0, ..Default::default() };
+    assert_eq!(plan_devices(&prj, &alpha), pairs(&[("-K7", "-K1.A"), ("-K8", "-K1.B"), ("-Q3", "-Q1.A")]));
+}
+
+#[test]
+fn a_kept_number_with_letters_behind_it_is_taken_for_its_whole_group() {
+    let mut prj = row(&["-Q1a", "-K7"]);
+    let one = DeviceNumbering { devices: BTreeSet::from(["-K7".to_string()]), group: true, ..Default::default() };
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K7", "-K1")]));
+    prj.device_tags.keep_letters = true;
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K7", "-K2")]));
+    assert_eq!(plan_devices(&prj, &DeviceNumbering { group: false, ..one }), pairs(&[("-K7", "-K1")]));
+}

@@ -27,7 +27,7 @@ fn place(prj: &mut Project, tag: &str) {
 }
 
 fn counter(reuse: Reuse) -> Counter {
-    Counter { group: DEVICE.into(), prefix: "-K".into(), suffix: String::new(), digits: 0, start: 1, step: 1, reuse, key: None }
+    Counter { group: DEVICE.into(), prefix: "-K".into(), suffix: String::new(), count: Count::default(), start: 1, step: 1, reuse, key: None }
 }
 
 #[test]
@@ -75,7 +75,7 @@ fn formats_are_read_with_their_widths_and_refused_with_a_reason() {
     assert_eq!(f.fill("Q", "135", "2", "B").head, "Q135.2B");
     assert_eq!(f.fill("Q", "3.a", "2", "B").head, "Q03.a.2B");
     let f = TagFormat::parse("page & column & letter & pad(n, 2) & \"x\"").unwrap();
-    assert_eq!(f.fill("K", "3", "4", ""), Filled { head: "34K".into(), counter: Some((2, "x".into())) });
+    assert_eq!(f.fill("K", "3", "4", ""), Filled { head: "34K".into(), counter: Some((Count::wide(2), "x".into())) });
     assert!(!TagFormat::parse(PLAIN).unwrap().by_place());
     for bad in ["page & \".\" & n", "letter & lettr", "letter & n & n", "letter & (page", "letter & \"-\" & n", "letter & \" \" & n", "letter & pad(n, 0)", "letter & pad(n, x)"] {
         assert!(TagFormat::parse(bad).is_err(), "{bad}");
@@ -452,4 +452,114 @@ fn rows_joined_by_a_rename_bring_their_counters_along() {
     let want = BTreeMap::from([("@=6-K{n}".to_string(), 8), ("@=6+9-Q{n}".to_string(), 2), ("-K{n}".to_string(), 4)]);
     assert_eq!(n.counters[DEVICE], want);
     assert_eq!(n.row_ids(), BTreeSet::from([6, 9]));
+}
+
+#[test]
+fn settings_with_a_format_that_breaks_a_rule_are_refused_with_the_reason() {
+    let mut s = DeviceTags { format: "letter & n & page".into(), ..DeviceTags::default() };
+    assert!(s.check().unwrap_err().contains("comes last"));
+    s.format = PLAIN.into();
+    s.letters.insert("Q".into(), "letter & \"[\" & n".into());
+    let why = s.check().unwrap_err();
+    assert!(why.contains('Q') && why.contains("bracket"), "{why}");
+    // A project that holds such a format already numbers by it as before.
+    let mut prj = project("9");
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & n & page".into(), ..DeviceTags::default() };
+    assert_eq!(prj.allocate_device_tag(Some((0, cell(&prj, 1, 1))), "", "K"), "-K19");
+}
+
+#[test]
+fn a_counter_in_letters_runs_over_from_z_to_aa() {
+    let mut prj = project("3");
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & alpha(n)".into(), start: 0, ..DeviceTags::default() };
+    let at = Some((0, cell(&prj, 1, 1)));
+    let given: Vec<String> = (0..28).map(|_| prj.allocate_device_tag(at, "", "K")).collect();
+    assert_eq!((given[0].as_str(), given[25].as_str(), given[26].as_str(), given[27].as_str()), ("-K3.A", "-K3.Z", "-K3.AA", "-K3.AB"));
+    // Without a counter kept, it goes on after the highest in use.
+    let mut prj = project("3");
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & alpha(n)".into(), ..DeviceTags::default() };
+    place(&mut prj, "-K3.Z");
+    assert_eq!(prj.allocate_device_tag(at, "", "K"), "-K3.AA");
+}
+
+#[test]
+fn a_counter_is_filled_with_the_character_of_the_format() {
+    let mut prj = project("3");
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & pad(n, 3, \"_\")".into(), ..DeviceTags::default() };
+    place(&mut prj, "-K__9");
+    assert_eq!(prj.allocate_device_tag(Some((0, cell(&prj, 1, 1))), "", "K"), "-K_10");
+}
+
+#[test]
+fn settings_without_what_tags_keep_and_their_signs_are_stored_as_before() {
+    let mut prj = project("9");
+    prj.device_tags = DeviceTags { by_format: true, ..DeviceTags::default() };
+    let file: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let stored = file["device_tags"].as_object().unwrap();
+    assert!(["keep_prefix", "keep_letters", "signs"].iter().all(|k| !stored.contains_key(*k)), "{stored:?}");
+    assert_eq!(Project::from_json(&file.to_string()).unwrap().device_tags, prj.device_tags);
+    prj.device_tags = DeviceTags { keep_prefix: true, keep_letters: true, signs: BTreeMap::from([("W".to_string(), String::new())]), ..prj.device_tags };
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().device_tags, prj.device_tags);
+}
+
+#[test]
+fn a_device_group_is_shown_with_its_sign_and_stored_with_the_usual_one() {
+    use crate::model::structure::Aspect;
+    let mut prj = project("9");
+    assert_eq!(prj.printed_tag("=A1-K1"), "=A1-K1");
+    prj.device_tags.signs = BTreeMap::from([("W".to_string(), String::new()), ("X".to_string(), "--".to_string())]);
+    assert!(prj.device_tags.check().is_ok());
+    let shown = |prj: &Project| ["-K1", "-W1", "=A1-W1", "=A1-x2", "-A1-X2", "-1X2", "", "-12"].map(|t| prj.printed_tag(t));
+    assert_eq!(shown(&prj), ["-K1", "W1", "=A1-W1", "=A1--x2", "-A1--X2", "--1X2", "", "-12"]);
+    // The notation of the project shows the rest of the tag.
+    prj.structures.notation.set(Aspect::Product, Some("~"), None);
+    assert_eq!(shown(&prj), ["~K1", "W1", "=A1~W1", "=A1--x2", "~A1--X2", "--1X2", "", "~12"]);
+    for (letter, sign) in [("1", "+"), ("", "*"), ("K", "="), ("K", "a"), ("K", "..."), ("K", " "), ("K", ":")] {
+        let s = DeviceTags { signs: BTreeMap::from([(letter.to_string(), sign.to_string())]), ..DeviceTags::default() };
+        assert!(s.check().is_err(), "{letter} {sign}");
+    }
+}
+
+#[test]
+fn a_name_without_letters_has_no_prefix_to_keep() {
+    let mut prj = project("9");
+    prj.device_tags.keep_prefix = true;
+    assert_eq!(["-12", "-2.12", "-1K3", "-K3", ""].map(|name| prj.letters_kept(name, "K")), ["K", "K", "1K", "K", "K"]);
+    prj.device_tags.keep_prefix = false;
+    assert_eq!(prj.letters_kept("-1K3", "K"), "K");
+}
+
+#[test]
+fn a_number_with_letters_behind_it_is_taken_where_the_project_keeps_them() {
+    let mut prj = project("9");
+    for tag in ["-K1a", "-K1b", "-K4a?"] {
+        place(&mut prj, tag);
+    }
+    assert_eq!(prj.next_tag("", "K"), "-K1");
+    prj.device_tags.keep_letters = true;
+    for reuse in [Reuse::Never, Reuse::FillGaps] {
+        prj.device_tags.reuse = reuse;
+        assert_eq!(prj.next_tag("", "K"), "-K2", "{reuse:?}");
+    }
+    assert_eq!(["=A1-K1a", "-K1", "-K1a?", "-K3.A", "=A1b"].map(|t| prj.numbered_tag(t)), ["=A1-K1", "-K1", "-K1a?", "-K3.A", "=A1b"]);
+    // A format that writes letters behind the number itself reads them as its own.
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & n & row".into(), keep_letters: true, ..DeviceTags::default() };
+    place(&mut prj, "-Q1A");
+    assert_eq!(prj.allocate_device_tag(Some((0, cell(&prj, 1, 1))), "", "Q"), "-Q2A");
+}
+
+#[test]
+fn a_counter_in_letters_gives_no_tag_twice_however_far_it_counts() {
+    for start in [18278, u32::MAX] {
+        let mut prj = project("3");
+        prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & alpha(n)".into(), start, step: u32::MAX, reuse: Reuse::FillGaps, ..DeviceTags::default() };
+        let at = Some((0, cell(&prj, 1, 1)));
+        let tags: Vec<String> = (0..4).map(|_| {
+            let tag = prj.allocate_device_tag(at, "", "K");
+            place(&mut prj, &tag);
+            prj.numbering.given.clear();
+            tag
+        }).collect();
+        assert_eq!(tags.iter().collect::<BTreeSet<_>>().len(), 4, "{start}: {tags:?}");
+    }
 }

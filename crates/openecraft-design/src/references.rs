@@ -473,7 +473,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
 /// coupling, for a coupling on one side only and for a pin the counterpart does not have. Without `named` a place has no tag.
 fn mating_pins(prj: &Project, idx: &Index, page_i: usize, symbol: &SymbolInst, kind: PinKind, named: bool) -> Vec<Reference> {
     let Some(other) = crate::model::plugs::mating_plug(prj, &symbol.tag) else { return Vec::new() };
-    let tag = prj.structures.notation.show(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &other));
+    let tag = prj.printed_tag(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &other));
     let mut cache = idx.plug_pins.0.lock().unwrap_or_else(|e| e.into_inner());
     let Some(pins) = cache.entry(other.clone()).or_insert_with(|| placed_pins(prj, idx, &other)).get(&symbol.label) else {
         let defined = crate::model::plugs::definition(prj, &other).is_some_and(|d| d.pins.contains_key(&symbol.label));
@@ -559,7 +559,7 @@ pub fn fluid(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<(Strin
     let forward = prj.fluid.links.get(tag).into_iter().flatten().map(|t| t.as_str());
     let reverse = prj.fluid.links.iter().filter(|(_, tags)| tags.iter().any(|t| t == tag)).map(|(t, _)| t.as_str());
     forward.chain(reverse).map(|other| {
-        let rel = prj.structures.notation.show(&crate::structure::relative(&prj.pages[page_i], other));
+        let rel = prj.printed_tag(&crate::structure::relative(&prj.pages[page_i], other));
         match idx.devices.get(other).and_then(|d| d.mains.first()) {
             Some(m) => (format!("{rel} {}", m.reference_from(prj, page_i)), Some(m.page)),
             None => (format!("{rel} ?"), None),
@@ -629,8 +629,8 @@ fn interruption_text(prj: &Project, idx: &Index, (page_i, symbol): (usize, &Symb
             "row" => crate::frame::row_at(prj, loc.page, loc.pos).unwrap_or_default(),
             "medium" => letter.to_string(),
             "label" => prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id).map(|s| s.label.clone()).unwrap_or_default(),
-            "device" => device().map(|tag| prj.structures.notation.show(&tag)).unwrap_or_default(),
-            "device.short" => device().map(|tag| prj.structures.notation.show(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag))).unwrap_or_default(),
+            "device" => device().map(|tag| prj.printed_tag(&tag)).unwrap_or_default(),
+            "device.short" => device().map(|tag| prj.printed_tag(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag))).unwrap_or_default(),
             "pin" => landed().map(|pin| pin_text(prj, pin)).unwrap_or_default(),
             _ => return None,
         })

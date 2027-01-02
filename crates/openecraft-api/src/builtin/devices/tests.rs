@@ -1950,3 +1950,19 @@ fn project_parts_take_the_chosen_fields_of_a_database_in_one_step() {
     assert!(run(&mut s, "sync_project_parts", json!({ "database": database, "parts": "NOPE.1" })).unwrap_err().contains("NOPE.1"));
     assert!(run(&mut s, "sync_project_parts", json!({ "database": [1] })).is_err());
 }
+
+/// What tags keep and the signs of the device groups (F25.7): one step, refused as a whole with a format that breaks a rule.
+#[test]
+fn the_rules_of_device_tags_are_set_in_one_step() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    refused(&p, &prj, "device_tags", json!({ "format": "letter & n & page", "keep_prefix": true }));
+    refused(&p, &prj, "device_tags", json!({ "signs": { "W": "=" } }));
+    refused(&p, &prj, "renumber_devices", json!({ "format": "letter & \"(\" & n" }));
+    let prj = step(&p, &prj, "device_tags", json!({ "keep_prefix": true, "keep_letters": true, "signs": { "W": "", "X": "*" } }), true, &[]);
+    assert!(prj.device_tags.keep_prefix && prj.device_tags.keep_letters);
+    assert_eq!((prj.printed_tag("-W1").as_str(), prj.printed_tag("-X1").as_str()), ("W1", "*X1"));
+    let prj = step(&p, &prj, "device_tags", json!({ "keep_prefix": false, "keep_letters": false, "signs": {} }), true, &[]);
+    assert!(prj.device_tags.is_default());
+}

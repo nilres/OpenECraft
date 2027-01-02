@@ -172,6 +172,7 @@ Control	Styring
 Control voltage	Styrespænding
 Controller	Controller
 Cooling	Køling
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopier beholder det også. Et format, der selv skriver et nummer før bogstaverne, erstatter det.
 Copper	Kobber
 Copper bars	Kobberskinner
 Copy	Kopiér
@@ -375,6 +376,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-system
 Identifier	Id
 Identifying letter	Kendebogstav
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Hvis formatet slutter med en tæller i cifre. -K1a og -K1b bliver sammen.
 Illuminance of the ceiling	Loftets belysningsstyrke
 Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
@@ -418,6 +420,8 @@ Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
+Keep the letters behind the number (-K3a)	Behold bogstaverne efter nummeret (-K3a)
+Keep the number before the identifying letters (-1CR2)	Behold nummeret før kendingsbogstaverne (-1CR2)
 Keep the tags	Behold betegnelserne
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
@@ -956,6 +960,7 @@ Show the logos of the catalogs	Vis katalogernes logoer
 Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
 Show the row after the column	Vis rækken efter kolonnen
 Side	Side
+Sign before the name, per identifying letter	Tegn før navnet, pr. kendingsbogstav
 Sign in	Log på
 Sign in with Cloudflare Access	Log ind med Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Login med Cloudflare Access i webbrowseren…

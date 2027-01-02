@@ -1,4 +1,5 @@
 # English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' ei voi olla merkki tunnukselle {}: enintään kaksi merkkiä, ei kirjaimia, numeroita, välilyöntejä eikä rakenteen merkkejä
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
@@ -62,6 +63,7 @@ A contact or another auxiliary function of this device is drawn, but nothing tha
 A corner of the device box lies too far from the page	Laitelaatikon kulma on liian kaukana sivusta
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
 A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Kirjaimin laskeva laskuri tulee tunnuskirjainten jälkeen, ja sen ja muiden kirjainten välissä on erotin
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Päivänvalokerroin on 0–100 %; 0 ottaa käyttötarkoituksen arvon
 A device box has at most {} corners	Laitelaatikossa voi olla enintään {} kulmaa
 A device box is not exchanged for another symbol, nor a symbol for a device box	Laitelaatikkoa ei voi vaihtaa toiseen symboliin eikä symbolia laitelaatikkoon
@@ -3493,7 +3495,9 @@ The core table of a cable does not fit the cable or the schematic: data for a co
 The cores of {} do not part at a device at this end	Kohteen {} johtimet eivät jakaudu laitteella tässä päässä
 The corner radius is at most half the short side: {} mm	Kulman säde on enintään puolet lyhyestä sivusta: {} mm
 The corners of the plot boundary must be numbers	Tontin rajan kulmien on oltava lukuja
+The counter cannot be filled with '{}'	Laskuria ei voi täyttää merkillä '{}'
 The counter has at most 9 digits	Laskurissa on enintään 9 numeroa
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Laskuri n tulee viimeisenä tai sitä seuraa erotin: heti sen perässä olevat numerot luettaisiin osaksi numeroa
 The counter n stands alone in the format or as pad(n, width)	Laskuri n esiintyy muotoilussa yksin tai muodossa pad(n, width)
 The cover sheet {} has its own layout already	Kansilehdellä {} on jo oma asettelunsa
 The data of cables and wires contradicts itself: a cable without a tag or length, defined twice or unknown, a core that the cable does not have or that several connections use, or wire numbers that differ within a connection or repeat over several potentials. Fix: correct the cable or core at the wire named, enter the length of the cable, or number the connections again.	Kaapelien ja johtojen tiedot ovat ristiriitaisia: kaapeli ilman tunnusta tai pituutta, kahdesti määritetty tai tuntematon kaapeli, johdin jota kaapelissa ei ole tai jota usea kytkentä käyttää, tai johdonnumerot, jotka eroavat saman kytkennän sisällä tai toistuvat eri potentiaaleilla. Korjaus: korjaa kaapeli tai johdin mainitulle johdolle, syötä kaapelin pituus tai numeroi kytkennät uudelleen.
@@ -3581,6 +3585,7 @@ The form of internal separation set for the enclosure asks for busbars, function
 The form of the report {} comes from standard {}, further down the list than {}	Raportin {} lomake tulee standardista {}, listassa alempana kuin {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Raportin {} lomake tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The format ended with an error	Muotoilu päättyi virheeseen
+The format has a bracket without its counterpart	Muodossa on sulku ilman paria
 The format is empty	Muoto on tyhjä
 The format may hold {} once only	Muotoilu saa sisältää arvon {} vain kerran
 The format must not contain '{}'	Muotoilu ei saa sisältää merkkiä '{}'

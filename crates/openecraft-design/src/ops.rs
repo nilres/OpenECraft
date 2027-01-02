@@ -416,7 +416,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     let give = |prj: &mut Project, letter: &str| match mode {
         Insertion::Later => {
             let mut taken = prj.tags_in_use().map(String::from).collect();
-            open_tag(&format!("{structure}-{letter}"), letter, &BTreeSet::new(), &mut taken)
+            open_tag(prj, &format!("{structure}-{letter}"), letter, &BTreeSet::new(), &mut taken)
         }
         Insertion::Number | Insertion::Empty => prj.allocate_device_tag(Some((page, pos)), &structure, letter),
     };
@@ -1664,7 +1664,7 @@ fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<S
     let dt = crate::structure::Dt::parse(tag);
     let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
     let by_prefix = prj.device_tags.paste_prefix.then(|| prj.allocate_prefix_reserved(&dt.structure(), &dt.name, reserved)).flatten();
-    let n = by_prefix.unwrap_or_else(|| prj.allocate_tag_reserved(&dt.structure(), &letter, reserved));
+    let n = by_prefix.unwrap_or_else(|| prj.allocate_tag_reserved(&dt.structure(), &prj.letters_kept(&dt.name, &letter), reserved));
     reserved.insert(n.clone());
     n
 }
@@ -1700,9 +1700,9 @@ pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: imp
 }
 
 /// The first free tag to be numbered later of the structure and letters of `tag`, reserved.
-fn open_tag(tag: &str, letter: &str, taken: &BTreeSet<String>, reserved: &mut BTreeSet<String>) -> String {
+fn open_tag(prj: &Project, tag: &str, letter: &str, taken: &BTreeSet<String>, reserved: &mut BTreeSet<String>) -> String {
     let dt = crate::structure::Dt::parse(tag);
-    let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
+    let letter = prj.letters_kept(&dt.name, &crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string()));
     let n = (1u64..).map(|n| crate::structure::Dt { name: format!("-{letter}{n}?"), ..dt.clone() }.tag()).find(|t| !taken.contains(t) && !reserved.contains(t)).unwrap_or_default();
     reserved.insert(n.clone());
     n
@@ -1951,7 +1951,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else if tags == PasteTags::Later {
-                        let n = open_tag(&s.tag, def.letter, &existing, &mut reserved);
+                        let n = open_tag(prj, &s.tag, def.letter, &existing, &mut reserved);
                         given.insert(n.clone());
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
@@ -1969,7 +1969,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                 Func::Plug(kind) if !moved => {
                     // A plug is one device: a plug the target has already gets a new tag.
                     if own_tag(&s.tag, &placed, &given) && (tags == PasteTags::Later || !joins.contains(&s.tag)) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
-                        let n = if tags == PasteTags::Later { open_tag(&s.tag, def.letter, &existing, &mut reserved) } else { new_tag(prj, &s.tag, def.letter, &mut reserved) };
+                        let n = if tags == PasteTags::Later { open_tag(prj, &s.tag, def.letter, &existing, &mut reserved) } else { new_tag(prj, &s.tag, def.letter, &mut reserved) };
                         given.insert(n.clone());
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
@@ -2245,7 +2245,7 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     for (from, dt, letter) in moves {
         let mut to = dt.tag();
         if crate::structure::device_tags(prj).contains(&to) {
-            to = prj.allocate_tag(&dt.structure(), &letter);
+            to = prj.allocate_tag(&dt.structure(), &prj.letters_kept(&dt.name, &letter));
         }
         rename_device(prj, &from, &to);
     }

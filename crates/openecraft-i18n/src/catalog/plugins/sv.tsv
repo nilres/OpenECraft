@@ -9,6 +9,8 @@ A connection needs two different connection points	En förbindelse behöver två
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ett villkor säger hur två objekt i ett skåp ligger i förhållande till varandra. Objekt kan flyttas bort: inget följer med av sig självt. Åtgärd: flytta tillbaka objekten, ändra villkorets värde eller ta bort det.
 A copper bar needs at least one segment	En kopparskena behöver minst ett avsnitt
 A device cannot join itself	En apparat kan inte slås ihop med sig själv
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	En enhet som numreras om behåller bokstäverna efter sitt nummer (-K3a), om formatet slutar med en räknare i siffror; enheter som bara skiljer sig i dem hålls ihop (avstängt som standard)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	En enhet som numreras om eller kopieras behåller numret före sina identifieringsbokstäver (-1CR2), om inte formatet skriver ett där (avstängt som standard)
 A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver den inbyggda typ den bygger på: {}
@@ -1888,6 +1890,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenten i ordning: objekt med en nyckel key (ett segment points jämförs med objektets anslutningspunkter), ett namn name som visas (standard: det medföljande segmentets med nyckeln) och steget step för nya nummer (standard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel av dagsljuset som smutsen lämnar på fönstrens glas, över 0 upp till 1 (standard 0,9)
 The share of the wire's length must be from 0 to 1	Andelen av ledningens längd måste vara mellan 0 och 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Tecknet som sidorna visar före namnen i en enhetsgrupp i stället för -: ett objekt med identifieringsbokstäver och tecken (tomt: inget), som ersätter det tidigare. Tecknet utelämnas bara där en beteckning inte visar någon struktur; projektet behåller -
 The standard of the project whose items are sent, to its own master library; default: general	Den standard i projektet vars objekt skickas, till dess eget huvudbibliotek; standard: general
 The standard to copy it from (default: the one it resolves from)	Standarden att kopiera från (standard: den den löses från)
 The standard to copy it into	Standarden att kopiera till
@@ -2155,6 +2158,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolens egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på sidan, eller auto (standard)
 letter = format, one per line, e.g. Q = letter & page & column	bokstav = format, ett per rad, t.ex. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	bokstav = tecken, ett per rad, t.ex. W = för inget; sidorna visar det i stället för -
 limit must be at least 1 and offset at least 0	limit måste vara minst 1 och offset minst 0
 main (default), supplementary or functional	main (standard), supplementary eller functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimala tum) eller fraction (tum med bråk ned till 1/16)
