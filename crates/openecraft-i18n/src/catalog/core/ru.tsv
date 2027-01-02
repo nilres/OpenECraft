@@ -2,6 +2,7 @@
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
+- - closes a loop, not to scale	- - замыкает петлю, не в масштабе
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Документ PDF/A не допускает ни пароля, ни вывода только для чтения
 A blind is lowered by 0 to 1 of its window	Жалюзи опущены на долю от 0 до 1 высоты окна
 A checkpoint needs a name	Контрольной точке нужно имя
 A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	Корпус не может быть с
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Ширина эвакуационного пути от {} до {} mm; более широкий путь — это открытая зона или несколько путей
+An export profile cannot keep a password: everyone who opens the project could read it	Профиль экспорта не может хранить пароль: его мог бы прочитать каждый, кто откроет проект
 An observer has to stand in the floor plan of {}	Наблюдатель должен стоять в плане {}
 An option cannot hide all pages	Опция не может скрыть все листы
 An outline has 3 to {} corners, not {}	У контура от 3 до {} углов, а не {}
@@ -1348,6 +1351,7 @@ NO contact, on-delay KT (GOST)	Замыкающий контакт с задер
 NO contact, on-delay TLR (JIS)	Замыкающий контакт с задержкой срабатывания TLR (JIS)
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Имя каждого файла с заполнителями основных надписей, / между папками, напр. {page.function}/{page.name} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы)
 Name written as creator and editor	Имя, записываемое как автор и редактор
 Names building level {}, which the files do not have	Ссылается на этаж {}, которого нет в файлах
 Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
@@ -1620,6 +1624,7 @@ Page {}: its enclosure no longer exists	Лист {}: его корпус бол�
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
 Page {}: pages of the panel layout and of buildings stay in their project	Лист {}: листы компоновки шкафа и зданий остаются в своём проекте
 Page {}: unknown symbol {}	Страница {}: неизвестный символ {}
+Pages as PDF documents (ZIP)	Страницы как документы PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Листы подпроекта {} нельзя вынести повторно
 Panel 1	Шкаф 1
 Panel 2	Шкаф 2
@@ -1642,7 +1647,6 @@ Part accessories	Принадлежности изделий
 Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
-Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
@@ -1654,6 +1658,7 @@ Passing NO contact, both directions	Кратковременно замыкаю�
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
 Passive components	Пассивные компоненты
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, который программа чтения запрашивает перед открытием PDF, из букв, цифр и знаков английской клавиатуры; файл шифруется AES-256 (не с pdfa)
 Performance level (PL)	Уровень эффективности защиты (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазный проводник (L)
@@ -2331,6 +2336,7 @@ The DXF file is incomplete: its end is missing	Файл DXF неполный: о
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) используется более одного раза
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF можно читать, печатать и копировать, но не изменять и не комментировать; программы чтения соблюдают это правило, это не замок (не с pdfa)
 The PDF has no pages that can be read	В PDF нет листов, которые можно прочитать
 The PLC has no input or output {}	У ПЛК нет входа или выхода {}
 The SolidCraft design has no bodies	В проекте SolidCraft нет тел
@@ -2462,6 +2468,7 @@ The pages were changed after the submission; submit the revision again	Лист�
 The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF содержит до 127 букв, цифр и знаков английской клавиатуры
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схеме экран показан на других концах, чем указано для кабеля; список соединений следует схеме. Решение: разместите символ экрана кабеля на каждом конце, где экран подключён, или измените концы экрана кабеля.
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
@@ -2682,6 +2689,7 @@ Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
@@ -2789,6 +2797,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	В середине ряда, отдельностоящий
 Within a suite, wall mounted	В середине ряда, настенный
 Within a suite, wall mounted, roof covered	В середине ряда, настенный, крыша закрыта
+Without a node: {}	Без узла: {}
 Word document	Документ Word
 Working line	Рабочая линия
 Workshop, fine work	Мастерская, тонкая работа

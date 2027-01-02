@@ -2,6 +2,7 @@
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
+- - closes a loop, not to scale	- - 闭合回路，不按比例
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
 10 · Pump room	10 · 泵房
@@ -23,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文档既不允许密码也不允许只读输出
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
 A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
@@ -123,6 +125,7 @@ An enclosure cannot be its own template	机柜不能作为自己的模板
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
+An export profile cannot keep a password: everyone who opens the project could read it	导出配置文件不能保存密码：任何打开项目的人都可以读到它
 An observer has to stand in the floor plan of {}	观察者必须位于 {} 的平面图内
 An option cannot hide all pages	选项不能隐藏所有页
 An outline has 3 to {} corners, not {}	轮廓有 3 到 {} 个角，而不是 {} 个
@@ -1272,6 +1275,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	每个文件的名称，使用标题栏的占位符，文件夹之间用 /，例如 {page.function}/{page.name} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名）
 Name written as creator and editor	作为创建者和编辑者写入的名称
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
@@ -1531,6 +1535,7 @@ Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}
+Pages as PDF documents (ZIP)	页面作为 PDF 文档 (ZIP)
 Pages of subproject {} cannot be taken out again	子项目 {} 的页不能再次移出
 Panel 1	机柜 1
 Panel 2	机柜 2
@@ -1552,7 +1557,6 @@ Part accessories	部件附件
 Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
-Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
@@ -1563,6 +1567,7 @@ Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
 Passing NO contact, on release	瞬时常开触点，释放时
 Passive components	无源元件
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	打开 PDF 前阅读器要求输入的密码，由英文键盘上的字母、数字和符号组成；文件使用 AES-256 加密（不能与 pdfa 同时使用）
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
 Phase (L)	相线 (L)
@@ -2227,6 +2232,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
 The DXF file is incomplete: its end is missing	DXF 文件不完整: 缺少结尾
 The ID {} ({}) is used more than once	ID {}（{}）被多次使用
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF 可以阅读、打印和复制，但不能更改或添加注释；这是阅读器遵循的规则，不是锁（不能与 pdfa 同时使用）
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -2340,6 +2346,7 @@ The pages were changed after the submission; submit the revision again	提交后
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF 的密码最多包含 127 个英文键盘上的字母、数字和符号
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	图纸中屏蔽的连接端与电缆的设置不同; 连接列表以图纸为准。解决方法: 在屏蔽连接的每一端放置电缆屏蔽符号, 或更改电缆屏蔽的端部设置。
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
@@ -2549,6 +2556,7 @@ Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
+Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
@@ -2654,6 +2662,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	柜列中间，落地式
 Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
+Without a node: {}	无节点：{}
 Word document	Word 文档
 Working line	工作管路
 Workshop, fine work	车间，精细工作

@@ -1459,7 +1459,8 @@ fn areas_of_a_part_are_pasted_into_many_as_one_step() {
     let args = |parts: Value, areas: Value| json!({ "from": "T.A", "parts": parts, "areas": areas });
     let done = step(&p, &prj, "paste_part_data", args(json!(["T.B", "T.C"]), json!(["technical", "mounting"])), true, &[]);
     for number in ["T.B", "T.C"] {
-        let part = done.parts.iter().find(|p| p.number == number).unwrap();
+        // T.C takes what it has from T.B.
+        let part = openecraft_core::parts::project_part(&done, number).unwrap();
         assert_eq!((part.voltage.as_str(), part.power.as_str(), part.width, part.price, part.order_number.as_str()), ("400 V", "", 45.0, 0.0, "2"), "{number}");
     }
     assert!(refused(&p, &prj, "paste_part_data", args(json!(["T.B"]), json!(["wishes"]))).contains("purchasing"), "names the areas there are");
