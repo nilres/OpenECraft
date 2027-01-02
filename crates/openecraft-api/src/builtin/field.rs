@@ -453,6 +453,7 @@ fn plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "nodes": c.nodes.iter().map(|&n| f.node_name(n)).collect::<Vec<_>>(),
                     "segments": c.segments.iter().map(|&s| f.segment_name(s)).collect::<Vec<_>>(),
                     "network_m": r1(c.network),
+                    "extra_m": c.extra.map(|m| (f64::from(m) * 100.0).round() / 100.0),
                     "length_m": r1(c.length),
                     "cut_m": c.cut,
                     "diameter_mm": r1(c.diameter),
