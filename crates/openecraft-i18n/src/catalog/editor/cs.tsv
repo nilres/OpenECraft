@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Sečte ceny podle měny v řádku součtu pod posledním řádkem sestavy
 Adds user defined properties, function definitions and schemes of a property library file	Přidá uživatelské vlastnosti, definice funkcí a schémata ze souboru knihovny vlastností
 Affected pages ({})	Dotčené stránky ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Po prvním symbolu přístroje umístí každé kliknutí jeho další funkci (kontakty, další póly); Esc to ukončí
 After the page (page 20: 2001)	Podle stránky (stránka 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenti nastavení se starým tokenem ztratí přístup
@@ -472,6 +473,7 @@ Calling {}…	Volání {}…
 Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výběr
 Cannot be recovered	Nelze obnovit
 Cards without station: {}	Karty bez stanice: {}
+Carries this function text over to all other functions of the device	Přenese tento text funkce na všechny ostatní funkce přístroje
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
 Centre on horizontal axis	Zarovnat středy na vodorovnou osu
@@ -602,6 +604,7 @@ Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
 Click to place the markup text	Kliknutím umístíte text značky
 Click to place the text from the field below	Kliknutím umístíte text z pole níže
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknutím umístíte {} z {}, potom ještě {} · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko pro ukončení
 Click to put new rooms on this level; drop rooms onto it to move them here	Klepnutím budou nové místnosti vznikat v tomto podlaží; pusťte sem místnosti a přesunete je do tohoto podlaží
 Click to show	Kliknutím zobrazit
 Click to show the building in the site plan; right-click for new levels	Kliknutím zobrazíte budovu v situačním plánu; pravým tlačítkem nová podlaží
@@ -1085,6 +1088,7 @@ Duct fill	Zaplnění kanálu
 Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Např. jeden pro motor a jeden pro jeho brzdu; jinak jeden kabel na dvojici přístrojů
+Each click into the page places the next one; Esc ends it	Každé kliknutí do stránky umístí další; Esc to ukončí
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
@@ -1335,6 +1339,8 @@ Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
 Function texts	Texty funkcí
+Function texts of the device…	Texty funkcí přístroje…
+Function texts of {}	Texty funkcí: {}
 Function {}	Funkce {}
 Functions of the parts	Funkce artiklů
 Functions of the project data not placed yet	Funkce dat projektu, které ještě nejsou umístěny
@@ -1714,6 +1720,7 @@ Left out when it is empty in every row	Vynechán, je-li prázdný v každém ř�
 Legend plates (door devices)	Popisné štítky (přístroje ve dveřích)
 Length from the node to the device	Délka od uzlu k přístroji
 Length inside an enclosure	Délka uvnitř skříně
+Length known	Délka známá
 Length of a shield pigtail where there is no shield clamp	Délka pigtailu stínění tam, kde není svorka stínění
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
@@ -1761,6 +1768,7 @@ List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
 Lists and turns only the pages of a working section; the page open is always listed	Zobrazuje a listuje jen stránky pracovní sekce; otevřená stránka je v seznamu vždy
 Lists only the pages of a working section	Zobrazuje jen stránky pracovní sekce
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Zobrazí texty všech funkcí vybraného přístroje na stránkách a přenese jeden na ostatní
 Live	Pod napětím
 Load WASM plugin…	Načíst plugin WASM…
 Load losses	Ztráty nakrátko
@@ -2477,6 +2485,7 @@ Paste and keep tags	Vložit a ponechat označení
 Paste pages adapted	Vložit stránky s úpravou
 Paste pages adapted…	Vložit stránky s úpravou…
 Paste rows	Vložit řádky
+Paste to number later	Vložit k pozdějšímu očíslování
 Patches of sunlight	Sluneční skvrny
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Trasa pro kabely, trubky nebo vodiče nad deskou: klikněte na rohy, poklikáním nebo Enter ukončíte
 Path function text	Text funkce cesty
@@ -2507,6 +2516,9 @@ Pitch X / Y	Rozteč X / Y
 Place a comment on the page	Umístit komentář na stránku
 Place again at all symbols using it	Znovu umístit u všech symbolů, které ho používají
 Place all	Umístit vše
+Place all functions of a device	Umístit všechny funkce přístroje
+Place all in sequence	Umístit všechny postupně
+Place all open functions in sequence	Umístit všechny volné funkce postupně
 Place an enclosure, device or machine location at this node	Umístit skříň, přístroj nebo umístění stroje do tohoto uzlu
 Place connection definition point	Umístit bod definice spojení
 Place connection points	Umístit připojovací body
@@ -2843,6 +2855,7 @@ Report designer	Návrhář výkazů
 Report name (page heading)	Název výkazu (nadpis stránky)
 Report with all harness wires	Výkaz se všemi vodiči kabelového svazku
 Representation	Zobrazení
+Representation type	Druh zobrazení
 Representation type {}	Typ zobrazení {}
 Representation {} added to macro {}	Reprezentace {} přidána do makra {}
 Representation {} of macro {} replaced	Reprezentace {} makra {} nahrazena
@@ -3401,7 +3414,6 @@ Symbols using it keep their placed properties	Symboly, které ho používají, s
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboly, makra, přístroje a neumístěné funkce: hledání, oblíbené, naposledy použité
 Synchronize	Synchronizovat
 Synchronize function texts	Synchronizovat texty funkcí
-Synchronize project parts from database	Synchronizovat artikly projektu z databáze
 T-connections	Spojení T
 Tab	Tabulátor
 Table import failed: {}	Import tabulky se nezdařil: {}
@@ -3551,6 +3563,7 @@ The folder holds several project folders: choose the folder of one of them.	Slo�
 The form comes from the standard {}: make a new scheme of it to change it	Formulář pochází z normy {}: pro změnu z něj vytvořte nové schéma
 The format changed while this dialog was open. Reopen it to edit the format.	Formát se změnil, když byl tento dialog otevřený. Otevřete ho znovu a upravte formát.
 The format is empty: add its first part.	Formát je prázdný: přidejte jeho první část.
+The function is on a released page and keeps its text	Funkce je na uvolněné stránce a ponechá si svůj text
 The glare rating of the luminaires at the seat where they glare most	Hodnocení oslnění od svítidel na místě, kde oslňují nejvíce
 The history could not be read: {}	Historii nelze načíst: {}
 The horizontal wire	Vodorovný vodič
@@ -3573,6 +3586,7 @@ The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
 The labeling scheme comes from the standard {}: copy it to change it	Schéma popisování pochází z normy {}: chcete-li je změnit, zkopírujte je
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Největší uzavřený obrys výkresu DXF nebo DWG se stane výřezem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
+The length entered stays: planning the routes does not write over it	Zadaná délka zůstává: plánování tras ji nepřepíše
 The level whose rooms the lighting view shows, or all levels beside each other	Podlaží, jehož místnosti zobrazení osvětlení ukazuje, nebo všechna podlaží vedle sebe
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The library in {} was read. It is shown once the open dialog is closed	Knihovna v {} byla načtena. Zobrazí se po zavření otevřeného dialogu
@@ -3638,7 +3652,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Artikl umístěného symbolu nelze přiřadit.
 The part picture is no longer in the symbol	Obrázek artiklu už není v symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
+The parts of {} have no open function to place	Artikly přístroje {} nemají žádnou volnou funkci k umístění
 The parts take the project symbols their functions name along, for projects that lack them	Artikly si berou symboly projektu, které jejich funkce uvádějí, pro projekty, které je nemají
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Vložené přístroje dostanou označení s otazníkem (-K1?); čísla jim přidělí číslování přístrojů
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Vložené funkce si ponechají označení přístrojů: připojí se k přístroji se stejným označením, místo aby vytvořily nový
 The plane C0 of its light distribution turns with it	Rovina C0 jeho rozložení svítivosti se otáčí s ním
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
@@ -3913,7 +3929,6 @@ Update scheme	Schéma aktualizace
 Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
 Updates are looked for at every start of this installation ({})	Aktualizace se hledají při každém spuštění této instalace ({})
-Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
 Upgrade	Převést
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.
@@ -3927,6 +3942,7 @@ Upper case	Velká písmena
 Upstream part	Předřazený artikl
 Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
+Use for all	Použít pro všechny
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
 Use main terminals	Používat hlavní svorky

@@ -1098,7 +1098,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
             optional("to_page", Kind::Str, tr_const!("Page the copies go to (default: the same page)")),
-            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)"), &ops::PasteTags::KEYS),
+            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| copy_items(p, a)),
     },
@@ -2133,7 +2133,7 @@ fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "tag": tag }))
 }
 
-fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let i = editable(prj, a.req("page"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());

@@ -594,6 +594,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
     ("unplaced", &["index", "letter_codes", "model", "ops", "parts", "plc", "plc_hw", "plugs", "symbols"]),
+    ("function_texts", &["frame", "functions", "model", "properties", "representation", "structure"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
     ("wirenum", &["frame", "model", "netlist"]),

@@ -211,6 +211,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	レポートの最終行の下の合計行に通貨ごとの価格の合計を表示します
 Adds user defined properties, function definitions and schemes of a property library file	プロパティライブラリファイルのユーザー定義プロパティ、機能定義、スキームを追加します
 Affected pages ({})	影響を受けるページ ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	デバイスの最初のシンボルの後は、クリックするたびに次の機能 (接点、ほかの極) を配置します。Esc で終了
 After the page (page 20: 2001)	ページに続ける (ページ 20: 2001)
 Agent	エージェント
 Agents set up with the old token lose access	古いトークンで設定したエージェントはアクセスできなくなります
@@ -461,6 +462,7 @@ Calling {}…	{} を呼び出し中…
 Cancel / select tool / clear selection	キャンセル / ツールの選択 / 選択の解除
 Cannot be recovered	復元できません
 Cards without station: {}	ステーションのないカード: {}
+Carries this function text over to all other functions of the device	この機能テキストをデバイスのほかのすべての機能に適用します
 Cell temperatures of the strings	ストリングのセル温度
 Centre	中央
 Centre on horizontal axis	中心を水平軸に合わせます
@@ -589,6 +591,7 @@ Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
 Click to place a comment	クリックしてコメントを配置します
 Click to place the markup text	クリックしてマークアップテキストを配置します
 Click to place the text from the field below	クリックして下のフィールドのテキストを配置します
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	クリックで {} ({}) を配置、残り {} 個 · {} 回転 · {} 反転 · Esc または右クリックで終了
 Click to put new rooms on this level; drop rooms onto it to move them here	クリックすると新しい部屋をこのフロアに作成します。部屋をここにドロップするとこのフロアに移動します
 Click to show	クリックして表示
 Click to show the building in the site plan; right-click for new levels	クリックで配置図に建物を表示、右クリックで新しい階
@@ -1059,6 +1062,7 @@ Duct fill	ダクト充填率
 Duct fill limit	ダクト充填率の上限
 Duplicate	複製
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例: モーター用に 1 本、そのブレーキ用に 1 本。それ以外は機器の組ごとに 1 本のケーブル
+Each click into the page places the next one; Esc ends it	ページをクリックするたびに次を配置します。Esc で終了
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
@@ -1302,6 +1306,8 @@ Fullest stretch	最大充填区間
 Function properties	機能のプロパティ
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	この列にある、独自の機能テキストを持たない機能の機能テキスト (デバイスリスト、端子図、プラグ図、PLC 図)
 Function texts	機能テキスト
+Function texts of the device…	デバイスの機能テキスト…
+Function texts of {}	{} の機能テキスト
 Function {}	機能 {}
 Functions of the parts	部品の機能
 Functions of the project data not placed yet	まだ配置されていないプロジェクトデータの機能
@@ -1672,6 +1678,7 @@ Left out when it is empty in every row	すべての行で空の場合は省略
 Legend plates (door devices)	銘板 (扉取付機器)
 Length from the node to the device	ノードからデバイスまでの長さ
 Length inside an enclosure	エンクロージャー内の長さ
+Length known	長さは既知
 Length of a shield pigtail where there is no shield clamp	シールドクランプがない場合のシールドピグテールの長さ
 Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
@@ -1715,6 +1722,7 @@ List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
 Lists and turns only the pages of a working section; the page open is always listed	作業セクションのページのみを一覧表示し、移動します。開いているページは常に表示されます
 Lists only the pages of a working section	作業セクションのページのみを一覧表示します
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	選択したデバイスのページ上のすべての機能の機能テキストを一覧表示し、1 つをほかの機能に適用します
 Live	通電中
 Load WASM plugin…	WASM プラグインを読み込む…
 Load losses	負荷損
@@ -2413,6 +2421,7 @@ Paste and keep tags	タグを維持して貼り付け
 Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
 Paste rows	行を貼り付け
+Paste to number later	貼り付けて後で番号付け
 Patches of sunlight	日だまり
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	板上のケーブル、チューブ、電線の経路: コーナーをクリックし、ダブルクリックまたは Enter で終了
 Path function text	パス機能テキスト
@@ -2442,6 +2451,9 @@ Pitch X / Y	ピッチ X / Y
 Place a comment on the page	ページにコメントを配置
 Place again at all symbols using it	使用しているすべてのシンボルに再配置
 Place all	すべて配置
+Place all functions of a device	デバイスのすべての機能を配置
+Place all in sequence	すべてを順番に配置
+Place all open functions in sequence	空いている機能をすべて順番に配置
 Place an enclosure, device or machine location at this node	このノードにエンクロージャー、デバイス、または機械の取付場所を配置
 Place connection definition point	接続定義ポイントを配置
 Place connection points	接続ポイントを配置
@@ -2763,6 +2775,7 @@ Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
+Representation type	表現タイプ
 Representation type {}	表現タイプ {}
 Representation {} added to macro {}	表現 {} をマクロ {} に追加しました
 Representation {} of macro {} replaced	マクロ {1} の表現 {0} を置き換えました
@@ -3305,7 +3318,6 @@ Symbols using it keep their placed properties	使用しているシンボルは�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	シンボル、マクロ、デバイス、未配置の機能: 検索、お気に入り、最近使用したもの
 Synchronize	同期
 Synchronize function texts	機能テキストを同期
-Synchronize project parts from database	データベースからプロジェクト部品を同期
 T-connections	T 接続
 Tab	タブ
 Table import failed: {}	表のインポートに失敗しました: {}
@@ -3450,6 +3462,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	フォームは規格 {} からのものです。変更するには、新しいスキームを作成してください
 The format changed while this dialog was open. Reopen it to edit the format.	このダイアログを開いている間に書式が変更されました。書式を編集するには開き直してください。
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
+The function is on a released page and keeps its text	機能はリリース済みのページにあり、テキストはそのまま残ります
 The glare rating of the luminaires at the seat where they glare most	照明器具が最もまぶしい席でのグレア評価
 The history could not be read: {}	履歴を読み込めませんでした: {}
 The horizontal wire	水平の配線
@@ -3472,6 +3485,7 @@ The key {} cannot be written in a format.	キー {} は書式に書けません�
 The labeling scheme comes from the standard {}: copy it to change it	ラベリングスキームは規格 {} からのものです。変更するにはコピーしてください
 The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF または DWG 図面の最大の閉じた輪郭が切り欠きになります
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
+The length entered stays: planning the routes does not write over it	入力した長さは保持されます: 経路の計画では上書きされません
 The level whose rooms the lighting view shows, or all levels beside each other	照明ビューが部屋を表示するレベル、または全レベルを並べて
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The library in {} was read. It is shown once the open dialog is closed	{} のライブラリを読み込みました。開いているダイアログを閉じると表示されます
@@ -3536,7 +3550,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	配置したシンボルの部品を割り当てられませんでした。
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
+The parts of {} have no open function to place	{} の部品には配置できる空き機能がありません
 The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	貼り付けたデバイスには「?」の付いたタグ (-K1?) が付きます。番号はデバイスの番号付けで付けます
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	貼り付けた機能はデバイスタグを維持します。新しいデバイスにはならず、同じタグのデバイスに加わります
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
@@ -3804,7 +3820,6 @@ Update scheme	更新スキーム
 Update {} changed macros	変更された {} 個のマクロを更新
 Updates	更新
 Updates are looked for at every start of this installation ({})	このインストールでは起動のたびに更新を確認します（{}）
-Updates the project parts with the current database data	プロジェクト部品をデータベースの最新データで更新します
 Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} をファイル形式 {} から {} に変換しますか? 元のファイルは {} として保持されます。
@@ -3817,6 +3832,7 @@ Upper case	大文字
 Upstream part	上位部品
 Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
+Use for all	すべてに使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
 Use main terminals	主端子を使用

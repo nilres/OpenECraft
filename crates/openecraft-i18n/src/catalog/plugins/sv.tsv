@@ -135,6 +135,7 @@ Bonding point	Anslutningspunkt för potentialutjämning
 Border around the text	Kantlinje runt texten
 Both classes are needed	Båda klasserna behövs
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Flyttar symboler, texter, bilder och former framför de andra av samma slag
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Samordnar funktionstexterna i en apparat: ger alla dess funktioner på sidorna en text, eller enskilda funktioner var sin. Översättningarna följer texten
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Byggnad (plats, t.ex. +B1); utan byggnad och tak: ett markmonterat fält på tomten
 Building (location, e.g. +B1); without it: all buildings	Byggnad (plats, t.ex. +B1); utan: alla byggnader
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anläggningens byggnader med nivåer, schakt, trappor och tak med solcellsfält, jordtag och åskskydd, rum på nivåerna och förbindelser mellan byggnader
@@ -354,7 +355,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
 Device {} already exists; with merge, {} joins it	Apparaten {} finns redan; med merge slås {} ihop med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparat {} numreras inte: den finns på en frisläppt sida eller hör inte till apparaterna som numreras
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Apparater som redan finns i projektet: new (standard; kopiorna är apparater med egna beteckningar) eller keep (de kopierade funktionerna hör till apparaten med samma beteckning)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparater som redan finns i projektet: new (standard; kopiorna är apparater med egna beteckningar), keep (de kopierade funktionerna hör till apparaten med samma beteckning) eller later (egna apparater med en beteckning som -K1? för renumber_devices med only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparater med artiklar som fasas ut eller har utgått, och deras byte till efterföljarna
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparater, ledningar, potentialer, kablar, plintrader, PLC, skåp, fluid, elektriska beräkningar, struktur och översättningar
 Diameter in mm	Diameter i mm
@@ -532,6 +533,7 @@ Give connections, pages or devices, not several of them	Ange förbindelser, sido
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either before or steps	Ange antingen before eller steps
 Give either ids or pages: a macro of several pages holds them whole	Ange antingen ids eller pages: ett makro med flera sidor innehåller dem hela
+Give either text or texts	Ange antingen text eller texts
 Give either view or definition	Ange antingen view eller definition
 Give items to add or to release	Ange objekt att lägga till eller släppa
 Give only one of {}	Ange endast en av {}
@@ -795,6 +797,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Listar fluidapparaterna med magnetspolar eller länkar och de elektriska apparater som är länkade till dem
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Listar fluidnätlistan: varje slangledning med dess ledningstyp (tryck, arbete, retur, styr …), medium, storlek och portarna med deras funktion
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Listar funktionsdefinitionerna med kategori, typ av funktionsmall, kodbokstav, standardsymbol och användning
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Listar en apparats funktioner på sidorna med deras funktionstexter: definition, representationstyp, beteckning, anslutningspunkter och position; inherited är vägfunktionstexten som visas utan egen text, released anger att en frisläppt sida behåller texten
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Listar slangarna och rören (förbindelser mellan fluidportar) med medium, nominell storlek, färg och längd
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listar skåplayoutens objekt i monteringsordning med plats, storlek, artikel och monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
@@ -1248,6 +1251,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerar ett riktat T-stycke där tre ledare möts: det anger den apparat som förbindelsens två ledare utgår från (källan) och ordningen på deras mål i stället för schemats ordning
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Placerar en riktad korsning där två ledare korsar varandra: den förbinder dem, och varje ände av dess linje kopplas först rakt fram och sedan till en arm tvärs över
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Placerar en symbol på en sida som en egen funktion; place_function ritar en befintlig en gång till. Utan beteckning används nästa lediga; hjälpkontakter får nästa lediga kontaktnummer för sin apparat
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Placerar i ett steg alla funktioner för en apparat som dess artiklar ännu har öppna, bredvid varandra, var och en med sina anslutningspunktsbeteckningar; plintar, kontaktstift och PLC-punkter stannar vid sin plintrad, kontakt eller sitt kort
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Placerar en kapsling (+CAB1), en apparat (-M1) eller en maskinplacering (+M1) vid en nod i kabelvägsnätet
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Placerar ett kapslingstillbehör (fläkt, filter, kabelförskruvning, belysning, handtag, PE-skena) på en yta
 Places of the group (0 = not limited)	Gruppens platser (0 = obegränsat)
@@ -1599,6 +1603,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Stationsnamn (tomt: otilldelat)
 Station name, e.g. PLC1	Stationsnamn, t.ex. PLC1
 Station {} exists already	Station {} finns redan
+Step downwards from one function to the next in mm (default 0)	Steg nedåt från en funktion till nästa i mm (standard 0)
+Step to the right from one function to the next in mm (default 24)	Steg åt höger från en funktion till nästa i mm (standard 24)
 Step {} of the batch ({}): {}	Steg {} i batchen ({}): {}
 Step {} of the batch names no command	Steg {} i batchen anger inget kommando
 Step {} of the batch: its args must be a JSON object	Steg {} i batchen: dess args måste vara ett JSON-objekt
@@ -1720,6 +1726,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Första sidnumret får inte vara negativt
 The first terminal of a block is on its top level instead of the bottom	Den första plinten i ett block sitter på den översta våningen i stället för den nedersta
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
+The function text of all functions of the device; those on released pages keep theirs	Funktionstexten för alla funktioner i apparaten; de på frisläppta sidor behåller sin
+The function texts are objects with id and text	Funktionstexterna är objekt med id och text
+The function texts of single functions: objects with id (list_function_texts) and text	Funktionstexterna för enskilda funktioner: objekt med id (list_function_texts) och text
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen som visas: dess path från ett tidigare svar (standard: de yttersta grupperna)
 The items of General are the project's own: edit them where they are	Objekten i General är projektets egna: redigera dem där de finns
 The items would leave the page	Objekten skulle hamna utanför sidan
@@ -1727,6 +1736,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
 The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Märkningsschemat {} är valt för exporten av märkningen: efter denna ändring skulle ingen standard i projektet ha det
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Längden är känd, t.ex. för en färdig kabel: planeringen av vägarna skriver inte över den
 The length must not be negative	Längden får inte vara negativ
 The lengths for one, two and three holding tabs must not fall	Längderna för en, två och tre hållflikar får inte minska
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
@@ -2018,6 +2028,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivna längden; free: det fria utrymmets längd där det ligger; face: ytans eller monteringsplåtens längd från kant till kant; neighbour: längden på närmaste skena, kanal eller samlingsskenesystem i samma riktning, med båda ändarna om det ligger bredvid
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivna längden; free: det fria utrymmets längd där det ligger; neighbour: längden på närmaste skena, kanal eller samlingsskenesystem i samma riktning, med båda ändarna om det ligger bredvid
+dx and dy are both 0: the functions would lie on each other	dx och dy är båda 0: funktionerna skulle ligga på varandra
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default för att ta tillbaka ändringen
 false takes the acceptance back (default true)	false tar tillbaka godkännandet (standard true)
 foundation, ring or rod	foundation, ring eller rod

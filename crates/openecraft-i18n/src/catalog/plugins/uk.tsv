@@ -135,6 +135,7 @@ Bonding point	Точка підключення вирівнювання пот�
 Border around the text	Обрамлення навколо тексту
 Both classes are needed	Потрібні обидва класи
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Переміщує символи, тексти, зображення та фігури на передній план відносно інших того ж виду
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Узгоджує тексти функцій пристрою: дає всім його функціям на сторінках один текст або окремим функціям по одному. Переклади йдуть за текстом
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Будівля (місце, напр. +B1); без будівлі й даху: наземне поле на ділянці
 Building (location, e.g. +B1); without it: all buildings	Будівля (місце, наприклад +B1); без неї: усі будівлі
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Будівлі установки з рівнями, шахтами, сходами й дахами з фотоелектричними полями, заземлювачами та блискавкозахистом, приміщеннями на рівнях і зв'язками між будівлями
@@ -353,7 +354,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Позначення пристроїв членів у порядку місць, розділені комами або пробілами
 Device {} already exists; with merge, {} joins it	Пристрій {} уже існує; з merge {} об'єднується з ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Пристрій {} не нумерується: він на затвердженій сторінці або не входить до пристроїв, що нумеруються
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Пристрої, які вже є в проєкті: new (типово; копії є пристроями з власними позначеннями) або keep (скопійовані функції приєднуються до пристрою з тим самим позначенням)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Пристрої, які вже є в проєкті: new (типово; копії є пристроями з власними позначеннями), keep (скопійовані функції приєднуються до пристрою з тим самим позначенням) або later (окремі пристрої з позначенням на зразок -K1? для renumber_devices з only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Пристрої з виробами, що знімаються або зняті з виробництва, і їх переведення на наступників
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Пристрої, проводи, потенціали, кабелі, клемні колодки, ПЛК, шафа, гідропневматика, електричні розрахунки, структура та переклади
 Diameter in mm	Діаметр у мм
@@ -531,6 +532,7 @@ Give connections, pages or devices, not several of them	Вкажіть з’єд
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
 Give either before or steps	Вкажіть або before, або steps
 Give either ids or pages: a macro of several pages holds them whole	Вкажіть або ids, або pages: макрос із кількох сторінок містить їх повністю
+Give either text or texts	Вкажіть або text, або texts
 Give either view or definition	Вкажіть або view, або definition
 Give items to add or to release	Укажіть елементи, які слід додати або звільнити
 Give only one of {}	Вкажіть лише одне з {}
@@ -794,6 +796,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Перелічує гідропневматичні пристрої з котушками або зв’язками та пов’язані з ними електричні пристрої
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Показує список гідропневматичних мереж: кожна лінія шланга з видом лінії (напірна, робоча, злив, керування …), середовищем, розміром і портами з їхньою функцією
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Перелічує визначення функцій із категорією, видом шаблону функцій, літерним кодом, символом за замовчуванням і використанням
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Виводить функції пристрою на сторінках з їхніми текстами: визначення, вид подання, позначення, точки підключення та положення; inherited — текст функції шляху, що показується без власного, released означає, що затверджена сторінка зберігає текст
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Перелічує шланги й трубопроводи (з’єднання між портами гідро-/пневмотехніки) із середовищем, номінальним розміром, кольором і довжиною
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Перелічує елементи компонування шафи в порядку монтажу з місцем, розміром, виробом і станом монтажу
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Перелічує схеми маркування для програм маркування (вбудовані та проєкту) і вибрану схему
@@ -1247,6 +1250,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставить спрямований Т-подібний вузол, де сходяться три проводи: він задає пристрій, від якого йдуть два проводи з'єднання (джерело), і порядок їхніх цілей замість порядку на схемі
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставить спрямоване перехрестя, де перехрещуються два проводи: воно з'єднує їх, і кожен кінець його лінії з'єднується спочатку прямо, потім з одним плечем упоперек
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Розміщує символ на сторінці як окрему функцію; place_function креслить наявну ще раз. Без позначення використовується наступне вільне; допоміжні контакти отримують наступні вільні номери контактів свого пристрою
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Розміщує за один крок усі функції пристрою, ще відкриті в його виробах, поруч одна з одною, кожну з її позначеннями точок підключення; клеми, контакти роз'ємів і точки ПЛК залишаються біля своєї колодки, роз'єму або плати
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Розміщує шафу (+CAB1), пристрій (-M1) або місце на машині (+M1) у вузлі мережі трас
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Розміщує аксесуар корпусу (вентилятор, фільтр, кабельний ввід, світильник, ручку, шину PE) на грані
 Places of the group (0 = not limited)	Місця групи (0 = без обмеження)
@@ -1598,6 +1602,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Назва станції (порожньо: без призначення)
 Station name, e.g. PLC1	Назва станції, напр. PLC1
 Station {} exists already	Станція {} вже існує
+Step downwards from one function to the next in mm (default 0)	Крок униз від однієї функції до наступної в мм (типово 0)
+Step to the right from one function to the next in mm (default 24)	Крок праворуч від однієї функції до наступної в мм (типово 24)
 Step {} of the batch ({}): {}	Крок {} пакета ({}): {}
 Step {} of the batch names no command	Крок {} пакета не називає команду
 Step {} of the batch: its args must be a JSON object	Крок {} пакета: його args мають бути об'єктом JSON
@@ -1719,6 +1725,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
 The first terminal of a block is on its top level instead of the bottom	Перша клема блока розташована на верхньому ярусі, а не на нижньому
 The format xlsx needs a path	Для формату xlsx потрібен шлях
+The function text of all functions of the device; those on released pages keep theirs	Текст усіх функцій пристрою; функції на затверджених сторінках зберігають свій
+The function texts are objects with id and text	Тексти функцій — це об'єкти з id і text
+The function texts of single functions: objects with id (list_function_texts) and text	Тексти окремих функцій: об'єкти з id (list_function_texts) і text
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
 The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є
 The items would leave the page	Елементи вийшли б за межі сторінки
@@ -1726,6 +1735,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
 The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схему маркування {} вибрано для експорту маркування: після цієї зміни її не матиме жоден стандарт проєкту
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Довжина відома, наприклад у готового кабелю: планування трас її не перезаписує
 The length must not be negative	Довжина не може бути від'ємною
 The lengths for one, two and three holding tabs must not fall	Довжини для однієї, двох і трьох утримувальних перемичок не повинні зменшуватися
 The library items of the project with their IDs and content hashes	Елементи бібліотеки проєкту з їхніми ID та хешами вмісту
@@ -2017,6 +2027,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; face: довжина поверхні або монтажної панелі від краю до краю; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+dx and dy are both 0: the functions would lie on each other	dx і dy обидва дорівнюють 0: функції лежали б одна на одній
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
 foundation, ring or rod	foundation, ring або rod

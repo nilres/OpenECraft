@@ -51,6 +51,7 @@ mod pane_windows_ui;
 mod project_windows_ui;
 mod files;
 mod find_ui;
+mod function_texts_ui;
 mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
@@ -209,6 +210,8 @@ pub struct App {
     rename_device: Option<(String, String)>,
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
+    /// The dialog with the function texts of a device.
+    function_texts: Option<function_texts_ui::Draft>,
     rename_cable: Option<cable_rename::Draft>,
     /// The Generate cables dialog.
     cable_gen: cablegen_ui::CableGen,
@@ -802,6 +805,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             new_device: None,
+            function_texts: None,
             rename_cable: None,
             cable_gen: Default::default(),
             cable_numbering: Default::default(),
@@ -1759,6 +1763,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.function_texts = None;
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1803,6 +1808,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.function_texts = None;
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
@@ -1816,6 +1822,7 @@ impl App {
         *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.copy_between.take_if(|c| c.uses(self.current));
+        self.parts_ui.forget_comparison();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
