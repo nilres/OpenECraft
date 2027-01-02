@@ -21,6 +21,7 @@ use openecraft_core::symlib::{Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
+use openecraft_core::model::macro_box::{MacroUpdateScheme, UPDATE_SCHEME};
 use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, shield_point, symbol_inputs, translation};
 use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
@@ -163,6 +164,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("macro", Kind::Str, MACRO_OR_NAME),
             optional("name", Kind::Str, NAME_OF_MACRO),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the update would change")),
         ],
         run: |c, a| if a.flag("dry_run") { update_macro(&mut c.project().clone(), a) } else { c.edit(|p| update_macro(p, a)) },
@@ -209,6 +211,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("all", Kind::Bool, tr_const!("Every macro box of the project")),
         ],
         run: |c, a| c.edit(|p| remove_macro_boxes(p, a)),
+    },
+    CtxSpec {
+        name: "list_macro_update_schemes",
+        help: tr_const!("Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(macro_update_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_macro_update_scheme",
+        help: tr_const!("Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("macros", Kind::List, tr_const!("Names of the macros, e.g. [\"Drive*\"] (empty: every macro)")),
+            optional("pages", Kind::List, tr_const!("Names of the pages, with their structure or without (empty: every page)")),
+            optional("new_version", Kind::Bool, tr_const!("Only macros that state another version than the box")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_macro_update_scheme(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -2499,6 +2519,35 @@ fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": removed, "locked": locked }))
 }
 
+fn macro_update_schemes(prj: &Project) -> Value {
+    let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
+        // Whether the versions differ is known only with the library of the update.
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, &prj.pages[*page], b)).count();
+        let standard = prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard);
+        json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "unmatched": macro_boxes::schemes::unmatched(prj, s), "standard": standard })
+    });
+    json!({ "schemes": schemes.collect::<Vec<_>>() })
+}
+
+fn set_macro_update_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        macro_boxes::schemes::remove_scheme(prj, name)?;
+        return Ok(macro_update_schemes(prj));
+    }
+    let mut scheme = prj.library_macro_update_scheme(name).cloned().unwrap_or_else(|| MacroUpdateScheme { name: name.into(), ..Default::default() });
+    for (key, list) in [("macros", &mut scheme.macros), ("pages", &mut scheme.pages)] {
+        if let Some(given) = a.value(key).filter(|v| !v.is_null()) {
+            *list = serde_json::from_value(given.clone()).map_err(|_| tr_fmt!("{} needs a list of names", key))?;
+        }
+    }
+    if a.value("new_version").is_some_and(|v| !v.is_null()) {
+        scheme.new_version = a.flag("new_version");
+    }
+    macro_boxes::schemes::set_scheme(prj, scheme)?;
+    Ok(macro_update_schemes(prj))
+}
+
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (m, lib) = macro_asked(prj, a)?;
     let whole = macros::as_kept(&m);
@@ -2511,9 +2560,14 @@ fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     };
     let differences = had.map(|had| macro_diff(&had, &whole)).unwrap_or_default();
     let name = m.name;
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = macro_boxes::Choice { name: Some(&name), scheme: scheme.as_ref() };
     let limits = openecraft_core::collab::held::read_only(prj);
-    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
-    let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
+    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+    let done = macro_boxes::update_except(prj, &lib, choice, &kept);
     let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held, "data_replaced": done.data_replaced });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();

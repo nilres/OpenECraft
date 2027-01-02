@@ -1,0 +1,1 @@
+- **Parts without a device:** *Parts without a device* in the pane *Bill of materials* shows the parts the project holds that no device, cable, harness or planned device and nothing in the panel layout uses. Drag one onto a schematic page and it becomes a device there. Command line and AI agents: `list_parts_without_device`, then `place_part`.
