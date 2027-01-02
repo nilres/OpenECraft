@@ -1214,6 +1214,7 @@ Flow switch NO	Strömungsschalter Schließer	Contrôleur de débit NO	Interrupto
 Flow switch NO (NFPA)	Strömungsschalter Schließer (NFPA)	Contrôleur de débit NO (NFPA)	Interruptor de caudal NA (NFPA)
 Fluid	Fluid	Fluide	Fluido
 Fluid component	Fluidkomponente	Composant fluidique	Componente de fluidos
+Fluid devices	Fluid-Betriebsmittel	Appareils fluidiques	Dispositivos de fluidos
 Fluid port connected to an electrical connection point: {}	Fluidanschluss mit einem elektrischen Anschluss verbunden: {}	Orifice fluide relié à un point de connexion électrique : {}	Boca de fluido conectada a un punto de conexión eléctrico: {}
 Fluid power (ISO 1219)	Fluidtechnik (ISO 1219)	Hydraulique et pneumatique (ISO 1219)	Neumática e hidráulica (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidtechnik und Elektrik in einem Projekt: Pneumatikschaltplan mit Wartungseinheit, Ventilinsel, 5/2-Wegeventilen, Drosselrückschlagventilen und Zylindern; Magnetspulen und Positionsschalter sind mit Ventilen und Zylindern verknüpft.	Fluidique et électricité dans un seul projet : schéma pneumatique avec unité de conditionnement, îlot de distribution, distributeurs 5/2, régleurs de débit et vérins ; les bobines et les interrupteurs de position sont liés aux distributeurs et aux vérins.	Fluídica y electricidad en un solo proyecto: esquema neumático con unidad de mantenimiento, terminal de válvulas, válvulas 5/2, reguladores de caudal y cilindros; las bobinas y los finales de carrera están vinculados a las válvulas y los cilindros.
@@ -1325,6 +1326,7 @@ Gas flow switch NC	Gasströmungsschalter Öffner	Contrôleur de débit de gaz NF
 Gas flow switch NO	Gasströmungsschalter Schließer	Contrôleur de débit de gaz NO	Interruptor de caudal de gas NA
 Gateway	Gateway	Passerelle	Puerta de enlace
 Gear ratio	Übersetzung	Rapport de réduction	Relación de transmisión
+General devices	Allgemeine Betriebsmittel	Appareils généraux	Dispositivos generales
 General supply	Allgemeinstrom	Services généraux	Servicios comunes
 Generate report blocks that are out of date again after a batch	Veraltete Auswertungsblöcke nach einem Stapel neu erzeugen	Générer à nouveau les blocs de rapports périmés après un lot	Generar de nuevo los bloques de informes desactualizados tras un lote
 Generated page	Generierte Seite	Page générée	Página generada
@@ -2380,6 +2382,7 @@ PLC card {}: subdevice index {} is not between 1 and 12	SPS-Karte {}: Untergerä
 PLC card {}: subdevice index {} is used twice	SPS-Karte {}: Untergeräteindex {} wird doppelt verwendet	Carte API {} : l'index de sous-appareil {} est utilisé deux fois	Tarjeta PLC {}: el índice de subdispositivo {} se usa dos veces
 PLC card {}: subdevice {} needs a name and a position	SPS-Karte {}: Untergerät {} braucht einen Namen und eine Position	Carte API {} : le sous-appareil {} nécessite un nom et une position	Tarjeta PLC {}: el subdispositivo {} necesita un nombre y una posición
 PLC card {}: subdevices {} and {} have the position {}	SPS-Karte {}: Untergeräte {} und {} haben die Position {}	Carte API {} : les sous-appareils {} et {} ont la position {}	Tarjeta PLC {}: los subdispositivos {} y {} tienen la posición {}
+PLC cards	SPS-Karten	Cartes API	Tarjetas PLC
 PLC cards by type	SPS-Karten nach Typ	Cartes API par type	Tarjetas PLC por tipo
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC

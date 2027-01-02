@@ -338,7 +338,6 @@ Depth in mm	Djup i mm
 Description of each device	Beskrivning av varje apparat
 Description of the macro	Makrots beskrivning
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Beteckningar med bokstäver: skip (de behålls; standard), keep (bara deras första nummer ersätts; de som följer på varandra med samma nummer får ett gemensamt) eller replace (numret tar deras plats)
-Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)
 Device group {} already exists	Apparatgrupp {} finns redan

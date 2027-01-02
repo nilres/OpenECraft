@@ -1556,6 +1556,78 @@ fn the_project_says_which_tag_a_placed_symbol_gets() {
 }
 
 #[test]
+fn a_group_that_is_not_numbered_gets_no_number_when_placed() {
+    use openecraft_core::allocation::DeviceGroup;
+    let mut prj = Project::default();
+    let at = cell(&prj, 0, 2, 2);
+    let place = |prj: &mut Project, ctx: &PlaceCtx, key: &str| {
+        let def = prj.symbol(key).unwrap();
+        new_symbol(prj, 0, ctx, &def, at, 0, false).tag
+    };
+    let (none, part) = (PlaceCtx::default(), PlaceCtx { plc_article: Some("P".into()), ..PlaceCtx::default() });
+    let devbox = openecraft_core::symbols::DEVICE_BOX;
+    prj.device_tags.not_numbered = [DeviceGroup::General, DeviceGroup::Boxes].into();
+    let numbering = prj.numbering.clone();
+    assert_eq!([place(&mut prj, &none, "coil"), place(&mut prj, &part, "coil"), place(&mut prj, &none, devbox)], ["-K1?", "-K1?", "-A1?"]);
+    assert_eq!(prj.numbering, numbering, "no number is used up");
+    assert_eq!(place(&mut prj, &none, "term"), "-X1");
+    let fluid = "fl_source";
+    assert!(!place(&mut prj, &none, fluid).ends_with('?'), "fluid devices are a group of their own");
+    prj.device_tags.not_numbered = [DeviceGroup::Fluid, DeviceGroup::Terminals].into();
+    assert!(place(&mut prj, &none, fluid).ends_with('?'));
+    assert_eq!([place(&mut prj, &none, "term"), place(&mut prj, &none, "coil")], ["-X1?", "-K1"]);
+    // Placed without a tag, only what needs its device gets one, still without a number.
+    prj.device_tags.insertion = openecraft_core::allocation::Insertion::Empty;
+    assert_eq!([place(&mut prj, &none, fluid), place(&mut prj, &none, "term")], ["", "-X1?"]);
+}
+
+#[test]
+fn a_pasted_device_of_a_group_that_is_not_numbered_keeps_its_tag_with_its_contacts() {
+    use openecraft_core::allocation::DeviceGroup;
+    let mut prj = Project::default();
+    let none = PlaceCtx::default();
+    for (key, ctx, x) in [("coil", &none, 40.0), (openecraft_core::symbols::DEVICE_BOX, &none, 120.0)] {
+        let def = prj.symbol(key).unwrap();
+        let s = new_symbol(&mut prj, 0, ctx, &def, p(x, 40.0), 0, false);
+        prj.pages[0].symbols.push(s);
+    }
+    let def = prj.symbol("no").unwrap();
+    let contact = new_symbol(&mut prj, 0, &PlaceCtx::of_tag(&def, "-K1"), &def, p(80.0, 40.0), 0, false);
+    prj.pages[0].symbols.push(contact);
+    let sel = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let clip = copy_with_data(&prj, 0, &sel);
+    let pasted = |prj: &Project, rule: PasteRule| {
+        let mut prj = prj.clone();
+        paste_as(&mut prj, 0, &clip, p(40.0, 140.0), rule);
+        prj.pages[0].symbols[3..].iter().map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>()
+    };
+    let of = |list: [(&str, bool); 3]| list.map(|(t, a)| (t.to_string(), a)).to_vec();
+    for (off, tags, want) in [
+        (DeviceGroup::General, PasteTags::New, of([("-K1", true), ("-A2", false), ("-K1", false)])),
+        (DeviceGroup::Boxes, PasteTags::New, of([("-K2", false), ("-A1", true), ("-K2", false)])),
+        (DeviceGroup::General, PasteTags::Later, of([("-K1", true), ("-A1?", false), ("-K1", false)])),
+    ] {
+        prj.device_tags.not_numbered = [off].into();
+        prj.device_tags.paste = tags;
+        assert_eq!(pasted(&prj, prj.device_tags.paste_rule()), want, "{off:?} {tags:?}");
+    }
+    // The choice made for one paste goes before the groups.
+    assert_eq!(pasted(&prj, PasteTags::New.into()), of([("-K2", false), ("-A2", false), ("-K2", false)]));
+    // A device nested in a box goes with a box that gets a new tag, and is numbered in one that keeps its tag.
+    let mut nested = prj.clone();
+    nested.pages[0].symbols.truncate(2);
+    nested.pages[0].symbols[0].set_tag("-A1-K1".to_string());
+    let clip = copy_with_data(&nested, 0, &nested.pages[0].symbols.iter().map(|s| s.id).collect());
+    for (off, want) in [(DeviceGroup::General, ["-A2-K1", "-A2"]), (DeviceGroup::Boxes, ["-A1-K2", "-A1"])] {
+        let mut prj = nested.clone();
+        prj.device_tags.not_numbered = [off].into();
+        let rule = PasteRule { tags: PasteTags::New, by_group: true };
+        paste_as(&mut prj, 0, &clip, p(40.0, 140.0), rule);
+        assert!(prj.pages[0].symbols[2..].iter().map(|s| s.tag.as_str()).eq(want), "{off:?}");
+    }
+}
+
+#[test]
 fn renaming_a_location_keeps_its_counter_and_no_deleted_tag_is_given_again() {
     // The example of #1062: `=A1-K7` deleted, `=A1` renamed `=PUMP`, a new contactor gets `-K8`.
     let mut prj = Project::default();

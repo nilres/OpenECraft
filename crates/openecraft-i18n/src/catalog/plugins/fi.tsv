@@ -616,7 +616,6 @@ Design specification: name, description, company, date and loads [{tag (M1), des
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Kirjaimia sisältävät nimitykset: skip (ne säilyvät; oletus), keep (vain niiden ensimmäinen numero korvataan; peräkkäiset, joilla on sama numero, saavat yhteisen) tai replace (numero tulee niiden tilalle)
 Detaches the pages of a frozen report block: they become pages of their own that keep their content, and the block has none until it is unfrozen and generated	Irrottaa jäädytetyn raporttilohkon sivut: niistä tulee itsenäisiä sivuja, jotka säilyttävät sisältönsä, eikä lohkolla ole sivuja ennen kuin sen jäädytys poistetaan ja se luodaan
 Determine the symbolic address by sensor / actuator search (false: without search)	Määritä symbolinen osoite anturi-/toimilaitehaulla (false: ilman hakua)
-Device boxes	Laitelaatikot
 Device description id (empty: from the parts)	Laitekuvauksen tunniste (tyhjä: osista)
 Device description id of the head (list_device_descriptions)	Pääyksikön laitekuvauksen tunniste (list_device_descriptions)
 Device group {} already exists	Laiteryhmä {} on jo olemassa

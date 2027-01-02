@@ -1616,7 +1616,7 @@ impl Editor {
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        let tags = prj.device_tags.paste;
+        let tags = prj.device_tags.paste_rule();
         ops::paste_as(prj, page_i, clip, at, tags).items
     }
 

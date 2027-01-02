@@ -333,7 +333,6 @@ Depth in mm	깊이(mm)
 Description of each device	각 장치의 설명
 Description of the macro	매크로 설명
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	문자가 있는 명칭: skip(그대로 둠, 기본값), keep(첫 번째 번호만 바꿈. 같은 번호가 연속되면 하나의 번호를 유지) 또는 replace(번호로 대체)
-Device boxes	장치 박스
 Device description id (empty: from the parts)	장치 설명 ID(비우면 부품에서)
 Device description id of the head (list_device_descriptions)	헤드의 장치 설명 ID(list_device_descriptions)
 Device group {} already exists	장치 그룹 {}이(가) 이미 있습니다

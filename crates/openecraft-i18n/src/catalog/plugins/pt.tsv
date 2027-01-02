@@ -338,7 +338,6 @@ Depth in mm	Profundidade em mm
 Description of each device	Descrição de cada dispositivo
 Description of the macro	Descrição da macro
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designações com letras: skip (permanecem; padrão), keep (apenas o primeiro número é substituído; as consecutivas com o mesmo número mantêm um só número) ou replace (o número toma o seu lugar)
-Device boxes	Caixas de dispositivo
 Device description id (empty: from the parts)	ID da descrição de dispositivo (vazio: das peças)
 Device description id of the head (list_device_descriptions)	ID da descrição de dispositivo do cabeçote (list_device_descriptions)
 Device group {} already exists	O grupo de dispositivos {} já existe

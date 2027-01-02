@@ -338,7 +338,6 @@ Depth in mm	Hloubka v mm
 Description of each device	Popis každého přístroje
 Description of the macro	Popis makra
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Označení s písmeny: skip (zůstanou; výchozí), keep (nahradí se jen jejich první číslo; po sobě jdoucí se stejným číslem si ponechají jedno společné) nebo replace (číslo nastoupí na jejich místo)
-Device boxes	Boxy zařízení
 Device description id (empty: from the parts)	ID popisu zařízení (prázdné: z artiklů)
 Device description id of the head (list_device_descriptions)	ID popisu zařízení hlavního modulu (list_device_descriptions)
 Device group {} already exists	Skupina přístrojů {} již existuje

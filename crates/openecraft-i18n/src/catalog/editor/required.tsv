@@ -1488,6 +1488,7 @@ Devices go back to the devices to place	Betriebsmittel kommen zurück zu den zu 
 Devices in the box: {}	Betriebsmittel im Kasten: {}	Appareils dans le cadre : {}	Dispositivos en el recuadro: {}
 Devices in the region: {}	Betriebsmittel in der Region: {}	Appareils dans la région : {}	Dispositivos en la región: {}
 Devices of a channel	Geräte eines Kanals	Appareils d'un canal	Aparatos de un canal
+Devices of the other groups keep their tag when pasted and get one to be numbered later (-K1?) when placed.	Betriebsmittel der übrigen Gruppen behalten beim Einfügen ihr Kennzeichen und bekommen beim Platzieren eines zum späteren Nummerieren (-K1?).	Les appareils des autres groupes gardent leur repère lors du collage et en reçoivent un à numéroter plus tard (-K1?) lors du placement.	Los dispositivos de los demás grupos conservan su identificador al pegarlos y reciben uno para numerar más tarde (-K1?) al colocarlos.
 Devices of the second channel	Betriebsmittel des zweiten Kanals	Appareils du deuxième canal	Dispositivos del segundo canal
 Devices of {}	Betriebsmittel von {}	Appareils de {}	Dispositivos de {}
 Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part).	Geräte an einer Wand sitzen auf einer Tragschiene; für Wandmontage gekennzeichnete Artikel kommen direkt an die Wand (Layoutbereich › Einfügen › Wandmontage-Artikel).	Les appareils sur un mur se fixent sur un rail ; les articles marqués pour le montage mural vont directement au mur (Espace de montage › Insérer › Article à montage mural).	Los equipos en una pared van sobre un carril; los artículos marcados para montaje mural van directamente en la pared (Espacio de montaje › Insertar › Artículo de montaje mural).
@@ -2180,6 +2181,7 @@ Group as assembly	Als Baugruppe gruppieren	Grouper en ensemble	Agrupar como conj
 Group column	Gruppierungsspalte	Colonne de regroupement	Columna de agrupación
 Group in the symbol list, e.g. your company	Gruppe in der Symbolliste, z. B. Ihre Firma	Groupe dans la liste des symboles, p. ex. votre société	Grupo en la lista de símbolos, p. ej. tu empresa
 Group the devices by their type (%, the type number of their part)	Betriebsmittel nach ihrem Typ gruppieren (%, die Typnummer ihres Artikels)	Grouper les appareils par type (%, la référence de type de leur article)	Agrupar los dispositivos por su tipo (%, el número de tipo de su pieza)
+Groups of devices numbered automatically	Automatisch nummerierte Gruppen von Betriebsmitteln	Groupes d'appareils numérotés automatiquement	Grupos de dispositivos numerados automáticamente
 Groups shown	Angezeigte Gruppen	Groupes affichés	Grupos mostrados
 Groups shown (none ticked: all)	Angezeigte Gruppen (keine angehakt: alle)	Groupes affichés (aucun coché : tous)	Grupos mostrados (ninguno marcado: todos)
 Guides (not imported)	Hilfslinien (nicht importiert)	Repères (non importés)	Guías (no se importan)

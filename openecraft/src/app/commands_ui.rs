@@ -904,10 +904,10 @@ impl App {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
                     let tags = match cmd {
-                        Cmd::PasteNewTags => ops::PasteTags::New,
-                        Cmd::PasteKeepTags => ops::PasteTags::Keep,
-                        Cmd::PasteNumberLater => ops::PasteTags::Later,
-                        _ => self.session.prj.device_tags.paste,
+                        Cmd::PasteNewTags => ops::PasteTags::New.into(),
+                        Cmd::PasteKeepTags => ops::PasteTags::Keep.into(),
+                        Cmd::PasteNumberLater => ops::PasteTags::Later.into(),
+                        _ => self.session.prj.device_tags.paste_rule(),
                     };
                     self.editor.selection = self.paste_items(page, &clip, at, tags);
                     self.editor.set_tool(Tool::Select);
@@ -1603,7 +1603,7 @@ impl App {
     }
 
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
-    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteTags) -> std::collections::BTreeSet<u64> {
+    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) -> std::collections::BTreeSet<u64> {
         let Some((ids, ops)) = ops::paste_ops_as(&self.session.prj, page, clip, at, tags) else { return Default::default() };
         // A protected page refuses the paste (shown once): nothing new to select then.
         if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {
