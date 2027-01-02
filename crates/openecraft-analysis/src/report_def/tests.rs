@@ -2532,6 +2532,8 @@ fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>
             text_value(&format!("{length:.1}")),
             text_value(&parts.join(", ")),
             text_value(&pages.join(", ")),
+            // No strip of the examples is left out of the overview (F08.1).
+            Value::Bool(true),
         ];
         rows.push((values, terms.first().map(|t| (t.page, t.id))));
     }
@@ -2559,4 +2561,62 @@ fn the_terminal_strips_go_through_the_pages_as_often_for_many_strips_as_for_few(
     let ((few, small), (many, large)) = (walks(12), walks(48));
     assert!(many > 2 * few, "{few} and {many} strips");
     assert_eq!((small, large), (2, 2));
+}
+
+/// F06.4: a report in another language has the names of the wire colours in it, those of the project by its dictionary.
+#[test]
+fn the_colour_of_a_connection_is_named_in_the_language_of_the_report() {
+    let mut prj = demo_project();
+    prj.wire_defaults.colors.push(openecraft_core::potentials::ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] });
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    assert!(openecraft_core::translation::missing_words(&prj, "de").iter().any(|w| w.text == "light blue" && w.places[0].object == "LBU"));
+    prj.languages.dictionary.entry("light blue".into()).or_default().insert("de".into(), "hellblau".into());
+    let mut an = Analysis::build(&prj);
+    for (i, c) in Arc::make_mut(&mut an.connections).iter_mut().enumerate() {
+        c.color = ["LBU", "BK"][i % 2].into();
+    }
+    let def = ReportDef { columns: vec![col("Colour", "color_name", 1.0)], ..connection_list() };
+    let first = |prj: &Project| run(prj, &an, &def).unwrap().rows[..2].concat();
+    assert_eq!(first(&prj), ["light blue", "black"]);
+    assert_eq!(openecraft_core::translation::with_language(&prj, "de", first), ["hellblau", "schwarz"]);
+}
+
+/// F06.6: a format reads the description of the definition point on a connection.
+#[test]
+fn a_connection_gives_the_description_of_its_definition_point() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && !c.wires.is_empty()).unwrap();
+    let (page, line) = c.wires[0];
+    let pos = prj.pages[page].wires.iter().find(|w| w.id == line).unwrap().at_share(0.5);
+    let mut point = openecraft_core::conndef::adopt_on(&prj, &an.open, page, line, pos);
+    (point.id, point.description) = (prj.new_id(), "Twist with W2".into());
+    prj.pages[page].conn_defs.push(point);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Remark", "description", 1.0)], ..connection_list() };
+    assert_eq!(run(&prj, &an, &def).unwrap().rows[i], ["Twist with W2"]);
+}
+
+/// F06.6, F06.13: a format reads how the two ends of a connection are made and its place in its net.
+#[test]
+fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
+    let mut prj = demo_project();
+    (prj.layout.ferrules, prj.layout.twin_ferrules) = (true, false);
+    let an = Analysis::build(&prj);
+    let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && c.cable.is_empty() && openecraft_core::production::cross_section_mm2(&c.cross_section) == Some(2.5)).unwrap();
+    let [from, to] = [c.a, c.b].map(|p| pin_designation(&prj, p));
+    prj.layout.terminations.push(openecraft_core::production::WireTermination { at: from.as_str().into(), to: to.as_str().into(), kind: openecraft_core::production::Termination::Ring, sleeve: 0.0, cut: 0.0 });
+    let an = Analysis::build(&prj);
+    let strip = an.ends.end(&prj, &from, &to, "2.5 mm²").unwrap().strip;
+    let strip = format!("{strip} mm");
+    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part"];
+    let def = ReportDef { columns: columns.map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows[i][..5], ["Ring terminal", "ring", "ferrule", strip.as_str(), an.connections[i].net.as_str()]);
+    let before = an.connections[..=i].iter().filter(|c| c.net == an.connections[i].net).count();
+    assert_eq!(rows[i][5], before.to_string());
+    assert!(!rows[i][6].is_empty());
+    // Read through the queries too, whose view of the project has the layout.
+    assert_eq!(run_alone(&prj, &def).unwrap().rows, run(&prj, &an, &def).unwrap().rows);
 }

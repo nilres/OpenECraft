@@ -709,6 +709,24 @@ fn a_rename_onto_another_level_drops_the_manual_place() {
 }
 
 #[test]
+fn an_aspect_is_sorted_by_description_or_by_text() {
+    let mut prj = ordered();
+    for (id, text) in [("A1.P10", "Brake"), ("B", "fan"), ("C", "Axis"), ("D", "Fan")] {
+        prj.structures.define(Aspect::Function, id, text);
+    }
+    prj.structures.sort_aspect(Aspect::Function, SortBy::Description);
+    assert_eq!(order(&prj), ["C", "B", "D", "A1", "A1.P10", "A1.P2"], "level by level, without regard to case, equal ones by text, without a description last");
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(order(&back), order(&prj));
+    prj.structures.sort_aspect(Aspect::Function, SortBy::Identifier);
+    assert_eq!(order(&prj), ["A1", "A1.P2", "A1.P10", "B", "C", "D"]);
+    assert!(prj.structures.segments.iter().all(|s| s.sort_key.is_empty()));
+    for (key, by) in [("identifier", Some(SortBy::Identifier)), ("description", Some(SortBy::Description)), ("pages", None)] {
+        assert_eq!(SortBy::parse(key), by);
+    }
+}
+
+#[test]
 fn pages_of_a_moved_identifier_sort_first() {
     let mut prj = Project::default();
     prj.pages[0].function = "A".into();

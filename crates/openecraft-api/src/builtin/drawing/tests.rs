@@ -4445,3 +4445,46 @@ fn what_is_no_function_of_a_device_is_not_kept_unplaced() {
     }
     assert_eq!(*s.project().unwrap(), before);
 }
+
+#[test]
+fn several_functions_leave_the_page_in_one_step_and_the_rest_stays_with_its_reason() {
+    let mut s = demo_session();
+    let before = s.project().unwrap().clone();
+    let page = before.pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.sym == "term") && p.symbols.iter().any(|s| s.sym == "coil")).or_else(|| before.pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.sym == "coil"))).unwrap();
+    let coils: Vec<u64> = page.symbols.iter().filter(|s| matches!(s.sym.as_str(), "coil" | "no") && !s.is_placement()).map(|s| s.id).take(3).collect();
+    assert!(coils.len() > 1);
+    let terminal = before.pages.iter().filter(|p| p.is_editable()).flat_map(|p| &p.symbols).find(|s| s.sym == "term").unwrap();
+    let mut ids = coils.clone();
+    ids.extend([terminal.id, 99_999_999]);
+    let done = run(&mut s, "unplace_function", json!({ "ids": ids })).unwrap();
+    let of = |v: &Value| v.as_array().unwrap().iter().map(|f| f["id"].as_u64().unwrap()).collect::<BTreeSet<_>>();
+    assert_eq!((of(&done["functions"]), of(&done["left"])), (coils.iter().copied().collect(), [terminal.id, 99_999_999].into()));
+    assert_eq!(done["left"][0]["tag"], json!(terminal.tag));
+    assert!(done["left"].as_array().unwrap().iter().all(|l| !l["reason"].as_str().unwrap().is_empty()));
+    let prj = s.project().unwrap();
+    let mut kept: Vec<_> = prj.unplaced_functions().map(|f| (f.id, f.tag.clone(), f.function_text.clone(), f.pins.clone())).collect();
+    let mut was: Vec<_> = page.symbols.iter().filter(|s| coils.contains(&s.id)).map(|f| (f.id, f.tag.clone(), f.function_text.clone(), f.pins.clone())).collect();
+    kept.sort();
+    was.sort();
+    assert_eq!(kept, was);
+    let mut s = with_project(before.clone());
+    let before = s.project().unwrap().clone();
+    // Nothing to keep, or nothing named: refused with the reason.
+    assert!(run(&mut s, "unplace_function", json!({ "ids": [terminal.id] })).unwrap_err().contains(&terminal.tag));
+    assert!(run(&mut s, "unplace_function", json!({})).is_err());
+    assert_eq!(*s.project().unwrap(), before);
+}
+
+/// F06.6: the description of a definition point is that of its connection, drawn or planned.
+#[test]
+fn a_definition_point_describes_its_connection() {
+    let mut s = new_session();
+    let ids: Vec<u64> = [60, 100, 140].iter().enumerate().map(|(i, x)| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 80, "tag": format!("-K{}", i + 1) })).unwrap()["id"].as_u64().unwrap()).collect();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[60, 76], [60, 60], [100, 60], [100, 76]] })).unwrap()["ids"][0].as_u64().unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.5, "description": "Twist with W2" })).unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": format!("{}:1", ids[1]), "to": format!("{}:1", ids[2]), "description": "Spare" })).unwrap();
+    let listed = run(&mut s, "list_connections", json!({})).unwrap();
+    let mut said: Vec<&str> = listed.as_array().unwrap().iter().map(|c| c["description"].as_str().unwrap()).collect();
+    said.sort_unstable();
+    assert_eq!(said, ["Spare", "Twist with W2"]);
+}

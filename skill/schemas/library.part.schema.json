@@ -263,6 +263,38 @@
               },
               "type": "array"
             },
+            "door_cutouts": {
+              "items": {
+                "properties": {
+                  "shape": {
+                    "properties": {
+                      "rect": {
+                        "properties": {
+                          "h": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "round": {
+                        "properties": {
+                          "d": {
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
             "faces": {
               "type": "string"
             },

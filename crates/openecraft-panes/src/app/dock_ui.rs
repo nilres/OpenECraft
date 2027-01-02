@@ -7,7 +7,6 @@ use crate::dock::{self, Pane};
 use crate::editor::CanvasOutput;
 use crate::page_views::Place;
 use crate::session::HeldCopy;
-use openecraft_core::structure;
 
 /// What the pane menu of a tab bar asked for.
 pub enum PaneRequest {
@@ -159,7 +158,7 @@ pub fn page_tabs(session: &Session, env: &TabsEnv<'_>, ui: &mut egui::Ui) -> Tab
                         ui.spacing_mut().item_spacing.x = 2.0;
                         for &id in env.tabs {
                             let Some((i, pg)) = session.prj.pages.iter().enumerate().find(|(_, p)| p.id == id) else { continue };
-                            let name = structure::page_full_name(pg);
+                            let name = session.prj.page_full_name(pg);
                             let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
                             let label = dock::truncate_label(&full, 28);
                             let read_only = env.limits.read_only(id);

@@ -864,3 +864,74 @@ fn a_free_outline_is_cut_along_its_corners() {
         assert!(check_cutout(&cut(bad)).is_err(), "{bad:?}");
     }
 }
+
+#[test]
+fn an_item_that_is_not_machined_leaves_the_program_but_keeps_its_screws() {
+    use openecraft_core::panel::fastening::fastening_material;
+    let part = Part { number: "BOX".into(), width: 80.0, height: 80.0, tech_data: "Mounting holes: M4: 5,5; 75,75".into(), ..Default::default() };
+    let device = |id: u64, x: f32| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), ..item(id, ItemKind::Device, x, 100.0, 80.0, 80.0) };
+    let mut prj = Project::default();
+    prj.parts.push(part);
+    let items = vec![device(1, 100.0), device(2, 300.0), item(3, ItemKind::Cutout, 100.0, 300.0, 50.0, 50.0)];
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+    let made = |prj: &Project| {
+        let e = &prj.layout.enclosures[0];
+        (holes(e, &prj.parts).len(), openings(e, &prj.parts, Face::Plate).len())
+    };
+    let screws = fastening_material(&prj);
+    assert_eq!(made(&prj), (4, 1));
+    for i in [1, 2] {
+        prj.layout.enclosures[0].items[i].not_machined = true;
+    }
+    assert_eq!(made(&prj), (2, 0));
+    assert!(!screws.is_empty());
+    assert_eq!(fastening_material(&prj), screws);
+    let e = &prj.layout.enclosures[0];
+    assert_eq!(unsure(e, &prj.parts, Face::Plate), Unsure { assumed: vec![], left_out: vec![2, 3] });
+    assert!(drilling(e, &prj.parts)[0].features.iter().all(|f| f.item == 1));
+}
+
+/// The sheet has the holes all the same: a machined one too close to them is still found.
+#[test]
+fn holes_made_by_hand_still_keep_their_distance() {
+    let found = |not_machined: bool| {
+        let duct = |id: u64, y: f32| item(id, ItemKind::Duct, 100.0, y, 300.0, 40.0);
+        let mut prj = Project::default();
+        let items = vec![duct(1, 100.0), PanelItem { not_machined, ..duct(2, 105.0) }];
+        prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+        let e = &prj.layout.enclosures[0];
+        openecraft_core::panel::validate(&prj, e).iter().filter(|f| f.kind == openecraft_core::panel::CheckKind::Manufacturing && f.items == [1, 2]).count()
+    };
+    assert_eq!((found(false), found(true)), (1, 1));
+}
+
+#[test]
+fn a_front_cutout_that_is_not_machined_is_named_at_the_door() {
+    let part = Part { number: "CLIP".into(), width: 80.0, height: 80.0, tech_data: "Fastening: clip\nFront cutout: 46 x 46".into(), ..Default::default() };
+    let device = PanelItem { part: "CLIP".into(), ..item(1, ItemKind::Device, 200.0, 200.0, 80.0, 80.0) };
+    let mut e = Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device], ..Default::default() };
+    let parts = [part];
+    assert_eq!((openings(&e, &parts, Face::Door).len(), unsure(&e, &parts, Face::Door)), (1, Unsure::default()));
+    e.items[0].not_machined = true;
+    assert_eq!((openings(&e, &parts, Face::Door).len(), unsure(&e, &parts, Face::Door).left_out), (0, vec![1]));
+    assert_eq!(unsure(&e, &parts, Face::Plate), Unsure::default());
+}
+
+#[test]
+fn items_without_drilling_data_are_reported() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "BOX".into(), width: 80.0, height: 80.0, ..Default::default() });
+    let device = |id: u64, face: Face| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), face, ..item(id, ItemKind::Device, 100.0 * id as f32, 100.0, 80.0, 80.0) };
+    // Screwed onto the plate, in the door, and one on a rail, which needs no hole.
+    let rail = PanelItem { d: 7.5, ..item(9, ItemKind::Rail, 50.0, 400.0, 400.0, 35.0) };
+    let mut clipped = device(3, Face::Plate);
+    clipped.seat_on(&rail);
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device(1, Face::Plate), device(2, Face::Door), rail, clipped], ..Default::default() });
+    let found: Vec<String> = openecraft_core::panel::drilling_problems(&prj).iter().map(|i| i.message()).collect();
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().any(|m| m.ends_with("-T1")) && found.iter().any(|m| m.ends_with("-T2")), "{found:?}");
+    // The maker's holes, or drilled by hand: nothing is assumed any more.
+    prj.parts[0].tech_data = "Mounting holes: M4: 5,5; 75,75".into();
+    prj.layout.enclosures[0].items[1].not_machined = true;
+    assert!(openecraft_core::panel::drilling_problems(&prj).is_empty());
+}

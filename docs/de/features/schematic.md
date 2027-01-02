@@ -203,6 +203,14 @@ was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gle
 Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
 Ebenen darunter*.
 
+**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen hat eine Beschreibung und ein *Zusatzfeld*, einen
+zweiten Text (`define_structure --supplement`). Beide werden wie die anderen Texte des Projekts übersetzt: In einem
+Projekt mit Zielsprachen zeigt und ändert *Sprache* über der Tabelle sie in einer davon (Befehl `set_translation`),
+und die fehlenden Wörter führen sie auf. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
+Umbenennung hieß; die Ebenen darunter, die nur folgen, behalten ihre eigene. *Sortierung* bringt die Kennzeichen
+eines Aspekts, Ebene für Ebene, oder die Codes eines Seitenaspekts in die Reihenfolge ihres Textes oder ihrer
+Beschreibung (Befehl `sort_structure`). Sie sortiert einmal: Danach lassen sie sich wieder von Hand verschieben.
+
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
@@ -261,6 +269,12 @@ PDF-Lesezeichen und das Inhaltsverzeichnis (eine Spalte je Ebene); Seitennummern
 je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Seiten nach
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
+
+**Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
+Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
+gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange
+zwei Seiten danach einen vollen Namen hätten, wird die Änderung abgelehnt und nennt sie, höchstens zehn. Befehl:
+`set_structure_aspects --describing`.
 
 ## Mitlaufende Querverweise
 
@@ -561,8 +575,17 @@ Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objek
 (Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
 *Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
 gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
-Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
-mit `objects`.
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg.
+*Gleichen Typ im Rahmen auswählen*, an denselben Stellen, nimmt nur, was im kleinsten Rahmen
+um die Auswahl liegt: einem Strukturkasten, einer Region oder einer Gerätebox. Ein Symbol oder
+ein Text liegt mit seinem Einfügepunkt darin, alles andere als Ganzes. Befehl:
+`set_properties` mit `objects`.
+
+*Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
+*Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die
+Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere Hauptfunktion
+als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
+mit `tags` und `to_page`.
 
 ## Texte
 
@@ -907,7 +930,8 @@ und Bezeichnungen zu platzieren. Befehl:
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
 Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion
 wieder. Klemmen, Steckerstifte und SPS-Punkte bleiben bei ihrer Leiste, ihrem Stecker oder ihrer
-Karte. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
+Karte. Sind mehrere Symbole gewählt, verlassen alle ihre Funktionen die Seite in einem Schritt; was nicht aufbewahrt werden
+kann, bleibt gewählt dort; der Mauszeiger auf der Meldung zeigt, warum. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
 `place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den

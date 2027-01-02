@@ -63,6 +63,8 @@ pub struct Connection {
     pub color: String,
     pub cross_section: String,
     pub wire_type: String,
+    /// Remark on it, set by hand.
+    pub description: String,
     pub cable: String,
     pub core: String,
     pub harness: String,
@@ -106,6 +108,7 @@ fn connections(prj: &Project, connections: &[crate::netlist::Connection]) -> Vec
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: c.wire_type.clone(),
+            description: c.description.clone(),
             cable: c.cable.clone(),
             core: c.core.clone(),
             harness: c.harness.clone(),
