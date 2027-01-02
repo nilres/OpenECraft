@@ -544,6 +544,7 @@ Choose a part…	Välj en artikel…
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
 Choose a symbol in the Insert center: it gets the tag {}	Välj en symbol i Infogningscenter: den får beteckningen {}
+Choose an open project or a project file to copy pages from.	Välj ett öppet projekt eller en projektfil att kopiera sidor från.
 Choose another project	Välj ett annat projekt
 Choose file…	Välj fil…
 Choose image…	Välj bild…
@@ -744,6 +745,8 @@ Copy as a new machine	Kopiera som ny maskin
 Copy as new	Kopiera som ny
 Copy built-in…	Kopiera inbyggd…
 Copy of	Kopia av
+Copy pages between projects	Kopiera sidor mellan projekt
+Copy pages between projects…	Kopiera sidor mellan projekt…
 Copy project	Kopiera projekt
 Copy project…	Kopiera projekt…
 Copy selected…	Kopiera markerade…
@@ -1759,6 +1762,7 @@ List only these pages	Lista bara dessa sidor
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
+Lists only the pages of a working section	Listar bara sidorna i ett arbetsavsnitt
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster
@@ -2475,6 +2479,7 @@ Paste and keep tags	Klistra in och behåll beteckningar
 Paste pages adapted	Klistra in sidor anpassade
 Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
+Paste to number later	Klistra in för senare numrering
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
@@ -3134,6 +3139,7 @@ Settings scheme (JSON)	Inställningsschema (JSON)
 Settings taken over: {}	Inställningar överförda: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Inställningar, sedan ett avsnitt med rader för varje steg i ett program. Namnen inom klammerparenteser ersätts; med versaler blir även texten det.
 Settings…	Inställningar…
+Several are called {}: give each a name of its own first	Flera heter {}: ge först var och en ett eget namn
 Several pages marked in the page list become one macro	Flera sidor som markerats i sidlistan blir ett makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Flera fönster ligger under pekaren: klicka på det som objekten ska släppas i och dra dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Flera fönster ligger under pekaren: klicka på det som sidan ska släppas i och dra sidan igen.
@@ -3214,6 +3220,7 @@ Shows the observer in the lighting view	Visar observatören i belysningsvyn
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
 Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Visar sidan i ett eget fönster med menyfliksområdet, som kan flyttas till en annan skärm; ändringar hålls i takt med huvudfönstret
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Visar sidorna i ett annat öppet projekt eller en projektfil bredvid sidorna i det här; de valda sidorna kopieras med den struktur, de namn och de apparatbeteckningar du ger dem
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Visar den panel som senast klickades (egenskaper, en navigator, ett verktyg, …) i ett eget fönster som kan flyttas till en annan skärm; att dra dess flik ut ur fönstret gör samma sak
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the room in the lighting view	Visar rummet i belysningsvyn
@@ -3400,7 +3407,6 @@ Symbols using it keep their placed properties	Symboler som använder det behåll
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboler, makron, apparater och oplacerade funktioner: sökning, favoriter, senast använda
 Synchronize	Synkronisera
 Synchronize function texts	Synkronisera funktionstexter
-Synchronize project parts from database	Synkronisera projektartiklar från databasen
 T-connections	T-förbindelser
 Tab	Tabb
 Table import failed: {}	Tabellimporten misslyckades: {}
@@ -3482,6 +3488,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Assistenten använder den AI-tjänst du ansluter, med din egen nyckel. Nycklar sparas i systemets autentiseringsarkiv (Windows, macOS) eller bara för den här sessionen; aldrig i inställningarna eller projektet.
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Stommen till {} följer av system och storlek: välj en tillverkares artikel eller ändra dem i skåplayouten
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Webbläsaren kan inte längre spara projektet och inget nytt försök görs: ändringarna finns bara i den här sidans minne. Låt den vara öppen och använd Spara, som laddar ned projektet som en fil.
 The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
@@ -3505,6 +3512,7 @@ The connection runs from {} to {} now	Förbindelsen går nu från {} till {}
 The connection was removed at the break point	Förbindelsen vid brytpunkten togs bort
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Förbindelserna ritas med lagrets linjetyp och linjetjocklek och med dess färg där de inte visar någon ledarfärg; att dölja lagret döljer dem inte
 The coordinates start from the page origin again	Koordinaterna utgår åter från sidans origo
+The copies are inserted after page {}	Kopiorna infogas efter sidan {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopian skapas från det läge som är sparat på projektservern. Ändringar som andra användare ännu inte har sparat ingår inte. Sessioner, lås och åtkomsträttigheter kopieras inte; originalet förblir som det är.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopian från den senaste sessionen kan innehålla ändringar som saknas i den reparerade mappen: den förblir öppen, och det reparerade projektet öppnas i ett eget fönster.
 The crossed wires get free cores of the cable in order	De korsade ledningarna får kabelns lediga ledare i ordning
@@ -3637,6 +3645,7 @@ The part of the placed symbol could not be assigned.	Artikeln för den placerade
 The part picture is no longer in the symbol	Artikelbilden finns inte längre i symbolen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De inklistrade apparaterna får beteckningar med frågetecken (-K1?); apparatnumreringen ger dem deras nummer
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dess ljusfördelning vrids med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
@@ -3810,6 +3819,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Den här sidan
 This page contains schematic content which is not evaluated on non-schematic pages.	Den här sidan innehåller schemainnehåll som inte utvärderas på sidor som inte är schemasidor.
 This page in the simulated state (SVG)	Den här sidan i simulerat tillstånd (SVG)
+This place is no longer in the project	Den här platsen finns inte längre i projektet
 This plugin is not started before you allow it. What it says about itself is not proven.	Detta plugin startas inte förrän du tillåter det. Det som det säger om sig självt är inte bevisat.
 This project folder looks like a copy of {}. Give it a new project ID?	Den här projektmappen ser ut som en kopia av {}. Ge den ett nytt projekt-ID?
 This project has changed since the check	Det här projektet har ändrats sedan kontrollen
@@ -3910,7 +3920,6 @@ Update scheme	Uppdateringsschema
 Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
 Updates are looked for at every start of this installation ({})	Uppdateringar söks vid varje start av den här installationen ({})
-Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
 Upgrade	Konvertera
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.

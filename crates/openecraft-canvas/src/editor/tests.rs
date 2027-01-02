@@ -1460,6 +1460,31 @@ fn the_corner_tool_wires_facing_pins_in_with_autoconnect() {
     assert_eq!(ed.tool, Tool::Junction(JunctionKind::Corner));
 }
 
+/// F06.9: two diagonal connections change the places of two wires; they cross without joining.
+#[test]
+fn diagonal_connections_run_straight_between_two_points() {
+    let mut prj = Project::default();
+    for (i, (x, y)) in [(100.0, 20.0), (120.0, 20.0), (100.0, 80.0), (120.0, 80.0)].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(x, y), b: p(x, y + 40.0), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Diagonal);
+    for q in [p(100.0, 60.0), p(120.0, 80.0), p(120.0, 60.0), p(100.0, 80.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    assert_eq!(prj.pages[0].wires.len(), 6);
+    assert_eq!(ed.tool, Tool::Diagonal, "the tool stays for the next one");
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    assert_eq!((open.wire_net[&1], open.wire_net[&2]), (open.wire_net[&4], open.wire_net[&3]));
+    assert_ne!(open.wire_net[&1], open.wire_net[&2]);
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    assert_eq!(prj.pages[0].wires.len(), 6, "no wire without length");
+}
+
 /// F06.9: the tools begin with the dot where the user's settings say so; what is chosen since counts for all of them.
 #[test]
 fn new_connection_symbols_are_dots_where_the_user_says_so() {

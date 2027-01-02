@@ -584,6 +584,12 @@ se unen al dispositivo del mismo identificador, una función principal más como
 auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
 `tags` y `to_page`.
 
+*Pegar y numerar después* da a los dispositivos pegados identificadores con un signo de
+interrogación (`-K1?`) y no gasta ningún número. La numeración de dispositivos con *Solo
+identificadores con signo de interrogación* los numera de una vez y deja todos los demás. Hasta
+entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
+Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una

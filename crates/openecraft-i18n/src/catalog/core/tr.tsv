@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Bir görünüm sütun
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var: sonra numaralandırılmak üzere yapıştırılmış. Çözüm: soru işaretli etiketler için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir kumaş ışığın 0 ila 1'ini geçirir ve açıklıkları en fazla o kadardır
@@ -670,6 +671,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN sembol kütüphanesi (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP malzeme ana verileri ve malzeme listesi (CSV)
 ETIM class	ETIM sınıfı
+Each one in the project counts once	Projedeki her biri bir kez sayılır
 Earth electrode	Topraklama elektrodu
 Earth rod	Topraklama kazığı
 East-west on a flat roof	Düz çatıda doğu-batı
@@ -827,6 +829,9 @@ Fluid power and process	Akışkan gücü ve proses
 Fluid power settings	Akışkan gücü ayarları
 Flush-mounted in the floor	Zeminde sıva altı
 Flush-mounted in the wall	Duvarda sıva altı
+Follows from the length of the cable	Kablonun uzunluğundan gelir
+Follows from the length of the rail, duct or busbar in the panel layout	Pano yerleşimindeki rayın, kanalın veya baranın uzunluğundan gelir
+Follows from the system, the size and the build of the enclosure	Panonun sisteminden, boyutundan ve yapısından gelir
 Foot switch NC	Ayak şalteri NK
 Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
@@ -2394,6 +2399,7 @@ T fitting	T rakor
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sayfa {} üzerindeki T parçası tellerine uymuyor: yönünde bir tel, enine iki tel gerekir ve orada bağlantı noktası olmamalı
 Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
+Tags still to be numbered	Henüz numaralandırılmamış etiketler
 Tank	Tank
 Tanks	Tanklar
 Tap	Kılavuz
@@ -3223,6 +3229,7 @@ yellow	sarı
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is short-circuited	{} kısa devre
 {} is short-circuited through {}	{}, {} üzerinden kısa devre
+{} is still to be numbered	{} henüz numaralandırılmadı
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} bir proje klasörünün arşividir ve yalnızca okunur: projeyi değiştirmek için proje klasörü olarak içe aktarın
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor

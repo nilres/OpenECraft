@@ -544,6 +544,7 @@ Choose a part…	Scegli un articolo…
 Choose a revision, a checkpoint or a project file to compare the project with.	Scegli una revisione, un punto di controllo o un file di progetto con cui confrontare il progetto.
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
 Choose a symbol in the Insert center: it gets the tag {}	Scegliere un simbolo nel Centro di inserimento: riceve la sigla {}
+Choose an open project or a project file to copy pages from.	Scegliere un progetto aperto o un file di progetto da cui copiare le pagine.
 Choose another project	Scegli un altro progetto
 Choose file…	Scegli file…
 Choose image…	Scegli immagine…
@@ -744,6 +745,8 @@ Copy as a new machine	Copia come nuova macchina
 Copy as new	Copia come nuovo
 Copy built-in…	Copia integrato…
 Copy of	Copia di
+Copy pages between projects	Copia pagine tra progetti
+Copy pages between projects…	Copia pagine tra progetti…
 Copy project	Copia progetto
 Copy project…	Copia progetto…
 Copy selected…	Copia selezionati…
@@ -1759,6 +1762,7 @@ List only these pages	Elenca solo queste pagine
 List projects	Elenca progetti
 Listening on {}	In ascolto su {}
 Lists and turns only the pages of a working section; the page open is always listed	Elenca e sfoglia solo le pagine di una sezione di lavoro; la pagina aperta è sempre in elenco
+Lists only the pages of a working section	Elenca solo le pagine di una sezione di lavoro
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico
@@ -2475,6 +2479,7 @@ Paste and keep tags	Incolla e mantieni le sigle
 Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
 Paste rows	Incolla righe
+Paste to number later	Incolla per numerare dopo
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
@@ -3134,6 +3139,7 @@ Settings scheme (JSON)	Schema delle impostazioni (JSON)
 Settings taken over: {}	Impostazioni applicate: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Impostazioni, poi una sezione di righe per ogni passo di un programma. I nomi tra parentesi graffe vengono sostituiti; in maiuscolo lo è anche il testo.
 Settings…	Impostazioni…
+Several are called {}: give each a name of its own first	Più elementi si chiamano {}: dare prima a ciascuno un nome proprio
 Several pages marked in the page list become one macro	Più pagine contrassegnate nell'elenco delle pagine diventano una sola macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare gli oggetti e trascinali di nuovo.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare la pagina e trascina di nuovo la pagina.
@@ -3214,6 +3220,7 @@ Shows the observer in the lighting view	Mostra l'osservatore nella vista illumin
 Shows the page and the 3D view side by side in this workspace	Mostra la pagina e la vista 3D affiancate in questo spazio di lavoro
 Shows the page as a second page in a window of its own, to move to another monitor	Mostra la pagina come seconda pagina in una finestra propria, da spostare su un altro monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Mostra la pagina in una finestra propria con la barra multifunzione, da spostare su un altro monitor; le modifiche restano allineate con la finestra principale
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Mostra le pagine di un altro progetto aperto o di un file di progetto accanto a quelle di questo; le pagine scelte vengono copiate con la struttura, i nomi e le sigle dei dispositivi che si assegnano loro
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Mostra l'ultimo pannello cliccato (proprietà, un navigatore, uno strumento, …) in una finestra propria, da spostare su un altro monitor; trascinare la sua scheda fuori dalla finestra fa lo stesso
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra le proprietà salvate sul server di progetto; le modifichi qui se ne hai il diritto e se nessuno ha bloccato i dati del progetto
 Shows the room in the lighting view	Mostra il locale nella vista illuminazione
@@ -3400,7 +3407,6 @@ Symbols using it keep their placed properties	I simboli che lo utilizzano manten
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Simboli, macro, dispositivi e funzioni non posizionate: ricerca, preferiti, usati di recente
 Synchronize	Sincronizza
 Synchronize function texts	Sincronizza testi di funzione
-Synchronize project parts from database	Sincronizza articoli del progetto dal database
 T-connections	Giunzioni a T
 Tab	Tabulazione
 Table import failed: {}	Importazione della tabella non riuscita: {}
@@ -3482,6 +3488,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows, macOS) o solo per questa sessione; mai nelle impostazioni o nel progetto.
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Il corpo di {} deriva dal sistema e dalle dimensioni: scegliere l'articolo di un produttore o modificarli nel layout del quadro
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Il browser non può più salvare il progetto e non riprova: le modifiche sono solo nella memoria di questa pagina. Lasciarla aperta e usare Salva, che scarica il progetto come file.
 The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
@@ -3505,6 +3512,7 @@ The connection runs from {} to {} now	Ora la connessione va da {} a {}
 The connection was removed at the break point	Il collegamento nel punto di taglio è stato rimosso
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	I collegamenti sono disegnati con il tipo e lo spessore di linea del livello, e con il suo colore dove non mostrano un colore del conduttore; nascondere il livello non li nasconde
 The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
+The copies are inserted after page {}	Le copie vengono inserite dopo la pagina {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	La copia dell'ultima sessione può contenere modifiche che mancano nella cartella riparata: resta aperta e il progetto riparato si apre in una finestra propria.
 The crossed wires get free cores of the cable in order	I conduttori attraversati ricevono in ordine le anime libere del cavo
@@ -3637,6 +3645,7 @@ The part of the placed symbol could not be assigned.	Non è stato possibile asse
 The part picture is no longer in the symbol	L'immagine dell'articolo non è più nel simbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	I dispositivi incollati ricevono sigle con un punto interrogativo (-K1?); la numerazione dei dispositivi assegna loro i numeri
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Le funzioni incollate mantengono le loro sigle dispositivo: si uniscono al dispositivo con la stessa sigla invece di formarne uno nuovo
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
@@ -3810,6 +3819,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Questa pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Questa pagina contiene contenuti di schema che non vengono valutati nelle pagine non di schema.
 This page in the simulated state (SVG)	Questa pagina nello stato simulato (SVG)
+This place is no longer in the project	Questo punto non è più nel progetto
 This plugin is not started before you allow it. What it says about itself is not proven.	Questo plugin non viene avviato prima che tu lo consenta. Ciò che dice di sé non è dimostrato.
 This project folder looks like a copy of {}. Give it a new project ID?	Questa cartella di progetto sembra una copia di {}. Assegnarle un nuovo ID progetto?
 This project has changed since the check	Questo progetto è cambiato dopo il controllo
@@ -3910,7 +3920,6 @@ Update scheme	Schema di aggiornamento
 Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
 Updates are looked for at every start of this installation ({})	Gli aggiornamenti vengono cercati a ogni avvio di questa installazione ({})
-Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
 Upgrade	Converti
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertire {} dal formato di file {} al {}? Il salvataggio sovrascrive l'originale: non viene conservata alcuna copia di sicurezza.

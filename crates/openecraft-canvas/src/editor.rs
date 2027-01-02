@@ -53,6 +53,8 @@ pub enum Tool {
     Select,
     Place(&'static str),
     Wire,
+    /// A connection straight from one point to another, also at an angle.
+    Diagonal,
     Text,
     Line,
     Rect,
@@ -101,7 +103,7 @@ impl Tool {
     /// Clicks needed by a graphic tool (None: open ended).
     fn points(&self) -> Option<usize> {
         match self {
-            Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
+            Tool::Diagonal | Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
             Tool::Dimension(DimKind::Angle) => Some(4),
             Tool::Arc | Tool::Sector | Tool::Dimension(_) | Tool::DimensionChain { .. } => Some(3),
             _ => None,
@@ -1510,6 +1512,7 @@ impl Editor {
                 self.key(Action::Autoroute.id()),
                 self.key(finish)
             ),
+            Tool::Diagonal => tr("Click the start, then the end: the connection runs straight between them, also at an angle · Esc or right click to finish").to_string(),
             Tool::Text => tr("Click to place a text · Esc or right click to finish").to_string(),
             Tool::Line | Tool::Rect | Tool::Ellipse | Tool::Markup(MarkupKind::Line | MarkupKind::Rect | MarkupKind::Cloud, _) => tr("Click start point, click end point · Esc or right click to finish").to_string(),
             Tool::Circle => tr("Click the centre, then a point of the circle · Esc or right click to finish").to_string(),
@@ -2485,7 +2488,7 @@ impl Editor {
 
         let mut opts = Opts {
             selected: self.items(prj, page_i),
-            show_pins: self.show_pins || self.tool == Tool::Wire,
+            show_pins: self.show_pins || matches!(self.tool, Tool::Wire | Tool::Diagonal),
             hide_revision_marks: !self.show_revision_marks,
             review: self.review_layer || self.tool.is_review(),
             review_selected: self.review_selected,
@@ -2877,6 +2880,11 @@ impl Editor {
                     for w in path.windows(2) {
                         g.line(w[0], w[1], render::WIRE_W, Ink::Ghost, false);
                     }
+                }
+            }
+            Tool::Diagonal => {
+                if let Some(&a) = self.pts.first() {
+                    g.line(a, sn, render::WIRE_W, Ink::Ghost, false);
                 }
             }
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse => {
@@ -3325,7 +3333,7 @@ impl Editor {
         self.key_cursor.at = Some((page, at));
         if enter {
             let editable = self.may_edit(prj, page_i);
-            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
+            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Diagonal | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
             if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);
             } else {
@@ -3418,6 +3426,16 @@ impl Editor {
         let pts = std::mem::take(&mut self.pts);
         let active = self.active_layer.clone();
         match self.tool.clone() {
+            Tool::Diagonal => {
+                if pts[0].same(pts[1]) {
+                    return;
+                }
+                let before = routing::shapes(&prj.pages[page_i]);
+                let id = prj.new_id();
+                prj.pages[page_i].wires.push(Wire { id, a: pts[0], b: pts[1], ..Default::default() });
+                ops::cleanup_wires(&mut prj.pages[page_i]);
+                routing::join_changed(&prj.symbol_table(), &mut prj.pages[page_i], &before);
+            }
             Tool::Dimension(kind) => {
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
                 let mut dm = Dimension { layer, ..dimension_through(prj, page_i, kind, &pts, pts[pts.len() - 1]) };

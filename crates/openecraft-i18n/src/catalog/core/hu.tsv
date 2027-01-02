@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Egy nézet oszlopána
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van: későbbi számozásra illesztették be. Megoldás: futtassa a kérdőjeles azonosítókra a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
@@ -665,6 +666,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN szimbólumkönyvtár (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-cikktörzs és anyagjegyzék (CSV)
 ETIM class	ETIM-osztály
+Each one in the project counts once	A projektben mindegyik egyszer számít
 Earth electrode	Földelő
 Earth rod	Rúdföldelő
 East-west on a flat roof	Kelet-nyugat lapostetőn
@@ -822,6 +824,9 @@ Fluid power and process	Fluidtechnika és folyamattechnika
 Fluid power settings	Fluidtechnikai beállítások
 Flush-mounted in the floor	Padlóba süllyesztett
 Flush-mounted in the wall	Falba süllyesztett
+Follows from the length of the cable	A kábel hosszából adódik
+Follows from the length of the rail, duct or busbar in the panel layout	A sín, a csatorna vagy a gyűjtősín hosszából adódik a szekrényelrendezésben
+Follows from the system, the size and the build of the enclosure	A szekrény rendszeréből, méretéből és felépítéséből adódik
 Foot switch NC	Lábkapcsoló, nyitóérintkező
 Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
@@ -2386,6 +2391,7 @@ T fitting	T csatlakozó
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
+Tags still to be numbered	Még számozandó azonosítók
 Tank	Tartály
 Tanks	Tartályok
 Tap	Menetfúró
@@ -3206,6 +3212,7 @@ yellow	sárga
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0} csak {2} A-ig szelektív ehhez képest: {1} (zárlati áram {3} A)
 {} is short-circuited	{} rövidre van zárva
 {} is short-circuited through {}	{} rövidre van zárva ezen át: {}
+{} is still to be numbered	{}: még számozandó
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} egy projektmappa archívuma, és csak olvasható: a projekt módosításához importálja projektmappaként
 {} is used already	A(z) {} már használatban van
 {} is used before it is defined	{} a definiálása előtt van használva
