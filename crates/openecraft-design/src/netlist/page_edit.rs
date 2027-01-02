@@ -77,7 +77,7 @@ fn groups<'a>(prj: &Project, page: &'a Page) -> Option<HashMap<GroupKey, Group<'
         return None;
     }
     // The blocks give the keys of terminals, which join nothing while the sides are apart.
-    let scan = PageScan::new(prj, page, false, &BlockBases::new());
+    let scan = PageScan::new(prj, page, Sides::Apart, &BlockBases::new());
     let mut all: Vec<Group> = (0..scan.nodes).map(|_| Group::default()).collect();
     let mut at: HashMap<End, P> = HashMap::new();
     for &(id, pin, node) in &scan.connection_points {

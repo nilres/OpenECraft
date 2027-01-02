@@ -258,6 +258,13 @@ neben das Symbol. Die Registerkarte **Galerie** der **Eigenschaftsdatenbank** ha
 SPS-E/A-Tabelle, eine SPS-E/A-Liste oder die Verdrahtung eines Betriebsmittels, mit einer Vorschau; eines gehört erst
 nach **Zum Projekt hinzufügen** zum Projekt.
 
+Die Registerkarte **Eigenschaftsdefinitionen** zählt, wo jede Benutzereigenschaft verwendet wird, und filtert die Liste
+nach verwendeten, unbenutzten oder veralteten. **Verwendung suchen** listet die Objekte mit einem Wert und die Formate,
+Bibliothekselemente, Einstellungen und Revisionen, die die Eigenschaft nennen; **Anzeigen** geht zu einem Objekt auf
+seiner Seite. **Unbenutzte entfernen** entfernt genau die Eigenschaften, die nichts verwendet, in einem
+Rückgängig-Schritt; eine verwendete kann nicht gelöscht werden. Eine als **Veraltet** markierte Eigenschaft behält und
+zeigt ihre Werte, wird aber nicht mehr zur neuen Verwendung angeboten.
+
 Der Funktionstext enthält nur, was eingegeben wurde. **Automatischer Funktionstext** zeigt diesen Text und, wo keiner
 eingegeben wurde, was ein Format ergibt; ohne Format ist es der Pfadfunktionstext der Spalte. **Format des automatischen
 Funktionstexts** wird für das Projekt, in einer Funktionsdefinition oder für eine einzelne Funktion gesetzt. Mit
