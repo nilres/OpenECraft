@@ -29,11 +29,11 @@ impl Plugin for Wiring {
     }
 }
 
-/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
-/// others change the project as typed ops.
 const RUN_PAGES: Param = optional("pages", Kind::Str, tr_const!("Only connections with a wire on these pages, comma-separated (default: all)"));
 const RUN_WIRES: Param = optional("wires", Kind::Str, tr_const!("Only the connections of the wires with these IDs, comma-separated; added to those of the pages"));
 
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "wiring_list",
@@ -253,7 +253,7 @@ fn number_changes(prj: &Project, changes: &[wirenum::Change]) -> Value {
         .iter()
         .filter_map(|c| {
             let &(page, wire) = c.wires.iter().min()?;
-            Some(json!({ "page": openecraft_core::structure::page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
+            Some(json!({ "page": prj.page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
         })
         .collect()
 }
