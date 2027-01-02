@@ -157,6 +157,10 @@ impl App {
             PageAction::Table => self.open_table(openecraft_core::tables::TableKind::Pages, ""),
             PageAction::Section(a) => self.section_action(ctx, a),
             PageAction::Structure(i, to) => self.ask_page_move(ctx, i, &to),
+            PageAction::Rename(level, id) => {
+                self.structure_ui.entry(self.current).or_default().ask_rename(level, &id);
+                self.show_pane(Pane::Tool(ToolPane::Structure));
+            }
             PageAction::Run(i, cmd) => {
                 self.goto_page(i, 0);
                 self.run(ctx, cmd);

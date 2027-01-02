@@ -22,6 +22,8 @@ pub enum PageAction {
     CopyTo(usize, u32),
     /// Asks how the page, with those marked beside it, goes to another structure.
     Structure(usize, page_move_ui::Target),
+    /// Renames the identifier or code a group of the page tree stands for, in the structure management.
+    Rename(openecraft_core::page_tree::Level, String),
     /// Ctrl+click (`false`) or Shift+click (`true`) on a page: marks it with others.
     Mark(usize, bool),
 }
@@ -210,6 +212,7 @@ pub struct PagesOut {
 /// The rows of the Pages pane.
 pub(super) struct PageTree<'a> {
     pub(super) prj: &'a Project,
+    plugins: &'a Plugins,
     /// The page shown.
     page: usize,
     marks: &'a PageMarks,
@@ -225,7 +228,7 @@ pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core
     let view = page_view(session, plugins, def, env);
     let prj = &session.prj;
     off.follow(prj, prj.generation(), list.by_tree);
-    let tree = PageTree { prj, page: session.page, marks, off, env, shown: Default::default() };
+    let tree = PageTree { prj, plugins, page: session.page, marks, off, env, shown: Default::default() };
     let out = egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
         let mut action = PageAction::None;
         // Rows are dragged to move pages and sections; in the list by structure pages onto its groups.
@@ -331,13 +334,24 @@ impl PageTree<'_> {
                 probe.over(group.header_response.rect);
                 group.body_returned.unwrap_or(PageAction::None)
             }
-            _ => {
+            by => {
                 let mut action = PageAction::None;
                 let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
                     action = self.page_node(ui, view, g, probe);
                 });
                 if let Some(like) = view.first(g) {
                     probe.group(prj, header.header_response.rect, like, g.id());
+                    let identifier = if matches!(by, Some(LevelKey::PageTree)) { page_dnd::group_identifier(prj, like, g.id()) } else { None };
+                    if let Some((level, id)) = identifier {
+                        header.header_response.context_menu(|ui| {
+                            let why = structure_bulk_ui::refusal(self.plugins, "rename_structure", self.env.view_only);
+                            let button = ui.add_enabled(why.is_none(), egui::Button::new(tr("Rename in the whole project")));
+                            if button.on_disabled_hover_text(why.unwrap_or_default()).clicked() {
+                                action = PageAction::Rename(level, id);
+                                ui.close();
+                            }
+                        });
+                    }
                 }
                 action
             }

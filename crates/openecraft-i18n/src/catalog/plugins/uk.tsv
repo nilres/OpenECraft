@@ -1066,7 +1066,6 @@ Only shows what would change	Лише показує, що буде змінен
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Додаткове поле є лише в позначень аспекту, але не в кодів аспекту сторінки
 Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block
 Only the items whose number starts with these segments, e.g. 1.10	Лише елементи, номер яких починається з цих сегментів, напр. 1.10
 Only the objects of this work area	Лише об'єкти цієї робочої області
@@ -1535,7 +1534,7 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Підпроєкти, опції моделі та перевірка даних проєкту
 Suggest parts	Запропонувати вироби
 Suggests parts for the devices that have none	Пропонує вироби для пристроїв, які їх не мають
-Supplementary field: a second text beside the description; not for a code of a page aspect	Додаткове поле: другий текст поруч з описом; не для коду аспекту сторінки
+Supplementary field: a second text beside the description	Додаткове поле: другий текст поруч з описом
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Живлення (напруга, тип системи заземлення, струми короткого замикання) та умови прокладання провідників; змінює вказані значення
 Switch checks off, change message levels, accept messages as checked	Вимикати перевірки, змінювати рівні повідомлень, приймати повідомлення як перевірені
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Вмикає або вимикає перевірку, задає рівень її повідомлень або її категорію в схемі перевірки, яку використовує проєкт (назви, як їх показує list_checks)

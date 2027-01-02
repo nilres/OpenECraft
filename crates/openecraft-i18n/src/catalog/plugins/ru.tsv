@@ -1066,7 +1066,6 @@ Only shows what would change	Только показывает, что изме�
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the objects of this work area	Только объекты этой рабочей области
@@ -1535,7 +1534,7 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
-Supplementary field: a second text beside the description; not for a code of a page aspect	Дополнительное поле: второй текст рядом с описанием; не для кода аспекта листа
+Supplementary field: a second text beside the description	Дополнительное поле: второй текст рядом с описанием
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Включает или отключает проверку, задаёт уровень её сообщений или её категорию в схеме проверки, которую использует проект (имена, как показывает list_checks)

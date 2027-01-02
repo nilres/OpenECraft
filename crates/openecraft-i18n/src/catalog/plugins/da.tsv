@@ -1067,7 +1067,6 @@ Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Kun enhederne i denne struktur og det, der ligger under den, f.eks. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Kun enheder indsat til senere nummerering (-K1?); alle andre beholder deres betegnelser
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Kun betegnelserne for et aspekt har et ekstra felt, ikke koderne for et sideaspekt
 Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Kun elementerne, hvis nummer begynder med disse segmenter, f.eks. 1.10
 Only the objects of this work area	Kun objekterne i dette arbejdsområde
@@ -1536,7 +1535,7 @@ Structure of the target page: different (default), always or never	Målsidens st
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
 Suggests parts for the devices that have none	Foreslår artikler til enheder, der ikke har nogen
-Supplementary field: a second text beside the description; not for a code of a page aspect	Ekstra felt: en anden tekst ved siden af beskrivelsen; ikke for en kode for et sideaspekt
+Supplementary field: a second text beside the description	Ekstra felt: en anden tekst ved siden af beskrivelsen
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Forsyning (spænding, jordingssystem, kortslutningsstrømme) og installationsforhold for lederne; ændrer de angivne værdier
 Switch checks off, change message levels, accept messages as checked	Slå kontroller fra, ændr meddelelsesniveauer, accepter meddelelser som kontrolleret
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Slår en kontrol til eller fra, angiver niveauet for dens meddelelser eller dens kategori i det kontrolskema, projektet bruger (navne som vist af list_checks)
