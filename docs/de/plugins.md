@@ -1012,7 +1012,7 @@ entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
 unbekannter Name wird abgelehnt).
 
 Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
-`list_connections` enthält `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` und `wires` (native Seiten-ID und Leiter-ID).
+`list_connections` enthält `route_traced`, `kind`, `administration`, `part`, `length`, `signal`, `color_name`, `description` und `wires` (native Seiten-ID und Leiter-ID).
 Jede Verbindung hat außerdem einen `key`, ihre beiden Anschlüsse sortiert, geschrieben
 `<Symbol-ID>:<Anschluss>-<Symbol-ID>:<Anschluss>` (Anschlussindex ab 0): Das Tauschen der
 Enden, ein Umbenennen und ein Verschieben behalten ihn, das Umklemmen eines Endes ändert ihn.

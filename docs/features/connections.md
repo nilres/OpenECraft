@@ -81,6 +81,27 @@ states its counter potentials and neither names the other; a protective conducto
 reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
 without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
 
+**Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
+turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
+the next connection points of devices and terminals, *Track signal* goes on through terminals, plugs and protective
+devices (fuses, circuit breakers) up to the main contacts that switch it and the loads, *Track potential* through the
+main contacts and main switches too. Tracking stops where a wire has a potential name of its own (`1L1` behind a breaker). The command
+`track_connection` (`wire`, `extent` net, signal or potential) lists the pages, wires and connection points reached.
+
+The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
+without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
+*Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+
+A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
+`signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets
+none itself. *Track potential* runs through the signals of a potential, *Track signal* stays on one. `list_connections` gives the
+`signal`, report formats read `connection.signal` and `connection.signal_potential`, and the check of the potential definitions reports a
+signal whose potential is not defined.
+
+A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
+`line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

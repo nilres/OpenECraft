@@ -87,6 +87,28 @@ eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale 
 Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
 Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
 
+**Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
+Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
+nächsten Anschlüssen von Betriebsmitteln und Klemmen, *Signal verfolgen* geht weiter durch Klemmen, Stecker und
+Schutzgeräte (Sicherungen, Leitungsschutzschalter) bis zu den Hauptkontakten, die es schalten, und den Verbrauchern, *Potenzial verfolgen* auch
+durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung einen eigenen Potenzialnamen hat (`1L1` hinter einem Schutzschalter). Der Befehl
+`track_connection` (`wire`, `extent` net, signal oder potential) listet die erreichten Seiten, Leitungen und Anschlüsse.
+
+Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
+auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
+und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
+
+Ein Name kann ein **Signal** eines Potenzials sein: `1L1` hinter dem Schutzschalter von `L1`, gewählt in *Signal von* im Bereich
+Potenziale oder mit `signal_of` von `set_potential`. Das Signal übernimmt Typ, Spannung, Farbe, Querschnitt, Leitertyp und Artikel von
+seinem Potenzial, wo es selbst nichts setzt. *Potenzial verfolgen* läuft durch die Signale eines Potenzials, *Signal verfolgen* bleibt auf
+einem. `list_connections` gibt das `signal` aus, Auswertungsformate lesen `connection.signal` und `connection.signal_potential`, und die Prüfung der
+Potenzialdefinitionen meldet ein Signal, dessen Potenzial nicht definiert ist.
+
+Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
+des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
+der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

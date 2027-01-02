@@ -454,6 +454,7 @@ Fix the errors	Opravit chyby
 Fixes the errors of the project check one after the other	Opraví chyby kontroly projektu jednu po druhé
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Příznaky oddělené čárkami: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Sleduje spojení vodiče přes všechny stránky: jeho síť až k dalším přípojným bodům, jeho signál dále přes svorky a ochranné přístroje, nebo jeho potenciál i přes spínací přístroje
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	U symbolu: klíč dodávaného symbolu, místo kterého se kreslí, např. coil; oba potřebují stejné připojovací body
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomene ruční pořadí pinů konektoru: řídí se jejich označením
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -679,6 +680,7 @@ Layer of the outline of the sheet (placeholder {face})	Vrstva obrysu plechu (zá
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Vrstva závitů (zástupné symboly {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Vrstva přivařovacích svorníků (zástupné symboly {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Vrstva, před kterou ji umístit; bez ní: na konec
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Vrstva, jejíž barvou, typem a tloušťkou čáry se spojení kreslí (prázdné = žádná)
 Layers not to print, separated by commas (* for all)	Vrstvy, které se netisknou, oddělené čárkami (* pro všechny)
 Layers to hide, separated by commas (* for all)	Vrstvy ke skrytí, oddělené čárkami (* pro všechny)
 Layers to print, separated by commas (* for all)	Vrstvy k tisku, oddělené čárkami (* pro všechny)
@@ -787,6 +789,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Vypíše, co výpočet osvětlení ví o místnostech: využití, požadovanou osvětlenost (lx), rovnoměrnost, pracovní rovinu, činitele odrazu a svítidla s jejich místem v půdorysu místnosti (x, z v mm), výškou nad podlahou, světelným tokem (lm), příkonem (W) a původem jejich rozložení svítivosti (file, flux: je znám pouze světelný tok, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Vypíše, kde se zařízení vyskytuje: jeho symboly na stránkách a jeho prvky v sestavě rozváděče, každý s typem zobrazení (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Vypíše, kam se díl příslušenství hodí ve skříni: volná pole elektroměrové nebo rozváděčové skříně (data dílu Fields a Rows), volné otvory v jeho bočních stěnách pro rámeček spojující skříně (data dílu Opening a Side openings), strany skříně, jejímž je příslušenstvím, přístroje, k jejichž dílu se hodí
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Vypíše, kde na výkresu leží každý potenciál: jeho symboly potenciálu a přerušovací body s křížovými odkazy, jeho stránky a jeho vodiče
 Load losses of the transformer in W (0: typical)	Ztráty nakrátko transformátoru ve W (0: typické)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Spotřebiče sítě, zatížení každého ochranného přístroje, odběr se součinitelem soudobosti, symetrie fází a bilance zatížení napájecích zdrojů
 Loads the potential definitions of a standard (replaces those of the same name)	Načte definice potenciálů podle normy (nahradí stejnojmenné)
@@ -1209,6 +1212,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Poloha {} / {} mm leží 
 Potential definitions, wire defaults and wire colours	Definice potenciálů, výchozí hodnoty a barvy vodičů
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Druhy potenciálů, jejichž spojení nedostanou číslo, oddělené čárkami (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Název potenciálu, např. L1 nebo +24V
+Potential name; left out: all	Název potenciálu; bez udání: všechny
 Potential {} already exists	Potenciál {} již existuje
 Pre-planning (CSV)	Předběžné plánování (CSV)
 Pre-planning (Excel)	Předběžné plánování (Excel)
@@ -1746,6 +1750,7 @@ Unknown door hinge: {}	Neznámá strana závěsů: {}
 Unknown door leaves: {}	Neznámá křídla dveří: {}
 Unknown earth electrode: {}	Neznámý zemnič: {}
 Unknown earthing system: {}	Neznámá soustava uzemnění: {}
+Unknown extent {}: net, signal or potential	Neznámý rozsah {}: net, signal nebo potential
 Unknown face {}	Neznámá plocha {}
 Unknown fastening: {}	Neznámé upevnění: {}
 Unknown field object: {}	Neznámý objekt v poli: {}
@@ -1903,6 +1908,7 @@ limit must be at least 1 and offset at least 0	limit musí být alespoň 1 a off
 main (default), supplementary or functional	main (výchozí), supplementary nebo functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (desetinné palce) nebo fraction (palce se zlomky do 1/16)
 mounted, problem or open	mounted, problem nebo open
+net, signal or potential (default)	net, signal nebo potential (výchozí)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond nebo accessory
 none (default), manufacturer, product_group, structure or location of the devices	none (výchozí), manufacturer, product_group, structure nebo location přístrojů
 numbers or letters	numbers nebo letters

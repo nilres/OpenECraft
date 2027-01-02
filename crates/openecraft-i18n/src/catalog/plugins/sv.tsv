@@ -454,6 +454,7 @@ Fix the errors	Åtgärda felen
 Fixes the errors of the project check one after the other	Åtgärdar felen från projektkontrollen ett i taget
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flaggor åtskilda med kommatecken: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platta tak och markmonterat: riktning som modulerna vetter mot i grader, moturs sett ovanifrån (0: mot +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Följer en lednings förbindelse över alla sidor: dess nät fram till nästa anslutningspunkter, dess signal vidare genom plintar och skyddsanordningar eller dess potential även genom kopplingsapparater
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	För en symbol: nyckeln till den medföljande symbol som den ritas i stället för, t.ex. coil; båda behöver samma anslutningspunkter
 Forgets the manual order of the pins of a plug: they follow their designations	Glömmer den manuella ordningen för stiften i ett kontaktdon: de följer sina beteckningar
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -679,6 +680,7 @@ Layer of the outline of the sheet (placeholder {face})	Lager för plåtens kontu
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Lager för gängorna (platshållare {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Lager för svetsbultarna (platshållare {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Lager det ska placeras före; utan: sist
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Lager vars färg, linjetyp och linjetjocklek förbindelserna ritas med (tomt = inget)
 Layers not to print, separated by commas (* for all)	Lager som inte ska skrivas ut, åtskilda med kommatecken (* för alla)
 Layers to hide, separated by commas (* for all)	Lager som ska döljas, åtskilda med kommatecken (* för alla)
 Layers to print, separated by commas (* for all)	Lager som ska skrivas ut, åtskilda med kommatecken (* för alla)
@@ -787,6 +789,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listar vad belysningsberäkningen vet om rummen: användning, krävd belysningsstyrka (lx), jämnhet, arbetsplan, reflektanser och armaturerna med sin plats i rummets planritning (x, z i mm), höjd över golvet, ljusflöde (lm), effekt (W) och varifrån deras ljusfördelning kommer (file, flux: bara ljusflödet är känt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Visar var en enhet förekommer: dess symboler på sidor och dess objekt i skåpslayouten, vart och ett med sin representationstyp (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listar var en tillbehörsartikel passar i en kapsling: de lediga fälten i ett mätar- eller fördelningsskåp (artikeldata Fields och Rows), de fria öppningarna i dess sidoväggar för en ram som förbinder kapslingar (artikeldata Opening och Side openings), sidorna på kapslingen den är tillbehör till, enheterna vars artikel den passar
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Listar var varje potential finns på ritningen: dess potentialsymboler och avbrottspunkter med korsreferenser, dess sidor och ledningar
 Load losses of the transformer in W (0: typical)	Transformatorns belastningsförluster i W (0: typiskt värde)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Nätets laster, last för varje skyddsdon, behov med sammanlagringsfaktor, fasbalans och lastbudgetar för nätaggregat
 Loads the potential definitions of a standard (replaces those of the same name)	Läser in potentialdefinitionerna för en standard (ersätter de med samma namn)
@@ -1209,6 +1212,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Positionen {} / {} mm lig
 Potential definitions, wire defaults and wire colours	Potentialdefinitioner, standardvärden för ledningar och ledarfärger
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentialtyper vars förbindelser inte får något nummer, åtskilda med kommatecken (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potentialnamn, t.ex. L1 eller +24V
+Potential name; left out: all	Potentialens namn; utelämnat: alla
 Potential {} already exists	Potential {} finns redan
 Pre-planning (CSV)	Förplanering (CSV)
 Pre-planning (Excel)	Förplanering (Excel)
@@ -1746,6 +1750,7 @@ Unknown door hinge: {}	Okänd gångjärnssida: {}
 Unknown door leaves: {}	Okända dörrblad: {}
 Unknown earth electrode: {}	Okänt jordtag: {}
 Unknown earthing system: {}	Okänt jordningssystem: {}
+Unknown extent {}: net, signal or potential	Okänd omfattning {}: net, signal eller potential
 Unknown face {}	Okänd yta {}
 Unknown fastening: {}	Okänd fastsättning: {}
 Unknown field object: {}	Okänt fältobjekt: {}
@@ -1903,6 +1908,7 @@ limit must be at least 1 and offset at least 0	limit måste vara minst 1 och off
 main (default), supplementary or functional	main (standard), supplementary eller functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimala tum) eller fraction (tum med bråk ned till 1/16)
 mounted, problem or open	mounted, problem eller open
+net, signal or potential (default)	net, signal eller potential (standard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
 none (default), manufacturer, product_group, structure or location of the devices	none (standard), manufacturer, product_group, structure eller location för apparaterna
 numbers or letters	numbers eller letters

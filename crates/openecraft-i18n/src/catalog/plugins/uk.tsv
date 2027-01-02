@@ -453,6 +453,7 @@ Fix the errors	Виправити помилки
 Fixes the errors of the project check one after the other	Виправляє помилки перевірки проєкту одну за одною
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Ознаки через кому: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Пласкі дахи й наземні поля: напрямок, куди звернені модулі, у градусах, проти годинникової стрілки, якщо дивитися згори (0: до +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Простежує з’єднання проводу на всіх сторінках: його мережу до наступних точок підключення, його сигнал через клеми й захисні пристрої або його потенціал також через комутаційні пристрої
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символу: ключ символу з комплекту, замість якого він малюється, напр. coil; обидва повинні мати однакові точки підключення
 Forgets the manual order of the pins of a plug: they follow their designations	Забуває ручний порядок контактів штекера: вони йдуть за своїми позначеннями
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -678,6 +679,7 @@ Layer of the outline of the sheet (placeholder {face})	Шар контуру л�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Шар різьби (заповнювачі {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Шар приварних шпильок (заповнювачі {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Шар, перед яким його поставити; без нього: в кінець
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Шар, кольором, типом і товщиною лінії якого малюються з’єднання (порожньо = немає)
 Layers not to print, separated by commas (* for all)	Шари, які не друкувати, через кому (* для всіх)
 Layers to hide, separated by commas (* for all)	Шари, які приховати, через кому (* для всіх)
 Layers to print, separated by commas (* for all)	Шари для друку, через кому (* для всіх)
@@ -786,6 +788,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перелічує, що розрахунок освітлення знає про приміщення: призначення, потрібну освітленість (lx), рівномірність, робочу площину, коефіцієнти відбиття та світильники з їхнім місцем на плані приміщення (x, z у mm), висотою над підлогою, світловим потоком (lm), потужністю (W) і походженням їхнього світлорозподілу (file, flux: відомий лише світловий потік, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показує, де трапляється пристрій: його символи на сторінках і його елементи в компонуванні шафи, кожен із типом подання (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перелічує, куди приладдя підходить у корпусі: вільні поля лічильникової або розподільної шафи (дані виробу Fields і Rows), вільні отвори в його бічних стінках для рамки, що з'єднує шафи (дані виробу Opening і Side openings), сторони корпусу, приладдям якого воно є, пристрої, до виробу яких воно підходить
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Перелічує, де на кресленні розташований кожен потенціал: його символи потенціалу й точки розриву з перехресними посиланнями, його сторінки та проводи
 Load losses of the transformer in W (0: typical)	Втрати короткого замикання трансформатора у W (0: типові)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Навантаження мережі, навантаження кожного захисного пристрою, потреба з коефіцієнтом одночасності, баланс фаз і баланс навантаження блоків живлення
 Loads the potential definitions of a standard (replaces those of the same name)	Завантажує визначення потенціалів стандарту (замінює однойменні)
@@ -1208,6 +1211,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Позиція {} / {} м
 Potential definitions, wire defaults and wire colours	Визначення потенціалів, параметри проводів за замовчуванням і кольори проводів
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Типи потенціалів, з’єднання яких не отримують номера, через кому (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Назва потенціалу, напр. L1 або +24V
+Potential name; left out: all	Назва потенціалу; якщо не вказано: усі
 Potential {} already exists	Потенціал {} вже існує
 Pre-planning (CSV)	Попереднє планування (CSV)
 Pre-planning (Excel)	Попереднє планування (Excel)
@@ -1745,6 +1749,7 @@ Unknown door hinge: {}	Невідома сторона петель: {}
 Unknown door leaves: {}	Невідомі стулки дверей: {}
 Unknown earth electrode: {}	Невідомий заземлювач: {}
 Unknown earthing system: {}	Невідомий тип системи заземлення: {}
+Unknown extent {}: net, signal or potential	Невідоме охоплення {}: net, signal або potential
 Unknown face {}	Невідома грань {}
 Unknown fastening: {}	Невідоме кріплення: {}
 Unknown field object: {}	Невідомий польовий об’єкт: {}
@@ -1902,6 +1907,7 @@ limit must be at least 1 and offset at least 0	limit має бути не мен
 main (default), supplementary or functional	main (за замовчуванням), supplementary або functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десяткові дюйми) або fraction (дюйми з дробами до 1/16)
 mounted, problem or open	mounted, problem або open
+net, signal or potential (default)	net, signal або potential (типово)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond або accessory
 none (default), manufacturer, product_group, structure or location of the devices	none (типово), manufacturer, product_group, structure або location пристроїв
 numbers or letters	numbers або letters

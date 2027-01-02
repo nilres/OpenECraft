@@ -1377,6 +1377,9 @@ Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
 Highlight device	Wyróżnij urządzenie
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Wyróżnia sieć wybranego przewodu na każdej stronie, do następnych punktów przyłączeniowych urządzeń i zacisków; ponownie wyłącza
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Wyróżnia potencjał wybranego przewodu na każdej stronie, dalej przez każde urządzenie, które go przekazuje; ponownie wyłącza
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Wyróżnia sygnał wybranego przewodu na każdej stronie, dalej przez zaciski i urządzenia zabezpieczające do styków łączących i odbiorników; ponownie wyłącza
 Hinge	Zawias
 Hold the view	Zatrzymaj widok
 Holder distance	Odstęp uchwytów
@@ -2007,6 +2010,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Brak układu pinów w danych technicznych części: piny są pokazane w jednym rzędzie (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nie zaznaczono żadnego umieszczenia do zastąpienia
 No plugin adds a pane.	Żadna wtyczka nie dodaje panelu.
+No potential symbol is placed yet	Nie umieszczono jeszcze żadnego symbolu potencjału
 No problems found	Nie znaleziono problemów
 No program: the outputs are what is set by hand.	Brak programu: wyjścia mają stan ustawiony ręcznie.
 No projects. Add a folder with project files.	Brak projektów. Dodaj folder z plikami projektów.
@@ -2391,6 +2395,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schematy rozmieszczenia
 Placements: {} of {} checked	Umieszczenia: zaznaczono {} z {}
 Places	Miejsca
+Places in the drawing	Miejsca na rysunku
 Placing symbols	Umieszczanie symboli
 Placing {}	Umieszczanie {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planuj urządzenia na schemacie jednokreskowym, generuj schemat elektryczny i utrzymuj ich synchronizację
@@ -3307,6 +3312,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Komentarza lub oznaczenia nie ma już w projekcie
 The comparison scheme {} is not there any more	Schemat porównania {} już nie istnieje
 The connection runs from {} to {} now	Połączenie biegnie teraz od {} do {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Połączenia są rysowane typem i grubością linii warstwy oraz jej kolorem tam, gdzie nie pokazują koloru przewodu; ukrycie warstwy ich nie ukrywa
 The coordinates start from the page origin again	Współrzędne znów zaczynają się od początku strony
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopia powstaje ze stanu zapisanego na serwerze projektów. Zmiany, których inni użytkownicy jeszcze nie zapisali, nie są jej częścią. Sesje, blokady i prawa dostępu nie są kopiowane; oryginał pozostaje bez zmian.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopia z ostatniej sesji może zawierać zmiany, których brakuje w naprawionym folderze: pozostaje otwarta, a naprawiony projekt otwiera się we własnym oknie.
@@ -3637,6 +3643,10 @@ Top right corner	Prawy górny róg
 Total row	Wiersz sumy
 Total selectivity	Selektywność pełna
 Touch screen	Ekran dotykowy
+Track net	Śledź sieć
+Track potential	Śledź potencjał
+Track signal	Śledź sygnał
+Tracked over {} wires on pages {}	Prześledzono {} przewodów na stronach {}
 Transfer project parts to database	Przenieś artykuły projektu do bazy danych
 Translate the project texts; documentation per language	Tłumacz teksty projektu; dokumentacja w każdym języku
 Translate the values	Tłumacz wartości
@@ -4038,6 +4048,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (brak)
 {} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
+{} (not defined)	{} (niezdefiniowany)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)
 {} (older link)	{} (starsze powiązanie)
 {} (own list)	{} (własna lista)

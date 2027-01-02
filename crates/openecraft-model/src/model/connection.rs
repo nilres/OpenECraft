@@ -252,6 +252,7 @@ pub struct Values {
     pub wire_type: Value,
     pub part: Value,
     pub pair: Value,
+    pub layer: Value,
     pub cable: Value,
     pub core: Value,
 }
@@ -270,6 +271,7 @@ pub fn values_of(points: &[&ConnDef]) -> Values {
         wire_type: first(|c| &c.wire_type),
         part: first(|c| &c.part),
         pair: first(|c| &c.pair),
+        layer: first(|c| &c.layer),
         cable: first(|c| &c.cable),
         core: first(|c| &c.core),
     }

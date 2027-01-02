@@ -1376,6 +1376,9 @@ Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
 Highlight device	Apparaat markeren
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Markeert het net van de geselecteerde draad op elke pagina, tot de volgende aansluitpunten van apparaten en klemmen; nogmaals schakelt het uit
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Markeert de potentiaal van de geselecteerde draad op elke pagina, verder door elk apparaat dat haar doorgeeft; nogmaals schakelt het uit
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Markeert het signaal van de geselecteerde draad op elke pagina, verder door klemmen en beveiligingsapparaten tot schakelende contacten en verbruikers; nogmaals schakelt het uit
 Hinge	Scharnier
 Hold the view	Weergave vasthouden
 Holder distance	Houderafstand
@@ -2006,6 +2009,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Geen pinindeling in de technische gegevens van het artikel: de pinnen worden in een rij getoond (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Er is geen te vervangen plaatsing aangevinkt
 No plugin adds a pane.	Geen plug-in voegt een paneel toe.
+No potential symbol is placed yet	Er is nog geen potentiaalsymbool geplaatst
 No problems found	Geen problemen gevonden
 No program: the outputs are what is set by hand.	Geen programma: de uitgangen zijn wat handmatig is ingesteld.
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
@@ -2390,6 +2394,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
+Places in the drawing	Plaatsen in de tekening
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Apparaten in het eenlijnschema plannen, het schema genereren en beide synchroon houden
@@ -3306,6 +3311,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	De opmerking of markering staat niet meer in het project
 The comparison scheme {} is not there any more	Het vergelijkingsschema {} bestaat niet meer
 The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	De verbindingen worden getekend met het lijntype en de lijndikte van de laag, en met haar kleur waar ze geen draadkleur tonen; de laag verbergen verbergt ze niet
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	De kopie van de laatste sessie kan wijzigingen bevatten die in de gerepareerde map ontbreken: ze blijft open en het gerepareerde project wordt in een eigen venster geopend.
@@ -3635,6 +3641,10 @@ Top right corner	Hoek rechtsboven
 Total row	Totaalrij
 Total selectivity	Volledige selectiviteit
 Touch screen	Touchscreen
+Track net	Net volgen
+Track potential	Potentiaal volgen
+Track signal	Signaal volgen
+Tracked over {} wires on pages {}	Gevolgd over {} draden op pagina's {}
 Transfer project parts to database	Projectartikelen overnemen in de database
 Translate the project texts; documentation per language	De projectteksten vertalen; documentatie per taal
 Translate the values	Waarden vertalen
@@ -4035,6 +4045,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (vergrendeld door {})
 {} (missing)	{} (ontbreekt)
 {} (no such device)	{} (apparaat bestaat niet)
+{} (not defined)	{} (niet gedefinieerd)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (own list)	{} (eigen lijst)
 {} (pinned to {}, which does not have it)	{} (vastgezet op {}, die het niet heeft)
