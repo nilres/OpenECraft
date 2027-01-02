@@ -544,6 +544,7 @@ Choose a part…	Artikel kiezen…
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose a symbol in the Insert center: it gets the tag {}	Kies een symbool in het Invoegcentrum: het krijgt de aanduiding {}
+Choose an open project or a project file to copy pages from.	Kies een geopend project of een projectbestand waaruit pagina's gekopieerd worden.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
@@ -746,6 +747,8 @@ Copy as a new machine	Kopiëren als nieuwe machine
 Copy as new	Als nieuw kopiëren
 Copy built-in…	Ingebouwd kopiëren…
 Copy of	Kopie van
+Copy pages between projects	Pagina's tussen projecten kopiëren
+Copy pages between projects…	Pagina's tussen projecten kopiëren…
 Copy project	Project kopiëren
 Copy project…	Project kopiëren…
 Copy selected…	Selectie kopiëren…
@@ -1717,6 +1720,7 @@ Left out when it is empty in every row	Weggelaten als ze in elke rij leeg is
 Legend plates (door devices)	Tekstplaatjes (deurapparaten)
 Length from the node to the device	Lengte van het knooppunt tot het apparaat
 Length inside an enclosure	Lengte in de behuizing
+Length known	Lengte bekend
 Length of a shield pigtail where there is no shield clamp	Lengte van een afschermingspigtail waar geen afschermingsklem is
 Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
@@ -1763,6 +1767,7 @@ List only these pages	Alleen deze pagina's in de lijst
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
+Lists only the pages of a working section	Toont alleen de pagina's van een werksectie
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
@@ -2479,6 +2484,7 @@ Paste and keep tags	Plakken en aanduidingen behouden
 Paste pages adapted	Pagina's aangepast plakken
 Paste pages adapted…	Pagina's aangepast plakken…
 Paste rows	Rijen plakken
+Paste to number later	Plakken om later te nummeren
 Patches of sunlight	Zonvlekken
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Pad voor kabels, slangen of draden boven de plaat: klik op de hoeken, dubbelklik of druk op Enter om te voltooien
 Path function text	Padfunctietekst
@@ -3138,6 +3144,7 @@ Settings scheme (JSON)	Instellingenschema (JSON)
 Settings taken over: {}	Instellingen overgenomen: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Instellingen, daarna een sectie met regels voor elke stap van een programma. De namen tussen accolades worden vervangen; in hoofdletters wordt de tekst dat ook.
 Settings…	Instellingen…
+Several are called {}: give each a name of its own first	Meerdere heten {}: geef elk eerst een eigen naam
 Several pages marked in the page list become one macro	Meerdere in de paginalijst gemarkeerde pagina's worden één macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Er liggen meerdere vensters onder de aanwijzer: klik op het venster waarin de objecten moeten worden neergezet en sleep ze opnieuw.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Er liggen meerdere vensters onder de aanwijzer: klik op het venster waarin de pagina moet worden neergezet en sleep de pagina opnieuw.
@@ -3218,6 +3225,7 @@ Shows the observer in the lighting view	Toont de waarnemer in de verlichtingswee
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
 Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Toont de pagina in een eigen venster met het lint, om naar een andere monitor te verplaatsen; bewerkingen blijven gelijk met het hoofdvenster
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Toont de pagina's van een ander geopend project of van een projectbestand naast die van dit project; de gekozen pagina's worden gekopieerd met de structuur, namen en componentcoderingen die u ze geeft
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Toont het laatst aangeklikte paneel (eigenschappen, een navigator, een gereedschap, …) in een eigen venster, om naar een andere monitor te verplaatsen; het tabblad uit het venster slepen doet hetzelfde
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the room in the lighting view	Toont de ruimte in de verlichtingsweergave
@@ -3405,7 +3413,6 @@ Symbols using it keep their placed properties	Symbolen die het gebruiken, behoud
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symbolen, macro's, apparaten en niet geplaatste functies: zoeken, favorieten, recent gebruikt
 Synchronize	Synchroniseren
 Synchronize function texts	Functieteksten synchroniseren
-Synchronize project parts from database	Projectartikelen synchroniseren vanuit de database
 T-connections	T-verbindingen
 Tab	Tab
 Table import failed: {}	Tabel importeren mislukt: {}
@@ -3487,6 +3494,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows, macOS) of alleen voor deze sessie; nooit in de instellingen of het project.
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Het lichaam van {} volgt uit het systeem en de maat: kies het artikel van een fabrikant of wijzig ze in de kastlay-out
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	De browser kan het project niet meer opslaan en het wordt niet opnieuw geprobeerd: de wijzigingen staan alleen in het geheugen van deze pagina. Houd deze open en gebruik Opslaan, dat het project als bestand downloadt.
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
@@ -3510,6 +3518,7 @@ The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
 The connection was removed at the break point	De verbinding bij het breekpunt is verwijderd
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	De verbindingen worden getekend met het lijntype en de lijndikte van de laag, en met haar kleur waar ze geen draadkleur tonen; de laag verbergen verbergt ze niet
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
+The copies are inserted after page {}	De kopieën worden na pagina {} ingevoegd
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	De kopie van de laatste sessie kan wijzigingen bevatten die in de gerepareerde map ontbreken: ze blijft open en het gerepareerde project wordt in een eigen venster geopend.
 The crossed wires get free cores of the cable in order	De gekruiste draden krijgen op volgorde vrije aders van de kabel
@@ -3575,6 +3584,7 @@ The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling
 The labeling scheme comes from the standard {}: copy it to change it	Het markeringsschema komt uit norm {}: kopieer het om het te wijzigen
 The largest closed outline of a DXF or DWG drawing becomes the cutout	De grootste gesloten contour van een DXF- of DWG-tekening wordt de uitsparing
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
+The length entered stays: planning the routes does not write over it	De ingevoerde lengte blijft: het plannen van de routes overschrijft die niet
 The level whose rooms the lighting view shows, or all levels beside each other	Het niveau waarvan de ruimtes de verlichtingsweergave toont, of alle niveaus naast elkaar
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The library in {} was read. It is shown once the open dialog is closed	De bibliotheek in {} is gelezen. Ze wordt getoond zodra het open dialoogvenster is gesloten
@@ -3641,6 +3651,7 @@ The part of the placed symbol could not be assigned.	Het artikel van het geplaat
 The part picture is no longer in the symbol	De artikelafbeelding staat niet meer in het symbool
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The parts take the project symbols their functions name along, for projects that lack them	De artikelen nemen de projectsymbolen die hun functies noemen mee, voor projecten die ze niet hebben
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De geplakte apparaten krijgen aanduidingen met een vraagteken (-K1?); de apparaatnummering geeft ze hun nummers
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De geplakte functies behouden hun apparaataanduidingen: ze komen bij het apparaat met dezelfde aanduiding in plaats van een nieuw apparaat te worden
 The plane C0 of its light distribution turns with it	Het vlak C0 van zijn lichtverdeling draait mee
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
@@ -3814,6 +3825,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Deze pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Deze pagina bevat schema-inhoud die op andere dan schemapagina's niet wordt geëvalueerd.
 This page in the simulated state (SVG)	Deze pagina in de gesimuleerde toestand (SVG)
+This place is no longer in the project	Deze plaats zit niet meer in het project
 This plugin is not started before you allow it. What it says about itself is not proven.	Deze plugin wordt niet gestart voordat u het toestaat. Wat hij over zichzelf zegt, is niet bewezen.
 This project folder looks like a copy of {}. Give it a new project ID?	Deze projectmap lijkt een kopie van {}. Een nieuwe project-ID geven?
 This project has changed since the check	Dit project is sinds de controle gewijzigd
@@ -3914,7 +3926,6 @@ Update scheme	Updateschema
 Update {} changed macros	{} gewijzigde macro's bijwerken
 Updates	Updates
 Updates are looked for at every start of this installation ({})	Updates worden bij elke start van deze installatie gezocht ({})
-Updates the project parts with the current database data	Werkt de projectartikelen bij met de actuele gegevens uit de database
 Updating the 3D routing	3D-routering wordt bijgewerkt
 Upgrade	Converteren
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} converteren van bestandsformaat {} naar {}? Opslaan overschrijft het origineel: er wordt geen back-up bewaard.

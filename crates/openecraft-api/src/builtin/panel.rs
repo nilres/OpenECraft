@@ -1788,6 +1788,13 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     let id = a.int("id").unwrap_or(0) as u64;
     let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
     let turned = quarter_turned(prj, ei, id, a);
+    let old = prj.layout.enclosures[ei].item(id);
+    let (old_part, profile) = old.map(|i| (i.part.clone(), i.kind.is_profile())).unwrap_or_default();
+    // A rail, duct or busbar gets the cross-section of another part, as in the panel layout.
+    let resized = a.str("part").filter(|p| profile && *p != old_part).is_some_and(|part| {
+        openecraft_core::parts::ensure_in_project(prj, &openecraft_core::parts::PartsDb::default(), part);
+        panel::project_part(prj, part).is_some() && panel::change_profile(prj, ei, id, part)
+    });
     let e = &mut prj.layout.enclosures[ei];
     let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No item {}", id)))?;
     let mut it = e.items[idx].clone();
@@ -1801,7 +1808,7 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
         it.rotation=Some(i32::try_from(degrees).ok().and_then(panel::PanelRotation::from_degrees)
             .ok_or_else(||tr("Panel rotation must be a multiple of 90 degrees").to_string())?);
     } else if a.flag("infer_rotation") {it.rotation=None;}
-    let old_part=it.part.clone();let tag=it.tag.clone();
+    let tag=it.tag.clone();
     if let Some(part)=a.str("part") {it.part=part.into();}
     let before=e.items.clone();
     if let Some(terminal)=a.str("terminal") {it.terminal=terminal.into();}
@@ -1874,7 +1881,7 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     } else if part.and_then(|p| p.drilling_pattern(&it.pattern)).is_none() && it.part != old_part {
         it.pattern.clear();
     }
-    if moved && ax.is_none() && ay.is_none() {
+    if (moved || resized) && ax.is_none() && ay.is_none() {
         it.anchor = it.anchor.capture(&it, e.face_size(it.face));
     }
     it.anchor = Anchor { x: ax.unwrap_or(it.anchor.x), y: ay.unwrap_or(it.anchor.y) };

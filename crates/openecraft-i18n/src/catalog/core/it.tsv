@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Una colonna di una vi
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
 A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispositivo o un cavo ha una sigla con un punto interrogativo: è stato incollato per essere numerato dopo. Rimedio: esegui la numerazione dei dispositivi o quella dei cavi per le sigle con un punto interrogativo, oppure assegna una sigla a mano.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
@@ -304,6 +305,8 @@ Cable {} has several shields: give the id of one	Il cavo {} ha più schermi: ind
 Cable {} is a {} cable on a {} connection	Il cavo {} è un cavo {} su un collegamento {}
 Cable {} is used for {} bus connections	Il cavo {} è usato per {} collegamenti bus
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Il cavo {} richiede un raggio di curvatura di {} mm, la catena portacavi {} ha {} mm
+Cable {}: its length is marked as known, but none is entered	Cavo {}: la lunghezza è contrassegnata come nota, ma non ne è inserita nessuna
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cavo {}: la lunghezza nota di {} m è inferiore ai {} m del suo percorso pianificato
 Cables and wire numbers	Cavi e numeri conduttore
 Calculated with these opened terminals closed: {}	Calcolato con questi morsetti aperti considerati chiusi: {}
 Cam profile switch NC	Interruttore a profilo di camma NC
@@ -666,6 +669,7 @@ EPLAN symbol library (.esl, .epj)	Libreria di simboli EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Anagrafica articoli ERP e distinta base (CSV)
 ETIM class	Classe ETIM
+Each one in the project counts once	Ognuno nel progetto conta una volta
 Earth electrode	Dispersore di terra
 Earth rod	Dispersore a picchetto
 East-west on a flat roof	Est-ovest su tetto piano
@@ -823,6 +827,9 @@ Fluid power and process	Fluidica e processo
 Fluid power settings	Impostazioni oleodinamica e pneumatica
 Flush-mounted in the floor	Sottotraccia nel pavimento
 Flush-mounted in the wall	Sottotraccia nella parete
+Follows from the length of the cable	Deriva dalla lunghezza del cavo
+Follows from the length of the rail, duct or busbar in the panel layout	Deriva dalla lunghezza della guida, della canalina o della sbarra nel layout del quadro
+Follows from the system, the size and the build of the enclosure	Deriva dal sistema, dalle dimensioni e dalla costruzione dell'armadio
 Foot switch NC	Interruttore a pedale NC
 Foot switch NO	Interruttore a pedale NA
 Foot switch NO (NFPA)	Interruttore a pedale NA (NFPA)
@@ -2392,6 +2399,7 @@ T fitting	Raccordo a T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Il pezzo a T a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nella sua direzione, due trasversali e nessun punto di collegamento lì
 Tabloid landscape	Tabloid orizzontale
 Tachometer	Tachimetro
+Tags still to be numbered	Sigle ancora da numerare
 Tank	Serbatoio
 Tanks	Serbatoi
 Tap	Maschio
@@ -3079,6 +3087,7 @@ rerouted (frozen route no longer possible)	reinstradato (percorso congelato non 
 resolved	risolto
 return	ritorno
 routed	instradato
+routed, known length of {} m stays	posato, la lunghezza nota di {} m resta
 section {}	sezione {}
 shield clamp ({} mm away)	fascetta di schermatura (a {} mm)
 silver	argento
@@ -3219,6 +3228,7 @@ yellow	giallo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} è selettivo rispetto a {} solo fino a {} A (corrente di cortocircuito {} A)
 {} is short-circuited	{} è in cortocircuito
 {} is short-circuited through {}	{} è in cortocircuito tramite {}
+{} is still to be numbered	{} è ancora da numerare
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} è l'archivio di una cartella di progetto e viene solo letto: importarlo come cartella di progetto per modificare il progetto
 {} is used already	{} è già in uso
 {} is used before it is defined	{} è usato prima di essere definito
