@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kotevní lišta kabelů
 Cable core	Žíla kabelu
+Cable cores	Žíly kabelů
 Cable definition	Definice kabelu
 Cable duct	Kabelový kanál
 Cable overview	Přehled kabelů
@@ -190,6 +191,8 @@ Custom	Vlastní
 Cut threads on the machine	Řezat závity na stroji
 Cutout	Výřez
 Cutouts	Výřezy
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	Výkres DWG
 DXF drawing	Výkres DXF
@@ -212,10 +215,12 @@ Descending	Sestupně
 Description	Popis
 Description (for a whole page: default the page description)	Popis (pro celou stránku: výchozí je popis stránky)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Popis vytvořených stránek; {report}, {group}, {from}, {to}, {page}, {pages} a názvy sloupců ve složených závorkách se nahradí; prázdné: název výkazu se skupinou
+Description of the macro	Popis makra
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
 Device box	Box zařízení
+Device boxes	Boxy zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -225,6 +230,7 @@ Device {}	Přístroj {}
 Device {} already exists	Přístroj {} již existuje
 Devices	Přístroje
 Diameter (mm)	Průměr (mm)
+Digits	Číslice
 Dimensions	Rozměry
 Diode	Dioda
 Direction	Směr
@@ -233,6 +239,7 @@ Discard changes	Zahodit změny
 Discard the unsaved changes of {}?	Zahodit neuložené změny v {}?
 Disconnector, main switch	Odpojovač, hlavní vypínač
 Display	Zobrazení
+Do not show the numbers on the pages	Nezobrazovat čísla na stránkách
 Document	Dokument
 Documentation	Dokumentace
 Documents	Dokumenty
@@ -307,6 +314,7 @@ Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Fluid power	Tekutinová technika
 Format	Formát
+Format (placeholders)	Formát (zástupné symboly)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Forms and frames	Formuláře a rámečky
 Frame	Rámeček
@@ -329,6 +337,7 @@ General	Obecné
 Generate	Vytvořit
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
 Geometry	Geometrie
+Give a tag to be numbered later (-K1?)	Přidělit označení k pozdějšímu očíslování (-K1?)
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
 Gland plate	Přírubová deska
 Glare rating	Hodnocení oslnění
@@ -398,11 +407,13 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
+Keep the tags	Ponechat označení
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
 Label	Popisek
 Labeling scheme	Schéma popisování
+Labels placed on a wire still show them	Popisky umístěné na vodiči je stále zobrazují
 Language	Jazyk
 Languages	Jazyky
 Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
@@ -416,6 +427,7 @@ Last changed by	Naposledy změnil
 Layer	Vrstva
 Layers	Vrstvy
 Leave out checkpoints, release projects and wiring marks	Vynechat kontrolní body, projekty uvolnění a značky zapojení
+Leave the device without a tag	Ponechat přístroj bez označení
 Left	Vlevo
 Left side	Levá strana
 Legal and privacy	Právní informace a ochrana osobních údajů
@@ -518,7 +530,9 @@ Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální
 Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
 Name of the template	Název šablony
 Name of the title block	Název rohového razítka
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je hlavní funkce), spojené znakem &
 Net	Síť
+Neutral (N)	Střední vodič (N)
 Never	Nikdy
 New	Nový
 New accessory list	Nový seznam příslušenství
@@ -527,6 +541,7 @@ New identifier	Nový identifikátor
 New installation	Nová instalace
 New name	Nový název
 New part number	Nové číslo artiklu
+New tags	Nová označení
 Next	Další
 Next inspection	Příští revize
 Next page	Další stránka
@@ -553,6 +568,7 @@ No labeling scheme named {}	Žádné schéma popisování s názvem {}
 No layer {}	Žádná vrstva {}
 No machine {}	Žádný stroj {}
 No macro named {}	Žádné makro s názvem {}
+No numbers for	Bez čísel pro
 No observer {}	Žádný pozorovatel {}
 No page named {}	Žádná stránka s názvem {}
 No page with id {}	Žádná stránka s ID {}
@@ -595,6 +611,8 @@ No wire with id {}	Žádný vodič s ID {}
 No workspace named {}	Žádný pracovní prostor s názvem {}
 Nominal size	Jmenovitá světlost
 None	Žádné
+None chosen: all	Nic nevybráno: vše
+None chosen: all; hoses and pipes stay	Nic nevybráno: vše; hadice a potrubí zůstávají
 Not OK	Nevyhovuje
 Not a check scheme: {}	Není schéma kontroly: {}
 Not a language code: {}	Nejde o kód jazyka: {}
@@ -619,17 +637,25 @@ Number	Číslo
 Number of cables	Počet kabelů
 Number of devices	Počet přístrojů
 Number of down conductors (0: as many as the class needs for the walls)	Počet svodů (0: tolik, kolik třída vyžaduje pro zdi)
+Number the device	Očíslovat přístroj
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbering schemes of the revision index	Schémata číslování indexu revize
+Numbering schemes of wires and devices	Schémata číslování vodičů a přístrojů
 Numbers the slots of the cards of a rack in the order of its table	Očísluje pozice karet v racku v pořadí jeho tabulky
 OK	OK
 Object	Objekt
 Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
+One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
+One number per wire (between two connection points)	Jedno číslo na vodič (mezi dvěma přípojnými body)
+Only at function definitions	Jen u definic funkcí
 Only cables with a question mark in their tag get a number	Číslo dostanou jen kabely s otazníkem v označení
+Only conductors	Jen vodiče
 Only rows containing this text	Jen řádky s tímto textem
 Only the boxes this update scheme takes	Pouze rámečky, které bere toto schéma aktualizace
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Číslují se jen vodiče, které filtr tohoto schématu ponechá, ostatní si svá čísla ponechají
+Only trades	Jen profese
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Only {} connected	Připojeno jen {}
 Open	Otevřené
@@ -670,6 +696,7 @@ PV array	FV pole
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
 Page	Stránka
+Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page description	Popis stránky
 Page name	Název stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
@@ -708,6 +735,7 @@ Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat,
 Passed	Vyhovuje
 Password	Heslo
 Paste	Vložit ze schránky
+Phase (L)	Fázový vodič (L)
 Phase sequence	Sled fází
 Phases	Fáze
 Phone	Telefon
@@ -741,6 +769,7 @@ Position switch, proximity sensor	Polohový spínač, přibližovací snímač
 Position switches	Polohové spínače
 Potential	Potenciál
 Potential name	Název potenciálu
+Potential name (L1, +24V, otherwise counted)	Název potenciálu (L1, +24V, jinak číslovaný)
 Potential overview	Přehled potenciálů
 Potentials	Potenciály
 Power	Výkon
@@ -750,6 +779,7 @@ Power supply	Napájení
 Power supply unit	Napájecí zdroj
 Pre-planning	Předběžné plánování
 Preferred: the routing takes a longer way along it	Upřednostněno: vedení kvůli tomu volí i delší cestu
+Prefix	Předpona
 Press	Lis
 Previous page	Předchozí stránka
 Price	Cena
@@ -781,6 +811,7 @@ Prospective fault current at the origin (kA)	Předpokládaný poruchový proud v
 Protection	Ochrana
 Protective conductor (Ω)	Ochranný vodič (Ω)
 Protective device	Ochranný přístroj
+Protective earth (PE)	Ochranný vodič (PE)
 Protective measure	Ochranné opatření
 Pump	Čerpadlo
 Push button, switch	Tlačítko, spínač
@@ -897,6 +928,7 @@ Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vyt
 Selection list	Výběrový seznam
 Sensors, switches, pushbuttons	Senzory, spínače, tlačítka
 Separator text	Oddělovací text
+Sequential (1, 2, 3 …)	Průběžně (1, 2, 3 …)
 Server	Server
 Service space	Servisní prostor
 Settings	Nastavení
@@ -916,6 +948,7 @@ Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
+Signal	Signál
 Signal lamp	Signálka
 Signal range	Rozsah signálu
 Signal type	Druh signálu
@@ -928,6 +961,7 @@ Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Simulation	Simulace
+Single wires	Jednotlivé vodiče
 Single-line	Jednopólové
 Single-line / multi-line	Jednopólové / vícepólové
 Single-line diagram	Jednopólové schéma
@@ -948,6 +982,7 @@ Standard	Norma
 Standards	Normy
 Star source	Zdroj hvězdy
 Start	Začátek
+Start at	Začít od
 Started	Zahájeno
 State	Stav
 Station	Stanice
@@ -979,6 +1014,7 @@ T-junction	T-kus
 Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
+Tags to be numbered later (-K1?)	Označení k pozdějšímu očíslování (-K1?)
 Target	Cíl
 Task area	Oblast zrakového úkolu
 Technical data	Technické údaje
@@ -1136,6 +1172,8 @@ Warning	Upozornění
 Warnings	Upozornění
 Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
+When a symbol is placed	Při umístění symbolu
+When devices the project has already are pasted	Při vložení přístrojů, které projekt již obsahuje
 White	Bílá
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
@@ -1150,6 +1188,7 @@ Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů
 Wired	Zapojeno
 Wires	Vodiče
+Wires of harnesses	Vodiče kabelových svazků
 Wiring	Zapojování
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Provádí se tam práce, která je ve tmě nebezpečná: oblast v nouzovém provozu udrží desetinu své osvětlenosti, nejméně 15 lx
 Workflow bundles	Sady schémat

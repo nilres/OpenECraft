@@ -301,6 +301,8 @@ le champ au-dessus les filtre, un clic sur un en-tête trie, *Colonnes* choisit 
 autre vue de la racine `plug_side`, avec son filtre, son tri et ses groupes. La liste et la fenêtre des connecteurs
 montrent les mêmes colonnes.
 
+**Bornes selon un modèle** (**Générer des bornes…** dans le menu d'un bornier du navigateur et dans la fenêtre des borniers ; `generate_terminals`) : les désignations de la première borne, séparées par des virgules et avec l'étage du bas en premier, et le nombre de bornes. Le premier nombre de chaque désignation est incrémenté : 1, 1a, 1b, 1PE pour quatre bornes donne 16 désignations sur quatre bornes à quatre étages. Une plage à la fin dit la même chose en une ligne (`1,1a,1b,1PE,2-4PE`, ou `1-6` pour six bornes). Avec *Chaque désignation est une borne à part* elles se trouvent côte à côte. Une désignation avec PE est une borne de terre. Le dialogue liste ce qui est créé, et une désignation que le bornier a déjà est refusée. Les bornes sont aussitôt sur leur bornier, sur le rail, dans la nomenclature et comme bornes de réserve dans le plan de bornes, mais encore sur aucune page. Le navigateur liste chacune comme *non placée* : glissée dans une page ou placée avec `place_unplaced_function`, elle reste la même borne sur son bloc, et **Supprimer la borne** dans son menu l'enlève. Les ponts et les étages se règlent une fois la borne placée.
+
 ## Navigateur API
 
 **Navigateur API** (onglet de navigateur *API*) : les cartes avec leurs canaux dans

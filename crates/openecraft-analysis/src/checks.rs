@@ -1358,8 +1358,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and what
-/// does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, a connection
+/// on a core of another pair than its definition point names, and what does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1383,7 +1383,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
         }
         let mut pairs: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
         for core in &names {
-            pairs.entry(c.pair_of(core)).or_default().push(core);
+            pairs.entry(line::pair_number(c.pair_of(core))).or_default().push(core);
         }
         for (pair, cores) in pairs.iter().filter(|(pair, cores)| !pair.is_empty() && cores.len() == 1) {
             v.push(openecraft_core::issue!(Severity::Warning, None, "{}: pair {} has only the core {}", c.tag, pair, cores[0]).about([c.id]).discriminated(pair.to_string()));
@@ -1391,6 +1391,15 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
         for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
             if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));
+            }
+        }
+    }
+    if prj.pages.iter().any(|pg| pg.conn_defs.iter().any(|c| !c.pair.is_empty())) {
+        let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
+        for c in connections.iter().filter(|c| !c.core.is_empty() && c.joint.is_empty()) {
+            let asked = pairs.of(c);
+            if prj.cable(&c.cable).is_some_and(|cable| !asked.is_empty() && line::pair_number(cable.pair_of(&c.core)) != line::pair_number(asked)) {
+                v.push(openecraft_core::issue!(Severity::Warning, c.wires.first().copied(), "{}: core {} is not of pair {}, which a definition point of its connection names", c.cable, c.core, asked).discriminated(c.key.to_string()));
             }
         }
     }

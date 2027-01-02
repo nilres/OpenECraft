@@ -72,6 +72,7 @@ pub use openecraft_design::{
     structure_boxes,
     structure_edit,
     symbol_inputs,
+    terminal_gen,
     terminal_join,
     terminal_optimize,
     terminal_sides,
