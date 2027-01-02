@@ -49,6 +49,14 @@ connection points, potential, wire number, cable, core and page. Every connectio
 branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A filter of
 the report form on *Connection path* or *Potential* shows one of them.
 
+**Assembly and PLC card overview**: *Assembly overview* (`assembly_overview`) lists the assemblies used with their
+components at any depth: how many one assembly has, how many the project needs. *PLC card overview*
+(`plc_card_overview`) lists the cards by station, rack and slot with their part, the inputs and outputs drawn and the
+bytes they take in the process image. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value
+(name, customer, plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own. *Placed macros* (`placed_macros`) lists the
+window macros on the pages with their variant and the values of their placeholders; the description and the value set are
+shown for the macros the project keeps (those with parameters), for the others both stay empty.
+
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
 number of bends, holes and slotted holes, and their problems. On a report page it is a

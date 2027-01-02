@@ -504,6 +504,7 @@ Functional assignment (==) the box sets; empty = inherited	Przyporządkowanie fu
 Functional assignment (==) the region gives; empty = inherited	Przyporządkowanie funkcjonalne (==) nadawane przez obszar; puste = dziedziczone
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspekt przyporządkowania funkcjonalnego (==) strony; urządzenia na stronie są przenoszone razem z nią
 Functional assignment filter (==)	Filtr przyporządkowania funkcjonalnego (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkcje z przejętym oznaczeniem zachowują je zamiast przejmować oznaczenie nowego sąsiada
 Furniture: its id as list_lighting shows it	Mebel: jego id tak, jak pokazuje je list_lighting
 Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia urządzeń pętli, oddzielone przecinkami lub spacjami
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
@@ -833,6 +834,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Wymienia, co obliczenia oświetlenia wiedzą o pomieszczeniach: przeznaczenie, wymagane natężenie oświetlenia (lx), równomierność, płaszczyznę roboczą, współczynniki odbicia oraz oprawy z ich miejscem na rzucie pomieszczenia (x, z w mm), wysokością nad podłogą, strumieniem świetlnym (lm), mocą (W) i pochodzeniem ich rozsyłu światła (file, flux: znany jest tylko strumień świetlny, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Wyświetla, gdzie występuje urządzenie: jego symbole na stronach i jego elementy w zabudowie szafy, każdy z typem reprezentacji (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Wyświetla, gdzie część akcesoryjna pasuje w obudowie: wolne pola szafy licznikowej lub rozdzielczej (dane części Fields i Rows), wolne otwory w jej ścianach bocznych na ramkę łączącą obudowy (dane części Opening i Side openings), ściany obudowy, której jest akcesorium, urządzenia, do których części pasuje
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Podaje, gdzie na rysunku znajduje się każdy potencjał: jego symbole potencjału i punkty przerwania z odsyłaczami, jego strony i przewody
 Load losses of the transformer in W (0: typical)	Straty obciążeniowe transformatora w W (0: typowe)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Odbiorniki sieci, obciążenie każdego urządzenia zabezpieczającego, zapotrzebowanie ze współczynnikiem jednoczesności, symetria faz i bilanse obciążenia zasilaczy
 Loads the potential definitions of a standard (replaces those of the same name)	Ładuje definicje potencjałów z normy (zastępuje te o tej samej nazwie)
@@ -1280,6 +1282,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Pozycja {} / {} mm leży 
 Potential definitions, wire defaults and wire colours	Definicje potencjałów, wartości domyślne i kolory przewodów
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Rodzaje potencjałów, których połączenia nie otrzymują numeru, rozdzielone przecinkami (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Nazwa potencjału, np. L1 lub +24V
+Potential name; left out: all	Nazwa potencjału; pominięta: wszystkie
 Potential {} already exists	Potencjał {} już istnieje
 Pre-planning (CSV)	Planowanie wstępne (CSV)
 Pre-planning (Excel)	Planowanie wstępne (Excel)
@@ -1557,7 +1560,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamele: udział św
 Slats: their distance in mm	Lamele: ich odstęp w mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamele: ich nachylenie w stopniach, od 0 płasko do 90 zamknięte z zewnętrzną krawędzią na dole (ujemne: zewnętrzna krawędź u góry)
 Slats: their width in mm	Lamele: ich szerokość w mm
-Slot number	Numer gniazda
 Smallest bend radius in mm	Najmniejszy promień gięcia w mm
 Smallest distance in mm	Najmniejszy odstęp w mm
 Smallest distance of holes from the sheet edge	Najmniejszy odstęp otworów od krawędzi blachy

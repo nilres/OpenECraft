@@ -499,6 +499,7 @@ Functional assignment (==) the box sets; empty = inherited	结构框设置的功
 Functional assignment (==) the region gives; empty = inherited	区域给出的功能分配 (==)；空 = 继承
 Functional assignment aspect (==) of the page; the devices on the page move along	页的功能分配方面 (==)；页上的设备随之移动
 Functional assignment filter (==)	功能分配筛选 (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	具有获取的标识符的功能保留该标识符，而不获取新相邻功能的标识符
 Furniture: its id as list_lighting shows it	家具：其 id，如 list_lighting 所示
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1
@@ -820,6 +821,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	列出照明计算所知的房间信息：用途、要求照度 (lx)、均匀度、工作面、反射率，以及灯具在房间平面图中的位置（x、z，单位 mm）、距地面高度、光通量 (lm)、功率 (W) 和其配光的来源（file：文件，flux：仅知光通量，none：无）
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	列出设备出现的位置：页面上的符号和柜体布局中的项目，各附表示类型 (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	列出附件部件在机柜中适合的位置：电表箱或配电柜的空闲列（部件数据 Fields 和 Rows）、用于连接机柜的框架的侧壁空闲开口（部件数据 Opening 和 Side openings）、以其为附件的机柜的各面、其部件与之匹配的设备
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	列出每个电位在图纸中的位置：其电位符号和中断点及其交叉引用、其所在页和导线
 Load losses of the transformer in W (0: typical)	变压器负载损耗，单位 W（0：典型值）
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	电网的负载、每个保护设备的负载、按同时系数计算的需求、相平衡以及电源装置的负载预算
 Loads the potential definitions of a standard (replaces those of the same name)	加载某一标准的电位定义（替换同名定义）
@@ -1261,6 +1263,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	位置 {} / {} mm 位于�
 Potential definitions, wire defaults and wire colours	电位定义、导线默认值和导线颜色
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	其连接不编号的电位类型，以逗号分隔（l, n, pe, dc_plus, dc_minus, signal）
 Potential name, e.g. L1 or +24V	电位名称，例如 L1 或 +24V
+Potential name; left out: all	电位名称；省略则为全部
 Potential {} already exists	电位 {} 已存在
 Pre-planning (CSV)	预规划 (CSV)
 Pre-planning (Excel)	预规划 (Excel)
@@ -1536,7 +1539,6 @@ Slats: the share of the light they reflect, 0 to less than 1	叶片：其反射�
 Slats: their distance in mm	叶片：其间距，单位 mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	叶片：其倾角，单位为度，0 为平放，90 为关闭且外缘向下（负值：外缘向上）
 Slats: their width in mm	叶片：其宽度，单位 mm
-Slot number	插槽编号
 Smallest bend radius in mm	最小弯曲半径 (mm)
 Smallest distance in mm	最小距离，单位 mm
 Smallest distance of holes from the sheet edge	孔到板边的最小距离

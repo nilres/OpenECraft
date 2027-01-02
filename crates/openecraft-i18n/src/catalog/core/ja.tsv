@@ -3,6 +3,7 @@
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
 (open)	(開放)
+(part not in project – synchronize parts)	（部品がプロジェクトにありません – 部品を同期）
 - - closes a loop, not to scale	- - ループを閉じる、縮尺外
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
@@ -35,6 +36,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	機能は検索方向にある隣から記号を引き継ぎますが、そこに隣がないか、隣の記号が変わっています。機能は以前の記号を保持します。対処: 機器の隣に移動するか、プロパティで記号を引き継ぐか、記号を入力して固有のものにしてください。
 A harness goes with the source harness, an enclosure with the source panel	ハーネスは harness、エンクロージャーは panel と組み合わせて指定します
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
@@ -97,6 +99,7 @@ Accessory {} refers to the unknown cable {}	付属品 {} が不明なケーブ�
 Accumulator	アキュムレーター
 Accuracy	精度
 Accuracy class	精度等級
+Across	横切る方向
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
 Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
 Active representation types	有効な表現タイプ
@@ -110,6 +113,7 @@ Address {} is used by {} and {}	アドレス {} が {} と {} で使用されて
 Adhesive	接着
 Adjustable output voltage	調整可能な出力電圧
 Administer the server	サーバーの管理
+Adopted tags	引き継いだ記号
 Alarm limit H	警報限界 H
 Alarm limit HH	警報限界 HH
 Alarm limit L	警報限界 L
@@ -151,6 +155,8 @@ Approvals	認証
 Approved by	承認者
 Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
+Assembly overview	アセンブリ概要
+Assembly part	アセンブリの部品
 Asset number	資産番号
 Assumed	推定
 At most {} pieces can be drawn at once	一度に描画できる部分は最大 {} 個です
@@ -204,6 +210,7 @@ Bonding {}	等電位ボンディング {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	しおりをページツリー順（structure、既定）またはページタイプごとのグループ（page_type）で並べる
 Both ends	両端
 Bounce time	バウンス時間
+Boxes only	機器ボックスのみ
 Brake (electromagnetic)	ブレーキ (電磁)
 Brake torque	ブレーキトルク
 Brake voltage	ブレーキ電圧
@@ -989,6 +996,7 @@ Inner wall {}, side {}	内壁 {}、{} 側
 Input delay	入力遅延
 Input voltage	入力電圧
 Inputs from	入力元
+Inputs used	使用済み入力
 Inrush current	突入電流
 Inside (°C)	内部 (°C)
 Inside a square: a QR code with this content	正方形の中: この内容の QR コード
@@ -1338,6 +1346,7 @@ Names structure identifier row {}, which the files do not have	ファイルに�
 Names {}, which the files do not have	ファイルにない {} を参照しています
 Needs the right {}	権限 {} が必要です
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel ブック (.xlsx) でも UTF-8 の CSV ファイルでもありません
+Nesting level	入れ子レベル
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)
@@ -1508,6 +1517,7 @@ Output power	出力
 Output signal	出力信号
 Output voltage	出力電圧
 Outputs to	出力先
+Outputs used	使用済み出力
 Outside	外側
 Outside the folder that may be used	使用できるフォルダーの外
 Outside the project folder	プロジェクトフォルダーの外
@@ -1552,6 +1562,7 @@ PLC assignment list	PLC 割り当てリスト
 PLC card 8 digital inputs	PLC カード デジタル入力 8 点
 PLC card 8 digital outputs	PLC カード デジタル出力 8 点
 PLC card data of {} without PLC points	PLC ポイントのない {} の PLC カードデータ
+PLC card overview	PLC カード概要
 PLC card {} is not assigned to a station	PLC カード {} がステーションに割り当てられていません
 PLC card {}: station {} does not exist	PLC カード {}: ステーション {} が存在しません
 PLC channel {}	PLC チャンネル {}
@@ -1664,6 +1675,7 @@ Pin {} of plug {} has only the other side	プラグ {1} のピン {0} には反�
 Pipe	配管
 Piston diameter	ピストン径
 Piston rod diameter	ピストンロッド径
+Placed macros	配置済みマクロ
 Planned	計画済み
 Plant	プラント
 Plant number	プラント番号
@@ -1825,6 +1837,7 @@ Pushbutton NO	押しボタン a接点
 Pyramid roof	方形屋根
 QR code	QR コード
 Qty	数量
+Qty per assembly	アセンブリあたりの数量
 RCD {} mA	RCD {} mA
 Radian	ラジアン
 Radiation	放射線
@@ -2013,6 +2026,7 @@ Scenario step	シナリオのステップ
 Schematic (multi-line)	回路図 (複線)
 Schematic A4 portrait	回路図 A4 縦
 Screen fabric, 5 % open	スクリーン生地、開口率 5 %
+Search direction of tag adoption	記号の引き継ぎの検索方向
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
@@ -2584,6 +2598,7 @@ Timer relay coil, off-delay	タイマーリレーコイル (オフディレー)
 Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title block {} comes from standard {}, further down the list than {}	表題欄 {} は規格 {} からのもので、リストで {} より下にあります
 Title blocks and report forms	表題欄とレポートフォーム
+Title page	タイトルページ
 To order	発注数
 To the left	左へ
 To the right	右へ
@@ -3127,6 +3142,8 @@ yellow	黄
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}：{} mm² の電線は細すぎます（接続ポイントは最小 {} mm²）
 {}: accessory {} fits none of the device's parts	{}: アクセサリ {} は機器のどの部品にも適合しません
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 操作部 {} は床面から {} mm です (推奨 {} … {} mm)
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: 記号を引き継ぎますが、検索方向に機能がありません。以前の記号を保持します
+{}: adopts its tag, but the function in its search direction is {} now	{}: 記号を引き継ぎますが、検索方向にある機能は現在 {} です
 {}: air-termination rod {} stands off the roofs	{}：突針 {} は屋根の外にあります
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
 {}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません

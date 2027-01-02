@@ -4254,7 +4254,10 @@ impl Editor {
                 Drag::Move { applied, moving, .. } => {
                     moving.finish(prj.write(), page_i);
                     if applied.x != 0.0 || applied.y != 0.0 {
-                        openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection);
+                        match self.gestures.held(Role::KeepTags, mods) {
+                            true => openecraft_core::adoption::keep_tags(prj.write(), page_i, &self.selection),
+                            false => _ = openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection),
+                        }
                     }
                     let pg = &prj.pages[page_i];
                     let moved_symbols = pg.symbols.iter().any(|s| self.selection.contains(&s.id)) || pg.junctions.iter().any(|j| self.selection.contains(&j.id));

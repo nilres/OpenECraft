@@ -355,6 +355,7 @@ Inch	Polegada
 Incomplete	Incompleto
 Info	Informação
 Input	Entrada
+Input bytes	Bytes de entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
@@ -633,6 +634,7 @@ Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
 Outline	Contorno
 Output	Saída
+Output bytes	Bytes de saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
 Overlap of nibbling hits (0 … 0.9)	Sobreposição dos golpes de roedura (0 … 0.9)
@@ -913,6 +915,7 @@ Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
 Slot	Ranhura
+Slot number	Número do slot
 Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
@@ -1032,6 +1035,7 @@ To check	A verificar
 Tools	Ferramentas
 Top	Superior
 Total	Total
+Total quantity	Quantidade total
 Total weight	Peso total
 Transformer	Transformador
 Tutorial	Tutorial
@@ -1088,6 +1092,8 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Value set	Conjunto de valores
+Values	Valores
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão

@@ -3,6 +3,7 @@
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
 (open)	(разомкнута)
+(part not in project – synchronize parts)	(изделия нет в проекте – синхронизируйте изделия)
 - - closes a loop, not to scale	- - замыкает петлю, не в масштабе
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффи
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функция перенимает обозначение у соседа в направлении поиска, но там никого нет, или у соседа теперь другое обозначение. Функция сохраняет прежнее обозначение. Решение: переместите её к её устройству, переймите обозначение в её свойствах или введите обозначение, чтобы оно стало собственным.
 A harness goes with the source harness, an enclosure with the source panel	Жгут указывается с источником harness, корпус с источником panel
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Принадлежность {} сс
 Accumulator	Гидроаккумулятор
 Accuracy	Точность
 Accuracy class	Класс точности
+Across	Поперёк
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
 Active channel of a safety pair	Активный канал пары безопасности
@@ -119,6 +122,7 @@ Address {} is used by {} and {}	Адрес {} используется {} и {}
 Adhesive	Клей
 Adjustable output voltage	Регулируемое выходное напряжение
 Administer the server	Администрирование сервера
+Adopted tags	Перенятые обозначения
 Alarm limit H	Аварийный предел H
 Alarm limit HH	Аварийный предел HH
 Alarm limit L	Аварийный предел L
@@ -163,6 +167,8 @@ Approvals	Сертификаты соответствия
 Approved by	Утвердил
 Areas filled with a colour of their own are filled in the colour of their line.	Области, залитые собственным цветом, заливаются цветом своей линии.
 Arms {} and {}	Плечи {} и {}
+Assembly overview	Обзор сборок
+Assembly part	Изделие сборки
 Asset number	Инвентарный номер
 Assumed	Принято
 At most {} pieces can be drawn at once	За один раз можно начертить не более {} частей
@@ -219,6 +225,7 @@ Bonding {}	Уравнивание потенциалов {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки по дереву страниц (structure, по умолчанию) или группой на каждый тип страницы (page_type)
 Both ends	Оба конца
 Bounce time	Время дребезга
+Boxes only	Только блоки устройств
 Brake (electromagnetic)	Тормоз (электромагнитный)
 Brake torque	Тормозной момент
 Brake voltage	Напряжение тормоза
@@ -1028,6 +1035,7 @@ Inner wall {}, side {}	Внутренняя стена {}, сторона {}
 Input delay	Задержка входа
 Input voltage	Входное напряжение
 Inputs from	Входы от
+Inputs used	Использовано входов
 Inrush current	Пусковой ток
 Inside (°C)	Внутри (°C)
 Inside a square: a QR code with this content	Внутри квадрата: QR-код с этим содержимым
@@ -1393,6 +1401,7 @@ Names structure identifier row {}, which the files do not have	Ссылаетс�
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
 Needs the right {}	Требуется право {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не книга Excel (.xlsx) и не файл CSV в UTF-8
+Nesting level	Уровень вложенности
 Net {}	Цепь {}
 Nets	Цепи
 Network (m)	Сеть (м)
@@ -1573,6 +1582,7 @@ Output power	Выходная мощность
 Output signal	Выходной сигнал
 Output voltage	Выходное напряжение
 Outputs to	Выходы на
+Outputs used	Использовано выходов
 Outside	За пределами
 Outside of wall {}	Наружная сторона стены {}
 Outside the folder that may be used	Вне разрешённой папки
@@ -1619,6 +1629,7 @@ PLC assignment list	Список назначений ПЛК
 PLC card 8 digital inputs	Плата ПЛК, 8 дискретных входов
 PLC card 8 digital outputs	Плата ПЛК, 8 дискретных выходов
 PLC card data of {} without PLC points	Данные платы ПЛК {} без подключений ПЛК
+PLC card overview	Обзор плат ПЛК
 PLC card {} is not assigned to a station	Плата ПЛК {} не назначена станции
 PLC card {}: station {} does not exist	Плата ПЛК {}: станция {} не существует
 PLC channel {}	Канал ПЛК {}
@@ -1732,6 +1743,7 @@ Pin {} of plug {} has only the other side	У контакта {} разъёма 
 Pipe	Труба
 Piston diameter	Диаметр поршня
 Piston rod diameter	Диаметр штока
+Placed macros	Размещённые макросы
 Planned	Запланирован
 Plant	Установка
 Plant number	Номер установки
@@ -1894,6 +1906,7 @@ Pushbutton NO	Кнопка, замыкающая
 Pyramid roof	Шатровая крыша
 QR code	QR-код
 Qty	Кол-во
+Qty per assembly	Кол-во на сборку
 RCD {} mA	УЗО {} mA
 Radian	Радиан
 Radiation	Излучение
@@ -2085,6 +2098,7 @@ Scenario step	Шаг сценария
 Schematic (multi-line)	Схема (многолинейное изображение)
 Schematic A4 portrait	Схема A4 книжная
 Screen fabric, 5 % open	Экранная ткань, 5 % открыто
+Search direction of tag adoption	Направление поиска при перенятии обозначения
 Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
@@ -2687,6 +2701,7 @@ Timer relay coil, off-delay	Катушка реле времени, с заде�
 Timer relay coil, on-delay	Катушка реле времени, с задержкой срабатывания
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
 Title blocks and report forms	Основные надписи и формы отчётов
+Title page	Титульный лист
 To order	Заказать
 To the left	Влево
 To the right	Вправо
@@ -3244,6 +3259,8 @@ yellow	жёлтый
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провод {} мм² тоньше, чем принимает точка подключения (не менее {} мм²)
 {}: accessory {} fits none of the device's parts	{}: принадлежность {} не подходит ни к одному изделию устройства
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган управления {} находится на высоте {} мм над полом, рекомендуется {} … {} мм
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: перенимает обозначение, но в направлении поиска нет ни одной функции; сохраняется прежнее обозначение
+{}: adopts its tag, but the function in its search direction is {} now	{}: перенимает обозначение, но функция в направлении поиска теперь {}
 {}: air-termination rod {} stands off the roofs	{}: молниеприёмный стержень {} стоит вне крыш
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
 {}: block {} has no terminal on level {}	{}: в блоке {} нет клеммы на ярусе {}

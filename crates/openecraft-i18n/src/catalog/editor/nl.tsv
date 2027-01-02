@@ -1115,6 +1115,7 @@ Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatst
 End	Einde
 End angle	Eindhoek
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Eindsteunen en afdekplaten uit de technische gegevens van de klemartikelen (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Einde van een verplaatsing: overgenomen apparaatcoderingen blijven zoals ze zijn
 End of the arc	Einde van de boog
 End point	Eindpunt
 Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in: andere gebruikers zien deze bij je vergrendelingen.
@@ -1530,7 +1531,6 @@ Index	Index
 Indices	Indices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Eerste inspectie (IEC 60364-6, DIN VDE 0100-600): ingevuld uit het schema, de resultaten hier ingevoerd
 Inner walls	Binnenwanden
-Input bytes	Ingangsbytes
 Input of the PLC	Ingang van de PLC
 Inputs	Ingangen
 Insert	Invoegen
@@ -2063,6 +2063,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Geen macrokader past bij het filter.
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
+No neighbour to adopt the tag from; it keeps the one it had	Geen buur om de codering van over te nemen; de vorige blijft
 No numbers for	Geen nummers voor
 No option fits the filter.	Geen optie voldoet aan het filter.
 No other cabinet in the project	Geen andere kast in het project
@@ -2077,6 +2078,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Geen pinindeling in de technische gegevens van het artikel: de pinnen worden in een rij getoond (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Er is geen te vervangen plaatsing aangevinkt
 No plugin adds a pane.	Geen plug-in voegt een paneel toe.
+No potential symbol is placed yet	Er is nog geen potentiaalsymbool geplaatst
 No problems found	Geen problemen gevonden
 No program: the outputs are what is set by hand.	Geen programma: de uitgangen zijn wat handmatig is ingesteld.
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
@@ -2324,7 +2326,6 @@ Outer walls	Buitenwanden
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
 Outlines	Contouren
-Output bytes	Uitgangsbytes
 Output failed: {}	Uitvoer mislukt: {}
 Output of the PLC	Uitgang van de PLC
 Output to another project	Uitvoer naar een ander project
@@ -2495,6 +2496,7 @@ Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plaatst alle apparaten in de lijst in één keer, elk naast het vorige. Ctrl+klik of Shift+klik in de lijst kiest er enkele.
+Places in the drawing	Plaatsen in de tekening
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
 Placing {} devices in a row	{} apparaten op een rij plaatsen
@@ -3872,9 +3874,7 @@ User / group	Gebruiker / groep
 User defined property	Door de gebruiker gedefinieerde eigenschap
 User names, separated by commas	Gebruikersnamen, gescheiden door komma's
 User setting: the page of the target in projects created with New project	Gebruikersinstelling: de pagina van het doel in projecten die met Nieuw project worden gemaakt
-Value set	Waardenset
 Value sets	Waardensets
-Values	Waarden
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
@@ -4201,6 +4201,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (vergrendeld door {})
 {} (missing)	{} (ontbreekt)
 {} (no such device)	{} (apparaat bestaat niet)
+{} (not defined)	{} (niet gedefinieerd)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (open)	{} (open)
 {} (own list)	{} (eigen lijst)

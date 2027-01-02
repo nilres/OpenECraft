@@ -3,6 +3,7 @@
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
 (open)	(otwarty)
+(part not in project – synchronize parts)	(brak artykułu w projekcie – zsynchronizuj artykuły)
 - - closes a loop, not to scale	- - zamyka pętlę, nie w skali
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynn
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Funkcja przejmuje swoje oznaczenie od sąsiada w kierunku wyszukiwania, ale nikogo tam nie ma albo sąsiad ma teraz inne oznaczenie. Funkcja zachowuje dotychczasowe oznaczenie. Rozwiązanie: przesuń ją obok jej urządzenia, przejmij oznaczenie w jej właściwościach lub wpisz oznaczenie, aby było jej własne.
 A harness goes with the source harness, an enclosure with the source panel	Wiązka należy do źródła harness, obudowa do źródła panel
 A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Akcesorium {} odwołuje się do niez
 Accumulator	Akumulator hydrauliczny
 Accuracy	Dokładność
 Accuracy class	Klasa dokładności
+Across	W poprzek
 Activate option {} first: it hides content of these pages	Najpierw aktywuj opcję {}: ukrywa ona zawartość tych stron
 Activate option {} in the target project first	Najpierw aktywuj opcję {} w projekcie docelowym
 Active channel of a safety pair	Aktywny kanał pary bezpieczeństwa
@@ -120,6 +123,7 @@ Address {} is used by {} and {}	Adres {} jest używany przez {} i {}
 Adhesive	Klejenie
 Adjustable output voltage	Regulowane napięcie wyjściowe
 Administer the server	Administrowanie serwerem
+Adopted tags	Przejęte oznaczenia
 Alarm limit H	Próg alarmowy H
 Alarm limit HH	Próg alarmowy HH
 Alarm limit L	Próg alarmowy L
@@ -166,6 +170,8 @@ Approved by	Zatwierdził
 Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
 Assemblies that contain themselves	Zespoły zawierające same siebie
+Assembly overview	Przegląd zespołów
+Assembly part	Artykuł zespołu
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
 At most {} pieces can be drawn at once	Liczba części rysowanych naraz: najwyżej {}
@@ -223,6 +229,7 @@ Bonding {}	Połączenie wyrównawcze {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Zakładki według drzewa stron (structure, domyślnie) lub w grupie na typ strony (page_type)
 Both ends	Oba końce
 Bounce time	Czas drgań styków
+Boxes only	Tylko skrzynki urządzeń
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
 Brake torque	Moment hamowania
 Brake voltage	Napięcie hamulca
@@ -1040,6 +1047,7 @@ Inner wall {}, side {}	Ściana wewnętrzna {}, strona {}
 Input delay	Opóźnienie wejścia
 Input voltage	Napięcie wejściowe
 Inputs from	Wejścia z
+Inputs used	Użyte wejścia
 Inrush current	Prąd załączania
 Inside (°C)	Wewnątrz (°C)
 Inside a square: a QR code with this content	Wewnątrz kwadratu: kod QR z tą treścią
@@ -1406,6 +1414,7 @@ Names structure identifier row {}, which the files do not have	Wskazuje wiersz {
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Needs the right {}	Wymaga uprawnienia {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	To nie jest ani skoroszyt programu Excel (.xlsx), ani plik CSV w UTF-8
+Nesting level	Poziom zagnieżdżenia
 Net {}	Sieć {}
 Nets	Sieci
 Network (m)	Sieć (m)
@@ -1587,6 +1596,7 @@ Output power	Moc wyjściowa
 Output signal	Sygnał wyjściowy
 Output voltage	Napięcie wyjściowe
 Outputs to	Wyjścia do
+Outputs used	Użyte wyjścia
 Outside	Na zewnątrz
 Outside of wall {}	Zewnętrzna strona ściany {}
 Outside the folder that may be used	Poza dozwolonym folderem
@@ -1633,6 +1643,7 @@ PLC assignment list	Lista przyporządkowań PLC
 PLC card 8 digital inputs	Karta PLC 8 wejść cyfrowych
 PLC card 8 digital outputs	Karta PLC 8 wyjść cyfrowych
 PLC card data of {} without PLC points	Dane karty PLC {} bez punktów PLC
+PLC card overview	Przegląd kart PLC
 PLC card {} is not assigned to a station	Karta PLC {} nie jest przypisana do stacji
 PLC card {}: station {} does not exist	Karta PLC {}: stacja {} nie istnieje
 PLC channel {}	Kanał PLC {}
@@ -1748,6 +1759,7 @@ Pin {} of plug {} has only the other side	Pin {} wtyku {} ma tylko drugą stron�
 Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
+Placed macros	Umieszczone makra
 Planned	Zaplanowana
 Plant	Instalacja
 Plant number	Numer instalacji
@@ -1910,6 +1922,7 @@ Pushbutton NO	Przycisk NO
 Pyramid roof	Dach namiotowy
 QR code	Kod QR
 Qty	Ilość
+Qty per assembly	Ilość na zespół
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Promieniowanie
@@ -2101,6 +2114,7 @@ Scenario step	Krok scenariusza
 Schematic (multi-line)	Schemat (wielokreskowy)
 Schematic A4 portrait	Schemat A4 pionowo
 Screen fabric, 5 % open	Tkanina screen, 5 % otwarcia
+Search direction of tag adoption	Kierunek wyszukiwania przy przejmowaniu oznaczenia
 Second	Sekunda
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
@@ -2710,6 +2724,7 @@ Timer relay coil, off-delay	Cewka przekaźnika czasowego, opóźnione odpadanie
 Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałanie
 Title block {} comes from standard {}, further down the list than {}	Tabliczka rysunkowa {} pochodzi z normy {}, niżej na liście niż {}
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
+Title page	Strona tytułowa
 To order	Do zamówienia
 To the left	W lewo
 To the right	W prawo
@@ -3270,6 +3285,8 @@ yellow	żółty
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: przewód {} mm² jest cieńszy, niż przyjmuje punkt połączenia (co najmniej {} mm²)
 {}: accessory {} fits none of the device's parts	{}: akcesorium {} nie pasuje do żadnej części urządzenia
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: element sterowniczy {} znajduje się {} mm nad podłogą, zalecane {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: przejmuje swoje oznaczenie, ale w jego kierunku wyszukiwania nie ma żadnej funkcji; zachowuje dotychczasowe oznaczenie
+{}: adopts its tag, but the function in its search direction is {} now	{}: przejmuje swoje oznaczenie, ale funkcja w jego kierunku wyszukiwania to teraz {}
 {}: air-termination rod {} stands off the roofs	{}: iglica odgromowa {} stoi poza dachami
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has no terminal on level {}	{}: blok {} nie ma zacisku na piętrze {}
