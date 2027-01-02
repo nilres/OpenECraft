@@ -446,7 +446,10 @@ impl App {
     pub(super) fn run_profile(&mut self, ctx: &egui::Context, p: &openecraft_core::model::integration::ExportProfile, e: Option<&openecraft_api::Exporter>) {
         let Some(e) = e else { return self.notify_error(ctx, tr_fmt!("Unknown format: {}", p.exporter)) };
         match profile_run(p, e) {
-            Ok((lang, args)) => self.run_exporter_with(ctx, e, lang, args),
+            Ok((lang, args)) => {
+                let (name, args) = self.export_args(e, lang, args, takes_open_page(p, e));
+                self.start_export(ctx, e, lang, name, args, None);
+            }
             Err(err) => self.notify_error(ctx, err),
         }
     }
@@ -482,6 +485,11 @@ impl App {
             }
         });
     }
+}
+
+/// Whether an export run by a profile takes the page open: not when the profile says all pages (an empty `page`).
+pub(super) fn takes_open_page(p: &openecraft_core::model::integration::ExportProfile, e: &openecraft_api::Exporter) -> bool {
+    !p.options.contains_key("page") || e.params.iter().any(|q| q.name == "page" && q.required)
 }
 
 /// The language and the arguments an export runs with by a profile: its parameters, and
