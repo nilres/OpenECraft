@@ -166,6 +166,12 @@ laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mi
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
 
+*Schéma de rapport* dans les propriétés d'un bornier, d'un connecteur, d'un câble ou d'un autre appareil
+(`device.report_scheme`, `cable.report_scheme`) nomme un schéma de rapport propre : dans un bloc avec des pages par
+groupe, les pages de cet appareil le prennent à la place du schéma du bloc, avec ses colonnes, ses lignes par page et son
+titre. Le schéma du bloc reste quand le rapport n'a pas de schéma de ce nom ou quand celui-ci groupe les lignes selon une
+autre colonne.
+
 **Noms, descriptions et structure des pages d'un bloc** : *Numéroter les pages à chaque
 génération* continue le compte depuis la dernière page avant le bloc : *Décalage* est la
 distance à celle-ci et *Multiple suivant de* arrondit vers le haut (la page 12 avec 5 et 10
