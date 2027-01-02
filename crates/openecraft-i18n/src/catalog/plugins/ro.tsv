@@ -1909,7 +1909,6 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi sau
 copper or aluminium	copper sau aluminium
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection sau inspection_data
-devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)

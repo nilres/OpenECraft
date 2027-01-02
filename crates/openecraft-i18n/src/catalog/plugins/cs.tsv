@@ -1910,7 +1910,6 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi neb
 copper or aluminium	copper nebo aluminium
 device (default), position, cross_section or number	device (výchozí), position, cross_section nebo number
 devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection nebo inspection_data
-devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)

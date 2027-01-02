@@ -1910,7 +1910,6 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ou 
 copper or aluminium	copper ou aluminium
 device (default), position, cross_section or number	device (padrão), position, cross_section ou number
 devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection ou inspection_data
-devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (padrão): o comprimento indicado; free: o do espaço livre onde está; neighbour: o do trilho, canaleta ou barramento mais próximo na mesma direção, com as duas extremidades se estiver ao lado
 error, warning, info, off, or default to take the change back	error, warning, info, off ou default para desfazer a alteração
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)

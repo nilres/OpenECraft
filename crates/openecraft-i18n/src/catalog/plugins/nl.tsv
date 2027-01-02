@@ -1910,7 +1910,6 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi of 
 copper or aluminium	copper of aluminium
 device (default), position, cross_section or number	device (standaard), position, cross_section of number
 devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection of inspection_data
-devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection of inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standaard): de opgegeven lengte; free: die van de vrije ruimte waarin het ligt; neighbour: die van de dichtstbijzijnde rail, goot of railsysteem in dezelfde richting, met beide uiteinden als het ernaast ligt
 error, warning, info, off, or default to take the change back	error, warning, info, off, of default om de wijziging ongedaan te maken
 false takes the acceptance back (default true)	false trekt de acceptatie in (standaard true)
