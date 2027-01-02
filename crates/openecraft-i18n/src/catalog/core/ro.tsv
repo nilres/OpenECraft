@@ -2,6 +2,7 @@
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
+- - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un document PDF/A nu permite nici parolă, nici ieșire doar pentru citire
 A blind is lowered by 0 to 1 of its window	O jaluzea este coborâtă cu 0 până la 1 din fereastra sa
 A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	O carcasă nu poate fi propriul șablon
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An escape route has at least two points	O cale de evacuare are cel puțin două puncte
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	O cale de evacuare are între {} și {} mm lățime; una mai lată este o zonă anti-panică sau mai multe căi
+An export profile cannot keep a password: everyone who opens the project could read it	Un profil de export nu poate păstra o parolă: oricine deschide proiectul ar putea să o citească
 An observer has to stand in the floor plan of {}	Un observator trebuie să se afle în planul lui {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 An outline has 3 to {} corners, not {}	Un contur are între 3 și {} colțuri, nu {}
@@ -1351,6 +1354,7 @@ NO contact, on-delay KT (GOST)	Contact ND, temporizare la anclanșare KT (GOST)
 NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Numele fiecărui fișier cu substituenții indicatoarelor, / între foldere, de ex. {page.function}/{page.name} {page.description}; {prop:…} pentru orice proprietate a paginii sau a proiectului (implicit: numele complet al paginii)
 Name written as creator and editor	Nume scris ca autor și editor
 Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
 Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
@@ -1622,6 +1626,7 @@ Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
+Pages as PDF documents (ZIP)	Pagini ca documente PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
 Panel 1	Tablou 1
 Panel 2	Tablou 2
@@ -1657,6 +1662,7 @@ Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
 Passing NO contact, on release	Contact ND de trecere, la revenire
 Passive components	Componente pasive
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Parola cerută de cititor înainte de a deschide PDF-ul, cu litere, cifre și semne de pe tastatura engleză; fișierul este criptat cu AES-256 (nu cu pdfa)
 Performance level (PL)	Nivel de performanță (PL)
 Permitted (s)	Permis (s)
 Phase (L)	Fază (L)
@@ -1915,6 +1921,7 @@ Report definitions	Definiții de raport
 Report form	Formular de raport
 Report kind	Tip de raport
 Report pages	Pagini de raport
+Report scheme	Schemă de raport
 Report scheme {} comes from standard {}, further down the list than {}	Schema de raport {} provine din standardul {}, mai jos în listă decât {}
 Report schemes	Scheme de raport
 Report {} is not available: the plugin that provides it is not loaded	Raportul {} nu este disponibil: pluginul care îl furnizează nu este încărcat
@@ -2339,6 +2346,7 @@ The DXF file is incomplete: its end is missing	Fișierul DXF este incomplet: îi
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The ID {} ({}) is used more than once	ID-ul {} ({}) este folosit de mai multe ori
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-ul poate fi citit, tipărit și copiat, dar nu modificat sau comentat; cititoarele respectă această regulă, nu este un lacăt (nu cu pdfa)
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
 The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
 The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
@@ -2470,6 +2478,7 @@ The pages were changed after the submission; submit the revision again	Paginile 
 The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Parola unui PDF are cel mult 127 de litere, cifre și semne de pe tastatura engleză
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schema desenează ecranul la alte capete decât cele indicate de cablu; lista de conexiuni urmează schema. Remediu: plasați un simbol de ecran de cablu la fiecare capăt la care este conectat ecranul sau modificați capetele ecranului cablului.
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
@@ -2691,6 +2700,7 @@ Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
+Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2798,6 +2808,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
+Without a node: {}	Fără nod: {}
 Word document	Document Word
 Working line	Conductă de lucru
 Workshop, fine work	Atelier, lucrări fine
@@ -3358,4 +3369,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
-Report scheme	Schemă de raport

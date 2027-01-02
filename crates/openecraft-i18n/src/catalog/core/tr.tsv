@@ -2,6 +2,7 @@
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
+- - closes a loop, not to scale	- - bir döngüyü kapatır, ölçekli değil
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
 10 · Pump room	10 · Pompa odası
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Bir PDF/A belgesi ne parola ne de salt okunur çıktı kabul eder
 A blind is lowered by 0 to 1 of its window	Bir güneşlik penceresinin 0 ila 1'i kadar indirilir
 A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
@@ -136,6 +138,7 @@ An enclosure needs a name	Panonun bir adı olmalı
 An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An escape route has at least two points	Bir kaçış yolunun en az iki noktası vardır
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Bir kaçış yolu {} ila {} mm genişliğindedir; daha geniş olan bir panik önleme alanı veya birkaç yoldur
+An export profile cannot keep a password: everyone who opens the project could read it	Bir dışa aktarma profili parola saklayamaz: projeyi açan herkes onu okuyabilir
 An observer has to stand in the floor plan of {}	Bir gözlemci {} kat planı içinde durmalıdır
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 An outline has 3 to {} corners, not {}	Bir dış hattın 3 ile {} arasında köşesi olur, {} değil
@@ -1355,6 +1358,7 @@ NO contact, on-delay KT (GOST)	NA kontak, çekmede gecikmeli KT (GOST)
 NO contact, on-delay TLR (JIS)	NA kontak, çekmede gecikmeli TLR (JIS)
 NO contact, timed closing (NFPA)	NA kontak, gecikmeli kapanan (NFPA)
 Nailboard {}	Çivili tahta {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Her dosyanın adı, antet yer tutucularıyla, klasörler arasında /, örn. {page.function}/{page.name} {page.description}; {prop:…} sayfanın veya projenin herhangi bir özelliği için (varsayılan: tam sayfa adı)
 Name written as creator and editor	Oluşturan ve düzenleyen olarak yazılan ad
 Names building level {}, which the files do not have	Dosyalarda olmayan {} katına başvuruyor
 Names enclosure {}, which the files do not have	Dosyalarda olmayan {} panosuna başvuruyor
@@ -1629,6 +1633,7 @@ Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: pages of the panel layout and of buildings stay in their project	{} sayfası: pano yerleşimi ve bina sayfaları kendi projelerinde kalır
 Page {}: unknown symbol {}	{} sayfası: bilinmeyen sembol {}
+Pages as PDF documents (ZIP)	PDF belgeleri olarak sayfalar (ZIP)
 Pages of subproject {} cannot be taken out again	{} alt projesinin sayfaları tekrar dışarı alınamaz
 Panel 1	Pano 1
 Panel 2	Pano 2
@@ -1663,6 +1668,7 @@ Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
 Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
 Passing NO contact, on release	Darbeli NA kontak, bırakmada
 Passive components	Pasif bileşenler
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Okuyucunun PDF'yi açmadan önce sorduğu parola, İngilizce klavyenin harf, rakam ve işaretleriyle; dosya AES-256 ile şifrelenir (pdfa ile olmaz)
 Performance level (PL)	Performans seviyesi (PL)
 Permitted (s)	İzin verilen (s)
 Phase (L)	Faz (L)
@@ -1921,6 +1927,7 @@ Report definitions	Rapor tanımları
 Report form	Rapor formu
 Report kind	Rapor türü
 Report pages	Rapor sayfaları
+Report scheme	Rapor şeması
 Report scheme {} comes from standard {}, further down the list than {}	Rapor düzeni {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Report schemes	Rapor şemaları
 Report {} is not available: the plugin that provides it is not loaded	{} raporu kullanılamıyor: onu sağlayan eklenti yüklü değil
@@ -2346,6 +2353,7 @@ The DXF file is incomplete: its end is missing	DXF dosyası eksik: sonu yok
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The ID {} ({}) is used more than once	{} ({}) kimliği birden çok kez kullanılıyor
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF okunabilir, yazdırılabilir ve kopyalanabilir ama değiştirilemez veya yorumlanamaz; okuyucular bu kurala uyar, bir kilit değildir (pdfa ile olmaz)
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
 The PLC has no input or output {}	PLC'de {} girişi veya çıkışı yok
 The SolidCraft design has no bodies	SolidCraft tasarımında gövde yok
@@ -2479,6 +2487,7 @@ The pages were changed after the submission; submit the revision again	Sayfalar 
 The pairs the current passes through name connection point {}, which the definition does not have	Akımın geçtiği çiftler, tanımda olmayan {} bağlantı noktasını içeriyor
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Bir PDF'nin parolası İngilizce klavyenin en fazla 127 harf, rakam ve işaretinden oluşur
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Şema ekranı kablonun belirttiğinden farklı uçlarda çiziyor; bağlantı listesi şemayı izler. Çözüm: ekranın bağlandığı her uca bir kablo ekranı sembolü yerleştirin ya da kablo ekranının uçlarını değiştirin.
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
@@ -2702,6 +2711,7 @@ Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
@@ -2810,6 +2820,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Dizi içinde, serbest duran
 Within a suite, wall mounted	Dizi içinde, duvara monte
 Within a suite, wall mounted, roof covered	Dizi içinde, duvara monte, üstü kapalı
+Without a node: {}	Düğümsüz: {}
 Word document	Word belgesi
 Working line	Çalışma hattı
 Workshop, fine work	Atölye, hassas iş
@@ -3377,4 +3388,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-Report scheme	Rapor şeması

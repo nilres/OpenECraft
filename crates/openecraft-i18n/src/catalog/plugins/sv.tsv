@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Ett numreringsschema behöver segment, vart och ett med en egen nyckel och ett steg på 1 eller mer
 A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består av gemener, siffror och _: {}
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Ett lösenord i alternativen får inte börja eller sluta med ett mellanslag och inte ha ett kommatecken sist eller två i rad
 A pipe run keeps its corners: remove it and add it anew	En rörgata behåller sina hörn: ta bort den och lägg till den på nytt
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Ett runt urtag, en sexkant och en åttkant har ett mått: ange en diameter
