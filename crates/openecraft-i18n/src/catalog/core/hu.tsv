@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Egy nézet oszlopána
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van: későbbi számozásra illesztették be. Megoldás: futtassa a kérdőjeles azonosítókra a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van, vagy egy készüléknek nincs azonosítója: későbbi számozásra helyezték el vagy illesztették be, és egyetlen kimutatás sem sorol fel azonosító nélküli készüléket. Megoldás: futtassa rájuk a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A new row needs a value in the column {}	Az új sorhoz érték kell a(z) {} oszlopban
 A number for every level	Minden szinthez egy szám
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
@@ -154,6 +155,7 @@ An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 An outline has 3 to {} corners, not {}	Egy körvonalnak 3–{} sarka van, nem {}
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
+Analysed: its symbols and wires give devices, connections and reports	Kiértékelt: szimbólumai és vezetékei készülékeket, összeköttetéseket és kimutatásokat adnak
 Analysis	Analízis
 Another program changed library items of the master library during the send: the contents before that are in {}	Egy másik program a küldés közben megváltoztatta a törzskönyvtár elemeit: a korábbi tartalom itt van: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Egy másik programnak, amelyben a projekt meg van nyitva, vannak a műveletnaplóban olyan módosításai, amelyek még nincsenek a fájlokban: azokat rá hagyjuk
@@ -242,6 +244,7 @@ Bridge rectifier block	Hídegyenirányító (blokk)
 Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
+Brought forward	Áthozat
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
@@ -321,6 +324,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Carried forward	Átvitel
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
@@ -426,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	A(z)
 Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
 Connector pin-outs: mating faces and pin tables (SVG)	Csatlakozók lábkiosztása: csatlakozó felületek és lábtáblázatok (SVG)
+Connects automatically: the connections are made from the drawing	Automatikusan összeköt: az összeköttetések a rajzból jönnek létre
 Contact material	Érintkezőanyag
 Contactor (single-line)	Mágneskapcsoló (egyvonalas)
 Contactor at least (AC-3)	Mágneskapcsoló legalább (AC-3)
@@ -643,6 +648,7 @@ Downward shift of the connection point designations	A csatlakozásmegnevezések 
 Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
+Drawing only: takes no functions	Csak rajz: nem fogad funkciókat
 Drawn	Rajzolt
 Drill	Fúró
 Drilling	Fúrás
@@ -1233,6 +1239,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	{} makró: a frissítési séma csak néhány dobozát választja ki, a projekt pedig nevenként egy makrót őriz meg. Frissítse az összes dobozát
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
+Made from a report	Kimutatásból készül
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
@@ -1495,6 +1502,7 @@ Not a valid property library: {}	Nem érvényes tulajdonságkönyvtár: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (egy–hat betű, pl. LBU)
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
+Not analysed: its symbols and wires give no connections	Nem kiértékelt: szimbólumai és vezetékei nem adnak összeköttetéseket
 Not connected	Nincs bekötve
 Not found	Nem található
 Not grouped	Nincs csoportosítva
@@ -1682,7 +1690,10 @@ Page order	Oldalsorrend
 Page property of the property database (by key)	Oldal tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page types	Oldaltípusok
+Page {} already exists	A(z) {} oldal már létezik
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
+Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
@@ -2757,6 +2768,7 @@ Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
+Total {}	Összesen {}
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
 Trade	Szakág
@@ -2988,6 +3000,7 @@ auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
+automatic	automatikus
 back-up {}	tartalékvédelem: {}
 bayed (open)	sorolt (nyitott)
 below	lent
@@ -3031,6 +3044,7 @@ in {}	itt: {}
 in-line	átmenő
 incl.	beleértve
 instead of {}	{} helyett
+interactive	interaktív
 intolerable	elviselhetetlen
 ip (kA)	ip (kA)
 is	egyenlő
@@ -3124,6 +3138,7 @@ yellow	sárga
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
+{} and {} have no different values of {}	{} és {} nem tér el ebben: {}
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
@@ -3159,11 +3174,13 @@ yellow	sárga
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
 {} has no copper bars	{} esetén nincsenek rézsínek
+{} has no device tag	{}: nincs készülékazonosítója
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
 {} has no number at its end to count on	{} végén nincs folytatható szám
 {} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
+{} has no symbol for a function text	{} nem rendelkezik szimbólummal a funkciószöveghez
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
@@ -3237,6 +3254,7 @@ yellow	sárga
 {} lx, at most {} : 1	{} lx, legfeljebb {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, egyenletesség {}, UGR legfeljebb {}
 {} lx, uniformity {}, UGR {}	{} lx, egyenletesség {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nem ad készüléket: tartozék, vagy a termékcsoportja nem mond semmit a funkciójáról
 {} min {} s	{} perc {} mp
 {} mm above the floor	{} mm a padló felett
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik
@@ -3308,6 +3326,7 @@ yellow	sárga
 {}: a cable has 1 to {} cores	{}: egy kábelnek 1–{} ere van
 {}: a layer name has at most {} characters	{}: a rétegnév legfeljebb {} karakter
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: a rétegnév csak A–Z betűkből, számjegyekből és a _ - $ . karakterekből állhat
+{}: a new row cannot make a page of the type {}	{}: új sor nem hozhat létre {} típusú oldalt
 {}: a shield is drawn, but the cable is set to have none	{}: árnyékolás van rajzolva, de a kábel árnyékolás nélkülire van állítva
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: a szinttel megadott sorkapocsszámot a set_terminal, a sorkapocstábla vagy a szerkesztő tulajdonságai állítják be
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: egy {} mm²-es vezeték vastagabb, mint amit a csatlakozási pont befogad (legfeljebb {} mm²)

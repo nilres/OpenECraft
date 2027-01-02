@@ -32,6 +32,9 @@ Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition a
 und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespeichert)
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
+Die Adern von Kabeln werden in der Farbe der Ader gezeichnet. *Farbe der Adern von Kabeln* in *Verbindungen › Leitungskreuzungen…*
+(`set_wire_colors --cores potential`) zeichnet sie stattdessen in der Farbe ihres Potentials; eine am Draht selbst gesetzte
+Farbe gewinnt, und Auswertungen behalten die Farbe der Ader.
 *Farbcodes des Projekts* (im selben Fenster oder `set_wire_color_code`) ergänzen die Codes
 der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, etwa
 `LBU` hellblau für den Neutralleiter und `DBU` dunkelblau für DC-Steuerstromkreise; sie
@@ -146,6 +149,10 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Das Filterfeld des Kabel-Navigators behält die Kabel, deren Kennzeichen, Typ, Artikel oder
+Beschreibung den Text enthält. *Ansicht wählen* im Bereichsmenü (`⋯`) bietet *Kabel nach Struktur*,
+*Kabel nach Typ* und *Kabel nach Artikel* an; dieselben Ansichten zeigt `run_view`, mit dem Text als Eingabe `text`.
+
 Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
 Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
 fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
@@ -194,6 +201,17 @@ Fragezeichen im Kennzeichen (`-W?`). Jedes Kabel behält seine Buchstaben, solan
 *Kennbuchstaben jedes Kabels behalten* an ist. Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
 werden genannt.
 
+**Kabelartikel wählen…** in *Verbindungen › Kabel* gibt den erzeugten Kabeln (oder allen) einen
+Artikel: den ersten der Vorauswahlliste mit genug Adern für die Verbindungen und die Reserveadern.
+Ein Schutzleiter braucht eine grün-gelbe Ader, und kein anderer Leiter kommt auf eine solche. Ein
+Artikel ist nie dünner als das geplante Kabel und nie für eine niedrigere Spannung, als seine
+Potenziale angeben; von mehreren Spannungen wird die niedrigste genommen, die reicht. Was wegen
+fehlender Daten nicht verglichen werden kann, steht unter *Nicht nachgewiesen*. Die Liste, die
+Reserveadern und die Spannung jedes Eintrags gehören zum Projekt; ohne Liste kommt jeder Kabelartikel
+in Frage. *Artikel nur von Hand wählen* im Kabel-Navigator nimmt ein Kabel von der Auswahl aus.
+*Kabel erzeugen…* kann die Kabel im selben Schritt nummerieren und ihre Artikel wählen.
+Kabel freigegebener Seiten behalten ihren Artikel und werden genannt.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
@@ -202,11 +220,24 @@ die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nim
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
 
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
+hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
+
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
 Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; P1 und P2 zeigen nur, wo sie durchläuft. Potenziale, Strom und Schutz
 gehen durch wie bisher. `list_connections` und Auswertungsformate nennen die Wandler, durch die eine Verbindung läuft (`feedthroughs`), für alle, die nach der
 Liste verdrahten; wo sich mehrere Verbindungen die Leitungen eines Netzes teilen, wird keiner genannt. Ohne die Einstellung enden die Leitungen an P1 und P2.
+
+**Spleiße und Leitungsverbinder** (Symbole *Spleiß*, *Spleiß, vier Anschlüsse* und *Leitungsverbinder* bei den
+Klemmen) sind Betriebsmittel mit Kennzeichen und Artikeln. Jede Leitung endet an ihnen und ist eine eigene Verbindung, während das Potenzial durchgeht,
+anders als bei einem T-Stück, das nur sagt, wie ein Netz verdrahtet ist. *Durchgehende Verbindungen* in den Eigenschaften eines Spleißes
+(`function.continuous_points`, z. B. `1:2`, oder `1:2 3:4` bei vier Anschlüssen) nennt die Anschlüsse, zwischen denen ein Leiter ungeschnitten durchläuft,
+wie bei einer Abzweigklemme auf einer Leitung: Das ist eine Verbindung mit einer Nummer und einer Länge, die Listen nennen den Spleiß als einen, durch den
+sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Spleiß.
+Die Prüfung *Durchgehende Verbindungen von Spleißen* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
+einem Anschluss, den der Spleiß nicht hat.
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
@@ -641,3 +672,12 @@ Kennzeichen wieder in Einklang mit ihren Plätzen. Einmal vergebene Nummern werd
 wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewählt; jedes
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
+
+*Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
+(`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
+Betriebsmittel und seine Kontakte unbenannt; Klemmen, Spleiße, Stecker, SPS-Karten, Gerätekästen und platzierte
+Artikel erhalten immer eines, ebenso ein Symbol, dessen Kennzeichen eingegeben wurde. *Betriebsmittel
+nummerieren…* mit *Auch Betriebsmittel ohne Kennzeichen* nummeriert die Hauptfunktionen ohne Kennzeichen
+auf den Schaltplanseiten; Kontakte ohne Kennzeichen behalten keines, da ihr Betriebsmittel nicht bekannt
+ist. Bis dahin nennt die Prüfung `open_tags` diese Betriebsmittel. Befehle: `device_tags` mit `insertion`,
+`renumber_devices` mit `untagged`.

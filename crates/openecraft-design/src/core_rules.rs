@@ -1,10 +1,11 @@
 //! Assigning the connections of a cable to its cores by rule (roadmap F09.4): a protective
-//! conductor on a protective core, a shield on a shield, and a core that states the colour and
+//! conductor on a protective core, a shield on a shield, a core of the pair a definition point names, and one that states the colour and
 //! cross-section a connection asks for.
 
 pub use crate::cablegen::{core_kind, kind_of, Kind};
 use crate::geom::P;
 use crate::model::connection::ConnectionKey;
+use crate::model::line::pair_number;
 use crate::model::*;
 use crate::netlist::{connections, Connection, Netlist};
 use crate::parts::Part;
@@ -18,6 +19,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 pub enum Misfit {
     /// The cable has no core of its kind.
     Kind,
+    /// No core of its kind belongs to the pair a definition point names.
+    Pair,
     /// No core of its kind states the colour it asks for.
     Color,
     /// No core of its kind states a cross-section that suffices.
@@ -46,6 +49,7 @@ impl Place {
 /// has from the core it is on.
 struct Asks {
     kind: Kind,
+    pair: String,
     color: String,
     cross_section: Option<f32>,
 }
@@ -53,16 +57,48 @@ struct Asks {
 struct Core {
     name: String,
     kind: Kind,
+    pair: String,
     color: String,
     cross_section: Option<f32>,
 }
 
-fn asks(prj: &Project, c: &Connection) -> Asks {
+/// The pair indexes the definition points placed by hand name for the cores of their connections ([`ConnDef::pair`]).
+pub struct PairsAsked<'a> {
+    by_wire: HashMap<(usize, u64), &'a str>,
+    /// Those of connections not drawn yet, which have no wire.
+    planned: HashMap<ConnectionKey, &'a str>,
+}
+
+impl<'a> PairsAsked<'a> {
+    pub fn new(prj: &'a Project) -> PairsAsked<'a> {
+        let (mut by_wire, mut planned) = (HashMap::new(), HashMap::new());
+        for (pi, pg) in prj.pages.iter().enumerate() {
+            for d in pg.conn_defs.iter().filter(|d| !d.hidden && !d.pair.is_empty()) {
+                match d.planned() {
+                    Some((from, to)) => planned.entry(ConnectionKey::new(from.into(), to.into())).or_insert(d.pair.as_str()),
+                    None => by_wire.entry((pi, d.line)).or_insert(d.pair.as_str()),
+                };
+            }
+        }
+        PairsAsked { by_wire, planned }
+    }
+
+    /// The pair named for the core of `c`, empty where there is none.
+    pub fn of(&self, c: &Connection) -> &'a str {
+        if c.planned {
+            return self.planned.get(&c.key).copied().unwrap_or_default();
+        }
+        c.wires.iter().find_map(|w| self.by_wire.get(w)).copied().unwrap_or_default()
+    }
+}
+
+fn asks(prj: &Project, pairs: &PairsAsked, c: &Connection) -> Asks {
     let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
     let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
     let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
     Asks {
         kind: kind_of(prj, c),
+        pair: pairs.of(c).to_string(),
         // The colour of a potential is that of its single wires, not of a cable core.
         color: set(|w| &w.color).map(normalize_color).unwrap_or_default(),
         cross_section: set(|w| &w.cross_section).or(potential.map(|p| p.cross_section.as_str())).and_then(cross_section_mm2),
@@ -76,6 +112,7 @@ fn cores(prj: &Project, c: &Cable) -> Vec<Core> {
         let own = |v: Option<&String>| v.filter(|t| !t.is_empty()).cloned();
         Core {
             kind: core_kind(&name),
+            pair: c.pair_of(&name).to_string(),
             color: own(row.map(|r| &r.color)).or_else(|| palette.knows(&name).then(|| name.clone())).map(|t| normalize_color(&t)).unwrap_or_default(),
             cross_section: cross_section_mm2(&own(row.map(|r| &r.cross_section)).unwrap_or_else(|| c.cross_section.clone())),
             name,
@@ -88,6 +125,9 @@ fn cores(prj: &Project, c: &Cable) -> Vec<Core> {
 fn misfit(a: &Asks, c: &Core) -> Option<Misfit> {
     if a.kind != c.kind {
         return Some(Misfit::Kind);
+    }
+    if !a.pair.is_empty() && pair_number(&a.pair) != pair_number(&c.pair) {
+        return Some(Misfit::Pair);
     }
     if !a.color.is_empty() && a.color != c.color {
         return Some(Misfit::Color);
@@ -133,7 +173,8 @@ fn places(prj: &Project, conns: &[Connection], tag: &str, keep: bool, new: Optio
     let fixed: Vec<bool> = on.iter().map(|c| (new.is_some() && !joins(c)) || (!c.core.is_empty() && !rows.contains_key(&c.key))).collect();
     let mut closed: HashSet<usize> = cable.core_rows.iter().filter(|r| r.spare || r.connection.is_some_and(|k| !seen.contains(&k))).filter_map(|r| at(&r.name)).collect();
     closed.extend((0..on.len()).filter(|&i| fixed[i]).filter_map(|i| was[i]));
-    let asks: Vec<Asks> = on.iter().map(|c| asks(prj, c)).collect();
+    let pairs = PairsAsked::new(prj);
+    let asks: Vec<Asks> = on.iter().map(|c| asks(prj, &pairs, c)).collect();
     let fits = |i: usize, k: usize| misfit(&asks[i], &cores[k]).is_none();
     let mut stays: Vec<bool> = fixed.clone();
     let taken = loop {
@@ -168,7 +209,7 @@ fn places(prj: &Project, conns: &[Connection], tag: &str, keep: bool, new: Optio
         let why = || {
             let all: Vec<Option<Misfit>> = cores.iter().map(|k| misfit(&asks[i], k)).collect();
             // The nearest a core comes to it.
-            [None, Some(Misfit::CrossSection), Some(Misfit::Color)].into_iter().find(|m| all.contains(m)).map_or(Misfit::Kind, |m| m.unwrap_or(Misfit::NoneFree))
+            [None, Some(Misfit::CrossSection), Some(Misfit::Color), Some(Misfit::Pair)].into_iter().find(|m| all.contains(m)).map_or(Misfit::Kind, |m| m.unwrap_or(Misfit::NoneFree))
         };
         Place { key: c.key, was: was[i].map(|k| cores[k].name.clone()), core: core.map(|k| cores[k].name.clone()), misfit: (!ok).then(why) }
     }).collect()
