@@ -472,6 +472,7 @@ Cable passage to {}	Kabelgennemføring til {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabler og rør føres igen i baggrunden; indtil da viser 3D-visningen deres tidligere føringer.
 Cables and tubes	Kabler og slanger
 Cables between the same devices one after another	Kabler mellem de samme enheder efter hinanden
+Cables lead to the superior device	Kabler fører til den overordnede enhed
 Cables made by hand before the generated ones	Kabler lavet i hånden før de genererede
 Cables…	Kabler…
 Calculate in the Lighting tab starts the calculation again	Beregn i fanen Belysning starter beregningen igen
@@ -3958,6 +3959,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Titel eller standard, f.eks. VDE 0100-600
 To be set by hand:	Skal indstilles i hånden:
 To do	Mangler
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Til boksen -E5 i stedet for dens klemrække -E5-XD4: når kabler genereres eller nummereres efter ender, og i kabelrapporterne
 To the element selected first	Efter det først valgte element
 Toggle corner direction while drawing wires	Skift hjørneretning, mens der tegnes ledninger
 Toggle routing around symbols (wire tool)	Slå føring uden om symboler til/fra (ledningsværktøj)

@@ -74,9 +74,11 @@ fn the_rules_for_the_ends_of_cables_are_one_step() {
     s.cable_ends.0.swap(0, 3);
     open_wire_settings(&mut session, s.clone()).unwrap();
     s.cable_ends.0.pop();
+    s.superior_ends = true;
     open_wire_settings(&mut session, s.clone()).unwrap();
     session.commit(true);
     assert_eq!((session.history.rev, &session.prj.wire_settings.cable_ends), (rev + 1, &s.cable_ends));
+    assert!(session.prj.wire_settings.superior_ends);
     session.undo();
     assert!(session.prj.wire_settings.cable_ends.is_empty());
     assert_eq!(project(&session), before);

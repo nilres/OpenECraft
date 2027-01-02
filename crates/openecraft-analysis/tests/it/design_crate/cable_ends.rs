@@ -1,4 +1,4 @@
-use openecraft_core::cable_ends::{connections_of, devices};
+use openecraft_core::cable_ends::{connections_of, devices, target};
 use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist, PinRef};
@@ -136,4 +136,48 @@ fn every_connection_runs_from_the_source_to_the_target() {
     join(&mut k, 120.0, (COIL, "-K3"), (TERM, "-X2"));
     let list = |v: [&str; 3]| v.map(String::from).to_vec();
     assert_eq!(ends(&k.prj), [vec!["-X1".to_string(), "-X2".into()], list(["-K1", "-K2", "-K3"])]);
+}
+
+/// Two connections between the strips of the boxes -E5 and -E7, each between other strips, and one inside -E5.
+fn boxes() -> Project {
+    let mut k = Kit::new();
+    for (x, top, bottom) in [(60.0, "+A-E5-XD4", "+B-E7-XD1"), (90.0, "+A-E5-XD9", "+B-E7-XD6"), (120.0, "+A-E5-XD4", "+A-E5-XD9")] {
+        let (a, b) = (k.sym(TERM, x, 60.0, top, &x.to_string()), k.sym(TERM, x, 150.0, bottom, &x.to_string()));
+        let pin = |k: &Kit, id: u64, i: usize| k.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins[i].clone();
+        let (p, q) = (pin(&k, a, 1), pin(&k, b, 0));
+        k.wire((a, &p), (b, &q));
+    }
+    k.prj
+}
+
+#[test]
+fn the_target_of_a_cable_is_the_outermost_device_when_the_project_says_so() {
+    let mut prj = Project::default();
+    assert_eq!(target(&prj, "=S+A-E5-XD4"), "=S+A-E5-XD4");
+    prj.wire_settings.superior_ends = true;
+    for (tag, outer) in [("=S+A-E5-XD4", "=S+A-E5"), ("-E5-A2-XD4", "-E5"), ("+A-XD4", "+A-XD4"), ("-XD4", "-XD4"), ("", "")] {
+        assert_eq!(target(&prj, tag), outer, "{tag}");
+    }
+}
+
+#[test]
+fn cables_are_generated_from_box_to_box() {
+    use openecraft_core::cablegen::{generate, Options, Scope};
+    let made = |superior: bool, scope: Scope| {
+        let mut prj = boxes();
+        prj.wire_settings.superior_ends = superior;
+        let all = connections(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+        let out = generate(&mut prj, &all, &Options { scope, ..Default::default() });
+        out.cables.iter().map(|c| (c.from.clone(), c.to.clone(), c.cores.len())).collect::<Vec<_>>()
+    };
+    let list = |v: &[(&str, &str, usize)]| v.iter().map(|c| (c.0.to_string(), c.1.to_string(), c.2)).collect::<Vec<_>>();
+    assert_eq!(made(false, Scope::Project), list(&[("+A-E5-XD4", "+B-E7-XD1", 1), ("+A-E5-XD9", "+B-E7-XD6", 1)]));
+    let one = list(&[("+A-E5", "+B-E7", 2)]);
+    assert_eq!(made(true, Scope::Project), one);
+    // A run from the strip or from its box; the wire inside the box gets no cable.
+    for tag in ["+B-E7-XD1", "+B-E7"] {
+        let from = made(true, Scope::Devices([tag.to_string()].into()));
+        assert!(from.len() == 1 && from[0].0 == "+A-E5" && from[0].1 == "+B-E7", "{tag}: {from:?}");
+    }
+    assert!(made(true, Scope::Devices(["+A-E5".to_string()].into())).iter().all(|c| c.0 != c.1));
 }

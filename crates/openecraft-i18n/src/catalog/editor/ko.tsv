@@ -459,6 +459,7 @@ Cable markers	케이블 마커
 Cable passage to {}	{}(으)로의 케이블 통로
 Cables and tubes	케이블 및 튜브
 Cables between the same devices one after another	같은 장치 사이의 케이블은 연달아
+Cables lead to the superior device	케이블은 상위 장치로 연결됨
 Cables made by hand before the generated ones	수동으로 만든 케이블을 생성된 케이블보다 먼저
 Cables…	케이블…
 Calculate in the Lighting tab starts the calculation again	조명 탭에서 계산을 누르면 계산이 다시 시작됩니다
@@ -3841,6 +3842,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	제목 또는 표준 (예: VDE 0100-600)
 To be set by hand:	직접 설정:
 To do	할 일
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	단자대 -E5-XD4 대신 박스 -E5로: 케이블 생성, 끝 기준 번호 매기기 및 케이블 보고서에서
 To the element selected first	먼저 선택한 요소 기준
 Toggle corner direction while drawing wires	전선을 그리는 동안 꺾임 방향 전환
 Toggle routing around symbols (wire tool)	심볼 우회 경로 설정 켜기/끄기(전선 도구)

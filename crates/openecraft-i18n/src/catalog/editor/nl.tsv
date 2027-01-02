@@ -472,6 +472,7 @@ Cable passage to {}	Kabeldoorvoer naar {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabels en leidingen worden op de achtergrond opnieuw gerouteerd; tot dan toont de 3D-weergave hun eerdere routes.
 Cables and tubes	Kabels en slangen
 Cables between the same devices one after another	Kabels tussen dezelfde apparaten na elkaar
+Cables lead to the superior device	Kabels leiden naar het bovenliggende apparaat
 Cables made by hand before the generated ones	Met de hand gemaakte kabels vóór de gegenereerde
 Cables…	Kabels…
 Calculate in the Lighting tab starts the calculation again	Berekenen op het tabblad Verlichting start de berekening opnieuw
@@ -3958,6 +3959,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Titel of norm, bijv. VDE 0100-600
 To be set by hand:	Met de hand in te stellen:
 To do	Te doen
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Naar de kast -E5 in plaats van de klemmenstrook -E5-XD4: bij het genereren van kabels, het nummeren op uiteinden en in de kabelrapporten
 To the element selected first	Ten opzichte van het eerst gekozen element
 Toggle corner direction while drawing wires	Hoekrichting wisselen bij het tekenen van draden
 Toggle routing around symbols (wire tool)	Routering om symbolen aan / uit (draadgereedschap)

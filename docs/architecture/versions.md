@@ -207,6 +207,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The cables whose part is chosen by hand only (`Cable::manual_part`, F09.9).
 - The rules for the source and target of cables (`WireSettings::cable_ends`, F09.6).
 - The cables with their ends exchanged (`Cable::exchange_ends`, F09.6).
+- Whether cables lead to the superior device (`WireSettings::superior_ends`, F09.10).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**

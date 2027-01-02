@@ -604,6 +604,11 @@ bleiben also, wie sie waren; *Standardregeln* (`cable_end_rules --default true`)
 *Quelle und Ziel vertauschen* im Kontextmenü eines Kabels im Kabel-Navigator
 (`set_cable --exchange_ends true`) dreht ein einzelnes Kabel um. Die Verbindungen selbst behalten ihre Quelle.
 
+*Kabel führen zum übergeordneten Betriebsmittel* unter der Tabelle (`cable_end_rules --superior_devices true`) nimmt das
+äußerste Betriebsmittel, in dem ein Ende verschachtelt ist: Zwei Verbindungen zwischen Leisten in den Kästen `-E5` und `-E7`
+ergeben ein erzeugtes Kabel von `-E5` nach `-E7` statt eines je Leistenpaar. Die Nummerierung nach Enden und die Enden in
+der Kabelübersicht folgen; die Adern behalten ihre Anschlüsse.
+
 ## Verbindungsnummern
 
 Eine Nummer je Verbindung (alle ihre Leitungsstücke; die beiden Seiten einer

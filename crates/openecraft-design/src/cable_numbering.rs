@@ -48,7 +48,7 @@ fn places(prj: &Project, conns: &[Connection]) -> HashMap<String, (Place, (Strin
     let mut out: HashMap<String, (Place, (String, String))> = HashMap::new();
     for c in conns.iter().filter(|c| !c.cable.is_empty()) {
         let place = at(c.a.page, c.a.world(prj).unwrap_or_default());
-        let tag = |p: crate::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
+        let tag = |p: crate::netlist::PinRef| crate::cable_ends::target(prj, &prj.pages[p.page].symbols[p.sym].tag).to_string();
         let (a, b) = (tag(c.a), tag(c.b));
         let ends = if a < b { (a, b) } else { (b, a) };
         let entry = out.entry(c.cable.clone()).or_insert((NOWHERE, Default::default()));

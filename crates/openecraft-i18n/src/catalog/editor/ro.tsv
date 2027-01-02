@@ -471,6 +471,7 @@ Cable passage to {}	Trecere de cabluri spre {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cablurile și țevile sunt pozate din nou în fundal; până atunci vederea 3D arată traseele anterioare.
 Cables and tubes	Cabluri și tuburi
 Cables between the same devices one after another	Cablurile între aceleași aparate unul după altul
+Cables lead to the superior device	Cablurile duc la aparatul superior
 Cables made by hand before the generated ones	Cablurile create manual înaintea celor generate
 Cables…	Cabluri…
 Calculate in the Lighting tab starts the calculation again	Calculați în fila Iluminat pornește din nou calculul
@@ -3953,6 +3954,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Titlu sau standard, de ex. VDE 0100-600
 To be set by hand:	De setat manual:
 To do	De făcut
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	La cutia -E5 în loc de șirul ei -E5-XD4: la generarea cablurilor, la numerotarea după capete și în rapoartele de cabluri
 To the element selected first	Față de primul element selectat
 Toggle corner direction while drawing wires	Comutare direcție colț la desenarea conductoarelor
 Toggle routing around symbols (wire tool)	Comutare pozare în jurul simbolurilor (instrument conductor)

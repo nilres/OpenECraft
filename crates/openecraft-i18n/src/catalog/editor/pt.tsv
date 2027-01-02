@@ -471,6 +471,7 @@ Cable passage to {}	Passagem de cabos para {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cabos e tubos são roteados novamente em segundo plano; até lá a vista 3D mostra as rotas anteriores.
 Cables and tubes	Cabos e tubos
 Cables between the same devices one after another	Cabos entre os mesmos dispositivos em sequência
+Cables lead to the superior device	Os cabos levam ao dispositivo superior
 Cables made by hand before the generated ones	Cabos criados à mão antes dos gerados
 Cables…	Cabos…
 Calculate in the Lighting tab starts the calculation again	Calcular na guia Iluminação inicia o cálculo novamente
@@ -3954,6 +3955,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Título ou norma, p. ex. VDE 0100-600
 To be set by hand:	A ajustar à mão:
 To do	A fazer
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	À caixa -E5 em vez da sua régua -E5-XD4: ao gerar cabos, ao numerá-los pelas extremidades e nos relatórios de cabos
 To the element selected first	Pelo primeiro elemento selecionado
 Toggle corner direction while drawing wires	Alternar a direção do canto ao desenhar fios
 Toggle routing around symbols (wire tool)	Alternar roteamento em volta dos símbolos (ferramenta de fio)

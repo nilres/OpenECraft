@@ -472,6 +472,7 @@ Cable passage to {}	Passaggio cavi verso {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cavi e tubi vengono instradati di nuovo in background; fino ad allora la vista 3D mostra i percorsi precedenti.
 Cables and tubes	Cavi e tubi
 Cables between the same devices one after another	Cavi tra gli stessi dispositivi uno dopo l'altro
+Cables lead to the superior device	I cavi portano al dispositivo superiore
 Cables made by hand before the generated ones	I cavi creati a mano prima di quelli generati
 Cables…	Cavi…
 Calculate in the Lighting tab starts the calculation again	Calcola nella scheda Illuminazione riavvia il calcolo
@@ -3958,6 +3959,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Titolo o norma, ad es. VDE 0100-600
 To be set by hand:	Da impostare a mano:
 To do	Da fare
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Alla cassetta -E5 invece che alla sua morsettiera -E5-XD4: quando i cavi vengono generati o numerati per estremità, e nei report dei cavi
 To the element selected first	Rispetto al primo elemento selezionato
 Toggle corner direction while drawing wires	Cambia la direzione dell'angolo durante il disegno dei conduttori
 Toggle routing around symbols (wire tool)	Attiva/disattiva instradamento attorno ai simboli (strumento conduttore)

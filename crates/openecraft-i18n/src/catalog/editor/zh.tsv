@@ -458,6 +458,7 @@ Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
 Cables and tubes	电缆和管子
 Cables between the same devices one after another	相同设备之间的电缆连续编号
+Cables lead to the superior device	电缆通向上级设备
 Cables made by hand before the generated ones	手动创建的电缆排在自动生成的电缆之前
 Cables…	电缆…
 Calculate in the Lighting tab starts the calculation again	在“照明”选项卡中点击“计算”可重新开始计算
@@ -3839,6 +3840,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	标题或标准，例如 VDE 0100-600
 To be set by hand:	需要手动设置：
 To do	待完成
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	通向箱体 -E5 而不是其端子排 -E5-XD4：用于生成电缆、按两端编号以及电缆报表
 To the element selected first	以最先选择的元素为准
 Toggle corner direction while drawing wires	绘制导线时切换拐角方向
 Toggle routing around symbols (wire tool)	切换绕开符号布线（导线工具）

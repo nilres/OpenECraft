@@ -1,0 +1,1 @@
+- **Cables to the superior device:** with *Cables lead to the superior device* in *Connections › Wire crossings…*, cables are generated from box to box instead of from strip to strip in them; numbering by ends and the ends in the cable overview follow. On the command line and over MCP: `superior_devices` of `cable_end_rules` (#2404).
