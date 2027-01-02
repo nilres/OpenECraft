@@ -4,6 +4,7 @@
 //! replaces it, while cables and lines made by hand are never changed.
 
 use crate::cabledef;
+pub use crate::cabledef::is_protective_core;
 use crate::geom::{p, P};
 use crate::model::connection::ConnectionKey;
 use crate::model::*;
@@ -73,11 +74,6 @@ pub struct Outcome {
 
 /// Two devices, the smaller tag first, and the function the cable is for (0: all).
 type Group = (String, String, u64);
-
-/// A core designation of a protective conductor.
-pub fn is_protective_core(name: &str) -> bool {
-    matches!(crate::potentials::normalize_color(name).as_str(), "GNYE" | "YEGN" | "PE")
-}
 
 fn symbol(prj: &Project, at: PinRef) -> &SymbolInst {
     &prj.pages[at.page].symbols[at.sym]
@@ -339,7 +335,7 @@ fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, Kind)]) {
             names.insert(at, name.clone());
             name
         });
-        prj.cables[index].cores = names.join(" ");
+        prj.cables[index].order_cores(&names);
         for r in prj.cables[index].core_rows.iter_mut().filter(|r| r.connection == Some(*key)) {
             r.connection = None;
         }
@@ -353,7 +349,7 @@ fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, Kind)]) {
         let cable = &mut prj.cables[index];
         cable.core_rows.retain(|r| r.connection.is_some() || r.spare || !r.color.is_empty() || !r.cross_section.is_empty());
         names.retain(|n| cable.core_row(n).is_some());
-        cable.cores = names.join(" ");
+        cable.order_cores(&names);
     }
 }
 
