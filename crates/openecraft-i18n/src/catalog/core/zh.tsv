@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	视图的列只有标
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	设备或电缆的标识符带有问号：它在粘贴时被留待稍后编号。解决方法：为带问号的标识符运行设备编号或电缆编号，或手动指定标识符。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
@@ -279,6 +280,8 @@ Cable {} has several shields: give the id of one	电缆 {} 有多个屏蔽: 请�
 Cable {} is a {} cable on a {} connection	电缆 {} 是 {} 电缆，但用于 {} 连接
 Cable {} is used for {} bus connections	电缆 {} 用于 {} 个总线连接
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	电缆 {} 需要 {} mm 的弯曲半径，拖链 {} 为 {} mm
+Cable {}: its length is marked as known, but none is entered	电缆 {}：长度标记为已知，但未输入
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	电缆 {}：已知长度 {} m 小于其规划路径的 {} m
 Cables and wire numbers	电缆和线号
 Calculated with these opened terminals closed: {}	计算时将这些断开的端子视为闭合：{}
 Cam profile switch NC	曲线凸轮开关，常闭
@@ -629,6 +632,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN 符号库 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 物料主数据和物料清单 (CSV)
 ETIM class	ETIM 类别
+Each one in the project counts once	项目中每个计数一次
 Earth electrode	接地极
 Earth rod	垂直接地极
 East-west on a flat roof	平屋顶上东西向
@@ -783,6 +787,9 @@ Fluid power and process	流体动力和过程工程
 Fluid power settings	流体技术设置
 Flush-mounted in the floor	地面暗装
 Flush-mounted in the wall	墙内暗装
+Follows from the length of the cable	由电缆长度得出
+Follows from the length of the rail, duct or busbar in the panel layout	由安装板布局中导轨、线槽或母线的长度得出
+Follows from the system, the size and the build of the enclosure	由箱体的系统、尺寸和结构得出
 Foot switch NC	脚踏开关，常闭
 Foot switch NO	脚踏开关，常开
 Foot switch NO (NFPA)	脚踏开关，常开 (NFPA)
@@ -1446,6 +1453,7 @@ Observer {}	观察者 {}
 Octagon	8边形
 Of the free space	按空闲空间
 Of the nearest rail or duct	按最近的导轨或线槽
+Of the whole face	按整个面
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -1620,6 +1628,8 @@ Part differs	部件不同
 Part note	部件备注
 Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
+Part {} names no connection points of a single terminal	部件 {} 没有给出单个端子的连接点
+Part {} names the designation of its terminal; all terminals that get it would be one	部件 {} 给出了其端子的标识；所有获得该部件的端子将成为同一个端子
 Partial	部分
 Partition {}	隔板 {}
 Partly cloudy sky	多云天空
@@ -2226,6 +2236,9 @@ Suitable for drag chains	适用于拖链
 Sum	总和
 Sun {} h a year, {} h where it shines longest	全年日照 {} h，最长处 {} h
 Supplementary bonding	辅助等电位联结
+Supplementary field of the page's document kind (structure management)	页的文档类型附加字段（结构标识符管理）
+Supplementary field of the page's function (structure management)	页的功能附加字段（结构标识符管理）
+Supplementary field of the page's location (structure management)	页的位置附加字段（结构标识符管理）
 Supplementary fields	附加字段
 Suppliers	供应商
 Supply and metering	供电与计量
@@ -2273,6 +2286,7 @@ T fitting	T 型接头
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
 Tabloid landscape	Tabloid 横向
 Tachometer	转速表
+Tags still to be numbered	尚未编号的标识符
 Tank	油箱
 Tanks	储罐
 Tap	丝锥
@@ -2885,6 +2899,12 @@ is none of	不属于
 is not	不等于
 is not empty	不为空
 is one of	属于
+it has the part of its area	它使用其区域的部件
+it is a level of a multi-level terminal	它是多层端子的一层
+it is open	它是开放的
+it is placed by itself in the panel layout	它在安装板布局中单独放置
+its page is not evaluated	它所在的页不被评估
+its part names no connection points; give a part or their number	它的部件没有给出连接点；请指定部件或连接点数量
 leakage	泄漏
 low	低
 measuring	测量
@@ -2903,6 +2923,7 @@ on page {}	在页 {} 上
 on the door	在柜门上
 on the left	左侧
 on the right	右侧
+one drawing has {} connected connection points, the part has {}	一个图形有 {} 个已连接的连接点，部件有 {} 个
 orange	橙色
 over the door hinge, direct	经过门铰链，直接
 over the door hinge, via cable ducts	经过门铰链，经由线槽
@@ -2920,6 +2941,7 @@ rerouted (frozen route no longer possible)	已重新布线（冻结布线已不�
 resolved	已解决
 return	回流
 routed	已布线
+routed, known length of {} m stays	已布线，保留已知长度 {} m
 section {}	分节 {}
 shield clamp ({} mm away)	屏蔽夹（距离 {} mm）
 silver	银色
@@ -2967,6 +2989,7 @@ yellow	黄色
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	无法发送 {}：主库的另一个条目具有此键（请同时发送该条目，或重命名此条目）
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	无法发送 {}：项目没有将其保存在单独的文件中（其键或文件名重复）
 {} cannot exchange its tag with itself	{} 不能与自身交换标识符
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	已连接 {} 个连接点，部件有 {} 个；只有重新分配标识时才会拆分它
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
@@ -3024,6 +3047,7 @@ yellow	黄色
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no assignment of the form Set.Name=property	{} 不是 Set.Name=属性 形式的分配
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
+{} is no function of {}	{} 不是 {} 的功能
 {} is no luminaire for the ceiling	{} 不是天花板灯具
 {} is no structure: enter it as =A1+CAB1	{} 不是结构：请按 =A1+CAB1 的形式输入
 {} is no terminal: only a terminal can be drawn in pieces	{} 不是端子：只有端子可以分成多个部分绘制
@@ -3048,6 +3072,7 @@ yellow	黄色
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
 {} is short-circuited	{} 短路
 {} is short-circuited through {}	{} 经 {} 短路
+{} is still to be numbered	{} 尚未编号
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} 是项目文件夹的归档，只能读取：要更改项目，请将其导入为项目文件夹
 {} is used already	{} 已被使用
 {} is used before it is defined	{} 在定义之前被使用
@@ -3209,6 +3234,8 @@ yellow	黄色
 {}: no service space of {} mm in front of {} (the door is too close)	{0}：{2} 前方没有 {1} mm 的维护空间（柜门太近）
 {}: none for this cross-section	{}：无此截面规格
 {}: not in the single-line diagram	{}：不在单线图中
+{}: not optimized, nothing is changed: a potential would be parted	{}：未优化，未作任何更改：一个电位会被断开
+{}: not optimized, nothing is changed: two potentials would be connected	{}：未优化，未作任何更改：两个电位会被连接
 {}: not placed in the panel layout	{}：未在安装板布局中放置
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}：未验证，其后母线 {} 的部件数据缺少额定电流或母线尺寸
 {}: only a single-line or overview symbol can be a further placement	{}: 只有单线符号或概览符号可以作为附加放置

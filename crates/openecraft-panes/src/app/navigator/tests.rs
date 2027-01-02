@@ -84,6 +84,27 @@ fn a_click_asks_for_the_page_and_ctrl_marks_it_in_the_pane() {
     assert_eq!((session.page, session.history.rev), (0, rev), "the window turns the page");
 }
 
+#[test]
+fn the_menu_of_a_group_of_the_page_tree_renames_its_identifier() {
+    use openecraft_core::page_tree::Level;
+    let sheet = |n: u64| {
+        let mut page = Page::new(n, &n.to_string(), "", PageKind::Schematic);
+        page.function = "F1".into();
+        page
+    };
+    let pages = (1..=2).map(sheet).collect::<Vec<_>>().into();
+    let (plugins, mut session) = (Plugins::new(Vec::<String>::new()), Session::new(Project { pages, ..Default::default() }, None));
+    let (mut marks, mut off) = (PageMarks::default(), switched_off_ui::PageRows::default());
+    let mut chosen = |view_only: bool| {
+        let (ctx, env) = (egui::Context::default(), PagesEnv { view_only, ..env() });
+        let mut draw = |ui: &mut egui::Ui| pages_pane(&mut session, &plugins, view("pages_by_structure"), &mut marks, &mut off, &env, ui).action;
+        testkit::click_nth(&ctx, "=F1", 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut draw);
+        testkit::click(&ctx, tr("Rename in the whole project"), egui::Modifiers::NONE, &mut draw)
+    };
+    assert!(matches!(chosen(true), PageAction::None), "a viewer renames nothing");
+    assert!(matches!(chosen(false), PageAction::Rename(Level::Aspect(structure::Aspect::Function), id) if id == "F1"));
+}
+
 /// The menu of a page is about the pages marked with it, that of a group about its pages.
 #[test]
 fn the_menus_show_the_selected_pages_apart() {

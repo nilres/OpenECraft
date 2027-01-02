@@ -53,6 +53,8 @@ pub enum Tool {
     Select,
     Place(&'static str),
     Wire,
+    /// A connection straight from one point to another, also at an angle.
+    Diagonal,
     Text,
     Line,
     Rect,
@@ -101,7 +103,7 @@ impl Tool {
     /// Clicks needed by a graphic tool (None: open ended).
     fn points(&self) -> Option<usize> {
         match self {
-            Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
+            Tool::Diagonal | Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
             Tool::Dimension(DimKind::Angle) => Some(4),
             Tool::Arc | Tool::Sector | Tool::Dimension(_) | Tool::DimensionChain { .. } => Some(3),
             _ => None,
@@ -829,6 +831,8 @@ pub struct Editor {
     /// The connection symbol the junction tools place where the wires do not decide
     /// it (R turns it).
     pub symbol_proto: Junction,
+    /// Whether the connection symbol tools draw a dot, as chosen since the start; none: as the settings of the user say.
+    pub dots: Option<bool>,
     pub show_grid: bool,
     /// Draw a full-canvas crosshair at the current snapped working point.
     pub full_crosshair: bool,
@@ -869,6 +873,8 @@ pub struct Editor {
     /// An unplaced function to place once: label (PLC address) and connection point
     /// designations of the next symbol; the tool returns to Select afterwards.
     pub place_once: Option<(String, Vec<String>)>,
+    /// What the next clicks place after it, one after the other ([`Editor::place_in_sequence`]).
+    place_queue: Vec<PlacePayload>,
     /// The connections the next clicks with `Tool::ConnDef` place, one after the other ([`Editor::place_connections`]).
     connection_queue: Vec<u64>,
     /// Connect facing connection points after placing or moving symbols.
@@ -1157,6 +1163,7 @@ impl Default for Editor {
             place_mirror: false,
             place_outgoing: true,
             symbol_proto: Junction::new(JunctionKind::Tee, P::default()),
+            dots: None,
             show_grid: true,
             full_crosshair: false,
             grid: GRID,
@@ -1241,6 +1248,7 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_queue: Vec::new(),
             connection_queue: Vec::new(),
             place_function: None,
             place_stored: None,
@@ -1434,6 +1442,8 @@ impl Editor {
             if self.symbol_proto.kind != kind {
                 self.symbol_proto = Junction::new(kind, P::default());
             }
+            let dots = matches!(kind, JunctionKind::Tee | JunctionKind::Crossing | JunctionKind::Bridge);
+            self.symbol_proto.dot = dots && self.dots.unwrap_or_else(openecraft_core::settings::junctions_as_dots);
         }
         // The arrow of an interruption point starts to the right, whatever was placed before it.
         if tool == Tool::Place(interruption::POINT) && self.tool != tool {
@@ -1443,6 +1453,7 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_queue.clear();
         self.connection_queue.clear();
         self.place_function = None;
         self.place_stored = None;
@@ -1496,6 +1507,10 @@ impl Editor {
                 self.cmd_key(Cmd::Mirror)
             ),
             Tool::Place(_) => match &self.place_tag {
+                Some(tag) if !self.place_queue.is_empty() => {
+                    let what = self.place_once.iter().flat_map(|(label, pins)| std::iter::once(label.clone()).chain([pins.join("-")])).find(|t| !t.is_empty()).unwrap_or_default();
+                    tr_fmt!("Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish", what, tag, self.place_queue.len(), self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror))
+                }
                 Some(tag) => tr_fmt!("Click to place for device {}, drag to place a row · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place, drag to place a row · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
             },
@@ -1505,6 +1520,7 @@ impl Editor {
                 self.key(Action::Autoroute.id()),
                 self.key(finish)
             ),
+            Tool::Diagonal => tr("Click the start, then the end: the connection runs straight between them, also at an angle · Esc or right click to finish").to_string(),
             Tool::Text => tr("Click to place a text · Esc or right click to finish").to_string(),
             Tool::Line | Tool::Rect | Tool::Ellipse | Tool::Markup(MarkupKind::Line | MarkupKind::Rect | MarkupKind::Cloud, _) => tr("Click start point, click end point · Esc or right click to finish").to_string(),
             Tool::Circle => tr("Click the centre, then a point of the circle · Esc or right click to finish").to_string(),
@@ -1861,11 +1877,13 @@ impl Editor {
         to.place_mirror = self.place_mirror;
         to.place_outgoing = self.place_outgoing;
         to.symbol_proto = self.symbol_proto.clone();
+        to.dots = self.dots;
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
+        to.place_queue = std::mem::take(&mut self.place_queue);
         to.connection_queue = std::mem::take(&mut self.connection_queue);
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
@@ -2479,7 +2497,7 @@ impl Editor {
 
         let mut opts = Opts {
             selected: self.items(prj, page_i),
-            show_pins: self.show_pins || self.tool == Tool::Wire,
+            show_pins: self.show_pins || matches!(self.tool, Tool::Wire | Tool::Diagonal),
             hide_revision_marks: !self.show_revision_marks,
             review: self.review_layer || self.tool.is_review(),
             review_selected: self.review_selected,
@@ -2871,6 +2889,11 @@ impl Editor {
                     for w in path.windows(2) {
                         g.line(w[0], w[1], render::WIRE_W, Ink::Ghost, false);
                     }
+                }
+            }
+            Tool::Diagonal => {
+                if let Some(&a) = self.pts.first() {
+                    g.line(a, sn, render::WIRE_W, Ink::Ghost, false);
                 }
             }
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse => {
@@ -3319,7 +3342,7 @@ impl Editor {
         self.key_cursor.at = Some((page, at));
         if enter {
             let editable = self.may_edit(prj, page_i);
-            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
+            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Diagonal | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
             if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);
             } else {
@@ -3412,6 +3435,16 @@ impl Editor {
         let pts = std::mem::take(&mut self.pts);
         let active = self.active_layer.clone();
         match self.tool.clone() {
+            Tool::Diagonal => {
+                if pts[0].same(pts[1]) {
+                    return;
+                }
+                let before = routing::shapes(&prj.pages[page_i]);
+                let id = prj.new_id();
+                prj.pages[page_i].wires.push(Wire { id, a: pts[0], b: pts[1], ..Default::default() });
+                ops::cleanup_wires(&mut prj.pages[page_i]);
+                routing::join_changed(&prj.symbol_table(), &mut prj.pages[page_i], &before);
+            }
             Tool::Dimension(kind) => {
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
                 let mut dm = Dimension { layer, ..dimension_through(prj, page_i, kind, &pts, pts[pts.len() - 1]) };
@@ -3495,6 +3528,7 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        let queue = std::mem::take(&mut self.place_queue);
         // A drop places what is dropped, never the function armed by Place in another representation.
         let armed = self.place_function.take();
         let stored = std::mem::replace(&mut self.place_stored, (pl.stored != 0).then_some(pl.stored));
@@ -3507,12 +3541,28 @@ impl Editor {
         self.place_at(prj, page_i, pl.symbol, &[at], out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
         self.place_function = armed;
+        self.place_queue = queue;
         self.place_stored = stored;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
             self.selection.extend(out.placed);
         }
+    }
+
+    /// Each of the next clicks places one of `items` (functions of a device), in their order; another tool ends it.
+    pub fn place_in_sequence(&mut self, mut items: Vec<PlacePayload>) {
+        if items.is_empty() {
+            return;
+        }
+        let first = items.remove(0);
+        self.place_item(first);
+        self.place_queue = items;
+    }
+
+    /// How many functions the clicks after the next one place.
+    pub fn queued(&self) -> usize {
+        self.place_queue.len()
     }
 
     /// The next clicks on wires, or a drag across several, place the connections `ids` (a wire of each, or the point of an
@@ -3566,7 +3616,9 @@ impl Editor {
         if let Some(function) = self.place_stored {
             let rot = self.place_rotation(prj, &prj.pages[page_i], &def, first);
             out.place_stored = Some(PlaceFunction { function, page: page_i, symbol: def.key.to_string(), at: first, rot, mirror: self.place_mirror });
-            return self.set_tool(Tool::Select);
+            let queue = std::mem::take(&mut self.place_queue);
+            self.set_tool(Tool::Select);
+            return self.place_in_sequence(queue);
         }
         let tag = self.place_tag.clone();
         let once = self.place_once.is_some();
@@ -3593,9 +3645,14 @@ impl Editor {
             (placed, _) => Some(tr_fmt!("Symbols placed: {} · connections drawn automatically: {}", placed, n)),
         };
         if once {
+            let queue = std::mem::take(&mut self.place_queue);
             self.place_tag = None;
             self.set_tool(Tool::Select);
-            self.selection = ids;
+            if queue.is_empty() {
+                self.selection = ids;
+            } else {
+                self.place_in_sequence(queue);
+            }
         }
     }
 
@@ -3832,11 +3889,11 @@ impl Editor {
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
-        if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
-            out.message = Some(tr("There is a connection symbol at this point already").to_string());
-            return;
-        }
         if kind == JunctionKind::Break {
+            if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
+                out.message = Some(tr("There is a connection symbol at this point already").to_string());
+                return;
+            }
             let removed = routing::break_wires(prj, page_i, sn);
             let id = prj.new_id();
             prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
@@ -3844,11 +3901,21 @@ impl Editor {
             return;
         }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
-        j.id = prj.new_id();
-        let id = j.id;
-        prj.pages[page_i].junctions.push(j);
+        let id = match routing::replace_junction(prj, page_i, &j) {
+            Some(Ok(id)) => id,
+            Some(Err(e)) => {
+                out.message = Some(e);
+                return;
+            }
+            None => {
+                j.id = prj.new_id();
+                let id = j.id;
+                prj.pages[page_i].junctions.push(j);
+                id
+            }
+        };
         let drawn = if self.autoconnect { routing::apply_autoconnect(prj, page_i, &BTreeSet::from([id])) } else { 0 };
-        let j = prj.pages[page_i].junctions.last().cloned().unwrap_or_default();
+        let j = prj.pages[page_i].junctions.iter().find(|j| j.id == id).cloned().unwrap_or_default();
         out.message = Some(if drawn > 0 {
             if drawn == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", drawn) }
         } else if junctions::fits(prj, &prj.pages[page_i], &j) {

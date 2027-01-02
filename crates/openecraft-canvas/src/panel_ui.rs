@@ -828,6 +828,8 @@ pub struct PanelUi {
     device_filter: String,
     /// How something new is placed.
     place_options: panel::placing::PlaceOptions,
+    /// The drilling pattern chosen for what is placed, empty for the part's own.
+    place_pattern: Option<String>,
     new_enclosure: Option<new_enclosure::NewEnclosure>,
     /// The search of the last new enclosure dialog, kept for the next one.
     enclosure_filter: Option<parts::EnclosureFilter>,
@@ -1134,6 +1136,7 @@ impl Default for PanelUi {
             cam_goal: None,
             device_filter: String::new(),
             place_options: Default::default(),
+            place_pattern: None,
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
@@ -5194,6 +5197,7 @@ impl PanelUi {
                     if let Some(items) = options {
                         self.selection = self.place_repeated(prj, ei, items).into_iter().collect();
                     } else if let Some(id) = panel::place_accessory(prj, ei, &part, self.face, at) {
+                        self.fit_placed(prj, ei, id);
                         if let Some(hung) = &hung {
                             self.mount_placed(prj, ei, id, hung);
                         }

@@ -81,9 +81,10 @@ los muestran.
   entre sus vecinos; si no, en su carril o cara: un aparato a lo largo de su carril, una fila entera, un
   carril o canal a lo largo de su longitud. Lo que no cabe en medio va como sin la opción. *Cantidad*
   (accesorios, carriles, canales, barras) lo repite en una dirección con una separación, tantas veces
-  como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre o la del carril o canal
-  más cercano de la misma dirección: los dos extremos del que está al lado, la longitud del que está en
-  línea. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
+  como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre, la de toda la cara o
+  placa de montaje, o la del carril o canal más cercano de la misma dirección: los dos extremos del que
+  está al lado, la longitud del que está en línea. *Patrón de taladrado* (aparatos y accesorios cuyo
+  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
   `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
@@ -393,8 +394,9 @@ puerta, no delante de él en la placa.
 
 Un dispositivo cuyo artículo tiene otros patrones de taladrado (los de un artículo de
 EPLAN para conexión trasera o girado 90°) se monta con uno de ellos en *Patrón de
-taladrado* en sus propiedades (`pattern` de `set_panel_item`; el elemento lista los
-`patterns` de su artículo): sus taladros y recortes sustituyen a los del artículo en la
+taladrado* en sus propiedades o al colocarlo (`pattern` de `set_panel_item` y de los
+comandos que colocan elementos; el elemento lista los `patterns` de su artículo). Colocado
+de nuevo conserva el patrón: sus taladros y recortes sustituyen a los del artículo en la
 cara, con el tamaño de taladro del artículo donde el patrón no tiene; un dispositivo en
 la puerta conserva su recorte de puerta cuando el patrón no tiene recortes. Un patrón que
 su artículo no tiene (o ya no tiene) se taladra con el propio del artículo, y las
