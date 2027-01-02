@@ -3251,7 +3251,7 @@ yellow	sárga
 {}: mounting planes {} and {} run into each other	{}: a(z) {} és a(z) {} szerelősík átmetszi egymást
 {}: mounting problem {}: {}	{}: {} szerelési probléma: {}
 {}: no consumption data for {}	{}: nincs fogyasztási adat ehhez: {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: még egyetlen ér sem köt össze két sorkapcsot; először rajzolja meg a kábel egyik kapcsolatát
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: még egyetlen ér sem köt össze két sorkapcsot; rajzolja meg a kábel egyik kapcsolatát, vagy adja meg a két sorkapcsot
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
 {}: no part assigned	{}: nincs hozzárendelt alkatrész

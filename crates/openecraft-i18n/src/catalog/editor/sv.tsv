@@ -1249,6 +1249,7 @@ Follows its condition: use Apply conditions	Följer sitt villkor: använd Tillä
 Font	Teckensnitt
 Foot	Början
 For	För
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	För en kabel utan ritad förbindning: dess lediga ledare hamnar på plintar i två rader, som placeras senare
 For pages that choose none; before the plot frame's title block and the project default.	För sidor som inte väljer någon; före ritningsramens namnruta och projektets standard.
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
@@ -1631,6 +1632,7 @@ Last save confirmed by the project server: {}	Senaste sparning som projektserver
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
+Lay from terminal strip	Förlägg från plintrad
 Layer {}	Lager {}
 Layer: {}	Lager: {}
 Layers ({})	Lager ({})
@@ -2153,7 +2155,9 @@ On a locked layer that is not plotted and not imported	På ett låst lager som v
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På pekskärm och styrplatta. Endast panorera: nypning zoomar inte; endast zooma: rullning med två fingrar på styrplattan zoomar också, där systemet skiljer ut styrplattor. Ett finger fungerar som vänster musknapp.
 On a touch screen; trackpads leave three-finger gestures to the system.	På pekskärm; styrplattor lämnar gester med tre fingrar åt systemet.
 On a wall: it is moved in the layout space	På en vägg: den flyttas i layoutytan
+On free terminals	På lediga plintar
 On half of the working plane	På hälften av arbetsplanet
+On new spare terminals	På nya reservplintar
 On startup	Vid start
 On the centre line, straight from the luminaires that shine in emergency operation	På mittlinjen, direkt från de armaturer som lyser vid nöddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
@@ -4078,6 +4082,7 @@ taken over	överförd
 the device before it	apparaten före
 the project data (page list, devices, settings)	projektdata (sidlista, apparater, inställningar)
 then	så
+to {}	till {}
 unsaved	inte sparat
 used {} times	används {} gånger
 value set…	värdeuppsättning…

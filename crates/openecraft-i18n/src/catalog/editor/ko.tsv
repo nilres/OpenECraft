@@ -1214,6 +1214,7 @@ Follows its condition: use Apply conditions	조건을 따릅니다. 조건 적�
 Font	글꼴
 Foot	시작점
 For	대상
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	그려진 연결이 없는 케이블용: 빈 심선을 나중에 배치할 두 단자대의 단자에 연결합니다
 For pages that choose none; before the plot frame's title block and the project default.	표제란을 선택하지 않은 페이지용. 플롯 프레임의 표제란과 프로젝트 기본값보다 우선합니다.
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
@@ -1586,6 +1587,7 @@ Last save confirmed by the project server: {}	프로젝트 서버가 확인한 �
 Last {} s	최근 {} s
 Later in the order of the pages	페이지 순서에서 뒤로
 Latitude, longitude	위도, 경도
+Lay from terminal strip	단자대에서 배선
 Layer {}	레이어 {}
 Layer: {}	레이어: {}
 Layers ({})	레이어 ({})
@@ -2091,7 +2093,9 @@ On a locked layer that is not plotted and not imported	인쇄되지 않고 가�
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	터치스크린과 트랙패드에 적용됩니다. 이동만: 핀치로 확대/축소하지 않습니다. 확대/축소만: 시스템이 트랙패드를 구별하는 경우 트랙패드에서 두 손가락 스크롤도 확대/축소합니다. 한 손가락은 마우스 왼쪽 단추처럼 작동합니다.
 On a touch screen; trackpads leave three-finger gestures to the system.	터치스크린에 적용됩니다. 트랙패드의 세 손가락 제스처는 시스템이 사용합니다.
 On a wall: it is moved in the layout space	벽에서: 레이아웃 공간에서 이동합니다
+On free terminals	빈 단자에
 On half of the working plane	작업면의 절반에서
+On new spare terminals	새 예비 단자에
 On startup	시작할 때
 On the centre line, straight from the luminaires that shine in emergency operation	중심선에서, 비상 운전 시 빛을 내는 조명기구로부터 직접
 On the roof, joined to the air-termination conductors; move it to its place	지붕 위에서 수뢰 도체에 연결됩니다. 제자리로 옮기세요
@@ -3952,6 +3956,7 @@ taken over	반영됨
 the device before it	앞의 장치
 the project data (page list, devices, settings)	프로젝트 데이터(페이지 목록, 장치, 설정)
 then	그러면
+to {}	{}(으)로
 unsaved	저장되지 않음
 used {} times	{}번 사용됨
 value set…	값 세트…

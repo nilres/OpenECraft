@@ -507,6 +507,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
+Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
@@ -1548,6 +1549,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
+Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi

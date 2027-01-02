@@ -3267,7 +3267,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nog geen ader verbindt twee klemmenstroken; teken eerst één verbinding van de kabel
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: nog geen ader verbindt twee klemmenstroken; teken een verbinding van de kabel of geef de twee stroken op
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen

@@ -3252,7 +3252,7 @@ yellow	жёлтый
 {}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ни одна жила ещё не соединяет две клеммные колодки; сначала начертите одно соединение кабеля
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: ни одна жила ещё не соединяет две клеммные колодки; начертите одно соединение кабеля или укажите обе колодки
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено

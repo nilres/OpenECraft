@@ -1923,6 +1923,7 @@ Font	Schrift	Police	Fuente
 Font sizes	Schriftgrößen	Tailles de police	Tamaños de fuente
 Foot	Antritt	Départ	Arranque
 For	Für	Pour	Para
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Für ein Kabel ohne gezeichnete Verbindung: seine freien Adern kommen an Klemmen zweier Leisten, die später platziert werden	Pour un câble sans liaison dessinée : ses conducteurs libres vont sur des bornes de deux borniers, placées plus tard	Para un cable sin conexión dibujada: sus conductores libres van a bornes de dos regletas, que se colocan más tarde
 For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres.	Für Bemaßungen, die ab jetzt gezeichnet werden; die auf den Seiten bleiben, wie sie sind. Nachkommastellen: Automatisch nimmt zwei in Zoll und keine in Millimetern.	Pour les cotations dessinées à partir de maintenant ; celles des pages restent telles quelles. Décimales : Automatique en prend deux en pouces et aucune en millimètres.	Para las cotas dibujadas a partir de ahora; las de las páginas quedan como están. Decimales: Automático toma dos en pulgadas y ninguno en milímetros.
 For functions without a function text of their own. The text follows when the function or the path function text is moved or deleted.	Für Funktionen ohne eigenen Funktionstext. Der Text folgt, wenn die Funktion oder der Pfad-Funktionstext verschoben oder gelöscht wird.	Pour les fonctions sans texte de fonction propre. Le texte suit quand la fonction ou le texte de fonction de chemin est déplacé ou supprimé.	Para las funciones sin texto de función propio. El texto sigue cuando la función o el texto de función de camino se mueve o se elimina.
 For pages that choose none; before the plot frame's title block and the project default.	Für Seiten, die keines wählen; vor dem Schriftfeld des Zeichnungsrahmens und dem Projektstandard.	Pour les pages qui n'en choisissent pas ; avant le cartouche du cadre de dessin et celui par défaut du projet.	Para las páginas que no eligen ninguno; antes del cajetín del marco de dibujo y del predeterminado del proyecto.
@@ -2465,6 +2466,7 @@ Last {} s	Letzte {} s	Dernières {} s	Últimos {} s
 Later	Später	Plus tard	Más tarde
 Later in the order of the pages	Später in der Reihenfolge der Seiten	Plus tard dans l'ordre des pages	Después en el orden de las páginas
 Latitude, longitude	Breite, Länge	Latitude, longitude	Latitud, longitud
+Lay from terminal strip	Verlegen von Klemmenleiste	Poser depuis le bornier	Tender desde la regleta de bornes
 Lay it beside this route: it goes along when that one changes	Neben diese Verbindung legen: Sie geht mit, wenn sich diese ändert	Le poser à côté de ce parcours : il l'accompagne quand celui-ci change	Tenderlo junto a este recorrido: lo acompaña cuando este cambia
 Lay jumpers through the cable ducts	Brücken durch die Kabelkanäle verlegen	Poser les pontages dans les goulottes	Tender los puentes por las canaletas
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Die ausgewählte Verbindung über Punkte legen: nacheinander die Flächen anklicken, an denen sie entlanglaufen soll	Poser le parcours choisi par des points : cliquez l'une après l'autre sur les surfaces qu'il doit longer	Tender el recorrido elegido por puntos: haga clic una tras otra en las superficies por las que debe pasar
@@ -3219,8 +3221,10 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	Auf dem Touchscreen; Trackpads überlassen Drei-Finger-Gesten dem System.	Sur un écran tactile ; les pavés tactiles laissent les gestes à trois doigts au système.	En una pantalla táctil; los paneles táctiles dejan los gestos de tres dedos al sistema.
 On a wall: it is moved in the layout space	An einer Wand: Sie wird im Layoutbereich verschoben	Sur un mur : il se déplace dans l'espace de montage	En una pared: se mueve en el espacio de montaje
 On fluid lines	Auf Fluidleitungen	Sur les lignes de fluide	En las líneas de fluido
+On free terminals	An freie Klemmen	Sur des bornes libres	En bornes libres
 On half of the working plane	Auf der Hälfte der Nutzebene	Sur la moitié du plan utile	En la mitad del plano de trabajo
 On its own clock	Mit eigener Uhr	Sur sa propre horloge	Con su propio reloj
+On new spare terminals	An neue Reserveklemmen	Sur de nouvelles bornes de réserve	En nuevos bornes de reserva
 On one line, separated by	In einer Zeile, getrennt durch	Sur une ligne, séparées par	En una línea, separados por
 On schematic pages the texts of the box are drawn in the scale of the page: at 1 : 2 half as large. On other pages they keep their size	Auf Schaltplanseiten werden die Texte der Box im Maßstab der Seite gezeichnet: bei 1 : 2 halb so groß. Auf anderen Seiten behalten sie ihre Größe	Sur les pages de schéma, les textes de la boîte sont dessinés à l'échelle de la page : à 1 : 2 deux fois plus petits. Sur les autres pages, ils gardent leur taille	En las páginas de esquema los textos de la caja se dibujan a la escala de la página: a 1 : 2 la mitad de grandes. En las demás páginas conservan su tamaño
 On startup	Beim Start	Au démarrage	Al iniciar
@@ -6154,6 +6158,7 @@ the device before it	das Betriebsmittel davor	l'appareil précédent	el equipo a
 the project data (page list, devices, settings)	die Projektdaten (Seitenliste, Geräte, Einstellungen)	les données du projet (liste des pages, appareils, paramètres)	los datos del proyecto (lista de páginas, dispositivos, ajustes)
 then	dann	alors	entonces
 through: {}	durch: {}	par : {}	por: {}
+to {}	nach {}	vers {}	a {}
 transformer-rated	Wandlermessung	sur transformateurs	indirecta
 typical circuit; circuit template; drawing block	Typical; Schaltungsvorlage; Teilschaltung	circuit type; modèle de circuit; bloc de dessin	circuito típico; plantilla de circuito; bloque de dibujo
 unsaved	nicht gespeichert	non enregistré	sin guardar

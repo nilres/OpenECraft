@@ -214,3 +214,10 @@ fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
         assert_eq!(left, format!("No connection fits a free core of the cable.\n{key}: the cores that fit are in use"));
     });
 }
+
+/// The menu asks for the two strips in the order they were picked.
+#[test]
+fn laying_a_cable_names_both_strips() {
+    let (name, args) = lay("-W1", ["-X2", "-X1"], true);
+    assert_eq!((name, args), ("connect_spare_cores", json!({ "cable": "-W1", "from": "-X2", "to": "-X1", "free_terminals": true })));
+}

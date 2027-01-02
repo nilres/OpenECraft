@@ -1027,7 +1027,8 @@ connection of the wire at a point and answers with the cores still `free`; `from
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. `connect_spare_cores` (`cable`, `dry_run`) gives every free
 core of a cable between two terminal strips a new spare terminal on both, on no page yet; it lists them in `connected`
 and the free shield cores in `shields_left`, and `list_cable_cores` names the terminals in `spare_terminals`.
-With `free_terminals` it puts the cores on terminals of the strips that are on no page and that nothing connects
+`from` and `to` name the two strips for a cable
+without a drawn connection, or one on several pairs of strips. With `free_terminals` it puts the cores on terminals of the strips that are on no page and that nothing connects
 instead of making new ones; `without_terminal` names the cores left.
 The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.

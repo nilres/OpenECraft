@@ -3284,7 +3284,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: żadna żyła nie łączy jeszcze dwóch listew zaciskowych; najpierw narysuj jedno połączenie kabla
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: żadna żyła nie łączy jeszcze dwóch listew zaciskowych; narysuj jedno połączenie kabla lub podaj obie listwy
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu

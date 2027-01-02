@@ -1697,3 +1697,15 @@ fn a_core_is_put_on_the_wire_at_a_point() {
     let cores = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
     assert_eq!(cores["cores"][2]["connection"], done["connection"]);
 }
+
+#[test]
+fn a_predefined_cable_is_laid_from_strip_to_strip() {
+    let mut s = crate::builtin::testing::with_project(two_strips());
+    run(&mut s, "add_cable", json!({ "tag": "-W2", "cores": "3G1.5" })).unwrap();
+    assert!(run(&mut s, "connect_spare_cores", json!({ "cable": "-W2", "from": "-X1" })).unwrap_err().contains("both terminal strips"));
+    let done = run(&mut s, "connect_spare_cores", json!({ "cable": "-W2", "from": "-X1", "to": "-X2" })).unwrap();
+    assert_eq!((done["connected"].as_array().unwrap().len(), &done["strips"]), (3, &json!(["-X1", "-X2"])));
+    let cores = run(&mut s, "list_cable_cores", json!({ "cable": "-W2" })).unwrap();
+    let ends = cores["cores"][0]["spare_terminals"].as_array().unwrap();
+    assert!(ends[0].as_str().unwrap().starts_with("-X1") && ends[1].as_str().unwrap().starts_with("-X2"), "{cores}");
+}

@@ -1249,6 +1249,7 @@ Follows its condition: use Apply conditions	Følger sin betingelse: brug Anvend 
 Font	Skrifttype
 Foot	Start
 For	Til
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	For et kabel uden tegnet forbindelse: dets frie ledere kommer på klemmer i to rækker, som placeres senere
 For pages that choose none; before the plot frame's title block and the project default.	For sider, der ikke vælger et; før tegningsrammens tegningshoved og projektets standard.
 For parts without Stock length; longer profiles have to be joined	For artikler uden Stock length; længere profiler skal samles
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	For artikler uden temperaturdata (Max temperature, Operating temperature); 0: kontrolleres ikke
@@ -1631,6 +1632,7 @@ Last save confirmed by the project server: {}	Seneste lagring bekræftet af proj
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
 Latitude, longitude	Bredde, længde
+Lay from terminal strip	Læg fra klemrække
 Layer {}	Lag {}
 Layer: {}	Lag: {}
 Layers ({})	Lag ({})
@@ -2153,7 +2155,9 @@ On a locked layer that is not plotted and not imported	På et låst lag, der hve
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På berøringsskærm og pegefelt. Kun panorering: knib zoomer ikke; kun zoom: rulning med to fingre på pegefeltet zoomer også, hvor systemet skelner pegefelter. En finger virker som venstre museknap.
 On a touch screen; trackpads leave three-finger gestures to the system.	På berøringsskærm; pegefelter overlader bevægelser med tre fingre til systemet.
 On a wall: it is moved in the layout space	På en væg: den flyttes i layoutrummet
+On free terminals	På frie klemmer
 On half of the working plane	På halvdelen af arbejdsplanet
+On new spare terminals	På nye reserveklemmer
 On startup	Ved start
 On the centre line, straight from the luminaires that shine in emergency operation	På midterlinjen, direkte fra de armaturer, der lyser i nøddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taget, forbundet med fanglederne; flyt den på plads
@@ -4078,6 +4082,7 @@ taken over	overtaget
 the device before it	enheden før
 the project data (page list, devices, settings)	projektdataene (sideliste, enheder, indstillinger)
 then	så
+to {}	til {}
 unsaved	ikke gemt
 used {} times	brugt {} gange
 value set…	værdisæt…

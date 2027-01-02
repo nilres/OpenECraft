@@ -1249,6 +1249,7 @@ Follows its condition: use Apply conditions	Zgodnie z warunkiem: użyj polecenia
 Font	Czcionka
 Foot	Początek
 For	Dla
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Dla kabla bez narysowanego połączenia: jego wolne żyły trafiają na zaciski dwóch listew, umieszczane później
 For pages that choose none; before the plot frame's title block and the project default.	Dla stron, które żadnej nie wybierają; przed tabliczką ramki rysunku i domyślną projektu.
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Dla artykułów bez danych temperaturowych (Max temperature, Operating temperature); 0: nie sprawdzane
@@ -1632,6 +1633,7 @@ Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez s
 Last {} s	Ostatnie {} s
 Later in the order of the pages	Później w kolejności stron
 Latitude, longitude	Szerokość, długość geograficzna
+Lay from terminal strip	Ułóż od listwy zaciskowej
 Layer {}	Warstwa {}
 Layer: {}	Warstwa: {}
 Layers ({})	Warstwy ({})
@@ -2154,7 +2156,9 @@ On a locked layer that is not plotted and not imported	Na zablokowanej warstwie,
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na ekranie dotykowym i gładziku. Tylko przesuwanie: szczypanie nie powiększa; tylko powiększanie: przewijanie dwoma palcami na gładziku też powiększa, jeśli system rozróżnia gładziki. Jeden palec działa jak lewy przycisk myszy.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na ekranie dotykowym; gładziki zostawiają gesty trzema palcami systemowi.
 On a wall: it is moved in the layout space	Na ścianie: jest przesuwana w obszarze zabudowy
+On free terminals	Na wolnych zaciskach
 On half of the working plane	Na połowie płaszczyzny roboczej
+On new spare terminals	Na nowych zaciskach rezerwowych
 On startup	Przy uruchomieniu
 On the centre line, straight from the luminaires that shine in emergency operation	Na osi, bezpośrednio od opraw świecących podczas pracy awaryjnej
 On the roof, joined to the air-termination conductors; move it to its place	Na dachu, połączona ze zwodami; przesuń ją na jej miejsce
@@ -4080,6 +4084,7 @@ taken over	przejęte
 the device before it	poprzednie urządzenie
 the project data (page list, devices, settings)	dane projektu (lista stron, urządzenia, ustawienia)
 then	to
+to {}	do {}
 unsaved	niezapisany
 used {} times	użyty {} razy
 value set…	zestaw wartości…

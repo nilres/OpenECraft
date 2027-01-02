@@ -1214,6 +1214,10 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Description"), 2.0),
     ]);
     t.other_tag_columns = vec![0, 5, 6];
+    let mut unplaced: HashMap<String, Vec<openecraft_core::line::Unplaced>> = HashMap::new();
+    for u in openecraft_core::line::unplaced(prj) {
+        unplaced.entry(u.cable.clone()).or_default().push(u);
+    }
     for cable in sorted_cables(prj) {
         let used = cable_connections(prj, conns, &cable.tag);
         let ends = |f: fn(&Connection) -> PinRef| {
@@ -1231,6 +1235,9 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         };
         let (from, to, cores_used) = if used.is_empty() && !links.is_empty() {
             (port_ends(|c| &c.a), port_ends(|c| &c.b), cable.core_list().len())
+        } else if used.is_empty() {
+            let [from, to] = openecraft_core::spare_ends::devices(prj, unplaced.get(&cable.tag).map_or(&[][..], Vec::as_slice), &cable.tag);
+            (from.join(", "), to.join(", "), 0)
         } else {
             (ends(|c| c.a), ends(|c| c.b), cores.len())
         };

@@ -33,6 +33,8 @@ struct Drawn {
     hoses: Vec<(ConnectionKey, String)>,
     /// The cores on terminals that are on no page yet, with their ends.
     unplaced: Vec<(ConnectionKey, String)>,
+    /// The terminal strips.
+    strips: Vec<String>,
 }
 
 /// The Cables pane: the cables of the view.
@@ -156,6 +158,7 @@ impl CablesPane {
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
+            self.drawn.strips = openecraft_core::strips::strip_tags(prj);
             self.drawn.unplaced = openecraft_core::line::unplaced(prj).into_iter().map(|u| (u.key, u.names.join(" - "))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
@@ -244,7 +247,7 @@ impl CablesPane {
                                 ui.close();
                             }
                             if !c.media.is_fluid() {
-                                core_steps(ui, c, can.cores, &mut out.command);
+                                core_steps(ui, c, &drawn.strips, can.cores, &mut out.command);
                             }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
@@ -261,8 +264,8 @@ impl CablesPane {
     }
 }
 
-/// The steps of the context menu that put connections on the cores of the cable `c`.
-fn core_steps(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
+/// The steps of the context menu that put connections on the cores of the cable `c`; `strips`: those of the project.
+fn core_steps(ui: &mut egui::Ui, c: &Cable, strips: &[String], enabled: bool, command: &mut Option<(&'static str, Value)>) {
     for (all, text, hint) in [
         (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
         (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
@@ -286,6 +289,40 @@ fn core_steps(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<
             ui.close();
         }
     }
+    ui.add_enabled_ui(enabled && strips.len() > 1, |ui| lay_menu(ui, &c.tag, strips, command));
+}
+
+/// The two strips to lay the cable `tag` between, one after the other, and which of their terminals it takes.
+fn lay_menu(ui: &mut egui::Ui, tag: &str, strips: &[String], command: &mut Option<(&'static str, Value)>) {
+    let list = |ui: &mut egui::Ui, each: &mut dyn FnMut(&mut egui::Ui, &String)| {
+        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| strips.iter().for_each(|s| each(ui, s)));
+    };
+    ui.menu_button(tr("Lay from terminal strip"), |ui| {
+        list(ui, &mut |ui, from| {
+            ui.menu_button(from.as_str(), |ui| {
+                list(ui, &mut |ui, to| {
+                    if to == from {
+                        return;
+                    }
+                    ui.menu_button(tr_fmt!("to {}", to), |ui| {
+                        for (free, text) in [(false, tr("On new spare terminals")), (true, tr("On free terminals"))] {
+                            if ui.button(text).clicked() {
+                                *command = Some(lay(tag, [from, to], free));
+                                ui.close();
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    })
+    .response
+    .on_hover_text(tr("For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later"));
+}
+
+/// The command that lays the cable `tag` from one strip to the other; `free`: on terminals they have.
+pub fn lay(tag: &str, [from, to]: [&str; 2], free: bool) -> (&'static str, Value) {
+    ("connect_spare_cores", json!({ "cable": tag, "from": from, "to": to, "free_terminals": free }))
 }
 
 /// The spare mark of the core `core` of `c` and the connection it carries, to change. The connection of a core

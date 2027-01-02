@@ -1247,6 +1247,7 @@ Follows its condition: use Apply conditions	Зависит от условия: 
 Font	Шрифт
 Foot	Начало
 For	Для
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Для кабеля без начерченного соединения: его свободные жилы подключаются к клеммам двух колодок, размещаемым позже
 For pages that choose none; before the plot frame's title block and the project default.	Для листов, которые не выбирают свою; раньше надписи рамки чертежа и надписи проекта по умолчанию.
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
@@ -1629,6 +1630,7 @@ Last save confirmed by the project server: {}	Последнее сохране�
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
+Lay from terminal strip	Проложить от клеммной колодки
 Layer {}	Слой {}
 Layer: {}	Слой: {}
 Layers ({})	Слои ({})
@@ -2151,7 +2153,9 @@ On a locked layer that is not plotted and not imported	На заблокиров
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	На сенсорном экране и тачпаде. Только сдвиг: щипок не масштабирует; только масштабирование: прокрутка двумя пальцами на тачпаде тоже масштабирует, если система различает тачпады. Один палец работает как левая кнопка мыши.
 On a touch screen; trackpads leave three-finger gestures to the system.	На сенсорном экране; тачпады оставляют жесты тремя пальцами системе.
 On a wall: it is moved in the layout space	На стене: он перемещается в пространстве компоновки
+On free terminals	На свободных клеммах
 On half of the working plane	На половине рабочей плоскости
+On new spare terminals	На новых резервных клеммах
 On startup	При запуске
 On the centre line, straight from the luminaires that shine in emergency operation	На осевой линии, прямо от светильников, горящих в аварийном режиме
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
@@ -4073,6 +4077,7 @@ taken over	перенесено
 the device before it	предыдущее устройство
 the project data (page list, devices, settings)	данные проекта (список листов, устройства, настройки)
 then	то
+to {}	к {}
 unsaved	не сохранён
 used {} times	используется {} раз
 value set…	набор значений…

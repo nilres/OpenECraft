@@ -503,6 +503,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	부�
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
 Give a macro box, the name of a macro or all	매크로 박스, 매크로 이름 또는 전체를 지정하세요
 Give a macro or the name of one the project has	매크로 또는 프로젝트에 있는 매크로의 이름을 지정하십시오
+Give both terminal strips, from and to, or none	두 단자대 from과 to를 모두 지정하거나 모두 지정하지 마십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give items to add or to release	추가하거나 해제할 항목을 지정하세요
@@ -1529,6 +1530,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	회�
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T분기점: 줄기의 방향. 브리지: 연결이 들어오는 쪽 (left, right, up 또는 down)
 Tag new devices by the format (default off: letter & n)	새 장치에 형식으로 태그 지정(기본값 끔: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	케이블이 시작되는 단자대의 태그. 아직 두 단자대에 없거나 세 개 이상의 단자대에 있는 케이블에 사용하며 to와 함께 지정
+Tag of the terminal strip the cable goes to; with from	케이블이 도착하는 단자대의 태그. from과 함께 지정
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of the devices that move it back	후진시키는 장치의 태그
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	켜져 있거나 동작하는 동안 전진시키는 장치의 태그(공백으로 구분). 역회전하는 모터는 후진시킵니다

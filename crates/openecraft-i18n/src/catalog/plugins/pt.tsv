@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gera 
 Give a device tag or a part number	Informe uma identificação de dispositivo ou um número de peça
 Give a macro box, the name of a macro or all	Indique uma caixa de macro, o nome de uma macro ou todas
 Give a macro or the name of one the project has	Indique uma macro ou o nome de uma macro do projeto
+Give both terminal strips, from and to, or none	Indique as duas réguas de bornes, from e to, ou nenhuma
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either view or definition	Informe view ou definition, não ambos
 Give items to add or to release	Indique itens a incluir ou a liberar
@@ -1549,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Símb
 T-connections: dot, large_dot or none	Junções em T: dot, large_dot ou none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Peça em T: direção da haste; ponte: lado de onde vem a conexão (left, right, up ou down)
 Tag new devices by the format (default off: letter & n)	Identificar novos dispositivos pelo formato (padrão desligado: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Identificador da régua de bornes de onde vem o cabo, para um cabo que ainda não está em duas réguas ou está em mais de duas; com to
+Tag of the terminal strip the cable goes to; with from	Identificador da régua de bornes para onde vai o cabo; com from
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
 Tags of the devices that move it back	Identificadores dos dispositivos que o movem para trás
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificadores dos dispositivos que o movem para a frente enquanto estão ativados ou funcionam, separados por espaços; um motor que gira no sentido reverso o move para trás

@@ -3262,7 +3262,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ingen ledare förbinder två plintrader ännu; rita först en av kabelns förbindningar
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: ingen ledare förbinder två plintrader ännu; rita en av kabelns förbindningar eller ange de två raderna
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad

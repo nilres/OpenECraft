@@ -1213,6 +1213,7 @@ Follows its condition: use Apply conditions	跟随其条件：请使用“应用
 Font	字体
 Foot	起步
 For	用于
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	用于没有已绘制连接的电缆：其空闲线芯连接到两个端子排的端子，稍后放置
 For pages that choose none; before the plot frame's title block and the project default.	用于未选择标题栏的页；优先于图框的标题栏和项目默认值。
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
@@ -1585,6 +1586,7 @@ Last save confirmed by the project server: {}	项目服务器确认的上次保�
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
 Latitude, longitude	纬度、经度
+Lay from terminal strip	从端子排敷设
 Layer {}	图层 {}
 Layer: {}	图层：{}
 Layers ({})	图层 ({})
@@ -2089,7 +2091,9 @@ On a locked layer that is not plotted and not imported	位于不打印也不导�
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	适用于触摸屏和触控板。仅平移：捏合不缩放；仅缩放：在系统能区分触控板时，双指在触控板上滚动也会缩放。单指的作用与鼠标左键相同。
 On a touch screen; trackpads leave three-finger gestures to the system.	适用于触摸屏；触控板的三指操作由系统处理。
 On a wall: it is moved in the layout space	在墙上：在布局空间中移动
+On free terminals	连接到空闲端子
 On half of the working plane	工作面一半
+On new spare terminals	连接到新的备用端子
 On startup	启动时
 On the centre line, straight from the luminaires that shine in emergency operation	在中心线上，直接来自应急运行时发光的灯具
 On the roof, joined to the air-termination conductors; move it to its place	在屋顶上，连接到接闪导体；将其移到所需位置
@@ -3949,6 +3953,7 @@ taken over	已采用
 the device before it	前一个设备
 the project data (page list, devices, settings)	项目数据（页列表、设备、设置）
 then	则
+to {}	到 {}
 unsaved	未保存
 used {} times	使用 {} 次
 value set…	值集…

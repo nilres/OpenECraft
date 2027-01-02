@@ -1296,6 +1296,7 @@ Follows its condition: use Apply conditions	Koşuluna uyar: Koşulları uygula'y
 Font	Yazı tipi
 Foot	Başlangıç
 For	Kullanım
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Çizilmiş bağlantısı olmayan bir kablo için: boş damarları, daha sonra yerleştirilecek olan iki dizinin klemenslerine gider
 For pages that choose none; before the plot frame's title block and the project default.	Kendi antedini seçmeyen sayfalar için; çizim çerçevesinin antedinden ve projenin varsayılanından önce.
 For parts without Stock length; longer profiles have to be joined	Stock length değeri olmayan parçalar için; daha uzun profillerin eklenmesi gerekir
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Sıcaklık verisi olmayan parçalar için (Max temperature, Operating temperature); 0: kontrol edilmez
@@ -1688,6 +1689,7 @@ Last save confirmed by the project server: {}	Proje sunucusunun onayladığı so
 Last {} s	Son {} s
 Later in the order of the pages	Sayfa sırasında daha sonra
 Latitude, longitude	Enlem, boylam
+Lay from terminal strip	Klemens dizisinden döşe
 Layer {}	Katman {}
 Layer: {}	Katman: {}
 Layers ({})	Katmanlar ({})
@@ -2224,7 +2226,9 @@ On a locked layer that is not plotted and not imported	Basılmayan ve içe aktar
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Dokunmatik ekranda ve dokunmatik yüzeyde. Yalnızca kaydır: kıstırma yakınlaştırmaz; yalnızca yakınlaştır: sistemin dokunmatik yüzeyleri ayırt ettiği yerde iki parmakla kaydırma da yakınlaştırır. Tek parmak sol fare düğmesi gibi çalışır.
 On a touch screen; trackpads leave three-finger gestures to the system.	Dokunmatik ekranda; dokunmatik yüzeyler üç parmak hareketlerini sisteme bırakır.
 On a wall: it is moved in the layout space	Bir duvarda: yerleşim alanında taşınır
+On free terminals	Boş klemenslere
 On half of the working plane	Çalışma düzleminin yarısında
+On new spare terminals	Yeni yedek klemenslere
 On startup	Başlangıçta
 On the centre line, straight from the luminaires that shine in emergency operation	Orta çizgide, doğrudan acil durum işletiminde yanan armatürlerden
 On the roof, joined to the air-termination conductors; move it to its place	Çatıda, yakalama iletkenlerine bağlı; yerine taşıyın
@@ -4212,6 +4216,7 @@ taken over	aktarıldı
 the device before it	önceki cihaz
 the project data (page list, devices, settings)	proje verileri (sayfa listesi, cihazlar, ayarlar)
 then	ise
+to {}	hedef: {}
 unsaved	kaydedilmedi
 used {} times	{} kez kullanıldı
 value set…	değer kümesi…

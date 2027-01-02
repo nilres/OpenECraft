@@ -503,6 +503,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	ブ�
 Give a device tag or a part number	機器記号または部品番号を指定してください
 Give a macro box, the name of a macro or all	マクロボックス、マクロの名前、またはすべてを指定してください
 Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
+Give both terminal strips, from and to, or none	両方の端子台 (from と to) を指定するか、どちらも指定しないでください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
@@ -1529,6 +1530,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	回�
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
 Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	ケーブルの始点の端子台の記号。まだ 2 つの端子台にないケーブル、または 3 つ以上の端子台にあるケーブル用。to と一緒に指定
+Tag of the terminal strip the cable goes to; with from	ケーブルの終点の端子台の記号。from と一緒に指定
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します

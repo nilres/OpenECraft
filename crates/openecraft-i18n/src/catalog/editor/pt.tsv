@@ -1248,6 +1248,7 @@ Follows its condition: use Apply conditions	Segue sua condição: use Aplicar co
 Font	Fonte
 Foot	Arranque
 For	Para
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Para um cabo sem conexão desenhada: os seus condutores livres vão para bornes de duas réguas, posicionados mais tarde
 For pages that choose none; before the plot frame's title block and the project default.	Para páginas que não escolhem nenhum; antes do selo da moldura de desenho e do padrão do projeto.
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
@@ -1630,6 +1631,7 @@ Last save confirmed by the project server: {}	Último salvamento confirmado pelo
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
+Lay from terminal strip	Lançar a partir da régua de bornes
 Layer {}	Camada {}
 Layer: {}	Camada: {}
 Layers ({})	Camadas ({})
@@ -2152,7 +2154,9 @@ On a locked layer that is not plotted and not imported	Numa camada bloqueada que
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na tela sensível ao toque e no trackpad. Apenas mover: pinçar não aplica zoom; apenas zoom: rolar com dois dedos no trackpad também aplica zoom, onde o sistema distingue trackpads. Um dedo funciona como o botão esquerdo do mouse.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na tela sensível ao toque; os trackpads deixam gestos de três dedos para o sistema.
 On a wall: it is moved in the layout space	Em uma parede: ela é movida no espaço de layout
+On free terminals	Em bornes livres
 On half of the working plane	Em metade do plano de trabalho
+On new spare terminals	Em novos bornes de reserva
 On startup	Ao iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Na linha central, diretamente das luminárias que brilham em operação de emergência
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
@@ -4074,6 +4078,7 @@ taken over	aplicado
 the device before it	o equipamento anterior
 the project data (page list, devices, settings)	os dados do projeto (lista de páginas, dispositivos, configurações)
 then	então
+to {}	para {}
 unsaved	não salvo
 used {} times	usado {} vezes
 value set…	conjunto de valores…

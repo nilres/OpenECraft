@@ -1249,6 +1249,7 @@ Follows its condition: use Apply conditions	Segue la sua condizione: usa Applica
 Font	Carattere
 Foot	Partenza
 For	Per
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Per un cavo senza collegamento disegnato: i suoi conduttori liberi vanno su morsetti di due morsettiere, posizionati in seguito
 For pages that choose none; before the plot frame's title block and the project default.	Per le pagine che non ne scelgono uno; prima del cartiglio della cornice di stampa e di quello predefinito del progetto.
 For parts without Stock length; longer profiles have to be joined	Per articoli senza Stock length; i profili più lunghi devono essere giuntati
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Per articoli senza dati di temperatura (Max temperature, Operating temperature); 0: non verificato
@@ -1631,6 +1632,7 @@ Last save confirmed by the project server: {}	Ultimo salvataggio confermato dal 
 Last {} s	Ultimi {} s
 Later in the order of the pages	Dopo nell'ordine delle pagine
 Latitude, longitude	Latitudine, longitudine
+Lay from terminal strip	Posa dalla morsettiera
 Layer {}	Livello {}
 Layer: {}	Livello: {}
 Layers ({})	Livelli ({})
@@ -2153,7 +2155,9 @@ On a locked layer that is not plotted and not imported	Su un layer bloccato che 
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Su touch screen e trackpad. Solo spostare: il pizzico non esegue lo zoom; solo zoom: lo scorrimento con due dita sul trackpad esegue anche lo zoom, dove il sistema distingue i trackpad. Un dito funziona come il tasto sinistro del mouse.
 On a touch screen; trackpads leave three-finger gestures to the system.	Sul touch screen; i trackpad lasciano i gesti a tre dita al sistema.
 On a wall: it is moved in the layout space	Su una parete: si sposta nello spazio di layout
+On free terminals	Su morsetti liberi
 On half of the working plane	Su metà del piano di lavoro
+On new spare terminals	Su nuovi morsetti di riserva
 On startup	All'avvio
 On the centre line, straight from the luminaires that shine in emergency operation	Sull'asse, direttamente dagli apparecchi di illuminazione accesi in funzionamento di emergenza
 On the roof, joined to the air-termination conductors; move it to its place	Sul tetto, collegata ai conduttori di captazione; spostarla al suo posto
@@ -4078,6 +4082,7 @@ taken over	acquisito
 the device before it	l'apparecchio precedente
 the project data (page list, devices, settings)	i dati del progetto (elenco pagine, dispositivi, impostazioni)
 then	allora
+to {}	a {}
 unsaved	non salvato
 used {} times	usato {} volte
 value set…	set di valori…

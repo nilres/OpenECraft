@@ -1250,6 +1250,7 @@ Follows its condition: use Apply conditions	A feltételét követi: használja a
 Font	Betűtípus
 Foot	Indulás
 For	Ehhez
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Megrajzolt kapcsolat nélküli kábelhez: szabad erei két sorkapocs kapcsaira kerülnek, amelyeket később helyeznek el
 For pages that choose none; before the plot frame's title block and the project default.	Azokhoz az oldalakhoz, amelyek nem választanak; a rajzkeret szövegmezője és a projekt alapértelmezése előtt.
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Hőmérsékleti adatok nélküli alkatrészekhez (Max temperature, Operating temperature); 0: nincs ellenőrzés
@@ -1632,6 +1633,7 @@ Last save confirmed by the project server: {}	A projektszerver által utoljára 
 Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
 Latitude, longitude	Szélesség, hosszúság
+Lay from terminal strip	Fektetés sorkapocstól
 Layer {}	{} réteg
 Layer: {}	Réteg: {}
 Layers ({})	Rétegek ({})
@@ -2156,7 +2158,9 @@ On a locked layer that is not plotted and not imported	Zárolt rétegen, amely n
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Érintőképernyőn és érintőpadon. Csak mozgatás: a csippentés nem nagyít; csak nagyítás: a kétujjas görgetés az érintőpadon is nagyít, ahol a rendszer megkülönbözteti az érintőpadokat. Egy ujj a bal egérgombként működik.
 On a touch screen; trackpads leave three-finger gestures to the system.	Érintőképernyőn; az érintőpadok a háromujjas kézmozdulatokat a rendszerre hagyják.
 On a wall: it is moved in the layout space	Falon: az elrendezési térben mozgatható
+On free terminals	Szabad kapcsokra
 On half of the working plane	A munkasík felén
+On new spare terminals	Új tartalék kapcsokra
 On startup	Indításkor
 On the centre line, straight from the luminaires that shine in emergency operation	A középvonalon, közvetlenül a biztonsági üzemben világító lámpatestekből
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
@@ -4078,6 +4082,7 @@ taken over	átvéve
 the device before it	az előző készülék
 the project data (page list, devices, settings)	a projektadatok (oldallista, készülékek, beállítások)
 then	akkor
+to {}	ide: {}
 unsaved	nincs mentve
 used {} times	{} alkalommal használt
 value set…	értékkészlet…

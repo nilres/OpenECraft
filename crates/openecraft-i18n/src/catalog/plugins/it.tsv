@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicare una sigla del dispositivo o un codice articolo
 Give a macro box, the name of a macro or all	Indicare un riquadro macro, il nome di una macro o tutti
 Give a macro or the name of one the project has	Indica una macro o il nome di una macro del progetto
+Give both terminal strips, from and to, or none	Indicare entrambe le morsettiere, from e to, oppure nessuna
 Give either a page or a building and a level	Indica una pagina oppure un edificio e un piano
 Give either view or definition	Indicare view oppure definition
 Give items to add or to release	Indicare elementi da aggiungere o da togliere
@@ -1549,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Giunzioni a T: dot, large_dot o none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Pezzo a T: direzione del gambo; ponte: lato da cui arriva il collegamento (left, right, up o down)
 Tag new devices by the format (default off: letter & n)	Siglare i nuovi dispositivi secondo il formato (predefinito disattivato: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sigla della morsettiera da cui viene il cavo, per un cavo che non è ancora su due morsettiere o è su più di due; con to
+Tag of the terminal strip the cable goes to; with from	Sigla della morsettiera a cui va il cavo; con from
 Tag of the terminal strip, e.g. -X1	Sigla della morsettiera, ad es. -X1
 Tags of the devices that move it back	Sigle dei dispositivi che lo muovono all'indietro
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Sigle dei dispositivi che lo muovono in avanti finché sono attivati o funzionano, separate da spazi; un motore che ruota in marcia indietro lo muove all'indietro

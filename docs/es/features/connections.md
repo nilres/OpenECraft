@@ -117,6 +117,12 @@ libre. *Conectar los conductores libres a bornes libres* toma bornes que las reg
 nuevos: los que aún no están en ninguna página, sin conductor ni puente, en el orden de la regleta, un conductor de
 protección solo en un borne de tierra. Los conductores sin borne libre en ambas regletas se indican.
 
+Un cable predefinido, con identificador y conductores pero sin conexión dibujada, se tiende con **Tender desde la
+regleta de bornes**: elija la regleta de la que viene, aquella a la que va y si sus conductores reciben nuevos bornes de
+reserva o bornes libres. Sale de la primera regleta por la parte inferior de los bornes y llega a la otra por la
+superior. El resumen de cables indica entonces ambas regletas; los conductores cuentan como reserva hasta que se
+dibujan, y el dimensionado del cable se indica como no verificado. Un cable cuyos conductores ya unen varios pares de regletas lleva sus conductores libres al par elegido aquí.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

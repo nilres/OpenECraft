@@ -1,0 +1,1 @@
+- **Lay a predefined cable between two terminal strips:** *Lay from terminal strip* in the context menu of a cable in the cable navigator puts the free cores of a cable that is not drawn yet on two strips, on new spare terminals or on free ones; the cable overview names both strips. On the command line and over MCP: `connect_spare_cores` with `from` and `to` (#2248).

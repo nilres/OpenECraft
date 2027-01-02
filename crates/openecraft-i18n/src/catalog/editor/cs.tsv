@@ -1248,6 +1248,7 @@ Follows its condition: use Apply conditions	Řídí se svou podmínkou: použijt
 Font	Písmo
 Foot	Nástup
 For	Pro
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pro kabel bez nakresleného spojení: jeho volné žíly přijdou na svorky dvou svorkovnic, které se umístí později
 For pages that choose none; before the plot frame's title block and the project default.	Pro stránky, které žádné nevybírají; před razítkem rámečku výkresu a výchozím razítkem projektu.
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
@@ -1630,6 +1631,7 @@ Last save confirmed by the project server: {}	Poslední uložení potvrzené pro
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
 Latitude, longitude	Zeměpisná šířka, délka
+Lay from terminal strip	Položit od svorkovnice
 Layer {}	Vrstva {}
 Layer: {}	Vrstva: {}
 Layers ({})	Vrstvy ({})
@@ -2152,7 +2154,9 @@ On a locked layer that is not plotted and not imported	V uzamčené hladině, kt
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na dotykové obrazovce a touchpadu. Jen posouvat: roztažení prstů nepřibližuje; jen přibližovat: posouvání dvěma prsty na touchpadu také přibližuje, kde systém touchpady rozlišuje. Jeden prst funguje jako levé tlačítko myši.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na dotykové obrazovce; touchpady nechávají gesta třemi prsty systému.
 On a wall: it is moved in the layout space	Na stěně: přesouvá se v montážním prostoru
+On free terminals	Na volné svorky
 On half of the working plane	Na polovině pracovní roviny
+On new spare terminals	Na nové rezervní svorky
 On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
@@ -4074,6 +4078,7 @@ taken over	převzato
 the device before it	předchozí přístroj
 the project data (page list, devices, settings)	data projektu (seznam stránek, přístroje, nastavení)
 then	pak
+to {}	k {}
 unsaved	neuloženo
 used {} times	použito {}krát
 value set…	sada hodnot…

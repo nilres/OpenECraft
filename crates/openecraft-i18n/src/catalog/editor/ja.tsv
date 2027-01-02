@@ -1216,6 +1216,7 @@ Follows its condition: use Apply conditions	条件に従います。[条件を�
 Font	フォント
 Foot	上り口
 For	対象
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	作図された接続がないケーブル用: 空き芯線を 2 つの端子台の端子に接続します。端子は後で配置します
 For pages that choose none; before the plot frame's title block and the project default.	表題欄を選んでいないページ用。図枠の表題欄とプロジェクトの既定より優先します。
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
@@ -1588,6 +1589,7 @@ Last save confirmed by the project server: {}	プロジェクトサーバーが�
 Last {} s	直近 {} s
 Later in the order of the pages	ページの順序で後へ
 Latitude, longitude	緯度、経度
+Lay from terminal strip	端子台から敷設
 Layer {}	レイヤー {}
 Layer: {}	レイヤー: {}
 Layers ({})	レイヤー ({})
@@ -2093,7 +2095,9 @@ On a locked layer that is not plotted and not imported	印刷もインポート�
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	タッチスクリーンとトラックパッドで有効です。パンのみ：ピンチでズームしません。ズームのみ：システムがトラックパッドを区別できる場合、トラックパッドでの 2 本指スクロールもズームします。1 本指はマウスの左ボタンと同じです。
 On a touch screen; trackpads leave three-finger gestures to the system.	タッチスクリーンで有効です。トラックパッドの 3 本指の操作はシステムが使います。
 On a wall: it is moved in the layout space	壁上: レイアウト空間で移動します
+On free terminals	空き端子に接続
 On half of the working plane	作業面の半分で
+On new spare terminals	新しい予備端子に接続
 On startup	起動時
 On the centre line, straight from the luminaires that shine in emergency operation	中心線上、非常時に点灯する照明器具から直接
 On the roof, joined to the air-termination conductors; move it to its place	屋根の上で受雷導体に接続されます。位置まで移動してください
@@ -3956,6 +3960,7 @@ taken over	反映済み
 the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
+to {}	{} へ
 unsaved	未保存
 used {} times	{} 回使用
 value set…	値セット…

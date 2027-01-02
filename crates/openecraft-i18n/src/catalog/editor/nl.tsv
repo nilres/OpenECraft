@@ -1249,6 +1249,7 @@ Follows its condition: use Apply conditions	Volgt de voorwaarde: gebruik Voorwaa
 Font	Lettertype
 Foot	Aantrede begin
 For	Voor
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Voor een kabel zonder getekende verbinding: de vrije aders komen op klemmen van twee stroken, die later worden geplaatst
 For pages that choose none; before the plot frame's title block and the project default.	Voor pagina's die er geen kiezen; vóór het titelblok van het plotkader en de projectstandaard.
 For parts without Stock length; longer profiles have to be joined	Voor artikelen zonder Stock length; langere profielen moeten worden samengevoegd
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
@@ -1631,6 +1632,7 @@ Last save confirmed by the project server: {}	Laatste door de projectserver beve
 Last {} s	Laatste {} s
 Later in the order of the pages	Later in de volgorde van de pagina's
 Latitude, longitude	Breedtegraad, lengtegraad
+Lay from terminal strip	Leggen vanaf klemmenstrook
 Layer {}	Laag {}
 Layer: {}	Laag: {}
 Layers ({})	Lagen ({})
@@ -2153,7 +2155,9 @@ On a locked layer that is not plotted and not imported	Op een vergrendelde laag 
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Op een touchscreen en een trackpad. Alleen verschuiven: knijpen zoomt niet; alleen zoomen: scrollen met twee vingers op een trackpad zoomt ook, waar het systeem trackpads herkent. Eén vinger werkt als de linkermuisknop.
 On a touch screen; trackpads leave three-finger gestures to the system.	Op een touchscreen; trackpads laten gebaren met drie vingers aan het systeem.
 On a wall: it is moved in the layout space	Op een wand: het wordt in de lay-outruimte verplaatst
+On free terminals	Op vrije klemmen
 On half of the working plane	Op de helft van het werkvlak
+On new spare terminals	Op nieuwe reserveklemmen
 On startup	Bij het starten
 On the centre line, straight from the luminaires that shine in emergency operation	Op de hartlijn, rechtstreeks van de armaturen die in noodbedrijf branden
 On the roof, joined to the air-termination conductors; move it to its place	Op het dak, verbonden met de opvanggeleiders; verplaats hem naar zijn plaats
@@ -4078,6 +4082,7 @@ taken over	overgenomen
 the device before it	het apparaat ervoor
 the project data (page list, devices, settings)	de projectgegevens (paginalijst, apparaten, instellingen)
 then	dan
+to {}	naar {}
 unsaved	niet opgeslagen
 used {} times	{} keer gebruikt
 value set…	waardenset…

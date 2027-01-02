@@ -533,6 +533,7 @@ Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
 Give a macro box, the name of a macro or all	Bir makro kutusu, bir makronun adını ya da tümünü verin
 Give a macro or the name of one the project has	Bir makro ya da projedeki bir makronun adını verin
 Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
+Give both terminal strips, from and to, or none	Her iki klemens dizisini de, from ve to, belirtin veya hiçbirini belirtmeyin
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
@@ -1619,6 +1620,8 @@ T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya non
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
 Tag new devices by the format (default off: letter & n)	Yeni cihazları biçime göre etiketle (varsayılan kapalı: letter & n)
 Tag of the enclosure the view shows (default: that of the page); a page can show several	Görünüşün gösterdiği panonun etiketi (varsayılan: sayfanınki); bir sayfa birden çok pano gösterebilir
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Kablonun geldiği klemens dizisinin etiketi; henüz iki dizide olmayan veya ikiden fazla dizide olan bir kablo için; to ile birlikte
+Tag of the terminal strip the cable goes to; with from	Kablonun gittiği klemens dizisinin etiketi; from ile birlikte
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir

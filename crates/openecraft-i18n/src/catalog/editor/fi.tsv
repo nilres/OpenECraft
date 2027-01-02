@@ -1835,6 +1835,7 @@ Font	Fontti
 Font sizes	Fonttikoot
 Foot	Alku
 For	Kohteelle
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Kaapelille ilman piirrettyä liitäntää: sen vapaat johtimet kytketään kahden riviliittimen liittimiin, jotka sijoitetaan myöhemmin
 For pages that choose none; before the plot frame's title block and the project default.	Sivuille, jotka eivät valitse omaa; ennen piirustuskehyksen nimiötä ja projektin oletusta.
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
@@ -2354,6 +2355,7 @@ Last {} s	Viimeiset {} s
 Later	Myöhemmin
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
+Lay from terminal strip	Vedä riviliittimestä
 Lay it beside this route: it goes along when that one changes	Aseta se tämän reitin viereen: se kulkee mukana, kun reitti muuttuu
 Lay jumpers through the cable ducts	Vedä sillat johtokanavissa
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Reititä valittu yhteys pisteiden kautta: napsauta pintoja, joiden kautta sen tulee kulkea, yksi kerrallaan
@@ -3079,8 +3081,10 @@ On a locked layer that is not plotted and not imported	Lukitulla tasolla, jota e
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Kosketusnäytöllä ja kosketuslevyllä. Vain panorointi: nipistys ei zoomaa; vain zoomaus: vieritys kahdella sormella kosketuslevyllä zoomaa myös, jos järjestelmä tunnistaa kosketuslevyt. Yksi sormi toimii kuin hiiren vasen painike.
 On a touch screen; trackpads leave three-finger gestures to the system.	Kosketusnäytöllä; kosketuslevyt jättävät kolmen sormen eleet järjestelmälle.
 On a wall: it is moved in the layout space	Seinällä: se siirretään asettelutilassa
+On free terminals	Vapaisiin liittimiin
 On half of the working plane	Työtason puolella
 On its own clock	Omalla kellolla
+On new spare terminals	Uusiin varaliittimiin
 On one line, separated by	Yhdellä rivillä, erottimena
 On schematic pages the texts of the box are drawn in the scale of the page: at 1 : 2 half as large. On other pages they keep their size	Kytkentäkaaviosivuilla laatikon tekstit piirretään sivun mittakaavassa: mittakaavassa 1 : 2 puolet pienempinä. Muilla sivuilla ne säilyttävät kokonsa
 On startup	Käynnistettäessä
@@ -5881,6 +5885,7 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 through: {}	kautta: {}
+to {}	kohteeseen {}
 transformer-rated	virtamuuntajamittaus
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa

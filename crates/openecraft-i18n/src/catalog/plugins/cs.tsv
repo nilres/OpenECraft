@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Vygen
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
+Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
@@ -1549,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag new devices by the format (default off: letter & n)	Označovat nová zařízení podle formátu (výchozí vypnuto: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
+Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
 Tags of the devices that move it back	Označení přístrojů, které jím pohybují zpět
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Označení přístrojů, které jím pohybují vpřed, dokud jsou zapnuté nebo pracují, oddělená mezerami; motor s chodem vlevo jím pohybuje zpět

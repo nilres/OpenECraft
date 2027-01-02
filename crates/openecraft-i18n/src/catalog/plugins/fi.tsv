@@ -896,6 +896,7 @@ Give a section	Anna osio
 Give a tag or untagged, not both	Anna joko tag tai untagged, ei molempia
 Give at least one point; remove_control_point leads the route back to the automatic routing	Anna vähintään yksi piste; remove_control_point palauttaa reitin automaattiseen reititykseen
 Give at least one setting: size, bold, italic, align, angle, layer or box_width	Anna vähintään yksi asetus: size, bold, italic, align, angle, layer tai box_width
+Give both terminal strips, from and to, or none	Anna molemmat riviliittimet, from ja to, tai ei kumpaakaan
 Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerros
 Give either a page or a segment	Anna joko sivu tai segmentti
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
@@ -2822,6 +2823,8 @@ Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet 
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sen riviliittimen tunnus, josta kaapeli tulee, kaapelille, joka ei ole vielä kahdessa riviliittimessä tai on useammassa kuin kahdessa; yhdessä to:n kanssa
+Tag of the terminal strip the cable goes to; with from	Sen riviliittimen tunnus, johon kaapeli menee; yhdessä from:n kanssa
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin

@@ -1248,6 +1248,7 @@ Follows its condition: use Apply conditions	Urmează condiția sa: utilizați Ap
 Font	Font
 Foot	Pornire
 For	Pentru
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pentru un cablu fără conexiune desenată: conductoarele sale libere merg la cleme din două șiruri, care se plasează mai târziu
 For pages that choose none; before the plot frame's title block and the project default.	Pentru paginile care nu aleg unul; înaintea cartușului chenarului și a celui implicit al proiectului.
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
@@ -1630,6 +1631,7 @@ Last save confirmed by the project server: {}	Ultima salvare confirmată de serv
 Last {} s	Ultimele {} s
 Later in the order of the pages	Mai târziu în ordinea paginilor
 Latitude, longitude	Latitudine, longitudine
+Lay from terminal strip	Pozează de la șirul de cleme
 Layer {}	Stratul {}
 Layer: {}	Strat: {}
 Layers ({})	Straturi ({})
@@ -2152,7 +2154,9 @@ On a locked layer that is not plotted and not imported	Pe un strat blocat care n
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Pe ecranul tactil și pe touchpad. Doar deplasare: ciupirea nu mărește; doar mărire: derularea cu două degete pe touchpad mărește și ea, acolo unde sistemul deosebește touchpadurile. Un deget funcționează ca butonul stâng al mouse-ului.
 On a touch screen; trackpads leave three-finger gestures to the system.	Pe ecranul tactil; touchpadurile lasă gesturile cu trei degete sistemului.
 On a wall: it is moved in the layout space	Pe un perete: se mută în spațiul de amplasare
+On free terminals	La cleme libere
 On half of the working plane	Pe jumătate din planul util
+On new spare terminals	La cleme de rezervă noi
 On startup	La pornire
 On the centre line, straight from the luminaires that shine in emergency operation	Pe axă, direct de la corpurile de iluminat care luminează în funcționare de siguranță
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
@@ -4073,6 +4077,7 @@ taken over	preluat
 the device before it	aparatul dinainte
 the project data (page list, devices, settings)	datele proiectului (lista de pagini, dispozitive, setări)
 then	atunci
+to {}	la {}
 unsaved	nesalvat
 used {} times	folosit de {} ori
 value set…	set de valori…

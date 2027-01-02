@@ -3253,7 +3253,7 @@ yellow	galben
 {}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: niciun conductor nu leagă încă două șiruri de cleme; desenați mai întâi o conexiune a cablului
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: niciun conductor nu leagă încă două șiruri de cleme; desenați o conexiune a cablului sau indicați cele două șiruri
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit
