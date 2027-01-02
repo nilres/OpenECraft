@@ -226,8 +226,12 @@ pub(super) fn over_hinge(end: &End) -> bool {
 /// Where the ends of a route lie on a door: the enclosure and the place in it.
 type OnDoor = [Option<(usize, V3)>; 2];
 
-/// Where the ends of a job lie on the door of an enclosure (enclosure coordinates).
+/// Where the ends of a job lie on the door of an enclosure (enclosure coordinates). A cable in the bundle of a harness
+/// has its whole way already.
 fn places(prj: &Project, pos: &[V3], j: &Job, stripped: [bool; 2]) -> OnDoor {
+    if j.bundled.is_some() {
+        return [None; 2];
+    }
     [0, 1].map(|i| {
         let end = &j.ends[i];
         let k = end.enclosure.filter(|&k| !prj.layout.enclosures[k].is_room())?;
