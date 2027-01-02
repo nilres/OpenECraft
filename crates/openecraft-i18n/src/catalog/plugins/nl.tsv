@@ -371,6 +371,7 @@ Distribute vertically (default horizontally)	Verticaal verdelen (standaard horiz
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Voert één stap uit op meerdere kabels, alles in één stap ongedaan maken: reassign of reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals of free_terminals (connect_spare_cores). Een kabel waarop de stap niet kan, wordt overgeslagen en met de reden in skipped genoemd
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
 Draw a circuit	Stroomkring tekenen
 Draw the contact image of coils and overload relays (default true)	De contactspiegel van spoelen en thermische relais tekenen (standaard true)
@@ -508,6 +509,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
 Give a macro box, the name of a macro or all	Geef een macrokader, de naam van een macro of alle op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
+Give both terminal strips, from and to, or none	Geef beide klemmenstroken op, from en to, of geen
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
 Give either view or definition	Geef view of definition op, niet beide
 Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
@@ -1055,6 +1057,7 @@ Only lines without a translation into this language	Alleen regels zonder vertali
 Only list the connections and their cores, change nothing	Alleen de verbindingen en hun aders tonen, niets wijzigen
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only list the terminals, change nothing	Alleen de klemmen tonen, niets wijzigen
+Only list what would be done, change nothing	Alleen tonen wat er zou gebeuren, niets wijzigen
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
 Only list what would change	Alleen weergeven wat zou veranderen
 Only lists the designations, nothing is changed	Toont alleen de aanduidingen, er wordt niets gewijzigd
@@ -1076,6 +1079,7 @@ Only the parts with this text in number, type, description or manufacturer	Allee
 Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Alleen de symbolen van dit apparaat of de kabeldefinities van deze kabel (de tag)
 Only the texts of this symbol, wire or cable definition line	Alleen de teksten van dit symbool, deze draad of deze kabeldefinitielijn
+Only these cables (tags, separated by blanks)	Alleen deze kabels (coderingen, gescheiden door spaties)
 Only these devices (tags separated by commas)	Alleen deze apparaten (aanduidingen gescheiden door komma's)
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Alleen deze items, als <kind>:<key> gescheiden door komma's (de namen die het antwoord toont). Een item met uncertain wordt alleen verzonden als het hier wordt genoemd: de geschiedenis toont niet dat zijn toestand uit die van de hoofdbibliotheek is gemaakt, die het verzenden voor iedereen overschrijft
@@ -1250,6 +1254,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Eigenschap {} wordt niet van gebieden geërfd
 Property {} needs a text or a number	Eigenschap {} vereist een tekst of een getal
 Put in front of the numbers, e.g. W	Voor de nummers geplaatst, bijv. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	De aders op klemmen van de stroken leggen die nog op geen pagina staan en waarop niets is aangesloten, in plaats van nieuwe te maken; without_terminal noemt de overgebleven aders
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Zet een apparaat van het schema in een kast (op de montageplaat, op een rail daarop of op de deur): zijn grootte uit zijn artikel, op een passende rail geklikt; eerder elders geplaatst, wordt het verplaatst
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plaatst een tekening van een ander vakgebied, opgegeven als DXF-tekst, onder een pagina of een niveau als referentietekening (het hulpmiddel add_reference_drawing leest hem uit een DXF- of DWG-bestand)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Zet een vrije ader van een kabel op de verbinding van de draad op een punt van een pagina: de eerste vrije ader of de genoemde. Een beschermingsader gaat alleen op een beschermingsleiding, een scherm op een scherm. Antwoordt met de nog vrije aders
@@ -1548,6 +1553,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stuk: richting van de steel; brug: zijde waar de verbinding vandaan komt (left, right, up of down)
 Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens het formaat aanduiden (standaard uit: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Codering van de klemmenstrook waar de kabel vandaan komt, voor een kabel die nog niet op twee stroken of op meer dan twee ligt; met to
+Tag of the terminal strip the cable goes to; with from	Codering van de klemmenstrook waar de kabel naartoe gaat; met from
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
 Tags of the devices that move it back	Aanduidingen van de apparaten die het terug bewegen
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Aanduidingen van de apparaten die het vooruit bewegen zolang ze aan zijn of werken, gescheiden door spaties; een motor die linksom draait beweegt het terug
@@ -1693,6 +1700,7 @@ The standard to remove it from	De norm waaruit het verwijderd wordt
 The standard {} has no {} {}	Norm {} heeft geen {} {}
 The standard {} is not in the list of {}: {}	Norm {} staat niet in de lijst van {}: {}
 The standard; empty takes the pin back	De norm; leeg haalt het vastzetten terug
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	De stap: reassign, reassign_all, collect, spare_terminals of free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbool {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbool {} van norm {} wordt met het programma meegeleverd: kopieer het naar het project (copy_symbol_to_project), wijzig de kopie en kopieer die naar de norm met as = {}
@@ -1813,6 +1821,7 @@ Unknown side: {}	Onbekende zijde: {}
 Unknown source rule: {}	Onbekende bronregel: {}
 Unknown state: {}	Onbekende status: {}
 Unknown station kind: {}	Onbekend stationstype: {}
+Unknown step: {}	Onbekende stap: {}
 Unknown table: {}	Onbekende tabel: {}
 Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)
@@ -2001,12 +2010,3 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	De aders op klemmen van de stroken leggen die nog op geen pagina staan en waarop niets is aangesloten, in plaats van nieuwe te maken; without_terminal noemt de overgebleven aders
-Give both terminal strips, from and to, or none	Geef beide klemmenstroken op, from en to, of geen
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Codering van de klemmenstrook waar de kabel vandaan komt, voor een kabel die nog niet op twee stroken of op meer dan twee ligt; met to
-Tag of the terminal strip the cable goes to; with from	Codering van de klemmenstrook waar de kabel naartoe gaat; met from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Voert één stap uit op meerdere kabels, alles in één stap ongedaan maken: reassign of reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals of free_terminals (connect_spare_cores). Een kabel waarop de stap niet kan, wordt overgeslagen en met de reden in skipped genoemd
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	De stap: reassign, reassign_all, collect, spare_terminals of free_terminals
-Unknown step: {}	Onbekende stap: {}
-Only list what would be done, change nothing	Alleen tonen wat er zou gebeuren, niets wijzigen
-Only these cables (tags, separated by blanks)	Alleen deze kabels (coderingen, gescheiden door spaties)

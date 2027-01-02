@@ -3251,6 +3251,7 @@ yellow	жовтий
 {}: mounting planes {} and {} run into each other	{}: монтажні площини {} і {} перетинаються
 {}: mounting problem {}: {}	{}: проблема монтажу {}: {}
 {}: no consumption data for {}	{}: немає даних про споживання для {}
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: жодна жила ще не з'єднує дві клемні колодки; накресліть одне з'єднання кабелю або вкажіть обидві колодки
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
 {}: no part assigned	{}: виріб не призначено
@@ -3420,4 +3421,3 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
-{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: жодна жила ще не з'єднує дві клемні колодки; накресліть одне з'єднання кабелю або вкажіть обидві колодки

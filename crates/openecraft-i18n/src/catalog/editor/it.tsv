@@ -229,6 +229,7 @@ Alignment	Allineamento
 All	Tutti
 All aspects	Tutti gli aspetti
 All bodies	Tutti i corpi
+All cables shown	Tutti i cavi visualizzati
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
 All cores of cable {} are placed	Tutti i conduttori del cavo {} sono posizionati
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
@@ -447,6 +448,7 @@ Cable markers	Marcatori cavo
 Cable passage to {}	Passaggio cavi verso {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cavi e tubi vengono instradati di nuovo in background; fino ad allora la vista 3D mostra i percorsi precedenti.
 Cables and tubes	Cavi e tubi
+Cables changed: {}, nothing to do: {}, left out: {}.	Cavi modificati: {}, nulla da fare: {}, tralasciati: {}.
 Cables…	Cavi…
 Calculate in the Lighting tab starts the calculation again	Calcola nella scheda Illuminazione riavvia il calcolo
 Calculating the daylight of a year	Calcolo della luce diurna di un anno
@@ -674,6 +676,7 @@ Conductive frame	Telaio conduttivo
 Conflicts	Conflitti
 Connect an AI service in the settings first.	Collega prima un servizio IA nelle impostazioni.
 Connect an AI service…	Collega un servizio IA…
+Connect free cores to free terminals	Collega i conduttori liberi a morsetti liberi
 Connect free cores to spare terminals	Collega i conduttori liberi a morsetti di riserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected to:	Collegato a:
@@ -687,6 +690,7 @@ Connections ({})	Collegamenti ({})
 Connections / harness	Collegamenti / cablaggio
 Connections added to the cable: {}.	Collegamenti aggiunti al cavo: {}.
 Connections of four or more wires always have a dot.	Le giunzioni di quattro o più fili hanno sempre un punto.
+Connections or cores without a match: {}	Collegamenti o conduttori senza corrispondenza: {}
 Connections whose two ends are both on selected wires	Collegamenti con entrambe le estremità su conduttori selezionati
 Connections without a defined potential	Collegamenti senza potenziale definito
 Connectors	Connettori
@@ -737,6 +741,7 @@ Copy…	Copia…
 Core designations separated by blanks	Designazioni delle anime separate da spazi
 Core labels placed by hand	Diciture delle anime posizionate manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Anime 1, 2, 3 … per i conduttori attraversati, più GNYE
+Cores connected to free terminals: {}.	Conduttori collegati a morsetti liberi: {}.
 Cores connected: {}, new spare terminals: {}.	Conduttori collegati: {}, nuovi morsetti di riserva: {}.
 Corner {}	Angolo {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
@@ -1058,6 +1063,7 @@ Duplicate	Duplica
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Ogni conduttore libero riceve un nuovo morsetto di riserva su entrambe le morsettiere del cavo, da posizionare in seguito
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Ogni conduttore libero va su un morsetto di entrambe le morsettiere che non è ancora su nessuna pagina e a cui non è collegato nulla
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
@@ -1246,6 +1252,7 @@ Follows its condition: use Apply conditions	Segue la sua condizione: usa Applica
 Font	Carattere
 Foot	Partenza
 For	Per
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Per un cavo senza collegamento disegnato: i suoi conduttori liberi vanno su morsetti di due morsettiere, posizionati in seguito
 For pages that choose none; before the plot frame's title block and the project default.	Per le pagine che non ne scelgono uno; prima del cartiglio della cornice di stampa e di quello predefinito del progetto.
 For parts without Stock length; longer profiles have to be joined	Per articoli senza Stock length; i profili più lunghi devono essere giuntati
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Per articoli senza dati di temperatura (Max temperature, Operating temperature); 0: non verificato
@@ -1304,6 +1311,7 @@ Functions of the project data not placed yet	Funzioni dei dati di progetto non a
 Furniture	Arredo
 Furniture and task areas	Arredi e aree del compito visivo
 Furniture, task areas and observers	Arredi, aree del compito visivo e osservatori
+Further cables left out: {}	Altri cavi tralasciati: {}
 Further devices	Altri dispositivi
 Further placement of the function on page {}	Ulteriore posizionamento della funzione a pagina {}
 Further project settings	Altre impostazioni del progetto
@@ -1628,6 +1636,7 @@ Last save confirmed by the project server: {}	Ultimo salvataggio confermato dal 
 Last {} s	Ultimi {} s
 Later in the order of the pages	Dopo nell'ordine delle pagine
 Latitude, longitude	Latitudine, longitudine
+Lay from terminal strip	Posa dalla morsettiera
 Layer {}	Livello {}
 Layer: {}	Livello: {}
 Layers ({})	Livelli ({})
@@ -2015,6 +2024,7 @@ No fault	Nessun guasto
 No field cables: place the enclosures and field devices at nodes of the route network.	Nessun cavo di campo: posiziona gli armadi e i dispositivi di campo sui nodi della rete dei percorsi cavi.
 No filter fans: an air/air heat exchanger or a cooling unit	Nessun ventilatore con filtro: uno scambiatore di calore aria/aria o un condizionatore
 No free place is left for {} in this enclosure	Non è rimasto alcun posto libero per {} in questo armadio
+No free terminal of their kind on both strips for the cores {}	Nessun morsetto libero del loro tipo su entrambe le morsettiere per i conduttori {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ancora nessun campo FV a terra: file di tavoli inclinati su pali infissi sul lotto.
 No gesture	Nessun gesto
 No harnesses defined.	Nessun cablaggio definito.
@@ -2149,7 +2159,9 @@ On a locked layer that is not plotted and not imported	Su un layer bloccato che 
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Su touch screen e trackpad. Solo spostare: il pizzico non esegue lo zoom; solo zoom: lo scorrimento con due dita sul trackpad esegue anche lo zoom, dove il sistema distingue i trackpad. Un dito funziona come il tasto sinistro del mouse.
 On a touch screen; trackpads leave three-finger gestures to the system.	Sul touch screen; i trackpad lasciano i gesti a tre dita al sistema.
 On a wall: it is moved in the layout space	Su una parete: si sposta nello spazio di layout
+On free terminals	Su morsetti liberi
 On half of the working plane	Su metà del piano di lavoro
+On new spare terminals	Su nuovi morsetti di riserva
 On startup	All'avvio
 On the centre line, straight from the luminaires that shine in emergency operation	Sull'asse, direttamente dagli apparecchi di illuminazione accesi in funzionamento di emergenza
 On the roof, joined to the air-termination conductors; move it to its place	Sul tetto, collegata ai conduttori di captazione; spostarla al suo posto
@@ -2162,6 +2174,7 @@ One length for the rails, ducts and busbars selected	Una sola lunghezza per le g
 One level down	Un livello più in basso
 One level up	Un livello più in alto
 One row per label	Una riga per etichetta
+One step on every cable of the list below; one undo step	Un passaggio su ogni cavo dell'elenco sottostante; un solo passo di annullamento
 One, two and three per edge from	Uno, due e tre per bordo da
 Only a join has separators	Solo un join ha separatori
 Only a project folder (.oecproj) has a project ID	Solo una cartella di progetto (.oecproj) ha un ID progetto
@@ -4074,6 +4087,7 @@ taken over	acquisito
 the device before it	l'apparecchio precedente
 the project data (page list, devices, settings)	i dati del progetto (elenco pagine, dispositivi, impostazioni)
 then	allora
+to {}	a {}
 unsaved	non salvato
 used {} times	usato {} volte
 value set…	set di valori…
@@ -4428,17 +4442,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
-Connect free cores to free terminals	Collega i conduttori liberi a morsetti liberi
-Cores connected to free terminals: {}.	Conduttori collegati a morsetti liberi: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Ogni conduttore libero va su un morsetto di entrambe le morsettiere che non è ancora su nessuna pagina e a cui non è collegato nulla
-No free terminal of their kind on both strips for the cores {}	Nessun morsetto libero del loro tipo su entrambe le morsettiere per i conduttori {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Per un cavo senza collegamento disegnato: i suoi conduttori liberi vanno su morsetti di due morsettiere, posizionati in seguito
-Lay from terminal strip	Posa dalla morsettiera
-On free terminals	Su morsetti liberi
-On new spare terminals	Su nuovi morsetti di riserva
-to {}	a {}
-All cables shown	Tutti i cavi visualizzati
-Cables changed: {}, nothing to do: {}, left out: {}.	Cavi modificati: {}, nulla da fare: {}, tralasciati: {}.
-Connections or cores without a match: {}	Collegamenti o conduttori senza corrispondenza: {}
-Further cables left out: {}	Altri cavi tralasciati: {}
-One step on every cable of the list below; one undo step	Un passaggio su ogni cavo dell'elenco sottostante; un solo passo di annullamento

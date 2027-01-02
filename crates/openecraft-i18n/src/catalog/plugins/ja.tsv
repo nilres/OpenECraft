@@ -366,6 +366,7 @@ Distribute vertically (default horizontally)	垂直方向に均等配置 (既定
 Distributes symbols, texts and graphics evenly between the first and the last one	シンボル、テキスト、グラフィックを最初と最後の間に均等に配置します
 Diversity factor of the loads (0: IEC 61439-1, table 101)	負荷の分散率 (0: IEC 61439-1、表 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	複数のケーブルに 1 つの操作を行い、全体を 1 回で元に戻せます: reassign または reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals または free_terminals (connect_spare_cores)。操作できないケーブルは対象外とし、skipped に理由とともに示します
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	ドアと窓：left_in（既定、内側から見て左吊り元、室内側へ開く）、right_in、left_out、right_out、slide_left または slide_right
 Draw a circuit	回路を描く
 Draw the contact image of coils and overload relays (default true)	コイルと熱動形過負荷継電器の接点イメージを描画 (既定 true)
@@ -503,6 +504,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	ブ�
 Give a device tag or a part number	機器記号または部品番号を指定してください
 Give a macro box, the name of a macro or all	マクロボックス、マクロの名前、またはすべてを指定してください
 Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
+Give both terminal strips, from and to, or none	両方の端子台 (from と to) を指定するか、どちらも指定しないでください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
@@ -1039,6 +1041,7 @@ Only lines without a translation into this language	この言語への翻訳が�
 Only list the connections and their cores, change nothing	接続とその芯線を一覧表示するだけで、何も変更しない
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list the terminals, change nothing	端子を一覧表示するだけで、何も変更しない
+Only list what would be done, change nothing	実行される内容を一覧表示するだけで、何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
 Only list what would change	変更される内容の一覧表示のみ
 Only lists the designations, nothing is changed	名称を一覧表示するだけで、何も変更しません
@@ -1060,6 +1063,7 @@ Only the parts with this text in number, type, description or manufacturer	番�
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only the symbols of this device or the cable definitions of this cable (its tag)	このデバイスのシンボルまたはこのケーブルのケーブル定義のみ (そのタグ)
 Only the texts of this symbol, wire or cable definition line	このシンボル、電線またはケーブル定義線のテキストのみ
+Only these cables (tags, separated by blanks)	これらのケーブルのみ (記号を空白で区切る)
 Only these devices (tags separated by commas)	これらのデバイスのみ (タグをコンマで区切る)
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	これらの項目のみ。<kind>:<key> をコンマで区切ります (回答が一覧表示する名前)。uncertain と示された項目は、ここで指定した場合のみ送信されます。その状態がマスターライブラリの状態から作成されたことを履歴が示しておらず、送信するとすべてのユーザーの状態が上書きされるためです
@@ -1232,6 +1236,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	プロパティ {} は領域から継承されません
 Property {} needs a text or a number	プロパティ {} にはテキストまたは数値が必要です
 Put in front of the numbers, e.g. W	番号の前に付ける文字 (例: W)
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	新しい端子を作成する代わりに、端子台のまだどのページにもなく何も接続されていない端子に芯線を接続します。without_terminal は残りの芯線を示します
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	回路図の機器を盤に入れます（取付板、その上のレール、または扉）：サイズは部品から取り、合うレールにはめ込みます。以前に別の場所に配置されていた場合は移動します
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	他の工種の図面を DXF テキストで渡し、ページまたはレベルの下に参照図面として置きます（ツール add_reference_drawing は DXF または DWG ファイルから読み込みます）
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	ページ上の点にある電線の接続に、ケーブルの空き芯線を割り当てます。最初の空き芯線または指定した芯線です。保護芯線は保護導体のみ、シールドはシールドのみに割り当てます。まだ空いている芯線を返します
@@ -1528,6 +1533,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	回�
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
 Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	ケーブルの始点の端子台の記号。まだ 2 つの端子台にないケーブル、または 3 つ以上の端子台にあるケーブル用。to と一緒に指定
+Tag of the terminal strip the cable goes to; with from	ケーブルの終点の端子台の記号。from と一緒に指定
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
@@ -1667,6 +1674,7 @@ The standard to remove it from	削除元の規格
 The standard {} has no {} {}	規格 {} に {} {} はありません
 The standard {} is not in the list of {}: {}	規格 {} は {} のリストにありません: {}
 The standard; empty takes the pin back	規格。空なら固定を解除します
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	操作: reassign, reassign_all, collect, spare_terminals または free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	シンボル {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	シンボル {}（規格 {}）はプログラムに付属しています。プロジェクトにコピーし (copy_symbol_to_project)、コピーを変更してから as = {} で規格にコピーしてください
@@ -1787,6 +1795,7 @@ Unknown side: {}	不明な位置: {}
 Unknown source rule: {}	不明なソース規則：{}
 Unknown state: {}	不明な状態: {}
 Unknown station kind: {}	不明なステーションの種類: {}
+Unknown step: {}	不明な操作: {}
 Unknown table: {}	不明な表: {}
 Unknown termination: {}	不明な端末処理：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	不明なテキストフィールド: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition)
@@ -1974,12 +1983,3 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	新しい端子を作成する代わりに、端子台のまだどのページにもなく何も接続されていない端子に芯線を接続します。without_terminal は残りの芯線を示します
-Give both terminal strips, from and to, or none	両方の端子台 (from と to) を指定するか、どちらも指定しないでください
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	ケーブルの始点の端子台の記号。まだ 2 つの端子台にないケーブル、または 3 つ以上の端子台にあるケーブル用。to と一緒に指定
-Tag of the terminal strip the cable goes to; with from	ケーブルの終点の端子台の記号。from と一緒に指定
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	複数のケーブルに 1 つの操作を行い、全体を 1 回で元に戻せます: reassign または reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals または free_terminals (connect_spare_cores)。操作できないケーブルは対象外とし、skipped に理由とともに示します
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	操作: reassign, reassign_all, collect, spare_terminals または free_terminals
-Unknown step: {}	不明な操作: {}
-Only list what would be done, change nothing	実行される内容を一覧表示するだけで、何も変更しない
-Only these cables (tags, separated by blanks)	これらのケーブルのみ (記号を空白で区切る)

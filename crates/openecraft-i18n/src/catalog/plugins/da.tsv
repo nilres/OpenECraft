@@ -371,6 +371,7 @@ Distribute vertically (default horizontally)	Fordel lodret (standard vandret)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fordeler symboler, tekster og grafik jævnt mellem det første og det sidste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Belastningernes samtidighedsfaktor (0: IEC 61439-1, tabel 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidens dokumenttype (&), f.eks. EFS (koder: list_structure); tom: ingen
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Udfører ét trin på flere kabler, alt i ét fortryd-trin: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). Et kabel, hvor trinnet ikke er muligt, udelades og angives i skipped med årsagen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Døre og vinduer: left_in (standard, hængsler til venstre set indefra, åbner ind i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Tegn en kreds
 Draw the contact image of coils and overload relays (default true)	Tegn kontaktspejlet for spoler og termorelæer (standard true)
@@ -508,6 +509,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnummer
 Give a macro box, the name of a macro or all	Angiv en makroboks, navnet på en makro eller alle
 Give a macro or the name of one the project has	Angiv en makro eller navnet på en af projektets makroer
+Give both terminal strips, from and to, or none	Angiv begge klemrækker, from og to, eller ingen
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
@@ -1055,6 +1057,7 @@ Only lines without a translation into this language	Kun linjer uden oversættels
 Only list the connections and their cores, change nothing	Vis kun forbindelserne og deres ledere, ændr intet
 Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
 Only list the terminals, change nothing	Vis kun klemmerne, ændr intet
+Only list what would be done, change nothing	Vis kun, hvad der ville blive gjort, ændr intet
 Only list what would be sent (default true); false sends it	Vis kun, hvad der ville blive sendt (standard true); false sender det
 Only list what would change	List kun, hvad der ville blive ændret
 Only lists the designations, nothing is changed	Viser kun betegnelserne, intet ændres
@@ -1076,6 +1079,7 @@ Only the parts with this text in number, type, description or manufacturer	Kun a
 Only the settings that come from this level: default, company, workstation, user or project	Kun indstillingerne, der kommer fra dette niveau: default, company, workstation, user eller project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Kun symbolerne for denne enhed eller kabeldefinitionerne for dette kabel (dets betegnelse)
 Only the texts of this symbol, wire or cable definition line	Kun teksterne for dette symbol, denne ledning eller denne kabeldefinitionslinje
+Only these cables (tags, separated by blanks)	Kun disse kabler (betegnelser, adskilt af mellemrum)
 Only these devices (tags separated by commas)	Kun disse enheder (betegnelser adskilt af kommaer)
 Only these identifying letters (separated by commas, e.g. K,Q)	Kun disse kendebogstaver (adskilt af kommaer, f.eks. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Kun disse elementer, som <kind>:<key> adskilt af kommaer (de navne, svaret viser). Et element markeret uncertain sendes kun, når det nævnes her: historikken viser ikke, at dets tilstand er lavet ud fra den i masterbiblioteket, som afsendelsen overskriver for alle
@@ -1250,6 +1254,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Egenskaben {} arves ikke fra områder
 Property {} needs a text or a number	Egenskaben {} kræver en tekst eller et tal
 Put in front of the numbers, e.g. W	Sættes foran numrene, f.eks. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Læg lederne på klemmer i rækkerne, som endnu ikke er på nogen side, og som intet er tilsluttet, i stedet for at lave nye; without_terminal angiver de ledere, der er tilbage
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sætter en enhed fra diagrammet i et skab (på monteringspladen, på en skinne der eller på døren): dens størrelse fra dens del, klikket på en skinne den passer på; placeret et andet sted før, flyttes den
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lægger en fri leder i et kabel på ledningens forbindelse i et punkt på en side: den første frie eller den angivne. En beskyttelsesleder går kun på en beskyttelsesforbindelse, en skærm på en skærm. Svarer med de ledere, der stadig er frie
@@ -1548,6 +1553,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Betegnelse for klemrækken, kablet kommer fra, for et kabel, der endnu ikke er på to rækker eller er på flere end to; med to
+Tag of the terminal strip the cable goes to; with from	Betegnelse for klemrækken, kablet går til; med from
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
@@ -1693,6 +1700,7 @@ The standard to remove it from	Standarden, det fjernes fra
 The standard {} has no {} {}	Standarden {} har intet {} {}
 The standard {} is not in the list of {}: {}	Standarden {} er ikke i listen for {}: {}
 The standard; empty takes the pin back	Standarden; tom fjerner fastgørelsen
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Trinnet: reassign, reassign_all, collect, spare_terminals eller free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolet {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have det
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbolet {} i standarden {} følger med programmet: kopiér det til projektet (copy_symbol_to_project), ændr kopien, og kopiér den til standarden med as = {}
@@ -1813,6 +1821,7 @@ Unknown side: {}	Ukendt side: {}
 Unknown source rule: {}	Ukendt kilderegel: {}
 Unknown state: {}	Ukendt tilstand: {}
 Unknown station kind: {}	Ukendt stationstype: {}
+Unknown step: {}	Ukendt trin: {}
 Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ukendt tekstfelt: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
@@ -2001,12 +2010,3 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Læg lederne på klemmer i rækkerne, som endnu ikke er på nogen side, og som intet er tilsluttet, i stedet for at lave nye; without_terminal angiver de ledere, der er tilbage
-Give both terminal strips, from and to, or none	Angiv begge klemrækker, from og to, eller ingen
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Betegnelse for klemrækken, kablet kommer fra, for et kabel, der endnu ikke er på to rækker eller er på flere end to; med to
-Tag of the terminal strip the cable goes to; with from	Betegnelse for klemrækken, kablet går til; med from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Udfører ét trin på flere kabler, alt i ét fortryd-trin: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). Et kabel, hvor trinnet ikke er muligt, udelades og angives i skipped med årsagen
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Trinnet: reassign, reassign_all, collect, spare_terminals eller free_terminals
-Unknown step: {}	Ukendt trin: {}
-Only list what would be done, change nothing	Vis kun, hvad der ville blive gjort, ændr intet
-Only these cables (tags, separated by blanks)	Kun disse kabler (betegnelser, adskilt af mellemrum)

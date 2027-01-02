@@ -370,6 +370,7 @@ Distribute vertically (default horizontally)	Распределить по ве�
 Distributes symbols, texts and graphics evenly between the first and the last one	Равномерно распределяет символы, тексты и графику между первым и последним
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коэффициент одновременности нагрузок (0: IEC 61439-1, таблица 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) листа, например EFS (коды: list_structure); пусто: нет
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Выполняет один шаг для нескольких кабелей, всё за один шаг отмены: reassign или reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals или free_terminals (connect_spare_cores). Кабель, для которого шаг невозможен, пропускается и указывается в skipped с причиной
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двери и окна: left_in (по умолчанию, петли слева при виде изнутри, открывается внутрь помещения), right_in, left_out, right_out, slide_left или slide_right
 Draw a circuit	Нарисовать цепь
 Draw the contact image of coils and overload relays (default true)	Рисовать зеркало контактов катушек и тепловых реле (по умолчанию true)
@@ -507,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Со�
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
 Give a macro box, the name of a macro or all	Укажите рамку макроса, имя макроса или все
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
+Give both terminal strips, from and to, or none	Укажите обе клеммные колодки, from и to, или ни одной
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
@@ -1054,6 +1056,7 @@ Only lines without a translation into this language	Только строки б
 Only list the connections and their cores, change nothing	Только вывести соединения и их жилы, ничего не менять
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only list the terminals, change nothing	Только вывести клеммы, ничего не менять
+Only list what would be done, change nothing	Только вывести, что было бы сделано, ничего не менять
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
 Only list what would change	Только перечислить, что изменилось бы
 Only lists the designations, nothing is changed	Только выводит обозначения, ничего не меняется
@@ -1075,6 +1078,7 @@ Only the parts with this text in number, type, description or manufacturer	То�
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Только символы этого устройства или определения кабеля этого кабеля (его обозначение)
 Only the texts of this symbol, wire or cable definition line	Только тексты этого символа, провода или линии определения кабеля
+Only these cables (tags, separated by blanks)	Только эти кабели (обозначения через пробел)
 Only these devices (tags separated by commas)	Только эти устройства (обозначения через запятую)
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Только эти элементы, в виде <kind>:<key> через запятую (имена, которые перечисляет ответ). Элемент с пометкой uncertain отправляется, только если назван здесь: история не показывает, что его состояние получено из состояния в главной библиотеке, которое отправка перезапишет для всех
@@ -1249,6 +1253,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Свойство {} не наследуется от областей
 Property {} needs a text or a number	Свойству {} нужен текст или число
 Put in front of the numbers, e.g. W	Ставится перед номерами, например W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Подключить жилы к клеммам колодок, которых ещё нет ни на одной странице и к которым ничего не подключено, вместо создания новых; without_terminal называет оставшиеся жилы
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Помещает устройство схемы в шкаф (на монтажную панель, на рейку на ней или на дверь): его размер по изделию, защёлкнуто на подходящую рейку; размещённое ранее в другом месте перемещается
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Помещает чертёж другой специальности, заданный как текст DXF, под страницу или уровень как опорный чертёж (инструмент add_reference_drawing читает его из файла DXF или DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Помещает свободную жилу кабеля на соединение провода в точке страницы: первую свободную или указанную. Защитная жила идёт только на защитный проводник, экран на экран. Отвечает жилами, которые ещё свободны
@@ -1547,6 +1552,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-соединения: dot, large_dot или none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-образный узел: направление ножки; мост: сторона, с которой приходит соединение (left, right, up или down)
 Tag new devices by the format (default off: letter & n)	Обозначать новые устройства по формату (по умолчанию выключено: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Обозначение клеммной колодки, от которой идёт кабель, для кабеля, который ещё не на двух колодках или более чем на двух; вместе с to
+Tag of the terminal strip the cable goes to; with from	Обозначение клеммной колодки, к которой идёт кабель; вместе с from
 Tag of the terminal strip, e.g. -X1	Обозначение клеммной колодки, например -X1
 Tags of the devices that move it back	Обозначения устройств, которые двигают его назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Обозначения устройств, которые двигают его вперёд, пока они включены или работают, через пробел; двигатель, вращающийся в обратном направлении, двигает его назад
@@ -1692,6 +1699,7 @@ The standard to remove it from	Стандарт, из которого удал�
 The standard {} has no {} {}	В стандарте {} нет {} {}
 The standard {} is not in the list of {}: {}	Стандарта {} нет в списке {}: {}
 The standard; empty takes the pin back	Стандарт; пусто снимает закрепление
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Шаг: reassign, reassign_all, collect, spare_terminals или free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} используется листами {}: после этого изменения его не было бы ни в одном стандарте проекта
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарта {} поставляется с программой: скопируйте его в проект (copy_symbol_to_project), измените копию и скопируйте её в стандарт с as = {}
@@ -1812,6 +1820,7 @@ Unknown side: {}	Неизвестная сторона: {}
 Unknown source rule: {}	Неизвестное правило источника: {}
 Unknown state: {}	Неизвестное состояние: {}
 Unknown station kind: {}	Неизвестный вид станции: {}
+Unknown step: {}	Неизвестный шаг: {}
 Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Неизвестное текстовое поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition)
@@ -2000,12 +2009,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Подключить жилы к клеммам колодок, которых ещё нет ни на одной странице и к которым ничего не подключено, вместо создания новых; without_terminal называет оставшиеся жилы
-Give both terminal strips, from and to, or none	Укажите обе клеммные колодки, from и to, или ни одной
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Обозначение клеммной колодки, от которой идёт кабель, для кабеля, который ещё не на двух колодках или более чем на двух; вместе с to
-Tag of the terminal strip the cable goes to; with from	Обозначение клеммной колодки, к которой идёт кабель; вместе с from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Выполняет один шаг для нескольких кабелей, всё за один шаг отмены: reassign или reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals или free_terminals (connect_spare_cores). Кабель, для которого шаг невозможен, пропускается и указывается в skipped с причиной
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Шаг: reassign, reassign_all, collect, spare_terminals или free_terminals
-Unknown step: {}	Неизвестный шаг: {}
-Only list what would be done, change nothing	Только вывести, что было бы сделано, ничего не менять
-Only these cables (tags, separated by blanks)	Только эти кабели (обозначения через пробел)

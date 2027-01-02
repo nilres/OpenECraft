@@ -366,6 +366,7 @@ Distribute vertically (default horizontally)	垂直分布（默认水平）
 Distributes symbols, texts and graphics evenly between the first and the last one	在第一个和最后一个之间均匀分布符号、文本和图形
 Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数（0：IEC 61439-1，表 101）
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	对多根电缆执行一个步骤，全部为一个撤销步骤：reassign 或 reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals 或 free_terminals (connect_spare_cores)。无法执行该步骤的电缆将被跳过，并在 skipped 中列出原因
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	门和窗：left_in（默认，从内侧看左侧铰链，向房间内开）、right_in、left_out、right_out、slide_left 或 slide_right
 Draw a circuit	绘制回路
 Draw the contact image of coils and overload relays (default true)	绘制线圈和热过载继电器的触点映像（默认 true）
@@ -503,6 +504,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	生�
 Give a device tag or a part number	请给出设备标识或部件号
 Give a macro box, the name of a macro or all	请指定一个宏边框、宏的名称或全部
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
+Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
@@ -1039,6 +1041,7 @@ Only lines without a translation into this language	仅限未翻译为此语言�
 Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list the terminals, change nothing	仅列出端子，不做任何更改
+Only list what would be done, change nothing	仅列出将要执行的操作，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
 Only lists the designations, nothing is changed	仅列出名称，不做任何更改
@@ -1060,6 +1063,7 @@ Only the parts with this text in number, type, description or manufacturer	仅�
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	仅此设备的符号或此电缆的电缆定义（其标识）
 Only the texts of this symbol, wire or cable definition line	仅此符号、导线或电缆定义线的文本
+Only these cables (tags, separated by blanks)	仅这些电缆（标识，以空格分隔）
 Only these devices (tags separated by commas)	仅限这些设备（标识符以逗号分隔）
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	仅这些条目，格式为 <kind>:<key>，以逗号分隔（回答中列出的名称）。标记为 uncertain 的条目仅在此处指定时才发送：历史未显示其状态是由主库中的状态生成的，发送会为所有人覆盖该状态
@@ -1232,6 +1236,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	属性 {} 不从区域继承
 Property {} needs a text or a number	属性 {} 需要文本或数字
 Put in front of the numbers, e.g. W	放在编号前面，例如 W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	将线芯连接到端子排上尚未在任何页面上且没有任何连接的端子，而不是新建端子；without_terminal 列出剩余的线芯
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	将原理图中的设备放入机柜（安装板上、其导轨上或柜门上）：尺寸取自其部件，卡装到合适的导轨上；若之前放在别处，则会被移动
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	将其他专业的图纸（以 DXF 文本给出）作为参考图纸放在页或楼层下方（工具 add_reference_drawing 从 DXF 或 DWG 文件读取）
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
@@ -1528,6 +1533,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag new devices by the format (default off: letter & n)	按格式为新设备编标识（默认关闭：letter & n）
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
+Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
@@ -1667,6 +1674,7 @@ The standard to remove it from	从哪个标准移除
 The standard {} has no {} {}	标准 {} 没有 {} {}
 The standard {} is not in the list of {}: {}	标准 {} 不在 {} 的列表中：{}
 The standard; empty takes the pin back	标准；留空则取消固定
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	步骤：reassign, reassign_all, collect, spare_terminals 或 free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
@@ -1787,6 +1795,7 @@ Unknown side: {}	未知方位: {}
 Unknown source rule: {}	未知的来源规则：{}
 Unknown state: {}	未知状态：{}
 Unknown station kind: {}	未知站类型：{}
+Unknown step: {}	未知步骤：{}
 Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	未知文本字段：{} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition)
@@ -1974,12 +1983,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	将线芯连接到端子排上尚未在任何页面上且没有任何连接的端子，而不是新建端子；without_terminal 列出剩余的线芯
-Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
-Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	对多根电缆执行一个步骤，全部为一个撤销步骤：reassign 或 reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals 或 free_terminals (connect_spare_cores)。无法执行该步骤的电缆将被跳过，并在 skipped 中列出原因
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	步骤：reassign, reassign_all, collect, spare_terminals 或 free_terminals
-Unknown step: {}	未知步骤：{}
-Only list what would be done, change nothing	仅列出将要执行的操作，不做任何更改
-Only these cables (tags, separated by blanks)	仅这些电缆（标识，以空格分隔）

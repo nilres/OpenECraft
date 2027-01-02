@@ -370,6 +370,7 @@ Distribute vertically (default horizontally)	Distribuire verticală (implicit or
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuie simbolurile, textele și grafica uniform între primul și ultimul
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Factorul de simultaneitate al consumatorilor (0: IEC 61439-1, tabelul 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipul de document (&) al paginii, de ex. EFS (coduri: list_structure); gol: niciunul
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Execută un pas pe mai multe cabluri, totul într-un singur pas de anulare: reassign sau reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals sau free_terminals (connect_spare_cores). Un cablu pe care pasul nu este posibil este omis și indicat în skipped cu motivul
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Uși și ferestre: left_in (implicit, balamale în stânga văzute din interior, se deschide spre încăpere), right_in, left_out, right_out, slide_left sau slide_right
 Draw a circuit	Desenează un circuit
 Draw the contact image of coils and overload relays (default true)	Desenarea imaginii contactelor bobinelor și releelor termice (implicit true)
@@ -507,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
+Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
@@ -1054,6 +1056,7 @@ Only lines without a translation into this language	Doar rândurile fără tradu
 Only list the connections and their cores, change nothing	Doar listează conexiunile și conductoarele lor, nu modifică nimic
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
 Only list the terminals, change nothing	Doar listează clemele, nu modifică nimic
+Only list what would be done, change nothing	Doar listează ce s-ar face, nu modifică nimic
 Only list what would be sent (default true); false sends it	Doar listează ce s-ar trimite (implicit true); false trimite
 Only list what would change	Doar listează ce s-ar schimba
 Only lists the designations, nothing is changed	Doar listează denumirile, nu se modifică nimic
@@ -1075,6 +1078,7 @@ Only the parts with this text in number, type, description or manufacturer	Doar 
 Only the settings that come from this level: default, company, workstation, user or project	Doar setările care provin de la acest nivel: default, company, workstation, user sau project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Doar simbolurile acestui dispozitiv sau definițiile de cablu ale acestui cablu (marcajul lui)
 Only the texts of this symbol, wire or cable definition line	Numai textele acestui simbol, conductor sau acestei linii de definire a cablului
+Only these cables (tags, separated by blanks)	Doar aceste cabluri (etichete separate prin spații)
 Only these devices (tags separated by commas)	Numai aceste dispozitive (identificatori separați prin virgule)
 Only these identifying letters (separated by commas, e.g. K,Q)	Numai aceste litere de identificare (separate prin virgule, de ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Numai aceste elemente, ca <kind>:<key> separate prin virgule (numele listate de răspuns). Un element marcat uncertain se trimite numai dacă este numit aici: istoricul nu arată că starea lui provine din cea a bibliotecii principale, pe care trimiterea o suprascrie pentru toți
@@ -1249,6 +1253,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
 Put in front of the numbers, e.g. W	Plasat în fața numerelor, de ex. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Pune un aparat din schemă într-o carcasă (pe placa de montaj, pe o șină de pe ea sau pe ușă): dimensiunea sa din articolul său, fixat pe o șină pe care încape; plasat anterior în altă parte, este mutat
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Pune un conductor liber al unui cablu pe conexiunea firului dintr-un punct al unei pagini: primul liber sau cel indicat. Un conductor de protecție merge doar pe o conexiune de protecție, un ecran pe un ecran. Răspunde cu conductoarele încă libere
@@ -1547,6 +1552,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
+Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi
@@ -1692,6 +1699,7 @@ The standard to remove it from	Standardul din care se elimină
 The standard {} has no {} {}	Standardul {} nu are {} {}
 The standard {} is not in the list of {}: {}	Standardul {} nu este în lista pentru {}: {}
 The standard; empty takes the pin back	Standardul; gol anulează fixarea
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Pasul: reassign, reassign_all, collect, spare_terminals sau free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Simbolul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Simbolul {} al standardului {} este livrat cu programul: copiați-l în proiect (copy_symbol_to_project), modificați copia și copiați-o în standard cu as = {}
@@ -1812,6 +1820,7 @@ Unknown side: {}	Latură necunoscută: {}
 Unknown source rule: {}	Regulă de sursă necunoscută: {}
 Unknown state: {}	Stare necunoscută: {}
 Unknown station kind: {}	Tip de stație necunoscut: {}
+Unknown step: {}	Pas necunoscut: {}
 Unknown table: {}	Tabel necunoscut: {}
 Unknown termination: {}	Terminație necunoscută: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Câmp de text necunoscut: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable sau cable_definition)
@@ -2000,12 +2009,3 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase
-Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
-Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Execută un pas pe mai multe cabluri, totul într-un singur pas de anulare: reassign sau reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals sau free_terminals (connect_spare_cores). Un cablu pe care pasul nu este posibil este omis și indicat în skipped cu motivul
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Pasul: reassign, reassign_all, collect, spare_terminals sau free_terminals
-Unknown step: {}	Pas necunoscut: {}
-Only list what would be done, change nothing	Doar listează ce s-ar face, nu modifică nimic
-Only these cables (tags, separated by blanks)	Doar aceste cabluri (etichete separate prin spații)

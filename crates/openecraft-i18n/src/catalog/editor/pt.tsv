@@ -229,6 +229,7 @@ Alignment	Alinhamento
 All	Todos
 All aspects	Todos os aspectos
 All bodies	Todos os corpos
+All cables shown	Todos os cabos mostrados
 All connections take the values of their connection definition points	Todas as conexões recebem os valores de seus pontos de definição de conexão
 All cores of cable {} are placed	Todos os condutores do cabo {} estão posicionados
 All devices are numbered already.	Todos os dispositivos já estão numerados.
@@ -446,6 +447,7 @@ Cable markers	Marcadores de cabo
 Cable passage to {}	Passagem de cabos para {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cabos e tubos são roteados novamente em segundo plano; até lá a vista 3D mostra as rotas anteriores.
 Cables and tubes	Cabos e tubos
+Cables changed: {}, nothing to do: {}, left out: {}.	Cabos alterados: {}, nada a fazer: {}, omitidos: {}.
 Cables…	Cabos…
 Calculate in the Lighting tab starts the calculation again	Calcular na guia Iluminação inicia o cálculo novamente
 Calculating the daylight of a year	Calculando a luz do dia de um ano
@@ -673,6 +675,7 @@ Conductive frame	Estrutura condutora
 Conflicts	Conflitos
 Connect an AI service in the settings first.	Primeiro conecte um serviço de IA nas configurações.
 Connect an AI service…	Conectar um serviço de IA…
+Connect free cores to free terminals	Conectar condutores livres a bornes livres
 Connect free cores to spare terminals	Conectar condutores livres a bornes de reserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected to:	Conectado a:
@@ -686,6 +689,7 @@ Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
 Connections added to the cable: {}.	Conexões adicionadas ao cabo: {}.
 Connections of four or more wires always have a dot.	As junções de quatro ou mais fios sempre têm um ponto.
+Connections or cores without a match: {}	Conexões ou condutores sem correspondência: {}
 Connections whose two ends are both on selected wires	Conexões cujas duas extremidades estão em fios selecionados
 Connections without a defined potential	Conexões sem potencial definido
 Connectors	Conectores
@@ -736,6 +740,7 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
 Cores connected: {}, new spare terminals: {}.	Condutores conectados: {}, novos bornes de reserva: {}.
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
@@ -1057,6 +1062,7 @@ Duplicate	Duplicar
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Cada condutor livre recebe um novo borne de reserva nas duas réguas de bornes do cabo, a posicionar mais tarde
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -1245,6 +1251,7 @@ Follows its condition: use Apply conditions	Segue sua condição: use Aplicar co
 Font	Fonte
 Foot	Arranque
 For	Para
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Para um cabo sem conexão desenhada: os seus condutores livres vão para bornes de duas réguas, posicionados mais tarde
 For pages that choose none; before the plot frame's title block and the project default.	Para páginas que não escolhem nenhum; antes do selo da moldura de desenho e do padrão do projeto.
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
@@ -1303,6 +1310,7 @@ Functions of the project data not placed yet	Funções dos dados do projeto aind
 Furniture	Mobília
 Furniture and task areas	Mobília e áreas de tarefa
 Furniture, task areas and observers	Mobília, áreas de tarefa e observadores
+Further cables left out: {}	Outros cabos omitidos: {}
 Further devices	Outros dispositivos
 Further placement of the function on page {}	Posicionamento adicional da função na página {}
 Further project settings	Outras configurações do projeto
@@ -1627,6 +1635,7 @@ Last save confirmed by the project server: {}	Último salvamento confirmado pelo
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
 Latitude, longitude	Latitude, longitude
+Lay from terminal strip	Lançar a partir da régua de bornes
 Layer {}	Camada {}
 Layer: {}	Camada: {}
 Layers ({})	Camadas ({})
@@ -2014,6 +2023,7 @@ No fault	Sem falha
 No field cables: place the enclosures and field devices at nodes of the route network.	Nenhum cabo de campo: posicione os gabinetes e dispositivos de campo em nós da rede de rotas.
 No filter fans: an air/air heat exchanger or a cooling unit	Sem ventiladores com filtro: um trocador de calor ar/ar ou uma unidade de resfriamento
 No free place is left for {} in this enclosure	Não resta nenhum lugar livre para {} neste gabinete
+No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ainda nenhum arranjo FV no solo: fileiras de mesas inclinadas sobre estacas cravadas no terreno.
 No gesture	Nenhum gesto
 No harnesses defined.	Nenhum chicote definido.
@@ -2148,7 +2158,9 @@ On a locked layer that is not plotted and not imported	Numa camada bloqueada que
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na tela sensível ao toque e no trackpad. Apenas mover: pinçar não aplica zoom; apenas zoom: rolar com dois dedos no trackpad também aplica zoom, onde o sistema distingue trackpads. Um dedo funciona como o botão esquerdo do mouse.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na tela sensível ao toque; os trackpads deixam gestos de três dedos para o sistema.
 On a wall: it is moved in the layout space	Em uma parede: ela é movida no espaço de layout
+On free terminals	Em bornes livres
 On half of the working plane	Em metade do plano de trabalho
+On new spare terminals	Em novos bornes de reserva
 On startup	Ao iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Na linha central, diretamente das luminárias que brilham em operação de emergência
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
@@ -2161,6 +2173,7 @@ One length for the rails, ducts and busbars selected	Um só comprimento para os 
 One level down	Um nível abaixo
 One level up	Um nível acima
 One row per label	Uma linha por etiqueta
+One step on every cable of the list below; one undo step	Um passo em cada cabo da lista abaixo; um único passo de desfazer
 One, two and three per edge from	Uma, duas e três por borda a partir de
 Only a join has separators	Só um join tem separadores
 Only a project folder (.oecproj) has a project ID	Só uma pasta de projeto (.oecproj) tem um ID de projeto
@@ -4070,6 +4083,7 @@ taken over	aplicado
 the device before it	o equipamento anterior
 the project data (page list, devices, settings)	os dados do projeto (lista de páginas, dispositivos, configurações)
 then	então
+to {}	para {}
 unsaved	não salvo
 used {} times	usado {} vezes
 value set…	conjunto de valores…
@@ -4424,17 +4438,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Connect free cores to free terminals	Conectar condutores livres a bornes livres
-Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
-No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Para um cabo sem conexão desenhada: os seus condutores livres vão para bornes de duas réguas, posicionados mais tarde
-Lay from terminal strip	Lançar a partir da régua de bornes
-On free terminals	Em bornes livres
-On new spare terminals	Em novos bornes de reserva
-to {}	para {}
-All cables shown	Todos os cabos mostrados
-Cables changed: {}, nothing to do: {}, left out: {}.	Cabos alterados: {}, nada a fazer: {}, omitidos: {}.
-Connections or cores without a match: {}	Conexões ou condutores sem correspondência: {}
-Further cables left out: {}	Outros cabos omitidos: {}
-One step on every cable of the list below; one undo step	Um passo em cada cabo da lista abaixo; um único passo de desfazer

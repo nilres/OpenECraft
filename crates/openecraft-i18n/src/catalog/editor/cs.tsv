@@ -229,6 +229,7 @@ Alignment	Zarovnání
 All	Vše
 All aspects	Všechny aspekty
 All bodies	Všechna tělesa
+All cables shown	Všechny zobrazené kabely
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
@@ -446,6 +447,7 @@ Cable markers	Štítky kabelů
 Cable passage to {}	Kabelová průchodka do {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabely a potrubí se v pozadí vedou znovu; do té doby 3D pohled ukazuje jejich dřívější trasy.
 Cables and tubes	Kabely a hadice
+Cables changed: {}, nothing to do: {}, left out: {}.	Změněné kabely: {}, nic k provedení: {}, vynechané: {}.
 Cables…	Kabely…
 Calculate in the Lighting tab starts the calculation again	Vypočítat na kartě Osvětlení spustí výpočet znovu
 Calculating the daylight of a year	Počítá se denní světlo za rok
@@ -673,6 +675,7 @@ Conductive frame	Vodivý rám
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Nejprve připojte službu AI v nastavení.
 Connect an AI service…	Připojit službu AI…
+Connect free cores to free terminals	Připojit volné žíly na volné svorky
 Connect free cores to spare terminals	Připojit volné žíly na rezervní svorky
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected to:	Připojeno k:
@@ -686,6 +689,7 @@ Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
 Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
 Connections of four or more wires always have a dot.	Spojení čtyř a více vodičů mají vždy tečku.
+Connections or cores without a match: {}	Spojení nebo žíly bez protějšku: {}
 Connections whose two ends are both on selected wires	Spojení, jejichž oba konce leží na vybraných vodičích
 Connections without a defined potential	Spojení bez definovaného potenciálu
 Connectors	Konektory
@@ -736,6 +740,7 @@ Copy…	Kopírovat…
 Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
+Cores connected to free terminals: {}.	Žíly připojené na volné svorky: {}.
 Cores connected: {}, new spare terminals: {}.	Připojené žíly: {}, nové rezervní svorky: {}.
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
@@ -1057,6 +1062,7 @@ Duplicate	Duplikovat
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Každá volná žíla dostane na obou svorkovnicích kabelu novou rezervní svorku k pozdějšímu umístění
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Každá volná žíla přijde na obou svorkovnicích na svorku, která ještě není na žádné stránce a na kterou není nic připojeno
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
@@ -1245,6 +1251,7 @@ Follows its condition: use Apply conditions	Řídí se svou podmínkou: použijt
 Font	Písmo
 Foot	Nástup
 For	Pro
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pro kabel bez nakresleného spojení: jeho volné žíly přijdou na svorky dvou svorkovnic, které se umístí později
 For pages that choose none; before the plot frame's title block and the project default.	Pro stránky, které žádné nevybírají; před razítkem rámečku výkresu a výchozím razítkem projektu.
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
@@ -1303,6 +1310,7 @@ Functions of the project data not placed yet	Funkce dat projektu, které ještě
 Furniture	Nábytek
 Furniture and task areas	Nábytek a oblasti zrakového úkolu
 Furniture, task areas and observers	Nábytek, oblasti zrakového úkolu a pozorovatelé
+Further cables left out: {}	Další vynechané kabely: {}
 Further devices	Další přístroje
 Further placement of the function on page {}	Další umístění funkce na stránce {}
 Further project settings	Další nastavení projektu
@@ -1627,6 +1635,7 @@ Last save confirmed by the project server: {}	Poslední uložení potvrzené pro
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
 Latitude, longitude	Zeměpisná šířka, délka
+Lay from terminal strip	Položit od svorkovnice
 Layer {}	Vrstva {}
 Layer: {}	Vrstva: {}
 Layers ({})	Vrstvy ({})
@@ -2014,6 +2023,7 @@ No fault	Bez poruchy
 No field cables: place the enclosures and field devices at nodes of the route network.	Žádné polní kabely: umístěte skříně a polní přístroje do uzlů sítě tras.
 No filter fans: an air/air heat exchanger or a cooling unit	Bez filtračních ventilátorů: výměník tepla vzduch/vzduch nebo chladicí jednotka
 No free place is left for {} in this enclosure	V této skříni už není volné místo pro {}
+No free terminal of their kind on both strips for the cores {}	Na obou svorkovnicích není volná svorka jejich druhu pro žíly {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Zatím žádné pozemní FV pole: řady skloněných stolů na beraněných sloupcích na pozemku.
 No gesture	Žádné gesto
 No harnesses defined.	Nejsou definovány žádné kabelové svazky.
@@ -2148,7 +2158,9 @@ On a locked layer that is not plotted and not imported	V uzamčené hladině, kt
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Na dotykové obrazovce a touchpadu. Jen posouvat: roztažení prstů nepřibližuje; jen přibližovat: posouvání dvěma prsty na touchpadu také přibližuje, kde systém touchpady rozlišuje. Jeden prst funguje jako levé tlačítko myši.
 On a touch screen; trackpads leave three-finger gestures to the system.	Na dotykové obrazovce; touchpady nechávají gesta třemi prsty systému.
 On a wall: it is moved in the layout space	Na stěně: přesouvá se v montážním prostoru
+On free terminals	Na volné svorky
 On half of the working plane	Na polovině pracovní roviny
+On new spare terminals	Na nové rezervní svorky
 On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
@@ -2161,6 +2173,7 @@ One length for the rails, ducts and busbars selected	Jedna délka pro vybrané l
 One level down	O úroveň níž
 One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
+One step on every cable of the list below; one undo step	Jeden krok na každém kabelu seznamu níže; jeden krok zpět
 One, two and three per edge from	Jeden, dva a tři na hranu od
 Only a join has separators	Oddělovače má jen join
 Only a project folder (.oecproj) has a project ID	ID projektu má jen složka projektu (.oecproj)
@@ -4070,6 +4083,7 @@ taken over	převzato
 the device before it	předchozí přístroj
 the project data (page list, devices, settings)	data projektu (seznam stránek, přístroje, nastavení)
 then	pak
+to {}	k {}
 unsaved	neuloženo
 used {} times	použito {}krát
 value set…	sada hodnot…
@@ -4424,17 +4438,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Connect free cores to free terminals	Připojit volné žíly na volné svorky
-Cores connected to free terminals: {}.	Žíly připojené na volné svorky: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Každá volná žíla přijde na obou svorkovnicích na svorku, která ještě není na žádné stránce a na kterou není nic připojeno
-No free terminal of their kind on both strips for the cores {}	Na obou svorkovnicích není volná svorka jejich druhu pro žíly {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pro kabel bez nakresleného spojení: jeho volné žíly přijdou na svorky dvou svorkovnic, které se umístí později
-Lay from terminal strip	Položit od svorkovnice
-On free terminals	Na volné svorky
-On new spare terminals	Na nové rezervní svorky
-to {}	k {}
-All cables shown	Všechny zobrazené kabely
-Cables changed: {}, nothing to do: {}, left out: {}.	Změněné kabely: {}, nic k provedení: {}, vynechané: {}.
-Connections or cores without a match: {}	Spojení nebo žíly bez protějšku: {}
-Further cables left out: {}	Další vynechané kabely: {}
-One step on every cable of the list below; one undo step	Jeden krok na každém kabelu seznamu níže; jeden krok zpět

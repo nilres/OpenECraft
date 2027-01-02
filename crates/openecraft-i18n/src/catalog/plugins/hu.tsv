@@ -370,6 +370,7 @@ Distribute vertically (default horizontally)	Függőleges elosztás (alapértelm
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Egy lépést hajt végre több kábelen, mindent egyetlen visszavonási lépésben: reassign vagy reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals vagy free_terminals (connect_spare_cores). Az a kábel, amelyen a lépés nem lehetséges, kimarad, és a skipped az okkal együtt megnevezi
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ajtók és ablakok: left_in (alapértelmezés, zsanér balra belülről nézve, a helyiség felé nyílik), right_in, left_out, right_out, slide_left vagy slide_right
 Draw a circuit	Áramkör rajzolása
 Draw the contact image of coils and overload relays (default true)	Tekercsek és hőkioldók érintkezőtükrének rajzolása (alapértelmezés: true)
@@ -507,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
 Give a macro box, the name of a macro or all	Adjon meg egy makródobozt, egy makró nevét vagy az összeset
 Give a macro or the name of one the project has	Adjon meg egy makrót vagy a projekt egyik makrójának nevét
+Give both terminal strips, from and to, or none	Adja meg mindkét sorkapcsot, a from és a to értéket, vagy egyiket sem
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
@@ -1054,6 +1056,7 @@ Only lines without a translation into this language	Csak az erre a nyelvre le ne
 Only list the connections and their cores, change nothing	Csak a kapcsolatok és ereik felsorolása, semmi sem változik
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only list the terminals, change nothing	Csak a kapcsok felsorolása, semmi sem változik
+Only list what would be done, change nothing	Csak annak felsorolása, ami történne, semmi sem változik
 Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
 Only list what would change	Csak felsorolja, mi változna
 Only lists the designations, nothing is changed	Csak felsorolja a jelöléseket, semmi sem változik
@@ -1075,6 +1078,7 @@ Only the parts with this text in number, type, description or manufacturer	Csak 
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
 Only the texts of this symbol, wire or cable definition line	Csak ennek a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak a szövegei
+Only these cables (tags, separated by blanks)	Csak ezek a kábelek (jelek szóközzel elválasztva)
 Only these devices (tags separated by commas)	Csak ezek a készülékek (vesszővel elválasztott azonosítók)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
@@ -1249,6 +1253,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	A(z) {} tulajdonság nem öröklődik tartományokból
 Property {} needs a text or a number	A(z) {} tulajdonsághoz szöveg vagy szám kell
 Put in front of the numbers, e.g. W	A számok elé kerül, pl. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Az erek bekötése a sorkapcsok olyan kapcsaira, amelyek még egyetlen oldalon sincsenek, és amelyekre semmi sincs bekötve, új kapcsok létrehozása helyett; a without_terminal megnevezi a megmaradt ereket
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	A kapcsolási rajz egy készülékét egy szekrénybe helyezi (a szerelőlapra, az ott lévő sínre vagy az ajtóra): mérete a cikkéből, egy illeszkedő sínre pattintva; ha korábban máshol volt, áthelyeződik
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Egy más szakág DXF-szövegként megadott rajzát referenciarajzként egy oldal vagy szint alá helyezi (az add_reference_drawing eszköz DXF- vagy DWG-fájlból olvassa be)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	A kábel egy szabad erét az oldal adott pontján lévő vezeték kapcsolatára teszi: az első szabadot vagy a megadottat. Védővezető ér csak védővezetőre, árnyékolás csak árnyékolásra kerül. A még szabad erekkel válaszol
@@ -1547,6 +1552,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Szimb
 T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-elem: a szár iránya; híd: az oldal, ahonnan a kapcsolat érkezik (left, right, up vagy down)
 Tag new devices by the format (default off: letter & n)	Új eszközök jelölése a formátum szerint (alapértelmezés ki: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Annak a sorkapocsnak a jele, ahonnan a kábel jön, olyan kábelhez, amely még nincs két sorkapcson, vagy kettőnél többön van; a to értékkel együtt
+Tag of the terminal strip the cable goes to; with from	Annak a sorkapocsnak a jele, ahová a kábel megy; a from értékkel együtt
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja
@@ -1692,6 +1699,7 @@ The standard to remove it from	A szabvány, ahonnan eltávolítja
 The standard {} has no {} {}	A(z) {} szabványban nincs {} {}
 The standard {} is not in the list of {}: {}	A(z) {} szabvány nincs a(z) {} listájában: {}
 The standard; empty takes the pin back	A szabvány; üres esetén megszűnik a rögzítés
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	A lépés: reassign, reassign_all, collect, spare_terminals vagy free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szimbólumot a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	A(z) {} szimbólum a(z) {} szabványban a programmal érkezik: másolja a projektbe (copy_symbol_to_project), módosítsa a másolatot, és másolja azt a szabványba ezzel: as = {}
@@ -1812,6 +1820,7 @@ Unknown side: {}	Ismeretlen oldal: {}
 Unknown source rule: {}	Ismeretlen forrásszabály: {}
 Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
+Unknown step: {}	Ismeretlen lépés: {}
 Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)
@@ -2000,12 +2009,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Az erek bekötése a sorkapcsok olyan kapcsaira, amelyek még egyetlen oldalon sincsenek, és amelyekre semmi sincs bekötve, új kapcsok létrehozása helyett; a without_terminal megnevezi a megmaradt ereket
-Give both terminal strips, from and to, or none	Adja meg mindkét sorkapcsot, a from és a to értéket, vagy egyiket sem
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Annak a sorkapocsnak a jele, ahonnan a kábel jön, olyan kábelhez, amely még nincs két sorkapcson, vagy kettőnél többön van; a to értékkel együtt
-Tag of the terminal strip the cable goes to; with from	Annak a sorkapocsnak a jele, ahová a kábel megy; a from értékkel együtt
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Egy lépést hajt végre több kábelen, mindent egyetlen visszavonási lépésben: reassign vagy reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals vagy free_terminals (connect_spare_cores). Az a kábel, amelyen a lépés nem lehetséges, kimarad, és a skipped az okkal együtt megnevezi
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	A lépés: reassign, reassign_all, collect, spare_terminals vagy free_terminals
-Unknown step: {}	Ismeretlen lépés: {}
-Only list what would be done, change nothing	Csak annak felsorolása, ami történne, semmi sem változik
-Only these cables (tags, separated by blanks)	Csak ezek a kábelek (jelek szóközzel elválasztva)

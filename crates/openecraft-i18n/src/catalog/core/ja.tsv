@@ -3134,6 +3134,7 @@ yellow	黄
 {}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: 2 つの端子台を接続する芯線がまだありません。ケーブルの接続を 1 つ作図するか、2 つの端子台を指定してください
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
 {}: no part assigned	{}: 部品が割り当てられていません
@@ -3295,4 +3296,3 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
-{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: 2 つの端子台を接続する芯線がまだありません。ケーブルの接続を 1 つ作図するか、2 つの端子台を指定してください

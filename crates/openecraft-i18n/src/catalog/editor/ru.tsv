@@ -229,6 +229,7 @@ Alignment	Выравнивание
 All	Все
 All aspects	Все аспекты
 All bodies	Все тела
+All cables shown	Все показанные кабели
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All cores of cable {} are placed	Все жилы кабеля {} размещены
 All devices are numbered already.	Все устройства уже пронумерованы.
@@ -446,6 +447,7 @@ Cable markers	Маркировка кабелей
 Cable passage to {}	Кабельный проход к {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
+Cables changed: {}, nothing to do: {}, left out: {}.	Изменено кабелей: {}, нечего делать: {}, пропущено: {}.
 Cables…	Кабели…
 Calculate in the Lighting tab starts the calculation again	Расчёт на вкладке «Освещение» запускает расчёт заново
 Calculating the daylight of a year	Расчёт дневного света за год
@@ -672,6 +674,7 @@ Conductive frame	Проводящая конструкция
 Conflicts	Конфликты
 Connect an AI service in the settings first.	Сначала подключите ИИ-службу в настройках.
 Connect an AI service…	Подключить ИИ-службу…
+Connect free cores to free terminals	Подключить свободные жилы к свободным клеммам
 Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Подключите ИИ-службу на ваш выбор: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на этом компьютере (Ollama, LM Studio) или любую службу с интерфейсом OpenAI.
 Connected to:	Соединено с:
@@ -685,6 +688,7 @@ Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
 Connections added to the cable: {}.	Добавлено соединений в кабель: {}.
 Connections of four or more wires always have a dot.	Соединения четырёх и более проводов всегда обозначаются точкой.
+Connections or cores without a match: {}	Соединений или жил без соответствия: {}
 Connections whose two ends are both on selected wires	Соединения, оба конца которых лежат на выбранных проводах
 Connections without a defined potential	Соединения без определённого потенциала
 Connectors	Разъёмы
@@ -735,6 +739,7 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores connected to free terminals: {}.	Жил подключено к свободным клеммам: {}.
 Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
@@ -1056,6 +1061,7 @@ Duplicate	Дублировать
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Каждая свободная жила подключается на обеих колодках к клемме, которой ещё нет ни на одной странице и к которой ничего не подключено
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
@@ -1244,6 +1250,7 @@ Follows its condition: use Apply conditions	Зависит от условия: 
 Font	Шрифт
 Foot	Начало
 For	Для
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Для кабеля без начерченного соединения: его свободные жилы подключаются к клеммам двух колодок, размещаемым позже
 For pages that choose none; before the plot frame's title block and the project default.	Для листов, которые не выбирают свою; раньше надписи рамки чертежа и надписи проекта по умолчанию.
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
@@ -1302,6 +1309,7 @@ Functions of the project data not placed yet	Ещё не размещённые 
 Furniture	Мебель
 Furniture and task areas	Мебель и рабочие зоны
 Furniture, task areas and observers	Мебель, рабочие зоны и наблюдатели
+Further cables left out: {}	Ещё пропущено кабелей: {}
 Further devices	Другие устройства
 Further placement of the function on page {}	Дополнительное размещение функции на странице {}
 Further project settings	Другие настройки проекта
@@ -1626,6 +1634,7 @@ Last save confirmed by the project server: {}	Последнее сохране�
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
 Latitude, longitude	Широта, долгота
+Lay from terminal strip	Проложить от клеммной колодки
 Layer {}	Слой {}
 Layer: {}	Слой: {}
 Layers ({})	Слои ({})
@@ -2013,6 +2022,7 @@ No fault	Нет неисправности
 No field cables: place the enclosures and field devices at nodes of the route network.	Нет полевых кабелей: разместите корпуса и полевые устройства в узлах сети трасс.
 No filter fans: an air/air heat exchanger or a cooling unit	Без вентиляторов с фильтром: теплообменник воздух/воздух или холодильный агрегат
 No free place is left for {} in this enclosure	В этом корпусе больше нет свободного места для {}
+No free terminal of their kind on both strips for the cores {}	На обеих колодках нет свободной клеммы нужного вида для жил {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Наземного фотоэлектрического поля ещё нет: ряды наклонных столов на забивных стойках на участке.
 No gesture	Без жеста
 No harnesses defined.	Жгуты не определены.
@@ -2147,7 +2157,9 @@ On a locked layer that is not plotted and not imported	На заблокиров
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	На сенсорном экране и тачпаде. Только сдвиг: щипок не масштабирует; только масштабирование: прокрутка двумя пальцами на тачпаде тоже масштабирует, если система различает тачпады. Один палец работает как левая кнопка мыши.
 On a touch screen; trackpads leave three-finger gestures to the system.	На сенсорном экране; тачпады оставляют жесты тремя пальцами системе.
 On a wall: it is moved in the layout space	На стене: он перемещается в пространстве компоновки
+On free terminals	На свободных клеммах
 On half of the working plane	На половине рабочей плоскости
+On new spare terminals	На новых резервных клеммах
 On startup	При запуске
 On the centre line, straight from the luminaires that shine in emergency operation	На осевой линии, прямо от светильников, горящих в аварийном режиме
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
@@ -2160,6 +2172,7 @@ One length for the rails, ducts and busbars selected	Одна длина для 
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+One step on every cable of the list below; one undo step	Один шаг для каждого кабеля списка ниже; один шаг отмены
 One, two and three per edge from	Одна, две и три на кромку от
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
@@ -4069,6 +4082,7 @@ taken over	перенесено
 the device before it	предыдущее устройство
 the project data (page list, devices, settings)	данные проекта (список листов, устройства, настройки)
 then	то
+to {}	к {}
 unsaved	не сохранён
 used {} times	используется {} раз
 value set…	набор значений…
@@ -4423,17 +4437,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Connect free cores to free terminals	Подключить свободные жилы к свободным клеммам
-Cores connected to free terminals: {}.	Жил подключено к свободным клеммам: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Каждая свободная жила подключается на обеих колодках к клемме, которой ещё нет ни на одной странице и к которой ничего не подключено
-No free terminal of their kind on both strips for the cores {}	На обеих колодках нет свободной клеммы нужного вида для жил {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Для кабеля без начерченного соединения: его свободные жилы подключаются к клеммам двух колодок, размещаемым позже
-Lay from terminal strip	Проложить от клеммной колодки
-On free terminals	На свободных клеммах
-On new spare terminals	На новых резервных клеммах
-to {}	к {}
-All cables shown	Все показанные кабели
-Cables changed: {}, nothing to do: {}, left out: {}.	Изменено кабелей: {}, нечего делать: {}, пропущено: {}.
-Connections or cores without a match: {}	Соединений или жил без соответствия: {}
-Further cables left out: {}	Ещё пропущено кабелей: {}
-One step on every cable of the list below; one undo step	Один шаг для каждого кабеля списка ниже; один шаг отмены

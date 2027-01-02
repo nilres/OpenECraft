@@ -371,6 +371,7 @@ Distribute vertically (default horizontally)	Fördela lodrätt (standard vågrä
 Distributes symbols, texts and graphics evenly between the first and the last one	Fördelar symboler, texter och grafik jämnt mellan det första och det sista
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Lasternas sammanlagringsfaktor (0: IEC 61439-1, tabell 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Utför ett steg på flera kablar, allt i ett ångra-steg: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). En kabel där steget inte är möjligt utelämnas och anges i skipped med orsaken
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dörrar och fönster: left_in (standard, gångjärn till vänster sett inifrån, öppnas in i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Rita en krets
 Draw the contact image of coils and overload relays (default true)	Rita kontaktavbildningen för spolar och termiska reläer (standard true)
@@ -508,6 +509,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
 Give a macro box, the name of a macro or all	Ange en makroruta, namnet på ett makro eller alla
 Give a macro or the name of one the project has	Ange ett makro eller namnet på ett av projektets makron
+Give both terminal strips, from and to, or none	Ange båda plintraderna, from och to, eller ingen
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either view or definition	Ange antingen view eller definition
 Give items to add or to release	Ange objekt att lägga till eller släppa
@@ -1055,6 +1057,7 @@ Only lines without a translation into this language	Endast rader utan översätt
 Only list the connections and their cores, change nothing	Lista bara förbindningarna och deras ledare, ändra inget
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only list the terminals, change nothing	Lista bara plintarna, ändra inget
+Only list what would be done, change nothing	Lista bara vad som skulle göras, ändra inget
 Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
 Only list what would change	Lista bara vad som skulle ändras
 Only lists the designations, nothing is changed	Listar bara beteckningarna, inget ändras
@@ -1076,6 +1079,7 @@ Only the parts with this text in number, type, description or manufacturer	Endas
 Only the settings that come from this level: default, company, workstation, user or project	Bara inställningarna som kommer från denna nivå: default, company, workstation, user eller project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Endast symbolerna för denna enhet eller kabeldefinitionerna för denna kabel (dess beteckning)
 Only the texts of this symbol, wire or cable definition line	Endast texterna för denna symbol, ledning eller kabeldefinitionslinje
+Only these cables (tags, separated by blanks)	Endast dessa kablar (beteckningar, åtskilda med blanksteg)
 Only these devices (tags separated by commas)	Endast dessa apparater (beteckningar åtskilda med kommatecken)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Endast dessa objekt, som <kind>:<key> åtskilda av kommatecken (namnen som svaret listar). Ett objekt markerat uncertain skickas bara när det anges här: historiken visar inte att dess läge gjordes av det i huvudbiblioteket, som sändningen skriver över för alla
@@ -1250,6 +1254,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Egenskapen {} ärvs inte från områden
 Property {} needs a text or a number	Egenskapen {} kräver en text eller ett tal
 Put in front of the numbers, e.g. W	Placeras före numren, t.ex. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Lägg ledarna på plintar i raderna som ännu inte är på någon sida och som inget är anslutet till, i stället för att skapa nya; without_terminal anger de ledare som är kvar
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Placerar en apparat från schemat i ett skåp (på montageplattan, på en skena där eller på dörren): dess storlek från dess artikel, fastsnäppt på en skena den passar på; placerad på annat ställe tidigare flyttas den
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lägger en ritning från en annan disciplin, given som DXF-text, under en sida eller en våning som referensritning (verktyget add_reference_drawing läser den från en DXF- eller DWG-fil)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lägger en ledig ledare i en kabel på trådens förbindning vid en punkt på en sida: den första lediga eller den angivna. En skyddsledare går bara på en skyddsförbindning, en skärm på en skärm. Svarar med de ledare som ännu är lediga
@@ -1548,6 +1553,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enligt formatet (standard av: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Beteckning på plintraden som kabeln kommer från, för en kabel som ännu inte är på två rader eller är på fler än två; med to
+Tag of the terminal strip the cable goes to; with from	Beteckning på plintraden som kabeln går till; med from
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka
@@ -1693,6 +1700,7 @@ The standard to remove it from	Standarden att ta bort det från
 The standard {} has no {} {}	Standarden {} har inget {} {}
 The standard {} is not in the list of {}: {}	Standarden {} finns inte i listan för {}: {}
 The standard; empty takes the pin back	Standarden; tomt tar bort fästningen
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Steget: reassign, reassign_all, collect, spare_terminals eller free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolen {} används av sidorna {}: efter denna ändring skulle ingen standard i projektet ha den
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbolen {} i standarden {} följer med programmet: kopiera den till projektet (copy_symbol_to_project), ändra kopian och kopiera den till standarden med as = {}
@@ -1813,6 +1821,7 @@ Unknown side: {}	Okänd sida: {}
 Unknown source rule: {}	Okänd källregel: {}
 Unknown state: {}	Okänd status: {}
 Unknown station kind: {}	Okänd stationstyp: {}
+Unknown step: {}	Okänt steg: {}
 Unknown table: {}	Okänd tabell: {}
 Unknown termination: {}	Okänd avslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Okänt textfält: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
@@ -2001,12 +2010,3 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Lägg ledarna på plintar i raderna som ännu inte är på någon sida och som inget är anslutet till, i stället för att skapa nya; without_terminal anger de ledare som är kvar
-Give both terminal strips, from and to, or none	Ange båda plintraderna, from och to, eller ingen
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Beteckning på plintraden som kabeln kommer från, för en kabel som ännu inte är på två rader eller är på fler än två; med to
-Tag of the terminal strip the cable goes to; with from	Beteckning på plintraden som kabeln går till; med from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Utför ett steg på flera kablar, allt i ett ångra-steg: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). En kabel där steget inte är möjligt utelämnas och anges i skipped med orsaken
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Steget: reassign, reassign_all, collect, spare_terminals eller free_terminals
-Unknown step: {}	Okänt steg: {}
-Only list what would be done, change nothing	Lista bara vad som skulle göras, ändra inget
-Only these cables (tags, separated by blanks)	Endast dessa kablar (beteckningar, åtskilda med blanksteg)

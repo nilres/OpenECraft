@@ -371,6 +371,7 @@ Distribute vertically (default horizontally)	Rozmístit svisle (výchozí vodoro
 Distributes symbols, texts and graphics evenly between the first and the last one	Rovnoměrně rozmístí symboly, texty a grafiku mezi prvním a posledním
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Součinitel soudobosti spotřebičů (0: IEC 61439-1, tabulka 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Druh dokumentu (&) stránky, např. EFS (kódy: list_structure); prázdné: žádný
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Provede jeden krok na více kabelech, vše v jednom kroku zpět: reassign nebo reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals nebo free_terminals (connect_spare_cores). Kabel, na kterém krok nelze provést, se vynechá a uvede ve skipped s důvodem
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dveře a okna: left_in (výchozí, závěsy vlevo při pohledu zevnitř, otevírá se do místnosti), right_in, left_out, right_out, slide_left nebo slide_right
 Draw a circuit	Nakreslit obvod
 Draw the contact image of coils and overload relays (default true)	Kreslit zrcadlo kontaktů cívek a tepelných relé (výchozí true)
@@ -508,6 +509,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Vygen
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
+Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
@@ -1055,6 +1057,7 @@ Only lines without a translation into this language	Jen řádky bez překladu do
 Only list the connections and their cores, change nothing	Pouze vypsat spojení a jejich žíly, nic neměnit
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only list the terminals, change nothing	Pouze vypsat svorky, nic neměnit
+Only list what would be done, change nothing	Pouze vypsat, co by se provedlo, nic neměnit
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
 Only list what would change	Jen vypsat, co by se změnilo
 Only lists the designations, nothing is changed	Pouze vypíše označení, nic se nezmění
@@ -1076,6 +1079,7 @@ Only the parts with this text in number, type, description or manufacturer	Jen a
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
 Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto symbolu, vodiče nebo čáry definice kabelu
+Only these cables (tags, separated by blanks)	Pouze tyto kabely (označení oddělená mezerami)
 Only these devices (tags separated by commas)	Pouze tyto přístroje (označení oddělená čárkami)
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Jen tyto položky, jako <kind>:<key> oddělené čárkami (názvy, které vypisuje odpověď). Položka označená uncertain se odešle jen tehdy, je-li zde uvedena: historie neukazuje, že její stav vznikl ze stavu v hlavní knihovně, který odeslání všem přepíše
@@ -1250,6 +1254,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Vlastnost {} se z oblastí nedědí
 Property {} needs a text or a number	Vlastnost {} vyžaduje text nebo číslo
 Put in front of the numbers, e.g. W	Předřazeno před čísla, např. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Dát žíly na svorky svorkovnic, které ještě nejsou na žádné stránce a na které není nic připojeno, místo vytváření nových; without_terminal uvede zbylé žíly
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Umístí přístroj ze schématu do skříně (na montážní desku, na lištu na ní nebo na dveře): jeho velikost podle jeho dílu, nacvaknutý na lištu, na kterou se vejde; dříve umístěný jinde se přesune
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umístí výkres jiné profese, zadaný jako text DXF, pod stránku nebo hladinu jako referenční výkres (nástroj add_reference_drawing jej načte ze souboru DXF nebo DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Umístí volnou žílu kabelu na spojení vodiče v bodě stránky: první volnou nebo uvedenou. Ochranná žíla jde jen na ochranný vodič, stínění na stínění. Odpoví žilami, které jsou ještě volné
@@ -1548,6 +1553,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag new devices by the format (default off: letter & n)	Označovat nová zařízení podle formátu (výchozí vypnuto: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
+Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
 Tags of the devices that move it back	Označení přístrojů, které jím pohybují zpět
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Označení přístrojů, které jím pohybují vpřed, dokud jsou zapnuté nebo pracují, oddělená mezerami; motor s chodem vlevo jím pohybuje zpět
@@ -1693,6 +1700,7 @@ The standard to remove it from	Norma, ze které odebrat
 The standard {} has no {} {}	Norma {} nemá {} {}
 The standard {} is not in the list of {}: {}	Norma {} není v seznamu {}: {}
 The standard; empty takes the pin back	Norma; prázdné zruší připnutí
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Krok: reassign, reassign_all, collect, spare_terminals nebo free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} se dodává s programem: zkopírujte jej do projektu (copy_symbol_to_project), upravte kopii a zkopírujte ji do normy s as = {}
@@ -1813,6 +1821,7 @@ Unknown side: {}	Neznámá strana: {}
 Unknown source rule: {}	Neznámé pravidlo zdroje: {}
 Unknown state: {}	Neznámý stav: {}
 Unknown station kind: {}	Neznámý druh stanice: {}
+Unknown step: {}	Neznámý krok: {}
 Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
@@ -2001,12 +2010,3 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Dát žíly na svorky svorkovnic, které ještě nejsou na žádné stránce a na které není nic připojeno, místo vytváření nových; without_terminal uvede zbylé žíly
-Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
-Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from
-Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Provede jeden krok na více kabelech, vše v jednom kroku zpět: reassign nebo reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals nebo free_terminals (connect_spare_cores). Kabel, na kterém krok nelze provést, se vynechá a uvede ve skipped s důvodem
-The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Krok: reassign, reassign_all, collect, spare_terminals nebo free_terminals
-Unknown step: {}	Neznámý krok: {}
-Only list what would be done, change nothing	Pouze vypsat, co by se provedlo, nic neměnit
-Only these cables (tags, separated by blanks)	Pouze tyto kabely (označení oddělená mezerami)

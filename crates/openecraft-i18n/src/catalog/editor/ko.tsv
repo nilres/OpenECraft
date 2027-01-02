@@ -225,6 +225,7 @@ Aligned	정렬
 Alignment	정렬
 All	모두
 All aspects	모든 측면
+All cables shown	표시된 모든 케이블
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
 All cores of cable {} are placed	케이블 {}의 모든 심선이 배치되었습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
@@ -434,6 +435,7 @@ Cable from	케이블 시작점
 Cable markers	케이블 마커
 Cable passage to {}	{}(으)로의 케이블 통로
 Cables and tubes	케이블 및 튜브
+Cables changed: {}, nothing to do: {}, left out: {}.	변경된 케이블: {}, 할 일 없음: {}, 제외됨: {}.
 Cables…	케이블…
 Calculate in the Lighting tab starts the calculation again	조명 탭에서 계산을 누르면 계산이 다시 시작됩니다
 Calculating the daylight of a year	연간 주광 계산 중
@@ -655,6 +657,7 @@ Conductive frame	도전성 프레임
 Conflicts	충돌
 Connect an AI service in the settings first.	먼저 설정에서 AI 서비스를 연결하십시오.
 Connect an AI service…	AI 서비스 연결…
+Connect free cores to free terminals	빈 심선을 빈 단자에 연결
 Connect free cores to spare terminals	빈 심선을 예비 단자에 연결
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected to:	연결 대상:
@@ -668,6 +671,7 @@ Connections ({})	연결({})
 Connections / harness	연결 / 하네스
 Connections added to the cable: {}.	케이블에 추가된 연결: {}.
 Connections of four or more wires always have a dot.	네 개 이상의 전선 연결에는 항상 점이 표시됩니다.
+Connections or cores without a match: {}	일치하는 항목이 없는 연결 또는 심선: {}
 Connections whose two ends are both on selected wires	양쪽 끝이 모두 선택한 전선에 있는 연결
 Connections without a defined potential	정의된 전위가 없는 연결
 Connectors	커넥터
@@ -717,6 +721,7 @@ Copy…	복사…
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
+Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
 Cores connected: {}, new spare terminals: {}.	연결된 심선: {}, 새 예비 단자: {}.
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
@@ -1029,6 +1034,7 @@ Duplicate	복제
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	빈 심선마다 케이블의 두 단자대에 새 예비 단자가 생기며 나중에 배치합니다
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
@@ -1211,6 +1217,7 @@ Follows its condition: use Apply conditions	조건을 따릅니다. 조건 적�
 Font	글꼴
 Foot	시작점
 For	대상
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	그려진 연결이 없는 케이블용: 빈 심선을 나중에 배치할 두 단자대의 단자에 연결합니다
 For pages that choose none; before the plot frame's title block and the project default.	표제란을 선택하지 않은 페이지용. 플롯 프레임의 표제란과 프로젝트 기본값보다 우선합니다.
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
@@ -1268,6 +1275,7 @@ Functions of the project data not placed yet	아직 배치되지 않은 프로�
 Furniture	가구
 Furniture and task areas	가구와 작업 영역
 Furniture, task areas and observers	가구, 작업 영역, 관찰자
+Further cables left out: {}	그 밖에 제외된 케이블: {}
 Further devices	추가 장치
 Further placement of the function on page {}	{} 페이지에 있는 기능의 추가 배치
 Further project settings	기타 프로젝트 설정
@@ -1583,6 +1591,7 @@ Last save confirmed by the project server: {}	프로젝트 서버가 확인한 �
 Last {} s	최근 {} s
 Later in the order of the pages	페이지 순서에서 뒤로
 Latitude, longitude	위도, 경도
+Lay from terminal strip	단자대에서 배선
 Layer {}	레이어 {}
 Layer: {}	레이어: {}
 Layers ({})	레이어 ({})
@@ -1961,6 +1970,7 @@ No fault	고장 없음
 No field cables: place the enclosures and field devices at nodes of the route network.	필드 케이블이 없습니다. 외함과 필드 장치를 경로 네트워크의 노드에 배치하세요.
 No filter fans: an air/air heat exchanger or a cooling unit	필터 팬 없음: 공기/공기 열교환기 또는 냉각 장치
 No free place is left for {} in this enclosure	이 외함에는 {}을(를) 놓을 빈 자리가 더 이상 없습니다
+No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	아직 지상형 태양광 어레이가 없습니다: 부지의 항타 말뚝 위에 기울어진 가대 열.
 No gesture	제스처 없음
 No harnesses defined.	정의된 하네스가 없습니다.
@@ -2087,7 +2097,9 @@ On a locked layer that is not plotted and not imported	인쇄되지 않고 가�
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	터치스크린과 트랙패드에 적용됩니다. 이동만: 핀치로 확대/축소하지 않습니다. 확대/축소만: 시스템이 트랙패드를 구별하는 경우 트랙패드에서 두 손가락 스크롤도 확대/축소합니다. 한 손가락은 마우스 왼쪽 단추처럼 작동합니다.
 On a touch screen; trackpads leave three-finger gestures to the system.	터치스크린에 적용됩니다. 트랙패드의 세 손가락 제스처는 시스템이 사용합니다.
 On a wall: it is moved in the layout space	벽에서: 레이아웃 공간에서 이동합니다
+On free terminals	빈 단자에
 On half of the working plane	작업면의 절반에서
+On new spare terminals	새 예비 단자에
 On startup	시작할 때
 On the centre line, straight from the luminaires that shine in emergency operation	중심선에서, 비상 운전 시 빛을 내는 조명기구로부터 직접
 On the roof, joined to the air-termination conductors; move it to its place	지붕 위에서 수뢰 도체에 연결됩니다. 제자리로 옮기세요
@@ -2099,6 +2111,7 @@ One length for the rails, ducts and busbars selected	선택한 레일, 덕트, �
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
+One step on every cable of the list below; one undo step	아래 목록의 모든 케이블에 한 단계를 실행합니다. 실행 취소는 한 번입니다
 One, two and three per edge from	가장자리마다 1개, 2개, 3개를 두는 길이
 Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
@@ -3948,6 +3961,7 @@ taken over	반영됨
 the device before it	앞의 장치
 the project data (page list, devices, settings)	프로젝트 데이터(페이지 목록, 장치, 설정)
 then	그러면
+to {}	{}(으)로
 unsaved	저장되지 않음
 used {} times	{}번 사용됨
 value set…	값 세트…
@@ -4289,17 +4303,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Connect free cores to free terminals	빈 심선을 빈 단자에 연결
-Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
-No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	그려진 연결이 없는 케이블용: 빈 심선을 나중에 배치할 두 단자대의 단자에 연결합니다
-Lay from terminal strip	단자대에서 배선
-On free terminals	빈 단자에
-On new spare terminals	새 예비 단자에
-to {}	{}(으)로
-All cables shown	표시된 모든 케이블
-Cables changed: {}, nothing to do: {}, left out: {}.	변경된 케이블: {}, 할 일 없음: {}, 제외됨: {}.
-Connections or cores without a match: {}	일치하는 항목이 없는 연결 또는 심선: {}
-Further cables left out: {}	그 밖에 제외된 케이블: {}
-One step on every cable of the list below; one undo step	아래 목록의 모든 케이블에 한 단계를 실행합니다. 실행 취소는 한 번입니다

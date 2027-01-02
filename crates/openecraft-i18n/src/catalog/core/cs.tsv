@@ -3256,6 +3256,7 @@ yellow	žlutá
 {}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: žádná žíla zatím nespojuje dvě svorkovnice; nakreslete jedno spojení kabelu nebo uveďte obě svorkovnice
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo
 {}: no part assigned	{}: není přiřazen žádný artikl
@@ -3425,4 +3426,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
-{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: žádná žíla zatím nespojuje dvě svorkovnice; nakreslete jedno spojení kabelu nebo uveďte obě svorkovnice
