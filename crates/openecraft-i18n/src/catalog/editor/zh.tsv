@@ -1481,8 +1481,8 @@ Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
-Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	以此名称保存设置，替换同名配置的设置；从不保存密码
 Keeps the rows that do not match the filter	显示与筛选不匹配的行
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	以此名称保存设置，替换同名配置的设置；从不保存密码
 Kept changes	保留的更改
 Kept in the settings file of the user and used by every project.	保存在用户的设置文件中，所有项目都使用。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	保存在用户的设置文件中。项目可以设置自己的撤销步数；名称和最近项目是这台计算机的设置。
