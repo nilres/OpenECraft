@@ -125,6 +125,7 @@ pub fn rest(prj: &Project) -> Project {
     r.comparison_schemes.clear();
     r.scheme_bundles = Default::default();
     r.member_numberings.clear();
+    r.designation_schemes.clear();
     r.component_classes.clear();
     r.macro_update_schemes.clear();
     r.bill_numbers = Default::default();

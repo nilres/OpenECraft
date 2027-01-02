@@ -548,6 +548,16 @@ no number. *Device numbering…* with *Only tags with a question mark* numbers t
 leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
 Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 
+*Device tags…* sets for the project what *Paste* and *Multiple copy…* do with devices it already has: new tags
+(the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
+it. Commands: `device_tags` with `paste`; `copy_items` without `tags` follows it. Macros do
+not: their devices always get new tags.
+
+The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
+boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to
+be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen in a command go before it.
+Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal

@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = zatím není ve schématu
 A ? is the place of a number not given yet	Znak ? stojí na místě dosud nepřiděleného čísla
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Výkres DXF nebo DWG jako grafika na otevřené stránce, ve zvoleném měřítku
+A DXF or DWG drawing becomes a macro	Z výkresu DXF nebo DWG se stane makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Soubor DXF nebo DWG jiné profese pod výkresem: propojený se svým souborem, uložený jako vložená kopie, umístěný podle svého původu
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Plugin WASM běží bez přístupu k souborům a síti. Načte se ze souboru ZIP se svým plugin.json a svým modulem a zůstane uložen pro další relace.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
@@ -751,11 +752,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Zkopíruje vybrané projekty do složky, každý uložený jako jeho originál
 Copies the selection for the following I/O points of the card	Zkopíruje výběr pro další body V/V karty
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Zkopíruje výběr stránky, bez výběru aktuální stránku, do jiného otevřeného projektu s novými ID, vykreslený podle normy daného projektu; výběr se vloží na stránku zobrazenou v okně druhého projektu (stránku schématu, přehledu nebo grafiky), na stejné místo jako na své stránce; stránku lze také přetáhnout ze seznamu stránek na okno druhého projektu. Vyžaduje druhý projekt ve vlastním okně (Zobrazení › Okna › Otevřít projekt v novém okně…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Zkopíruje výběr několikrát; přístroje dostanou nová označení, svorky nová čísla.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Zkopíruje symboly pluginů do knihovny projektu, kde je nabízí Centrum vkládání; projekt je pak kreslí bez pluginů
 Copies to {}	Zkopíruje do {}
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
-Copy / cut / paste (devices get new tags)	Kopírovat / vyjmout / vložit (přístroje dostanou nová označení)
 Copy as a new machine	Kopírovat jako nový stroj
 Copy as new	Kopírovat jako nové
 Copy built-in…	Kopírovat vestavěné…
@@ -947,6 +946,7 @@ Device properties	Vlastnosti přístroje
 Device selection	Výběr přístroje
 Device tags ({} of {} change)	Označení přístrojů (změní se {} z {})
 Device tags, separated by commas	Označení přístrojů oddělená čárkami
+Device tags…	Označení přístrojů…
 Device {} exists: {} joins it with its functions, parts and places.	Přístroj {} existuje: {} se s ním sloučí včetně funkcí, dílů a umístění.
 Device {} with part {} placed in {}	Přístroj {} s dílem {} umístěn do {}
 Device, terminal, wire and cable markers for marking software	Štítky přístrojů, svorek, vodičů a kabelů pro software pro značení
@@ -973,7 +973,6 @@ Diameter / bends	Průměr / ohyby
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Průměr kulatého drátu; 0: pásek 30 x 3,5 mm
 Diameter of the rod	Průměr tyče
 Dictionary for translators: one column per language	Slovník pro překladatele: jeden sloupec na jazyk
-Digits	Číslice
 Dimension	Kóta
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat výšku mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat přímou vzdálenost mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
@@ -1134,6 +1133,7 @@ Edit harness	Upravit kabelový svazek
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
+Edit schemes…	Upravit schémata…
 Edit several identifiers	Upravit více identifikátorů
 Edit template	Upravit šablonu
 Editable copy of this plot frame	Upravitelná kopie tohoto rámečku výkresu
@@ -1395,7 +1395,6 @@ Generator junction box	Generátorová přípojková skříň
 Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
-Give a tag to be numbered later (-K1?)	Přidělit označení k pozdějšímu očíslování (-K1?)
 Give new ID	Přidělit nové ID
 Give these pages the next free numbers	Dát těmto stránkám další volná čísla
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
@@ -1738,7 +1737,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
-Leave the device without a tag	Ponechat přístroj bez označení
 Left / top edge	Levý / horní okraj
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
@@ -1852,6 +1850,7 @@ Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
 Macro {} inserted as {} pages, the first is {}	Makro {} vloženo, počet stránek: {}, první je {}
 Macro {} saved	Makro {} uloženo
 Macro, page or state	Makro, stránka nebo stav
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makra (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra vložená od této chvíle se zaznamenávají jako rámečky maker.
 Macros not read ({})	Nenačtená makra ({})
@@ -2009,7 +2008,6 @@ Named copy of this form, for report blocks	Pojmenovaná kopie tohoto formuláře
 Names as its author	Jako autora uvádí
 Names of the programs	Názvy programů
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je zařízení umístěno), spojené znakem &; pad_digits(page, 2) zapíše stranu 9 jako 09. Bez n dostane druhé zařízení na stejném místě .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je hlavní funkce), spojené znakem &
 Navigators	Navigátory
 Negated	Negovaný
 Nested in {}	Vnořeno do {}
@@ -2147,7 +2145,6 @@ No macro box fits the filter.	Filtru neodpovídá žádný rámeček makra.
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
 No modules: plug in PLC cards of the schematic.	Žádné moduly: zasuňte karty PLC ze schématu.
 No neighbour to adopt the tag from; it keeps the one it had	Žádný soused, od kterého by se dalo označení převzít; dosavadní zůstává
-No numbers for	Bez čísel pro
 No option fits the filter.	Filtru neodpovídá žádná volba.
 No other cabinet in the project	V projektu není jiný rozváděč
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
@@ -2262,7 +2259,6 @@ Number of uses	Počet použití
 Number pins	Očíslovat piny
 Number prefix	Předpona čísla
 Number terminals	Očíslovat svorky
-Number the device	Očíslovat přístroj
 Number the pages with every generation	Číslovat stránky při každém vytvoření
 Number the parts	Očíslovat artikly
 Number wires	Očíslovat vodiče
@@ -2534,6 +2530,8 @@ Paste pages adapted	Vložit stránky s úpravou
 Paste pages adapted…	Vložit stránky s úpravou…
 Paste rows	Vložit řádky
 Paste to number later	Vložit k pozdějšímu očíslování
+Paste with new tags	Vložit s novými označeními
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Vložené přístroje, které projekt již obsahuje, dostanou nová označení, nebo to, co pro vkládání stanoví Označení přístrojů…
 Patches of sunlight	Sluneční skvrny
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Trasa pro kabely, trubky nebo vodiče nad deskou: klikněte na rohy, poklikáním nebo Enter ukončíte
 Path function text	Text funkce cesty
@@ -2658,7 +2656,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Ztrátový výkon, který artikly nepokrývají (technické údaje Power loss: 7.5 W)
 Power: {} W	Výkon: {} W
 Pre-planning (CSV, Excel)	Předběžné plánování (CSV, Excel)
-Prefix	Předpona
 Prefix by the kind of the target page	Předpona podle druhu cílové stránky
 Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
@@ -3378,7 +3375,6 @@ Star a command in Plugin commands to pin it here	Označte příkaz hvězdičkou 
 Star: the first point refers to all, the others to it	Hvězda: první bod odkazuje na všechny, ostatní na něj
 Start again when the page structure changes	Začít znovu, když se změní struktura stránky
 Start angle	Počáteční úhel
-Start at	Začít od
 Start byte	Počáteční bajt
 Start of a move: Keep connections the other way round	Začátek přesunu: Zachovat propojení obráceně
 Start of the arc	Začátek oblouku
@@ -3698,6 +3694,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Deník operací projektu nelze zapsat a soubory projektu čekají: na vaši odpověď o nejnovějším formátu souboru nebo na konec úlohy či sloučení ve složce. Do té doby jsou změny jen v paměti tohoto programu. Nechte jej otevřený; Uložit řekne, na co soubory čekají.
 The order of the terminals on the strip changes	Pořadí svorek na svorkovnici se mění
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Seřazené normy, ve kterých se hledají položky knihovny projektu, seznamy jednotlivých druhů a každá položka se svou normou a připnutím
+The other paste commands go before this setting.	Ostatní příkazy pro vložení mají před tímto nastavením přednost.
 The page belongs to a switched-off option – read only	Stránka patří k vypnuté volbě – pouze pro čtení
 The page has changed	Stránka se změnila
 The page keeps this grid size; the other pages use yours	Stránka si ponechá tuto velikost mřížky; ostatní stránky používají vaši
@@ -3713,6 +3710,7 @@ The part picture is no longer in the symbol	Obrázek artiklu už není v symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
 The parts of {} have no open function to place	Artikly přístroje {} nemají žádnou volnou funkci k umístění
 The parts take the project symbols their functions name along, for projects that lack them	Artikly si berou symboly projektu, které jejich funkce uvádějí, pro projekty, které je nemají
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Vložené přístroje jsou nové a dostanou další volná označení bez ohledu na to, co projekt pro vkládání stanoví
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Vložené přístroje dostanou označení s otazníkem (-K1?); čísla jim přidělí číslování přístrojů
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Vložené funkce si ponechají označení přístrojů: připojí se k přístroji se stejným označením, místo aby vytvořily nový
 The plane C0 of its light distribution turns with it	Rovina C0 jeho rozložení svítivosti se otáčí s ním
@@ -3737,6 +3735,7 @@ The plugin of wiring is switched off	Plugin zapojování je vypnutý
 The plugin {} is switched off	Zásuvný modul {} je vypnutý
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginy uložené z dřívějších relací nelze přečíst. Zůstanou, jak jsou; pluginy načtené nyní ze souboru platí jen pro tuto relaci.
 The plugins of the last session are still being read. Try again in a moment.	Pluginy z poslední relace se ještě čtou. Zkuste to za okamžik znovu.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Bod výkresu, za který makro při vkládání visí na kurzoru, od jeho levého horního rohu
 The point of the page the macro hangs on the cursor by when it is inserted	Bod stránky, za který makro při vkládání visí na kurzoru
 The point the handle is on; choosing one moves the item there	Bod, na kterém leží úchopový bod; výběr tam prvek přesune
 The point the item is held by when it is moved or mounted	Bod, za který se prvek drží při přesunu nebo montáži
@@ -3769,7 +3768,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.
-The project uses the schemes of {}	Projekt používá schémata z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt by se uložil jako {}. Tam už projekt je a byl by nahrazen.
 The project's list; a change here gives the kind a list of its own.	Seznam projektu; změna zde dá druhu vlastní seznam.
 The project's own page templates as a file	Vlastní šablony stránek projektu jako soubor
@@ -4012,7 +4010,6 @@ Use for all	Použít pro všechny
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
 Use main terminals	Používat hlavní svorky
-Use schemes	Použít schémata
 Use the project's list	Použít seznam projektu
 Use the title bar of the system	Použít záhlaví systému
 Used and unused	Použité i nepoužité
@@ -4101,7 +4098,6 @@ Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys · tažení rohu hranice pozemku
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kolečko: zoom · pravé tlačítko: zrušit · grafika se přichytává na 0,5 mm, přípojné body na rastr 4 mm
-When a symbol is placed	Při umístění symbolu
 When it differs from the page	Pokud se liší od stránky
 Where	Poloha
 Where it is on its way; drag to put it there by hand	Kde se na své dráze nachází; tažením jej tam nastavíte ručně

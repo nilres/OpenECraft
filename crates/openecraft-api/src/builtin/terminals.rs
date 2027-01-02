@@ -331,6 +331,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_terminals_open,
     },
     CtxSpec {
+        name: "swap_terminal_sides",
+        help: tr_const!("Swaps the external and internal side of terminals against the setting of their strip (external_side of set_strip); a second time takes it back. The terminal diagram, the terminal connection diagram and the order by external cables follow"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)"))],
+        run: swap_terminal_sides,
+    },
+    CtxSpec {
         name: "number_terminals",
         help: tr_const!("Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay"),
         params: &[
@@ -445,7 +451,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "external": r.external,
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "sides_swapped": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].sides_swapped), "external": r.external,
                 "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text, "pieces": pieces(&r)
             })
         })
@@ -791,6 +797,15 @@ fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         strips::set_opened(prj, &strip, &a.ids("ids"), a.flag("open"))?;
+        get_strip(prj, a)
+    })
+}
+
+fn swap_terminal_sides(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        strips::swap_sides(prj, &strip, &a.ids("ids"))?;
         get_strip(prj, a)
     })
 }

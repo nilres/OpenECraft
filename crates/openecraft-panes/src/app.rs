@@ -73,6 +73,7 @@ pub mod unplaced_pane;
 pub mod device_merge_ui;
 pub mod devices_pane;
 pub mod numbering_ui;
+pub mod designation_schemes_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;
 pub mod settings_ui;

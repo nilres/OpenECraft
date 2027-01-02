@@ -323,9 +323,9 @@ and Excel keep the plain rows.
 (other kinds of objects follow) that a filter keeps, grouped level by level: by `structure`, with a device also
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
-texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Twenty-one views are
+texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Twenty-four views are
 built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `page_list`, `connections` (the numbering units of the connections, root
-`wire_unit`, made from the analysis) and the same grouped, `connections_by_device`, `connections_by_potential`, `connections_by_class`, `connections_by_cable`, `connections_by_page`, `cables`, `messages` (the messages of the check, root `issue`), `comments`
+`wire_unit`, made from the analysis) and the same grouped, `connections_by_device`, `connections_by_potential`, `connections_by_class`, `connections_by_cable`, `connections_by_page`, `cables`, `cables_by_structure`, `cables_by_type`, `cables_by_part`, `messages` (the messages of the check, root `issue`), `comments`
 (the comments of the review, root `comment`), `plc` and `plc_by_type` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
 pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`), `unplaced` (what no symbol stands for yet, root `unplaced`) and `harness_items` (the harnesses with what they hold, root `harness_item`), and plugins can bring more. `define_view` stores a view in
