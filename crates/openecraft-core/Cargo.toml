@@ -15,7 +15,7 @@ openecraft-query = { path = "../openecraft-query" }
 openecraft-jobs = { path = "../openecraft-jobs" }
 openecraft-model = { path = "../openecraft-model" }
 openecraft-design = { path = "../openecraft-design" }
-rstar = "0.12"
+rstar = "0.14"
 miniz_oxide = { workspace = true }
 sha2 = { workspace = true }
 blake3 = { workspace = true }
