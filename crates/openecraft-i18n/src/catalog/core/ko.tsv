@@ -2350,7 +2350,7 @@ The next free id is already in use	다음 사용 가능한 ID가 이미 사용 �
 The node {} does not lie between two segments	노드 {}이(가) 두 세그먼트 사이에 있지 않습니다
 The node {} has connectors: its segments end there	노드 {}에 커넥터가 있어 세그먼트가 그곳에서 끝납니다
 The number of the simulation step is too large: {}	시뮬레이션 단계의 숫자가 너무 큽니다: {}
-The number of {} is too large to count up	{}의 번호가 너무 커서 증가시킬 수 없습니다
+The number of {} is too large to count up	{}의 번호가 너무 커서 더 늘릴 수 없습니다
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	종류 {}의 번호 체계는 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오

@@ -1090,7 +1090,7 @@ pub struct Element {
     pub part: String,
     /// Width along the rail (mm).
     pub width: f32,
-    /// Further levels of a multi-level terminal block: (level, designation).
+    /// Further levels of a multi-level terminal block, the lowest first: (level, designation).
     pub levels: Vec<(u8, String)>,
     /// No terminal of the schematic on level 1 of the block, only on its upper levels
     /// (levels set on the symbols): the designation of `kind` names the block alone.
@@ -1223,6 +1223,8 @@ fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
             }
         }
     }
+    // By level, not by designation: 1a on level 2 stands below 1PE on level 4.
+    out.iter_mut().for_each(|e| e.levels.sort_by_key(|(level, _)| *level));
     if list.iter().any(|t| t.page == OFF_PAGE) {
         let placed: Vec<u64> = list.iter().zip(&on).filter(|(t, _)| t.page != OFF_PAGE).map(|(t, b)| b.unwrap_or(t.id)).collect();
         for (e, _) in out.iter_mut().zip(&bases).filter(|(_, base)| !placed.contains(base)) {
