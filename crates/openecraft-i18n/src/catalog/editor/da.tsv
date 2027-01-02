@@ -1462,8 +1462,8 @@ Harness {} has blanks around its tag: remove them	Ledningsnettet {} har mellemru
 Head (CPU / coupler)	Hoved (CPU / kobler)
 Header	Overskrift
 Header row	Overskriftsrække
-Heading {}	Overskrift {}
 Heading in the file	Overskrift i filen
+Heading {}	Overskrift {}
 Headings	Overskrifter
 Heat map	Varmekort
 Heated to {} % of what trips it	Opvarmet til {} % af udløsegrænsen

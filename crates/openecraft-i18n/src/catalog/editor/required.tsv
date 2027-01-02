@@ -2251,8 +2251,8 @@ Hash	Hash	Hash	Hash
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header	Überschrift	En-tête	Encabezado
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
-Heading {}	Überschrift {}	Titre {}	Encabezado {}
 Heading in the file	Überschrift in der Datei	Titre dans le fichier	Encabezado en el archivo
+Heading {}	Überschrift {}	Titre {}	Encabezado {}
 Headings	Überschriften	Titres	Encabezados
 Heat map	Wärmebild	Carte thermique	Mapa térmico
 Heated to {} % of what trips it	Zu {} % bis zur Auslösung erwärmt	Échauffé à {} % du déclenchement	Calentado al {} % del disparo

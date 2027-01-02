@@ -1425,8 +1425,8 @@ Harness {} has blanks around its tag: remove them	线束 {} 的标记前后有�
 Head (CPU / coupler)	头模块（CPU / 耦合器）
 Header	标题
 Header row	标题行
-Heading {}	标题 {}
 Heading in the file	文件中的标题
+Heading {}	标题 {}
 Headings	标题
 Heat map	热分布图
 Heated to {} % of what trips it	已发热至脱扣值的 {} %

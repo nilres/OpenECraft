@@ -1463,8 +1463,8 @@ Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölés
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
 Header row	Fejlécsor
-Heading {}	Fejléc {}
 Heading in the file	Fejléc a fájlban
+Heading {}	Fejléc {}
 Headings	Fejlécek
 Heat map	Hőtérkép
 Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett

@@ -1462,8 +1462,8 @@ Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg 
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
 Header row	Rubrikrad
-Heading {}	Rubrik {}
 Heading in the file	Rubrik i filen
+Heading {}	Rubrik {}
 Headings	Rubriker
 Heat map	Värmekarta
 Heated to {} % of what trips it	Uppvärmd till {} % av utlösningsgränsen

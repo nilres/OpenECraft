@@ -1428,8 +1428,8 @@ Harness {} has blanks around its tag: remove them	ハーネス {} のタグの�
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header	見出し
 Header row	ヘッダー行
-Heading {}	見出し {}
 Heading in the file	ファイル内の見出し
+Heading {}	見出し {}
 Headings	見出し
 Heat map	ヒートマップ
 Heated to {} % of what trips it	トリップレベルの {} % まで加熱

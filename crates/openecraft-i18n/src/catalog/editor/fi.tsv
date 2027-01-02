@@ -2095,8 +2095,8 @@ Hash	Tiiviste
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header	Otsikko
 Header row	Otsikkorivi
-Heading {}	Otsikko {}
 Heading in the file	Otsikko tiedostossa
+Heading {}	Otsikko {}
 Headings	Otsikot
 Heat map	Lämpökartta
 Heated to {} % of what trips it	Lämmennyt {} % laukeamisrajasta

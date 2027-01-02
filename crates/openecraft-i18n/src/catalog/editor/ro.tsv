@@ -1461,8 +1461,8 @@ Harness {} has blanks around its tag: remove them	Cablajul {} are spații în ju
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
-Heading {}	Titlu {}
 Heading in the file	Titlu în fișier
+Heading {}	Titlu {}
 Headings	Titluri
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare

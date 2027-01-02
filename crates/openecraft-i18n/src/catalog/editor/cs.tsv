@@ -1461,8 +1461,8 @@ Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky me
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
-Heading {}	Nadpis {}
 Heading in the file	Nadpis v souboru
+Heading {}	Nadpis {}
 Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení

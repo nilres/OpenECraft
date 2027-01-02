@@ -1426,8 +1426,8 @@ Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤�
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header	머리글
 Header row	머리글 행
-Heading {}	제목 {}
 Heading in the file	파일의 제목
+Heading {}	제목 {}
 Headings	제목
 Heat map	열 지도
 Heated to {} % of what trips it	트립 수준의 {} %까지 가열됨

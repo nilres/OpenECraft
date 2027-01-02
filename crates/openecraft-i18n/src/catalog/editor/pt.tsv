@@ -1461,8 +1461,8 @@ Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em v
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
-Heading {}	Cabeçalho {}
 Heading in the file	Cabeçalho no ficheiro
+Heading {}	Cabeçalho {}
 Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo

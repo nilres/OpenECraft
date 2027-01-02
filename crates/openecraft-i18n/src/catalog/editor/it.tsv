@@ -1462,8 +1462,8 @@ Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intor
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header	Intestazione
 Header row	Riga di intestazione
-Heading {}	Intestazione {}
 Heading in the file	Intestazione nel file
+Heading {}	Intestazione {}
 Headings	Intestazioni
 Heat map	Mappa termica
 Heated to {} % of what trips it	Riscaldato al {} % della soglia di intervento

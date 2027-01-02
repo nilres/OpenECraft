@@ -1460,8 +1460,8 @@ Harness {} has blanks around its tag: remove them	Вокруг обозначе�
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
 Header row	Строка заголовка
-Heading {}	Заголовок {}
 Heading in the file	Заголовок в файле
+Heading {}	Заголовок {}
 Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
