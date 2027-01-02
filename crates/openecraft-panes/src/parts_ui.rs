@@ -16,6 +16,7 @@ use openecraft_ui::ui_kit::{card, toolbar};
 use openecraft_ui::row_menu;
 
 mod bulk;
+mod compare;
 
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
@@ -213,6 +214,8 @@ pub struct PartsUi {
     confirm: Option<Confirm>,
     /// What is done with the checked parts beside deleting them.
     bulk: bulk::Bulk,
+    /// The project parts compared with the database, while it is shown.
+    compare: Option<compare::Compare>,
     editor: EditorState,
     /// The symbols `editor.function_symbols` was made of.
     function_symbols: Option<openecraft_core::symlib::Symbols>,
@@ -260,6 +263,7 @@ impl Default for PartsUi {
             checked_source: Source::Database,
             confirm: None,
             bulk: Default::default(),
+            compare: None,
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
             function_symbols: None,
             select: None,
@@ -594,6 +598,12 @@ impl PartsUi {
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
             self.bulk_card(ui, db, prj, &mut actions);
+            if !project {
+                self.compare = None;
+            }
+            if self.compare.as_mut().is_some_and(|c| c.ui(ui, db, prj, self.kept.as_deref(), &mut actions)) {
+                self.compare = None;
+            }
             if self.show_makers {
                 card(ui, |ui| openecraft_ui::manufacturers::manufacturers(ui, &mut db.manufacturers, &mut self.makers, 220.0, true));
                 ui.add_space(6.0);
@@ -731,10 +741,8 @@ impl PartsUi {
             ui.separator();
             ui.add_enabled_ui(project, |ui| {
                 let (open, why) = (self.kept.is_none(), self.kept.as_deref().unwrap_or_default());
-                let sync = ui.add_enabled(open, egui::Button::new(tr("Synchronize project parts from database"))).on_disabled_hover_text(why);
-                if sync.on_hover_text(tr("Updates the project parts with the current database data")).clicked() {
-                    let n = parts::sync_project_from_db(prj, db);
-                    actions.push(PartsAction::Message(tr_fmt!("{} project parts updated", n)));
+                if ui.button(tr("Compare project parts with the database…")).on_hover_text(tr("Lists what differs and takes over the fields you choose")).clicked() {
+                    self.compare = Some(compare::Compare::new(prj, db));
                 }
                 if ui.button(tr("Transfer project parts to database")).on_hover_text(tr("Adds parts that only exist in the project to the database")).clicked() {
                     let n = parts::transfer_project_to_db(prj, db, &openecraft_ui::io::today());

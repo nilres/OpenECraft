@@ -1,7 +1,7 @@
 //! Device commands: list, rename, delete, assign parts, accessories of their parts.
 
 use crate::builtin::common::{int_in, num_in, page_index};
-use crate::params::{optional, optional_values, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_analysis::bill::{exchange, numbers};
@@ -47,6 +47,8 @@ impl Plugin for Devices {
     }
 }
 
+const DATABASE: Param = optional("database", Kind::List, tr_const!("The parts of the database as parts_export (JSON) or parts_get gives them; default: the parts shipped with the program"));
+
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
@@ -55,6 +57,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the devices with cross references and assigned parts"),
         params: &[],
         run: |c, a| list_devices(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_project_part_differences",
+        help: tr_const!("Compares the parts of the project with a parts database: the fields that differ with the value of the project and of the database, the parts the project lacks and those only it has"),
+        params: &[DATABASE],
+        run: |c, a| list_project_part_differences(c.project(), a),
+    },
+    CtxSpec {
+        name: "sync_project_parts",
+        help: tr_const!("Takes what differs in a parts database over into the parts of the project, the fields named or all but those kept"),
+        params: &[
+            DATABASE,
+            optional("parts", Kind::Str, tr_const!("Only these part numbers, comma-separated (default: all)")),
+            optional("fields", Kind::Str, tr_const!("Only these fields, comma-separated, as list_project_part_differences names them")),
+            optional("keep", Kind::Str, tr_const!("Fields that stay as they are in the project, comma-separated, e.g. description")),
+        ],
+        run: sync_project_parts,
     },
     CtxSpec {
         name: "list_bill_of_materials",
@@ -631,6 +650,40 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let unused:Vec<String>=openecraft_core::strips::unused_terminal_parts(prj,tag).into_iter().map(|(_,part)|part).collect();
     if !unused.is_empty() {answer["unused_parts"]=json!(unused);}
     Ok(answer)
+    })
+}
+
+/// The database of the parameter `database`.
+fn database(a: &Args) -> Result<PartsDb, String> {
+    match a.value("database") {
+        None | Some(Value::Null) => Ok(accessory_db()),
+        Some(v) => serde_json::from_value(v.clone()).map(PartsDb::new).map_err(|e| tr_fmt!("Not a list of parts: {}", e)),
+    }
+}
+
+fn list_project_part_differences(prj: &Project, a: &Args) -> Result<Value, String> {
+    let found = parts::compare_with_db(prj, &database(a)?);
+    let fields = |c: &parts::PartChange| c.fields.iter().map(|f| json!({ "field": f.field, "project": f.old, "database": f.new })).collect::<Vec<_>>();
+    let (missing, changed): (Vec<_>, Vec<_>) = found.changes.iter().partition(|c| c.missing);
+    Ok(json!({
+        "different": changed.iter().map(|c| json!({ "part": c.number, "fields": fields(c) })).collect::<Vec<_>>(),
+        "missing_in_project": missing.iter().map(|c| &c.number).collect::<Vec<_>>(),
+        "only_in_project": found.only_in_project,
+    }))
+}
+
+fn sync_project_parts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let db = database(a)?;
+    let list = |name| -> Option<Vec<&str>> { a.str(name).map(|t| t.split(',').map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>()).filter(|v| !v.is_empty()) };
+    let (numbers, fields, keep) = (list("parts"), list("fields"), list("keep").unwrap_or_default());
+    if let Some(number) = numbers.iter().flatten().find(|n| db.get(n).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", number)));
+    }
+    ctx.edit(|prj| {
+        // A part the project lacks comes whole, unless only some fields are asked for.
+        let wanted = |field: &str| if field.is_empty() { fields.is_none() } else { fields.as_ref().is_none_or(|f| f.contains(&field)) && !keep.contains(&field) };
+        let changed = parts::sync_with_db(prj, &db, |number, field| numbers.as_ref().is_none_or(|n| n.contains(&number)) && wanted(field));
+        Ok(json!({ "changed": changed }))
     })
 }
 

@@ -3173,7 +3173,6 @@ Symbols using it keep their placed properties	이를 사용하는 심볼은 배�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	심볼, 매크로, 장치, 배치되지 않은 기능: 검색, 즐겨찾기, 최근 사용
 Synchronize	동기화
 Synchronize function texts	기능 텍스트 동기화
-Synchronize project parts from database	데이터베이스에서 프로젝트 부품 동기화
 T-connections	T 연결
 Tab	탭
 Table import failed: {}	표 가져오기 실패: {}
@@ -3646,7 +3645,6 @@ Update scheme	업데이트 스키마
 Update {} changed macros	변경된 매크로 {}개 업데이트
 Updates	업데이트
 Updates are looked for at every start of this installation ({})	이 설치는 시작할 때마다 업데이트를 확인합니다({})
-Updates the project parts with the current database data	현재 데이터베이스 데이터로 프로젝트 부품을 업데이트합니다
 Upgrade	변환
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.

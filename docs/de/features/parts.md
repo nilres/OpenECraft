@@ -236,8 +236,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Variante platziert wurde; die Änderung zeigt sich an jeder Platzierung im Projekt, der Artikel selbst behält die
   importierte Zeichnung. Vorgabe und Entfernungen bleiben, wenn der Artikel erneut importiert oder vom Artikelserver
   aktualisiert wird. Um eine entfernte Variante zurückzubekommen, den Artikel aus der Artikeldatenbank löschen und neu
-  importieren, dann die Projektartikel aus der Datenbank synchronisieren (Menü *Extras*); das ersetzt die Kopien aller
-  Artikel im Projekt durch die der Datenbank. Befehle: `list_part_variants`, `set_part_variant_default`,
+  importieren, dann die Projektartikel mit der Datenbank vergleichen (Menü *Extras*) und übernehmen, was bei diesem
+  Artikel abweicht. Befehle: `list_part_variants`, `set_part_variant_default`,
   `remove_part_variant`.
 - **Anschlusspunkte** je Artikel (Bezeichnung, Position in der Frontansicht, die
   Richtung, in der der Draht abgeht); Artikel ohne eigene erhalten sie aus den
@@ -319,9 +319,11 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 ## Artikel im Projekt
 
-- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert; Projekt ←
-  Datenbank synchronisieren, Projekt → Datenbank übernehmen, nicht verwendete
-  Projektartikel entfernen.
+- **Projektartikel**: Artikel werden beim Zuweisen in das Projekt kopiert;
+  *Extras › Projektartikel mit der Datenbank vergleichen…* listet die Unterschiede Feld für
+  Feld und übernimmt die angehakten Felder (Befehle `list_project_part_differences`,
+  `sync_project_parts`); Projekt → Datenbank übernehmen, nicht verwendete Projektartikel
+  entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel

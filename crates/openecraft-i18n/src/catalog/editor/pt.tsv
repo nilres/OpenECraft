@@ -3272,7 +3272,6 @@ Symbols using it keep their placed properties	Os símbolos que o utilizam mantê
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Símbolos, macros, dispositivos e funções não posicionadas: pesquisa, favoritos, usados recentemente
 Synchronize	Sincronizar
 Synchronize function texts	Sincronizar textos de função
-Synchronize project parts from database	Sincronizar peças do projeto a partir do banco de dados
 T-connections	Junções em T
 Tab	Tabulação
 Table import failed: {}	Falha na importação da tabela: {}
@@ -3759,7 +3758,6 @@ Update scheme	Esquema de atualização
 Update {} changed macros	Atualizar {} macros alteradas
 Updates	Atualizações
 Updates are looked for at every start of this installation ({})	As atualizações são procuradas a cada início desta instalação ({})
-Updates the project parts with the current database data	Atualiza as peças do projeto com os dados atuais do banco de dados
 Updating the 3D routing	Atualizando o roteamento 3D
 Upgrade	Converter
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Converter {} do formato de arquivo {} para {}? Salvar sobrescreve o original: nenhum backup é mantido.

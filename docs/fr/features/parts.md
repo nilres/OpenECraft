@@ -246,8 +246,8 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   placement de la variante ; la modification se voit sur chaque placement du projet, l'article lui-même garde le dessin
   importé. Le choix par défaut et les retraits restent quand l'article est importé de nouveau ou mis à jour depuis le
   serveur d'articles. Pour récupérer une variante retirée, supprimer l'article de la base d'articles et l'importer de
-  nouveau, puis synchroniser les articles du projet depuis la base (menu *Extras*), ce qui remplace les copies de tous
-  les articles du projet par celles de la base. Commandes : `list_part_variants`, `set_part_variant_default`,
+  nouveau, puis comparer les articles du projet avec la base (menu *Extras*) et reprendre ce qui diffère pour cet
+  article. Commandes : `list_part_variants`, `set_part_variant_default`,
   `remove_part_variant`.
 - **Points de connexion** par article (désignation, position dans la vue de face, la
   direction par laquelle le fil part) ; les articles qui n'en ont pas en propre les
@@ -330,8 +330,10 @@ pièce.
 ## Articles dans le projet
 
 - **Articles du projet** : les articles sont copiés dans le projet lors de l'affectation ;
-  synchroniser le projet à partir de la base de données, transférer du projet vers la
-  base de données, supprimer les articles du projet inutilisés.
+  *Extras › Comparer les articles du projet avec la base…* liste les différences champ par
+  champ et reprend les champs cochés (commandes `list_project_part_differences`,
+  `sync_project_parts`) ; transférer du projet vers la base de données, supprimer les articles
+  du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire). *Comparer les articles* met côte à

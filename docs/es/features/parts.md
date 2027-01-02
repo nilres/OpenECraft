@@ -243,8 +243,8 @@ rápido.
   colocar la variante; el cambio se ve en cada colocación del proyecto, el propio artículo conserva el dibujo
   importado. La predeterminada y las retiradas se mantienen al importar de nuevo el artículo o al actualizarlo desde el
   servidor de artículos. Para recuperar una variante retirada, eliminar el artículo de la base de datos de artículos e
-  importarlo de nuevo, y después sincronizar los artículos del proyecto desde la base de datos (menú *Extras*), lo que
-  sustituye las copias de todos los artículos del proyecto por las de la base. Comandos: `list_part_variants`,
+  importarlo de nuevo, y después comparar los artículos del proyecto con la base de datos (menú *Extras*) y adoptar lo
+  que difiera en este artículo. Comandos: `list_part_variants`,
   `set_part_variant_default`, `remove_part_variant`.
 - **Puntos de conexión** por artículo (designación, posición en la vista frontal, la
   dirección por la que sale el hilo); los artículos que no tienen propios los reciben de
@@ -326,7 +326,9 @@ una sala.
 ## Artículos en el proyecto
 
 - **Artículos del proyecto**: los artículos se copian al proyecto cuando se asignan;
-  sincronizar proyecto ← base de datos, transferir proyecto → base de datos, quitar los
+  *Extras › Comparar los artículos del proyecto con la base de datos…* lista las diferencias
+  campo por campo y adopta los campos marcados (comandos `list_project_part_differences`,
+  `sync_project_parts`); transferir proyecto → base de datos, quitar los
   artículos del proyecto no usados.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
