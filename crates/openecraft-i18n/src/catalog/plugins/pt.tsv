@@ -214,12 +214,12 @@ Column and row strips	Faixas de colunas e linhas
 Column mapping {field code: column name}	Mapeamento de colunas {código do campo: nome da coluna}
 Column name, e.g. Description	Nome da coluna, por exemplo, Description
 Column to move (its header)	Coluna a mover (o seu cabeçalho)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coluna a mover: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Coluna a mover: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Coluna antes da qual colocá-la; sem ela: no final
 Column {} is listed twice	A coluna {} aparece duas vezes
 Columns of the pattern	Colunas do padrão
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Colunas por página (page), continuadas pelo projeto (project) ou pelas páginas da mesma estrutura (a chave de um aspecto: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colunas, separadas por vírgula: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Colunas, separadas por vírgula: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Esquema de comparação
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Dados de planeamento concluídos: dispositivos planeados refinados num dispositivo que tem os seus valores, e os contentores e segmentos que não contêm mais nada; a sua potência e tensão planeadas também são eliminadas (predefinição: false)
 Conductive frame that needs equipotential bonding	Estrutura condutora que precisa de equipotencialização

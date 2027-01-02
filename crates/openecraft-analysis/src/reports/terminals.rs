@@ -13,7 +13,7 @@ use openecraft_i18n::{tr, tr_const};
 use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// The columns of the diagram.
-const COLUMNS: usize = 14;
+const COLUMNS: usize = 15;
 
 /// A row and where it leads.
 type Row = (Vec<String>, Option<(usize, u64)>);
@@ -121,6 +121,7 @@ fn table(strips: &[StripRows]) -> Table {
         (tr_const!("External wired"), 2.0),
         (tr_const!("Internal wired"), 2.0),
         (tr_const!("PLC address"), 0.8),
+        (tr_const!("Terminal type"), 0.8),
     ]);
     t.other_tag_columns = vec![0, 4, 5, 11, 12];
     for (row, target) in strips.iter().flat_map(|s| &s.rows) {
@@ -261,6 +262,7 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (p
         let mut push = |row: Vec<String>, target| read.rows.push((row, target));
         let mut rows = strips::rows_of(strip, nl, &mut targets);
         let strip_jumpers = strips::strip_jumpers(prj, strip);
+        let of_strip = strips::strip_terminal_type(prj, strip);
         // In the order of the strip on the rail, with its end brackets and end plates.
         for e in strips::strip_layout(prj, strip) {
             let accessory = |title: &str| {
@@ -281,8 +283,9 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (p
                         let phase = r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(t.id, 0))).and_then(|n| phases.by_net.get(n)).map(String::as_str);
                         let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, wired, strip, &r, &strip_jumpers, phase);
                         let address = r.terminal.as_ref().map(|t| address_at(addresses, nl, t.id)).unwrap_or_default();
+                        let terminal_type = r.terminal.as_ref().map(|t| tr(strips::terminal_type_in(prj, &prj.pages[t.page].symbols[t.sym], || of_strip)).to_string()).unwrap_or_default();
                         let function_text = marked_text(&r.function_text, r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened));
-                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, function_text, kind, conductor, ext_wired, int_wired, address], target);
+                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, function_text, kind, conductor, ext_wired, int_wired, address, terminal_type], target);
                     }
                 }
                 ElementKind::EndBracket => push(accessory(tr("End bracket")), None),

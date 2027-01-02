@@ -214,12 +214,12 @@ Column and row strips	Pruhy sloupců a řádků
 Column mapping {field code: column name}	Mapování sloupců {kód pole: název sloupce}
 Column name, e.g. Description	Název sloupce, např. Description
 Column to move (its header)	Sloupec k přesunutí (jeho záhlaví)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Sloupec k přesunutí: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Sloupec k přesunutí: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Sloupec, před který ho umístit; bez něj: na konec
 Column {} is listed twice	Sloupec {} je uveden dvakrát
 Columns of the pattern	Sloupce vzoru
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Sloupce na stránku (page), pokračující přes projekt (project) nebo přes stránky stejné struktury (klíč aspektu: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sloupce oddělené čárkou: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Sloupce oddělené čárkou: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Schéma porovnání
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Dokončená plánovací data: plánované přístroje zpřesněné na přístroj, který má jejich hodnoty, a kontejnery a segmenty, v nichž nic jiného není; jejich plánovaný výkon a napětí se odstraní také (výchozí: false)
 Conductive frame that needs equipotential bonding	Vodivý rám, který vyžaduje ochranné pospojování

@@ -235,7 +235,7 @@ fn terminal_diagram_names_wired_ends_conductor_and_jumper_kind() {
     }
     let an = crate::checked_analysis(&prj);
     let t = &an.report(&prj, ReportKind::TerminalDiagram).unwrap();
-    assert_eq!(t.headers.len(), 14);
+    assert_eq!(t.headers.len(), 15);
     assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
     let x1 = rows(t, "-X1");
     let row = |label: &str| x1.iter().find(|r| r[1] == label).unwrap_or_else(|| panic!("{label}: {x1:?}"));

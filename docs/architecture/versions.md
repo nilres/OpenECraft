@@ -153,6 +153,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
 - The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+- The terminal types *Switching* and *Diode* (`terminal.type`, F08.2); 0.1.8 keeps the value and does not offer it.
+- The PLC address and the type of a terminal in a report definition (`plc_address`, F08.14; `type`, F08.2) and as columns a report form names; 0.1.8 keeps the names, shows an error in such a column of a definition and leaves those of a form out.
 - The terminals drawn open (`SymbolInst::opened`, F08.8).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
@@ -218,6 +220,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 - A page can show the reports *Parts list (per device)*, *Plug overview*, *Manufacturers and suppliers*, *Symbol overview*, *Forms documentation*, *Plot frame documentation* and *Project options overview* (`ReportKind::DevicePartsList`, `PlugOverview`, `PartCompanies`, `SymbolOverview`, `FormsOverview`, `FrameOverview`, `OptionsOverview`, F14.1); 0.1.8 cannot read them.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
+- A labeling scheme can have the columns for the part of what is marked (`Column::PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`, F14.12); 0.1.8 cannot read it.
 
 **Exports**
 
