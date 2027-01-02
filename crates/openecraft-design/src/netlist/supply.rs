@@ -66,6 +66,7 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 wire_type: wire.map(|w| w.wire_type.clone()).filter(|t| !t.is_empty()).unwrap_or(data.wire_type),
                 part: String::new(),
                 length: 0.0,
+                feedthroughs: Vec::new(),
                 description: String::new(),
                 number: wire.and_then(|w| numbers.get(&w.id)).cloned().unwrap_or_default(),
                 cable: wire.map(|w| w.cable.clone()).unwrap_or_default(),
