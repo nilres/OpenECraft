@@ -94,6 +94,31 @@ fn a_piece_follows_its_terminal_and_takes_its_place() {
     assert_eq!(strips::terminals(&prj, "-X5").len(), 1);
 }
 
+/// The piece that takes the place of a deleted terminal has its place on the strip: the area, the state, the levels above and the jumpers.
+#[test]
+fn the_heir_of_a_terminal_takes_its_place_on_the_strip() {
+    use openecraft_core::model::{jumper_links::JumperLink, JumperKind};
+    let (mut prj, x1, piece) = distributed();
+    let (upper, next) = (add(&mut prj, 0, "term", "-X1", "2", 160.0), add(&mut prj, 0, "term", "-X1", "3", 220.0));
+    for s in &mut prj.pages[0].symbols {
+        if s.id == x1 {
+            (s.opened, s.area_start, s.area_part) = (true, true, "ACME.POT".into());
+        } else if s.id == upper {
+            (s.block, s.level) = (x1, Some(2));
+        }
+    }
+    prj.strips.entry("-X1".into()).or_default().links = vec![JumperLink::new(x1, next, JumperKind::default())];
+    let before = prj.clone();
+    prj.pages[0].symbols.retain(|s| s.id != x1);
+    placements::changes(&prj, &before).apply(&mut prj, &before);
+    let find = |id: u64| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap();
+    let left = find(piece);
+    assert_eq!((left.opened, left.area_start, left.area_part.as_str()), (true, true, "ACME.POT"));
+    assert_eq!(find(upper).block, piece);
+    let link = &prj.strips["-X1"].links[0];
+    assert_eq!((link.a.symbol, link.b.symbol), (piece, next));
+}
+
 #[test]
 fn a_piece_needs_a_terminal_symbol_on_a_schematic_page() {
     let (mut prj, x1, piece) = distributed();
