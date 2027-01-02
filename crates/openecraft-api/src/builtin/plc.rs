@@ -417,7 +417,8 @@ fn get_plc_hardware(prj: &Project, _: &Args) -> Result<Value, String> {
 }
 
 fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
-    let nl=openecraft_core::netlist::Netlist::build(prj,true);
+    let closed=openecraft_core::netlist::Netlist::build(prj,true);
+    let nl=openecraft_core::netlist::as_drawn(prj,&closed);
     let points=if a.flag("representations") {openecraft_core::plc::representations(prj,&nl)} else {openecraft_core::plc::points(prj,&nl)};
     Ok(json!(points.iter().map(|p| {
         let channels=openecraft_core::plc::channels::definitions(prj,p.id);

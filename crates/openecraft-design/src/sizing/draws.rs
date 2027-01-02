@@ -576,7 +576,7 @@ impl<'a> Search<'a> {
             let s = self.symbol(p);
             if matches!(self.prj.origin_symbol(&s.sym), "earth_electrode" | "ground") {
                 earth = true;
-            } else if !self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+            } else if !self.prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
                 return false;
             }
             self.joints(p, &cut, &mut todo);
@@ -777,8 +777,9 @@ impl<'a> Search<'a> {
         }
         todo.extend(self.again(p));
         todo.extend(self.joined.next(p).iter().copied().filter(|q| !cut.contains(&(p, *q))));
+        todo.extend(self.joined.pieces(p));
         let s = self.symbol(p);
-        if self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+        if self.prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
             todo.extend(others(s, p));
         }
     }
@@ -1095,6 +1096,8 @@ impl<'a> Search<'a> {
     fn judge(&self, s: &'a SymbolInst, p: PinRef, by: &'a str, from: &Start<'a, '_>, before: &dyn Fn(PinRef) -> bool, next: &mut Vec<PinRef>) -> End<'a> {
         let prj = self.prj;
         match prj.symbol(&s.sym).map(|d| s.func(&d)) {
+            // Judged at its terminal, which [`Search::joints`] leads to.
+            _ if s.is_piece() => return End::Passed,
             // Passed on by [`Search::joints`]; the netlist joins what a junction or an interruption point does.
             Some(Func::Junction | Func::Interruption) => return End::Passed,
             Some(func @ (Func::Terminal | Func::Plug(_) | Func::Connection)) => match self.inlet(s, func == Func::Connection) {
