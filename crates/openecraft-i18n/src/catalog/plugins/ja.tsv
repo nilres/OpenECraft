@@ -179,6 +179,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	取付面の名前、位置、サイズ、種類または部品を変更します。取り付けられているものは一緒に移動します
 Changes the properties of a wire	電線のプロパティを変更します
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	エンクロージャーのシステム、サイズ、構成部品 (台座、連結側、グランドプレート) を変更します。アンカー付きのアイテムは追従します
+Changes the values given of connection definition points; their connections take them	接続定義ポイントの指定された値を変更します。その接続は値を引き継ぎます
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	マクロボックスのバージョン、ソース、説明を変更します。指定しないものはそのまま残ります。ボックスから生成または保存したマクロに引き継がれます。ボックスを更新するとマクロのものに置き換えられ、置き換えた内容が示されます
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	配置済みマクロの値をその場で変更します。シンボルの機器タグと配線は保持されます。追加、削除、手動変更への上書きを一覧表示します。マクロ外の配線が接続点を失う場合は拒否されます
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	確認済みとして承認したメッセージのみをチェック: まだ見つかるものは残り、その他は解決済みとして一覧表示
@@ -596,6 +597,7 @@ Identifier, e.g. A1 or CAB1	識別子 (例: A1 または CAB1)
 Ids of interruption points	中断ポイントの ID
 Ids of page items	ページアイテムの ID
 Ids of symbols and connection symbols (default: all symbols of the page)	シンボルおよび接続シンボルの id（既定：ページのすべてのシンボル）
+Ids of the connection definition points	接続定義ポイントの ID
 Ids of the kept content (default: all of it)	保持されている内容の id (既定: すべて)
 Ids of the pages to move, instead of or beside their names	移動するページの ID（名前の代わり、または名前に加えて）
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	フィールドが達するべき作業面の照度(lx)。省略時: 部屋が求める値
@@ -952,6 +954,7 @@ No bus system {}	バスシステム {} はありません
 No cable duct, routing path or door crossing {}	配線ダクト、配線経路または扉の渡り部 {} はありません
 No comparison scheme {}	比較スキーム {} はありません
 No connection class {}	接続クラス {} はありません
+No connection definition point {}	接続定義ポイント {} はありません
 No connection point {} on this page	このページに接続ポイント {} はありません
 No connection symbol with id {}	id {} の接続シンボルはありません
 No control point {}	経由点 {} はありません
@@ -1164,6 +1167,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホル�
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	4本の接続線が交わる点にブリッジを置きます。接続は一方の側から入り、他の3方向へ、まず反対側、次に左 / 上、次に右 / 下へ向かいます
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	電線の ID と始点からの長さの割合で電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	線が交差するすべての電線に、線の始点からの順に接続定義ポイントを配置します。その接続は指定された色、断面積、接続クラスを引き継ぎます
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	コーナーを置きます。そこで2本の接続線が直角に交わり、その側に向き合う接続点がここへ配線されます
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	3本の接続線が交わる点に方向付きT分岐を置きます。回路図の順序ではなく、接続の2本の線がどの機器から出るか（源）と目標の順序を指定します
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	2本の接続線が交わる点に方向付き交差を置きます。両者を接続し、線の各端はまず直進、次に横方向の一つの側へ配線されます
@@ -1625,6 +1629,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	長さに負の値は指定できません
 The lengths for one, two and three holding tabs must not fall	保持タブ 1 つ、2 つ、3 つの長さは順に小さくできません
 The library items of the project with their IDs and content hashes	プロジェクトのライブラリ項目とその ID およびコンテンツハッシュ
+The line needs a start and an end point	線には始点と終点が必要です
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	部屋の天井の照明器具は残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります

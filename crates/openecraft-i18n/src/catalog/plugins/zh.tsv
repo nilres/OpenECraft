@@ -179,6 +179,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	更改安装平面的名称、位置、尺寸、类型或部件；安装在其上的内容随之移动
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
+Changes the values given of connection definition points; their connections take them	更改连接定义点的指定值；其连接采用这些值
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	更改宏边框的版本、来源和描述；未指定的保持不变。从边框生成或保存的宏会得到这些数据；更新边框会将其替换为宏的数据，并列出所替换的内容
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	就地更改已放置宏的值：其符号保留设备标识和导线。列出添加、删除以及覆盖手动更改的内容。如果宏外的导线会失去连接点，则拒绝
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	仅检查已接受为已检查的消息：仍找到的保留，其余列为已解决
@@ -596,6 +597,7 @@ Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
+Ids of the connection definition points	连接定义点的 ID
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
@@ -952,6 +954,7 @@ No bus system {}	没有总线系统 {}
 No cable duct, routing path or door crossing {}	没有线槽、布线路径或柜门过线处 {}
 No comparison scheme {}	没有比较方案 {}
 No connection class {}	没有连接类别 {}
+No connection definition point {}	没有连接定义点 {}
 No connection point {} on this page	此页上没有连接点 {}
 No connection symbol with id {}	没有 id 为 {} 的连接符号
 No control point {}	没有控制点 {}
@@ -1164,6 +1167,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	占位符值 KEY=值
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	在四条连接线相交处放置桥接：连接从一侧进入并通往另外三侧，先到对侧，再到左 / 上侧，再到右 / 下侧
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	按导线 ID 及其从起点算起的长度比例在导线上放置连接定义点；连接采用其编号、颜色、截面积和连接类别
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	在导线上放置连接定义点；连接采用其编号、颜色、截面积和连接类别
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	在一条线穿过的每根导线上按从起点开始的顺序放置连接定义点；其连接采用指定的颜色、截面积和连接类别
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	放置拐角：两条连接线在此直角相交，正对其分支的连接点会接到它上
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	在三条连接线相交处放置有向T型节点：它指定连接的两条导线从哪个设备出发（源）以及目标的顺序，而不是按原理图顺序
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	在两条连接线交叉处放置有向交叉：它连接二者，其直线的每一端先直通再横向接到一个分支
@@ -1625,6 +1629,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	长度不能为负数
 The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
+The line needs a start and an end point	该线需要起点和终点
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	房间天花板上的灯具保留并与阵列一起发光；不选：阵列取代它们

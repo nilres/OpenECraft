@@ -357,6 +357,21 @@ fn the_defaults_pass_on_through_the_potentials_by_command() {
     assert!(through(&mut s), "left as it is when not named");
 }
 
+/// F06.12: frequency and counter potentials by command; an unknown potential and the potential itself are refused.
+#[test]
+fn a_potential_states_its_frequency_and_counter_potentials() {
+    let mut s = new_session();
+    let set = run(&mut s, "set_potential", json!({ "name": "L1", "frequency": 50, "counter_potentials": ["N", "L2", "N"] })).unwrap();
+    assert_eq!((&set["frequency"], &set["counter_potentials"]), (&json!(50.0), &json!(["N", "L2"])));
+    for wrong in [json!(["nope"]), json!(["L1"])] {
+        assert!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": wrong })).is_err());
+    }
+    assert!(run(&mut s, "set_potential", json!({ "name": "L1", "frequency": -1 })).is_err());
+    run(&mut s, "set_potential", json!({ "name": "N", "new_name": "N1" })).unwrap();
+    assert_eq!(s.project().unwrap().potential("L1").unwrap().counters, ["N1", "L2"], "renamed there too");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": [] })).unwrap()["counter_potentials"], json!([]));
+}
+
 /// F06.12: the command names the places of a potential, and refuses a name that is none.
 #[test]
 fn the_places_of_a_potential_are_listed() {

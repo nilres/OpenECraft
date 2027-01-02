@@ -980,6 +980,7 @@ The freestanding PV array {} stands outside the plot boundary	Наземне ф�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
 The glare rating UGR {} is above its limit of {}	Оцінка засліплення UGR {} перевищує свою межу {}
 The identifier must not be empty	Позначення не може бути порожнім
+The line crosses no wire	Лінія не перетинає жодного проводу
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця

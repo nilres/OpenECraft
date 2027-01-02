@@ -1114,6 +1114,7 @@ struct Reader<'a> {
     points: crate::model::connection::Index<'a>,
     joints: crate::strips::Joints,
     orders: bool,
+    released: order::Released,
 }
 
 impl<'a> Reader<'a> {
@@ -1132,6 +1133,7 @@ impl<'a> Reader<'a> {
             points: crate::model::connection::Index::all(prj),
             joints: crate::strips::Joints::new(prj),
             orders: prj.pages.iter().any(|p| p.conn_defs.iter().any(|c| !c.order.is_empty())),
+            released: order::Released::new(prj),
         }
     }
 
@@ -1140,7 +1142,7 @@ impl<'a> Reader<'a> {
         let (prj, nl, open) = (self.prj, self.nl, self.open);
         let rows = if self.read { &self.paths.rows } else { &self.unread };
         let place = |p: PinRef| place_of(prj, &self.pos, self.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
-        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, place: &place, rows };
+        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, released: &self.released, place: &place, rows };
         let (mut out, mut passed) = (Vec::new(), HashMap::new());
         for (_, net) in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)) {
             net_connections(&cx, net, None, &mut passed, &mut out);
@@ -1148,6 +1150,27 @@ impl<'a> Reader<'a> {
         out.extend(planned(prj, nl, &self.joints, &self.assigned, &out));
         out
     }
+}
+
+/// The orders a release keeps ([`crate::model::revision::Revision::wiring`]): the nets of three or more connection points whose
+/// order neither drawn targets nor a definition point say, as they are wired now.
+pub fn wiring_to_release(prj: &Project) -> Vec<Vec<crate::model::connection::PinKey>> {
+    let open = Netlist::build(prj, false);
+    let r = Reader::new(prj, &open, &open, false);
+    let place = |p: PinRef| place_of(prj, &r.pos, r.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
+    let free = |net: &&Net| {
+        let on = r.tees.on_net(prj, net);
+        !net.fluid && !net.wires.is_empty() && on.is_empty() && r.paths.trace(prj, &open, net, &on).is_none() && sourced_pairs(prj, net).is_none() && order::point_of(prj, &r.points, net).is_none()
+    };
+    let chain = |net: &Net| {
+        let pins = chained_pins(prj, net);
+        let pins = match r.released.of(prj, net) {
+            Some(order) => order::ordered(prj, order, pins),
+            None => chained_order(prj, &r.assigned, net, pins, &place),
+        };
+        shields_apart(prj, pins).0
+    };
+    open.nets.iter().filter(|n| n.pins.len() > 2).filter(free).map(chain).filter(|c| c.len() > 2).map(|c| c.into_iter().map(|p| order::key(prj, p)).collect()).collect()
 }
 
 /// `wires` (in their order) by the pages `inside` has them on, found without a scan of
@@ -1197,6 +1220,7 @@ struct Ctx<'a> {
     joints: &'a crate::strips::Joints,
     /// Some definition point has a wiring order ([`order`]).
     orders: bool,
+    released: &'a order::Released,
     place: &'a dyn Fn(PinRef) -> Place,
     /// The core rows the pairs read ([`connections_with`]); none for the wires' reading.
     rows: &'a Rows,
@@ -1220,7 +1244,11 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     } else if let Some((pairs, _)) = &sourced {
         pairs.clone()
     } else if on.is_empty() {
-        let (pins, shields) = shields_apart(prj, chained_order(prj, cx.assigned, net, chained(), cx.place));
+        let chain = match cx.released.of(prj, net) {
+            Some(order) => order::ordered(prj, order, chained()),
+            None => chained_order(prj, cx.assigned, net, chained(), cx.place),
+        };
+        let (pins, shields) = shields_apart(prj, chain);
         pins.windows(2).map(|w| [w[0], w[1]]).chain(shields).collect()
     } else {
         junctions::trace(prj, net, &on).pairs
