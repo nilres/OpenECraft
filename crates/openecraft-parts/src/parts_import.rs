@@ -72,6 +72,7 @@ pub enum SchemeProblem {
 
 type TextField = fn(&mut Part) -> &mut String;
 type NumberField = fn(&mut Part) -> &mut f32;
+type ReadNumber = fn(&str) -> Option<f32>;
 
 /// The texts of a part a feature can fill. The numbers of a product are left out: the references between the products
 /// of a catalog go by them.
@@ -94,7 +95,7 @@ const TEXTS: [(&str, TextField); 15] = [
 ];
 
 /// Its numbers, each with how a value is read: lengths in mm, the weight in kg.
-const NUMBERS: [(&str, NumberField, fn(&str) -> Option<f32>); 4] = [
+const NUMBERS: [(&str, NumberField, ReadNumber); 4] = [
     ("width", |p| &mut p.width, length_mm),
     ("height", |p| &mut p.height, length_mm),
     ("depth", |p| &mut p.depth, length_mm),
