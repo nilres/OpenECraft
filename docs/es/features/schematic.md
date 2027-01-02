@@ -570,7 +570,16 @@ que nombra un solo objeto (designación, número y nivel de borne, dirección y 
 conductor) no aparece. *Inicio › Buscar › Seleccionar el mismo tipo*, también en el menú
 contextual de la selección, añade todo lo del mismo tipo en la página: los mismos símbolos,
 hilos, textos, formas de la misma clase; los elementos de una capa oculta o bloqueada quedan
-fuera. Comando: `set_properties` con `objects`.
+fuera. *Seleccionar el mismo tipo en el recuadro*, en los mismos lugares, toma solo lo que está
+en el recuadro más pequeño alrededor de la selección: un recuadro de estructura, una región o una
+caja de dispositivo. Un símbolo o un texto está dentro por su punto de inserción, todo lo demás
+por completo. Comando: `set_properties` con `objects`.
+
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
 
 ## Textos
 

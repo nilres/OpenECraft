@@ -41,6 +41,7 @@ Approve	승인
 Approvers	승인자
 Archive	아카이브
 Area	영역
+As drawn	그린 대로
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	모든 웹사이트와 마찬가지로, 이 페이지를 제공하는 서버는 응답하기 위해 사용자 기기의 IP 주소를 받습니다.
 Aspect	측면
 At rest	초기 상태
@@ -105,6 +106,7 @@ Circuit breaker	차단기
 Circuits	회로
 Class	클래스
 Classes	클래스
+Classification	분류
 Clear filters	필터 지우기
 Clearance bottom	아래쪽 이격 거리
 Clearance top	위쪽 이격 거리
@@ -135,6 +137,7 @@ Connected to	연결 대상
 Connecting…	연결 중…
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
+Connection definition point	연결 정의점
 Connection point	연결 지점
 Connection point {}	연결 지점 {}
 Connection points	연결 지점
@@ -484,6 +487,7 @@ Mounting layout	장착 레이아웃
 Mounting layout {}	장착 레이아웃 {}
 Mounting plate	장착 플레이트
 Mounting rail	장착 레일
+Multi-line	다선
 NC contact	b접점
 NO contact	a접점
 Name	이름
@@ -579,6 +583,7 @@ Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid part: {}	유효한 부품이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
 Not applicable	해당 없음
+Not imported	가져오지 않음
 Not in the schematic	회로도에 없음
 Not passed	불합격
 Not placed	배치 안 됨
@@ -593,6 +598,7 @@ Number of cables	케이블 수
 Number of down conductors (0: as many as the class needs for the walls)	인하 도선 수 (0: 등급이 벽에 요구하는 만큼)
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbering schemes of the revision index	개정 번호의 번호 매기기 구성표
+Numbers the slots of the cards of a rack in the order of its table	랙 표의 순서대로 카드의 슬롯에 번호를 지정합니다
 OK	OK
 Object	개체
 Off	끄기
@@ -666,12 +672,13 @@ Part data is maintained in the parts management	부품 데이터는 부품 관�
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part number of the luminaire	조명기구의 부품 번호
+Part numbers	부품 번호
 Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
 Partition	격벽
 Parts	부품
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	합격
 Password	암호
 Phase sequence	상순
@@ -890,6 +897,7 @@ Signed in with Cloudflare Access	Cloudflare Access(으)로 로그인했습니다
 Signed out	로그아웃됨
 Signing in…	로그인 중…
 Simulation	시뮬레이션
+Single-line	단선
 Single-line / multi-line	단선 / 복선
 Single-line diagram	단선도
 Site	부지
@@ -967,9 +975,11 @@ The freestanding PV array {} stands outside the plot boundary	지상형 태양�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
 The glare rating UGR {} is above its limit of {}	눈부심 등급 UGR {}이(가) 한계 {}을(를) 넘습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
+The line crosses no wire	선이 전선과 교차하지 않습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
 The macro needs a name	매크로에 이름이 필요합니다
 The month is 1 to 12 and the day one of that month	월은 1~12이고 일은 그 달의 날짜여야 합니다
+The numbering scheme needs a name	번호 체계에는 이름이 필요합니다
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
 The part number must not be empty	부품 번호는 비워 둘 수 없습니다
 The plugin Project management is switched off	플러그인 프로젝트 관리가 꺼져 있습니다
@@ -979,6 +989,7 @@ The price refers to this many units	가격 기준 단위 수량
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The project has no collected file {}	프로젝트에 수집된 파일 {}이(가) 없습니다
+The project has no numbering scheme {}	프로젝트에 번호 체계 {}이(가) 없습니다
 The project name is empty	프로젝트 이름이 비어 있습니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	부지의 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
@@ -996,6 +1007,7 @@ Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
+Tightening torque	조임 토크
 Time	시간
 Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
 Time per tool change, s	공구 교환당 시간(s)
