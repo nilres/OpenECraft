@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, разработанная в KiCad, как блок устройства с точкой подключения для каждого контакта её разъёмов, по её списку цепей
 A box that shades the light and reflects it	Короб, который затеняет свет и отражает его
 A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
+A built-in machine is as it was again	Встроенный станок снова такой, каким был
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
@@ -93,6 +94,7 @@ A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
 A local file or a project on the project server	Локальный файл или проект на сервере проектов
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Движение — это то, что перемещает схема: цилиндр выдвигается, пока включён его клапан, деталь перемещается, пока работает двигатель. Позиционные выключатели задействованы на участке пути.
+A mounting plane is made on the machine of the sheet metal faces	Монтажная плоскость изготавливается на станке для листовых поверхностей
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Монтажная плоскость на стойках: щёлкните в 3D-виде по монтажной панели или стенке шкафа (или по показанной поверхности), чтобы разместить её перед ней, затем перетащите маркеры, чтобы переместить
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Имя, известное серверу проектов (вошедший пользователь или введённое для него имя пользователя), подписывает комментарии, пометки, утверждения и новые ревизии и сравнивается со списком утверждающих. Без него записывается имя выше; без этого — имя учётной записи этого компьютера или автор проекта.
 A new enclosure of the same part, bayed at this frame	Новый шкаф того же изделия, пристроенный у этой рамки
@@ -120,6 +122,7 @@ A scenario operates devices, lets time pass and says what is expected; the proje
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Лист схемы 3.1, 3.2, … после текущего листа, при перенумерации остаётся подлистом
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Лист схемы для каждого запланированного устройства с макросом, которого ещё нет на схеме (выбранный сегмент, иначе все)
 A search also finds the entries of hidden sections.	Поиск находит и записи скрытых разделов.
+A second program that cuts the holding tabs	Вторая программа, которая срезает удерживающие перемычки
 A set of each object, such as connection_points or device_parts; empty: a row per object	Множество каждого объекта, например connection_points или device_parts; пусто: строка на объект
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Лист, разделяющий шкаф: щёлкните в 3D-виде по стенке, крыше или дну (или по показанной поверхности), чтобы разместить его параллельно ей, затем перетащите маркеры, чтобы переместить
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Разделённый проект (.oecp) — это папка с одним небольшим файлом на каждую страницу, устройство, изделие и встроенный файл, для систем контроля версий, таких как git: Файл › Сохранить как разделённый проект.
@@ -154,6 +157,7 @@ Add a spare terminal	Добавить резервную клемму
 Add a standard	Добавить стандарт
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
 Add an AI service	Добавить ИИ-службу
+Add as a new machine	Добавить как новый станок
 Add control point	Добавить опорную точку
 Add filter	Добавить фильтр
 Add folder…	Добавить папку…
@@ -227,6 +231,7 @@ All enclosures	Все корпуса
 All groups	Все группы
 All levels	Все уровни
 All levels of {}	Все уровни здания {}
+All macro boxes	Все рамки макросов
 All objects	Все объекты
 All other points of the name	Все остальные точки с этим именем
 All own title blocks as library file	Все собственные основные надписи как файл библиотеки
@@ -252,6 +257,7 @@ Altitude	Высота над уровнем моря
 Always	Всегда
 Always allow	Всегда разрешать
 Always allowed:	Всегда разрешено:
+Always the contour	Всегда контур
 An AI agent asks to change the project: see the AI assistant.	ИИ-агент просит изменить проект: см. ИИ-помощник.
 An AI agent connected over MCP wants to change the project: {}	ИИ-агент, подключённый через MCP, хочет изменить проект: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Архив (.oecz) – это ZIP-файл с проектом, манифестом и внедрёнными документами и изображениями в виде отдельных файлов.
@@ -261,6 +267,7 @@ An interruption point can have its own in its property Cross reference text	То
 An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	Элемент берётся из первого стандарта, в котором он есть, вплоть до General. Перетащите стандарт, чтобы изменить порядок списка.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Открытый электротехнический САПР-редактор в духе EPLAN Electric P8.
+Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Другой корпус или помещение имеет то же имя: переименуйте один из них, чтобы сохранить или передать программы
 Another gesture for the same function	Ещё один жест для той же функции
 Another tab of the browser edits this project – read only	Этот проект редактируется в другой вкладке браузера – только чтение
 Another tab of the browser holds the folder	Папка занята другой вкладкой браузера
@@ -292,6 +299,7 @@ Array	Поле
 Arrow at the end	Стрелка в конце
 Arrow at the start	Стрелка в начале
 As a click on the page: a switch changes over, a push button is pressed for a moment	Как щелчок на листе: выключатель переключается, кнопка нажимается на мгновение
+As all sheet metal faces	Как все листовые поверхности
 As defined by the check	Как задано проверкой
 As files beside the drawing	Файлами рядом с чертежом
 As in the project	Как в проекте
@@ -414,6 +422,8 @@ Byte order mark	Метка порядка байтов (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	Программы САПР показывают рамку вместо изображения, OpenECraft снова считывает изображение
 CAD programs show the pictures and can move them	Программы САПР показывают изображения и могут их перемещать
 CCF	CCF
+CNC machine (JSON)	Станок с ЧПУ (JSON)
+CNC programs	Программы ЧПУ
 CSV or Excel	CSV или Excel
 CSV or JSON from another system; known numbers are updated	CSV или JSON из другой системы; известные номера обновляются
 Cabinets in the room	Шкафы в помещении
@@ -694,6 +704,7 @@ Copies to {}	Копирует в {}
 Copper busbar system: click start and end point	Система медных шин: щёлкните начальную и конечную точки
 Copy	Копировать
 Copy / cut / paste (devices get new tags)	Копировать / вырезать / вставить (устройства получают новые обозначения)
+Copy as a new machine	Копировать как новый станок
 Copy as new	Копировать как новую
 Copy built-in…	Копировать встроенную…
 Copy of	Копия проекта
@@ -791,6 +802,7 @@ Default label	Подпись по умолчанию
 Default medium	Среда по умолчанию
 Default of the definition	По умолчанию из определения
 Default rules	Правила по умолчанию
+Default strategy	Стратегия по умолчанию
 Default values	Значения по умолчанию
 Define	Определить
 Define all used	Определить все используемые
@@ -1086,6 +1098,7 @@ Every change of the assistant is an undo step of its own	Каждое измен
 Every command of the editor and of the plugins by name	Любая команда редактора и плагинов по имени
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Каждый файл, который изменяется при исправлении, сначала копируется рядом с папкой проекта. Все остальные файлы остаются без изменений.
+Every hole and cutout is made as drawn.	Каждое отверстие и каждый вырез изготавливаются по чертежу.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every library item that can be judged is used.	Все элементы библиотеки, которые можно оценить, используются.
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Каждое изделие проекта с количеством и устройствами, по изготовителю, группе изделий или структуре: изменение количества, замена изделий
@@ -1097,6 +1110,7 @@ Everything	Всё
 Everything solid	Всё непрозрачное
 Example projects	Примеры проектов
 Example: {}	Пример: {}
+Exceptions	Исключения
 Exchange log	Журнал обмена
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Обмен изделиями с глобальной базой данных изделий (openecraft-parts-server) или чтение EPLAN Data Portal
 Exchange source and target	Поменять источник и цель
@@ -1141,6 +1155,7 @@ Fastening hardware in the bill of materials	Крепёж в спецификац
 Fault	Неисправность
 Favorite	Избранное
 Favorites (JSON)	Избранное (JSON)
+Feeds and times	Подачи и время
 Field (name, description, company, creator, date, revision) or project property	Поле (name, description, company, creator, date, revision) или свойство проекта
 Field length	Длина поля
 Field of luminaires	Поле светильников
@@ -1312,6 +1327,8 @@ Groups shown	Показанные группы
 Guides (not imported)	Направляющие (не импортируются)
 HEATER=yes	НАГРЕВАТЕЛЬ=да
 Half down	Наполовину вниз
+Hand off as a job	Передать как задание
+Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
@@ -1353,8 +1370,10 @@ Hold the view	Удерживать вид
 Holder distance	Шаг держателей
 Holders on the roof	Держатели на крыше
 Holders on the walls	Держатели на стенах
+Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
+Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
 Horizontal	Горизонтальный
@@ -1385,6 +1404,7 @@ I/O points	Точки ввода-вывода
 ID (states of one project)	ID (состояния одного проекта)
 IP / bus address	IP-адрес / адрес на шине
 ISO 639-1 language code	Код языка по ISO 639-1
+ISO G-code	G-код ISO
 Identifiers	Идентификаторы
 Identifiers in use that are not defined are reported by the check.	Используемые идентификаторы без определения выявляются проверкой.
 Identifiers of the structure management	Идентификаторы управления структурой
@@ -1505,6 +1525,7 @@ Items, devices, placements, connections, wires and documents in one JSON file fo
 Its label, function text and properties are those of the function; editing them here changes the function.	Метка, текст функции и свойства принадлежат функции; их изменение здесь изменяет функцию.
 Its middle band is half as wide; a wider route is an open area or several routes	Его средняя полоса вдвое уже; более широкий путь — это открытая зона или несколько путей
 Its middle in the floor plan of the room	Его середина в плане помещения
+Its name ends with	Её имя заканчивается на
 Its pages and subsections go to the section above	Его листы и подразделы переходят в родительский раздел
 Its pages replace the pages taken out	Его листы заменяют вынесенные
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
@@ -1635,6 +1656,7 @@ Listening on {}	Прослушивание {}
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания
+Load machine…	Загрузить станок…
 Load models	Загрузить модели
 Load preset	Загрузить шаблон
 Load reserve	Запас по нагрузке
@@ -1671,6 +1693,11 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Св�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Светильники: {} ({} × {}), {} lx в среднем, равномерность {}
 Luminance of the background	Яркость фона
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Световой поток, который этот светильник даёт в аварийном режиме с собственным аварийным блоком, независимо от его изделия; 0: как у его изделия
+Machine {} is in the project now	Станок {} теперь в проекте
+Machined faces	Обрабатываемые поверхности
+Machines and tools	Станки и инструменты
+Machining	Обработка
+Machining strategy	Стратегия обработки
 Macro boxes	Рамки макросов
 Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
@@ -1738,6 +1765,7 @@ Middle of the bottom edge	Середина нижнего края
 Middle of the left edge	Середина левого края
 Middle of the right edge	Середина правого края
 Middle of the top edge	Середина верхнего края
+Mill, nibble or by hand	Фрезеровать, высекать или вручную
 Millimetres of the drawing per millimetre of the page	Миллиметры чертежа на миллиметр страницы
 Min. bend radius	Мин. радиус изгиба
 Minimize	Свернуть
@@ -1822,6 +1850,7 @@ Name, parameters, formulas and page conditions of the project as a template	Им
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Имя; тип данных; логический адрес; комментарий – для средств программирования ПЛК
 Named copy of this form, for report blocks	Именованная копия этой формы для блоков отчётов
 Names as its author	Указывает автором
+Names of the programs	Имена программ
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
@@ -1846,6 +1875,7 @@ New enclosure in this room…	Новый корпус в этом помещен
 New enclosure like this one	Новый шкаф, как этот
 New enclosure…	Новый корпус…
 New errors: open the session log	Новые ошибки: открыть журнал сеанса
+New exception	Новое исключение
 New graphics page	Новый лист графики
 New harness	Новый жгут
 New items go onto this layer	Новые объекты помещаются на этот слой
@@ -1892,12 +1922,14 @@ New terminal strip	Новая клеммная колодка
 New terminal strip…	Новая клеммная колодка…
 New title block	Новая основная надпись
 New token	Новый маркер
+New tool	Новый инструмент
 New zone	Новая зона
 New, empty placement scheme	Новая пустая схема размещения
 Newer in the project	Новее в проекте
 Newer in the target	Новее в целевой папке
 Newer version: {}	Более новая версия: {}
 New…	Новый…
+Next bigger tool	Ближайший больший инструмент
 Next free contact numbers on this device	Следующие свободные номера контактов на этом устройстве
 Next handle of the layout item being moved or placed	Следующая точка захвата перемещаемого или размещаемого элемента компоновки
 Next item	Следующий элемент
@@ -1905,6 +1937,7 @@ Next open pane	Следующая открытая панель
 Next page tab	Следующая вкладка листа
 Next pane	Следующая панель
 Next row	Следующая строка
+Next smaller tool	Ближайший меньший инструмент
 Next tab	Следующая вкладка
 Next wire	Следующий провод
 No PLC cards in the project.	В проекте нет плат ПЛК.
@@ -2023,10 +2056,12 @@ Nothing can be written to the project folder: the changes are only in the memory
 Nothing exchanged yet.	Обмена ещё не было.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Пока ничего не изменилось. Приведите устройство в действие или щёлкните с Alt по проводу или символу на листе, чтобы отслеживать его напряжение или ток.
 Nothing has the code {}	Код {} ничему не соответствует
+Nothing in the project fits: {}	В проекте ничего не соответствует: {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Ничто в проекте не ссылается на эти элементы, но они используются вручную или заменяют встроенный элемент.
 Nothing is measured here	Здесь ничего не измеряется
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Ничего не отмечается и не берётся автоматически, пока историю проекта нельзя снова прочитать полностью: {}
 Nothing left in this list.	В этом списке больше ничего нет.
+Nothing to machine: no item of the enclosure needs a hole or a cutout.	Обрабатывать нечего: ни одному элементу корпуса не нужны отверстие или вырез.
 Nothing to send: the target has every library item of the project as it is.	Нечего отправлять: в целевой папке есть каждый элемент библиотеки проекта в его текущем виде.
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
@@ -2070,6 +2105,7 @@ One length for the rails, ducts and busbars selected	Одна длина для 
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+One, two and three per edge from	Одна, две и три на кромку от
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
 Only devices on the current page	Только устройства на текущем листе
@@ -2080,6 +2116,7 @@ Only of the same function category	Только той же категории �
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
 Only one option of a group is active	В группе активна только одна опция
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
+Only plain holes: a thread keeps its tap drill, a cutout its size	Только гладкие отверстия: резьба сохраняет своё отверстие под метчик, вырез – свой размер
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
 Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
 Only the devices of a structure	Только устройства одной структуры
@@ -2194,6 +2231,7 @@ Own drawn form	Собственная нарисованная форма
 Own groups	Собственные группы
 Own picture	Своё изображение
 Own place	Своё место
+Own template	Собственный шаблон
 PCT loops (pre-planning)	Контуры КИПиА (предварительное проектирование)
 PDF with comments	PDF с комментариями
 PDF {}	PDF {}
@@ -2408,6 +2446,7 @@ Production	Производство
 Production wire list and bill of materials	Производственный список проводов и спецификация
 Profile name	Имя профиля
 Profiles	Профили
+Program format	Формат программы
 Project (stays unless chosen)	Проект (остаётся, если не выбрано)
 Project access	Доступ к проекту
 Project and user settings in one dialog	Настройки проекта и пользователя в одном диалоге
@@ -2443,6 +2482,8 @@ Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
 Publish	Опубликовать
+Punch of the size, else contour	Пуансон нужного размера, иначе контур
+Punching code	Код пробивки
 Put a room here	Поставить сюда помещение
 Put in	Вставить
 Put into the schematic	Добавить на схему
@@ -2494,6 +2535,7 @@ Recommended height of manual actuators (10.1.2)	Рекомендуемая вы�
 Record	Записать
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Записать: выполните жест в появившемся поле, при желании удерживая модификатор (Esc отменяет). «Добавить» сохраняет имеющиеся жесты. Правый щелчок в инструменте выбора открывает контекстное меню.
 Recorded values (CSV)	Записанные значения (CSV)
+Records the programs as they are now as a job of the production; the check names programs that change afterwards	Записывает программы в текущем виде как производственное задание; проверка назовёт программы, которые потом изменятся
 Redline: to be changed · Greenline: changed as built	Красная правка: требуется изменить · Зелёная правка: изменено по факту монтажа
 Reference drawing {} placed: {} drawing elements	Опорный чертёж {} размещён: элементов чертежа: {}
 Reference drawing {} placed: {} drawing elements (not shown: {})	Опорный чертёж {} размещён: элементов чертежа: {} (не показано: {})
@@ -2531,6 +2573,7 @@ Remove from the browser	Удалить из браузера
 Remove from the group	Удалить из группы
 Remove from the harness	Удалить из жгута
 Remove from the list	Удалить из списка
+Remove from the project	Удалить из проекта
 Remove from the station	Удалить из станции
 Remove numbers	Удалить номера
 Remove part	Удалить изделие
@@ -2539,12 +2582,14 @@ Remove property	Удалить свойство
 Remove segment	Удалить сегмент
 Remove station	Удалить станцию
 Remove the definition (pages and devices keep the identifier)	Удалить определение (листы и устройства сохраняют идентификатор)
+Remove the exception	Удалить исключение
 Remove the folder from the database	Удалить папку из базы данных
 Remove the language (its translations stay in the dictionary)	Удалить язык (его переводы остаются в словаре)
 Remove the macro box (its items stay)	Удалить рамку макроса (её элементы остаются)
 Remove the mounting plane with everything mounted on it	Удалить монтажную плоскость со всем, что на ней смонтировано
 Remove the numbers	Удалить номера
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Удалить отключённую опцию {}? Объектов: {}, из них листов: {}.
+Remove the tool	Удалить инструмент
 Remove the value	Удалить значение
 Remove the {} messages no longer reported	Удалить сообщения, которые больше не выдаются ({})
 Remove unused	Удалить неиспользуемые
@@ -2583,6 +2628,7 @@ Replace	Заменить
 Replace all	Заменить все
 Replace part…	Заменить изделие…
 Replace text	Заменить текст
+Replace the machine	Заменить станок
 Replace with	Заменить на
 Replace {}	Заменить {}
 Replace {} symbols	Заменить символы: {}
@@ -2684,6 +2730,7 @@ Rotate (selection or symbol being placed)	Повернуть (выделенно
 Rotate what is being moved	Повернуть перемещаемое
 Rotate what is being moved counter-clockwise	Повернуть перемещаемое против часовой стрелки
 Round cutouts facing each other in both side walls	Круглые вырезы друг напротив друга в обеих боковых стенках
+Round holes and cutouts of this diameter are made with this drill or round punch, whatever its size	Круглые отверстия и вырезы этого диаметра изготавливаются этим сверлом или круглым пуансоном, каким бы ни был его размер
 Route definition of {}	Определение трассы {}
 Route network	Сеть трасс
 Route the connections of moved items anew	Прокладывать соединения перемещённых элементов заново
@@ -2742,13 +2789,16 @@ Save file…	Сохранить файл…
 Save locally	Сохранить локально
 Save locally to {}	Сохранить локально в {}
 Save locally; {} on the project server stays unchanged	Сохранить локально; {} на сервере проектов не изменится
+Save machine…	Сохранить станок…
 Save or cancel the changes to edit another property.	Сохраните или отмените изменения, чтобы изменить другое свойство.
 Save page as macro…	Сохранить лист как макрос…
 Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
+Save programs…	Сохранить программы…
 Save selection as macro…	Сохранить выделенное как макрос…
 Save shared projects to the project server automatically	Автоматически сохранять общие проекты на сервере проектов
 Save the box content as the macro in the library	Сохранить содержимое рамки как макрос в библиотеке
+Save this program	Сохранить эту программу
 Save to project server	Сохранить на сервере проектов
 Save to project server: {}	Сохранить на сервере проектов: {}
 Save to project server: {} – the connection is lost, saving tries again	Сохранить на сервере проектов: {} – соединение потеряно, сохранение повторит попытку
@@ -2811,6 +2861,7 @@ Section properties…	Свойства раздела…
 Section {} is now section {}	Раздел {} теперь раздел {}
 Section, exploded view and dimensions below belong to view 1.	Разрез, разнесённый вид и размеры ниже относятся к виду 1.
 Sections and favorites	Разделы и избранное
+Sections and placeholders	Разделы и подстановки
 Sector	Сектор
 See-through PV modules	Прозрачные модули ФЭ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вид со стороны сочленения; цвета соответствуют проводам и жилам кабелей на контактах.
@@ -2878,6 +2929,7 @@ Sets the column of all filtered rows to the replacement	Записывает з�
 Settings scheme	Схема настроек
 Settings scheme (JSON)	Схема настроек (JSON)
 Settings taken over: {}	Приняты настройки: {}
+Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Настройки, затем раздел строк для каждого шага программы. Имена в фигурных скобках заменяются; прописными буквами записывается и текст.
 Settings…	Настройки…
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести объекты, и перетащите их снова.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести лист, и перетащите лист снова.
@@ -3262,6 +3314,7 @@ The enclosures bayed with this one beside it, as they stand in the line-up	Шк�
 The endpoint cannot start: {}	Конечная точка не может запуститься: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
+The file has settings this version does not know, they are left out: {}	В файле есть настройки, неизвестные этой версии, они пропущены: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Первая главная функция и блок устройства, а не список всех; вспомогательные контакты главной функции перечисляются всегда
 The folder holds no project folder (.oecproj file).	В папке нет папки проекта (файла .oecproj).
@@ -3308,6 +3361,8 @@ The lock was refused	Блокировка отклонена
 The logo is fitted into this area keeping its aspect ratio	Логотип вписывается в эту область с сохранением пропорций
 The logo of the project properties, e.g. the customer's	Логотип из свойств проекта, например логотип заказчика
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипы каталогов производителей на сервере изделий, рядом со сведениями об изделии
+The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save	Станок для каждого листа корпуса с операциями и временем, что пропущено и почему, инструменты станков и программы ЧПУ для сохранения
+The machine with its tools, exceptions and program format as a file for other projects	Станок с его инструментами, исключениями и форматом программы в виде файла для других проектов
 The macro library has no macro of a whole page (Macros › Save page as macro…).	В библиотеке макросов нет макроса всего листа (Макросы › Сохранить лист как макрос…).
 The macro wrote over values changed by hand: {}	Макрос перезаписал значения, изменённые вручную: {}
 The macro {} does not hold a whole page	Макрос {} не содержит весь лист
@@ -3362,6 +3417,7 @@ The plugin Check settings is switched off	Плагин «Настройки пр
 The plugin Devices is switched off	Плагин «Устройства» отключён
 The plugin Field wiring is switched off	Плагин «Полевой монтаж» отключён
 The plugin Harnesses is switched off	Плагин «Жгуты» отключён
+The plugin Panel manufacturing is switched off	Плагин «Изготовление шкафов» отключён
 The plugin Properties is switched off	Плагин «Свойства» отключён
 The plugin of integration is switched off	Плагин интеграции отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
@@ -3391,6 +3447,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Не удалось открыть папку проекта в браузере.
 The project folder could not be written: {}	Не удалось записать папку проекта: {}
 The project folder has a new project ID	У папки проекта новый ID проекта
+The project has another machine {}. Replace it with the one of the file, or add that one beside it?	В проекте другой станок {}. Заменить его станком из файла или добавить тот рядом?
 The project has no data of this part	В проекте нет данных об этом изделии
 The project has no reference drawings	В проекте нет опорных чертежей
 The project has no rooms	В проекте нет помещений
@@ -3599,6 +3656,7 @@ Unplaced ({})	Неразмещённые ({})
 Update all	Обновить все
 Update part links from Vault items	Обновить связи изделий по элементам Vault
 Update report blocks	Обновить блоки отчётов
+Update scheme	Схема обновления
 Update {} changed macros	Обновить изменённые макросы ({})
 Updates	Обновления
 Updates are looked for at every start of this installation ({})	Обновления проверяются при каждом запуске этой установки ({})
@@ -3781,6 +3839,7 @@ Work area {}	Рабочая область {}
 Work areas	Рабочие области
 Workbench	Рабочее место
 Working	Работает
+Working area	Рабочая зона
 Working plane with it in half of the hours	Рабочая плоскость с ним в половине часов
 Workspaces	Рабочие пространства
 Workspaces (JSON)	Рабочие пространства (JSON)
@@ -4059,6 +4118,7 @@ x {}, z {}	x {}, z {}
 {} in {}	{} в {}
 {} installation plan pages added	Добавлено листов плана инсталляции: {}
 {} is edited in another tab of the browser: it is shown read only here.	{} редактируется в другой вкладке браузера: здесь проект показан только для чтения.
+{} is in the project already as the file has it	{} уже есть в проекте в том же виде, что и в файле
 {} is in the schematic	{} есть на схеме
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
 {} is kept in the browser and saved with every change.	{} хранится в браузере и сохраняется при каждом изменении.
@@ -4209,12 +4269,16 @@ x {}, z {}	x {}, z {}
 {}, freestanding	{}, наземное
 {}, {} (copy of {}, revision {})	{}, {} (копия {}, ревизия {})
 {}: a year made up of typical days	{}: год из типовых дней
+{}: changes not applied yet	{}: изменения ещё не применены
 {}: click to show its floor plan	{}: щёлкните, чтобы показать план
 {}: copied to {}	{}: скопировано в {}
 {}: crimp together with the wire to {}	{}: обжать вместе с проводом к {}
 {}: drag to move it, R turns it, a double-click opens it	{}: перетащите, чтобы переместить, R поворачивает, двойной щелчок открывает
 {}: drag to move it, a double-click shows the floor	{}: перетащите, чтобы переместить, двойной щелчок показывает пол
 {}: drag to move, R: turn by 90°	{}: перетащить для перемещения, R: повернуть на 90°
+{}: holding tabs	{}: удерживающие перемычки
+{}: made with a tool of another size: {}	{}: изготовлено инструментом другого размера: {}
+{}: no program: {}	{}: нет программы: {}
 {}: nothing to change	{}: нечего изменять
 {}: pin {}	{}: контакт {}
 {}: strip {} mm, {}	{}: зачистить {} мм, {}
@@ -4225,6 +4289,7 @@ x {}, z {}	x {}, z {}
 {}: {} changes in the open project (not saved yet)	{}: изменений в открытом проекте: {} (ещё не сохранены)
 {}: {} changes saved	{}: сохранено изменений: {}
 {}: {} east, {} north, {}° from north	{}: {} на восток, {} на север, {}° от севера
+{}: {} holding tabs are left in the cutouts, to be removed by hand	{}: в вырезах остаются удерживающие перемычки ({}), их нужно удалить вручную
 {}: {} holes, {} cutouts	{}: отверстий – {}, вырезов – {}
 {}: {} is on	{}: включено {}
 {}: {} of {}, Enter for the next one	{}: {} из {}, Enter — следующий

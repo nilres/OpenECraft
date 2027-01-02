@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Рух із назвою {} вже існує
 A routing path needs {} points at least	Траса прокладання потребує щонайменше {} точок
 A scenario named {} already exists	Сценарій із назвою {} вже існує
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Друга програма до кожної, яка залишає утримувальні перемички: вона зрізає лише ці перемички, коли деталі виламано
 A section cannot be moved into itself	Розділ не можна перемістити в самого себе
 Above	Зверху
 Above {} V: no SELV or PELV	Понад {} В: не БННН і не ЗННН
@@ -160,6 +161,7 @@ Core	Жила
 Cores	Жили
 Corner	Кут
 Corner radius	Радіус кута
+Correction of the time estimate	Корекція оцінки часу
 Cost of running closer than the segregation distance	Вартість проходження ближче за відстань розділення
 Count	Кількість
 Counterpart	Відповідна частина
@@ -173,6 +175,7 @@ Currency	Валюта
 Current	Струм
 Current (A)	Струм (A)
 Custom	Власний
+Cut threads on the machine	Нарізати різьбу на верстаті
 Cutout	Виріз
 Cutouts	Вирізи
 DCavg (%)	DCavg (%)
@@ -333,6 +336,7 @@ Highest short-circuit current	Найбільший струм короткого
 History	Журнал
 Hose no.	№ шланга
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Наскільки бліде воно малюється, у відсотках до паперу (0: у власних кольорах)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Як називаються програми, без розширення, з підстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} і {number}; {number:4} — чотири цифри; порожньо: {enclosure}_{sheet}
 IT system	Система IT
 Identifier	Ідентифікатор
 Identifying letter	Літерний код
@@ -384,6 +388,9 @@ Label	Мітка
 Labeling scheme	Схема маркування
 Language	Мова
 Languages	Мови
+Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
+Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
+Largest difference of the next tool from the hole, mm	Найбільша різниця між найближчим інструментом та отвором, мм
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
 Largest illuminance	Найбільша освітленість
 Last change	Остання зміна
@@ -399,6 +406,9 @@ Legal notice	Вихідні дані
 Legal notice of the operator, disclaimer and privacy notice	Вихідні дані оператора, відмова від відповідальності та повідомлення про конфіденційність
 Length	Довжина
 Length counted for what runs along it, in mm (0: as drawn)	Довжина в мм, що враховується для всього, що нею прокладено (0: як накреслено)
+Length from which an edge of a cutout gets one holding tab, mm	Довжина, починаючи з якої кромка вирізу отримує одну утримувальну перемичку, мм
+Length from which an edge of a cutout gets three holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує три утримувальні перемички, мм
+Length from which an edge of a cutout gets two holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує дві утримувальні перемички, мм
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
@@ -433,6 +443,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Світловий потік
 MTTFd (years)	MTTFd (роки)
 Machine	Машина
+Machine of the copper bars	Верстат для мідних шин
+Machine of the sheet metal faces	Верстат для граней з листового металу
 Macro	Макрос
 Macro name	Назва макросу
 Macro of the library (default: its only macro)	Макрос бібліотеки (за замовчуванням: її єдиний макрос)
@@ -459,6 +471,7 @@ Messages	Повідомлення
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
 Metre	Метр
 Millimetre	Міліметр
+Milling feed, mm/min	Подача фрезерування, мм/хв
 Minimum digits of the counter (leading zeros)	Мінімальна кількість цифр лічильника (нулі на початку)
 Missing parameter: {}	Відсутній параметр: {}
 Missing value for --{}	Відсутнє значення для --{}
@@ -506,6 +519,7 @@ No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
+No enclosure in the panel layout yet.	У компонуванні шафи ще немає корпусу.
 No enclosure named {}	Немає корпусу з назвою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
@@ -554,6 +568,7 @@ No terminal strip {}	Немає клемної колодки {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block named {}	Немає основного напису з назвою {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
+No update scheme {}	Немає схеми оновлення {}
 No user defined property {}	Немає користувацької властивості {}
 No wire with id {}	Немає проводу з ідентифікатором {}
 No workspace named {}	Немає робочого простору з назвою {}
@@ -589,6 +604,7 @@ Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
+Only the boxes this update scheme takes	Лише рамки, які бере ця схема оновлення
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Only {} connected	Підключено лише {}
 Open	Відкрито
@@ -598,6 +614,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
 Opening	Проріз
 Operating pressure	Робочий тиск
+Operations	Операції
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
@@ -609,6 +626,7 @@ Outline	Контур
 Output	Вихід
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
+Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
 Overview	Огляд
 Own item of the visual inspection	Власний пункт огляду
 PCT loop	Контур КВПіА
@@ -741,6 +759,7 @@ RCD trip time at 5 × IΔn (ms)	Час спрацювання ПЗВ при 5 ×
 Rack	Монтажний каркас
 Rail	Рейка
 Range	Діапазон
+Rapid traverse, mm/min	Прискорене переміщення, мм/хв
 Rated current	Номінальний струм
 Rated diversity factor	Номінальний коефіцієнт одночасності
 Rated power	Номінальна потужність
@@ -851,6 +870,7 @@ Sheets	Аркуші
 Shield	Екран
 Short-circuit current	Струм короткого замикання
 Short-circuit voltage	Напруга короткого замикання
+Shortest path between the hits of a tool	Найкоротший шлях між ударами інструмента
 Show history	Показати журнал
 Show the logos of the catalogs	Показувати логотипи каталогів
 Show the page that was open last in the reopened project	Показувати в знову відкритому проєкті сторінку, відкриту останньою
@@ -977,10 +997,13 @@ The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 There is no room for the items side by side	Немає місця, щоб розмістити елементи поруч
 Thermal	Тепловий режим
+Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
+Time per drilling, punching or bending operation, s	Час на одну операцію свердління, пробивання чи згинання, с
+Time per tool change, s	Час на зміну інструмента, с
 Title block	Основний напис
 Title blocks	Основні написи
 To	До
@@ -1033,6 +1056,7 @@ Unknown symbol: {}	Невідомий символ: {}
 Unknown view: {}	Невідоме подання: {}
 Unplaced	Не розміщено
 Update	Оновити
+Update schemes of macros	Схеми оновлення макросів
 Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
@@ -1063,6 +1087,7 @@ White	Білий
 Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Ширина утримувальних перемичок, які тримають деталь фрезерованого вирізу в листі, мм; 0: немає
 Window	Вікно
 Wire	Провід
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код кольору проводу {} використано {} разів (проводи, потенціали, типовий)

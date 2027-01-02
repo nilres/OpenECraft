@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	새 페이지 유형�
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	번호 체계에는 각각 고유한 키와 1 이상의 간격을 가진 세그먼트가 필요합니다
 A page type key is lower case letters, digits and _: {}	페이지 유형 키는 소문자, 숫자, _로 구성됩니다: {}
 A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	옵션의 암호는 공백으로 시작하거나 끝날 수 없으며, 끝에 쉼표가 있거나 쉼표가 두 번 연속될 수 없습니다
 A pipe run keeps its corners: remove it and add it anew	배관 경로의 모서리는 변경할 수 없습니다: 제거한 후 다시 추가하십시오
 A report definition named {} exists already	{}라는 이름의 보고서 정의가 이미 있습니다
 A round cutout, a hexagon and an octagon have one size: give a diameter	원형 컷아웃, 6각형, 8각형은 크기가 하나입니다: 직경을 지정하십시오
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	배선 경로 규칙에는 통과하거나 피할 케이블 덕트, 배선 경로 또는 도어 통과부가 필요합니다
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	고정 탭을 남기는 각 프로그램의 두 번째 프로그램: 조각을 제거한 후 이 탭만 절단합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A standard cannot hold {} yet: only {}	표준에는 아직 {}을(를) 넣을 수 없습니다: {}만 가능
@@ -59,6 +59,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	프로젝트의 라벨링 스키마를 추가, 변경 또는 제거하거나 마킹 내보내기에 사용할 스키마를 선택합니다
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	프로젝트의 기계를 추가 또는 변경하거나(ID가 같은 기본 제공 기계는 대체됨) 제거합니다
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	기본 제공 유형을 기반으로 프로젝트의 페이지 유형을 추가하거나 변경합니다. 기본 제공 유형의 키를 가진 유형이 그 자리를 대신합니다
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	라이브러리 항목인 매크로 업데이트 스키마를 추가하거나 변경합니다. 업데이트가 선택하는 매크로 박스의 매크로와 페이지를 지정합니다. 지정하지 않은 것은 그대로 유지됩니다. 이름에서 *는 임의의 문자, ?는 한 문자를 나타냅니다
 Adds the devices of a template to a segment	템플릿의 장치를 세그먼트에 추가합니다
 Adds the outline of a machine, building or area to the plant layout	플랜트 레이아웃에 기계, 건물 또는 구역의 외곽선을 추가합니다
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
@@ -132,6 +133,7 @@ Bus system {} exists already	버스 시스템 {}이(가) 이미 있습니다
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
 CNC machine with its tools (JSON)	CNC 기계와 공구 (JSON)
 CNC operations	CNC 작업
+CNC programs (ZIP)	CNC 프로그램(ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	드릴링, 밀링 및 펀칭기용 CNC 프로그램, 동바 굽힘, 외함 컨피규레이터, 생산 인계 및 생산 피드백
 Cable tag (default: the next free -W)	케이블 기호(기본값: 다음 빈 -W)
 Cable tag, e.g. -W1	케이블 태그(예: -W1)
@@ -233,7 +235,6 @@ Corner points on the mounting plate in mm	장착 플레이트 위의 꺾임점(m
 Corner radius of a rectangular cutout in mm	사각형 컷아웃의 모서리 반경(mm)
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	임의의 점에서 본 자유 컷아웃의 모서리(mm), x는 오른쪽, y는 아래쪽, 예: 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	윤곽의 꼭짓점(mm), 최소 3개. 예: 0,0 100,0 100,80
-Correction of the time estimate	시간 추정 보정
 Cost of free air against ducts and routing paths	덕트 및 배선 경로 대비 자유 공간의 비용
 Counting step (default 1)	카운트 간격(기본값 1)
 Covers fitted; false takes them off	커버 장착됨. false이면 분리합니다
@@ -273,7 +274,6 @@ Cut lengths of cables rounded up to this step in mm	이 단위(mm)로 올림한 
 Cut lengths of tubes rounded up to this step in mm	이 단위(mm)로 올림한 튜브 절단 길이
 Cut lengths of wires rounded up to this step in mm	이 단위(mm)로 올림한 전선 절단 길이
 Cut lengths rounded up to this step in metres	이 단위(m)로 올림한 절단 길이
-Cut threads on the machine	기계에서 나사 가공
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	외함의 면에 개구부를 만듭니다: 사각형, 원형, 슬롯, 6각형 또는 8각형
 Cutting allowance per tube end in mm	튜브 끝당 절단 여유(mm)
 Cycle time in ms (default: 10)	사이클 타임(ms, 기본값: 10)
@@ -557,7 +557,6 @@ How far below the middle of the line the shield is drawn, in mm	차폐를 선의
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	확장자를 제외한 프로그램 이름. 자리 표시자: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 및 {number}. {number:4}은(는) 네 자리. 비우면: {enclosure}_{sheet}
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -656,9 +655,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	가로(true) 또는 세로(false)
 Language of the project texts and reports (a project language, default the source language)	프로젝트 텍스트 및 보고서의 언어(프로젝트 언어, 기본값은 원본 언어)
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
-Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
-Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
-Largest difference of the next tool from the hole, mm	다음 공구와 구멍 간 최대 차이(mm)
 Latitude in degrees, north positive; give it with the longitude	위도(도), 북쪽이 양수. 경도와 함께 지정하세요
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	파일 없는 한 해의 위도(도), 북쪽이 양수; 없으면: 부지의 값 (경도와 함께)
 Layer name	레이어 이름
@@ -683,9 +679,6 @@ Left side bayed (no side panel)	왼쪽 측면 결합(측면 패널 없음)
 Length added at each cable end in metres	각 케이블 끝에 추가되는 길이(m)
 Length added to each cable end in mm	각 케이블 끝에 더해지는 길이(mm)
 Length from the node to the device in metres	노드에서 장치까지의 길이(m)
-Length from which an edge of a cutout gets one holding tab, mm	컷아웃 가장자리에 고정 탭 1개를 두는 길이(mm)
-Length from which an edge of a cutout gets three holding tabs, mm	컷아웃 가장자리에 고정 탭 3개를 두는 길이(mm)
-Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장자리에 고정 탭 2개를 두는 길이(mm)
 Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
 Length in mm (action length)	길이(mm)(작업 length)
@@ -770,6 +763,7 @@ Lists the terminations chosen for wire ends and the kinds there are	전선 끝�
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	페이지의 심볼, 전선 및 케이블 정의 선의 텍스트를 텍스트 모드에 표시되는 대로 빈 텍스트도 포함하여 나열합니다: 필드 이름, 텍스트, mm 단위 영역 및 설정
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	표제란(기본 제공 및 프로젝트 자체)을 요소, 프로젝트 기본값, 자리 표시자와 함께 나열합니다
 Lists the translation dictionary of the project texts (source line and translations)	프로젝트 텍스트의 번역 사전(원본 줄 및 번역)을 나열합니다
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	매크로 업데이트 스키마를 나열합니다. update_macro와 update_macro_boxes가 스키마로 선택하는 매크로 박스, 이름에 맞는 박스의 수, 프로젝트에 없는 이름, 스키마가 온 표준(general: 프로젝트 자체의 것)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	조명 계산에서 방이 가질 수 있는 용도를 각각이 요구하는 조도(lx), 균제도, 눈부심 등급(UGR) 한계와 함께 나열합니다
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	보기를 나열합니다 (기본 제공, 플러그인 및 프로젝트의 탐색기와 객체 목록): run_view의 이름, 제목 및 입력
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	시뮬레이션에서 회로가 움직이는 대상을 나열합니다: 프로젝트의 모션과 유체 회로도의 실린더용으로 만들어진 모션, 이를 움직이는 장치 및 위치 스위치
@@ -804,8 +798,6 @@ Machine id (default: the machine of the sheets)	기계 ID(기본값: 판의 기�
 Machine id (snake_case)	기계 ID(snake_case)
 Machine id {} is not snake_case	기계 ID {}이(가) snake_case가 아닙니다
 Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두면 판금 기계)
-Machine of the copper bars	동바의 기계
-Machine of the sheet metal faces	판금 면의 기계
 Machine {} is in use	기계 {}이(가) 사용 중입니다
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	라이브러리의 매크로(기본값: 유일한 매크로) 또는 프로젝트의 매크로. 프로젝트의 표준에 이 이름의 매크로가 있으면 그것이 우선합니다
 Macro that generates its schematic	회로도를 생성하는 매크로
@@ -827,7 +819,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	건물 평면도에서 태양광 어레이의 중심 (지상형: 설비 안), z (mm)
 Middle of the cutout from the left edge of the face in mm	면의 왼쪽 가장자리에서 컷아웃 중심까지(mm)
 Middle of the cutout from the top edge of the face in mm	면의 위쪽 가장자리에서 컷아웃 중심까지(mm)
-Milling feed, mm/min	밀링 이송(mm/min)
 Mirror the symbol	심볼 대칭
 Modification time of the linked file, seconds since 1970	연결된 파일의 수정 시간, 1970년부터의 초
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	주광을 표시하는 시점의 월, 1~12. 일과 함께 지정하세요
@@ -910,6 +901,8 @@ Name, e.g. light blue	이름, 예: 하늘색
 Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	이름: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	매크로 이름, 예: [\"Drive*\"] (비어 있음: 모든 매크로)
+Names of the pages, with their structure or without (empty: every page)	페이지 이름, 구조 포함 또는 제외 (비어 있음: 모든 페이지)
 Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON). 없으면 프로젝트에 있는 그 이름의 매크로
 Navigators and lists of objects as definitions	정의로 된 탐색기와 객체 목록
@@ -1017,6 +1010,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	문자마다 하나가 아니라 서로 다른 식별 문자의 장치에 하나의 카운터 (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	연결의 한쪽 끝, 예: -K1:13
 One end, e.g. -K1:A1	한쪽 끝(예: -K1:A1)
+One name per line; * stands for any characters, ? for one. Empty: all	한 줄에 이름 하나. *는 임의의 문자, ?는 한 문자를 나타냅니다. 비어 있음: 모두
 One row per printed label instead of a count	개수 대신 인쇄된 라벨당 한 행
 Only a cable duct can be closed or preferred	케이블 덕트만 닫거나 우선으로 지정할 수 있습니다
 Only a cutout has a shape, a diameter, a turn and a corner radius	컷아웃에만 모양, 직경, 회전, 모서리 반경이 있습니다
@@ -1029,6 +1023,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
+Only macros that state another version than the box	박스와 다른 버전을 가진 매크로만
+Only macros with another version	다른 버전의 매크로만
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	연결 지점 쌍은 계측기, 일반 기능, 전위를 이어받는 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
@@ -1061,7 +1057,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	이
 Opaque background in the paper colour	용지 색상의 불투명 배경
 Openings: auto (punch of the size, else contour) or contour	개구부: auto(크기에 맞는 펀치, 없으면 윤곽) 또는 contour
 Operating pressure in bar (0 = hose ratings are not checked)	작동 압력(bar, 0 = 호스 정격을 검사하지 않음)
-Operations	작업
 Option name	옵션 이름
 Option name, e.g. STARTER	옵션 이름(예: STARTER)
 Option {} needs the form name=value	옵션 {}에는 name=value 형식이 필요합니다
@@ -1078,7 +1073,6 @@ Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	직선 구간의 외부 길이(mm, 예: 200, 150, 300)
 Outlines on a page whose objects take their structure identifiers and property values	페이지의 윤곽으로, 안의 개체가 구조 식별자와 속성 값을 받습니다
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	연간 방의 블라인드는 설정대로 유지됩니다. 없으면: 작업면에 햇빛이 드는 시간에 내려가고 그 외에는 올라갑니다
-Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
 PCT loop {} already exists	PCT 루프 {}이(가) 이미 있습니다
 PLC hardware: stations, cards, bus systems and port connections	PLC 하드웨어: 스테이션, 카드, 버스 시스템 및 포트 연결
 PLC program of the simulation	시뮬레이션의 PLC 프로그램
@@ -1228,7 +1222,6 @@ R/X ratio of the supply impedance	전원 임피던스의 R/X 비
 Rack number	랙 번호
 Rail id (action rail)	레일 ID(작업 rail)
 Rail id; the nearest rail on the face of the device by default	레일 ID, 기본값은 기기의 면에서 가장 가까운 레일
-Rapid traverse, mm/min	급속 이송(mm/min)
 Rated current of the supply in A (0: not limited)	전원 공급의 정격 전류(A, 0: 제한 없음)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	전원을 공급하는 변압기의 정격 용량(kVA, 0: 없음, 단락 전류가 지정됨)
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
@@ -1397,7 +1390,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	단락 전류, 차단 용량, 차단 시간, 케이블의 단락 내량 및 보호 장치의 선택 차단
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	변압기 상위 계통의 단락 용량(MVA, 0: 무한대)
 Short-circuit voltage of the transformer in %	변압기의 단락 전압(%)
-Shortest path between the hits of a tool	공구 타격 간 최단 경로
 Shortest rail, duct or busbar	가장 짧은 레일, 덕트 또는 부스바
 Shortest straight length next to a bend	굽힘 옆의 최소 직선 길이
 Show as \"Name: value\"	\"이름: 값\"으로 표시
@@ -1660,14 +1652,11 @@ The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는
 The wrap width must not be negative	줄 바꿈 너비는 음수일 수 없습니다
 There is another machine {} already: replace it, or give the new one another id	다른 기계 {}이(가) 이미 있습니다. 바꾸거나 새 기계에 다른 ID를 지정하십시오
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	장착 플레이트의 열 시뮬레이션: 공기 온도, 핫스팟, 열원 및 각 장치의 온도
-Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	외벽의 두께(mm), 0~2000 (기본값 300): 창문의 개구부도 그만큼 깊습니다
 This format needs an output file (path)	이 형식에는 출력 파일(path)이 필요합니다
 Tilt of the modules on a flat roof or of freestanding tables in degrees	평지붕 모듈 또는 지상형 가대의 기울기 (도)
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	그 시점 그 장소 시계의 시각, 자정부터의 시간 (13.5는 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	그 장소 시계의 시각, 자정부터의 시간 (13.5는 13:30)
-Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
-Time per tool change, s	공구 교환당 시간(s)
 Title block (list_title_blocks); empty = the project default	표제란(list_title_blocks). 비어 있음 = 프로젝트 기본값
 Title block of the pages with this frame that do not choose one; empty: the project default	이 프레임을 쓰고 표제란을 선택하지 않은 페이지의 표제란. 비어 있음 = 프로젝트 기본값
 Title block of the project (list_title_blocks)	프로젝트의 표제란(list_title_blocks)
@@ -1803,7 +1792,6 @@ Which line the position is on: top (first), middle or bottom (last)	위치가 �
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
 Width in mm	너비(mm)
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	밀링한 컷아웃의 조각을 판에 고정하는 탭의 너비(mm), 0: 없음
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)
 Width of the route in mm, 500 to 2000 (default 1000)	경로 너비(mm), 500~2000 (기본값 1000)
@@ -1931,6 +1919,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} must be at least {}	{}은(는) {} 이상이어야 합니다
 {} must be between {} and {}	{}은(는) {}에서 {} 사이여야 합니다
 {} names several reference drawings; give its id	{}은(는) 여러 참조 도면을 가리킵니다. ID를 지정하세요
+{} needs a list of names	{}에는 이름 목록이 필요합니다
 {} of job {} changed since the hand-off	작업 {1}의 {0}이(가) 인계 이후 변경되었습니다
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
 {} takes one of {}, not {}	{}은(는) {} 중 하나를 받습니다. {}이(가) 아닙니다

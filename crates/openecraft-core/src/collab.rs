@@ -1262,6 +1262,7 @@ fn with_data(out: &mut Project, src: &Project) {
         scheme_bundles,
         collected_files,
         component_classes,
+        macro_update_schemes,
         bill_numbers,
         record_kinds,
         records,
@@ -1340,6 +1341,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.scheme_bundles = scheme_bundles.clone();
     out.collected_files = collected_files.clone();
     out.component_classes = component_classes.clone();
+    out.macro_update_schemes = macro_update_schemes.clone();
     out.bill_numbers = bill_numbers.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
@@ -1421,6 +1423,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         scheme_bundles,
         collected_files,
         component_classes,
+        macro_update_schemes,
         bill_numbers,
         record_kinds,
         records,
@@ -1502,6 +1505,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *scheme_bundles == b.scheme_bundles
         && *collected_files == b.collected_files
         && *component_classes == b.component_classes
+        && *macro_update_schemes == b.macro_update_schemes
         && *bill_numbers == b.bill_numbers
         && *record_kinds == b.record_kinds
         && *records == b.records
