@@ -33,7 +33,7 @@ A column of a view has only a header, a format and a width	视图的列只有标
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	设备或电缆的标识符带有问号：它在粘贴时被留待稍后编号。解决方法：为带问号的标识符运行设备编号或电缆编号，或手动指定标识符。
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	设备或电缆的标识符带有问号，或者设备没有标识符：它在放置或粘贴时被留待稍后编号，而没有标识符的设备不会列入任何报表。解决方法：为其运行设备编号或电缆编号，或手动指定标识符。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
@@ -49,6 +49,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
+A new row needs a value in the column {}	新行在列 {} 中需要一个值
 A number for every level	每层一个编号
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
@@ -142,6 +143,7 @@ An option cannot hide all pages	选项不能隐藏所有页
 An outline has 3 to {} corners, not {}	轮廓有 3 到 {} 个角，而不是 {} 个
 Analog input module	模拟量输入模块
 Analog output module	模拟量输出模块
+Analysed: its symbols and wires give devices, connections and reports	参与分析：其符号和导线生成设备、连接和报表
 Analysis	分析
 Another program changed library items of the master library during the send: the contents before that are in {}	发送期间另一个程序更改了主库的条目：更改前的内容在 {}
 Another section here has this number	此处另一个分节已使用此编号
@@ -399,6 +401,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	连�
 Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
 Connector pin-outs: mating faces and pin tables (SVG)	连接器引脚分配：插合面和引脚表 (SVG)
+Connects automatically: the connections are made from the drawing	自动连接：连接根据图纸生成
 Contact material	触点材料
 Contactor (single-line)	接触器（单线）
 Contactor at least (AC-3)	接触器最小规格 (AC-3)
@@ -610,6 +613,7 @@ Downward shift of the connection point designations	连接点标识向下偏移
 Downwards	向下
 Drag chain	拖链
 Drawing number	图号
+Drawing only: takes no functions	仅绘图：不接受功能
 Drawn	绘制
 Drill	钻头
 Drilling	钻孔
@@ -1166,6 +1170,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	宏 {}：更新方案只选取它的部分边框，而项目对每个名称只保留一个宏。请更新它的所有边框
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
+Made from a report	由报表生成
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -1411,6 +1416,7 @@ Not a valid property library: {}	不是有效的属性库：{}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	不是导线颜色代码：{}（1 到 6 个字母，例如 LBU）
 Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
+Not analysed: its symbols and wires give no connections	不参与分析：其符号和导线不生成连接
 Not connected	未连接
 Not found	未找到
 Not grouped	不分组
@@ -1595,7 +1601,10 @@ Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
 Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page types	页类型
+Page {} already exists	页面 {} 已存在
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} has no single-line symbols	页 {} 没有单线符号
+Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is locked	页 {} 已锁定
 Page {} is no schematic, overview or graphics page: it takes no objects	页 {} 不是原理图页、概览页或图形页：不能放置对象
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
@@ -2851,6 +2860,7 @@ auto: {} (cable {})	自动：{}（电缆 {}）
 auto: {} (connection class {})	自动：{}（连接类别 {}）
 auto: {} (potential {})	自动：{}（电位 {}）
 auto: {} (project default)	自动：{}（项目默认值）
+automatic	自动
 back-up {}	后备 {}
 bayed (open)	并柜（开放）
 below	下方
@@ -2894,6 +2904,7 @@ in {}	在 {} 中
 in-line	直通
 incl.	含
 instead of {}	而不是 {}
+interactive	交互
 intolerable	不可忍受
 ip (kA)	ip (kA)
 is	等于
@@ -2987,6 +2998,7 @@ yellow	黄色
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果
+{} and {} have no different values of {}	{} 和 {} 的 {} 没有不同的值
 {} and {} join more than one connection	{} 和 {} 连接了多个连接
 {} cannot be changed	{} 无法更改
 {} cannot be removed	{} 无法删除
@@ -3019,11 +3031,13 @@ yellow	黄色
 {} has neither a light distribution nor a luminous flux	{} 既没有配光也没有光通量
 {} has no MTTFd, B10d, PL or PFHd	{} 没有 MTTFd、B10d、PL 或 PFHd
 {} has no copper bars	{} 没有铜排
+{} has no device tag	{} 没有设备标识符
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
 {} has no number at its end to count on	{} 末尾没有可继续计数的编号
 {} has no number to count up	{} 中没有可递增的编号
+{} has no symbol for a function text	{} 没有用于功能文本的符号
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目
@@ -3160,6 +3174,7 @@ yellow	黄色
 {}: a cable has 1 to {} cores	{}：电缆有 1 到 {} 根芯线
 {}: a layer name has at most {} characters	{}：图层名称最多 {} 个字符
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}：图层名称只能包含字母 A 到 Z、数字和字符 _ - $ .
+{}: a new row cannot make a page of the type {}	{}：新行无法创建类型为 {} 的页面
 {}: a shield is drawn, but the cable is set to have none	{}: 已绘制屏蔽, 但电缆设置为无屏蔽
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}：带层的端子号由 set_terminal、端子表或编辑器的属性设置
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² 的导线比连接点可接的粗（最多 {} mm²）

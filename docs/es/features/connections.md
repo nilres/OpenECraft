@@ -191,6 +191,17 @@ signo de interrogación en su identificador (`-W?`). Cada cable conserva sus let
 *Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
 el suyo y se nombran.
 
+**Elegir artículos de cable…** en *Conexiones › Cables* da a los cables generados (o a todos) un
+artículo: el primero de la lista de preselección con conductores suficientes para las conexiones y los
+conductores de reserva. Un conductor de protección necesita un conductor verde-amarillo, y ningún otro
+se pone en él. Un artículo nunca es más fino que el cable previsto ni para una tensión menor que la de
+sus potenciales; de varias tensiones se toma la más baja que basta. Lo que no se puede comparar por
+falta de datos aparece como *No verificado*. La lista, los conductores de reserva y la tensión de cada
+entrada pertenecen al proyecto; sin lista, todo cable es candidato. *Elegir el artículo solo a mano*
+en el navegador de cables excluye un cable de la selección. *Generar cables…* puede numerar los
+cables y elegir sus artículos en el mismo paso. Los cables de páginas liberadas conservan su artículo y se
+nombran.
+
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
@@ -219,6 +230,12 @@ qué regletas y qué lado de los bornes. Los nuevos bornes no están todavía en
 y el diagrama de cables los muestran, y un borne colocado más tarde conserva su conductor. Un conductor de pantalla
 libre queda libre y se indica, porque no hay borne de pantalla. Al borrar uno de los bornes, su conductor queda
 libre.
+
+**Empalmes y conectores de hilo** (símbolos *Empalme*, *Empalme, cuatro conexiones* y *Conector de hilo* entre los bornes) son aparatos con identificador y
+artículos. Cada hilo termina en ellos y es una conexión propia, mientras que el potencial pasa, a diferencia de una pieza en T, que solo dice cómo está
+cableada una red. *Conexiones continuas* en las propiedades de un empalme (`function.continuous_points`, p. ej. `1:2`, o `1:2 3:4` con cuatro conexiones)
+nombra los puntos de conexión entre los que un conductor pasa sin cortarse, como en una derivación apretada sobre un hilo: es una sola conexión con un número
+y una longitud, las listas nombran el empalme entre los que atraviesa (`feedthroughs`), y la derivación sigue terminando en el empalme.
 
 *Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
 conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
@@ -613,3 +630,12 @@ formato y vuelve a ajustar las designaciones a sus lugares. Un número ya asigna
 vuelve a asignar, salvo que se elija *Rellenar los huecos de dispositivos borrados*;
 cada designación asignada automáticamente queda marcada en el historial. Comandos:
 `device_tags`, `next_device_tag`.
+
+*Al colocar un símbolo* elige entre un número, un identificador para numerar después (`-K1?`, no se gasta
+ningún número) y ningún identificador. Sin identificador, un dispositivo y sus contactos quedan sin nombre;
+bornes, empalmes, conectores, tarjetas PLC, cajas de dispositivo y artículos colocados reciben siempre uno, igual que
+un símbolo cuyo identificador se ha escrito. *Numeración de dispositivos…* con *También los dispositivos
+sin identificador* numera las funciones principales sin identificador de las páginas de esquema; los
+contactos sin identificador siguen sin él, pues no se conoce su dispositivo. Hasta entonces, la
+comprobación `open_tags` nombra estos dispositivos. Comandos: `device_tags` con `insertion`,
+`renumber_devices` con `untagged`.

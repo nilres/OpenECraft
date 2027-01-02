@@ -25,7 +25,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
         let Some(def)=prj.symbol(&s.sym) else {continue;};
         if s.unwired(&def) {continue;}
         let mut nodes=Vec::new();
-        let view=device_boxes::is_view_point(prj,page,s);
+        let view=device_boxes::is_view_point(prj,page,s);let passages=s.passages(&def);
         for (i,pin) in def.pins.iter().enumerate() {
             let q=def.pin_world(i,s.pos,s.rot,s.mirror);
             let mask=def.pin_connection_directions(i,s.rot,s.mirror);
@@ -41,7 +41,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
             }
             contacts.push((q,mask,s.id,n));nodes.push(n);
             scan.connection_points.push((s.id,i,n));
-            if def.func!=Func::Junction && !pin.internal && !super::passed(s,i) {
+            if def.func!=Func::Junction && !pin.internal && !super::passed(&passages,i) {
                 match device_pin_key(&def,s,i) {
                     Some(key) if view=>scan.shown.push(ShownPin {key,sym:si,id:s.id,pin:i,node:n,wired:attached}),
                     key=>{scan.device_pins.extend(key.map(|key|(key,n)));pins.push((si,s.id,i,n,def.is_fluid(),!attached));}

@@ -1,6 +1,6 @@
 //! The page tree by structure: the pages grouped level by level by the aspects and
 //! page aspects the project chooses (`Structures::page_tree`, e.g. `=` → `+` → `&`),
-//! or by their whole designation when it chooses none. The navigator, the project
+//! or by their whole designation when it chooses none; the page type can be a level too. The navigator, the project
 //! server's web page, the PDF bookmarks and the sorting of the pages follow it.
 //!
 //! The groups come in the order their first page occurs: the tree never changes the
@@ -17,23 +17,26 @@ use std::cmp::Ordering;
 pub enum Level {
     Aspect(Aspect),
     Page(&'static PageAspectKind),
+    /// The page type: no part of the designation, so the pages are not sorted by it.
+    Type,
 }
 
 impl Level {
-    /// All levels in the order of a page designation.
+    /// The levels of a page designation in its order (without [`Level::Type`]).
     pub fn all() -> Vec<Level> {
         Aspect::ALL.into_iter().map(Level::Aspect).chain(PAGE_ASPECTS.iter().map(Level::Page)).collect()
     }
 
-    /// Accepts the key or the sign (`function`, `=`, `document`, `&`).
+    /// Accepts the key or the sign (`function`, `=`, `document`, `&`, `page_type`).
     pub fn from_key(s: &str) -> Option<Level> {
-        Aspect::from_key(s).map(Level::Aspect).or_else(|| page_aspect(s).map(Level::Page))
+        Aspect::from_key(s).map(Level::Aspect).or_else(|| page_aspect(s).map(Level::Page)).or_else(|| (s == "page_type").then_some(Level::Type))
     }
 
     pub fn key(self) -> &'static str {
         match self {
             Level::Aspect(a) => a.key(),
             Level::Page(k) => k.key,
+            Level::Type => "page_type",
         }
     }
 
@@ -51,6 +54,7 @@ impl Level {
             Level::Aspect(Aspect::Other) => tr_const!("Other aspect"),
             Level::Aspect(Aspect::Product) => tr_const!("Product"),
             Level::Page(k) => k.title_key(),
+            Level::Type => tr_const!("Page type"),
         }
     }
 
@@ -58,19 +62,25 @@ impl Level {
         match self {
             Level::Aspect(a) => a.prefix(),
             Level::Page(k) => k.prefix,
+            Level::Type => "",
         }
     }
 
-    /// The identifier or code of a page at this level (empty without).
-    pub fn of(self, page: &Page) -> String {
+    /// The identifier, code or page type key of a page at this level (empty without).
+    pub fn of(self, prj: &Project, page: &Page) -> String {
         match self {
             Level::Aspect(a) => Dt::of_page(page).get(a).to_string(),
             Level::Page(k) => k.of(page).to_string(),
+            Level::Type => prj.page_type_key(page).to_string(),
         }
     }
 
+    /// The id as a designation writes it; a page type in brackets, which no identifier holds.
     pub fn format(self, id: &str) -> String {
-        format!("{}{id}", self.prefix())
+        match self {
+            Level::Type => format!("[{id}]"),
+            _ => format!("{}{id}", self.prefix()),
+        }
     }
 
     /// Description of an identifier or code in the structure management.
@@ -78,15 +88,23 @@ impl Level {
         match self {
             Level::Aspect(a) => s.entry(a, id).map(|e| e.description.clone()).unwrap_or_default(),
             Level::Page(k) => s.code_description(k.key, id).to_string(),
+            Level::Type => String::new(),
         }
     }
 
     /// Where a page stands at this level, computed once per page ([`cmp_keys`]).
     fn place_of(self, s: &Structures, order: &IdentifierOrder, page: &Page) -> Key {
-        let id = self.of(page);
         match self {
-            Level::Aspect(a) => Key::Aspect(!id.is_empty(), order.rank(a, &id)),
-            Level::Page(k) => Key::Code(!id.is_empty(), s.code_rank(k.key, &id), id),
+            Level::Aspect(a) => {
+                let id = Dt::of_page(page).get(a).to_string();
+                Key::Aspect(!id.is_empty(), order.rank(a, &id))
+            }
+            Level::Page(k) => {
+                let id = k.of(page).to_string();
+                Key::Code(!id.is_empty(), s.code_rank(k.key, &id), id)
+            }
+            // All alike: a page type gives a page no place.
+            Level::Type => Key::Code(false, 0, String::new()),
         }
     }
 }
@@ -118,6 +136,14 @@ pub fn levels(s: &Structures) -> Vec<Level> {
         }
     }
     out
+}
+
+/// The name of `page` below the groups of a tree by `levels`: the page number where the groups say its whole
+/// designation, else its full name.
+pub fn name_in(prj: &Project, levels: &[Level], page: &Page) -> String {
+    // Whatever the order of the levels; without levels a group is a whole designation.
+    let whole = levels.is_empty() || Level::all().into_iter().all(|l| levels.contains(&l) || l.of(prj, page).is_empty());
+    if whole { page.name.clone() } else { prj.page_full_name(page) }
 }
 
 /// A group of the page tree.
@@ -164,7 +190,7 @@ fn build(prj: &Project, pages: &[usize], levels: &[Level], above: &str) -> (Vec<
     let mut groups: Vec<Group> = Vec::new();
     let mut without = Vec::new();
     for &i in pages {
-        let id = level.of(&prj.pages[i]);
+        let id = level.of(prj, &prj.pages[i]);
         if id.is_empty() {
             without.push(i);
             continue;
@@ -191,16 +217,17 @@ fn first(g: &Group) -> usize {
 }
 
 /// `=A1  Pump station`, `&EFS  Circuit diagrams`, `=A1+CAB1&EFS  Pump station, …`
-/// (descriptions from the structure management); empty for the pages without
-/// designation.
+/// (descriptions from the structure management), the name of a page type; empty for the
+/// pages without designation.
 pub fn title(prj: &Project, g: &Group) -> String {
     let s = &prj.structures;
     let (text, desc) = match g.level {
+        Some(Level::Type) => return prj.page_type_title(&g.id),
         Some(level) => (level.format(&g.id), vec![level.description(s, &g.id)]),
         None => {
             let Some(&page) = g.pages.first() else { return g.designation.clone() };
             let page = &prj.pages[page];
-            (g.designation.clone(), Level::all().into_iter().map(|l| l.description(s, &l.of(page))).collect())
+            (g.designation.clone(), Level::all().into_iter().map(|l| l.description(s, &l.of(prj, page))).collect())
         }
     };
     let desc: Vec<String> = desc.into_iter().filter(|d| !d.is_empty()).collect();
@@ -227,6 +254,7 @@ pub fn flatten(groups: &[Group]) -> Vec<(usize, &Group)> {
 /// Pages that compare equal keep their order. Returns whether the order changed.
 pub fn sort_pages(prj: &mut Project) -> bool {
     let mut levels = levels(&prj.structures);
+    levels.retain(|l| *l != Level::Type);
     if levels.is_empty() {
         levels = Level::all();
     }
