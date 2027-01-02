@@ -6554,7 +6554,9 @@
                     "Sensor",
                     "Actuator",
                     "Multi-level",
-                    "Shield"
+                    "Shield",
+                    "Switching",
+                    "Diode"
                   ]
                 }
               },
