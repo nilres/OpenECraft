@@ -1492,10 +1492,18 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
+    // A finding with the terminals it is about and its place at the first one, so that a check of the
+    // strip alone finds it and a click leads there.
+    let pages = std::cell::LazyCell::new(|| prj.pages.iter().enumerate().flat_map(|(page, p)| p.symbols.iter().map(move |s| (s.id, page))).collect::<HashMap<u64, usize>>());
+    let at_terminals = |severity, message: String, ids: Vec<u64>| {
+        let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
+        Issue::plain(severity, message, place).about(ids)
+    };
     // Once for all strips.
     let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
     let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
+        let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
             v.push(match p {
                 LinkProblem::Loose { key: Some(key), ids } => openecraft_core::issue!(Severity::Warning, None, "{}: a jumper of terminal {} ends at a terminal that is not on the strip", strip, key).about(ids).discriminated("loose"),
@@ -1507,14 +1515,14 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         for j in openecraft_core::strips::strip_jumpers(prj, strip) {
             let Some(message) = j.problem_text(strip) else { continue };
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
-            v.push(Issue::plain(severity, message, None));
+            v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_problems_with(prj, strip, &pieces).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
+        v.extend(openecraft_core::strips::level_findings_with(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     // A strip without data of its own can have distributed terminals too.
     let drawn: BTreeSet<&str> = pieces.values().flatten().map(|&(page, sym)| prj.pages[page].symbols[sym].tag.as_str()).filter(|t| !prj.strips.contains_key(*t)).collect();
     for strip in drawn {
-        v.extend(openecraft_core::strips::distributed::findings(prj, strip, &pieces).into_iter().map(|(m, ids)| Issue::plain(Severity::Warning, m, None).about(ids)));
+        v.extend(openecraft_core::strips::distributed::findings(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
