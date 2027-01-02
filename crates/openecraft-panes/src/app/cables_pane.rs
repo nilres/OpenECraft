@@ -262,19 +262,8 @@ impl CablesPane {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
                             }
-                            for (all, text, hint) in [
-                                (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
-                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
-                            ] {
-                                if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(text)).on_hover_text(hint).clicked() {
-                                    out.command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
-                                    ui.close();
-                                }
-                            }
-                            let hint = tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later");
-                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Connect free cores to spare terminals"))).on_hover_text(hint).clicked() {
-                                out.command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
-                                ui.close();
+                            if !c.media.is_fluid() {
+                                core_steps(ui, c, can.cores, &mut out.command);
                             }
                             let mut known = c.length_known(prj);
                             if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
@@ -296,6 +285,24 @@ impl CablesPane {
             }
         });
         out
+    }
+}
+
+/// The steps of the context menu that put connections on the cores of the cable `c`.
+fn core_steps(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
+    for (all, text, hint) in [
+        (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
+        (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
+    ] {
+        if ui.add_enabled(enabled, egui::Button::new(text)).on_hover_text(hint).clicked() {
+            *command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
+            ui.close();
+        }
+    }
+    let hint = tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later");
+    if ui.add_enabled(enabled, egui::Button::new(tr("Connect free cores to spare terminals"))).on_hover_text(hint).clicked() {
+        *command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
+        ui.close();
     }
 }
 
