@@ -325,6 +325,13 @@ les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 
+## Couper une section
+
+*Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
+point d'interruption portant le prochain numéro libre, et la section emporte un point du même numéro sur un fil court. Collée sur
+une autre page, elle est reliée comme avant, et chaque point renvoie à sa contrepartie. La commande `move_circuit_section` fait les deux en
+une étape, avec un `prefix` pour les numéros.
+
 ## Source et cible
 
 Chaque liaison va d'une source à une cible : le *De* et le *Vers* de la liste des liaisons,

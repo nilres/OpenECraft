@@ -14,6 +14,12 @@ Schaltschrankaufbau verlegt oder die im Kabelbaum eingetragene Länge) und Enden
 Kabelbaumfenster zeigt die Steckverbinder mit ihrer Pinbelegung und den
 Bündeldurchmesser.
 
+Der *Kabelbaum-Navigator* (*Verbindungen › Kabelbaum-Navigator*) listet die Kabelbäume mit ihren Steckern,
+Leitungen, Schutzelementen, Befestigungen und Artikeln auf. Ein Klick auf eine Zeile wählt sie auf ihrer Seite und im
+Schaltschrankaufbau aus; die auf der Seite ausgewählte Leitung oder der ausgewählte Stecker ist in der Liste markiert.
+*Kabelbaum bearbeiten* im Kontextmenü eines Kabelbaums öffnet sein Fenster. Die Zeilen sind die der Ansicht
+`harness_items`, die ins Projekt kopiert und geändert werden kann.
+
 ## 3D-Kabelbaumgeometrie
 
 Knoten und Segmente mit Mittellinien, abgeleitet aus den 3D-Verlegungen des
@@ -97,6 +103,13 @@ Liste nennt das Kabel und die Ader von damals. Eine Leitung ohne Länge wartet, 
 hat, und eine Kopie des Projekts beginnt ohne diese Aufzeichnung. *Ausgebaut*
 (`forget_exported_wires`) entfernt die gelöschten und geänderten, `wire_export_status` zählt
 alle. Die Produktions-Leitungsliste (`wire_list`) enthält immer jede Leitung.
+
+**Nur die ausgewählten Leitungen:** *Ausgewählte Leitungen speichern…* an derselben Stelle
+speichert die Liste der Leitungen, die auf der angezeigten Seite ausgewählt sind; der
+Parameter `wires` benennt sie in den vier Listen. Als exportiert vermerkt werden sie nicht.
+Die allgemeine Liste nennt außerdem das Bündel jeder Leitung, die Richtung, in der sie ihre
+Enden verlässt, und die Kabelkanäle und Verlegewege, durch die sie läuft, und nimmt ein
+anderes Trennzeichen und einen anderen Zeichensatz (`separator`, `encoding`).
 
 ## Nagelbrettzeichnungen
 

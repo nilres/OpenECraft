@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	Una colonna di una vi
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
 A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
 A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
@@ -161,6 +162,7 @@ Approvals	Omologazioni
 Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
+As drawn	Come disegnata
 Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
@@ -321,6 +323,7 @@ Changeover switch, cam operated	Commutatore, azionato a camma
 Changeover switch, cam profile operated	Commutatore, azionato a profilo di camma
 Changeover switch, manually operated	Commutatore, azionato manualmente
 Changeover switch, roller operated	Commutatore, azionato a rotella
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Set di caratteri della lista: utf-8 (predefinito), utf-8-bom (con byte order mark) o windows-1252; un carattere mancante è un errore
 Check schemes	Schemi di controllo
 Check valve	Valvola di non ritorno
 Checked	Verificato
@@ -562,6 +565,7 @@ Device tag {} must not contain blanks or the separators ; | , :	La sigla {} non 
 Device tag {} must not contain the reserved character {}	La sigla {} non deve contenere il carattere riservato {}
 Device tag {} must start with -, =, + or #	La sigla {} deve iniziare con -, =, + o #
 Device {} does not exist	Il dispositivo {} non esiste
+Device {} is not on the pages to copy	Il dispositivo {} non è sulle pagine da copiare
 Devices and connection points	Dispositivi e punti di connessione
 Devices by structure	Dispositivi per struttura
 Devices by type	Dispositivi per tipo
@@ -625,6 +629,7 @@ Drawing number	Numero disegno
 Drill	Punta
 Drilling	Foratura
 Drilling and milling centre	Centro di foratura e fresatura
+Drilling data	Dati di foratura
 Drive type	Tipo di trasmissione
 Driven by	Azionato da
 Driven machine	Macchina azionata
@@ -1405,6 +1410,7 @@ No luminaires	Nessun apparecchio di illuminazione
 No option content is kept without a page under the id {}	Nessun contenuto di opzioni è conservato senza pagina con l'id {}
 No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Nessun articolo di un dispositivo ha questo ID: è stato rimosso dopo l'esportazione oppure il file è di un altro progetto
 No pin {} on plug {}	Nessun pin {} sul connettore {}
 No plugs	Nessun connettore
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nessuna proprietà del file ha il nome di una proprietà del progetto: definirne una con quel nome o assegnarle con map
@@ -1423,6 +1429,7 @@ No symbol {} in the project	Nessun simbolo {} nel progetto
 No template of the user is named {}	Nessun modello dell'utente si chiama {}
 No terminal {}	Nessun morsetto {}
 No window {}	Nessuna finestra {}
+No wire {} in the list	Nessun filo {} nella lista
 No wires at the pins of {}	Nessun filo ai pin di {}
 Nominal discharge current	Corrente nominale di scarica
 Non-return valve	Valvola di non ritorno
@@ -1495,6 +1502,8 @@ OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
 Observer {}	Osservatore {}
 Octagon	Ottagono
+Of the free space	Dello spazio libero
+Of the nearest rail or duct	Della guida o canalina più vicina
 Office	Ufficio
 Ohm	Ohm
 Ohmmeter	Ohmmetro
@@ -1513,6 +1522,7 @@ Only another enclosure can be bayed there	Lì si può affiancare solo un altro i
 Only devices are mounted on a rail	Solo i dispositivi si montano su una guida
 Only revisions that are not released can be submitted	Possono essere inviate solo le revisioni non rilasciate
 Only symbols of the symbol library can be scaled	Solo i simboli della libreria dei simboli possono essere scalati
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Solo questi fili, separati da punto e virgola, ciascuno con le sue due estremità (-S1:13|-K1:A1), il suo numero o il suo ID; tra le stesse estremità un numero in coda indica un filo (-S1:13|-K1:A1|12), #2 il secondo (predefinito: tutti i fili della sorgente)
 Only {}	Solo {}
 Only {} of {} items were sent: {} cannot be written ({})	Sono stati inviati solo {} elementi su {}: impossibile scrivere {} ({})
 Open area	Area antipanico
@@ -1623,7 +1633,7 @@ Pack upwards	Accosta verso l'alto
 Page / column (3.4.1)	Pagina / colonna (3.4.1)
 Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
-Page name	Nome della pagina
+Page list	Elenco delle pagine
 Page number	Numero pagina
 Page numbers used more than once	Numeri di pagina usati più volte
 Page order	Ordine delle pagine
@@ -1666,7 +1676,6 @@ Part description	Descrizione articolo
 Part differs	Articolo diverso
 Part note	Nota articolo
 Part numbers	Codici articolo
-Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part {} contains itself: {}	L'articolo {} contiene se stesso: {}
 Part {} has no position number in the bill of materials	L'articolo {} non ha un numero di posizione nella distinta base
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
@@ -2101,6 +2110,7 @@ Sensor	Sensore
 Sensor and measurement	Sensori e misura
 Sensor, measuring transducer	Sensore, trasduttore di misura
 Sensors	Sensori
+Separator of the fields: semicolon (default), comma or tab	Separatore dei campi: semicolon (punto e virgola, predefinito), comma (virgola) o tab (tabulazione)
 Sequential (1, 2, 3 …)	Sequenziale (1, 2, 3 …)
 Serial number	Numero di serie
 Service unit	Gruppo trattamento aria
@@ -2269,7 +2279,6 @@ Suitable for drag chains	Adatto per catene portacavi
 Sum	Somma
 Sun {} h a year, {} h where it shines longest	Sole {} h all'anno, {} h dove splende più a lungo
 Supplementary bonding	Collegamento equipotenziale supplementare
-Supplementary field	Campo aggiuntivo
 Supplementary fields	Campi aggiuntivi
 Suppliers	Fornitori
 Supply and metering	Alimentazione e misura
@@ -2383,6 +2392,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Il costruttore del qu
 The board has no outline on the layer Edge.Cuts	La scheda non ha un contorno sul livello Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Gli armadi affiancati nel loro locale: pianta a L, parete interna, porta e finestra, gli armadi al loro posto, una guida con una presa su una parete, una lampada di emergenza a parete e una passerella portacavi sotto il soffitto.
 The cable of {} needs at least {} cores	Il cavo di {} richiede almeno {} anime
+The cell holds a formula without a value: {}	La cella contiene una formula senza valore: {}
 The change gives object {} on page {} a value that is not a finite number	La modifica dà all'oggetto {} della pagina {} un valore che non è un numero finito
 The change gives page {} a value that is not a finite number	La modifica dà alla pagina {} un valore che non è un numero finito
 The change gives {} a value that is not a finite number	La modifica dà a {} un valore che non è un numero finito
@@ -2417,6 +2427,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Nell'esportazione manca il file collegato {}: non è raccolto nel progetto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il profilo di esportazione {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Gli occhi di un osservatore si trovano ad almeno 300 mm dal pavimento e sotto il soffitto a {} mm
+The file has this ID more than once; the first row counts	Il file contiene questo ID più di una volta; vale la prima riga
 The file holds no symbols: export the symbol library itself in EPLAN	Il file non contiene simboli: esporta in EPLAN la libreria di simboli stessa
 The file is damaged or not a project of Elektroplanung	Il file è danneggiato o non è un progetto di Elektroplanung
 The file is empty	Il file è vuoto
@@ -2559,6 +2570,10 @@ The revision is not approved	La revisione non è approvata
 The revision is not in review	La revisione non è in riesame
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo stile di revisione scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
+The row has no ID	La riga non ha ID
+The row has no quantity	La riga non ha quantità
+The row is for the part {}, the project has {} there	La riga è per l'articolo {}, il progetto lì ha {}
+The rows of the part have different position numbers: {}	Le righe dell'articolo hanno numeri di posizione diversi: {}
 The scale must be greater than 0	La scala deve essere maggiore di 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	La sezione [mill_lift] deve sollevare l'utensile in una riga prima di {x} e {y} e abbassarlo in una riga dopo
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}
@@ -2618,6 +2633,7 @@ This is no file of a CNC machine	Questo non è il file di una macchina CNC
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Questo programma taglia i ponticelli di tenuta: un pezzo ancora nella lamiera si stacca. Prima rimuovere o bloccare i pezzi
 This project is not a subproject	Questo progetto non è un sottoprogetto
+This quantity is counted by the program: change what it counts	Questa quantità è contata dal programma: modificare ciò che conta
 Thousand circular mils	Mille circular mil
 Threads	Filettature
 Through hole	Foro passante
@@ -2709,6 +2725,7 @@ Two connection symbols on page {} lie on the same point	Due simboli di collegame
 Two devices of this run would get the tag {}	Due dispositivi di questa numerazione riceverebbero la sigla {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Due numeri affiancati non si distinguono: dia una larghezza a uno, come in {number:3}
 Two pages would get the same name	Due pagine avrebbero lo stesso nome
+Two pages would have the same full name: {}. Rename or renumber them first	Due pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Two points of an escape route lie on each other	Due punti di una via di fuga sono sovrapposti
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Due programmi avrebbero lo stesso nome: servono {enclosure} o {enclosure_number}, e {sheet} o {number}
 Two-way switch (installation)	Deviatore (installazione)
@@ -2728,20 +2745,22 @@ Unit of length of imported 3D models that name none	Unità di lunghezza dei mode
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Set di caratteri sconosciuto {}, usare utf-8, utf-8-bom o windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Ambito di copia {} sconosciuto: indicare full, without_reports, header o interactive
 Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
-Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown job {}	Commessa sconosciuta {}
 Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
+Unknown page aspect: {}	Aspetto di pagina sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
 Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new
+Unknown separator {}, use semicolon, comma or tab	Separatore sconosciuto {}, usare semicolon, comma o tab
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
@@ -2828,6 +2847,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi
 Whole drawing	Disegno intero
 Width (mm)	Larghezza (mm)
 Winding connection	Collegamento degli avvolgimenti
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 non ha il carattere {} ({}): salvare la lista in UTF-8 o modificare il testo
 Wire assigned to unknown cable {}	Conduttore assegnato a un cavo sconosciuto {}
 Wire colour GNYE is reserved for protective conductors ({})	Il colore GNYE è riservato ai conduttori di protezione ({})
 Wire colours and cross-sections	Colori e sezioni dei conduttori
@@ -3006,6 +3026,7 @@ yellow	giallo
 {} (the files as they were: {})	{} (i file com'erano: {})
 {} (unused)	{} (inutilizzato)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
+{} and {}	{} e {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} hanno entrambi risultati nel rapporto di verifica; cancellare prima quelli di uno dei due
@@ -3254,6 +3275,7 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nessun dato di foratura, fori o aperture su {} presunti: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato

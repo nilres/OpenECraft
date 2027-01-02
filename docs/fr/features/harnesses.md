@@ -14,6 +14,12 @@ la longueur (routée dans l'implantation d'armoire ou longueur de terrain du fai
 et le traitement d'extrémité, la fenêtre des faisceaux montre les connecteurs avec
 leur brochage et le diamètre du toron.
 
+Le *Navigateur de faisceaux* (*Liaisons › Navigateur de faisceaux*) liste les faisceaux avec leurs connecteurs, fils,
+protections, fixations et articles. Un clic sur une ligne la sélectionne sur sa page et dans l'implantation de
+l'armoire ; le fil ou le connecteur sélectionné sur la page est marqué dans la liste. *Modifier le faisceau* dans le
+menu contextuel d'un faisceau ouvre sa fenêtre. Les lignes sont celles de la vue `harness_items`, qui peut être copiée
+dans le projet et modifiée.
+
 ## Géométrie 3D du faisceau
 
 Noeuds et segments avec des courbes médianes dérivées des parcours 3D de
@@ -97,6 +103,13 @@ et le conducteur d'alors. Un fil sans longueur attend d'en avoir une, et une cop
 commence sans ce relevé. *Retirés* (`forget_exported_wires`)
 enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
 de production (`wire_list`) contient toujours chaque fil.
+
+**Seulement les fils sélectionnés :** *Enregistrer les fils sélectionnés…* au même endroit
+enregistre la liste des fils sélectionnés sur la page affichée ; le paramètre `wires` les
+désigne dans les quatre listes. Ils ne sont pas notés comme exportés. La liste générale
+indique aussi le faisceau de chaque fil, la direction dans laquelle il quitte ses extrémités
+ainsi que les goulottes et les chemins de routage qu'il emprunte, et accepte un autre
+séparateur et un autre jeu de caractères (`separator`, `encoding`).
 
 ## Plans de clouage
 
