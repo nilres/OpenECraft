@@ -88,7 +88,6 @@ câbles générés* les retire. Les câbles montrés sur des pages libérées re
 quels, et les liaisons qui aboutissent sur une page libérée restent sans câble ; la boîte de
 dialogue en donne le nombre.
 
-
 **Numéroter les câbles…** dans *Liaisons › Numérotation* donne aux câbles de nouveaux repères dans
 l'ordre du dessin, comptés par structure et lettres repères, avec d'abord une liste des anciens et
 des nouveaux repères. *Conserver les repères de câble existants* ne numérote que les câbles dont le

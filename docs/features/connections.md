@@ -82,7 +82,6 @@ changed: *Keep as manual cables* turns generated ones into such cables, *Delete 
 removes them. Cables shown on released pages stay as they are, and connections that end on a released
 page are left without a cable; the dialog gives their number.
 
-
 **Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
 drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
 existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.

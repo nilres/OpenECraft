@@ -681,7 +681,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // cable_numbering: the devices the connections of a cable join (F09.8)
     ("cable_numbering", &["geom", "letter_codes", "model", "netlist", "ops", "structure"]),
     // core_rules: what a connection asks of its cable core (F09.4)
-    ("core_rules", &["model", "netlist", "potentials", "production"]),
+    ("core_rules", &["cablegen", "model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
     ("cablegen", &["cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
