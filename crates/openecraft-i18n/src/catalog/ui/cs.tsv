@@ -78,7 +78,6 @@ Function type {}	Typ funkce {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funkce, které artikl poskytuje. Používají se pro výběr přístroje, zrcadlo kontaktů (rezervní kontakty), kontrolu projektu a přidělování označení přípojů. Označení se uvádějí v pořadí přípojů symbolu, oddělená mezerami.
 Further prices	Další ceny
 Generate from function template	Vytvořit ze šablony funkce
-Group by	Seskupit podle
 Hides this form and takes a screenshot of the window as it is now	Skryje tento formulář a pořídí snímek okna v jeho nynějším stavu
 Identifying letter of devices using this part (K, Q, S …)	Kódové písmeno přístrojů s tímto artiklem (K, Q, S …)
 Import LDT / IES…	Importovat LDT / IES…

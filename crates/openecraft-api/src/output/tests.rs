@@ -74,6 +74,17 @@ fn options_keep_the_commas_of_page_lists() {
 }
 
 #[test]
+fn options_never_shorten_a_password() {
+    let password = |text: &str| split_options(text).map(|o| o.into_iter().find(|(k, _)| k == "password").unwrap().1);
+    assert_eq!(password("password=a, b=1,pages=1").as_deref(), Ok("a"));
+    assert_eq!(password("pages=1,password=a b,c").as_deref(), Ok("a b,c"));
+    assert_eq!(password("password=,pages=1").as_deref(), Ok(""));
+    for text in ["password=a,", "password=a,,b", "password= a", "password=a ,pages=1", "password= "] {
+        assert!(password(text).is_err(), "{text}");
+    }
+}
+
+#[test]
 fn pages_of_report_kinds_are_added() {
     let mut prj = demo_project();
     let pages = prj.pages.len();
