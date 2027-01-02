@@ -2080,6 +2080,7 @@ Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
 Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
 Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
+Several copper bars are named {}: use the id	Несколько медных шин имеют имя {}: используйте ID
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -2479,9 +2480,11 @@ The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
+The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
+The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
@@ -2976,6 +2979,7 @@ yellow	жёлтый
 {} has an unknown placeholder. Known are: {}	{} содержит неизвестный заполнитель. Известны: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
+{} has no copper bars	{}: нет медных шин
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}

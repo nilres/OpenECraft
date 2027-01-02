@@ -58,7 +58,12 @@ Langlöchern mit ihren Größen, bemaßt vom Anfang der Schiene und von ihrer un
 die gebogene Form mit der Außenlänge jedes Abschnitts und die Biegungen mit Winkel, Richtung (nach oben oder unten, hochkant
 zur oberen oder unteren Kante), Radius und Lage in der Reihenfolge, in der sie gebogen
 werden; ein Auswertungsformular ohne *graphic* zeigt stattdessen die Liste. Die Seite
-steht wie jede Auswertungsseite im PDF- und DXF-Export.
+steht wie jede Auswertungsseite im PDF- und DXF-Export. Für die Werkstatt, die die Schienen
+schneidet und biegt, schreibt der Export `copper_bar_dxf` die Abwicklung einer Schiene im
+Maßstab 1:1 (`bar`: ihr Name oder ihre ID) und `copper_bar_dxf_zip` die aller Schienen oder
+die eines Gehäuses (`enclosure`). Umriss, Bohrungen und Langlöcher liegen auf den Ebenen, die
+`nc_dxf_settings` der Kontur, den Bohrungen und den Ausschnitten der Bleche gibt (`{face}` ist
+`BAR`), die Biegelinien auf der Ebene `BEND` mit Nummer, Winkel und Innenradius.
 
 Kabel, das als Meterware verkauft wird, braucht für seine Materialmenge eine positive
 Länge. Eine fehlende

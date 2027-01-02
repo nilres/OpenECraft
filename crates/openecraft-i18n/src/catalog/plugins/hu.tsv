@@ -447,6 +447,8 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Hibák javítása
 Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Vesszővel elválasztott jelzők: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the manual order of the pins of a plug: they follow their designations	Elfelejti a csatlakozódugó lábainak kézi sorrendjét: a megnevezésük szerint következnek
@@ -910,6 +912,7 @@ Name of the segment	A szegmens neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)
 Name of the view definition	A nézetdefiníció neve
 Name of the work area	A munkaterület neve
+Name or id of the copper bar (default: the only one of the project)	A rézsín neve vagy azonosítója (alapértelmezett: a projekt egyetlen rézsínje)
 Name or id; the tag for places	Név vagy azonosító; elhelyezéseknél az azonosító
 Name placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett név: X eltolás a beszúrási ponttól mm-ben
 Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett név: Y eltolás a beszúrási ponttól mm-ben
@@ -945,7 +948,6 @@ No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
 No control point {}	Nincs támpont: {}
-No copper bar {}	Nincs ilyen rézsín: {}
 No device description {}	Nincs {} eszközleírás
 No device group {}	Nincs {} készülékcsoport
 No dimension {}	Nincs {} méretezés

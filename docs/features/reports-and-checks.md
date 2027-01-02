@@ -52,7 +52,11 @@ the bend lines, the holes and slots with their sizes, dimensioned from the start
 bar and from its lower edge, the bent shape with the outer length of each segment, and the bends with angle, direction (up or
 down, edgewise to the upper or lower edge), radius and place in the order they are made;
 a report form without *graphic* shows the list instead. The page is in the PDF and DXF
-exports like every report page.
+exports like every report page. For the workshop that cuts and bends the bars, the export
+`copper_bar_dxf` writes the flat pattern of one bar at 1:1 (`bar`: its name or ID) and
+`copper_bar_dxf_zip` those of all bars or of one `enclosure`. Outline, holes and slots are on the
+layers that `nc_dxf_settings` gives the outline, the holes and the cutouts of the sheets
+(`{face}` is `BAR`), the bend lines on the layer `BEND` with number, angle and inner radius.
 
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row

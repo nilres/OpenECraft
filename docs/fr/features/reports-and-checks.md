@@ -57,7 +57,12 @@ et trous oblongs avec leurs tailles, cotés depuis le début de la barre et depu
 inférieur, la forme pliée avec la longueur extérieure de chaque segment, et les pliages avec leur angle, leur sens (vers le haut ou le
 bas, sur chant vers le bord supérieur ou inférieur), leur rayon et leur position dans
 l'ordre où ils sont faits ; un formulaire de rapport sans *graphic* montre la liste à la
-place. La page figure dans les exports PDF et DXF comme toute page de rapport.
+place. La page figure dans les exports PDF et DXF comme toute page de rapport. Pour l'atelier
+qui coupe et plie les barres, l'export `copper_bar_dxf` écrit le développé d'une barre à
+l'échelle 1:1 (`bar` : son nom ou son ID) et `copper_bar_dxf_zip` ceux de toutes les barres ou
+d'une armoire (`enclosure`). Le contour, les trous et les trous oblongs sont sur les calques que
+`nc_dxf_settings` donne au contour, aux perçages et aux découpes des tôles (`{face}` est `BAR`),
+les lignes de pliage sur le calque `BEND` avec leur numéro, leur angle et leur rayon intérieur.
 
 Un câble vendu au mètre a besoin d'une longueur positive pour sa quantité de matériel.
 Une longueur manquante est montrée par `?` ; si d'autres câbles de cet article ont des

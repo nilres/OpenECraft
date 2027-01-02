@@ -2079,6 +2079,7 @@ Setting range	Beállítási tartomány
 Setting range of the motor protection switch	A motorvédő kapcsoló beállítási tartománya
 Setting {} takes a single value, not a list or an object: its value is left out	A(z) {} beállítás egyetlen értéket fogad, nem listát vagy objektumot: az értéke kimarad
 Setting {} takes a whole number from {} to {}: {} is read as {}	A(z) {} beállítás {} és {} közötti egész számot fogad: a(z) {} értékből {} lesz
+Several copper bars are named {}: use the id	Több rézsín neve {}: használja az azonosítót
 Sheath colour	Köpeny színe
 Sheath material	Köpeny anyaga
 Shed roof	Félnyeregtető
@@ -2478,9 +2479,11 @@ The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
+The project has no copper bars	A projektben nincsenek rézsínek
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
+The project has several copper bars: name one	A projektben több rézsín van: nevezzen meg egyet
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
 The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
@@ -2975,6 +2978,7 @@ yellow	sárga
 {} has an unknown placeholder. Known are: {}	{}: ismeretlen helyőrző. Az ismertek: {}
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
+{} has no copper bars	{} esetén nincsenek rézsínek
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet

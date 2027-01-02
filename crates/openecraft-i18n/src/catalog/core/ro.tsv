@@ -2081,6 +2081,7 @@ Setting range	Domeniu de reglaj
 Setting range of the motor protection switch	Domeniul de reglaj al întrerupătorului de protecție a motorului
 Setting {} takes a single value, not a list or an object: its value is left out	Setarea {} acceptă o singură valoare, nu o listă sau un obiect: valoarea ei este omisă
 Setting {} takes a whole number from {} to {}: {} is read as {}	Setarea {} acceptă un număr întreg de la {} la {}: {} se citește ca {}
+Several copper bars are named {}: use the id	Mai multe bare de cupru se numesc {}: folosiți ID-ul
 Sheath colour	Culoarea mantalei
 Sheath material	Materialul mantalei
 Shed roof	Acoperiș într-o apă
@@ -2480,9 +2481,11 @@ The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
+The project has no copper bars	Proiectul nu are bare de cupru
 The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
+The project has several copper bars: name one	Proiectul are mai multe bare de cupru: indicați una
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
@@ -2977,6 +2980,7 @@ yellow	galben
 {} has an unknown placeholder. Known are: {}	{} are un substituent necunoscut. Cunoscuți sunt: {}
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
+{} has no copper bars	{} nu are bare de cupru
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}

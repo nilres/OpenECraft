@@ -443,6 +443,8 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	修复错误
 Fixes the errors of the project check one after the other	逐个修复项目检查的错误
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	以逗号分隔的标志：analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	铜排的展开图 (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	所有铜排的展开图 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	用于符号：被其替代绘制的内置符号的键，例如 coil；两者需要相同的连接点
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
@@ -897,6 +899,7 @@ Name of the segment	规划段名称
 Name of the title block (with page_type: empty removes the choice)	标题栏名称（与 page_type 一起使用时：空 = 删除选择）
 Name of the view definition	视图定义的名称
 Name of the work area	工作区名称
+Name or id of the copper bar (default: the only one of the project)	铜排的名称或 ID（默认：项目中仅有的一个铜排）
 Name or id; the tag for places	名称或 ID；放置则为标识符
 Name placed by hand: X offset from the insertion point in mm	手动放置的名称：相对于插入点的 X 偏移（mm）
 Name placed by hand: Y offset from the insertion point in mm	手动放置的名称：相对于插入点的 Y 偏移（mm）
@@ -931,7 +934,6 @@ No connection class {}	没有连接类别 {}
 No connection point {} on this page	此页上没有连接点 {}
 No connection symbol with id {}	没有 id 为 {} 的连接符号
 No control point {}	没有控制点 {}
-No copper bar {}	铜排 {} 不存在
 No device description {}	没有设备描述 {}
 No device group {}	没有设备组 {}
 No dimension {}	没有尺寸标注 {}

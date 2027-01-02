@@ -1983,6 +1983,7 @@ Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
 Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
 Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
+Several copper bars are named {}: use the id	多个铜排的名称为 {}：请使用 ID
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2355,9 +2356,11 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no copper bars	项目没有铜排
 The project has no device of this tag	项目中没有此标识的设备
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
+The project has several copper bars: name one	项目有多个铜排：请指定一个
 The project has several enclosures: name one	项目有多个机柜：请指定一个
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
@@ -2837,6 +2840,7 @@ yellow	黄色
 {} has an unknown placeholder. Known are: {}	{} 含有未知的占位符。已知的有：{}
 {} has neither a light distribution nor a luminous flux	{} 既没有配光也没有光通量
 {} has no MTTFd, B10d, PL or PFHd	{} 没有 MTTFd、B10d、PL 或 PFHd
+{} has no copper bars	{} 没有铜排
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
