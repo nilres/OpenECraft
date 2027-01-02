@@ -876,3 +876,27 @@ fn a_format_that_reads_what_is_not_there_is_refused() {
     // Settings as before are not looked at.
     assert_eq!(check(&prj, &WireNumbering { scheme: NumberScheme::Format, format: "{bogus}".into(), step: 0, ..Default::default() }), Ok(()));
 }
+
+/// A number may come again in another range of its group only: not in the same one, and not in another group.
+#[test]
+fn the_check_finds_a_number_in_two_groups_and_twice_in_a_range() {
+    let mut prj = coils(&[("", &ROW), ("", &[("-K4", 60.0, 100.0)])]);
+    let k2 = NumberGroup { by: GroupBy::Device, device: Some(GroupDevice::of(&prj, "-K2").unwrap()), ..Default::default() };
+    let settings = WireNumbering { groups: vec![k2], counter: CounterOptions { reset: ResetRange::Page, ..Default::default() }, ..Default::default() };
+    assert_eq!(numbers_by(&mut prj, settings), ["1", "2", "3", "1"]);
+    let found = |prj: &Project| -> Vec<String> {
+        let (open, bridged) = nets(prj);
+        openecraft_analysis::checks::check_wires(prj, &bridged, &open, &[]).iter().map(|i| i.message()).filter(|m| m.contains("different potentials")).collect()
+    };
+    assert_eq!(found(&prj), Vec::<String>::new());
+    let typed = |page: usize, wire: usize, number: &str| {
+        let mut prj = prj.clone();
+        let open = Netlist::build(&prj, false);
+        let net = open.net_of_wire(prj.pages[page].wires[wire].id).unwrap();
+        set(&mut prj, net, number, true);
+        found(&prj)
+    };
+    assert_eq!(typed(1, 0, "2"), ["Wire number 2 is used for 2 different potentials"], "the number of the group");
+    assert_eq!(typed(0, 2, "1"), ["Wire number 1 is used for 2 different potentials"], "twice on a page");
+    assert_eq!(typed(1, 0, "3"), Vec::<String>::new(), "another page");
+}

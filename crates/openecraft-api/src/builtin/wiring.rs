@@ -417,7 +417,10 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             s.check()?;
         }
         let s = &prj.wire_numbering;
-        wirenum::check(prj, s)?;
+        // Settings that cannot number are shown, and the others change beside them.
+        if ["scheme", "format", "order", "reset", "reserve", "skip_first", "groups"].iter().any(|p| a.value(p).is_some_and(|v| !v.is_null())) {
+            wirenum::check(prj, s)?;
+        }
         Ok(json!({
             "scheme": scheme_code(s.scheme), "per": per_code(s.per), "format": s.format, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
             "order": s.counter.order, "reset": s.counter.reset, "reserve": s.counter.reserve, "skip_first": s.counter.skip_first,

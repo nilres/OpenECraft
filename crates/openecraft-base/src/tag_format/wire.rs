@@ -36,6 +36,9 @@ pub struct WireText {
 impl WireFormat {
     /// Reads a format, the counter alone for an empty one; the reason when it is none.
     pub fn parse(s: &str) -> Result<WireFormat, String> {
+        if let Some(name) = calculated_placeholder(s) {
+            return Err(tr_fmt!("Unknown field {} in the format", format!("{{{name}}}")));
+        }
         let expr = format_lang::parse(if s.trim().is_empty() { "n" } else { s }).map_err(|e| e.message)?;
         let mut paths = Vec::new();
         for segs in format_lang::paths(&expr) {
@@ -100,6 +103,21 @@ impl WireFormat {
         }
         out
     }
+}
+
+/// The first name of a format that has nothing but placeholders in braces and signs between them: `{page}/{column}` would
+/// be a division of two blocks.
+fn calculated_placeholder(s: &str) -> Option<&'static str> {
+    let (mut first, mut rest) = (None, s.to_string());
+    for name in NAMES.into_iter().chain(["n"]) {
+        let braces = format!("{{{name}}}");
+        if rest.contains(&braces) {
+            first.get_or_insert(name);
+            rest = rest.replace(&braces, "");
+        }
+    }
+    let signs = !rest.trim().is_empty() && !rest.contains(|c: char| c.is_alphanumeric() || "\"&(){}[]".contains(c));
+    first.filter(|_| signs)
 }
 
 /// A format written with placeholders in braces (`{page}.{n}`) as an expression (`page & "." & n`).

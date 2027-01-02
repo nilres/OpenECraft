@@ -102,6 +102,11 @@ fn the_format_and_the_counter_of_the_wire_numbers() {
     // Settings that came into the project another way are refused by the run.
     s.project_mut().unwrap().wire_numbering = openecraft_core::model::WireNumbering { scheme: NumberScheme::Expression, format: "bogus & n".into(), ..Default::default() };
     assert!(run(&mut s, "renumber_wires", json!({})).unwrap_err().contains("bogus"));
+    // They are shown, and a setting beside them can be changed.
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({})).unwrap()["format"], "bogus & n");
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({ "hidden": true })).unwrap()["hidden"], true);
+    assert!(run(&mut s, "set_wire_numbering", json!({ "order": "rows" })).unwrap_err().contains("bogus"));
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({ "format": "page & n" })).unwrap()["format"], "page & n");
 }
 
 #[test]

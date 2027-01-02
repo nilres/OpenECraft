@@ -19,7 +19,7 @@ mod parts;
 mod plan;
 use counting::Counting;
 pub use filter::Chosen;
-pub use format::check;
+pub use format::{check, same_text};
 pub use parts::Parts;
 pub use plan::Plan;
 

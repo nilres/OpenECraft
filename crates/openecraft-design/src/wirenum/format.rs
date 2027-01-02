@@ -1,8 +1,9 @@
 //! What a format of wire numbers reads of the project (roadmap F25.6): the place of a connection, its values, its
 //! potential and the devices at its ends.
 
+use super::counting::together;
 use super::plan::is_plc_point;
-use super::{kind_code, points_in, potential_of, wires_of, Start};
+use super::{connections_in_order, kind_code, points_in, potential_of, wires_of, Plan, Start};
 use crate::frame;
 use crate::model::connection::{values_of, Index};
 use crate::model::designation_schemes::{GroupBy, NumberGroup};
@@ -17,6 +18,7 @@ use openecraft_base::format_lang::{Resolve, ResolveError, Step, Value};
 use openecraft_base::tag_format::wire::{WireFormat, NAMES};
 use openecraft_i18n::tr_fmt;
 use openecraft_model::block_format::Reader;
+use std::borrow::Cow;
 use std::collections::HashMap;
 
 /// What a format reads of a connection, behind `connection.`.
@@ -53,6 +55,23 @@ fn known(prj: &Project, path: &[String]) -> Result<bool, String> {
         (_, [page, names @ ..]) if page == "page" => property(&[ObjectClass::Page], names),
         (_, names) => property(&hop_classes("function").unwrap_or_default(), names),
     }
+}
+
+/// Of each unit whether its number is the text of a format without a counter, which all with the same text share. One whose
+/// expression gives no text is counted instead.
+pub fn same_text(prj: &Project, bridged: &Netlist, units: &[Cow<Net>], plan: &Plan) -> Vec<bool> {
+    let same: Vec<bool> = plan.groups().iter().map(NumberGroup::same_text).collect();
+    let formats: Vec<Option<WireFormat>> = plan.groups().iter().zip(&same).map(|(g, same)| WireFormat::parse(&g.format).ok().filter(|_| *same && g.scheme == NumberScheme::Expression)).collect();
+    let mut texts: HashMap<usize, bool> = HashMap::new();
+    if formats.iter().any(Option::is_some) {
+        let mut reading = Reading::new(prj, bridged);
+        for st in connections_in_order(prj, units).iter().filter(|st| plan.kept(st.net) && !units[st.net].fluid) {
+            let Some(format) = &formats[plan.group_index(st.net)] else { continue };
+            // The first of those that carry one number gives it.
+            texts.entry(together(plan, st.net)).or_insert_with(|| !format.fill(&mut reading.place(&units[st.net], st, plan.group(st.net))).head.is_empty());
+        }
+    }
+    (0..units.len()).map(|u| same[plan.group_index(u)] && texts.get(&together(plan, u)).copied().unwrap_or(true)).collect()
 }
 
 /// The values of [`NAMES`] for the connection that starts at `st`.

@@ -39,7 +39,7 @@ pub(super) struct Counting<'a> {
 
 /// The first of the units that share what the counter gives the unit `u`: its number or the designation before its
 /// subcounter.
-fn together(plan: &Plan, u: usize) -> usize {
+pub(super) fn together(plan: &Plan, u: usize) -> usize {
     if plan.group(u).sub.is_some() { plan.designation(u) } else { plan.number(u) }
 }
 

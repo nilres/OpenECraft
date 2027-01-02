@@ -69,6 +69,13 @@ fn formats_that_cannot_number_are_refused() {
     assert!(refused("page & (n + 1)").contains("pad(n, width)"));
     assert!(refused("pad(n, 3, \"x\")").contains('x'));
     assert!(WireFormat::parse("{page}.{n}").is_err(), "the placeholders in braces are no expression");
+    for old in ["{page}/{column}", "{page} - {row}", "{column}.{page}"] {
+        assert!(refused(old).contains("{page}"), "{old}");
+    }
+    // Blocks of the language and braces in a text stay.
+    for block in ["{page}", "{page} & \"/\" & n", "if page = \"3\" {row} else {column}", "\"{page}/{n}\""] {
+        assert!(WireFormat::parse(block).is_ok(), "{block}");
+    }
 }
 
 #[test]

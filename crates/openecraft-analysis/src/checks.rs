@@ -1317,8 +1317,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
         }
     }
     // Wire numbers: one per connection (or wire), not shared by different potentials.
-    // A counter that starts again gives a number again on purpose: each range apart.
-    let mut by_number: BTreeMap<(String, usize), BTreeSet<usize>> = BTreeMap::new();
+    // A counter that starts again gives a number again on purpose in another range of its group: by group and range.
+    let mut by_number: BTreeMap<String, BTreeMap<(usize, usize), BTreeSet<usize>>> = BTreeMap::new();
     let points = openecraft_core::conndef::Index::all(prj);
     let units = openecraft_core::wirenum::units(prj, open);
     let plan = prj.wire_numbering.starts_again().then(|| openecraft_core::wirenum::Plan::new(prj, open, nl, &units));
@@ -1333,7 +1333,7 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
         let potential = net.pins.first().and_then(|p| nl.pin_net.get(&(prj.pages[p.page].symbols[p.sym].id, p.pin)).copied());
         let number = openecraft_core::wirenum::number_in(prj, &points, net);
         if let Some(pot) = potential.filter(|_| !number.is_empty()) {
-            by_number.entry((number, plan.as_ref().map_or(0, |p| p.range(u, net)))).or_default().insert(pot);
+            by_number.entry(number).or_default().entry(plan.as_ref().map_or((0, 0), |p| p.place(u, net))).or_default().insert(pot);
         }
     }
     // Feed-through terminals pass the number on: their sides carry one.
@@ -1344,8 +1344,12 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
             v.push(openecraft_core::issue!(Severity::Warning, units[t.units[0]].wires.first().copied(), "Different wire numbers through the terminals of {}: {}", t.strip, numbers.join(", ")).discriminated(""));
         }
     }
-    for ((number, _), pots) in by_number.iter().filter(|(_, p)| p.len() > 1) {
-        v.push(openecraft_core::issue!(Severity::Warning, None, "Wire number {} is used for {} different potentials", number, pots.len()));
+    for (number, places) in &by_number {
+        let groups: BTreeSet<usize> = places.keys().map(|(group, _)| *group).collect();
+        let pots = if groups.len() > 1 { places.values().flatten().collect::<BTreeSet<_>>().len() } else { places.values().map(BTreeSet::len).max().unwrap_or_default() };
+        if pots > 1 {
+            v.push(openecraft_core::issue!(Severity::Warning, None, "Wire number {} is used for {} different potentials", number, pots));
+        }
     }
     // Device tags need a device name after the structure.
     for (pi, pg) in prj.pages.iter().enumerate() {

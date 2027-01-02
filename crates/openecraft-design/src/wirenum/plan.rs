@@ -183,9 +183,15 @@ impl Plan {
     }
 
     /// Where the counter of the unit `u` counts ([`ResetRange`]); 0 for the whole project.
-    pub fn range(&self, u: usize, unit: &Net) -> usize {
+    pub(super) fn range(&self, u: usize, unit: &Net) -> usize {
         let page = start_page(unit).unwrap_or_default();
         self.ranges[self.group[u]].get(page).map_or(0, |first| 1 + first)
+    }
+
+    /// Where the number of the unit `u` is given once: its group (hoses and pipes are one of their own) and the range its
+    /// counter counts in. The same number may come again in another range of the same group only.
+    pub fn place(&self, u: usize, unit: &Net) -> (usize, usize) {
+        if unit.fluid { (usize::MAX, 0) } else { (self.group[u], self.range(u, unit)) }
     }
 
     /// How many numbers the group keeps for the pages before `page`.

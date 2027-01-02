@@ -114,6 +114,54 @@ fn a_connection_both_sides_number_alike_and_numbers_shared_on_purpose_are_no_cla
     }
 }
 
+/// Roadmap F25.6: a number may come again in another range of its group only.
+#[test]
+fn a_counter_that_starts_again_hides_no_clash_with_another_group() {
+    use crate::model::designation_schemes::{GroupBy, GroupDevice, NumberGroup, ResetRange};
+    let (mut base, ..) = branches();
+    base.info.id = "one".into();
+    let (tag, id, pos) = (base.allocate_tag("", "K"), base.new_id(), p(320.0, 100.0));
+    base.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos, tag: tag.clone(), ..Default::default() });
+    base.sync_device_ids();
+    let device = Some(GroupDevice::of(&base, &tag).unwrap());
+    base.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device, ..Default::default() }];
+    base.wire_numbering.counter.reset = ResetRange::Page;
+    let (ours, mut theirs) = (Project { client: 1, ..base.clone() }, Project { client: 2, ..base.clone() });
+    let other = connect(&mut theirs, 1, 200.0);
+    type_number(&mut theirs, other, "2");
+    // The device of the group is wired on the first page and gets 2.
+    let mut wired = ours.clone();
+    let (wire, at) = (wired.new_id(), wired.symbol("coil").unwrap().pin_world(0, pos, 0, false));
+    wired.pages[0].wires.push(Wire { id: wire, a: p(at.x, at.y - 10.0), b: at, ..Default::default() });
+    number(&mut wired);
+    let clash = Clash { number: "2".into(), ours: vec![wire], theirs: vec![other] };
+    assert_eq!(wire_clashes(&base, &wired, &theirs), [WireClash { clash, automatic: [true, false] }]);
+    // A connection no group takes has it in another range.
+    let mut same = ours.clone();
+    let wire = connect(&mut same, 0, 200.0);
+    number(&mut same);
+    assert_eq!(wirenum::wire_numbers(&same, &Netlist::build(&same, false), None).get(&wire).map(String::as_str), Some("2"));
+    assert_eq!(wire_clashes(&base, &same, &theirs), []);
+}
+
+/// An expression without a counter that gives a connection no text counts it: that number is not shared on purpose.
+#[test]
+fn a_counted_number_of_an_expression_without_a_text_is_a_clash() {
+    for (format, clashes) in [("potential", true), ("\"W\"", false)] {
+        let (mut base, ..) = branches();
+        base.wire_numbering.scheme = NumberScheme::Expression;
+        base.wire_numbering.format = format.into();
+        let (mut ours, mut theirs) = (Project { client: 1, ..base.clone() }, Project { client: 2, ..base.clone() });
+        let ids = [(&mut ours, 0), (&mut theirs, 1)].map(|(prj, page)| {
+            let wire = connect(prj, page, 200.0);
+            number(prj);
+            wire
+        });
+        let clash = WireClash { clash: Clash { number: "2".into(), ours: vec![ids[0]], theirs: vec![ids[1]] }, automatic: [true, true] };
+        assert_eq!(wire_clashes(&base, &ours, &theirs), if clashes { vec![clash] } else { Vec::new() }, "{format}");
+    }
+}
+
 #[test]
 fn a_page_number_both_sides_give_to_a_new_page_is_a_clash() {
     let (base, mut ours, mut theirs) = branches();
