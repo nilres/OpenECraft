@@ -87,6 +87,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Složka s jedním malým souborem pro každou stránku, přístroj a artikl místo jednoho souboru projektu, pro správu verzí jako git
 A format that gives true for the objects listed; empty: all of them	Formát, který dává pravdu pro vyjmenované objekty; prázdné: všechny
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rám za dveřmi, který se vyklápí na závěsech: klikněte ve 3D pohledu na skříň (nebo na zobrazenou plochu), tím jej vložíte; pak jej přesunete tažením za úchyty
+A function drawn in {} shows its cross references to {}	Funkce nakreslená v {} zobrazuje své křížové odkazy na {}
 A further view of the model beside the others, at the same scale	Další pohled na model vedle ostatních, ve stejném měřítku
 A grid size the page keeps as its own; (your grid size): the page uses yours	Velikost mřížky, kterou si stránka ponechá jako vlastní; (vaše velikost mřížky): stránka používá vaši
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
@@ -153,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktivn
 Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
 Add a command	Přidat příkaz
+Add a fixing here	Přidat zde upevnění
 Add a level	Přidat úroveň
+Add a protection	Přidat ochranu
 Add a spare terminal	Přidat rezervní svorku
 Add a standard	Přidat normu
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
@@ -845,6 +848,7 @@ Delete template	Odstranit šablonu
 Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property and all its values	Odstranit vlastnost se všemi hodnotami
+Delete the segment	Smazat úsek
 Delete the symbol {}?	Smazat symbol {}?
 Delete this view	Odstranit tento pohled
 Delete this workspace	Odstranit tento pracovní prostor
@@ -898,6 +902,8 @@ Devices in the box: {}	Přístroje v rámečku: {}
 Devices of a channel	Přístroje kanálu
 Devices of {}	Zařízení {}
 Devices placed on the page get its structure; their tags are shown without it.	Přístroje umístěné na stránce převezmou její strukturu; jejich označení se zobrazují bez ní.
+Devices placed: {}	Umístěné přístroje: {}
+Devices placed: {}, no room here for {}	Umístěné přístroje: {}, není zde místo pro {}
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
@@ -1057,6 +1063,7 @@ Eaves	Okap
 Edge length of the routing grid: smaller is finer and slower	Délka hrany rastru vedení: menší je jemnější a pomalejší
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Hrana, na které jsou dveře zavěšeny, při pohledu zepředu: 3D pohled tam dveře otevírá a vodiče dveří vedou přes ni
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Okraj, na kterém je výklopný rám zavěšen, při pohledu zepředu: tam jeho vodiče přecházejí do rozváděče
+Edit harness	Upravit kabelový svazek
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
@@ -1213,6 +1220,8 @@ Fit page	Přizpůsobit stránku
 Fits {}	Hodí se k {}
 Fitted	Nasazen
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Vepsáno do obdélníku se zachováním poměru stran (PNG, JPEG)
+Fixing {} added	Upevnění {} přidáno
+Fixings	Upevnění
 Float	Uvolnit
 Floor	Dno
 Floor above ground	Podlaha nad terénem
@@ -1345,6 +1354,7 @@ Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
+Harness navigator	Navigátor kabelových svazků
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
 Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky mezery: odstraňte je
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
@@ -1368,6 +1378,7 @@ Heights above floor (IEC 60204-1)	Výšky nad podlahou (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Drží se při klepnutí, přesouvání nebo posouvání. Ctrl je v macOS Cmd.
 Help	Nápověda
 Hide PV modules	Skrýt FV moduly
+Hide harnesses	Skrýt kabelové svazky
 Hide pane to edge	Skrýt panel k okraji
 Hide the Discord button (shown again in Settings › Appearance)	Skrýt tlačítko Discordu (znovu zobrazíte v Nastavení › Vzhled)
 Hide the details, the buttons and the note	Skrýt podrobnosti, tlačítka a poznámku
@@ -1472,6 +1483,7 @@ In emergency operation	V nouzovém provozu
 In every section counting starts again after the section number (2.3.1).	V každém oddílu začíná číslování znovu za číslem oddílu (2.3.1).
 In half of the hours	V polovině hodin
 In one file with placeholders	V jednom souboru se zástupnými symboly
+In parentheses	V závorkách
 In review	V kontrole
 In strip order; PE and other non-numeric terminals keep their designation	V pořadí na svorkovnici; PE a ostatní nečíselné svorky si ponechají své označení
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	V prohlížeči fungují jen služby, které povolují požadavky z webových stránek (Anthropic ano; pro Ollama nastavte OLLAMA_ORIGINS).
@@ -1544,6 +1556,7 @@ Its pages replace the pages taken out	Jeho stránky nahradí vyčleněné strán
 Its wires take their values from the potential or the project default again	Její vodiče převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Join collinear wires	Sloučit souosé vodiče
 Join identifiers that get the same text	Spojit identifikátory, které dostanou stejný text
+Join the segments here	Spojit zde úseky
 Joins	Spojuje
 Joins the identifier that exists	Spojí se s existujícím identifikátorem
 Joins wire pieces in a line where nothing else connects (current page)	Sloučí úseky vodičů v přímce, kde se nic jiného nepřipojuje (aktuální stránka)
@@ -1552,6 +1565,7 @@ Jumps over the other:	Přeskakuje druhý:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odbočné krabice, přípojné krabice pro pevně připojené spotřebiče a hlásiče kouře
 K, Q, MM …	K, Q, MM …
 Keep	Ponechat
+Keep a wire out of it	Nevést jím vodič
 Keep connections	Zachovat propojení
 Keep its content	Ponechat její obsah
 Keep on this page	Ponechat na této stránce
@@ -1610,7 +1624,9 @@ Layout checks	Kontroly rozvržení
 Layout properties	Vlastnosti rozvržení
 Layout space	Montážní prostor
 Layout spaces	Montážní prostory
+Lead a wire through it	Vést jím vodič
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Vést trasu bodem zde: přetáhněte jej a vodič, kabel nebo trubka se povede znovu, s poloměrem ohybu a mimo vše ostatní
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Vynechat ve 3D zobrazení navržené kabelové svazky: jejich úseky, ochrany a upevnění
 Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy místností a střechy ve 3D zobrazení
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
@@ -1926,6 +1942,7 @@ New scenario	Nový scénář
 New schematic page	Nová stránka schématu
 New scheme	Nové schéma
 New section	Nový oddíl
+New segment to	Nový úsek do
 New shaft	Nová šachta
 New stair	Nové schodiště
 New standard, e.g. acme	Nová norma, např. acme
@@ -2033,6 +2050,7 @@ No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: 
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
 No voltage: no source reaches this wire	Bez napětí: k tomuto vodiči nedosáhne žádný zdroj
 Node	Uzel
+Node {} and segment {} added	Uzel {} a úsek {} přidány
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 None: it stays dark	Žádný: zůstává tmavé
@@ -2140,8 +2158,10 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Jen hladké ot
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
 Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
 Only the devices of a structure	Pouze přístroje jedné struktury
+Only the differing aspects of another page	Jen odlišné aspekty jiné stránky
 Only the largest body	Jen největší těleso
 Only the selected devices ({})	Pouze vybrané přístroje ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Jen vodiče, které jsou od posledního seznamu nové nebo změněné, ze všech kabelových svazků a skříní; po uložení se zaznamenají jako exportované
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
 Only within the structure	Pouze v rámci struktury
@@ -2252,6 +2272,7 @@ Own groups	Vlastní skupiny
 Own picture	Vlastní obrázek
 Own place	Vlastní místo
 Own template	Vlastní šablona
+P&I diagram	Schéma P&I
 PCT loops (pre-planning)	Smyčky MaR (předběžný návrh)
 PDF with comments	PDF s komentáři
 PDF {}	PDF {}
@@ -2293,6 +2314,7 @@ Pages of the panel layout and of buildings stay in their project	Stránky rozvr�
 Pages of the selected block	Stránky vybraného bloku
 Pages sorted by designation	Stránky seřazené podle označení
 Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
+Pair cross-reference	Párový odkaz
 Pair objects by	Párovat objekty podle
 Paired objects: {}	Spárované objekty: {}
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
@@ -2378,6 +2400,7 @@ Place the georeferenced point everything is measured from	Umístit georeferencov
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
 Place the imported symbol	Umístit importovaný symbol
 Place with the mouse	Umístit myší
+Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
 Placed here: {}	Zde umístěno: {}
@@ -2393,8 +2416,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Umístí najednou všechny přístroje v seznamu, každý vedle předchozího. Ctrl+klik nebo Shift+klik v seznamu vybere některé z nich.
 Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
+Placing {} devices in a row	Umísťování {} přístrojů v řadě
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Plánovat přístroje v jednopólovém schématu, generovat schéma zapojení a udržovat obě synchronizovaná
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Plánované přístroje zpřesněné na přístroj, který má jejich hodnoty, a kontejnery a segmenty, v nichž nic jiného není. Přístroje zůstanou; plánovaný výkon a napětí se odstraní také.
 Plant layout	Dispozice zařízení
@@ -2449,6 +2474,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Ztrátový vý
 Power: {} W	Výkon: {} W
 Pre-planning (CSV, Excel)	Předběžné plánování (CSV, Excel)
 Prefix	Předpona
+Prefix by the kind of the target page	Předpona podle druhu cílové stránky
 Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
 Preview	Náhled
@@ -2505,6 +2531,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Skupiny vlastností
 Property placement	Umístění vlastností
 Property removed with {} values	Vlastnost odebrána s {} hodnotami
+Protection {} added	Ochrana {} přidána
+Protections	Ochrany
 Publish	Publikovat
 Punch of the size, else contour	Razník dané velikosti, jinak obrys
 Punching code	Děrovací kód
@@ -2764,8 +2792,10 @@ Routing around symbols	Vedení kolem symbolů
 Routing path	Trasa vedení
 Routing path {} – double-click or Enter to finish	Trasa vedení {} – poklikáním nebo Enter ukončíte
 Routing paths	Trasy vedení
+Routing rule set for the wire {}	Pravidlo vedení nastaveno pro vodič {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabely a vodiče se znovu trasují… zobrazené trasy jsou z doby před poslední změnou
 Row	Řádek
+Row before the column	Řádek před sloupcem
 Row distance	Vzdálenost řad
 Row drawing	Kresba řádku
 Row labels	Popisky řádků
@@ -2815,11 +2845,13 @@ Save locally	Uložit místně
 Save locally to {}	Uložit místně do {}
 Save locally; {} on the project server stays unchanged	Uložit místně; {} na serveru projektů zůstane beze změny
 Save machine…	Uložit stroj…
+Save new wires…	Uložit nové vodiče…
 Save or cancel the changes to edit another property.	Uložte nebo zrušte změny, abyste mohli upravit jinou vlastnost.
 Save page as macro…	Uložit stránku jako makro…
 Save page as template	Uložit stránku jako šablonu
 Save page as template…	Uložit stránku jako šablonu…
 Save programs…	Uložit programy…
+Save removal list…	Uložit seznam k odstranění…
 Save selection as macro…	Uložit výběr jako makro…
 Save shared projects to the project server automatically	Automaticky ukládat sdílené projekty na projektový server
 Save the box content as the macro in the library	Uložit obsah rámečku jako makro do knihovny
@@ -2892,8 +2924,11 @@ See-through PV modules	Průhledné FV moduly
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Pohled na čelní strany konektorů; barvy jsou barvy vodičů a žil kabelů na pinech.
 Segment table	Tabulka segmentů
 Segment {}	Segment {}
+Segment {} added	Úsek {} přidán
+Segment {} deleted	Úsek {} smazán
 Segment {} shares its id with another segment and cannot be changed here	Segment {} má stejné ID jako jiný segment a zde jej nelze změnit
 Segments	Úseky
+Segments joined to {}	Úseky spojeny do {}
 Segregation	Oddělení
 Segregation factor	Faktor oddělení
 Select / move (Esc)	Vybrat / přesunout (Esc)
@@ -3110,6 +3145,7 @@ Spline	Spline
 Split down	Rozdělit dolů
 Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
+Split the segment here	Rozdělit zde úsek
 Stamp	Razítko
 Standard form of the report	Standardní formulář výkazu
 Standard size	Standardní velikost
@@ -3238,6 +3274,7 @@ Take the room out of the building; it stays where it stands	Vyjmout místnost z 
 Take the selection into the macro box; an update of the box replaces it	Zahrnout výběr do rámečku makra; aktualizace rámečku ho nahradí
 Take the selection out of the macro box; its items stay on the page	Vyjmout výběr z rámečku makra; jeho prvky zůstanou na stránce
 Taken into the drawing: drawn faded	Převzato do výkresu: zobrazeno vybledle
+Taken out	Vyjmuto
 Taken over: {} mounting plates and planes, {} items changed	Převzaté montážní desky a roviny: {}, změněné prvky: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Převezme vrstvy ze schématu nastavení, např. exportovaného z jiného projektu
 Takes the comments as function texts (matched by address)	Převezme komentáře jako texty funkcí (přiřazené podle adresy)
@@ -3571,6 +3608,7 @@ The wire tool routes around symbols and other wires	Nástroj pro vodiče vede vo
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Vodiče za jeho póly (1 do 2, 3 do 4, N do N') přebírají potenciál před nimi, s jeho barvou a průřezem: vodič za jističem je stále L1
 The wires get the free cores of the cable in order (left to right)	Vodiče dostanou postupně (zleva doprava) volné žíly kabelu
 The wires of the connection take these values again	Vodiče spojení znovu převezmou tyto hodnoty
+The workshop has taken these wires out: they leave the removal list	Dílna tyto vodiče vyjmula: zmizí ze seznamu k odstranění
 The workspace file holds no workspace	Soubor pracovních prostorů neobsahuje žádný pracovní prostor
 The workspace of the command line could not be opened: {}	Pracovní prostor z příkazového řádku nelze otevřít: {}
 The year of the room is calculated sky patch by sky patch	Rok místnosti se počítá pole oblohy po poli oblohy
@@ -3803,6 +3841,7 @@ Where the roof was clicked in the 3D view	Kde se ve 3D pohledu kliklo na střech
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Odkud pochází struktura přístroje: aspekty shodné se strukturou kolem symbolu jsou zděděné a mění se, když se přesune do rámečku struktury nebo z něj; ostatní aspekty patří přístroji a zůstávají.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Kde vodič začíná a končí: přípojný bod z dat artiklu, bod vygenerovaný ze šablony funkce, nebo střed přístroje, pokud žádný přípojný bod neodpovídá
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Zda sloupce začínají znovu na každé stránce, nebo pokračují přes stránky projektu nebo stejné struktury
+Which representation types refer to each other	Které typy zobrazení na sebe navzájem odkazují
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Když nástroj čeká na bod: zadejte jej v mm jako x y od základního bodu, @dx dy nebo @délka<úhel od posledního bodu, nebo !x y na stránce; působí jako kliknutí
 Who created the project on the project server and when; not the drawing author below	Kdo a kdy vytvořil projekt na projektovém serveru; nejde o autora výkresu níže
 Who deleted an object is shown once the changes are saved	Kdo objekt smazal, se zobrazí po uložení změn
@@ -3843,6 +3882,7 @@ Wire {} – {}  {} mm	Vodič {} – {}  {} mm
 Wires and potentials	Vodiče a potenciály
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Vodiče mezi přípoji symbolů tekutinových mechanismů a P&ID jsou hadice / potrubí: vlastní sítě, číslované číslováním vodičů, uvedené v seznamu hadic.
 Wires crossing without connection	Vodiče křížící se bez spojení
+Wires for wire machines	Vodiče pro stroje na vodiče
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Odtud musí vycházet vodiče ve všech čtyřech směrech. Do té doby je spojení řetězeno v pořadí ve schématu.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Vodiče třídy převezmou její barvu, průřez a typ vodiče, pokud nejsou nastaveny na vodiči nebo jeho bodu definice spojení; třída je nikdy nespojí.
 Wires of the connection	Vodiče spojení
@@ -3866,6 +3906,7 @@ Without bus system	Bez sběrnicového systému
 Without it, a report with no rows has no page. A block without groups always has one.	Bez ní nemá sestava bez řádků žádnou stránku. Blok bez skupin má vždy jednu.
 Without picture	Bez obrázku
 Without power loss data: {}	Bez údaje o ztrátovém výkonu: {}
+Without the page on the same page	Bez stránky na téže stránce
 Work area	Pracovní oblast
 Work area {}	Pracovní oblast {}
 Work areas	Pracovní oblasti
@@ -4126,6 +4167,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	Chyby: {}, upozornění: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	V datech projektu: chyby {}, upozornění {}, poznámky {}; inženýrská kontrola: chyby {}, upozornění {}
 {} example catalog parts refreshed	Aktualizováno artiklů ukázkového katalogu: {}
+{} exported wires were deleted or changed	Smazané nebo změněné exportované vodiče: {}
 {} favorites added	Přidáno oblíbených: {}
 {} field wiring problems (see Check)	{} problémů polní kabeláže (viz Kontrola)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} souborů projektu se změnilo od jeho posledního uložení zde (sloučení?) a kontrola dat projektu našla {} chyb: ověřte projekt, abyste je viděli a opravili
@@ -4192,6 +4234,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} přesunuto
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}
+{} new, {} changed, {} exported and unchanged	Nové: {}, změněné: {}, exportované a beze změny: {}
 {} notes	Poznámky: {}
 {} objects	Objekty: {}
 {} objects copied to {}	Objekty ({}) zkopírovány do {}
@@ -4283,6 +4326,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires changed	Změněno vodičů: {}
 {} wires numbered	Očíslováno vodičů: {}
+{} wires recorded as exported	Vodiče zaznamenané jako exportované: {}
 {} wires, {} cables and {} tubes routed	Vedeno vodičů: {}, kabelů: {} a trubek: {}
 {} wires, {} – {} mm	Vodiče: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} vede přes své průchozí body: {} mm

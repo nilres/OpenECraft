@@ -14,7 +14,8 @@ pub enum Target {
     Layout { enclosure: usize, id: u64, three_d: bool },
 }
 
-fn title(key: &str) -> &'static str {
+/// The name of a representation type.
+pub fn representation_title(key: &str) -> &'static str {
     match key {
         "graphics" => tr("Graphics"),
         "preplanning" => tr("Pre-planning"),
@@ -41,11 +42,11 @@ pub fn entries(prj: &Project, tag: &str) -> Vec<(String, Target)> {
                 let name = prj.symbol(&s.sym).map(|d| tr(d.name).to_string()).unwrap_or_default();
                 if s.label.is_empty() { name } else { format!("{name} {}", s.label) }
             });
-            (format!("{place}   {} · {}", title(p.ty.key), what.unwrap_or_default()), Target::Page { page, id: p.id })
+            (format!("{place}   {} · {}", representation_title(p.ty.key), what.unwrap_or_default()), Target::Page { page, id: p.id })
         }
         Container::Enclosure(enclosure) => {
             let three_d = p.ty.key == "layout_3d";
-            (format!("{}   {}", prj.layout.enclosures[enclosure].name, title(p.ty.key)), Target::Layout { enclosure, id: p.id, three_d })
+            (format!("{}   {}", prj.layout.enclosures[enclosure].name, representation_title(p.ty.key)), Target::Layout { enclosure, id: p.id, three_d })
         }
     });
     found.collect()

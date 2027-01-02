@@ -151,6 +151,12 @@ pub const MAX_LINK_LEN: usize = 2048;
 /// (`openecraft_core::collected_files`).
 pub const COLLECTED: &str = "document:";
 
+/// The name of the collected file a link means (`document:<name>`); none for another link.
+pub fn collected_name(link: &str) -> Option<&str> {
+    let link = link.trim();
+    link.get(..COLLECTED.len()).filter(|s| s.eq_ignore_ascii_case(COLLECTED)).map(|_| &link[COLLECTED.len()..])
+}
+
 /// Longest name of a link.
 pub const MAX_LINK_TITLE_LEN: usize = 256;
 
