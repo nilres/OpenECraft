@@ -30,7 +30,9 @@ description et le nombre de pages et d'appareils qui le portent, les niveaux de
 l'arborescence des pages d'abord : la légende en tête de la documentation. *Totaux des
 câbles par type* additionne les longueurs de câble par article (les câbles sans article
 par type, âmes et section) avec une ligne de total ; les câbles sans longueur ajoutent
-`+ ?`. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
+`+ ?`. Il nomme le câble le plus long et, pour un article avec `Stock length: 70 m` dans ses
+données, les tourets à commander : aucun câble n'est fait de deux morceaux, trois câbles de 40 m
+demandent donc trois tourets de 70 m. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
 goulottes et des rails de montage de toutes les enveloppes par article et donne les
 barres à commander : de la longueur dans les données de l'article
 `Stock length: 2000 mm`, sinon de la longueur d'un article vendu à la pièce, sinon de la

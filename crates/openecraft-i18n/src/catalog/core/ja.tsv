@@ -2262,6 +2262,7 @@ Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	各ページのしおりの文字列。表題欄のプレースホルダーを使用、例: {sheet} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名と説明）
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
@@ -2361,6 +2362,8 @@ The middle of the task area has to lie in the floor plan of {}	作業領域の�
 The missing history of {} library items was added to the master library	{} 個のライブラリ項目の不足している履歴をマスターライブラリに追加しました
 The mounting plate of {} does not fit into {}	{} の取付板は {} に入りません
 The next free id is already in use	次の空き ID はすでに使用されています
+The node {} does not lie between two segments	ノード{}は2つのセグメントの間にありません
+The node {} has connectors: its segments end there	ノード{}にはコネクタがあり、セグメントはそこで終わります
 The number of the simulation step is too large: {}	シミュレーションのステップの数値が大きすぎます: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
@@ -2434,6 +2437,7 @@ The scale must be greater than 0	尺度は 0 より大きくしてください
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です
+The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
@@ -2601,6 +2605,7 @@ Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
 Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
