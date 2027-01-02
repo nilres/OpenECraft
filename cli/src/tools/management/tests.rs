@@ -1623,5 +1623,11 @@ fn copy_pages_from_project_takes_the_pages_of_a_working_section() {
     assert_eq!(copied(json!({ "working_section": "some" })), Ok(2));
     assert_eq!(copied(json!({ "working_section": "some", "structure": structure })), Ok(1));
     assert!(copied(json!({ "working_section": "missing" })).is_err());
+    let other = from.pages.iter().find(|p| p.description != "kept" && transfer::copies(p.kind)).map(|p| from.page_full_name(p)).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let names = format!("{},{other}", from.page_full_name(&from.pages[found[0]]));
+    let out = run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "working_section": "some", "pages": names })).unwrap();
+    assert_eq!((out["pages"].as_array().unwrap().len(), out["skipped"].as_array().unwrap().len()), (1, 1), "a page named outside the section is told of");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -1064,13 +1064,15 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let kept = |id: &u64| section.as_ref().is_none_or(|ids| ids.contains(id));
     let (names, structure) = (page_list(a), a.str("structure").map(str::trim).unwrap_or_default());
     let mut named = subproject::select_pages(&from, &names, "")?;
-    named.retain(kept);
     let mut by_filter = subproject::select_pages(&from, &[], structure)?;
     by_filter.retain(kept);
     if let (true, Some(ids)) = (names.is_empty() && structure.is_empty(), &section) {
         by_filter.clone_from(ids);
     }
-    let mut skipped = Vec::new();
+    // A page named outside the working section is told of, not left out silently.
+    let outside = from.pages.iter().filter(|p| named.contains(&p.id) && !kept(&p.id));
+    let mut skipped: Vec<String> = outside.map(|p| p.name.clone()).collect();
+    named.retain(kept);
     let mut pages = named.clone();
     for id in by_filter {
         let Some(pg) = from.pages.iter().find(|p| p.id == id) else { continue };
