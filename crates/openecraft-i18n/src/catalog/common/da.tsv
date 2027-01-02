@@ -518,6 +518,7 @@ No circuit {}	Ingen kreds {}
 No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
 No connection {}	Ingen forbindelse {}
+No copper bar {}	Ingen kobberskinne {}
 No core {} on cable {}	Ingen leder {} i kabel {}
 No device {}	Ingen enhed {}
 No enclosure in the panel layout yet.	Der er endnu ingen kapsling i tavlelayoutet.
@@ -670,6 +671,7 @@ Part data is maintained in the parts management	Artikeldata vedligeholdes i arti
 Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
 Partition	Skillevæg
@@ -1092,6 +1094,7 @@ Window	Vindue
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
 Wire colours	Ledningsfarver
+Wire list	Ledningsliste
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering
 Wired	Trukket
@@ -1142,6 +1145,7 @@ yes	ja
 {} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
+{} errors, {} warnings	{} fejl, {} advarsler
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is missing at this revision	{} mangler i denne revision
@@ -1157,6 +1161,7 @@ yes	ja
 {} parts	{} artikler
 {} projects	{} projekter
 {} users	{} brugere
+{} wires have no length yet: they are not in the list of new wires	{} ledninger har endnu ingen længde: de er ikke på listen over nye ledninger
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, sammen med lederen til {}
 {}: {}	{}: {}

@@ -521,6 +521,7 @@ No circuit {}	Nincs {} áramkör
 No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No connection {}	Nincs {} összeköttetés
+No copper bar {}	Nincs ilyen rézsín: {}
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
 No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekrény.
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Az alkatrészadatok karbantartá
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
@@ -1097,6 +1099,7 @@ Window	Ablak
 Wire	Vezeték
 Wire colour code {} is used {} times (wires, potentials, wire default)	A(z) {} érszínkód {} alkalommal használt (vezetékek, potenciálok, alapértelmezés)
 Wire colours	Érszínek
+Wire list	Vezetéklista
 Wire number	Vezetékszám
 Wire numbering	Vezetékszámozás
 Wired	Bekötve
@@ -1147,6 +1150,7 @@ yes	igen
 {} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
+{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból
@@ -1162,6 +1166,7 @@ yes	igen
 {} parts	{} alkatrész
 {} projects	{} projekt
 {} users	{} felhasználó
+{} wires have no length yet: they are not in the list of new wires	{} vezetéknek még nincs hossza: nincsenek az új vezetékek listáján
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
 {}: {}	{}: {}

@@ -407,6 +407,22 @@ artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositi
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
 se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
 
+**Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
+o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
+artículo puede tener varias entradas; sus cantidades se suman. El panel muestra cuántos se usan y cuántos quedan, contados
+como en la lista de materiales, y muestra los artículos usados que no están en la lista. La comprobación
+`monitored_parts` avisa de un artículo usado más veces de lo permitido y señala lo que queda por usar. La lista no cambia
+ni los dispositivos ni la lista de materiales.
+*Colocar dispositivo* en una entrada cuelga el artículo del puntero: el siguiente clic en una página coloca un dispositivo
+con él. Un artículo usado que no está en la lista también se puede arrastrar a una página. *Importar CSV / Excel* lee
+entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
+lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
+rechazar el archivo.
+*Por grupo de productos* muestra los artículos, también los usados que no están en la lista, por grupo principal y grupo de
+productos en el orden de sus números; sin ello están en el orden de entrada.
+Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
+`import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

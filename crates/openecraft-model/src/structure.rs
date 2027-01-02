@@ -572,6 +572,26 @@ pub fn parse_designation(s: &str) -> Option<(Dt, BTreeMap<String, String>)> {
     rest.is_empty().then_some((dt, codes))
 }
 
+/// The aspects of the page designation `there` that differ from those of `here`; all of `there` where it lacks an aspect
+/// `here` has, which the rest alone would not tell.
+pub fn differing_designation(there: &str, here: &str) -> String {
+    let (Some((own, own_codes)), Some((other, other_codes))) = (parse_designation(there), parse_designation(here)) else {
+        return there.to_string();
+    };
+    let code = |codes: &BTreeMap<String, String>, k: &PageAspectKind| codes.get(k.key).cloned().unwrap_or_default();
+    let structure = Aspect::ALL.into_iter().map(|a| (own.get(a).to_string(), other.get(a).to_string(), a.prefix()));
+    let codes = PAGE_ASPECTS.iter().map(|k| (code(&own_codes, k), code(&other_codes, k), k.prefix));
+    let mut differing = String::new();
+    for (own, _, prefix) in structure.chain(codes).filter(|(own, other, _)| own != other) {
+        if own.is_empty() {
+            return there.to_string();
+        }
+        differing += prefix;
+        differing += &own;
+    }
+    differing
+}
+
 /// Does a page have every aspect and page aspect a designation sets (see
 /// [`parse_designation`])?
 pub fn page_matches(page: &Page, dt: &Dt, codes: &BTreeMap<String, String>) -> bool {

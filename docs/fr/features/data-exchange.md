@@ -83,6 +83,12 @@ sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichi
 Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
 pages. Un mot de passe n'est jamais conservé.
 
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
+
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille
 et prend l'échelle, la largeur ou la hauteur ; il n'est jamais réduit sans demande, un bouton
