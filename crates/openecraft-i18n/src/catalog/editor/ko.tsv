@@ -10,6 +10,7 @@
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
 (no category)	(범주 없음)
+(not in this project)	(이 프로젝트에 없음)
 (project default)	(프로젝트 기본값)
 (repairable)	(복구 가능)
 (set, type to replace)	(설정됨, 입력하여 바꾸기)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 아직 회로도에 없음
 A ? is the place of a number not given yet	?는 아직 부여하지 않은 번호의 자리입니다
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	분류 체계를 포함한 BMEcat 카탈로그 또는 열 code, name 및 parent 또는 level이 있는 CSV 목록
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	열린 페이지에 선택한 축척의 그래픽으로 배치하는 DXF 또는 DWG 도면
 A DXF or DWG drawing becomes a macro	DXF 또는 DWG 도면이 매크로가 됩니다
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	도면 아래에 놓는 다른 공종의 DXF 또는 DWG: 파일에 연결하고, 포함된 사본으로 저장하며, 원점 기준으로 배치
@@ -333,6 +335,7 @@ Aspects of the pages	페이지의 측면
 Aspects, identifiers and work areas as a file for other projects	다른 프로젝트용 파일로 저장한 측면, 식별자 및 작업 영역
 Assembly {}	어셈블리 {}
 Assembly: {}	어셈블리: {}
+Assign	할당
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	연결 지정: 회로도에서 두 장치 사이의 전선을 선택 › 하네스에 지정.
 Assign crossed wires	교차된 전선 지정
 Assign numbers	번호 부여
@@ -553,7 +556,10 @@ Circle	원
 Circuits of a generic manifold	일반 분배기의 회로 수
 Circuits of the schematic	회로도의 회로
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	피뢰 시스템 등급: 인하 도선 간격, 평지붕 메시 및 보호각
+Class of the parts	부품의 클래스
 Class {}	등급 {}
+Class {} assigned to {} parts	클래스 {}을(를) 부품 {}개에 할당했습니다
+Classes (CSV, BMEcat)	클래스 (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor 및 기타 에이전트는 Model Context Protocol을 통해 편집기에 열린 프로젝트를 사용할 수 있습니다. 토큰이 있는 이 컴퓨터의 프로그램만 접근할 수 있습니다.
 Clear	지우기
 Clear the search	검색 지우기
@@ -596,6 +602,7 @@ Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	클릭하여 다음 조각 그리기 · 아직 그려지지 않은 연결 지점: {} · Esc로 종료
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
 Click to place a comment	클릭하여 주석 배치
+Click to place a copy, as often as needed · Esc or right click to finish	클릭하여 복사본 배치(반복 가능) · Esc 또는 오른쪽 클릭으로 종료
 Click to place the markup text	클릭하여 마크업 텍스트 배치
 Click to place the text from the field below	클릭하여 아래 필드의 텍스트 배치
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	클릭하여 {}({}) 배치, 이후 {}개 더 · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 종료
@@ -680,6 +687,7 @@ Compares the size of the cabinets and the number, size, place and parts of their
 Comparison scheme {}	비교 스키마 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	전체 태그: {}\n여기에 없는 측면은 페이지(=기능 +위치) 또는 기호가 있는 구조 박스에서 가져옵니다.
 Completed planning data ({})	완료된 계획 데이터({})
+Component	구성품
 Concrete base	콘크리트 받침
 Condition (OPTION=value & …)	조건(OPTION=값 & …)
 Conductive frame	도전성 프레임
@@ -1081,6 +1089,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	페이지를 클릭할 때마다 다음 것을 배치합니다. Esc로 종료
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	각 그룹은 해당 연결에 자체 방식으로 번호를 지정하고 나머지는 여기의 설정으로 지정합니다. 그룹을 변경하려면 스키마를 저장하고 편집한 다음 다시 사용하십시오
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
@@ -1364,6 +1373,7 @@ German zones (DIN 18015-3)	독일 구역 (DIN 18015-3)
 Getting started	시작하기
 Give new ID	새 ID 부여
 Give these pages the next free numbers	이 페이지에 다음 빈 번호 부여
+Gives all imported parts a class and, by the import scheme, its product group	가져온 모든 부품에 클래스를 지정하고 가져오기 스키마에 따라 제품 그룹을 지정합니다
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	문자가 맞지 않는 장치에 해당 클래스의 코드를 지정합니다(모든 기능). 이미 사용 중인 태그는 다음 번호를 받습니다
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	프로젝트 폴더에 새 프로젝트 ID를 부여합니다. 예: 직접 복사하여 별도 프로젝트로 만들 폴더
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	선택한 방의 창문에 일반 블라인드를 지정하거나, 블라인드를 내리거나 올리거나 제거합니다. 특정 시점의 주광은 블라인드를 포함해 계산됩니다
@@ -1394,7 +1404,9 @@ Group as assembly	어셈블리로 그룹화
 Group column	그룹 열
 Group in the symbol list, e.g. your company	심볼 목록의 그룹(예: 회사 이름)
 Group the devices by their type (%, the type number of their part)	유형별로 장치 그룹화(%, 부품의 형식 번호)
+Groups by a device that is not in this project, which number nothing: {}	이 프로젝트에 없는 장치의 그룹으로 번호를 지정하지 않음: {}
 Groups shown	표시되는 그룹
+Groups, in this order: {}	그룹(이 순서): {}
 Guides (not imported)	안내선(가져오지 않음)
 HEATER=yes	HEATER=yes
 Half down	절반 내림
@@ -1403,6 +1415,7 @@ Handed off as job {}	작업 {}(으)로 인계했습니다
 Handle	기준점
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	배치하는 항목의 기준점, 오프셋, 이격 거리, 가운데 맞춤, 반복 및 길이. 미리보기는 클릭의 결과를 보여 줍니다.
 Handle: {} · {}: next handle	기준점: {} · {}: 다음 기준점
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	선택 항목의 복사본을 커서에 붙입니다: 클릭할 때마다 새 장치 태그가 있는 복사본을 배치하며, Esc 또는 오른쪽 클릭으로 종료합니다. 클립보드는 변경되지 않습니다
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
 Harness navigator	하네스 탐색기
 Harness {} cannot be told from another one by its tag: rename it	하네스 {}은(는) 태그로 다른 하네스와 구별할 수 없습니다. 이름을 바꾸세요
@@ -1490,6 +1503,7 @@ Identifiers	식별자
 Identifiers in use that are not defined are reported by the check.	정의되지 않은 사용 중인 식별자는 검사에서 보고됩니다.
 Identifiers of the structure management	구조 관리의 식별자
 Identifying letters	식별 문자
+Identifying letters separated by blanks, e.g. X M	공백으로 구분한 식별 문자, 예: X M
 Illuminance outside	바깥 조도
 Image drawn when the part has no picture	부품에 이미지가 없을 때 그리는 이미지
 Image…	이미지…
@@ -2069,6 +2083,7 @@ No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	여기에는 케이블 없는 연결이 없습니다. 위치 간 연결에는 두 장치의 태그에 모두 위치(+)가 필요합니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No designation changes.	변경되는 명칭이 없습니다.
+No device	장치 없음
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	아직 장착 데이터가 있는 장치가 없습니다: 장치에 치수가 있는 부품을 할당하십시오(속성 › 부품).
 No differences to {}.	{}와(과) 차이점이 없습니다.
@@ -2272,6 +2287,7 @@ Open arrow	열린 화살표
 Open as copy	복사본으로 열기
 Open as project	프로젝트로 열기
 Open cable ducts	케이블 덕트 열기
+Open classes…	클래스 열기…
 Open demo project	데모 프로젝트 열기
 Open door	도어 열기
 Open in a new page tab	새 페이지 탭에서 열기
@@ -2679,7 +2695,9 @@ Rails, ducts and busbars shorter than this are hard to cut	이보다 짧은 레�
 Raised	올림
 Rated current of the supply	전원 공급의 정격 전류
 Read a file of the other system (CSV or JSON) and review the changes	다른 시스템의 파일(CSV 또는 JSON)을 읽고 변경 내용 검토
+Read with the import scheme {}	가져오기 스키마 {}(으)로 읽었습니다
 Readdress card	카드 주소 재지정
+Reading the classes	클래스를 읽는 중
 Reading the folder…	폴더를 읽는 중…
 Reading the reference drawing failed: {}	참조 도면을 읽지 못했습니다: {}
 Reading the reference drawings	참조 도면을 읽는 중
@@ -3253,6 +3271,7 @@ Sort pages by designation	식별자순으로 페이지 정렬
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	각 레벨의 식별자를 한 번 정렬합니다. 그 후에도 수동으로 이동할 수 있습니다
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)
 Source and target	원본과 대상
+Source and target of cables	케이블의 원본과 대상
 Source and target of connections	연결의 원본과 대상
 Source language	원본 언어
 Source or target	원본 또는 대상
@@ -3506,6 +3525,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
+The end at a terminal or plug	단자 또는 플러그 쪽 끝
+The end whose device has these letters	장치에 이 문자가 있는 끝
+The end whose device tag comes first	장치 태그가 먼저 오는 끝
+The end whose structure identifiers come first	구조 식별자가 먼저 오는 끝
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
 The export profile {} belongs to another export: choose another name	내보내기 프로필 {}은(는) 다른 내보내기에 속합니다. 다른 이름을 선택하세요
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
@@ -3513,6 +3536,7 @@ The file could not be imported as parts.	파일을 부품으로 가져올 수 �
 The file has settings this version does not know, they are left out: {}	파일에 이 버전이 알지 못하는 설정이 있어 제외합니다: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	모두의 목록이 아니라 첫 번째 주 기능과 장치 박스만; 주 기능의 보조 접점은 항상 나열
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	두 끝을 구별하는 첫 번째 규칙이 결정합니다. 없으면 케이블의 첫 연결의 원본이 케이블의 원본입니다. 케이블 보고서에는 원본이 먼저 나옵니다.
 The form comes from the standard {}: make a new scheme of it to change it	양식은 표준 {}에서 왔습니다. 변경하려면 새 스키마를 만드십시오
 The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
 The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.
@@ -3595,6 +3619,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	단자대의 단자 순서가 변경됩니다
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	프로젝트의 라이브러리 항목을 찾는 순서 있는 표준, 종류별 목록, 그리고 각 항목의 표준과 고정
 The other paste commands go before this setting.	다른 붙여넣기 명령이 이 설정보다 우선합니다.
+The other way round than the rules for cables say; the reports of the cable follow	케이블 규칙과 반대 방향이며 케이블 보고서도 이를 따릅니다
 The page belongs to a switched-off option – read only	이 페이지는 비활성 옵션에 속합니다 – 읽기 전용
 The page has changed	페이지가 변경되었습니다
 The page keeps this grid size; the other pages use yours	이 페이지는 이 그리드 크기를 유지하고, 다른 페이지는 사용자의 크기를 사용합니다
@@ -3642,6 +3667,7 @@ The point's coordinates in the coordinate reference system	좌표 참조계에�
 The post; its accessories are the table beams, rails and clamps	말뚝; 부속품은 가대 보, 레일과 클램프입니다
 The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있습니다
 The profile is not there any more	프로필이 더 이상 없습니다
+The program brings no classes: open a file with those of your classification system.	프로그램에는 클래스가 없습니다. 사용하는 분류 체계의 클래스가 있는 파일을 여십시오.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	프로젝트를 열고 있는 프로그램이 아직 이 컴퓨터를 허용하지 않았습니다: 변경 내용은 이 창에만 있으며 전송되지 않았습니다. 이 컴퓨터가 허용될 때까지 창을 열어 두거나 저장 형식으로 변경 내용을 다른 위치에 저장하십시오.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
@@ -3780,6 +3806,7 @@ This editor has the project open: close it, then try again	이 편집기에 프�
 This end is connected; with the other end the wire is wired	이 끝이 연결되었습니다. 다른 끝도 연결하면 배선이 완료됩니다
 This format is saved when the property is saved in the property database.	이 형식은 속성 데이터베이스에서 속성을 저장할 때 저장됩니다.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	이 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 마우스 포인터와 다른 위치에 그립니다. OpenECraft는 시스템 제목 표시줄을 유지합니다
+This group numbers nothing: choose its device in this project	이 그룹은 번호를 지정하지 않습니다: 이 프로젝트에서 장치를 선택하십시오
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	이 설치는 패키지 관리자나 수동으로 업데이트됩니다. OpenECraft는 새 릴리스를 알리기만 합니다.
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
@@ -4010,7 +4037,6 @@ Whole building	건물 전체
 Whole line-up	전체 열
 Whole page	페이지 전체
 Whole page: {}	페이지 전체: {}
-Whole project	전체 프로젝트
 Whole words	단어 단위로
 Width / going	폭 / 발판
 Width / height (mm)	너비 / 높이(mm)
@@ -4398,6 +4424,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, 제거됨
 {} modules	모듈 {}개
 {} modules, {} kWp	모듈 {}개, {} kWp
+{} more: search for a code or a name	{}개 더 있음: 코드 또는 이름으로 검색하십시오
 {} moved	{}을(를) 이동했습니다
 {} names were taken there and were given new ones.	{}개의 이름이 대상에서 이미 사용 중이어서 새 이름을 받았습니다.
 {} new texts in the dictionary	사전의 새 텍스트 {}개

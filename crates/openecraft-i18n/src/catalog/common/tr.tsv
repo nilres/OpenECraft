@@ -34,6 +34,7 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
+All connections of the filter	Filtrenin tüm bağlantıları
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tüm sözcükler bulunmalıdır; AND, OR ve NOT büyük harfle, metinler tırnak içinde, * ve ? joker karakter olarak
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
@@ -111,12 +112,15 @@ Check settings	Kontrol ayarları
 Check {} failed: {}	{} kontrolü başarısız oldu: {}
 Checking the project	Proje kontrol ediliyor
 Checks	Kontroller
+Choose class…	Sınıf seç…
 Circuit	Devre
 Circuit breaker	Minyatür devre kesici
 Circuits	Devreler
 Class	Sınıf
+Class name	Sınıf adı
 Classes	Sınıflar
 Classification	Sınıflandırma
+Classification system	Sınıflandırma sistemi
 Clear filters	Filtreleri temizle
 Clearance bottom	Alt mesafe
 Clearance top	Üst mesafe
@@ -126,6 +130,7 @@ Close	Kapat
 Closed: nothing is routed along it	Kapalı: üzerinden hiçbir şey döşenmez
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Code	Kod
+Code of the class	Sınıfın kodu
 Coding: {}	Kodlama: {}
 Coil voltage	Bobin gerilimi
 Collision class	Çakışma sınıfı
@@ -138,7 +143,6 @@ Commercial data	Ticari veriler
 Compacting the database…	Veritabanı sıkıştırılıyor…
 Company	Şirket
 Comparison schemes	Karşılaştırma şemaları
-Component	Tekil parça
 Components (assembly)	Bileşenler (montaj grubu)
 Condition	Koşul
 Conductor	İletken
@@ -148,6 +152,7 @@ Connect	Bağlan
 Connected devices	Bağlı cihazlar
 Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
+Connection	Bağlantı
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection definition point	Bağlantı tanım noktası
@@ -279,6 +284,9 @@ Equipotential bonding	Eş potansiyel kuşaklama
 Error	Hata
 Errors	Hatalar
 Escape route	Kaçış yolu
+Every page	Her sayfa
+Every potential	Her potansiyel
+Every wire	Her tel
 Export	Dışa aktar
 Export as CSV…	CSV olarak dışa aktar…
 Export as JSON…	JSON olarak dışa aktar…
@@ -347,6 +355,8 @@ Grid	Izgara
 Group	Grup
 Group by	Gruplama ölçütü
 Group the pages by structure	Sayfaları yapıya göre grupla
+Grouping	Gruplama
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Bağlantının gruplaması (boş = yok): tel numaralandırmasının bir grubu aynı değerdeki tüm bağlantıları alabilir
 Groups	Gruplar
 Harness	Kablo demeti
 Harness data	Kablo demeti verileri
@@ -372,6 +382,7 @@ Image	Görüntü
 Images (PNG, JPEG)	Görüntüler (PNG, JPEG)
 Import	İçe aktar
 Import schemes	İçe aktarma şemaları
+Import schemes of parts	Parça içe aktarma şemaları
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
 Inch	İnç
 Incomplete	Eksik
@@ -448,6 +459,7 @@ Lifecycle	Yaşam döngüsü
 Light	Açık
 Light distribution	Işık dağılımı
 Lighting	Aydınlatma
+Limit	Sınır
 Limit (%)	Sınır (%)
 Limit of the glare rating	Kamaşma değerlendirmesinin sınırı
 Limits	Sınırlar
@@ -693,6 +705,7 @@ PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kulla
 PLC address {} used {} times on card {}	PLC adresi {0}, {2} kartında {1} kez kullanılıyor
 PLC card	PLC kartı
 PLC channels	PLC kanalları
+PLC connection points	PLC bağlantı noktaları
 PV array	PV dizisi
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ambalaj miktarı
@@ -1002,6 +1015,7 @@ Successor	Halef
 Summary	Özet
 Supplementary field	Ek alan
 Supplier	Tedarikçi
+Suppliers	Tedarikçiler
 Supply	Besleme
 Supply system	Besleme şebekesi
 Swing frame	Döner çerçeve
@@ -1020,6 +1034,7 @@ Tags to be numbered later (-K1?)	Sonra numaralandırılacak etiketler (-K1?)
 Target	Hedef
 Task area	Görev alanı
 Technical data	Teknik veriler
+Temperature	Sıcaklık
 Temperature-rise verification (IEC 61439-1)	Sıcaklık artışı doğrulaması (IEC 61439-1)
 Terminal	Klemens
 Terminal diagram	Klemens şeması
@@ -1037,8 +1052,10 @@ Text height in mm	mm cinsinden metin yüksekliği
 Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
+The catalog cannot be read: {}	Katalog okunamıyor: {}
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
+The classes cannot be read: {}	Sınıflar okunamıyor: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Sırasıyla komutlar: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
@@ -1067,6 +1084,7 @@ The project changed: the simulation starts at rest again	Proje değişti: simül
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The project has no collected file {}	Projede toplanan {} dosyası yok
 The project has no numbering scheme {}	Projede {} numaralandırma şeması yok
+The project has no parts import scheme {}	Projede {} parça içe aktarma şeması yok
 The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project name is empty	Proje adı boş
@@ -1080,6 +1098,7 @@ The short and long names of the manufacturers and suppliers	Üreticilerin ve ted
 The sign-in was cancelled	Oturum açma iptal edildi
 The symbol is placed in the project	Sembol projede kullanılıyor
 The template has no parameter {}	Şablonda {} parametresi yok
+The text is no BMEcat catalog	Metin bir BMEcat kataloğu değil
 The width and height of what the view shows dimensioned	Görünüşte gösterilen kısmın genişliği ve yüksekliği ölçülendirilir
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 There is no room for the items side by side	Öğeler için yan yana yer yok
@@ -1182,6 +1201,7 @@ Weight	Ağırlık
 When a symbol is placed	Bir sembol yerleştirildiğinde
 When devices the project has already are pasted	Projede zaten bulunan cihazlar yapıştırıldığında
 White	Beyaz
+Whole project	Tüm proje
 Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır
@@ -1240,6 +1260,7 @@ yes	evet
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} içinde zaten bir {} montaj düzlemi var
 {} cannot be operated by hand	{} elle kumanda edilemez
+{} cannot be read: {}	{} okunamıyor: {}
 {} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin

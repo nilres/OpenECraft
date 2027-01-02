@@ -10,6 +10,7 @@
 (included)	(ingår)
 (no cable highlighted)	(ingen kabel markerad)
 (no category)	(ingen kategori)
+(not in this project)	(inte i det här projektet)
 (project default)	(projektstandard)
 (repairable)	(reparerbar)
 (set, type to replace)	(angiven, skriv för att ersätta)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = inte i schemat ännu
 A ? is the place of a number not given yet	Ett ? håller platsen för ett nummer som ännu inte är tilldelat
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	En BMEcat-katalog som har med sitt klassificeringssystem, eller en CSV-lista med kolumnerna code, name och parent eller level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-ritning som grafik på den öppna sidan, i vald skala
 A DXF or DWG drawing becomes a macro	En DXF- eller DWG-ritning blir ett makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
@@ -342,6 +344,7 @@ Aspects of the pages	Sidornas aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, beteckningar och arbetsområden som en fil för andra projekt
 Assembly {}	Byggrupp {}
 Assembly: {}	Byggrupp: {}
+Assign	Tilldela
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tilldela förbindelser: välj ledningarna mellan två apparater i schemat › Tilldela kabelstam.
 Assign crossed wires	Tilldela korsade ledningar
 Assign numbers	Tilldela nummer
@@ -568,7 +571,10 @@ Circle	Cirkel
 Circuits of a generic manifold	Kretsar för en generisk fördelare
 Circuits of the schematic	Kretsar i schemat
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Åskskyddets klass: avståndet mellan nedledarna, maskan på platta tak och skyddsvinkeln
+Class of the parts	Artiklarnas klass
 Class {}	Klass {}
+Class {} assigned to {} parts	Klass {} tilldelad till {} artiklar
+Classes (CSV, BMEcat)	Klasser (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor och andra agenter kan använda projektet som är öppet i redigeraren via Model Context Protocol. Bara program på den här datorn som har token når det.
 Clear	Rensa
 Clear the search	Rensa sökningen
@@ -612,6 +618,7 @@ Click to add to the selected text.	Klicka för att lägga till i den markerade t
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klicka för att rita nästa del · anslutningspunkter som inte är ritade än: {} · Esc avslutar
 Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
 Click to place a comment	Klicka för att placera en kommentar
+Click to place a copy, as often as needed · Esc or right click to finish	Klicka för att placera en kopia, så ofta som behövs · Esc eller högerklick avslutar
 Click to place the markup text	Klicka för att placera markeringstexten
 Click to place the text from the field below	Klicka för att placera texten från fältet nedan
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klicka för att placera {} av {}, sedan {} till · {} rotera · {} spegla · Esc eller högerklick för att avsluta
@@ -699,6 +706,7 @@ Comparison scheme {}	Jämförelseschema {}
 Compartments: {}	Fack: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fullständig beteckning: {}\nAspekter som saknas här hämtas från sidan (=funktion +placering) eller från strukturrutan som symbolen ligger i.
 Completed planning data ({})	Avslutade planeringsdata ({})
+Component	Enskild del
 Concrete base	Betongfot
 Condition (OPTION=value & …)	Villkor (OPTION=värde & …)
 Conductive frame	Ledande stativ
@@ -1110,6 +1118,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Varje klick på sidan placerar nästa; Esc avslutar
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Varje grupp numrerar de förbindelser den tar på sitt eget sätt, inställningarna här numrerar resten. Spara ett schema, redigera det och använd det igen för att ändra grupperna
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
@@ -1400,6 +1409,7 @@ German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
 Give new ID	Ge nytt ID
 Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
+Gives all imported parts a class and, by the import scheme, its product group	Ger alla importerade artiklar en klass och enligt importschemat deras produktgrupp
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Ger projektmappen ett nytt projekt-ID, t.ex. en mapp som kopierats för hand och ska bli ett eget projekt
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Ger fönstren i det valda rummet ett vanligt solskydd, drar ner eller upp deras solskydd eller tar bort dem; dagsljuset vid en tidpunkt beräknas med dem
@@ -1430,7 +1440,9 @@ Group as assembly	Gruppera som byggrupp
 Group column	Grupperingskolumn
 Group in the symbol list, e.g. your company	Grupp i symbollistan, t.ex. ditt företag
 Group the devices by their type (%, the type number of their part)	Gruppera apparaterna efter typ (%, typnumret för deras artikel)
+Groups by a device that is not in this project, which number nothing: {}	Grupper efter en apparat som inte finns i projektet och som inte numrerar något: {}
 Groups shown	Visade grupper
+Groups, in this order: {}	Grupper, i denna ordning: {}
 Guides (not imported)	Stödlinjer (importeras inte)
 HEATER=yes	VÄRMARE=ja
 Half down	Halvt nere
@@ -1439,6 +1451,7 @@ Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, avstånd, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Hänger en kopia av markeringen på markören: varje klick placerar en med nya apparatbeteckningar, tills Esc eller ett högerklick; urklippet förblir oförändrat
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
 Harness navigator	Kabelstamsnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelstammen {} går inte att skilja från en annan på sin beteckning: byt namn på den
@@ -1526,6 +1539,7 @@ Identifiers	Beteckningar
 Identifiers in use that are not defined are reported by the check.	Använda beteckningar som inte är definierade rapporteras av kontrollen.
 Identifiers of the structure management	Strukturhanteringens beteckningar
 Identifying letters	Kodbokstäver
+Identifying letters separated by blanks, e.g. X M	Identifieringsbokstäver åtskilda av blanksteg, t.ex. X M
 Illuminance outside	Belysningsstyrka utomhus
 Image drawn when the part has no picture	Bild som ritas när artikeln saknar bild
 Image…	Bild…
@@ -2123,6 +2137,7 @@ No changes since revision {}.	Inga ändringar sedan revision {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Ingen förbindelse utan kabel här. Förbindelser mellan placeringar kräver en placering (+) i båda apparaternas beteckning.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No designation changes.	Inga beteckningar ändras.
+No device	Ingen apparat
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
 No differences to {}.	Inga skillnader mot {}.
@@ -2337,6 +2352,7 @@ Open arrow	Öppen pil
 Open as copy	Öppna som kopia
 Open as project	Öppna som projekt
 Open cable ducts	Öppna kabelkanaler
+Open classes…	Öppna klasser…
 Open demo project	Öppna demoprojekt
 Open door	Öppna dörren
 Open in a new page tab	Öppna i en ny sidflik
@@ -2756,7 +2772,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Skenor, kanaler och s
 Raised	Uppdragen
 Rated current of the supply	Matningens märkström
 Read a file of the other system (CSV or JSON) and review the changes	Läs en fil från det andra systemet (CSV eller JSON) och granska ändringarna
+Read with the import scheme {}	Läst med importschemat {}
 Readdress card	Adressera om kort
+Reading the classes	Läser klasserna
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
 Reading the project folder	Läser projektmappen
@@ -3348,6 +3366,7 @@ Sort pages by designation	Sortera sidor efter beteckning
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
+Source and target of cables	Källa och mål för kablar
 Source and target of connections	Källa och mål för förbindelser
 Source language	Källspråk
 Source or target	Källa eller mål
@@ -3612,6 +3631,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The enclosures bayed with this one beside it, as they stand in the line-up	Skåpen som är sammanbyggda med detta bredvid det, som de står i raden
+The end at a terminal or plug	Änden vid en plint eller kontakt
+The end whose device has these letters	Änden vars apparat har dessa bokstäver
+The end whose device tag comes first	Änden vars apparatbeteckning kommer först
+The end whose structure identifiers come first	Änden vars strukturbeteckningar kommer först
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The export profile {} belongs to another export: choose another name	Exportprofilen {} hör till en annan export: välj ett annat namn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
@@ -3619,6 +3642,7 @@ The file could not be imported as parts.	Filen kunde inte importeras som artikla
 The file has settings this version does not know, they are left out: {}	Filen har inställningar som den här versionen inte känner till; de utelämnas: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den första huvudfunktionen och apparatboxen, inte en lista över alla; huvudfunktionens hjälpkontakter listas alltid
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Den första regeln som skiljer de två ändarna åt avgör; utan en sådan är källan för kabelns första förbindelse kabelns källa. Kabelrapporter anger källan först.
 The folder holds no project folder (.oecproj file).	Mappen innehåller ingen projektmapp (.oecproj-fil).
 The folder holds several project folders: choose the folder of one of them.	Mappen innehåller flera projektmappar: välj mappen för en av dem.
 The form comes from the standard {}: make a new scheme of it to change it	Formuläret kommer från standarden {}: gör ett nytt schema av det för att ändra det
@@ -3704,6 +3728,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Plintarnas ordning på plintraden ändras
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De ordnade standarder som projektets biblioteksobjekt söks i, listorna för enskilda slag och varje objekt med sin standard och fästning
 The other paste commands go before this setting.	De andra inklistringskommandona går före den här inställningen.
+The other way round than the rules for cables say; the reports of the cable follow	Tvärtom mot vad reglerna för kablar säger; kabelns rapporter följer med
 The page belongs to a switched-off option – read only	Sidan hör till ett avstängt alternativ – skrivskyddad
 The page has changed	Sidan har ändrats
 The page keeps this grid size; the other pages use yours	Sidan behåller den här rutnätsstorleken; de andra sidorna använder din
@@ -3752,6 +3777,7 @@ The point's coordinates in the coordinate reference system	Punktens koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
 The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The profile is not there any more	Profilen finns inte längre
+The program brings no classes: open a file with those of your classification system.	Programmet har inga klasser med sig: öppna en fil med dem i ditt klassificeringssystem.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet som har projektet öppet har inte släppt in den här datorn än: dina ändringar finns bara i det här fönstret och har inte skickats. Håll det öppet tills den här datorn släpps in, eller spara ändringarna på en annan plats med Spara som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan inte längre sparas i webbläsarens filsystem; från och med nu sparas det i webbläsarens databas.
@@ -3897,6 +3923,7 @@ This editor has the project open: close it, then try again	Den här redigeraren 
 This end is connected; with the other end the wire is wired	Den här änden är ansluten; med den andra änden är ledningen inkopplad
 This format is saved when the property is saved in the property database.	Det här formatet sparas när egenskapen sparas i egenskapsdatabasen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Den här grafikdrivrutinen ritar ett fönster utan systemets namnlist förskjutet mot muspekaren: OpenECraft behåller den
+This group numbers nothing: choose its device in this project	Den här gruppen numrerar inget: välj dess apparat i det här projektet
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Den här installationen uppdateras av dess pakethanterare eller för hand: OpenECraft meddelar bara en ny version.
 This page	Den här sidan
 This page contains schematic content which is not evaluated on non-schematic pages.	Den här sidan innehåller schemainnehåll som inte utvärderas på sidor som inte är schemasidor.
@@ -4130,7 +4157,6 @@ Whole building	Hela byggnaden
 Whole line-up	Hela raden
 Whole page	Hel sida
 Whole page: {}	Hel sida: {}
-Whole project	Hela projektet
 Whole words	Hela ord
 Width / going	Bredd / steg
 Width / height (mm)	Bredd / höjd (mm)
@@ -4534,6 +4560,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, borttagen
 {} modules	{} moduler
 {} modules, {} kWp	{} moduler, {} kWp
+{} more: search for a code or a name	{} till: sök efter en kod eller ett namn
 {} moved	{} flyttad
 {} names were taken there and were given new ones.	{} namn var redan upptagna där och fick nya.
 {} new texts in the dictionary	{} nya texter i ordlistan

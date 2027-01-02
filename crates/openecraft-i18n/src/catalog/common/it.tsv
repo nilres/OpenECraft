@@ -34,6 +34,7 @@ Add link	Aggiungi link
 Add to favorites	Aggiungi ai preferiti
 Address	Indirizzo
 Administrator	Amministratore
+All connections of the filter	Tutti i collegamenti del filtro
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tutte le parole devono essere trovate; AND, OR e NOT in maiuscolo, testi tra virgolette, * e ? come caratteri jolly
 Aluminium	Alluminio
 Ambient temperature	Temperatura ambiente
@@ -111,12 +112,15 @@ Check settings	Impostazioni della verifica
 Check {} failed: {}	Verifica {} non riuscita: {}
 Checking the project	Verifica del progetto in corso
 Checks	Verifiche
+Choose class…	Scegli classe…
 Circuit	Circuito
 Circuit breaker	Interruttore automatico
 Circuits	Circuiti
 Class	Classe
+Class name	Nome della classe
 Classes	Classi
 Classification	Classificazione
+Classification system	Sistema di classificazione
 Clear filters	Cancella filtri
 Clearance bottom	Distanza in basso
 Clearance top	Distanza in alto
@@ -126,6 +130,7 @@ Close	Chiudi
 Closed: nothing is routed along it	Bloccato: non vi passa nulla
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access richiede l'accesso: usa Accedi con Cloudflare Access
 Code	Codice
+Code of the class	Codice della classe
 Coding: {}	Codifica: {}
 Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
@@ -138,7 +143,6 @@ Commercial data	Dati commerciali
 Compacting the database…	Compattazione del database…
 Company	Azienda
 Comparison schemes	Schemi di confronto
-Component	Componente
 Components (assembly)	Componenti (assieme)
 Condition	Condizione
 Conductor	Conduttore
@@ -148,6 +152,7 @@ Connect	Connetti
 Connected devices	Dispositivi collegati
 Connected to	Collegato a
 Connecting…	Connessione in corso…
+Connection	Collegamento
 Connection class	Classe di collegamento
 Connection class {} already exists	La classe di collegamento {} esiste già
 Connection definition point	Punto di definizione collegamento
@@ -278,6 +283,9 @@ Equipotential bonding	Collegamento equipotenziale
 Error	Errore
 Errors	Errori
 Escape route	Via di fuga
+Every page	Ogni pagina
+Every potential	Ogni potenziale
+Every wire	Ogni filo
 Export	Esportazione
 Export as CSV…	Esporta come CSV…
 Export as JSON…	Esporta come JSON…
@@ -346,6 +354,8 @@ Grid	Griglia
 Group	Gruppo
 Group by	Raggruppa per
 Group the pages by structure	Raggruppa le pagine per struttura
+Grouping	Raggruppamento
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Raggruppamento del collegamento (vuoto = nessuno): un gruppo della numerazione conduttori può prendere tutti i collegamenti con un valore
 Groups	Gruppi
 Harness	Cablaggio
 Harness data	Dati cablaggio
@@ -371,6 +381,7 @@ Image	Immagine
 Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Import	Importazione
 Import schemes	Schemi di importazione
+Import schemes of parts	Schemi di importazione articoli
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Inch	Pollice
 Incomplete	Incompleto
@@ -447,6 +458,7 @@ Lifecycle	Ciclo di vita
 Light	Chiaro
 Light distribution	Distribuzione luminosa
 Lighting	Illuminazione
+Limit	Limite
 Limit (%)	Limite (%)
 Limit of the glare rating	Limite dell'indice di abbagliamento
 Limits	Limiti
@@ -692,6 +704,7 @@ PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: 
 PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
 PLC channels	Canali PLC
+PLC connection points	Punti di collegamento PLC
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
@@ -1000,6 +1013,7 @@ Successor	Successore
 Summary	Riepilogo
 Supplementary field	Campo aggiuntivo
 Supplier	Fornitore
+Suppliers	Fornitori
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
@@ -1018,6 +1032,7 @@ Tags to be numbered later (-K1?)	Sigle da numerare dopo (-K1?)
 Target	Destinazione
 Task area	Area del compito visivo
 Technical data	Dati tecnici
+Temperature	Temperatura
 Temperature-rise verification (IEC 61439-1)	Verifica della sovratemperatura (IEC 61439-1)
 Terminal	Morsetto
 Terminal diagram	Schema morsetti
@@ -1035,8 +1050,10 @@ Text height in mm	Altezza del testo in mm
 Text to find	Testo da trovare
 Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
+The catalog cannot be read: {}	Impossibile leggere il catalogo: {}
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The changes are listed as files only: {}	Le modifiche sono elencate solo come file: {}
+The classes cannot be read: {}	Impossibile leggere le classi: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	I comandi nel loro ordine: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Le copie ricevono il numero successivo al più alto della loro struttura o sezione
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
@@ -1062,6 +1079,7 @@ The project changed: the simulation starts at rest again	Il progetto è cambiato
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project has no collected file {}	Il progetto non ha alcun file raccolto {}
 The project has no numbering scheme {}	Il progetto non ha uno schema di numerazione {}
+The project has no parts import scheme {}	Il progetto non ha uno schema di importazione articoli {}
 The project is in no commit yet	Il progetto non è ancora in nessun commit
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
 The project name is empty	Il nome del progetto è vuoto
@@ -1075,6 +1093,7 @@ The short and long names of the manufacturers and suppliers	I nomi brevi ed este
 The sign-in was cancelled	L'accesso è stato annullato
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The template has no parameter {}	Il modello non ha il parametro {}
+The text is no BMEcat catalog	Il testo non è un catalogo BMEcat
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 There is no room for the items side by side	Non c'è spazio per gli elementi affiancati
 Thermal	Termica
@@ -1175,6 +1194,7 @@ Weight	Peso
 When a symbol is placed	Quando si posiziona un simbolo
 When devices the project has already are pasted	Quando si incollano dispositivi che il progetto ha già
 White	Bianco
+Whole project	Intero progetto
 Why the message is accepted	Perché il messaggio viene accettato
 Width	Larghezza
 Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
@@ -1232,6 +1252,7 @@ yes	sì
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano
+{} cannot be read: {}	Impossibile leggere {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento

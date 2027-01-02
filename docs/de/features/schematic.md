@@ -616,11 +616,22 @@ Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. 
 sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
 mit `tags` `later`, `renumber_devices` mit `only_open`.
 
+*Start › Duplizieren* (`D`, auch im Kontextmenü der Auswahl) hängt eine Kopie der Auswahl an
+den Mauszeiger. Jeder Klick platziert eine mit den nächsten freien Kennzeichen, wie *Einfügen mit
+neuen Kennzeichen*, als eigenen Schritt zum Rückgängigmachen, und die nächste Kopie hängt wieder dort, auch auf
+einer anderen Seite. Esc oder ein Rechtsklick beendet es. Was mit *Kopieren* kopiert wurde,
+bleibt in der Zwischenablage.
+
 *Betriebsmittelkennzeichen…* legt für das Projekt fest, was *Einfügen* und *Mehrfach kopieren…* mit
 Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen behalten oder später zu nummerierende
 Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
 `paste`; `copy_items` ohne `tags` folgt der Einstellung. Makros folgen ihr nicht: Ihre Betriebsmittel
 erhalten immer neue Kennzeichen.
+
+Mit *Bei jedem Einfügen fragen, mit dieser Auswahl zuerst* fragen *Einfügen* und `Strg+V`, welche Kennzeichen die
+Betriebsmittel bekommen, bevor etwas eingefügt wird. *In diesem Projekt immer so einfügen* übernimmt die Antwort als
+Auswahl des Projekts und beendet die Frage. *Mehrfach kopieren…* fragt ebenso, Makros nicht. Befehl: `device_tags` mit
+`paste_ask`; Befehle fragen nie.
 
 Derselbe Dialog schaltet die automatische Nummerierung für Gruppen von Betriebsmitteln ab: allgemeine Betriebsmittel,
 Fluid-Betriebsmittel, Geräteboxen, Klemmenleisten, Stecker und SPS-Karten. Ein Betriebsmittel einer solchen Gruppe

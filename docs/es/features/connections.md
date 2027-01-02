@@ -146,6 +146,19 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+*Unidad de las longitudes de cables* en *Conexiones › Cruces de cables…* (`cable_length_unit --unit ft`) da las
+longitudes de la ventana *Cables*, del resumen de cables, del esquema de conexión de cables, de los totales de
+cables y del dimensionado de cables en pies en lugar de metros. Los cables conservan sus longitudes, guardadas en
+metros; un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las
+tablas, las definiciones de informe propias y los comandos siguen en metros.
+
+La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
+de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
+*Tensión nominal de los cables* y el navegador de cables la comparan con las tensiones de los potenciales que lleva el cable: una
+mayor es un error. La falta de datos nunca se da por buena: sin tensión nominal, con una conexión cuyo potencial no indica
+ninguna, o con varias fases de 230 V entre las que puede haber 400 V, la respuesta es no verificado.
+`list_cable_voltages` lista la comparación.
+
 El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
 descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
 *Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.
@@ -223,7 +236,7 @@ parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cual
 
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
-que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
+que les corresponden, con su sección y los pares trenzados; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
 conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
 nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
 
@@ -410,6 +423,10 @@ dejan la longitud vacía. Los comandos que colocan o cambian puntos de definici�
 `wire_type`, `part` y `length`; `list_connections` y los formatos de informe `connection.wire_type`,
 `connection.part` y `connection.length` los dan.
 
+La **agrupación** de una conexión es un texto libre en su punto de definición, p. ej. `Safety`. Un grupo de la numeración
+de hilos puede tomar todas las conexiones con un valor (véase la numeración de hilos). Los mismos comandos la admiten
+como `group`, y `list_connections` la da.
+
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 
 Tres dispositivos en un mismo potencial se pueden cablear como A–B y A–C o como A–B y
@@ -541,6 +558,22 @@ conexiones, la lista de hilos de fabricación con las terminaciones de ambos ext
    dondequiera y cuandoquiera que se dibujen). Los extremos sin identificación conservan la
    colocación.
 
+Un cable tiene su propio origen y su propio destino, que el resumen de cables, el diagrama de cables
+y las conexiones de cable muestran en primer y segundo lugar. *Origen y destino de los cables* en
+*Conexiones › Cruces de cables…* (`cable_end_rules`) contiene las reglas en su orden; decide la primera
+que distingue los dos extremos, según la primera conexión del cable. Un proyecto nuevo tiene estas:
+
+1. el extremo en un borne o un conector es el origen, cuando el otro no está en ninguno;
+2. el extremo cuyos identificadores de estructura van primero en la gestión de identificadores de estructura es el origen;
+3. un extremo con la letra X es el destino de uno con otras letras;
+4. el extremo cuya identificación va primero es el origen, los números por su valor (`-K8` antes que `-K12`).
+
+Las reglas se pueden mover, invertir, añadir y quitar; si ninguna decide, cuenta el origen de la primera
+conexión. Un proyecto anterior a estas reglas no tiene ninguna, así que sus informes quedan como estaban;
+*Reglas predeterminadas* (`cable_end_rules --default true`) toma las de un proyecto nuevo. La tabla pertenece al proyecto y acompaña a un esquema de ajustes.
+*Intercambiar origen y destino* en el menú contextual de un cable en el navegador de cables
+(`set_cable --exchange_ends true`) da la vuelta a un solo cable. Las conexiones mismas conservan su origen.
+
 ## Números de hilo
 
 Un número por conexión (todos sus segmentos de hilo; los dos lados de un
@@ -624,6 +657,26 @@ elementos de biblioteca: una norma del proyecto puede aportarlos. Un esquema tam
 elegido junto a *Numerar hilos* (`renumber_wires --filter Control`), limita esa ejecución, y todas las demás
 conexiones conservan sus números. Comandos: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
 `import_designation_scheme`.
+
+**Los grupos de la numeración de hilos** numeran algunas conexiones a su manera. Tienen un orden: el primer grupo que
+toma una conexión la numera, ninguno posterior lo hace, y los ajustes de la numeración numeran el resto. Un grupo toma
+todas las conexiones, las de puntos de conexión de PLC, las de un dispositivo o las que tienen un valor de la agrupación,
+siempre limitadas por el filtro de la numeración y por un filtro propio. Tiene su propia designación, su prefijo y su
+contador, y su propio alcance: un número para una conexión, para cada hilo o para un potencial. Un **subcontador** cuenta
+detrás de la designación, para que las conexiones con la misma se distingan (`24V.1`, `24V.2`); empieza de nuevo para
+cada potencial o cada página, o cuenta en todo el proyecto. Los grupos pertenecen a un esquema: el panel *Esquemas* los
+edita, y la numeración de hilos nombra los que se usan.
+
+Un grupo por dispositivo guarda el ID del dispositivo, así que sigue valiendo tras cambiar el identificador. En otro
+proyecto el mismo ID puede ser de otro dispositivo: allí el grupo no numera nada hasta que se elige de nuevo su
+dispositivo, y el panel, la numeración de hilos y los comandos lo nombran (`groups_without_device`). Los grupos nunca
+buscan por el identificador. *Guardar como* y los proyectos nuevos a partir de una plantilla los conservan. En la línea
+de comandos, `set_wire_numbering` y `set_designation_scheme` admiten `groups`, con el dispositivo por su identificador:
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de

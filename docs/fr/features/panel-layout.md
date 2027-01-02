@@ -1429,7 +1429,7 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
   les noms des salles, les armoires et tableaux placés dans les salles (leur emprise
   comme symbole de tableau de distribution, avec leur nom), les appareils avec leurs
   symboles tournés vers leur mur et leurs
-  repères, les liaisons des circuits et une légende des circuits dans leurs couleurs ;
+  repères, les liaisons des circuits le long de leurs tracés 3D et une légende des circuits dans leurs couleurs ;
   un symbole et une ligne de la légende renvoient à la page d'installation du circuit
   dans l'export PDF. La page porte les bandes de colonnes et de lignes du cadre. Son
   échelle (1 : 50, 1 : 100 …) est conservée, ou *Ajuster à la page* choisit la plus

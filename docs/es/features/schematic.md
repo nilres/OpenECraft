@@ -609,11 +609,21 @@ identificadores con signo de interrogación* los numera de una vez y deja todos 
 entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
 Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
 
+*Inicio › Duplicar* (`D`, también en el menú contextual de la selección) cuelga del cursor una
+copia de la selección. Cada clic coloca una con los siguientes identificadores libres, como
+*Pegar con identificadores nuevos*, en un paso de deshacer propio, y la copia siguiente vuelve a colgar allí, también en
+otra página. Esc o un clic derecho termina. Lo copiado con *Copiar* queda en el portapapeles.
+
 *Identificadores de los equipos…* fija para el proyecto qué hacen *Pegar* y *Copia múltiple…* con los
 dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` sin `tags` lo sigue. Las macros no: sus dispositivos reciben siempre
 identificadores nuevos.
+
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* pregunta igual, las macros no. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
 
 El mismo diálogo desactiva la numeración automática de grupos de dispositivos: dispositivos generales, dispositivos de
 fluidos, cajas de dispositivo, regletas de bornes, conectores y tarjetas PLC. Un dispositivo de un grupo así conserva
