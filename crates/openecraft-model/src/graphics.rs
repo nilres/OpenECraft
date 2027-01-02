@@ -287,10 +287,8 @@ pub fn rename_line_type(prj: &mut Project, old: &str, new: &str) -> Result<(), S
     let libraries = &mut prj.standards.libraries;
     prj.page_templates.iter_mut().chain(libraries.values_mut().flat_map(|l| l.page_template.iter_mut())).for_each(|t| in_clip(&mut t.content));
     for m in prj.component_classes.iter_mut().chain(libraries.values_mut().flat_map(|l| l.component_class.iter_mut())) {
-        let clips = std::iter::once(&m.clip).chain(m.variants.iter().map(|v| &v.clip)).chain(m.representations.iter().map(|r| &r.clip));
-        if clips.into_iter().any(|c| uses(&c.shapes)) {
-            let m = m.make_mut();
-            std::iter::once(&mut m.clip).chain(m.variants.iter_mut().map(|v| &mut v.clip)).chain(m.representations.iter_mut().map(|r| &mut r.clip)).for_each(&mut in_clip);
+        if m.clips().any(|c| uses(&c.shapes)) {
+            m.make_mut().clips_mut().for_each(&mut in_clip);
         }
     }
     for style in prj.revision_marking.styles.iter_mut().chain(libraries.values_mut().flat_map(|l| l.revision_style.iter_mut())) {
