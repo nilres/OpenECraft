@@ -182,8 +182,8 @@ fn every_control_of_the_pane_is_one_undo_step() {
         renamed(&mut app, &ctx, Named::Scheme(kind, scheme), " Workshop");
         assert_eq!(app.forms_ui.scheme, "Workshop");
         let form = ReportForm { title: "Parts".into(), ..Default::default() };
-        one_step(&mut app, Step::Put("reset_report_form", Box::new(Put::Report(kind, "Workshop".into(), form.clone()))));
-        one_step(&mut app, Step::Put("add_report_filter", Box::new(Put::Report(kind, String::new(), form))));
+        one_step(&mut app, Step::Put("reset_report_form", Box::new(Put::Report(kind, "Workshop".into(), Box::new(form.clone())))));
+        one_step(&mut app, Step::Put("add_report_filter", Box::new(Put::Report(kind, String::new(), Box::new(form)))));
         one_step(&mut app, Step::DeleteScheme(kind, "Workshop".into()));
         assert!(app.forms_ui.scheme.is_empty());
     }
@@ -456,7 +456,7 @@ fn a_report_scheme_of_a_standard_is_shown_read_only_and_a_new_scheme_changes_it(
     opened(&mut app);
     (app.forms_ui.tab, app.forms_ui.report, app.forms_ui.scheme) = (Tab::Reports, Some(kind), "Compact".into());
     let before = project(&app);
-    let put = |scheme: &str| Put::Report(kind, scheme.into(), form("edited"));
+    let put = |scheme: &str| Put::Report(kind, scheme.into(), Box::new(form("edited")));
     for refused in [forms_edit(&mut app.session, &mut app.forms_ui, Edit::Open, put("Compact")), forms_edit(&mut app.session, &mut app.forms_ui, Edit::Open, put("")), forms_step(&mut app.session, &mut app.forms_ui, Step::DeleteScheme(kind, "Compact".into())), forms_rename(&mut app.session, &mut app.forms_ui, Named::Scheme(kind, "Compact".into()), "Ours")] {
         assert!(refused.as_ref().is_err_and(|e| e.contains("acme")), "{refused:?}");
     }

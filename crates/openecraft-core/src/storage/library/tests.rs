@@ -112,6 +112,7 @@ fn with_every_kind() -> Project {
     prj.member_numberings.push(member_numbering());
     prj.component_classes.push(socket_macro().into());
     prj.scheme_bundles.bundles.push(bundle());
+    prj.macro_update_schemes.push(crate::model::macro_box::MacroUpdateScheme { name: "Drives of the line".into(), macros: vec!["Drive*".into()], ..Default::default() });
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -1073,6 +1074,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("member_numbering");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
+    without.library_ids.remove("macro_update_scheme");
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1199,6 +1201,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("member_numbering");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
+    without.library_ids.remove("macro_update_scheme");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
@@ -1827,6 +1830,20 @@ fn a_numbering_scheme_is_a_file_of_its_own_that_leaves_the_index() {
 }
 
 #[test]
+fn an_update_scheme_of_macros_is_a_file_of_its_own() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("macro_update_scheme", "Drives of the line")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("macro_update_scheme", "Drives of the line"));
+    assert!(!String::from_utf8_lossy(&files[INDEX]).contains("Drives of the line"));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!((&read.macro_update_schemes, &read.library_ids["macro_update_scheme"]), (&prj.macro_update_schemes, &prj.library_ids["macro_update_scheme"]));
+}
+
+#[test]
 fn a_comparison_scheme_is_a_file_of_its_own_that_leaves_the_index() {
     let prj = with_every_kind();
     let mut files = storage::split(&prj).unwrap();
@@ -1856,10 +1873,10 @@ fn a_numbering_scheme_of_terminals_is_a_file_of_its_own_that_leaves_the_index() 
 
 /// A project without a scheme names its kind nowhere in its files.
 #[test]
-fn a_project_without_a_numbering_or_comparison_scheme_writes_none() {
+fn a_project_without_a_numbering_comparison_or_update_scheme_writes_none() {
     let mut files = storage::split(&crate::sample::demo_project()).unwrap();
     extract(&mut files).unwrap();
-    for kind in ["numbering_scheme", "comparison_scheme", "member_numbering"] {
+    for kind in ["numbering_scheme", "comparison_scheme", "macro_update_scheme", "member_numbering"] {
         assert!(files.iter().all(|(path, content)| !path.contains(kind) && !String::from_utf8_lossy(content).contains(&format!("{kind}s"))), "{kind}");
     }
 }

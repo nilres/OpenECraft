@@ -133,12 +133,12 @@ pub fn unlisted(a: &Project, b: &Project) -> Vec<&'static str> {
     let mut out = differing!(
         [
             sections, import_sources, foreign_keys, device_tags, numbering, revisions, template, wiring_marks, mounting_marks, preplanning, plot_table, review, inspection, electrical, grid, property_db,
-            accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, simulation, extra,
+            accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, simulation, bill_numbers, extra,
         ],
         left out: [
             // Compared by `changes`.
             info, pages, parts, devices, layout, cables, wire_numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, harnesses, symbols, forms,
-            report_blocks, configuration, marking, fluid, pct_loops, languages, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, member_numberings, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, workflow, standards,
+            report_blocks, configuration, marking, fluid, pct_loops, languages, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, member_numberings, collected_files, component_classes, macro_update_schemes, record_kinds, records, layers, line_types, default_layers, workflow, standards,
             // Follow from other changes, or are not stored.
             format, baselines, names, stored_names, library_ids, property_rows, next_id, client, id_floor, symbol_cache, function_places,
         ]
