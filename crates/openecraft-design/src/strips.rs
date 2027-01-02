@@ -1407,40 +1407,46 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
 /// not in the strip, one that does not stand next to its block in strip order, and one whose
 /// connection points have different potential types.
 pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
+    level_findings(prj, strip).into_iter().map(|(message, _)| message).collect()
+}
+
+/// [`level_problems`], each with the ids of the terminals it is about.
+pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
     for e in &layout {
         let ElementKind::Terminal(label) = &e.kind else { continue };
+        let block = || list.iter().filter(|t| e.designations().contains(&t.key.as_str())).map(|t| t.id).collect::<Vec<_>>();
         let top = e.levels.iter().map(|(l, _)| *l).max().unwrap_or(1);
         let own = |p: &Part| if e.area.is_some() { areas::templates(p).min(usize::from(u8::MAX)) as u8 } else { part_levels(p) };
         let has = part_by_number(prj, &e.part).map_or(1, |p| own(&p));
         // A block the part of its area has no template for is named by the findings of the areas.
         if top > has && (e.area.is_none() || !e.part.is_empty()) {
-            v.push(tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has));
+            v.push((tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has), block()));
         }
         let mut taken: Vec<u8> = if e.bottom_free { Vec::new() } else { vec![1] };
         for (l, _) in &e.levels {
             if taken.contains(l) {
-                v.push(tr_fmt!("{}: block {} has two terminals on level {}", strip, label, l));
+                v.push((tr_fmt!("{}: block {} has two terminals on level {}", strip, label, l), block()));
             }
             taken.push(*l);
         }
         let low = taken.iter().copied().min().unwrap_or(1);
         for l in (low + 1..top).filter(|l| !taken.contains(l)) {
-            v.push(tr_fmt!("{}: block {} has no terminal on level {}", strip, label, l));
+            v.push((tr_fmt!("{}: block {} has no terminal on level {}", strip, label, l), block()));
         }
     }
     for (i, t) in list.iter().enumerate() {
         let s = &prj.pages[t.page].symbols[t.sym];
         if let Some(types) = mixed_potentials(prj, s) {
-            v.push(tr_fmt!("{}: terminal {} connects points of different potential types: {}", strip, t.key, types));
+            v.push((tr_fmt!("{}: terminal {} connects points of different potential types: {}", strip, t.key, types), vec![t.id]));
         }
         if s.level.is_some_and(|l| l > MAX_LEVEL) {
-            v.push(tr_fmt!("{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level", strip, t.label));
+            v.push((tr_fmt!("{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level", strip, t.label), vec![t.id]));
         }
         if s.block != 0 && t.level > 1 && !list.iter().any(|o| o.id == s.block) {
-            v.push(tr_fmt!("{}: terminal {} stands on the block of a terminal that is not in the strip", strip, t.key));
+            v.push((tr_fmt!("{}: terminal {} stands on the block of a terminal that is not in the strip", strip, t.key), vec![t.id]));
             continue;
         }
         let Some(base) = base_of(prj, &list, i) else { continue };
@@ -1448,10 +1454,10 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
         // Between the terminal and its block only terminals of the same block.
         let (lo, hi) = (i.min(b), i.max(b));
         if (lo..=hi).any(|k| k != b && base_of(prj, &list, k) != Some(base)) {
-            v.push(tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key));
+            v.push((tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key), vec![t.id, list[b].id]));
         }
     }
-    v.extend(areas::findings(prj, strip).into_iter().map(|(text, _)| text));
+    v.extend(areas::findings(prj, strip));
     v
 }
 
