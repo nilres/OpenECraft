@@ -1099,6 +1099,7 @@ Window	Fönster
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledarfärgskoden {} används {} gånger (ledare, potentialer, standard)
 Wire colours	Ledarfärger
+Wire list	Ledningslista
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnumrering
 Wired	Inkopplad
@@ -1164,6 +1165,7 @@ yes	ja
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare
+{} wires have no length yet: they are not in the list of new wires	{} ledningar har ingen längd än: de är inte med i listan över nya ledningar
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, tillsammans med ledaren till {}
 {}: {}	{}: {}
