@@ -468,7 +468,7 @@ pub(super) const ROWS: &[Row] = &[
     r("terminal.strip", tr_const!("Terminal strip"), Terminal, General, Text, "").ro(),
     r("terminal.number", tr_const!("Terminal number"), Terminal, General, Text, "").field(),
     r("terminal.description", tr_const!("Terminal description"), Terminal, General, Text, ""),
-    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield"]),
+    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield", "Switching", "Diode"]),
     r("terminal.level", tr_const!("Level"), Terminal, General, Integer, ""),
     r("terminal.sort", tr_const!("Sort code"), Terminal, General, Integer, ""),
     r("terminal.spare", tr_const!("Spare terminal"), Terminal, General, Bool, ""),
@@ -672,4 +672,6 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // What the bill of materials has of a harness (2.42).
+    r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
 ];
