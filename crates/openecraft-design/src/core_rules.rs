@@ -4,12 +4,14 @@
 
 use crate::geom::P;
 use crate::model::connection::ConnectionKey;
+use crate::model::released::Refusal;
 use crate::model::*;
 use crate::netlist::{connections, Connection, Netlist, PinRef};
 use crate::parts::Part;
 use crate::potentials::{is_protective, normalize_color, Palette};
 use crate::production::cross_section_mm2;
 use crate::{cabledef, ops, structure};
+use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// What a connection is, and so which cores it may be on: never on one of another kind.
