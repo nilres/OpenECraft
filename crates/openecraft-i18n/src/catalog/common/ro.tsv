@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Peste {} V: nici SELV, nici PELV
 Access token	Token de acces
 Accessories	Accesorii
 Accessory	Accesoriu
+Active	Activă
 Actuated	Acționat
 Add	Adăugare
 Add a PDF of all pages	Adăugare PDF cu toate paginile
@@ -33,6 +34,7 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Toate cuvintele trebuie găsite; AND, OR și NOT cu majuscule, texte între ghilimele, * și ? ca metacaractere
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
 Angle	Unghi
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Capacitatea de rup
 Bridge	Punte
 Building	Clădire
 Buildings	Clădiri
+Built-in	Încorporat
 Built-in scheme: copy it to change it.	Schemă integrată: copiați-o pentru a o modifica.
 Bundles	Mănunchiuri
 Bus coupler	Cuplor de magistrală
@@ -126,6 +129,8 @@ Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
 Colour	Culoare
 Column	Coloană
+Column numbering	Numerotarea coloanelor
+Columns	Coloane
 Comment	Comentariu
 Commercial data	Date comerciale
 Compacting the database…	Se compactează baza de date…
@@ -420,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Lungimea de la c
 Letter-code class	Clasa codului de litere
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
+Library	Bibliotecă
 Library items	Elemente de bibliotecă
 Lifecycle	Ciclu de viață
 Light	Luminos
@@ -629,6 +635,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Deschidere
 Operating pressure	Presiune de lucru
 Operations	Operații
+Option	Opțiune
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Orientation	Orientare
@@ -853,6 +860,7 @@ Route	Traseu
 Routing	Pozare
 Routing rules	Reguli de pozare
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rând cu rând (de la stânga la dreapta, apoi în jos) în loc de coloană cu coloană (de sus în jos, apoi la dreapta)
+Rows	Rânduri
 Rows of modules (east-west: rows of pairs)	Rânduri de module (est-vest: rânduri de perechi)
 Rule	Regulă
 Rule set	Set de reguli
@@ -1033,6 +1041,7 @@ Tightening torque	Cuplu de strângere
 Time	Timp
 Time per drilling, punching or bending operation, s	Timp per operație de găurire, poansonare sau îndoire, s
 Time per tool change, s	Timp per schimbare de sculă, s
+Title	Titlu
 Title block	Cartuș
 Title blocks	Cartușe
 To	Către
@@ -1181,6 +1190,7 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not a language of the project	{} nu este o limbă a proiectului
 {} is not a number	{} nu este un număr
 {} is not defined	{} nu este definit
 {} is used by: {}	{} este folosit de: {}

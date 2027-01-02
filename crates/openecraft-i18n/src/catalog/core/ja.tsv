@@ -611,6 +611,7 @@ Downward shift of the connection point designations	接続ポイントの名称�
 Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
+Drawn	作図
 Drill	ドリル
 Drilling	穴あけ
 Drilling and milling centre	ドリル・フライス加工センター
@@ -792,6 +793,7 @@ Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
 Force	力
 Fork terminal	Y形端子
 Format (placeholders)	書式 (プレースホルダー)
+Forms documentation	フォームドキュメント
 Foundation earth electrode	基礎接地極
 Frame size	フレームサイズ
 Free	自由
@@ -1203,6 +1205,7 @@ Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manufacturer's table	メーカーの表
+Manufacturers and suppliers	メーカーと仕入先
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
 Mark at least two terminals to join	結合する端子を 2 つ以上マークしてください
 Mark at least {} terminals for {} levels	端子を {} 個以上マークしてください ({} 段の場合)
@@ -1640,6 +1643,7 @@ Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {
 Partial	部分的
 Partition {}	仕切り板 {}
 Partly cloudy sky	薄曇り
+Parts list (per device)	部品一覧（機器ごと）
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	温度上昇の検証には部品の損失電力データが必要です (IEC 61439-1、10.10)
 Pascal	パスカル
 Passing NO contact, both directions	パッシング a接点 (両方向)
@@ -1671,6 +1675,7 @@ Pin side	ピン側
 Pin side (male)	ピン側 (オス)
 Pin terminal	棒形端子
 Pin {} of plug {} has only the other side	プラグ {1} のピン {0} には反対側しかありません
+Pins	ピン
 Pipe	配管
 Piston diameter	ピストン径
 Piston rod diameter	ピストンロッド径
@@ -1683,12 +1688,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
 Plate {}	板 {}
+Plot frame documentation	図枠ドキュメント
 Plot frame of the page	ページの図枠
 Plot frame {} comes from standard {}, further down the list than {}	図枠 {} は規格 {} からのもので、リストで {} より下にあります
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
 Plug male pin	プラグ オスピン
+Plug overview	プラグ概要
 Plug pin and socket	プラグピンとソケット
 Plug pin {}	プラグピン {}
 Plug pins	プラグピン
@@ -1783,12 +1790,15 @@ Program default	プログラムの既定値
 Project description	プロジェクトの説明
 Project description on one line	1行のプロジェクトの説明
 Project number	プロジェクト番号
+Project options overview	プロジェクトオプション概要
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	プロジェクトプロパティ、設定、フォーム、シンボル、部品。空のページ 1 枚、デバイスとケーブルなし
 Project property of the property database (by key)	プロパティデータベースのプロジェクトプロパティ (キーで指定)
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
 Properties of an IFC file (.ifc)	IFC ファイルのプロパティ (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -1903,11 +1913,13 @@ Replacement part number	代替部品番号
 Replacement table {} comes from standard {}, further down the list than {}	置換テーブル {} は規格 {} からのもので、リストで {} より下にあります
 Replacement tables	置換表
 Report block {} stays out of date: {}	レポートブロック {} は古いままです: {}
+Report definition	レポート定義
 Report definition {} comes from standard {}, further down the list than {}	レポート定義 {} は規格 {} からのもので、リストで {} より下にあります
 Report definitions	レポート定義
 Report form	レポートフォーム
 Report kind	レポートの種類
 Report pages	レポートページ
+Report scheme	レポートスキーム
 Report scheme {} comes from standard {}, further down the list than {}	レポートスキーム {} は規格 {} からのもので、リストで {} より下にあります
 Report schemes	レポートスキーム
 Report {} is not available: the plugin that provides it is not loaded	レポート {} は使用できません：提供するプラグインが読み込まれていません
@@ -2029,6 +2041,7 @@ Search direction of tag adoption	記号の引き継ぎの検索方向
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	機器のページの項目を順序どおりにコンマで区切って指定：properties, parts, placements（既定: すべて）
 Segment definitions	セグメント定義
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
 Selective up to (A)	選択遮断の上限 (A)
@@ -2271,6 +2284,7 @@ Switches, pushbuttons	スイッチ、押しボタン
 Switchgear assembly {}	盤 {}
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
+Symbol overview	シンボル概要
 Symbol {} belongs to no device: it is no placement of a function	シンボル {} はどのデバイスにも属していません: 機能の配置ではありません
 Symbol {} is no cable shield	シンボル {} はケーブルシールドではありません
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の機能は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
@@ -2324,6 +2338,9 @@ Termination (to)	端末処理（終点）
 Text file	テキストファイル
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	各ページのしおりの文字列。表題欄のプレースホルダーを使用、例: {sheet} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名と説明）
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	機械が各電線の終端に印字するテキスト（text_from と同様）
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	機械が各電線の始端に印字するテキスト、例: {wire} {to}。{wire}, {from}, {to}, {harness}, {color}、{section} は電線の値を表します
+Text the machine prints between the ends of every wire (as text_from)	機械が各電線の両端の間に印字するテキスト（text_from と同様）
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2360,6 +2377,7 @@ The corner radius is at most half the short side: {} mm	角の半径は短い辺
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
 The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
@@ -2571,6 +2589,7 @@ This project is not a subproject	このプロジェクトはサブプロジェ�
 This quantity is counted by the program: change what it counts	この数量はプログラムが数えています: 数える対象を変更してください
 Thousand circular mils	1000サーキュラーミル
 Threads	ねじ
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	各シンボルに3つのリンク：左は機器の次の位置へ、右は前の位置へ、中央は主機能へ、主機能からは機器のページへ（device_pages 使用時）
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2691,9 +2710,11 @@ Unknown object: {}	不明なオブジェクト: {}
 Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown page aspect: {}	不明なページの側面: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不明なプレースホルダー {} があります。使用できるもの: {}
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
+Unknown section of the device pages: {}, use properties, parts or placements	機器のページの不明な項目: {}、properties、parts、placements のいずれかを使用してください
 Unknown separator {}, use semicolon, comma or tab	不明な区切り: {}。semicolon、comma または tab を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください

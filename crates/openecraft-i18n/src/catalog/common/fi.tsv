@@ -32,6 +32,7 @@ Access token	Käyttöoikeustokeni
 Accessories	Tarvikkeet
 Accessories several parts share: the parts refer to the list, it is edited once	Useiden osien jakamat lisävarusteet: osat viittaavat luetteloon, jota muokataan kerran
 Accessory	Tarvike
+Active	Aktiivinen
 Actuated	Aktivoitu
 Add	Lisää
 Add a PDF of all pages	Lisää kaikista sivuista PDF
@@ -42,6 +43,7 @@ Add to favorites	Lisää suosikkeihin
 Address	Osoite
 Administrator	Järjestelmänvalvoja
 Advanced	Lisäasetukset
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Kaikkien sanojen on löydyttävä; AND, OR ja NOT isoin kirjaimin, tekstit lainausmerkeissä, * ja ? jokerimerkkeinä
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
 Angle	Kulma
@@ -87,6 +89,7 @@ Building	Rakennus
 Building (location, e.g. +B1)	Rakennus (sijainti, esim. +B1)
 Building entry	Taloliittymän sisäänvienti
 Buildings	Rakennukset
+Built-in	Sisäänrakennettu
 Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
 Bundles	Niput
 Bus coupler	Väyläliitin
@@ -157,6 +160,8 @@ Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
 Colour	Väri
 Column	Sarake
+Column numbering	Sarakkeiden numerointi
+Columns	Sarakkeet
 Comment	Kommentti
 Commercial data	Kaupalliset tiedot
 Compacting the database…	Tiivistetään tietokantaa…
@@ -497,6 +502,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Pinnankorkeus
 Level {} has no floor plan	Kerroksella {} ei ole pohjapiirustusta
 Level: its name or number (1 = the lowest)	Kerros: nimi tai numero (1 = alin)
+Library	Kirjasto
 Library items	Kirjaston kohteet
 Lifecycle	Elinkaari
 Light	Vaalea
@@ -747,6 +753,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Aukko
 Operating pressure	Käyttöpaine
 Operations	Työvaiheet
+Option	Vaihtoehto
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
 Orientation	Suunta
@@ -993,6 +1000,7 @@ Routing	Reititys
 Routing rule {}: step {} is overruled by routing rule {}	Reitityssääntö {}: vaiheen {} ohittaa reitityssääntö {}
 Routing rules	Reitityssäännöt
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riveittäin (vasemmalta oikealle, sitten alas) sarakkeittain numeroimisen (ylhäältä alas, sitten oikealle) sijaan
+Rows	Rivit
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
 Rule	Sääntö
 Rule set	Sääntökokoelma
@@ -1212,6 +1220,7 @@ Tightening torque	Kiristysmomentti
 Time	Aika
 Time per drilling, punching or bending operation, s	Aika poraus-, lävistys- tai taivutustoimenpidettä kohden, s
 Time per tool change, s	Aika työkalunvaihtoa kohden, s
+Title	Otsikko
 Title block	Nimiö
 Title blocks	Nimiöt
 To	Mihin
@@ -1275,6 +1284,7 @@ Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat
 Unresolved placements ({})	Selvittämättömät sijoitukset ({})
+Unused	Käyttämätön
 Update	Päivitä
 Update schemes of macros	Makrojen päivityskaaviot
 Upload	Lataa palvelimelle
@@ -1397,6 +1407,7 @@ yes	kyllä
 {} is no name of a parameter: lowercase letters, digits and _, not part and not a word of the format language	{} ei ole parametrin nimi: pienet kirjaimet, numerot ja _, ei part eikä muotoilukielen sana
 {} is no parameter of the macro	{} ei ole makron parametri
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a language of the project	{} ei ole projektin kieli
 {} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not a target language of the project	{} ei ole projektin kohdekieli

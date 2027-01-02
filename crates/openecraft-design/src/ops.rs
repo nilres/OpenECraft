@@ -2350,6 +2350,12 @@ pub fn add_cable(prj: &mut Project, structure: &str) -> String {
     tag
 }
 
+/// Adds a cable with the tag `tag`, which the caller has checked ([`new_cable_problem`]).
+pub fn add_cable_as(prj: &mut Project, tag: &str) {
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: tag.into(), cores: "BN BK GY GNYE".into(), cross_section: "1.5 mm²".into(), ..Default::default() });
+}
+
 /// Why a new cable cannot get the tag `tag` (None: it can): an invalid tag, or one of
 /// a cable or device that exists.
 pub fn new_cable_problem(prj: &Project, tag: &str) -> Option<String> {
@@ -2451,6 +2457,20 @@ pub fn cable_released(prj:&Project,id:u64)->Refusal {
         page.wires.iter().any(|wire|&wire.cable==old) || page.conn_defs.iter().any(|point|&point.cable==old) ||
         page.cable_defs.iter().any(|line|&line.cable==old) ||
         page.symbols.iter().any(|symbol|symbol.values.get("function.cable")==Some(old))).map(|page|page.id))
+}
+
+/// The tags of the cables that belong to released pages: shown on one, or with a core whose connection ends on one.
+pub fn released_cables(prj:&Project)->BTreeSet<String> {
+    let locked=||prj.pages.iter().filter(|page|page.locked);
+    let symbols:HashSet<u64>=locked().flat_map(|page|page.symbols.iter().map(|s|s.id)).collect();
+    let ends=|c:&&Cable|c.core_rows.iter().filter_map(|r|r.connection).any(|key|key.ends().iter().any(|(s,_)|symbols.contains(s)));
+    let mut out:BTreeSet<&str>=prj.cables.iter().filter(ends).map(|c|c.tag.as_str()).collect();
+    for page in locked() {
+        out.extend(page.wires.iter().map(|w|w.cable.as_str()).chain(page.cable_defs.iter().map(|d|d.cable.as_str())));
+        out.extend(page.conn_defs.iter().map(|d|d.cable.as_str()).chain(page.symbols.iter().map(|s|prj.function_of(s).values.cable())));
+    }
+    out.remove("");
+    out.into_iter().map(String::from).collect()
 }
 
 fn ordinary_device_identity(prj:&Project,tag:&str)->bool {

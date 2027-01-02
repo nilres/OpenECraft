@@ -640,6 +640,7 @@ Downward shift of the connection point designations	Сдвиг обозначе�
 Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
+Drawn	Чертёж
 Drill	Сверло
 Drilling	Сверление
 Drilling and milling centre	Сверлильно-фрезерный центр
@@ -823,8 +824,11 @@ Foot switch NO	Ножной выключатель, замыкающий кон�
 Foot switch NO (NFPA)	Ножной выключатель, замыкающий контакт (NFPA)
 Force	Усилие
 Fork terminal	Вилочный наконечник
+Form of the report {}: nothing fills in the placeholder {}	Форма отчёта {}: заполнитель {} ничем не заполняется
+Form of the report {}: the report has no column {}	Форма отчёта {}: в отчёте нет столбца {}
 Form {}	Форма {}
 Format (placeholders)	Формат (заполнители)
+Forms documentation	Документация форм
 Foundation earth electrode	Фундаментный заземлитель
 Frame size	Типоразмер
 Free	Свободно
@@ -1255,6 +1259,7 @@ Manual switch NC, latching	Ручной выключатель, размыкаю
 Manual switch NO	Ручной выключатель, замыкающий контакт
 Manual switch NO, latching	Ручной выключатель, замыкающий контакт, с фиксацией
 Manufacturer's table	Таблица производителя
+Manufacturers and suppliers	Производители и поставщики
 Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
 Mark at least two terminals to join	Отметьте не менее двух клемм для объединения
 Mark at least {} terminals for {} levels	Отметьте клемм не менее {} для ярусов: {}
@@ -1708,6 +1713,7 @@ Part {} is {} in the PLM system (used by {})	Изделие {} в системе
 Partial	Частично
 Partition {}	Перегородка {}
 Partly cloudy sky	Переменно облачное небо
+Parts list (per device)	Перечень изделий (по устройствам)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Изделиям нужны данные о потерях мощности для проверки превышения температуры (IEC 61439-1, 10.10)
 Pascal	Паскаль
 Passing NO contact, both directions	Кратковременно замыкающий контакт, в обоих направлениях
@@ -1739,10 +1745,12 @@ Pin side	Сторона штырей
 Pin side (male)	Сторона штырей (вилка)
 Pin terminal	Штыревой наконечник
 Pin {} of plug {} has only the other side	У контакта {} разъёма {} есть только другая сторона
+Pins	Контакты
 Pipe	Труба
 Piston diameter	Диаметр поршня
 Piston rod diameter	Диаметр штока
 Placed macros	Размещённые макросы
+Placeholders and columns of the forms	Заполнители и столбцы форм
 Planned	Запланирован
 Plant	Установка
 Plant number	Номер установки
@@ -1751,12 +1759,15 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковый корпус
 Plate {}	Панель {}
+Plot frame documentation	Документация рамок листа
 Plot frame of the page	Рамка листа страницы
 Plot frame {} comes from standard {}, further down the list than {}	Рамка листа {} взята из стандарта {}, ниже по списку, чем {}
+Plot frame {}: nothing fills in the placeholder {}	Рамка {}: заполнитель {} ничем не заполняется
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Разъёмы с их изделиями: датчик на M12 и клапан на M8, вентилятор и его термостат на авиационных разъёмах GX16 и GX12, зуммер на D-sub 9 и пульт оператора на плоском шлейфе между двумя разъёмами IDC; окно разъёмов показывает распиновку каждого разъёма на его сторонах сочленения с цветами проводов и жил.
 Plug data of {} without pins	Данные штекера {} без контактов
 Plug female socket	Гнездо штекера
 Plug male pin	Штырь штекера
+Plug overview	Обзор штекеров
 Plug pin and socket	Контакт штекера: штырь и гнездо
 Plug pin {}	Контакт штекера {}
 Plug pins	Контакты штекеров
@@ -1852,12 +1863,15 @@ Program default	Значение программы по умолчанию
 Project description	Описание проекта
 Project description on one line	Описание проекта в одну строку
 Project number	Номер проекта
+Project options overview	Обзор параметров проекта
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Свойства проекта, настройки, формы, символы и изделия; один пустой лист, без устройств и кабелей
 Project property of the property database (by key)	Свойство проекта из базы данных свойств (по ключу)
 Project revision	Ревизия проекта
 Project symbols	Символы проекта
 Proof test interval	Интервал контрольных испытаний
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Свойства устройства на его странице по порядку, через ;, по имени или ключу свойства, каждое со своим именем после =, напр. device.description=Назначение (по умолчанию: заданные у устройства)
 Properties of an IFC file (.ifc)	Свойства файла IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Свойства каждого изделия на странице устройства (как device_properties), напр. part.manufacturer; part.price (по умолчанию: технические данные, без цен и поставщиков)
 Prospective short-circuit current	Ожидаемый ток короткого замыкания
 Protection against electric shock: the measures and their components	Защита от поражения электрическим током: меры и их элементы
 Protection class	Класс защиты
@@ -1972,11 +1986,13 @@ Replacement part number	Номер заменяющего изделия
 Replacement table {} comes from standard {}, further down the list than {}	Таблица замен {} взята из стандарта {}, ниже по списку, чем {}
 Replacement tables	Таблицы замен
 Report block {} stays out of date: {}	Блок отчёта {} остаётся устаревшим: {}
+Report definition	Определение отчёта
 Report definition {} comes from standard {}, further down the list than {}	Определение отчёта {} взято из стандарта {}, ниже по списку, чем {}
 Report definitions	Определения отчётов
 Report form	Форма отчёта
 Report kind	Вид отчёта
 Report pages	Листы отчётов
+Report scheme	Схема отчёта
 Report scheme {} comes from standard {}, further down the list than {}	Схема отчёта {} взята из стандарта {}, ниже по списку, чем {}
 Report schemes	Схемы отчётов
 Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
@@ -2096,11 +2112,14 @@ Scenario	Сценарий
 Scenario step	Шаг сценария
 Schematic (multi-line)	Схема (многолинейное изображение)
 Schematic A4 portrait	Схема A4 книжная
+Scheme {} of the report {}: nothing fills in the placeholder {}	Схема {} отчёта {}: заполнитель {} ничем не заполняется
+Scheme {} of the report {}: the report has no column {}	Схема {} отчёта {}: в отчёте нет столбца {}
 Screen fabric, 5 % open	Экранная ткань, 5 % открыто
 Search direction of tag adoption	Направление поиска при перенятии обозначения
 Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Разделы страниц устройств по порядку, через запятую: properties, parts, placements (по умолчанию: все)
 Segment definitions	Определения сегментов
 Segregation: {} run together with power conductors over {} mm	Разделение: {} проходят вместе с силовыми проводниками на протяжении {} мм
 Selective up to (A)	Селективен до (A)
@@ -2247,6 +2266,7 @@ Square metre	Квадратный метр
 Square millimetre	Квадратный миллиметр
 Stainless steel	Нержавеющая сталь
 Stainless steel V4A	Нержавеющая сталь V4A
+Stamp: nothing fills in the placeholder {}	Штамп: заполнитель {} ничем не заполняется
 Star	Звезда
 Star contactor	Контактор звезды
 Star time	Время работы в звезде
@@ -2345,6 +2365,7 @@ Switches, pushbuttons	Выключатели, кнопки
 Switchgear assembly {}	НКУ {}
 Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
+Symbol overview	Обзор символов
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbol {} is no cable shield	Символ {} не является экраном кабеля
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	У символа {} стандарта {} другая функция, чем у поставляемого, который он заменяет: цепи его страниц могут отличаться
@@ -2400,6 +2421,9 @@ Tessellation quality of imported 3D models	Качество тесселяции
 Text file	Текстовый файл
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Текст, который станок печатает в конце каждого провода (как text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Текст, который станок печатает в начале каждого провода, напр. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} и {section} обозначают значения провода
+Text the machine prints between the ends of every wire (as text_from)	Текст, который станок печатает между концами каждого провода (как text_from)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
@@ -2444,6 +2468,7 @@ The corner radius is at most half the short side: {} mm	Радиус угла н
 The corners of the plot boundary must be numbers	Углы границы участка должны быть числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Дневной свет участка задан на момент времени, а у его опорной точки нет широты и долготы: солнце нельзя разместить
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстрационный проект: входы и выходы ПЛК, компоновка шкафа с рейками, кабель-каналами и устройствами на двери, жгут двери и кабель двигателя.
+The device pages have the property {} twice	Страницы устройств содержат свойство {} дважды
 The drawing has more than one symbol (block OEC_SYMBOL)	В чертеже более одного символа (блок OEC_SYMBOL)
 The drawing has more than {} MB	Чертёж больше {} МБ
 The drawing has more than {} points	Чертёж содержит более {} точек
@@ -2674,6 +2699,7 @@ This project is not a subproject	Этот проект не является п�
 This quantity is counted by the program: change what it counts	Это количество считает программа: измените то, что она считает
 Thousand circular mils	Тысяча круговых милов
 Threads	Резьбы
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Три ссылки на каждом символе: слева к следующему месту его устройства, справа к предыдущему, в середине к главной функции, от неё к странице устройства (с device_pages)
 Through hole	Сквозное отверстие
 Through hole with nut	Сквозное отверстие с гайкой
 Through-beam receiver, 3-wire	Приёмник оптического датчика на просвет, 3-проводный
@@ -2701,6 +2727,7 @@ Timer coil, on-delay	Катушка реле времени, с задержко
 Timer relay coil, off-delay	Катушка реле времени, с задержкой отпускания
 Timer relay coil, on-delay	Катушка реле времени, с задержкой срабатывания
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
+Title block {}: nothing fills in the placeholder {}	Основная надпись {}: заполнитель {} ничем не заполняется
 Title blocks and report forms	Основные надписи и формы отчётов
 Title page	Титульный лист
 To order	Заказать
@@ -2795,9 +2822,11 @@ Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown page aspect: {}	Неизвестный аспект листа: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of a wire, use {}	Неизвестный заполнитель {} в тексте провода, используйте {}
 Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
+Unknown section of the device pages: {}, use properties, parts or placements	Неизвестный раздел страниц устройств: {}, используйте properties, parts или placements
 Unknown separator {}, use semicolon, comma or tab	Неизвестный разделитель {}, используйте semicolon, comma или tab
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown source {}, use panel, harness or all	Неизвестный источник {}, используйте panel, harness или all
@@ -3325,6 +3354,7 @@ yellow	жёлтый
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ни в одном отчёте нет схемы {}, поэтому его страницы берут схему блока отчёта
 {}: no second program can cut the holding tabs, its program format names no path	{}: никакая вторая программа не может срезать удерживающие перемычки, формат программы не задаёт пути
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: никакая вторая программа не может срезать удерживающие перемычки, в шаблоне нет раздела [rework] со строкой, которая останавливает станок
 {}: no service space of {} mm in front of {} (the door is too close)	{}: нет зоны обслуживания {} мм перед {} (дверь слишком близко)

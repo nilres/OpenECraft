@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Oltre {} V: né SELV né PELV
 Access token	Token di accesso
 Accessories	Accessori
 Accessory	Accessorio
+Active	Attiva
 Actuated	Azionato
 Add	Aggiungi
 Add a PDF of all pages	Aggiungi un PDF di tutte le pagine
@@ -33,6 +34,7 @@ Add link	Aggiungi link
 Add to favorites	Aggiungi ai preferiti
 Address	Indirizzo
 Administrator	Amministratore
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tutte le parole devono essere trovate; AND, OR e NOT in maiuscolo, testi tra virgolette, * e ? come caratteri jolly
 Aluminium	Alluminio
 Ambient temperature	Temperatura ambiente
 Angle	Angolo
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Potere di interruz
 Bridge	Ponte
 Building	Edificio
 Buildings	Edifici
+Built-in	Predefinito
 Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Bundles	Fasci
 Bus coupler	Accoppiatore bus
@@ -126,6 +129,8 @@ Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
 Colour	Colore
 Column	Colonna
+Column numbering	Numerazione delle colonne
+Columns	Colonne
 Comment	Commento
 Commercial data	Dati commerciali
 Compacting the database…	Compattazione del database…
@@ -420,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Lunghezza a part
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
+Library	Libreria
 Library items	Elementi di libreria
 Lifecycle	Ciclo di vita
 Light	Chiaro
@@ -629,6 +635,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Apertura
 Operating pressure	Pressione di esercizio
 Operations	Operazioni
+Option	Opzione
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
@@ -853,6 +860,7 @@ Route	Instrada
 Routing	Instradamento
 Routing rules	Regole di instradamento
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riga per riga (da sinistra a destra, poi verso il basso) anziché colonna per colonna (dall'alto verso il basso, poi a destra)
+Rows	File
 Rows of modules (east-west: rows of pairs)	File di moduli (est-ovest: file di coppie)
 Rule	Regola
 Rule set	Set di regole
@@ -1033,6 +1041,7 @@ Tightening torque	Coppia di serraggio
 Time	Tempo
 Time per drilling, punching or bending operation, s	Tempo per operazione di foratura, punzonatura o piegatura, s
 Time per tool change, s	Tempo per cambio utensile, s
+Title	Titolo
 Title block	Cartiglio
 Title blocks	Cartigli
 To	A
@@ -1181,6 +1190,7 @@ yes	sì
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
 {} is missing at this revision	{} manca in questa revisione
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
+{} is not a language of the project	{} non è una lingua del progetto
 {} is not a number	{} non è un numero
 {} is not defined	{} non è definito
 {} is used by: {}	{} è usato da: {}

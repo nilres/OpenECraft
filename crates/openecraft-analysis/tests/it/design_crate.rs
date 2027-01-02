@@ -1,5 +1,6 @@
 //! Tests of `openecraft-design` that need the rest of core (the sample project, edits, the analysis).
 
+mod cablegen;
 mod climate;
 mod conndef;
 mod core_rules;

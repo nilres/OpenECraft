@@ -70,6 +70,8 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Prostopadłościan, który rzuca cień i odbija światło
 A bug report takes along what the import knows about the file; the file itself is not sent.	Zgłoszenie błędu zawiera to, co import wie o pliku; sam plik nie jest wysyłany.
 A built-in machine is as it was again	Wbudowana maszyna jest znów taka jak wcześniej
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Ręcznie narysowana linia definicji kabla daje przecinanym połączeniom pasujące żyły tego kabla. Nowy kabel nie przejmuje ani jego artykułu, ani typu. Na przewodach istniejącego kabla linia kontynuuje ten kabel.
+A cable for each symbol of a device	Kabel dla każdego symbolu urządzenia
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
@@ -151,7 +153,6 @@ Accept as checked	Zaakceptuj jako sprawdzone
 Accepted messages ({})	Zaakceptowane komunikaty ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Zaakceptowane komunikaty, których już nie znaleziono, znikają; pozostałe komunikaty zostają bez zmian
 Across flats	Rozmiar klucza
-Active	Aktywna
 Active: a filter that is not active stays in the form and keeps every row	Aktywny: filtr, który nie jest aktywny, pozostaje w formularzu i zachowuje wszystkie wiersze
 Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
@@ -232,6 +233,7 @@ Alignment	Wyrównanie
 All	Wszystkie
 All aspects	Wszystkie aspekty
 All bodies	Wszystkie bryły
+All connections of the selected devices	Wszystkie połączenia zaznaczonych urządzeń
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Wszystkie urządzenia między tymi wysokościami (11.2.1); 0 … 0 wyłącza kontrolę
@@ -532,6 +534,7 @@ Choices	Wartości do wyboru
 Choices (separated by commas)	Wartości do wyboru (oddzielone przecinkami)
 Choose	Wybierz
 Choose a cabinet first: mounting planes divide its inside.	Najpierw wybierz szafę: płaszczyzny montażowe dzielą jej wnętrze.
+Choose a cable part…	Wybierz artykuł kabla…
 Choose a fill first: a shape without a fill needs its outline	Najpierw wybierz wypełnienie: kształt bez wypełnienia potrzebuje konturu
 Choose a model of the service	Wybierz model usługi
 Choose a part…	Wybierz artykuł…
@@ -655,9 +658,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Kolory
 Column / row strips	Paski kolumn / wierszy
 Column labels	Etykiety kolumn
-Column numbering	Numeracja kolumn
 Column {}  Row {}	Kolumna {}  Wiersz {}
-Columns	Kolumny
 Columns / rows	Kolumny / wiersze
 Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
@@ -696,6 +697,9 @@ Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są poł
 Connection:	Połączenie:
 Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
+Connections between locations, current page	Połączenia między lokalizacjami, bieżąca strona
+Connections between locations, whole project	Połączenia między lokalizacjami, cały projekt
+Connections left without a cable, as they end on released pages: {}	Połączenia pozostawione bez kabla, ponieważ kończą się na wydanych stronach: {}
 Connections of four or more wires always have a dot.	Połączenia czterech lub więcej przewodów zawsze mają kropkę.
 Connections whose two ends are both on selected wires	Połączenia, których oba końce leżą na zaznaczonych przewodach
 Connections without a defined potential	Połączenia bez zdefiniowanego potencjału
@@ -747,6 +751,8 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Cores against the part: not verified, the part is unknown or states none	Żyły względem artykułu: nie sprawdzono, artykuł jest nieznany lub nie podaje żył
+Cores of the part the cable does not have: {}	Żyły artykułu, których kabel nie ma: {}
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
@@ -848,6 +854,7 @@ Delete device	Usuń urządzenie
 Delete earth electrode	Usuń uziom
 Delete enclosure	Usuń obudowę
 Delete enclosure {} with everything placed in it?	Usunąć obudowę {} ze wszystkim, co w niej umieszczono?
+Delete generated cables	Usuń wygenerowane kable
 Delete group	Usuń grupę
 Delete harness (its wires are removed from it)	Usuń wiązkę (jej przewody zostaną z niej usunięte)
 Delete its content too	Usuń też jej zawartość
@@ -1029,6 +1036,7 @@ Draw	Rysuj
 Draw a line across the wires that are cores of this cable	Narysuj linię przez przewody, które są żyłami tego kabla
 Draw another line for this cable	Narysuj kolejną linię dla tego kabla
 Draw cable definition	Narysuj definicję kabla
+Draw cable definition lines	Rysuj linie definicji kabla
 Draw connections	Rysuj połączenia
 Draw connections between facing connection points when symbols are placed or moved	Rysuj połączenia między zwróconymi do siebie punktami połączeń podczas umieszczania lub przesuwania symboli
 Draw inner walls	Rysuj ściany wewnętrzne
@@ -1072,6 +1080,7 @@ Duct fill	Wypełnienie kanału
 Duct fill limit	Graniczne wypełnienie kanału
 Duplicate	Duplikuj
 Each click into the page places the next one; Esc ends it	Każde kliknięcie na stronie umieszcza następną; Esc kończy
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Np. jeden dla silnika i jeden dla jego hamulca; w przeciwnym razie jeden kabel na parę urządzeń
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
@@ -1336,6 +1345,8 @@ Gap	Odstęp
 Gap between devices	Odstęp między urządzeniami
 Gather windows	Zbierz okna
 Generate all	Generuj wszystko
+Generate cables	Generuj kable
+Generate cables…	Generuj kable…
 Generate pages	Generuj strony
 Generate pages from macros by options and rules	Generuj strony z makr według opcji i reguł
 Generate report pages per strip, plug, cable or device	Generuj strony raportów dla każdej listwy, wtyku, kabla lub urządzenia
@@ -1616,6 +1627,8 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Pus
 K, Q, MM …	K, Q, MM …
 Keep	Zachowaj
 Keep a wire out of it	Nie prowadź przez niego przewodu
+Keep as manual cable	Zachowaj jako kabel ręczny
+Keep as manual cables	Zachowaj jako kable ręczne
 Keep connections	Zachowaj połączenia
 Keep its content	Zachowaj jej zawartość
 Keep on this page	Zachowaj na tej stronie
@@ -1663,6 +1676,8 @@ Last released revision	Ostatnia zwolniona rewizja
 Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez serwer projektów: {}
 Last {} s	Ostatnie {} s
 Later in the order of the pages	Później w kolejności stron
+Later runs leave the cables generated so far alone	Kolejne przebiegi nie ruszają kabli wygenerowanych dotychczas
+Later runs of Generate cables leave it alone	Kolejne przebiegi polecenia Generuj kable go nie ruszają
 Latitude, longitude	Szerokość, długość geograficzna
 Layer {}	Warstwa {}
 Layer: {}	Warstwa: {}
@@ -1711,7 +1726,6 @@ Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do bu
 Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
 Levels of a block	Piętra bloku
-Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
 Light grey	Jasnoszary
 Light grid	Jasna siatka
@@ -1804,6 +1818,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Ujednolić zaznaczone elementy tego projektu z porównywanymi
 Maker	Producent
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Tworzy dla miejsca działki rok z dni pogodnych, częściowo zachmurzonych i pochmurnych: wystarczający do porównania pomieszczeń, nie jest to pogoda tego miejsca
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Tworzy kable dla połączeń, które ich nie mają. Kolejny przebieg zastępuje utworzone tu kable; kable utworzone ręcznie pozostają.
 Makes the current page content of the option	Dodaje bieżącą stronę do zawartości opcji
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Rozjaśnia tekst interfejsu w ciemnym motywie i przyciemnia go w jasnym motywie
 Manage plugins	Zarządzaj wtyczkami
@@ -2048,6 +2063,7 @@ No cables defined.	Nie zdefiniowano kabli.
 No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. Narysuj definicję kabla przez przewody lub dodaj kabel.
 No change requests yet.	Brak wniosków o zmianę.
 No changes since revision {}.	Brak zmian od rewizji {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Brak tu połączeń bez kabla. Połączenia między lokalizacjami wymagają lokalizacji (+) w oznaczeniach obu urządzeń.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No designation changes.	Żadne oznaczenie się nie zmienia.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
@@ -2106,6 +2122,7 @@ No segments yet: draw them in the plant layout.	Brak odcinków: narysuj je na pl
 No shortcut	Brak skrótu
 No signature	Brak podpisu
 No single-line symbols and no power devices in the schematic.	Brak symboli jednokreskowych i urządzeń mocy na schemacie elektrycznym.
+No standard cable	Brak kabla standardowego
 No stations: add one or use the automatic configuration.	Brak stacji: dodaj stację lub użyj konfiguracji automatycznej.
 No string yet: the modules are not connected.	Brak stringu: moduły nie są połączone.
 No subprojects were taken out of this project.	Z tego projektu nie wydzielono żadnych podprojektów.
@@ -2121,6 +2138,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Brak – nar
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 None: it stays dark	Brak: pozostaje ciemna
 None: no daylight comes into the room	Brak: do pomieszczenia nie dociera światło dzienne
+None: the cores are numbered	Brak: żyły są numerowane
 None: the room is calculated empty	Brak: pomieszczenie jest obliczane jako puste
 Normal	Normalna
 Not a page template file: {}	To nie jest plik szablonów stron: {}
@@ -2139,6 +2157,7 @@ Not imported, as a standard of the project has them: {}	Nie zaimportowano, ponie
 Not imported, as the project has newer revisions of them: {}	Nie zaimportowano, ponieważ projekt ma ich nowsze rewizje: {}
 Not imported: {}	Nie zaimportowano: {}
 Not imported: {} objects	Nie zaimportowano: {} obiektów
+Not in the project	Nie ma w projekcie
 Not in the project parts – synchronize in parts management	Brak wśród artykułów projektu – zsynchronizuj w zarządzaniu artykułami
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
@@ -2162,6 +2181,7 @@ Nothing is measured here	Tutaj nic nie jest mierzone
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic nie jest zaznaczane ani przejmowane automatycznie, dopóki historii projektu nie da się znów odczytać w całości: {}
 Nothing left in this list.	Na tej liście nic nie pozostało.
 Nothing to change	Nie ma nic do zmiany
+Nothing to generate	Nie ma czego generować
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nie ma nic do obróbki: żaden element obudowy nie wymaga otworu ani wycięcia.
 Nothing to send: the target has every library item of the project as it is.	Nie ma nic do wysłania: miejsce docelowe ma każdy element biblioteki projektu w obecnym stanie.
 Nothing to show	Brak danych do wyświetlenia
@@ -2308,7 +2328,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
-Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
@@ -2420,6 +2439,7 @@ Part prices	Ceny artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
 Part selection – {}	Wybór artykułu – {}
 Part selection…	Wybór artykułu…
+Part {} has no core of this designation	Artykuł {} nie ma żyły o tym oznaczeniu
 Partly saved	Zapisano częściowo
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Częściowo zapisano (rewizja {}). Nie zapisano, zablokowane lub zmienione przez innego użytkownika: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Partly saved to the project server (revision {})	Częściowo zapisano na serwerze projektów (rewizja {})
@@ -2746,6 +2766,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Usuń elementy biblioteki: {}
 Remove {} old marks	Usuń stare znaczniki ({})
 Removed in the target	Usunięty w miejscu docelowym
+Removed: {}	Usunięto: {}
 Removes the definitions no page or device uses	Usuwa definicje, których nie używa żadna strona ani urządzenie
 Removes the device with its data, its parts and its place in the panel layout	Usuwa urządzenie z jego danymi, artykułami i miejscem w układzie szafy
 Removes the list of this kind: its items are looked up in the project's list again	Usuwa listę tego rodzaju: jego elementy są znów szukane na liście projektu
@@ -2896,7 +2917,6 @@ Row before the column	Wiersz przed kolumną
 Row distance	Odstęp rzędów
 Row drawing	Rysunek wiersza
 Row labels	Etykiety wierszy
-Rows	Rzędy
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Wiersze skopiowane z arkusza: identyfikator w pierwszej kolumnie, jego opis w drugiej
 Rows of tables behind each other	Rzędy stołów jeden za drugim
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rzędy pochylonych stołów na słupach przed tym, co stoi w instalacji, zwrócone do przodu; przesuń je na miejsce
@@ -3251,6 +3271,7 @@ Split project	Projekt podzielony
 Split right	Podziel w prawo
 Split the segment here	Podziel odcinek tutaj
 Stamp	Stempel
+Standard cable	Kabel standardowy
 Standard form of the report	Formularz standardowy raportu
 Standard size	Rozmiar standardowy
 Standard symbols	Symbole standardowe
@@ -3638,6 +3659,7 @@ The project has no data of this part	Projekt nie ma danych tego artykułu
 The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project has no rooms	Projekt nie ma pomieszczeń
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt jest analizowany i sprawdzany w tle; do tego czasu pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów widoki, które potrzebują analizy, pozostają puste do jej zakończenia.
+The project is being analysed…	Trwa analiza projektu…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt jest sprawdzany w workerze obok strony; do zakończenia pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów komunikaty wskazujące miejsce są ukryte do ponownego sprawdzenia projektu.
 The project keeps its revision of this item: unpin it to take the source's	Projekt zachowuje swoją rewizję tego elementu: odepnij go, aby przejąć rewizję źródła
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Nie udało się odczytać projektu ostatniej sesji z systemu plików przeglądarki. Pozostaje tam i pojawi się ponownie przy następnym uruchomieniu, które zdoła go odczytać; pobierz to, co do tego czasu narysujesz.
@@ -3784,7 +3806,6 @@ Time zone	Strefa czasowa
 Time: {} s	Czas: {} s
 Timing diagram	Wykres czasowy
 Timing diagram (SVG)	Wykres czasowy (SVG)
-Title	Tytuł
 Title block by page type	Tabliczka według typu strony
 Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo
@@ -3843,6 +3864,7 @@ UGR {}, at most {}	UGR {}, co najwyżej {}
 UI scale	Skala interfejsu
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; najpierw o {}
+Unchanged, on released pages: {}	Bez zmian, na wydanych stronach: {}
 Understood	Rozumiem
 Undo brings it back.	Cofnij przywróci go.
 Undo list	Lista cofania
@@ -4034,6 +4056,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	Ze wszystkim poni�
 With its middle where the roof was clicked in the 3D view	Ze środkiem w miejscu kliknięcia dachu w widoku 3D
 With the current pages; the approvals so far become void	Z bieżącymi stronami; dotychczasowe zatwierdzenia tracą ważność
 With the levels below	Z poziomami poniżej
+With their definition lines, in the whole project	Z ich liniami definicji, w całym projekcie
 With values only	Tylko z wartościami
 Withdraw	Wycofaj
 Without a part	Bez artykułu
@@ -4096,6 +4119,8 @@ automatic, or e.g. {report} {from} – {to}	automatycznie lub np. {report} {from
 both ends	oba końce
 built-in	wbudowany
 by hand	ręcznie
+cable changes	kabel się zmienia
+cable stays as it is	kabel pozostaje bez zmian
 changed in the library	zmienione w bibliotece
 computed	obliczone
 connection point	punkt połączenia
@@ -4151,6 +4176,7 @@ max. {} °C	maks. {} °C
 may overlap	mogą się nakładać
 model	model
 name	nazwa
+new cable	nowy kabel
 no	nie
 no answer	brak odpowiedzi
 no electrical data of the module	brak danych elektrycznych modułu
@@ -4161,6 +4187,7 @@ none (pinned to {})	brak (przypięty do {})
 not defined	niezdefiniowany
 not in the P&ID	nie na schemacie P&ID
 not in the library	brak w bibliotece
+not in the part	nie ma w artykule
 not in the schematic	nie na schemacie
 not numbered	nienumerowany
 not on it any more	już na nim nie leży

@@ -8,6 +8,7 @@ pub mod adoption;
 pub mod beyond;
 pub mod bill;
 pub mod cabledef;
+pub mod cablegen;
 pub mod climate;
 pub mod conductors;
 pub mod conndef;

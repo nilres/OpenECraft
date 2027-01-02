@@ -70,6 +70,8 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	En kasse, der skygger for lyset og reflekterer det
 A bug report takes along what the import knows about the file; the file itself is not sent.	En fejlrapport tager det med, som importen ved om filen; selve filen sendes ikke.
 A built-in machine is as it was again	En indbygget maskine bliver igen, som den var
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	En kabeldefinitionslinje tegnet i hånden giver de krydsede forbindelser de passende ledere i dette kabel. Det nye kabel får hverken dets artikel eller type. Over ledninger i et kabel fortsætter linjen det kabel.
+A cable for each symbol of a device	Et kabel for hvert symbol i en enhed
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelforskruning til hvert kabel, der forlader et skab og ikke finder nogen ledig forskruning, der tager det
 A cable of the bus type for every connection without cable	Et kabel af bustypen til hver forbindelse uden kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen
@@ -151,7 +153,6 @@ Accept as checked	Accepter som kontrolleret
 Accepted messages ({})	Accepterede meddelelser ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Accepterede meddelelser, der ikke længere findes, forsvinder; de andre meddelelser forbliver, som de er
 Across flats	Nøglevidde
-Active	Aktiv
 Active: a filter that is not active stays in the form and keeps every row	Aktiv: et filter, der ikke er aktivt, bliver i formularen og beholder alle rækker
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
@@ -232,6 +233,7 @@ Alignment	Justering
 All	Alle
 All aspects	Alle aspekter
 All bodies	Alle legemer
+All connections of the selected devices	Alle forbindelser for de valgte enheder
 All connections take the values of their connection definition points	Alle forbindelser overtager værdierne fra deres forbindelsesdefinitionspunkter
 All devices are numbered already.	Alle enheder er allerede nummereret.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle enheder mellem disse højder (11.2.1); 0 … 0 slår kontrollen fra
@@ -532,6 +534,7 @@ Choices	Valgmuligheder
 Choices (separated by commas)	Valgmuligheder (adskilt af kommaer)
 Choose	Vælg
 Choose a cabinet first: mounting planes divide its inside.	Vælg først et skab: monteringsplaner opdeler dets indre.
+Choose a cable part…	Vælg en kabelartikel…
 Choose a fill first: a shape without a fill needs its outline	Vælg først en udfyldning: en form uden udfyldning skal have sin kontur
 Choose a model of the service	Vælg en model fra tjenesten
 Choose a part…	Vælg en artikel…
@@ -655,9 +658,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Farver
 Column / row strips	Kolonne- / rækkelister
 Column labels	Kolonneetiketter
-Column numbering	Kolonnenummerering
 Column {}  Row {}	Kolonne {}  Række {}
-Columns	Kolonner
 Columns / rows	Kolonner / rækker
 Columns × rows	Kolonner × rækker
 Columns, filter, sort order and rows of the report pages	Kolonner, filter, sorteringsrækkefølge og rækker på rapportsiderne
@@ -696,6 +697,9 @@ Connection points 1 and 2 are connected inside	Tilslutningspunkt 1 og 2 er forbu
 Connection:	Forbindelse:
 Connections ({})	Forbindelser ({})
 Connections / harness	Forbindelser / ledningsnet
+Connections between locations, current page	Forbindelser mellem placeringer, aktuel side
+Connections between locations, whole project	Forbindelser mellem placeringer, hele projektet
+Connections left without a cable, as they end on released pages: {}	Forbindelser uden kabel, da de ender på frigivne sider: {}
 Connections of four or more wires always have a dot.	Forbindelser mellem fire eller flere ledninger har altid en prik.
 Connections whose two ends are both on selected wires	Forbindelser, hvis to ender begge ligger på markerede ledninger
 Connections without a defined potential	Forbindelser uden defineret potentiale
@@ -747,6 +751,8 @@ Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Ledere mod artiklen: ikke verificeret, artiklen er ukendt eller angiver ingen
+Cores of the part the cable does not have: {}	Artiklens ledere, som kablet ikke har: {}
 Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
 Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
@@ -848,6 +854,7 @@ Delete device	Slet enhed
 Delete earth electrode	Slet jordelektrode
 Delete enclosure	Slet kapsling
 Delete enclosure {} with everything placed in it?	Slet kapslingen {} med alt, der er placeret i den?
+Delete generated cables	Slet genererede kabler
 Delete group	Slet gruppe
 Delete harness (its wires are removed from it)	Slet ledningsnet (dets ledninger fjernes fra det)
 Delete its content too	Slet også indholdet
@@ -1029,6 +1036,7 @@ Draw	Tegn
 Draw a line across the wires that are cores of this cable	Tegn en linje hen over de ledninger, der er ledere i dette kabel
 Draw another line for this cable	Tegn endnu en linje for dette kabel
 Draw cable definition	Tegn kabeldefinition
+Draw cable definition lines	Tegn kabeldefinitionslinjer
 Draw connections	Tegn forbindelser
 Draw connections between facing connection points when symbols are placed or moved	Tegn forbindelser mellem modstående tilslutningspunkter, når symboler placeres eller flyttes
 Draw inner walls	Tegn indervægge
@@ -1072,6 +1080,7 @@ Duct fill	Kanalfyldning
 Duct fill limit	Grænse for kanalfyldning
 Duplicate	Dupliker
 Each click into the page places the next one; Esc ends it	Hvert klik på siden placerer den næste; Esc afslutter
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	F.eks. et til motoren og et til dens bremse; ellers ét kabel pr. enhedspar
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
@@ -1336,6 +1345,8 @@ Gap	Mellemrum
 Gap between devices	Afstand mellem enheder
 Gather windows	Saml vinduerne
 Generate all	Generer alle
+Generate cables	Generér kabler
+Generate cables…	Generér kabler…
 Generate pages	Generer sider
 Generate pages from macros by options and rules	Generer sider fra makroer efter indstillinger og regler
 Generate report pages per strip, plug, cable or device	Generer rapportsider pr. klemrække, stik, kabel eller enhed
@@ -1615,6 +1626,8 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Sam
 K, Q, MM …	K, Q, MM …
 Keep	Behold
 Keep a wire out of it	Hold en ledning uden for det
+Keep as manual cable	Behold som manuelt kabel
+Keep as manual cables	Behold som manuelle kabler
 Keep connections	Bevar forbindelser
 Keep its content	Behold indholdet
 Keep on this page	Behold på denne side
@@ -1662,6 +1675,8 @@ Last released revision	Senest frigivne revision
 Last save confirmed by the project server: {}	Seneste lagring bekræftet af projektserveren: {}
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
+Later runs leave the cables generated so far alone	Senere kørsler rører ikke de kabler, der er genereret indtil nu
+Later runs of Generate cables leave it alone	Senere kørsler af Generér kabler rører det ikke
 Latitude, longitude	Bredde, længde
 Layer {}	Lag {}
 Layer: {}	Lag: {}
@@ -1710,7 +1725,6 @@ Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygni
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
 Levels of a block	Etager i en blok
-Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Light grey	Lysegrå
 Light grid	Lyst gitter
@@ -1803,6 +1817,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Sammensætter et år for grundens sted af klare, delvist skyede og overskyede dage: nok til at sammenligne rum, ikke stedets vejr
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Opretter kabler til de forbindelser, der ikke har noget. En ny kørsel erstatter kablerne oprettet her; kabler lavet i hånden bliver.
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Gør teksten i brugerfladen lysere i det mørke tema og mørkere i det lyse tema
 Manage plugins	Administrer plugins
@@ -2047,6 +2062,7 @@ No cables defined.	Ingen kabler defineret.
 No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen kabler. Tegn en kabeldefinition hen over ledninger, eller tilføj et kabel.
 No change requests yet.	Endnu ingen ændringsanmodninger.
 No changes since revision {}.	Ingen ændringer siden revision {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Ingen forbindelse uden kabel her. Forbindelser mellem placeringer kræver en placering (+) i begge enheders mærkning.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
 No designation changes.	Ingen betegnelser ændres.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
@@ -2105,6 +2121,7 @@ No segments yet: draw them in the plant layout.	Ingen afsnit endnu: tegn dem i a
 No shortcut	Ingen genvej
 No signature	Ingen signatur
 No single-line symbols and no power devices in the schematic.	Ingen enstregede symboler og ingen effektenheder i diagrammet.
+No standard cable	Intet standardkabel
 No stations: add one or use the automatic configuration.	Ingen stationer: Tilføj en, eller brug den automatiske konfiguration.
 No string yet: the modules are not connected.	Ingen streng endnu: modulerne er ikke forbundet.
 No subprojects were taken out of this project.	Der er ikke udtaget delprojekter fra dette projekt.
@@ -2120,6 +2137,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Ingen – te
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 None: it stays dark	Ingen: den forbliver mørk
 None: no daylight comes into the room	Ingen: der kommer intet dagslys ind i rummet
+None: the cores are numbered	Intet: lederne nummereres
 None: the room is calculated empty	Ingen: rummet beregnes tomt
 Normal	Normal
 Not a page template file: {}	Ikke en sideskabelonfil: {}
@@ -2138,6 +2156,7 @@ Not imported, as a standard of the project has them: {}	Ikke importeret, da en s
 Not imported, as the project has newer revisions of them: {}	Ikke importeret, da projektet har nyere revisioner af dem: {}
 Not imported: {}	Ikke importeret: {}
 Not imported: {} objects	Ikke importeret: {} objekter
+Not in the project	Ikke i projektet
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
@@ -2161,6 +2180,7 @@ Nothing is measured here	Her måles intet
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Intet afkrydses eller tages automatisk, før projektets historik kan læses helt igen: {}
 Nothing left in this list.	Der er intet tilbage i denne liste.
 Nothing to change	Intet at ændre
+Nothing to generate	Intet at generere
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Intet at bearbejde: intet element i kapslingen kræver et hul eller en udskæring.
 Nothing to send: the target has every library item of the project as it is.	Intet at sende: målet har hvert bibliotekselement i projektet, som det er.
 Nothing to show	Intet at vise
@@ -2307,7 +2327,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Åbn…
 Operate	Betjen
 Operations / year	Koblinger / år
-Option	Indstilling
 Option {}	Indstilling {}
 Optional	Valgfri
 Options	Indstillinger
@@ -2419,6 +2438,7 @@ Part prices	Artikelpriser
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
 Part selection – {}	Artikelvalg – {}
 Part selection…	Artikelvalg…
+Part {} has no core of this designation	Artikel {} har ingen leder med denne betegnelse
 Partly saved	Delvist gemt
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Delvist gemt (revision {}). Ikke gemt, låst eller ændret af en anden bruger: {}. Din version gemmes i ruden Projektserver.
 Partly saved to the project server (revision {})	Delvist gemt på projektserveren (revision {})
@@ -2745,6 +2765,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Fjern {} bibliotekselementer
 Remove {} old marks	Fjern {} gamle markeringer
 Removed in the target	Fjernet i målet
+Removed: {}	Fjernet: {}
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
 Removes the device with its data, its parts and its place in the panel layout	Fjerner enheden med dens data, dens artikler og dens plads i skabslayoutet
 Removes the list of this kind: its items are looked up in the project's list again	Fjerner listen for denne type: dens elementer søges igen i projektets liste
@@ -2895,7 +2916,6 @@ Row before the column	Række før kolonne
 Row distance	Rækkeafstand
 Row drawing	Rækketegning
 Row labels	Rækkeetiketter
-Rows	Rækker
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Rækker kopieret fra et regneark: betegnelsen i den første kolonne, dens beskrivelse i den anden
 Rows of tables behind each other	Rækker af borde bag hinanden
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rækker af skrå borde på stolper foran det, der står i anlægget, vendt fremad; flyt det på plads
@@ -3250,6 +3270,7 @@ Split project	Opdelt projekt
 Split right	Del til højre
 Split the segment here	Del segmentet her
 Stamp	Stempel
+Standard cable	Standardkabel
 Standard form of the report	Rapportens standardformular
 Standard size	Standardstørrelse
 Standard symbols	Standardsymboler
@@ -3637,6 +3658,7 @@ The project has no data of this part	Projektet har ingen data om denne artikel
 The project has no reference drawings	Projektet har ingen referencetegninger
 The project has no rooms	Projektet har ingen rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseres og kontrolleres i baggrunden; de viste resultater er fra en tidligere tilstand, indtil det er færdigt. Efter at sider, enheder eller ledninger er tilføjet eller slettet, forbliver de visninger, der har brug for analysen, tomme, indtil den er færdig.
+The project is being analysed…	Projektet analyseres…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleres i en worker ved siden af siden; de viste resultater er fra en tidligere tilstand, indtil den er færdig. Efter at sider, enheder eller ledninger er tilføjet eller slettet, er meddelelser, der peger på et sted, skjult, indtil projektet kontrolleres igen.
 The project keeps its revision of this item: unpin it to take the source's	Projektet beholder sin revision af dette element: frigør det for at tage kildens
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projektet fra den sidste session kunne ikke læses fra browserens filsystem. Det bliver der og vises igen ved næste start, der kan læse det; download det, du tegner indtil da.
@@ -3783,7 +3805,6 @@ Time zone	Tidszone
 Time: {} s	Tid: {} s
 Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
-Title	Titel
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)
@@ -3841,6 +3862,7 @@ UGR {}, at most {}	UGR {}, højst {}
 UI scale	Skalering af brugerfladen
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; først kl. {}
+Unchanged, on released pages: {}	Uændret, på frigivne sider: {}
 Understood	Forstået
 Undo brings it back.	Fortryd henter det tilbage.
 Undo list	Fortryd-liste
@@ -4032,6 +4054,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	Med alt derunder: 
 With its middle where the roof was clicked in the 3D view	Med midten, hvor der blev klikket på taget i 3D-visningen
 With the current pages; the approvals so far become void	Med de aktuelle sider; de hidtidige godkendelser bortfalder
 With the levels below	Med niveauerne under
+With their definition lines, in the whole project	Med deres definitionslinjer, i hele projektet
 With values only	Kun med værdier
 Withdraw	Træk tilbage
 Without a part	Uden artikel
@@ -4094,6 +4117,8 @@ automatic, or e.g. {report} {from} – {to}	automatisk eller f.eks. {report} {fr
 both ends	begge ender
 built-in	indbygget
 by hand	manuelt
+cable changes	kablet ændres
+cable stays as it is	kablet forbliver, som det er
 changed in the library	ændret i biblioteket
 computed	beregnet
 connection point	tilslutningspunkt
@@ -4149,6 +4174,7 @@ max. {} °C	maks. {} °C
 may overlap	må overlappe
 model	model
 name	navn
+new cable	nyt kabel
 no	nej
 no answer	intet svar
 no electrical data of the module	ingen elektriske data for modulet
@@ -4159,6 +4185,7 @@ none (pinned to {})	ingen (fastgjort til {})
 not defined	ikke defineret
 not in the P&ID	ikke i P&ID'et
 not in the library	ikke i biblioteket
+not in the part	ikke i artiklen
 not in the schematic	ikke i diagrammet
 not numbered	ikke nummereret
 not on it any more	ligger ikke længere på det

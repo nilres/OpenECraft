@@ -12,6 +12,7 @@ pub use openecraft_design::{
     beyond,
     bill,
     cabledef,
+    cablegen,
     climate,
     conductors,
     conndef,

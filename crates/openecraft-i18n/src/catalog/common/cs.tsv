@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
 Access token	Přístupový token
 Accessories	Příslušenství
 Accessory	Příslušenství
+Active	Aktivní
 Actuated	Aktivováno
 Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
@@ -33,6 +34,7 @@ Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Musí být nalezena všechna slova; AND, OR a NOT velkými písmeny, texty v uvozovkách, * a ? jako zástupné znaky
 Aluminium	Hliník
 Ambient temperature	Okolní teplota
 Angle	Úhel
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Vypínací schopno
 Bridge	Most
 Building	Budova
 Buildings	Budovy
+Built-in	Vestavěná
 Built-in scheme: copy it to change it.	Vestavěné schéma: chcete-li jej změnit, zkopírujte jej.
 Bundles	Svazky
 Bus coupler	Sběrnicový modul
@@ -126,6 +129,8 @@ Coil voltage	Napětí cívky
 Collision class	Třída kolize
 Colour	Barva
 Column	Sloupec
+Column numbering	Číslování sloupců
+Columns	Sloupce
 Comment	Komentář
 Commercial data	Obchodní údaje
 Compacting the database…	Komprimace databáze…
@@ -420,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Délka, od kter�
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
+Library	Knihovna
 Library items	Položky knihovny
 Lifecycle	Životní cyklus
 Light	Světlý
@@ -629,6 +635,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Otvor
 Operating pressure	Provozní tlak
 Operations	Operace
+Option	Volba
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
@@ -853,6 +860,7 @@ Route	Vést
 Routing	Vedení
 Routing rules	Pravidla vedení
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Po řádcích (zleva doprava, pak dolů) místo po sloupcích (shora dolů, pak doprava)
+Rows	Řady
 Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
 Rule	Pravidlo
 Rule set	Sada pravidel
@@ -1033,6 +1041,7 @@ Tightening torque	Utahovací moment
 Time	Čas
 Time per drilling, punching or bending operation, s	Čas na jednu operaci vrtání, děrování nebo ohybu, s
 Time per tool change, s	Čas na jednu výměnu nástroje, s
+Title	Název
 Title block	Rohové razítko
 Title blocks	Rohová razítka
 To	Do
@@ -1181,6 +1190,7 @@ yes	ano
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
 {} is missing at this revision	{} v této revizi chybí
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
+{} is not a language of the project	{} není jazykem projektu
 {} is not a number	{} není číslo
 {} is not defined	{} není definováno
 {} is used by: {}	{} používá: {}
