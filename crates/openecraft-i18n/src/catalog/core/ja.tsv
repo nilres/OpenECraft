@@ -197,6 +197,7 @@ Beacon, rotating	回転灯
 Bedroom	寝室
 Belongs to	所属先
 Bends	曲げ
+Between 1 and {} terminals can be generated at once	一度に生成できる端子は 1 ～ {} 個です
 Between section and page number: nothing or one character that is no letter, digit, blank or /	セクションとページ番号の間：なし、または英字、数字、空白、/ 以外の 1 文字
 Bimetal switch NC	バイメタルスイッチ b接点
 Bimetal switch NO	バイメタルスイッチ a接点
@@ -229,6 +230,7 @@ Bridge rectifier block	ブリッジ整流器 (ブロック)
 Bridge rectifier, form B	ブリッジ整流器 (形式 B)
 Bridge rectifier, form C	ブリッジ整流器 (形式 C)
 Bridge rectifier, form D	ブリッジ整流器 (形式 D)
+Brought forward	前ページより繰越
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
 Building (levels and rooms as locations)	建物 (階と部屋を取付場所として)
 Building 1	建物 1
@@ -303,6 +305,7 @@ Capacitive sensor, 2-wire	静電容量形センサー (2 線式)
 Capacitive sensor, 3-wire	静電容量形センサー (3 線式)
 Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
+Carried forward	次ページへ繰越
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
 Centre horizontally	左右中央揃え
@@ -881,6 +884,8 @@ Generic digital module 8 inputs / 8 outputs	汎用デジタルモジュール �
 Generic digital output module 16 channels	汎用デジタル出力モジュール 16 チャンネル
 Generic digital output module 8 channels	汎用デジタル出力モジュール 8 チャンネル
 Generic function	汎用機能
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	名称を 1 つ以上入力してください (例: 1 または 1, 1a, 1b, 1PE)
+Give either a range or the number of terminals	範囲または端子の数のどちらか一方を指定してください
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	グレアは評価されません: 照明器具の発光面が1.5 m²を超えており、評価の対象より大きいです
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	グレアは評価されません: 照明器具の発光面が0.005 m²未満で、評価の対象より小さいです
 Glare is not rated: a luminaire lights the room by way of the ceiling	グレアは評価されません: 照明器具が天井を介して部屋を照らしています
@@ -2386,6 +2391,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The connection point at {} has no name.	{} の接続ポイントに名前がありません。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
+The coordinates of the drawing are too large for a macro	図面の座標が大きすぎてマクロにできません
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
@@ -2465,6 +2471,7 @@ The node {} does not lie between two segments	ノード{}は2つのセグメン�
 The node {} has connectors: its segments end there	ノード{}にはコネクタがあり、セグメントはそこで終わります
 The number of devices must be between 1 and {}	デバイス数は 1 から {} の間にしてください
 The number of the simulation step is too large: {}	シミュレーションのステップの数値が大きすぎます: {}
+The number of {} is too large to count up	{} の番号は大きすぎるため増やせません
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	種類 {} の番号体系は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2649,6 +2656,7 @@ Tool {} has no usable size	工具 {} に使用できる寸法がありません
 Total length (m)	全長 (m)
 Total length (mm)	全長 (mm)
 Total price	合計価格
+Total {}	合計 {}
 Touch sensor, 2-wire	タッチセンサー (2 線式)
 Touch sensor, 3-wire	タッチセンサー (3 線式)
 Trade	分野
@@ -3006,6 +3014,7 @@ yellow	黄
 {} % on half of the working plane	作業面の半分で {} %
 {} % on half of the working plane: {} lx at {} lx outside	作業面の半分で {} %: 屋外 {} lx で {} lx
 {} (multi-line)	{} (複線)
+{} (not placed)	{} (未配置)
 {} (rear)	{} (後ろ)
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
@@ -3054,6 +3063,7 @@ yellow	黄
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
 {} has no number at its end to count on	{} の末尾に連番にできる番号がありません
+{} has no number to count up	{} には増やす番号がありません
 {} has no symbol for a function text	{} には機能テキスト用のシンボルがありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
@@ -3123,6 +3133,7 @@ yellow	黄
 {} lx, at most {} : 1	{} lx、最大 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx、均斉度 {}、UGR 最大 {}
 {} lx, uniformity {}, UGR {}	{} lx、均斉度 {}、UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} からデバイスは作成できません。付属品であるか、製品グループから機能がわかりません
 {} min {} s	{} 分 {} 秒
 {} mm above the floor	床から {} mm
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
@@ -3326,6 +3337,7 @@ yellow	黄
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: 端子 {} は端子 {} のブロックにありますが、別の領域です
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
+{}: terminal {} would be there twice	{}: 端子 {} が重複します
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
@@ -3352,6 +3364,7 @@ yellow	黄
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: プロジェクトの履歴をすべて読み取ることができず、プロジェクトがこの項目を削除した可能性があります。選択した場合のみ取り込まれます
 {}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
 {}: the layer has no name	{}: レイヤーに名前がありません
+{}: the level comes from the place in the pattern, not from the designation	{}: 段は名称ではなくパターン内の位置で決まります
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません

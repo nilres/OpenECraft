@@ -496,9 +496,16 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     prj.pages[last].symbols[0].label = "B".into();
     assert_same(&prj, &mut q, "the bottom terminal renamed");
     assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
-    prj.pages[last].symbols.clear();
+    // Kept on no page (roadmap F08.10) it still names the block, and no longer once it is deleted.
+    let bottom = prj.pages[last].symbols.remove(0);
+    let id = bottom.id;
+    prj.keep_unplaced(bottom, 0);
+    assert_same(&prj, &mut q, "the bottom terminal on no page");
+    let (nl, _, _) = queried(&mut q, &prj);
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE without 1 on a page");
+    prj.take_unplaced(id);
     assert_same(&prj, &mut q, "the bottom terminal deleted");
-    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    assert_eq!(q.scanned(), 2, "the page standing on its block, not every page");
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
 

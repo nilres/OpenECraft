@@ -472,6 +472,32 @@ fn the_wires_are_numbered_by_trade_function_definition_and_conductor() {
 }
 
 #[test]
+fn a_number_is_not_carried_over_to_connections_the_filter_leaves_out() {
+    use openecraft_core::model::designation_schemes::{ConnectionFilter, Trade};
+    let mut prj = demo_project();
+    let (open, bridged) = nets(&prj);
+    let from = numbered(&open).iter().map(|net| number_of(&prj, net)).find(|n| !n.is_empty()).unwrap();
+    assert!(!carried(&prj, &open, &bridged, &from, "X1", None).0.is_empty());
+    prj.wire_numbering.filter = ConnectionFilter { trades: vec![Trade::Fluid], ..Default::default() };
+    assert!(carried(&prj, &open, &bridged, &from, "X1", None).0.is_empty());
+}
+
+/// A wire with a number of its own by a group is judged with its whole connection, as a run does it.
+#[test]
+fn a_number_is_carried_over_to_a_wire_numbered_by_a_group() {
+    use openecraft_core::model::designation_schemes::{ConductorType, ConnectionFilter};
+    let mut prj = looped();
+    prj.pages[0].wires.iter_mut().find(|w| w.id == 20).unwrap().cable = "-W1".into();
+    prj.wire_numbering.filter = ConnectionFilter { conductors: vec![ConductorType::Cable], ..Default::default() };
+    let wires = NumberGroup { extent: Extent::Wire, ..Default::default() };
+    let [first, second] = grouped(&mut prj, vec![wires], [20, 23]);
+    assert!(!second.is_empty() && first != second);
+    let (open, bridged) = nets(&prj);
+    let changes = carried(&prj, &open, &bridged, &second, "X1", None).0;
+    assert_eq!(changes.iter().map(|c| c.wires.clone()).collect::<Vec<_>>(), [vec![(0, 23)]]);
+}
+
+#[test]
 fn hidden_numbers_stay_on_the_connections_and_off_the_pages() {
     let mut prj = demo_project();
     let (open, _) = nets(&prj);

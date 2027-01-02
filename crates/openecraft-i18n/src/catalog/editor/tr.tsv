@@ -40,6 +40,7 @@
 0: that of the use	0: kullanımın değeri
 0: that of the use or of the room	0: kullanımın veya odanın değeri
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lameller düz durur; 90: kapalı, dış kenar aşağıda; 0'ın altı: dış kenar yukarıda
+0: the voltage of the part, unlimited without one	0: parçanın gerilimi, yoksa sınırsız
 1 cable duct	1 kablo kanalı
 1 connection drawn automatically	1 bağlantı otomatik olarak çizildi
 1 device	1 cihaz
@@ -65,6 +66,7 @@
 ? = not in the schematic yet	? = henüz şemada değil
 A ? is the place of a number not given yet	? henüz verilmemiş bir numaranın yeridir
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Açık sayfada grafik olarak bir DXF veya DWG çizimi, seçilen ölçekte
+A DXF or DWG drawing becomes a macro	Bir DXF veya DWG çizimi makro olur
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Bir WASM eklentisi dosyalara ve ağa erişmeden çalışır. plugin.json dosyasını ve modülünü içeren bir ZIP dosyasından yüklenir ve sonraki oturumlar için saklanır.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCad'de tasarlanmış bir kart, net listesine göre, konnektörlerinin her pini için bir bağlantı noktası olan cihaz kutusu olarak
@@ -158,6 +160,7 @@ Across flats	Anahtar ağzı
 Active: a filter that is not active stays in the form and keeps every row	Etkin: etkin olmayan bir filtre formda kalır ve tüm satırları korur
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
+Add a cable part…	Kablo parçası ekle…
 Add a command	Komut ekle
 Add a fixing here	Buraya sabitleme ekle
 Add a level	Düzey ekle
@@ -173,6 +176,7 @@ Add filter	Filtre ekle
 Add folder…	Klasör ekle…
 Add furniture	Mobilya ekle
 Add group	Grup ekle
+Add heading	Başlık ekle
 Add missing parts of the example catalog	Örnek kataloğun eksik parçalarını ekle
 Add observer	Gözlemci ekle
 Add pane	Panel ekle
@@ -495,6 +499,7 @@ Cancel / select tool / clear selection	İptal / araç seç / seçimi temizle
 Cannot be recovered	Kurtarılamıyor
 Cards without station: {}	İstasyonsuz kartlar: {}
 Carries this function text over to all other functions of the device	Bu fonksiyon metnini cihazın diğer tüm fonksiyonlarına aktarır
+Carry the sums over to the next page	Toplamları sonraki sayfaya aktar
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
 Centre	Merkez
 Centre on horizontal axis	Yatay eksende ortala
@@ -572,6 +577,7 @@ Choose file…	Dosya seç…
 Choose image…	Görüntü seç…
 Choose pages	Sayfaları seç
 Choose the building.	Binayı seçin.
+Choose the part by hand only	Parçayı yalnızca elle seç
 Choose the symbol to draw instead	Yerine çizilecek sembolü seçin
 Choose the symbol to replace	Değiştirilecek sembolü seçin
 Chooses the pages whose structure starts with this	Yapısı bununla başlayan sayfaları seçer
@@ -585,6 +591,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Temizle
 Clear the search	Aramayı temizle
 Clearance	Açıklık mesafesi
+Clearances of the part	Parçanın mesafeleri
 Click	Tıklama
 Click a text or a cross reference: follow its link	Bir metne veya çapraz referansa tıklama: bağlantısını izle
 Click an element in the drawing to edit it.	Düzenlemek için çizimdeki bir öğeye tıklayın.
@@ -623,6 +630,7 @@ Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
+Click to place a copy, as often as needed · Esc or right click to finish	Kopya yerleştirmek için gerektiği kadar tıklayın · Bitirmek için Esc veya sağ tıklama
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
 Click to place the text from the field below	Aşağıdaki alandaki metni yerleştirmek için tıklayın
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	{} yerleştirmek için tıklayın ({}), ardından {} tane daha · {} döndür · {} aynala · Bitirmek için Esc veya sağ tık
@@ -724,6 +732,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Bağlantı noktası tanımları
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
 Connection points both have: {}	İkisinde de bulunan bağlantı noktaları: {}
+Connection preview	Bağlantı önizlemesi
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
@@ -762,11 +771,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
 Copies the selection for the following I/O points of the card	Seçimi kartın sonraki G/Ç noktaları için kopyalar
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; seçim, diğer projenin penceresinde gösterilen sayfaya (şema, genel bakış veya grafik sayfası) kendi sayfasındaki yerine konur; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Eklentilerin sembollerini, Ekleme merkezinin sunduğu proje kitaplığına kopyalar; proje bunları ardından eklentiler olmadan çizer
 Copies to {}	{} projesine kopyalar
 Copper busbar system: click start and end point	Bakır bara sistemi: başlangıç ve bitiş noktasına tıklayın
-Copy / cut / paste (devices get new tags)	Kopyala / kes / yapıştır (cihazlar yeni etiket alır)
 Copy as a new machine	Yeni makine olarak kopyala
 Copy as new	Yeni olarak kopyala
 Copy built-in…	Yerleşik olanı kopyala…
@@ -785,6 +792,7 @@ Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
 Cores against the part: not verified, the part is unknown or states none	Damarlar parçaya göre: doğrulanmadı, parça bilinmiyor veya damar belirtmiyor
+Cores needed	Gerekli damarlar
 Cores of the part the cable does not have: {}	Parçanın kabloda olmayan damarları: {}
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
@@ -858,6 +866,7 @@ Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
 Data entered by hand was replaced in {} macro boxes	Elle girilen veriler {} makro kutusunda değiştirildi
+Data of the cable, its potentials or the part is missing, so this was not compared	Kablonun, potansiyellerinin veya parçanın verileri eksik olduğundan bu karşılaştırılmadı
 Data of the project: {}	Projenin verileri: {}
 Day	Gün
 Daylight	Gün ışığı
@@ -915,6 +924,7 @@ Delete shaft	Şaftı sil
 Delete stair	Merdiveni sil
 Delete string	Diziyi sil
 Delete template	Şablonu sil
+Delete terminal	Klemensi sil
 Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property	Özelliği sil
@@ -948,6 +958,7 @@ Description {}	Açıklama {}
 Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
+Designations	Tanımlar
 Designations of the parts	Parçaların tanımları
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Designations with letters	Harfli tanımlar
@@ -968,7 +979,9 @@ Device properties	Cihaz özellikleri
 Device selection	Cihaz seçimi
 Device tags ({} of {} change)	Cihaz etiketleri (değişen {} / {})
 Device tags, separated by commas	Virgülle ayrılmış cihaz etiketleri
+Device tags…	Cihaz etiketleri…
 Device {} exists: {} joins it with its functions, parts and places.	{} cihazı var: {} fonksiyonları, parçaları ve yerleriyle ona katılır.
+Device {} with part {} placed in {}	{} cihazı, {} parçasıyla {} içine yerleştirildi
 Device, terminal, wire and cable markers for marking software	İşaretleme yazılımı için cihaz, klemens, tel ve kablo işaretleri
 Devices ({})	Cihazlar ({})
 Devices are not copied: a device is placed once.	Cihazlar kopyalanmaz: bir cihaz bir kez yerleştirilir.
@@ -1134,12 +1147,14 @@ Drop between two buildings to move it there	Oraya taşımak için iki binanın a
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Panoyu oraya taşımak için iki satırın arasına bırakın; yan yana dizilmiş bir pano kendi dizilimi içinde ya da dizilimiyle birlikte taşınır
 Drop between two rows to move the room there, onto a level to put it on that level	Odayı oraya taşımak için iki satırın arasına, o kata koymak için bir kata bırakın
 Drop {} here	{} öğesini buraya bırakın
+Drop {} here as a new device	{} öğesini yeni cihaz olarak buraya bırakın
 Drop {} onto one of the highlighted places	{} öğesini vurgulanan yerlerden birine bırakın
 Drop {} onto {} to add it to the device	Cihaza eklemek için {} öğesini {} üzerine bırakın
 Duct fill	Kanal doluluğu
 Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Örn. biri motor, biri freni için; aksi halde her cihaz çifti için bir kablo
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Her kablo, bağlantıları ve yedekleri için yeterli damarı olan listedeki ilk parçayı alır; asla daha incesini veya daha düşük gerilim için olanı almaz.
 Each click into the page places the next one; Esc ends it	Sayfaya her tıklama bir sonrakini yerleştirir; Esc bitirir
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
@@ -1216,10 +1231,12 @@ Evenness	En büyüğün en küçüğe oranı
 Every change of the assistant is an undo step of its own	Asistanın her değişikliği ayrı bir geri alma adımıdır
 Every command of the editor and of the plugins by name	Düzenleyicinin ve eklentilerin her komutu adıyla
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
+Every designation is a terminal of its own	Her tanım ayrı bir klemenstir
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Onarımın değiştirdiği her dosya önce proje klasörünün yanına kopyalanır. Diğer tüm dosyalar olduğu gibi kalır.
 Every hole and cutout is made as drawn.	Her delik ve kesim çizildiği gibi yapılır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every library item that can be judged is used.	Değerlendirilebilen her kitaplık öğesi kullanılıyor.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Sütunun her yeni değeri satırlarının üstünde bir başlıkta durur, ilk sütun en dıştadır; satırlar bunlara göre sıralanır
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Projenin her parçası miktarı ve cihazlarıyla, üreticiye, ürün grubuna veya yapıya göre: miktarları değiştirme, parçaları değiştirme
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
@@ -1371,6 +1388,7 @@ Frames the region with this letter in the other views of the same direction; emp
 Free air	Serbest havada
 Free air factor	Serbest hava faktörü
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Plakadaki her cihazın önünde kapıya kadar boş alan; parçalar kendi alanlarını ekler (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Öğenin çevresindeki, denetimlerin ve yanına yerleştirilenlerin uyduğu boş alan: parçanınki ya da elle verilen
 Freestanding	Arazi tipi
 Freestanding PV array {}	Arazi tipi PV dizisi {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Arazi tipi PV dizisi {} yerleştirildi; sonraki için tıklayın · Esc: dur
@@ -1427,6 +1445,8 @@ Generate pages from macros by options and rules	Seçeneklere ve kurallara göre 
 Generate report pages per strip, plug, cable or device	Şerit, fiş, kablo veya cihaz başına rapor sayfaları oluştur
 Generate schematic from this page	Bu sayfadan şema oluştur
 Generate single-line diagram	Tek hat şeması oluştur
+Generate terminals	Klemens oluştur
+Generate terminals…	Klemens oluştur…
 Generated by the configurator	Yapılandırıcı tarafından oluşturuldu
 Generated page – edit via page properties	Oluşturulan sayfa – sayfa özelliklerinden düzenleyin
 Generates the pages of all report blocks again	Tüm rapor bloklarının sayfalarını yeniden oluşturur
@@ -1437,7 +1457,6 @@ Generator junction box	Jeneratör bağlantı kutusu
 Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
-Give a tag to be numbered later (-K1?)	Sonra numaralandırılacak bir etiket ver (-K1?)
 Give new ID	Yeni kimlik ver
 Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
 Gives all of them the style shown here	Hepsine burada görünen stili verir
@@ -1481,8 +1500,9 @@ Half down	Yarı aşağıda
 Hand off as a job	İş emri olarak teslim et
 Handed off as job {}	{} iş emri olarak teslim edildi
 Handle	Tutma noktası
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Yerleştirilen öğenin tutma noktası, kaydırması, ortalanması, tekrarı ve uzunluğu. Önizleme, tıklamanın ne yapacağını gösterir.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Yerleştirilen öğenin tutma noktası, kaydırması, mesafeleri, ortalanması, tekrarı ve uzunluğu. Önizleme, tıklamanın ne yapacağını gösterir.
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Seçimin bir kopyasını imlece asar: her tıklama yeni cihaz etiketleriyle bir kopya yerleştirir, Esc veya sağ tıklamaya kadar; pano olduğu gibi kalır
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
 Harness navigator	Kablo demeti gezgini
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
@@ -1490,6 +1510,7 @@ Harness {} has blanks around its tag: remove them	Kablo demeti {} etiketinin çe
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header	Başlık
 Header row	Başlık satırı
+Headings	Başlıklar
 Heat map	Isı haritası
 Heated to {} % of what trips it	Açma eşiğinin %{} düzeyine kadar ısındı
 Heating elements, heating circuit manifolds and control boxes	Isıtıcı elemanlar, ısıtma devresi kollektörleri ve kontrol kutuları
@@ -1791,7 +1812,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
-Leave the device without a tag	Cihazı etiketsiz bırak
 Left / top edge	Sol / üst kenar
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
@@ -1911,6 +1931,7 @@ Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
 Macro {} inserted as {} pages, the first is {}	{} makrosu {} sayfa olarak eklendi, ilki {}
 Macro {} saved	{} makrosu kaydedildi
 Macro, page or state	Makro, sayfa veya durum
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makrolar (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makrolar ({})
 Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen makrolar makro kutuları olarak kaydedilir.
 Macros not read ({})	Okunamayan makrolar ({})
@@ -2148,6 +2169,7 @@ New symbol	Yeni sembol
 New tag for {}	{} için yeni etiket
 New terminal strip	Yeni klemens şeridi
 New terminal strip…	Yeni klemens şeridi…
+New terminals of {}, to be placed from the navigator later	{} için yeni klemensler, daha sonra gezginden yerleştirilir
 New title block	Yeni antet
 New token	Yeni belirteç
 New tool	Yeni takım
@@ -2178,6 +2200,7 @@ No blinds	Güneşlik yok
 No bus systems.	Bus sistemi yok.
 No busbar	Bara yok
 No cable passage to {}: wires to it are not routed	{} ile kablo geçişi yok: oraya giden teller yönlendirilmez
+No cable to choose a part for.	Parça seçilecek kablo yok.
 No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
@@ -2217,6 +2240,7 @@ No other cabinet in the project	Projede başka pano yok
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.
 No part matches.	Eşleşen parça yok.
+No part of the list fits	Listedeki hiçbir parça uymuyor
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Henüz zemine montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Zemine montaj.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Henüz duvara montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Duvara montaj.
 No parts of the product group Cables in the parts database.	Parça veritabanında Kablolar ürün grubuna ait parça yok.
@@ -2323,11 +2347,11 @@ Number devices	Cihazları numaralandır
 Number of points	Nokta sayısı
 Number of recently used entries	Son kullanılan girdi sayısı
 Number of rungs	Basamak sayısı
+Number of terminals	Klemens sayısı
 Number of uses	Kullanım sayısı
 Number pins	Pinleri numaralandır
 Number prefix	Numara öneki
 Number terminals	Klemensleri numaralandır
-Number the device	Cihazı numaralandır
 Number the pages with every generation	Sayfaları her oluşturmada numaralandır
 Number the parts	Parçaları numaralandır
 Number wires	Telleri numaralandır
@@ -2485,6 +2509,7 @@ Other values ({})	Diğer değerler ({})
 Otherwise characters beyond ASCII are written as codes, which programs read from AutoCAD 2004 on	Aksi halde ASCII dışındaki karakterler kod olarak yazılır; programlar bunları AutoCAD 2004'ten itibaren okur
 Otherwise everything keeps its place	Aksi halde her şey yerinde kalır
 Otherwise from the plant layout, or next to the other line-ups	Aksi halde tesis yerleşiminden veya diğer pano dizilerinin yanına
+Otherwise the designations are the levels of one terminal	Aksi halde tanımlar tek bir klemensin katlarıdır
 Out since {} (pages locked)	{} tarihinden beri dışarıda (sayfalar kilitli)
 Outer diameter (e.g. 8 mm) or DN	Dış çap (ör. 8 mm) veya DN
 Outer walls	Dış duvarlar
@@ -2604,6 +2629,8 @@ Paste pages adapted	Sayfaları uyarlayarak yapıştır
 Paste pages adapted…	Sayfaları uyarlayarak yapıştır…
 Paste rows	Satır yapıştır
 Paste to number later	Sonra numaralandırmak için yapıştır
+Paste with new tags	Yeni etiketlerle yapıştır
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Yapıştırılan cihazlar projede zaten varsa yeni etiketler alır veya Cihaz etiketleri… içinde yapıştırma için ayarlanan uygulanır
 Patches of sunlight	Güneş lekeleri
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Plaka üzerinde kablolar, tüpler veya teller için yol: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Path function text	Yol fonksiyon metni
@@ -3228,6 +3255,9 @@ Select an item in the list or in the 3D view.	Listede veya 3D görünümde bir �
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Öğeleri seçin ve sürükleyin; seçilenin tutamaçları boyutunu değiştirir, yuvarlak tutamaç onu döndürür; Del siler
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Düğümleri ve dış hatları seçin ve sürükleyin, seçili dış hattın köşelerini ve yuvarlak tutamacını; kaydırmak için arka planı sürükleyin, yakınlaştırmak için fare tekerleğini kullanın
 Select assembly	Montaj grubunu seç
+Select cable parts	Kablo parçalarını seç
+Select cable parts leaves this cable alone	Kablo parçalarını seç komutu bu kabloya dokunmaz
+Select cable parts…	Kablo parçalarını seç…
 Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
@@ -3400,6 +3430,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Tek adım
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Şemada henüz tek hatlı sembolü olmayan güç cihazları için yeni bir genel bakış sayfasında tek hatlı semboller
 Site plan, building {}	Vaziyet planı, bina {}
+Size of the part	Parçanın boyutu
 Size {} × {} mm	Boyut {} × {} mm
 Sizes at the scale of the page, {}	Sayfanın ölçeğinde boyutlar, {}
 Skip	Atla
@@ -3437,6 +3468,7 @@ Source project	Kaynak proje
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
+Spare cores	Yedek damarlar
 Spare terminal {} added to {}	Yedek klemens {} şuraya eklendi: {}
 Spare terminals	Yedek klemensler
 Special text	Özel metin
@@ -3509,6 +3541,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Alt proje {} o
 Subproject {} inserted: {} pages replaced by {}	{} alt projesi eklendi: {} sayfa {} ile değiştirildi
 Subprojects	Alt projeler
 Subsystem {}	Alt sistem {}
+Subtotals	Ara toplamlar
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Örneğin =A1+CAB1 veya =A*, alt düzeylerle birlikte. Parçaların, çevirilerin, özellik düzenlerinin ve sayfa kodlarının yapıda yeri yoktur, bu yüzden kalırlar.
 Suffix	Son ek
 Suggested texts	Önerilen metinler
@@ -3614,6 +3647,7 @@ Terminal number, PLC address, potential name …	Klemens numarası, PLC adresi, 
 Terminal strips, plugs and PLC cards keep their tags	Klemens şeritleri, fişler ve PLC kartları etiketlerini korur
 Terminals and pins	Klemensler ve pinler
 Terminals at least	Klemensler en az
+Terminals by a numbering pattern, to be placed later	Numaralandırma desenine göre klemensler, daha sonra yerleştirilir
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Aynı köprü numarasına sahip klemensler köprülenir (aynı potansiyel). Yedek klemensler malzeme listesinde sayılır.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	';' ile ayrılmış terimler: anahtar=değer (eşit), anahtar~metin (içerir) veya herhangi bir yerde bulunan metin
 Test connection	Bağlantıyı test et
@@ -3754,6 +3788,7 @@ The linked file is not found; the embedded copy is drawn	İlişkilendirilmiş do
 The list changed since it was shown	Liste gösterildiğinden beri değişti
 The list changed since it was shown. Try again.	Liste gösterildiğinden beri değişti. Yeniden deneyin.
 The list changed since it was shown; nothing was changed.	Liste gösterildiğinden beri değişti; hiçbir şey değiştirilmedi.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Liste boş: her kablo parçası değerlendirilir; önce en yakın kesit, sonra en az damar.
 The list is not complete.	Liste tam değil.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Gösterilen sayfada seçili tellerin listesi, dışa aktarılmış olsun veya olmasın; dışa aktarıldı olarak kaydedilmezler
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
@@ -3800,6 +3835,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projenin işlem günlüğü yazılamıyor ve projenin dosyaları bekliyor: en yeni dosya biçimiyle ilgili yanıtınızı ya da klasördeki bir işin veya birleştirmenin bitmesini. O zamana kadar değişiklikler yalnızca bu programın belleğinde. Programı açık tutun; Kaydet, dosyaların neyi beklediğini söyler.
 The order of the terminals on the strip changes	Şeritteki klemenslerin sırası değişiyor
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Projenin kütüphane öğelerinin arandığı sıralı standartlar, tek tek türlerin listeleri ve standardı ile sabitlemesiyle her öğe
+The other paste commands go before this setting.	Diğer yapıştırma komutları bu ayardan önceliklidir.
 The page belongs to a switched-off option – read only	Sayfa kapalı bir seçeneğe ait – salt okunur
 The page has changed	Sayfa değişti
 The page has the defaults of the program again	Sayfa yeniden program varsayılanlarını alır
@@ -3816,6 +3852,7 @@ The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The parts of {} have no open function to place	{} parçalarının yerleştirilecek açık fonksiyonu yok
 The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Projede yapıştırma için ne ayarlanmış olursa olsun, yapıştırılan cihazlar sonraki boş etiketleri alan yeni cihazlardır
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Yapıştırılan cihazlar soru işaretli etiketler alır (-K1?); numaralarını cihaz numaralandırma verir
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Yapıştırılan fonksiyonlar cihaz etiketlerini korur: yeni bir cihaz olmak yerine aynı etiketli cihaza katılırlar
 The plane C0 of its light distribution turns with it	Işık dağılımının C0 düzlemi onunla birlikte döner
@@ -3840,6 +3877,7 @@ The plugin of wiring is switched off	Kablolama eklentisi kapalı
 The plugin {} is switched off	{} eklentisi kapalı
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Önceki oturumlardan saklanan eklentiler okunamadı. Oldukları gibi bırakılırlar; şimdi dosyadan yüklenen eklentiler yalnızca bu oturum içindir.
 The plugins of the last session are still being read. Try again in a moment.	Son oturumun eklentileri hâlâ okunuyor. Biraz sonra yeniden deneyin.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Makronun eklenirken imlece takıldığı çizim noktası, çizimin sol üst köşesinden
 The point of the page the macro hangs on the cursor by when it is inserted	Makronun eklenirken imlece takıldığı sayfa noktası
 The point the handle is on; choosing one moves the item there	Tutma noktasının üzerinde bulunduğu nokta; birini seçmek öğeyi oraya taşır
 The point the item is held by when it is moved or mounted	Öğenin taşınırken veya monte edilirken tutulduğu nokta
@@ -3939,6 +3977,8 @@ The states of the devices and the values at the probes over the time of the simu
 The status bar counts the coordinates in steps of the grid instead of mm	Durum çubuğu koordinatları mm yerine ızgara adımlarıyla sayar
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Seçimi veya klavye imlecini taşıyan ok tuşlarının adımı: ızgara boyutu veya kendine ait bir adım
 The style this dimension sets becomes that of all dimensions of the page	Bu ölçünün belirlediği stil sayfadaki tüm ölçüler için geçerli olur
+The sums of the total row below the rows of every heading	Her başlığın satırlarının altında toplam satırının toplamları
+The sums so far below the last row of a page that continues and above the first row of the next one	Devam eden sayfanın son satırının altında ve sonrakinin ilk satırının üstünde o ana kadarki toplamlar
 The sun does not rise or set on this day	Güneş bu gün doğmaz veya batmaz
 The sun is below the horizon	Güneş ufkun altında
 The sun is seen from a seat	Güneş bir oturma yerinden görülür
@@ -3981,6 +4021,8 @@ The {} marked terminals of {}	{1} şeridinin işaretli {0} klemensi
 Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçüleri ve baraları Binalar bölmesinde ayarlanır.
 Theme	Tema
 Then by…	Sonra şuna göre…
+Then choose their parts from the preselection list	Ardından parçalarını ön seçim listesinden seç
+Then number the generated cables	Ardından oluşturulan kabloları numaralandır
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Bu yönler sayfada kalır ve sayfanın cihazları onları devralır, ancak sayfanın tam adı, çapraz referanslar ve sayfa numaraları onları içermez
@@ -4012,6 +4054,7 @@ This representation has no drawing to place	Bu gösterimin yerleştirilecek çiz
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	İlk klemensin tanımları, virgülle ayrılmış, önce alt kat: 1, 1a, 1b, 1PE. İlk numaraları artar. Sondaki bir aralık kaç tane olduğunu belirtir: 1, 1a, 1b, 1PE, 2-4PE veya 1-6.
 Those the function templates of the parts name; a row without one stays as it is	Parçaların fonksiyon şablonlarının belirttikleri; tanımı olmayan satır olduğu gibi kalır
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
@@ -4176,6 +4219,7 @@ Visible	Görünür
 Voltage (line to line)	Gerilim (fazlar arası)
 Voltage at maximum power	Maksimum güçteki gerilim
 Voltage drop: {} V ({} %)	Gerilim düşümü: {} V ({} %)
+Voltage up to	Gerilim üst sınırı
 Voltage: {} V AC	Gerilim: {} V AC
 Voltage: {} V DC	Gerilim: {} V DC
 WASM plugin (ZIP)	WASM eklentisi (ZIP)
@@ -4214,7 +4258,6 @@ Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Tekerlek: yakınlaştır · sürükle: taşı · odaya tıkla: kat planı · arsa sınırının köşesini sürükle
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Tekerlek: yakınlaştır · sağ tık: iptal · grafikler 0,5 mm'ye, bağlantı noktaları 4 mm ızgaraya yaslanır
-When a symbol is placed	Bir sembol yerleştirildiğinde
 When it differs from the page	Sayfadan farklı olduğunda
 When {} is active	{} aktifken
 Where	Konum
@@ -4229,6 +4272,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	{} nerede kullanılıyor
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Sütunların her sayfada yeniden mi başladığı yoksa projenin veya aynı yapının sayfaları boyunca mı devam ettiği
 Which representation types refer to each other	Hangi gösterim türleri birbirine başvurur
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Bir cihaz taşınırken veya yerleştirilirken, panodaki bağlı olduğu cihazlara ince çizgiler
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Bir araç nokta beklerken: mm cinsinden temel noktadan x y, son noktadan @dx dy veya @uzunluk<açı ya da sayfada !x y yazın; tıklama gibi davranır
 Who created the project on the project server and when; not the drawing author below	Projeyi proje sunucusunda kimin ne zaman oluşturduğu; aşağıdaki çizim yazarı değildir
 Who deleted an object is shown once the changes are saved	Bir nesneyi kimin sildiği, değişiklikler kaydedildiğinde gösterilir
@@ -4248,6 +4292,7 @@ Width × depth	Genişlik × derinlik
 Width × height	Genişlik × yükseklik
 Width × height (mm)	Genişlik × yükseklik (mm)
 Width × height × depth	Genişlik × yükseklik × derinlik
+Width, height and depth of its part again	Yeniden parçanın genişliği, yüksekliği ve derinliği
 Window {}	Pencere {}
 Windows	Pencereler
 Windows of the room	Odanın pencereleri
@@ -4390,6 +4435,7 @@ empty	boş
 from the definition point on page {}	{} sayfasındaki tanım noktasından
 from the parts	parçalardan
 from the wire	telden
+from this many cores in use	kullanılan damar sayısı bu değerden itibaren
 given	verilmiş
 horizontal	yatay
 if	eğer
@@ -4483,6 +4529,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
 {} (missing)	{} (eksik)
+{} (new)	{} (yeni)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not defined)	{} (tanımlı değil)
 {} (not placed in the layout)	{} (yerleşime konmamış)
@@ -4559,6 +4606,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	{} içe aktarılamadı.
 {} could not be removed from the browser: {}	{} tarayıcıdan kaldırılamadı: {}
 {} could not be repaired.	{} onarılamadı.
+{} designations:	{} tanım:
 {} details	{} ayrıntı
 {} device descriptions imported	{} cihaz tanımı içe aktarıldı
 {} devices	{} cihaz

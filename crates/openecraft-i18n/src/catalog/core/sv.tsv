@@ -214,6 +214,7 @@ Beacon, rotating	Roterande varningsljus
 Bedroom	Sovrum
 Belongs to	Tillhör
 Bends	Böjar
+Between 1 and {} terminals can be generated at once	Mellan 1 och {} plintar kan skapas på en gång
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellan avsnitt och sidnummer: inget eller ett tecken som inte är bokstav, siffra, blanksteg eller /
 Bimetal switch NC	Bimetallbrytare, brytande
 Bimetal switch NO	Bimetallbrytare, slutande
@@ -247,6 +248,7 @@ Bridge rectifier block	Bryggriktare (block)
 Bridge rectifier, form B	Bryggriktare, form B
 Bridge rectifier, form C	Bryggriktare, form C
 Bridge rectifier, form D	Bryggriktare, form D
+Brought forward	Transport från föregående sida
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Bygg bladens planritningar som en byggnad med våningar och rum i monteringsutrymmet, med deras dörrar och apparater; ett sådant blad blir installationsplansidan för sin våning
 Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
 Building 1	Byggnad 1
@@ -326,6 +328,7 @@ Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
+Carried forward	Transport
 Category tree of the part browser	Kategoriträd för artikelbläddraren
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
@@ -922,6 +925,8 @@ Generic digital module 8 inputs / 8 outputs	Generisk digital modul 8 ingångar /
 Generic digital output module 16 channels	Generisk digital utgångsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digital utgångsmodul 8 kanaler
 Generic function	Allmän funktion
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Ange minst en beteckning, t.ex. 1 eller 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Ange antingen ett intervall eller antalet plintar
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Bländning värderas inte: en armatur har en ljusyta över 1,5 m², större än värderingen är avsedd för
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Bländning värderas inte: en armatur har en ljusyta under 0,005 m², mindre än värderingen är avsedd för
 Glare is not rated: a luminaire lights the room by way of the ceiling	Bländning värderas inte: en armatur belyser rummet via taket
@@ -2484,6 +2489,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
 The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
+The coordinates of the drawing are too large for a macro	Ritningens koordinater är för stora för ett makro
 The coordinates of the reference point must be numbers	Referenspunktens koordinater måste vara tal
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
 The corner radius is at most half the short side: {} mm	Hörnradien är högst halva kortsidan: {} mm
@@ -2574,6 +2580,7 @@ The node {} does not lie between two segments	Noden {} ligger inte mellan två s
 The node {} has connectors: its segments end there	Noden {} har kontaktdon: dess segment slutar där
 The number of devices must be between 1 and {}	Antalet apparater måste vara mellan 1 och {}
 The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
+The number of {} is too large to count up	Numret i {} är för stort för att räknas upp
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -2767,6 +2774,7 @@ Tool {} has no usable size	Verktyg {} har ingen användbar storlek
 Total length (m)	Total längd (m)
 Total length (mm)	Total längd (mm)
 Total price	Totalpris
+Total {}	Summa {}
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
 Trade	Fackområde
@@ -3127,6 +3135,7 @@ yellow	gul
 {} % on half of the working plane	{} % på hälften av arbetsplanet
 {} % on half of the working plane: {} lx at {} lx outside	{} % på hälften av arbetsplanet: {} lx vid {} lx utomhus
 {} (multi-line)	{} (flerlinje)
+{} (not placed)	{} (inte placerad)
 {} (rear)	{} (bak)
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
@@ -3178,6 +3187,7 @@ yellow	gul
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
 {} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
+{} has no number to count up	{} har inget nummer att räkna upp
 {} has no part {}	{} har ingen artikel {}
 {} has no symbol for a function text	{} har ingen symbol för en funktionstext
 {} has nothing to manufacture	{} har inget att tillverka
@@ -3256,6 +3266,7 @@ yellow	gul
 {} lx, at most {} : 1	{} lx, högst {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, jämnhet {}, UGR högst {}
 {} lx, uniformity {}, UGR {}	{} lx, jämnhet {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} blir ingen apparat: det är ett tillbehör, eller så säger dess produktgrupp inget om dess funktion
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm över golvet
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
@@ -3465,6 +3476,7 @@ yellow	gul
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
+{}: terminal {} would be there twice	{}: plint {} skulle finnas två gånger
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
@@ -3494,6 +3506,7 @@ yellow	gul
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektets historik kan inte läsas helt, och projektet kan ha tagit bort objektet. Det tas bara när du väljer det
 {}: the labels of the two symbols differ	{}: de två symbolernas etiketter skiljer sig åt
 {}: the layer has no name	{}: lagret har inget namn
+{}: the level comes from the place in the pattern, not from the designation	{}: våningen följer av platsen i mönstret, inte av beteckningen
 {}: the lightning protection has no earth electrode	{}: åskskyddet har inget jordtag
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data

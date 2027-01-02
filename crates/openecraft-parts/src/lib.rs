@@ -88,7 +88,7 @@ pub use localized::{text_in, ListPrice};
 pub use manufacturers::{Manufacturers, Refused, BUILT_IN};
 pub use mounting::{celsius, cutout_outline, cutouts_text, kilograms, length_mm, parse_cutouts, watts, Cutout, DrillingPattern, MountingData, PartPoint, PlacedCutout, PointRole, RailMount, RestrictedArea, Restriction, ENCLOSURE_FACES, MOUNTING_KEYS};
 pub use front_view::{front_view, NoFrontView};
-pub use graphics::{path_lines, text_width, parse_mesh, parse_obj, parse_obj_in, parse_stl, parse_stl_in, parse_svg, read_svg, Svg, SvgElement, SvgShape, SVG_GRAPHIC, SVG_LAYER, SVG_PIN, Mesh3d, MeshBuilder, Model2d, Prim2d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
+pub use graphics::{path_lines, text_width, parse_mesh, parse_obj, parse_obj_in, parse_stl, parse_stl_in, parse_svg, read_svg, read_svg_true_size, Svg, SvgElement, SvgShape, SVG_GRAPHIC, SVG_LAYER, SVG_PIN, Mesh3d, MeshBuilder, Model2d, Prim2d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
 pub use part::*;
 pub use parts_db::{Loader, PartsDb};
 pub use photometry::{parse_photometry, Photometry};

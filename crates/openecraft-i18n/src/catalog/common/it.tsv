@@ -85,6 +85,7 @@ Cable overview	Panoramica cavi
 Cable tag	Sigla cavo
 Cable tag, e.g. -W20	Sigla del cavo, ad es. -W20
 Cables	Cavi
+Cables made by hand too	Anche i cavi creati a mano
 Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
@@ -216,10 +217,12 @@ Descending	Decrescente
 Description	Descrizione
 Description (for a whole page: default the page description)	Descrizione (per una pagina intera: predefinita la descrizione della pagina)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrizione delle pagine generate; {report}, {group}, {from}, {to}, {page}, {pages} e i nomi di colonna tra parentesi graffe vengono sostituiti; vuoto: il titolo del report con il gruppo
+Description of the macro	Descrizione della macro
 Designation	Designazione
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (generatore fotovoltaico) a cui appartengono i moduli; i suoi articoli li contano allora nella distinta base
 Device box	Box dispositivo
+Device boxes	Box dispositivi
 Device connection point	Punto di connessione del dispositivo
 Device description	Descrizione dispositivo
 Device tag	Sigla dispositivo
@@ -339,6 +342,7 @@ General	Generale
 Generate	Genera
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Quadro di campo (apparecchio) a cui vanno le stringhe, da lì un cavo principale DC verso ogni inverter; vuoto: nessuno
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Assegna una sigla da numerare dopo (-K1?)
 Gives up a subproject: its pages are unlocked again	Abbandona un sottoprogetto: le sue pagine vengono sbloccate di nuovo
 Gland plate	Piastra passacavi
 Glare rating	Indice di abbagliamento
@@ -410,6 +414,7 @@ Its MPP tracker (input), from 1	Il suo inseguitore MPP (ingresso), da 1
 Job	Commessa
 Join the Discord server	Entra nel server Discord
 Jumper	Ponticello
+Keep the tags	Mantieni le sigle
 Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
@@ -429,6 +434,7 @@ Last changed by	Ultima modifica di
 Layer	Livello
 Layers	Livelli
 Leave out checkpoints, release projects and wiring marks	Ometti i punti di controllo, i progetti dei rilasci e i contrassegni di cablatura
+Leave the device without a tag	Lascia il dispositivo senza sigla
 Left	Sinistra
 Left side	Lato sinistro
 Legal and privacy	Note legali e privacy
@@ -542,6 +548,7 @@ New identifier	Nuovo identificatore
 New installation	Nuovo impianto
 New name	Nuovo nome
 New part number	Nuovo codice articolo
+New tags	Nuove sigle
 Next	Avanti
 Next inspection	Prossima ispezione
 Next page	Pagina successiva
@@ -637,6 +644,7 @@ Number	Numero
 Number of cables	Numero di cavi
 Number of devices	Numero di dispositivi
 Number of down conductors (0: as many as the class needs for the walls)	Numero di calate (0: quante ne richiede la classe per i muri)
+Number the device	Numera il dispositivo
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
 Numbering schemes of wires and devices	Schemi di numerazione di conduttori e dispositivi
@@ -1014,6 +1022,7 @@ T-junction	Pezzo a T
 Table of contents	Sommario
 Tables	Tabelle
 Tag	Sigla
+Tags to be numbered later (-K1?)	Sigle da numerare dopo (-K1?)
 Target	Destinazione
 Task area	Area del compito visivo
 Technical data	Dati tecnici
@@ -1171,6 +1180,8 @@ Warning	Avviso
 Warnings	Avvisi
 Weather file (EPW)	File meteo (EPW)
 Weight	Peso
+When a symbol is placed	Quando si posiziona un simbolo
+When devices the project has already are pasted	Quando si incollano dispositivi che il progetto ha già
 White	Bianco
 Whole project	Intero progetto
 Why the message is accepted	Perché il messaggio viene accettato
