@@ -2344,6 +2344,7 @@ Strip element {}	Element listwy zaciskowej {}
 Strip elements	Elementy listwy zaciskowej
 Strip {} already has {} spare terminals	Listwa {} ma już {} zacisków rezerwowych
 Strip {} does not use main terminals: its parts are those of the whole strip	Listwa {} nie używa zacisków głównych: jej artykuły to artykuły całej listwy
+Strip {} has no entered accessory {}	Listwa {} nie ma wprowadzonego akcesorium {}
 Stripping from (mm)	Odizolowanie od (mm)
 Stripping to (mm)	Odizolowanie do (mm)
 Stroke	Skok
@@ -3038,6 +3039,7 @@ auto: {} (project default)	auto: {} (domyślne projektu)
 automatic	automatyczny
 back-up {}	ochrona wsteczna {}
 bayed (open)	szeregowana (otwarta)
+before terminal {}	przed zaciskiem {}
 below	u dołu
 black	czarny
 blue	niebieski
@@ -3097,6 +3099,7 @@ it is open	jest otwarty
 it is placed by itself in the panel layout	jest umieszczony osobno w zabudowie szafy
 its page is not evaluated	jego strona nie jest analizowana
 its part names no connection points; give a part or their number	jego artykuł nie podaje punktów połączeń; podaj artykuł lub ich liczbę
+its terminal is gone: at the end of the strip	jego zacisku już nie ma: na końcu listwy
 leakage	przeciek
 low	niski
 measuring	pomiar
@@ -3241,6 +3244,7 @@ yellow	żółty
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is a setting of the user: only the settings file of the user holds it	{} jest ustawieniem użytkownika: zawiera je tylko plik ustawień użytkownika
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} jest ustawieniem tego komputera: ustaw je w oknie ustawień lub poleceniem set_setting_level
+{} is a terminal, not an accessory	{} to zacisk, a nie akcesorium
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}
@@ -3430,6 +3434,7 @@ yellow	żółty
 {}: jumper {} connects terminals of different parts	{}: mostek {} łączy zaciski różnych artykułów
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: mostek {} łączy zaciski na różnych piętrach; użyj mostka przewodowego
 {}: jumper {} crosses an end plate or end bracket	{}: mostek {} przechodzi przez pokrywę końcową lub uchwyt końcowy
+{}: jumper {} crosses the accessory {}	{}: mostek {} przechodzi przez akcesorium {}
 {}: jumper {} includes a PE terminal	{}: mostek {} obejmuje zacisk PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: mostek {} wymaga {} biegunów, najdłuższy artykuł mostka ma {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: przepuszcza {} A²s, kabel {} wytrzymuje {} A²s

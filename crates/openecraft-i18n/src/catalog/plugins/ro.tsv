@@ -128,6 +128,7 @@ Bar thickness, mm (default 5)	Grosimea barei, mm (implicit 5)
 Bar width, mm (default 20)	Lățimea barei, mm (implicit 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Alătură o carcasă la cadrul de îmbinare dintr-un perete lateral al alteia (cum ar fi CZ3 de la Striebel & John): la dreapta ei pentru un cadru în peretele drept, la stânga pentru unul în peretele stâng
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Alătură o carcasă în dreapta alteia (rând de carcase); fără right_of, aceasta părăsește rândul
+Before the terminal instead of after it; without a terminal at the start of the strip	Înainte de bornă, nu după ea; fără bornă, la începutul șirului
 Bend radius in drag chains as a multiple of the cable diameter	Raza de curbură în lanțurile portcablu ca multiplu al diametrului cablului
 Bend radius of a drag chain in mm	Raza de curbură a unui lanț portcablu în mm
 Bend radius of cables as a multiple of the diameter	Raza de curbură a cablurilor ca multiplu al diametrului
@@ -343,6 +344,7 @@ Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte �
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Șterge blocurile de raport de pe un nivel de structură și de sub el, împreună cu paginile generate de ele; paginile fixe dintr-un alt proiect rămân
 Depth in mm	Adâncime în mm
 Description of each device	Descrierea fiecărui dispozitiv
+Designation or key of the terminal it stands beside; without it at the end of the strip	Denumirea sau cheia bornei lângă care stă; fără ea, la sfârșitul șirului
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Denumirile primei cleme, separate prin virgule, nivelul de jos primul (1, 1a, 1b, 1PE): primul lor număr este incrementat la fiecare clemă următoare; una cu PE este o clemă de protecție. Un interval la sfârșit spune câte în loc de count (1,1a,1b,1PE,2-4PE sau 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Denumiri cu litere: skip (rămân; implicit), keep (se înlocuiește doar primul lor număr; cele consecutive cu același număr păstrează un singur număr) sau replace (numărul le ia locul)
 Device description id (empty: from the parts)	ID descriere de dispozitiv (gol: din articole)
@@ -449,6 +451,7 @@ Enclosures, panel items, accessories and panel macros	Carcase, elemente de tablo
 End brackets and end plates from the tech data of the terminal parts	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă
 End holes from the bar end as a multiple of the width	Găurile de capăt de la capătul barei ca multiplu al lățimii
 End: device tag and connection point, e.g. -S1:14	Sfârșit: identificator de dispozitiv și punct de conexiune, de ex. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Introduce un articol accesoriu (perete despărțitor, placă de capăt, suport de etichete) pe șina unui șir, lângă o bornă cu care se deplasează; ia locul unuia automat cu același articol de lângă el și apare în lista de materiale, în schema de borne și în lungimea șirului
 Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: id-ul ei așa cum îl arată calculate_emergency_lighting
 Every designation is a terminal of its own instead of a level of one terminal	Fiecare denumire este o clemă separată în loc de un nivel al unei cleme
 Every macro box of the project	Toate casetele macro ale proiectului
@@ -962,6 +965,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Mută un simbol al bibliotecii proiectului înaintea altui simbol din biblioteca sa în centrul de inserare; se schimbă doar cheile de sortare
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Mută o bornă înaintea altei borne din șirul ei; într-un șir cu niveluri pe simboluri se mută tot blocul; nu se renumerotează nimic
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Mută un text al unui simbol, conductor sau al unei linii de definire a cablului cu un decalaj în mm, ca la tragerea în modul text
+Moves an accessory entered on a strip beside another terminal	Mută lângă altă bornă un accesoriu introdus pe un șir
 Moves an air-termination rod, changes its height, renames or removes it	Mută o tijă de captare, îi modifică înălțimea, o redenumește sau o elimină
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Mută o carcasă sau o încăpere în ordinea arborelui de carcase și încăperi: înainte sau după alta (o carcasă alăturată în rândul ei, alăturată din nou, sau cu rândul ei; o încăpere printre încăperi, pe nivelul celeilalte)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Mută un capăt al unui conductor: acesta părăsește ceea ce era conectat și se conectează la ceea ce întâlnește; conductorul rămâne ortogonal
@@ -1131,6 +1135,7 @@ Number of pieces (default: until all connection points of the part are drawn)	Nu
 Number of rows	Număr de rânduri
 Number of the control point along the route, from 1	Numărul punctului de trecere de-a lungul traseului, de la 1
 Number of the control point along the route, from 1 (all if missing)	Numărul punctului de trecere de-a lungul traseului, de la 1 (toate dacă lipsește)
+Number of the entered accessory, as get_strip lists it	Numărul accesoriului introdus, așa cum îl indică get_strip
 Number of the point after which a new point at x, z is added	Numărul punctului după care se adaugă un punct nou la x, z
 Number of the point that goes to x, z (1: the start)	Numărul punctului care se mută la x, z (1: începutul)
 Number of the point that is taken out	Numărul punctului care este eliminat
@@ -1263,6 +1268,7 @@ Parameters of the prompt	Parametrii promptului
 Part lifecycle	Ciclul de viață al articolului
 Part number of a luminaire for the ceiling	Numărul articolului unui corp de iluminat de tavan
 Part number of a terminal part; empty: the area has the parts of the strip	Numărul de articol al unui articol de bornă; gol: zona are articolele șirului
+Part number of the accessory, a part of the project or the built-in catalog	Numărul de articol al accesoriului, un articol al proiectului sau al catalogului integrat
 Part number of the base	Numărul de articol al bazei
 Part number of the cable	Numărul de articol al cablului
 Part number of the carrier (per metre)	Numărul de articol al suportului de cabluri (pe metru)
@@ -1720,6 +1726,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Scoate o piesă de mobilier din încăperea ei
 Takes a task area out of its room	Scoate o zonă de lucru din încăperea ei
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Readuce un text al unui simbol, conductor sau al unei linii de definire a cablului la locul și setările automate; fără câmp numai locurile etichetei, denumirii sau numelui, referinței încrucișate și ale textelor din grafica unui simbol
+Takes an accessory entered on a strip off it	Scoate de pe șir un accesoriu introdus pe el
 Takes an escape route off its level	Elimină o cale de evacuare de pe nivelul ei
 Takes an observer out of its room	Scoate un observator din încăperea sa
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Include elemente ale paginii într-o casetă macro, scoțându-le din alta în care se află, dacă aceasta nu înconjoară caseta, sau le eliberează din ea; nimic nu se mută pe pagină. O actualizare a casetei înlocuiește elementele pe care le are atunci

@@ -49,11 +49,12 @@ fn keep_used(sub: &mut Project, prj: &Project) {
     sub.strips.retain(|t, _| tags.contains(t));
     sub.plugs.retain(|t, _| tags.contains(t));
     sub.plc_cards.retain(|t, _| tags.contains(t));
-    // The parts the devices and the areas of the terminal strips use, a variant with its bases (roadmap 2.22).
+    // The parts the devices, the areas and the accessories of the terminal strips use, a variant with its bases (roadmap 2.22).
     let mut kept = Vec::new();
     let of_devices = sub.devices.values().flat_map(|d| &d.parts).map(|r| r.number.as_str());
     let of_areas = sub.pages.iter().flat_map(|p| &p.symbols).map(|s| s.area_part.as_str()).filter(|n| !n.is_empty());
-    for number in of_devices.chain(of_areas) {
+    let of_strips = sub.strips.values().flat_map(|d| &d.accessories).map(|a| a.part.as_str());
+    for number in of_devices.chain(of_areas).chain(of_strips) {
         openecraft_parts::variant::push_with_bases(&mut kept, number, &|n| prj.parts.iter().find(|p| p.number == n).cloned());
     }
     let used: BTreeSet<String> = kept.into_iter().map(|p| p.number).collect();
@@ -231,7 +232,7 @@ fn insert_whole(prj: &mut Project, sub: &Project, off: &[String], child: Child, 
     let on_sub: BTreeSet<u64> = sub.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.id)).collect();
     let renamed = |id: u64| Some(if on_sub.contains(&id) { moved.get(&id).copied().unwrap_or(id) } else { id });
     for (t, d) in &sub.strips {
-        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), ..d.clone() });
+        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), accessories: crate::model::strip_accessories::remapped(&d.accessories, renamed), ..d.clone() });
     }
     for (t, d) in &sub.plugs {
         prj.plugs.insert(t.clone(), d.clone());

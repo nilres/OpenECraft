@@ -124,6 +124,7 @@ Bar thickness, mm (default 5)	バーの厚さ (mm) (既定 5)
 Bar width, mm (default 20)	バーの幅 (mm) (既定 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	別の筐体の側壁にある連結フレーム（Striebel & John の CZ3 など）に筐体を連結します。右壁のフレームなら右側に、左壁のフレームなら左側に連結します
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	エンクロージャーを別のエンクロージャーの右側に連結します (列盤)。right_of を指定しない場合は列盤から外れます
+Before the terminal instead of after it; without a terminal at the start of the strip	端子の後ではなく前。端子の指定がない場合は端子台の先頭
 Bend radius in drag chains as a multiple of the cable diameter	ケーブルキャリア内の曲げ半径 (ケーブル径の倍数)
 Bend radius of a drag chain in mm	ケーブルキャリアの曲げ半径 (mm)
 Bend radius of cables as a multiple of the diameter	ケーブルの曲げ半径 (直径の倍数)
@@ -339,6 +340,7 @@ Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	構造レベルとその下位のレポートブロックを、生成したページと共に削除します。他のプロジェクトから出力された固定ページは残ります
 Depth in mm	奥行き (mm)
 Description of each device	各デバイスの説明
+Designation or key of the terminal it stands beside; without it at the end of the strip	横に置く端子の名称またはキー。指定がない場合は端子台の末尾
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	最初の端子の名称をコンマ区切りで、下の段から (1, 1a, 1b, 1PE): 端子ごとに最初の番号が増えます。PE を含むものは保護接地端子です。末尾の範囲で count の代わりに個数を指定できます (1,1a,1b,1PE,2-4PE または 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	文字を含む名称: skip (そのまま。既定)、keep (最初の番号のみ置き換える。同じ番号が連続するものは 1 つの番号を共有)、replace (番号に置き換える)
 Device description id (empty: from the parts)	デバイス記述 ID (空: 部品から)
@@ -445,6 +447,7 @@ Enclosures, panel items, accessories and panel macros	エンクロージャー�
 End brackets and end plates from the tech data of the terminal parts	端子部品の技術データに基づくエンドクランプとエンドカバー
 End holes from the bar end as a multiple of the width	バー端からの端部穴位置 (幅に対する倍率)
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	端子台のレール上で端子の横に付属品 (仕切り板、エンドカバー、ラベルホルダー) を入力します。付属品は端子と一緒に移動し、隣にある同じ部品の自動の付属品と置き換わり、部品表、端子図、端子台の長さに含まれます
 Escape route: its id as calculate_emergency_lighting shows it	避難経路: calculate_emergency_lighting が示す ID
 Every designation is a terminal of its own instead of a level of one terminal	名称ごとに、1 つの端子の段ではなく別の端子にする
 Every macro box of the project	プロジェクトのすべてのマクロボックス
@@ -951,6 +954,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	挿入センターでプロジェクトライブラリのシンボルを同じライブラリの別のシンボルの前に移動します。変わるのは並べ替えキーだけです
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	端子を端子台の別の端子の前に移動します。シンボルに段がある端子台ではブロック全体が移動します。番号は振り直しません
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	シンボル、電線またはケーブル定義線のテキストを mm 単位のオフセットだけ移動します。テキストモードでドラッグするのと同じです
+Moves an accessory entered on a strip beside another terminal	端子台に入力された付属品を別の端子の横に移動します
 Moves an air-termination rod, changes its height, renames or removes it	突針を移動し、高さを変更し、名前を変更または削除します
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	エンクロージャーまたは部屋を、エンクロージャーと部屋のツリーの順序で別のものの前か後ろに移動します (連結されたエンクロージャーは列盤内で連結し直すか列盤ごと、部屋は部屋の間で相手のフロアへ)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	電線の一方の端を移動します。端は接続先から離れ、接触したものに接続されます。電線は直角のままです
@@ -1116,6 +1120,7 @@ Number of pieces (default: until all connection points of the part are drawn)	�
 Number of rows	行数
 Number of the control point along the route, from 1	ルートに沿った経由点の番号 (1 から)
 Number of the control point along the route, from 1 (all if missing)	ルートに沿った経由点の番号 (1 から、省略時はすべて)
+Number of the entered accessory, as get_strip lists it	入力された付属品の番号 (get_strip の一覧のとおり)
 Number of the point after which a new point at x, z is added	新しい点を x、z に追加する、その前にある点の番号
 Number of the point that goes to x, z (1: the start)	x、z に移動する点の番号(1: 始点)
 Number of the point that is taken out	削除する点の番号
@@ -1247,6 +1252,7 @@ Parameters of the prompt	プロンプトのパラメーター
 Part lifecycle	部品のライフサイクル
 Part number of a luminaire for the ceiling	天井用照明器具の部品番号
 Part number of a terminal part; empty: the area has the parts of the strip	端子部品の部品番号。空欄: 領域には端子台の部品を使います
+Part number of the accessory, a part of the project or the built-in catalog	付属品の部品番号。プロジェクトまたは内蔵カタログの部品
 Part number of the base	ベースの部品番号
 Part number of the cable	ケーブルの部品番号
 Part number of the carrier (per metre)	支持材の部品番号 (1 m あたり)
@@ -1701,6 +1707,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	家具を部屋から取り除きます
 Takes a task area out of its room	作業領域を部屋から取り除きます
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	シンボル、電線またはケーブル定義線のテキストを自動の位置と設定に戻します。フィールドを指定しない場合は、シンボルのタグ、名前、相互参照、図形のテキストの位置のみを戻します
+Takes an accessory entered on a strip off it	端子台に入力された付属品を取り外します
 Takes an escape route off its level	避難経路をレベルから取り除きます
 Takes an observer out of its room	観測者を部屋から取り除きます
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	ページのアイテムをマクロボックスに入れ、別のボックスにある場合はそれがこのボックスを含むときを除いてそこから外します。またはボックスから外します。ページ上では何も移動しません。ボックスを更新すると、その時点のアイテムが置き換えられます

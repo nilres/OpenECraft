@@ -3203,6 +3203,7 @@ Strip element {}	Riviliitinriman osa {}
 Strip elements	Riviliitinriman osat
 Strip {} already has {} spare terminals	Riviliitinrimalla {} on jo {} varariviliitintä
 Strip {} does not use main terminals: its parts are those of the whole strip	Riviliitinrima {} ei käytä pääriviliittimiä: sen osat ovat koko riman osia
+Strip {} has no entered accessory {}	Rimassa {} ei ole lisättyä tarviketta {}
 Stripping from (mm)	Kuorinta alkaen (mm)
 Stripping to (mm)	Kuorinta päättyen (mm)
 Stroke	Isku
@@ -4407,6 +4408,7 @@ auto: {} (project default)	auto: {} (projektin oletus)
 automatic	automaattinen
 back-up {}	varasuoja {}
 bayed (open)	rivitetty (avoin)
+before terminal {}	ennen riviliitintä {}
 beige	beige
 below	alhaalla
 below the table, scaled down from its smallest cross-section	taulukon alapuolella, skaalattu alaspäin sen pienimmästä poikkipinta-alasta
@@ -4490,6 +4492,7 @@ it is placed by itself in the panel layout	se on sijoitettu erikseen kaappiasenn
 its page is not evaluated	sen sivua ei arvioida
 its part names no connection points; give a part or their number	sen osa ei nimeä liitäntäpisteitä; anna osa tai niiden määrä
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	kokoa ei voi lukea: kirjoita se yksinään yksikköineen, kuten 14 AWG, 250 kcmil tai 2.5 mm²
+its terminal is gone: at the end of the strip	sen riviliitintä ei enää ole: riman lopussa
 ivory	norsunluu
 leakage	vuoto
 light blue	vaaleansininen
@@ -4738,6 +4741,7 @@ yellow	keltainen
 {} is a room and cannot stand in another room	{} on tila eikä voi sijaita toisen tilan sisällä
 {} is a setting of the user: only the settings file of the user holds it	{} on käyttäjän asetus: vain käyttäjän asetustiedosto sisältää sen
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} on tämän tietokoneen asetus: aseta se asetusikkunassa tai komennolla set_setting_level
+{} is a terminal, not an accessory	{} on riviliitin, ei tarvike
 {} is a word of the language and cannot be a name here	{} on kielen varattu sana eikä voi olla nimenä täällä
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is already defined	{} on jo määritetty
@@ -5115,6 +5119,7 @@ yellow	keltainen
 {}: jumper {} connects terminals of different parts	{}: silta {} yhdistää eri osien riviliittimiä
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: silta {} yhdistää riviliittimiä eri kerroksissa; käytä johdinsiltaa
 {}: jumper {} crosses an end plate or end bracket	{}: silta {} ylittää päätylevyn tai päätypidikkeen
+{}: jumper {} crosses the accessory {}	{}: silta {} ylittää tarvikkeen {}
 {}: jumper {} includes a PE terminal	{}: silta {} sisältää PE-riviliittimen
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: silta {} tarvitsee {} napaa, pisimmässä siltaosassa on {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: päästää läpi {} A²s, kaapeli {} kestää {} A²s

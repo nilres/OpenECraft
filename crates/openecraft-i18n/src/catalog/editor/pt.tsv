@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Uma página para cada nível que ainda não tem
 A page without rows while no group has any	Uma página sem linhas enquanto nenhum grupo tiver alguma
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Uma parte do histórico está danificada ou não pode ser lida, por isso não é certo quem eliminou um objeto
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Uma peça no trilho ao lado de um borne, como uma divisória ou uma tampa final: uma peça do projeto ou do catálogo integrado, grupo Bornes
 A picture kept in the form, e.g. the company logo	Uma imagem guardada no formulário, p. ex. o logotipo da empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
 A profile needs a name that no other profile has	Um perfil precisa de um nome que nenhum outro perfil tenha
@@ -170,6 +171,7 @@ Add a protection	Adicionar uma proteção
 Add a spare terminal	Adicionar um borne de reserva
 Add a standard	Adicionar uma norma
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
+Add accessory…	Adicionar acessório…
 Add an AI service	Adicionar um serviço de IA
 Add as a new machine	Adicionar como nova máquina
 Add control point	Adicionar ponto de passagem
@@ -395,6 +397,7 @@ Bayed	Acoplado
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Acoplado ao gabinete vizinho: sem painel lateral, um kit de acoplamento no lugar
 Bayed to the right of	Acoplado à direita de
 Becomes section {}	Torna-se a seção {}
+Before the terminal	Antes do borne
 Begin again	Recomeçar
 Below the ceiling	Abaixo do teto
 Below the symbol	Abaixo do símbolo
@@ -2847,6 +2850,7 @@ Remove property	Remover propriedade
 Remove scheme	Remover esquema
 Remove segment	Remover segmento
 Remove station	Remover estação
+Remove the accessory	Remover o acessório
 Remove the definition (pages and devices keep the identifier)	Remover a definição (páginas e dispositivos mantêm o identificador)
 Remove the exception	Remover a exceção
 Remove the folder from the database	Remover a pasta do banco de dados

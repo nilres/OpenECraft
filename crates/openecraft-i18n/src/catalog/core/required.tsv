@@ -3347,6 +3347,7 @@ Strip element {}	Leistenelement {}	Élément de bornier {}	Elemento de regleta {
 Strip elements	Leistenelemente	Éléments de bornier	Elementos de regleta
 Strip {} already has {} spare terminals	Klemmleiste {} hat schon {} Reserveklemmen	Le bornier {} a déjà {} bornes de réserve	La regleta {} ya tiene {} bornes de reserva
 Strip {} does not use main terminals: its parts are those of the whole strip	Leiste {} verwendet keine Hauptklemmen: Ihre Artikel sind die der ganzen Leiste	Le bornier {} n'utilise pas de bornes principales : ses articles sont ceux du bornier entier	La regleta {} no usa bornes principales: sus artículos son los de toda la regleta
+Strip {} has no entered accessory {}	Leiste {} hat kein eingegebenes Zubehör {}	Le bornier {} n’a pas d’accessoire saisi {}	La regleta {} no tiene ningún accesorio introducido {}
 Stripping from (mm)	Abisolieren von (mm)	Dénudage début (mm)	Pelado origen (mm)
 Stripping to (mm)	Abisolieren nach (mm)	Dénudage fin (mm)	Pelado destino (mm)
 Stroke	Hub	Course	Carrera
@@ -4621,6 +4622,7 @@ auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défa
 automatic	automatisch	automatique	automático
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}
 bayed (open)	angereiht (offen)	juxtaposé (ouvert)	ensamblado (abierto)
+before terminal {}	vor Klemme {}	avant la borne {}	antes del borne {}
 beige	beige	beige	beige
 below	unten	en bas	abajo
 below the table, scaled down from its smallest cross-section	unterhalb der Tabelle, vom kleinsten Querschnitt heruntergerechnet	en dessous de la table, réduit à partir de sa plus petite section	por debajo de la tabla, reducido a partir de su sección más pequeña
@@ -4910,6 +4912,7 @@ its page is not evaluated	ihre Seite wird nicht ausgewertet	sa page n'est pas é
 its part names no connection points; give a part or their number	ihr Artikel nennt keine Anschlüsse; geben Sie einen Artikel oder ihre Anzahl an	son article ne nomme aucun point de raccordement ; indiquez un article ou leur nombre	su artículo no nombra puntos de conexión; indique un artículo o su número
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	die Größe ist nicht lesbar: allein und mit Einheit schreiben, wie 14 AWG, 250 kcmil oder 2.5 mm²	sa taille est illisible : l'écrire seule et avec son unité, comme 14 AWG, 250 kcmil ou 2.5 mm²	su tamaño no se puede leer: escríbalo solo y con su unidad, como 14 AWG, 250 kcmil o 2.5 mm²
 its targets are drawn	seine Ziele sind gezeichnet	ses cibles sont dessinées	sus destinos están dibujados
+its terminal is gone: at the end of the strip	seine Klemme ist weg: am Ende der Leiste	sa borne n’existe plus : à la fin du bornier	su borne ya no existe: al final de la regleta
 ivory	elfenbein	ivoire	marfil
 jumper at a terminal without a number, not made	Brücke an einer Klemme ohne Nummer, nicht gebildet	pont sur une borne sans numéro, non créé	puente en un borne sin número, no creado
 jumper between strips	Brücke zwischen Leisten	pont entre borniers	puente entre regletas
@@ -5493,6 +5496,7 @@ yellow	gelb	jaune	amarillo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
 {} is a setting of the user: only the settings file of the user holds it	{} ist eine Einstellung des Benutzers: nur die Einstellungsdatei des Benutzers enthält sie	{} est un paramètre de l'utilisateur : seul le fichier de paramètres de l'utilisateur le contient	{} es un ajuste del usuario: solo el archivo de ajustes del usuario lo contiene
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie im Einstellungsdialog oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans la boîte de dialogue des paramètres ou avec set_setting_level	{} es un ajuste de este equipo: fíjelo en el cuadro de ajustes o con set_setting_level
+{} is a terminal, not an accessory	{} ist eine Klemme, kein Zubehör	{} est une borne, pas un accessoire	{} es un borne, no un accesorio
 {} is a word of the language and cannot be a name here	{} ist ein Wort der Sprache und kann hier kein Name sein	{} est un mot du langage et ne peut pas être un nom ici	{} es una palabra del lenguaje y no puede ser un nombre aquí
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
@@ -5881,6 +5885,7 @@ yellow	gelb	jaune	amarillo
 {}: jumper {} connects terminals of different parts	{}: Brücke {} verbindet Klemmen verschiedener Artikel	{} : le pont {} relie des bornes d'articles différents	{}: el puente {} une bornas de artículos distintos
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: Brücke {} verbindet Klemmen auf verschiedenen Etagen; eine Drahtbrücke verwenden	{} : le pont {} relie des bornes sur des étages différents ; utiliser un pont filaire	{}: el puente {} une bornes de pisos distintos; usar un puente de cable
 {}: jumper {} crosses an end plate or end bracket	{}: Brücke {} überquert einen Abschlussdeckel oder Endhalter	{} : le pont {} traverse un flasque d'extrémité ou une butée d'arrêt	{}: el puente {} cruza una tapa final o un soporte final
+{}: jumper {} crosses the accessory {}	{}: Brücke {} überquert das Zubehör {}	{} : le pont {} traverse l’accessoire {}	{}: el puente {} cruza el accesorio {}
 {}: jumper {} includes a PE terminal	{}: Brücke {} umfasst eine PE-Klemme	{} : le pont {} comprend une borne PE	{}: el puente {} incluye una borna PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: Brücke {} braucht {} Pole, der längste Brückenartikel hat {}	{} : le pont {} nécessite {} pôles, l'article de pont le plus long en a {}	{}: el puente {} necesita {} polos, el artículo de puente más largo tiene {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: lässt {} A²s durch, Leitung {} hält {} A²s stand	{} : laisse passer {} A²s, le câble {} supporte {} A²s	{}: deja pasar {} A²s, el cable {} soporta {} A²s

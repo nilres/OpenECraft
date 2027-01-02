@@ -2331,6 +2331,7 @@ Strip element {}	Klemens şeridi elemanı {}
 Strip elements	Klemens şeridi elemanları
 Strip {} already has {} spare terminals	{} klemens şeridinde zaten {} yedek klemens var
 Strip {} does not use main terminals: its parts are those of the whole strip	{} şeridi ana klemens kullanmıyor: parçaları tüm şeridin parçalarıdır
+Strip {} has no entered accessory {}	{} şeridinde girilmiş {} numaralı aksesuar yok
 Stripping from (mm)	Soyma başlangıç (mm)
 Stripping to (mm)	Soyma bitiş (mm)
 Stroke	Strok
@@ -3026,6 +3027,7 @@ auto: {} (project default)	otomatik: {} (proje varsayılanı)
 automatic	otomatik
 back-up {}	yedek koruma {}
 bayed (open)	yan yana bağlı (açık)
+before terminal {}	{} klemensinden önce
 below	altta
 black	siyah
 blue	mavi
@@ -3085,6 +3087,7 @@ it is open	açık
 it is placed by itself in the panel layout	pano yerleşiminde tek başına yerleştirilmiş
 its page is not evaluated	sayfası değerlendirilmiyor
 its part names no connection points; give a part or their number	parçası bağlantı noktası belirtmiyor; bir parça veya bağlantı noktası sayısını verin
+its terminal is gone: at the end of the strip	klemensi artık yok: şeridin sonunda
 leakage	kaçak
 low	düşük
 measuring	ölçüm
@@ -3228,6 +3231,7 @@ yellow	sarı
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
 {} is a setting of the user: only the settings file of the user holds it	{} bir kullanıcı ayarıdır: yalnızca kullanıcının ayar dosyası onu içerir
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} bu bilgisayarın bir ayarıdır: ayarlar penceresinde veya set_setting_level ile belirleyin
+{} is a terminal, not an accessory	{} bir klemenstir, aksesuar değildir
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
@@ -3416,6 +3420,7 @@ yellow	sarı
 {}: jumper {} connects terminals of different parts	{}: {} köprüsü farklı parçaların klemenslerini bağlıyor
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: {} köprüsü farklı katlardaki klemensleri bağlıyor; tel köprü kullanın
 {}: jumper {} crosses an end plate or end bracket	{}: {} köprüsü bir uç kapağını veya klemens stoperini geçiyor
+{}: jumper {} crosses the accessory {}	{}: {} köprüsü {} aksesuarını geçiyor
 {}: jumper {} includes a PE terminal	{}: {} köprüsü bir PE klemensi içeriyor
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: {} köprüsü {} kutup gerektiriyor, en uzun köprü parçası {} kutuplu
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s geçiriyor, {} kablosu {} A²s dayanıyor

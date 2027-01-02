@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Una pagina per ogni livello che non ne ha ancora
 A page without rows while no group has any	Una pagina senza righe finché nessun gruppo ne ha
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Una parte della cronologia è danneggiata o illeggibile, quindi non è certo chi ha eliminato un oggetto
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Un articolo sulla guida accanto a un morsetto, come un separatore o un coperchio terminale: un articolo del progetto o del catalogo integrato, gruppo Morsetti
 A picture kept in the form, e.g. the company logo	Un'immagine salvata nel modulo, ad es. il logo dell'azienda
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profilo associa i campi neutri ai nomi delle colonne di un determinato sistema (ad es. MATNR per il numero ERP in SAP). Senza mappatura vengono riconosciuti i nomi comuni in inglese e tedesco.
 A profile needs a name that no other profile has	Un profilo ha bisogno di un nome che nessun altro profilo ha
@@ -170,6 +171,7 @@ Add a protection	Aggiungi una protezione
 Add a spare terminal	Aggiungi un morsetto di riserva
 Add a standard	Aggiungi una norma
 Add a target language to translate the project texts.	Aggiungi una lingua di destinazione per tradurre i testi del progetto.
+Add accessory…	Aggiungi accessorio…
 Add an AI service	Aggiungi un servizio IA
 Add as a new machine	Aggiungi come nuova macchina
 Add control point	Aggiungi punto di passaggio
@@ -396,6 +398,7 @@ Bayed	Affiancato
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Affiancato all'armadio vicino: nessuna parete laterale, al suo posto un kit di affiancamento
 Bayed to the right of	Affiancato a destra di
 Becomes section {}	Diventa la sezione {}
+Before the terminal	Prima del morsetto
 Begin again	Ricomincia
 Below the ceiling	Sotto il soffitto
 Below the symbol	Sotto il simbolo
@@ -2848,6 +2851,7 @@ Remove property	Rimuovi proprietà
 Remove scheme	Rimuovi schema
 Remove segment	Rimuovi segmento
 Remove station	Rimuovi stazione
+Remove the accessory	Rimuovi l’accessorio
 Remove the definition (pages and devices keep the identifier)	Rimuovi la definizione (pagine e dispositivi mantengono l'identificatore)
 Remove the exception	Rimuovi l'eccezione
 Remove the folder from the database	Rimuovi la cartella dal database

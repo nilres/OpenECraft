@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Een pagina voor elk niveau dat er nog geen heeft
 A page without rows while no group has any	Een pagina zonder rijen zolang geen groep er heeft
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Een deel van de geschiedenis is beschadigd of onleesbaar, dus het is onzeker wie een object heeft verwijderd
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Een artikel op de rail naast een klem, zoals een scheidingswand of een afdekplaat: een artikel van het project of van de ingebouwde catalogus, groep Klemmen
 A picture kept in the form, e.g. the company logo	Een afbeelding die in het formulier wordt bewaard, bijv. het bedrijfslogo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Een profiel wijst de neutrale velden toe aan de kolomnamen van een bepaald systeem (bijv. MATNR voor het ERP-nummer in SAP). Zonder toewijzing worden gangbare Engelse en Duitse namen herkend.
 A profile needs a name that no other profile has	Een profiel heeft een naam nodig die geen ander profiel heeft
@@ -170,6 +171,7 @@ Add a protection	Bescherming toevoegen
 Add a spare terminal	Reserveklem toevoegen
 Add a standard	Norm toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
+Add accessory…	Toebehoren toevoegen…
 Add an AI service	AI-dienst toevoegen
 Add as a new machine	Als nieuwe machine toevoegen
 Add control point	Steunpunt toevoegen
@@ -396,6 +398,7 @@ Bayed	Gekoppeld
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Gekoppeld aan de naastgelegen behuizing: geen zijwand, in plaats daarvan een koppelset
 Bayed to the right of	Rechts gekoppeld aan
 Becomes section {}	Wordt sectie {}
+Before the terminal	Vóór de klem
 Begin again	Opnieuw beginnen
 Below the ceiling	Onder het plafond
 Below the symbol	Onder het symbool
@@ -2848,6 +2851,7 @@ Remove property	Eigenschap verwijderen
 Remove scheme	Schema verwijderen
 Remove segment	Segment verwijderen
 Remove station	Station verwijderen
+Remove the accessory	Toebehoren verwijderen
 Remove the definition (pages and devices keep the identifier)	De definitie verwijderen (pagina's en apparaten behouden de aanduiding)
 Remove the exception	Uitzondering verwijderen
 Remove the folder from the database	De map uit de database verwijderen

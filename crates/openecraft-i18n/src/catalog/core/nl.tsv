@@ -2331,6 +2331,7 @@ Strip element {}	Klemmenstrookelement {}
 Strip elements	Klemmenstrookelementen
 Strip {} already has {} spare terminals	Klemmenstrook {} heeft al {} reserveklemmen
 Strip {} does not use main terminals: its parts are those of the whole strip	Strook {} gebruikt geen hoofdklemmen: haar artikelen zijn die van de hele strook
+Strip {} has no entered accessory {}	Strook {} heeft geen ingevoerd toebehoren {}
 Stripping from (mm)	Strippen van (mm)
 Stripping to (mm)	Strippen naar (mm)
 Stroke	Slag
@@ -3025,6 +3026,7 @@ auto: {} (project default)	auto: {} (projectstandaard)
 automatic	automatisch
 back-up {}	back-up {}
 bayed (open)	gekoppeld (open)
+before terminal {}	vóór klem {}
 below	onder
 black	zwart
 blue	blauw
@@ -3084,6 +3086,7 @@ it is open	ze is open
 it is placed by itself in the panel layout	ze is afzonderlijk in de kastlay-out geplaatst
 its page is not evaluated	haar pagina wordt niet geëvalueerd
 its part names no connection points; give a part or their number	haar artikel noemt geen aansluitpunten; geef een artikel of het aantal ervan op
+its terminal is gone: at the end of the strip	de klem ervan is weg: aan het einde van de strook
 leakage	lek
 low	laag
 measuring	meet
@@ -3229,6 +3232,7 @@ yellow	geel
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is a setting of the user: only the settings file of the user holds it	{} is een instelling van de gebruiker: alleen het instellingenbestand van de gebruiker bevat haar
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} is een instelling van deze computer: stel deze in het instellingenvenster of met set_setting_level in
+{} is a terminal, not an accessory	{} is een klem, geen toebehoren
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}
@@ -3412,6 +3416,7 @@ yellow	geel
 {}: jumper {} connects terminals of different parts	{}: brug {} verbindt klemmen van verschillende artikelen
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: brug {} verbindt klemmen op verschillende etages; gebruik een draadbrug
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
+{}: jumper {} crosses the accessory {}	{}: brug {} gaat over het toebehoren {}
 {}: jumper {} includes a PE terminal	{}: brug {} omvat een PE-klem
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: brug {} heeft {} polen nodig, het langste brugartikel heeft er {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: laat {} A²s door, kabel {} verdraagt {} A²s

@@ -65,7 +65,7 @@ pub(super) fn strips(prj: &Project, nl: &Netlist, open: &Netlist) -> DerivedRows
 }
 
 /// The elements of the strips on the rail in their order, a terminal leading to its symbol: its number on the strip,
-/// what it is as shown and as `kind` (`terminal`, `spare`, `end_bracket`, `end_plate`, the same in every language), the
+/// what it is as shown and as `kind` (`terminal`, `spare`, `end_bracket`, `end_plate`, `accessory`, the same in every language), the
 /// jumper at its first level, its width and where it sits along the strip (`place` as the line-up shows it), and whether
 /// the line-up shows the strip (`listed`).
 pub(super) fn strip_elements(prj: &Project) -> DerivedRows {
@@ -81,6 +81,7 @@ pub(super) fn strip_elements(prj: &Project) -> DerivedRows {
                 ElementKind::Spare(l) => (tr("Spare terminal"), "spare", l.clone(), None),
                 ElementKind::EndBracket => (tr("End bracket"), "end_bracket", String::new(), None),
                 ElementKind::EndPlate => (tr("End plate"), "end_plate", String::new(), None),
+                ElementKind::Accessory(_) => (tr("Accessory"), "accessory", String::new(), None),
             };
             let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let values = vec![

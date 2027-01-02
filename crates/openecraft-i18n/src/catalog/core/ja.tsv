@@ -2244,6 +2244,7 @@ Strip element {}	端子台の要素 {}
 Strip elements	端子台の要素
 Strip {} already has {} spare terminals	端子台 {} には既に {} 個の予備端子があります
 Strip {} does not use main terminals: its parts are those of the whole strip	端子台 {} は主端子を使用していません。部品は端子台全体のものです
+Strip {} has no entered accessory {}	端子台 {} に入力された付属品 {} がありません
 Stripping from (mm)	接続元側の被覆剥き長 (mm)
 Stripping to (mm)	接続先側の被覆剥き長 (mm)
 Stroke	ストローク
@@ -2901,6 +2902,7 @@ auto: {} (project default)	自動: {} (プロジェクトの既定値)
 automatic	自動
 back-up {}	バックアップ {}
 bayed (open)	連結 (開放)
+before terminal {}	端子 {} の前
 below	下
 black	黒
 blue	青
@@ -2960,6 +2962,7 @@ it is open	開放されています
 it is placed by itself in the panel layout	盤レイアウトに単独で配置されています
 its page is not evaluated	そのページは評価されません
 its part names no connection points; give a part or their number	部品に接続ポイントの指定がありません。部品または接続ポイントの数を指定してください
+its terminal is gone: at the end of the strip	端子がなくなりました: 端子台の末尾
 leakage	ドレン
 low	低
 measuring	測定
@@ -3096,6 +3099,7 @@ yellow	黄
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
 {} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
+{} is a terminal, not an accessory	{} は端子であり、付属品ではありません
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
@@ -3272,6 +3276,7 @@ yellow	黄
 {}: jumper {} connects terminals of different parts	{}: ジャンパー {} が異なる部品の端子を接続しています
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: ジャンパー {} は異なる段の端子を接続しています。ワイヤージャンパーを使用してください
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
+{}: jumper {} crosses the accessory {}	{}: ジャンパー {} が付属品 {} をまたいでいます
 {}: jumper {} includes a PE terminal	{}: ジャンパー {} に PE 端子が含まれています
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: ジャンパー {} には {} 極が必要ですが、最長のジャンパー部品は {} 極です
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: 通過エネルギー {} A²s、ケーブル {} の耐量は {} A²s です

@@ -2329,6 +2329,7 @@ Strip element {}	Elemento da régua de bornes {}
 Strip elements	Elementos da régua de bornes
 Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
 Strip {} does not use main terminals: its parts are those of the whole strip	A régua {} não usa bornes principais: suas peças são as da régua inteira
+Strip {} has no entered accessory {}	A régua {} não tem o acessório inserido {}
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
 Stroke	Curso
@@ -3021,6 +3022,7 @@ auto: {} (project default)	auto: {} (padrão do projeto)
 automatic	automático
 back-up {}	back-up {}
 bayed (open)	acoplado (aberto)
+before terminal {}	antes do borne {}
 below	em baixo
 black	preto
 blue	azul
@@ -3080,6 +3082,7 @@ it is open	está aberto
 it is placed by itself in the panel layout	está posicionado individualmente no layout do painel
 its page is not evaluated	a sua página não é avaliada
 its part names no connection points; give a part or their number	a sua peça não indica pontos de conexão; indique uma peça ou o número deles
+its terminal is gone: at the end of the strip	o seu borne já não existe: no fim da régua
 leakage	dreno
 low	baixa
 measuring	medição
@@ -3225,6 +3228,7 @@ yellow	amarelo
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is a setting of the user: only the settings file of the user holds it	{} é uma configuração do usuário: só o arquivo de configurações do usuário a contém
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
+{} is a terminal, not an accessory	{} é um borne, não um acessório
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}
@@ -3408,6 +3412,7 @@ yellow	amarelo
 {}: jumper {} connects terminals of different parts	{}: a ponte {} interliga bornes de peças diferentes
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: a ponte {} conecta bornes em níveis diferentes; use uma ponte de fio
 {}: jumper {} crosses an end plate or end bracket	{}: a ponte {} cruza uma tampa final ou um suporte final
+{}: jumper {} crosses the accessory {}	{}: a ponte {} cruza o acessório {}
 {}: jumper {} includes a PE terminal	{}: a ponte {} inclui um borne PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: a ponte {} requer {} polos, a peça de ponte mais longa tem {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: deixa passar {} A²s, o cabo {} suporta {} A²s

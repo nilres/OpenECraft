@@ -118,6 +118,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A page without rows while no group has any	どのグループにも行がない間、行のないページ
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	履歴の一部が破損しているか読み込めないため、オブジェクトを削除した人は確実ではありません
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	レール上で端子の横にある部品 (仕切り板、エンドカバーなど): プロジェクトまたは内蔵カタログの端子グループの部品
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
 A profile needs a name that no other profile has	プロファイルには、他のプロファイルにない名前が必要です
@@ -169,6 +170,7 @@ Add a protection	保護を追加
 Add a spare terminal	予備端子を追加
 Add a standard	規格を追加
 Add a target language to translate the project texts.	プロジェクトテキストを翻訳するには、ターゲット言語を追加してください。
+Add accessory…	付属品を追加…
 Add an AI service	AI サービスを追加
 Add as a new machine	新しい機械として追加
 Add control point	経由点を追加
@@ -386,6 +388,7 @@ Bayed	連結
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	隣のエンクロージャーと連結: 側板なし、代わりに連結キット
 Bayed to the right of	右側に連結する相手
 Becomes section {}	セクション {} になります
+Before the terminal	端子の前
 Begin again	番号を最初に戻す
 Below the ceiling	天井の下
 Below the symbol	シンボルの下
@@ -2770,6 +2773,7 @@ Remove property	プロパティを削除
 Remove scheme	体系を削除
 Remove segment	セグメントを削除
 Remove station	ステーションを削除
+Remove the accessory	付属品を削除
 Remove the definition (pages and devices keep the identifier)	定義を削除 (ページとデバイスは識別子を保持します)
 Remove the exception	例外を削除
 Remove the folder from the database	フォルダーをデータベースから削除

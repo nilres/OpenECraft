@@ -2,7 +2,7 @@
 
 use openecraft_core::analysis::Analysis;
 use openecraft_core::geom::p;
-use openecraft_core::model::{JumperLink, Project, SymbolInst, Wire};
+use openecraft_core::model::{JumperLink, Project, StripAccessory, SymbolInst, Wire};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartsDb};
 use openecraft_core::terminal_optimize::{optimize, Class, Optimized, Options};
@@ -140,6 +140,7 @@ fn kept_designations_put_equal_terminals_together_and_take_none_apart() {
     // A wire between the two terminals 1, a jumper from the second to terminal 2.
     wire(&mut prj, (ids[0], 0), (ids[1], 0));
     prj.strips.entry("-X1".into()).or_default().links = vec![JumperLink::new(ids[1], ids[2], Default::default())];
+    prj.strips.get_mut("-X1").unwrap().accessories = vec![StripAccessory { part: "ACME.PLATE".into(), terminal: ids[1], before: false }];
     let o = Options { parts: [(Class::Normal, "ACME.4".to_string())].into(), ..Options::default() };
     // Nothing is drawn in pieces: only terminals that are named take part.
     assert_eq!(run(&mut prj.clone(), &[], &o).unwrap(), Optimized::default());
@@ -147,6 +148,7 @@ fn kept_designations_put_equal_terminals_together_and_take_none_apart() {
     assert_eq!(ids_of(&done), [ids[0], ids[2]]);
     assert_eq!(shown(&prj), texts(&[("1", &["ab", "cd"]), ("2", &["a"])]));
     assert_eq!(prj.strips["-X1"].links, [JumperLink::new(ids[0], ids[2], Default::default())], "the jumper goes to the terminal");
+    assert_eq!(prj.strips["-X1"].accessories[0].terminal, ids[0], "and so does the accessory");
     assert_eq!(prj.pages[0].symbols.iter().find(|s| s.id == ids[0]).unwrap().function_text, "Supply");
     assert!(one_net(&prj, &coils));
 

@@ -128,6 +128,7 @@ Bar thickness, mm (default 5)	Raildikte, mm (standaard 5)
 Bar width, mm (default 20)	Railbreedte, mm (standaard 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Bouwt een behuizing aan bij het verbindingsframe in een zijwand van een andere (zoals de CZ3 van Striebel & John): rechts ervan bij een frame in de rechterwand, links ervan bij een in de linkerwand
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Koppelt een behuizing naast een andere, rechts ervan (koppeling); zonder right_of verlaat deze de koppeling
+Before the terminal instead of after it; without a terminal at the start of the strip	Vóór de klem in plaats van erna; zonder klem aan het begin van de strook
 Bend radius in drag chains as a multiple of the cable diameter	Buigradius in sleepkettingen als veelvoud van de kabeldiameter
 Bend radius of a drag chain in mm	Buigradius van een sleepketting in mm
 Bend radius of cables as a multiple of the diameter	Buigradius van kabels als veelvoud van de diameter
@@ -344,6 +345,7 @@ Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
 Description of each device	Beschrijving van elk apparaat
+Designation or key of the terminal it stands beside; without it at the end of the strip	Benaming of sleutel van de klem waarnaast het staat; zonder opgave aan het einde van de strook
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Aanduidingen van de eerste klem, gescheiden door komma's, onderste niveau eerst (1, 1a, 1b, 1PE): hun eerste nummer telt bij elke volgende klem op; een met PE is een aardklem. Een bereik aan het eind zegt hoeveel in plaats van count (1,1a,1b,1PE,2-4PE of 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Benamingen met letters: skip (ze blijven; standaard), keep (alleen hun eerste nummer wordt vervangen; opeenvolgende met hetzelfde nummer behouden samen één nummer) of replace (het nummer komt op hun plaats)
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)
@@ -450,6 +452,7 @@ Enclosures, panel items, accessories and panel macros	Behuizingen, montage-eleme
 End brackets and end plates from the tech data of the terminal parts	Eindsteunen en eindplaten uit de technische gegevens van de klemartikelen
 End holes from the bar end as a multiple of the width	Eindboringen vanaf het railuiteinde als veelvoud van de breedte
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Voert een toebehorenartikel (scheidingswand, afdekplaat, labelhouder) in op de rail van een strook naast een klem, waarmee het meegaat; het neemt de plaats in van een automatisch toebehoren van hetzelfde artikel ernaast en staat in de stuklijst, het klemmenplan en de lengte van de strook
 Escape route: its id as calculate_emergency_lighting shows it	Vluchtroute: zijn id zoals calculate_emergency_lighting het toont
 Every designation is a terminal of its own instead of a level of one terminal	Elke aanduiding is een eigen klem in plaats van een niveau van één klem
 Every macro box of the project	Alle macrokaders van het project
@@ -963,6 +966,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Verplaatst een symbool van de projectbibliotheek vóór een ander symbool van zijn bibliotheek in het invoegcentrum; alleen sorteersleutels veranderen
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Verplaatst een tekst van een symbool, draad of kabeldefinitielijn over een afstand in mm, zoals slepen in de tekstmodus
+Moves an accessory entered on a strip beside another terminal	Verplaatst een op een strook ingevoerd toebehoren naast een andere klem
 Moves an air-termination rod, changes its height, renames or removes it	Verplaatst een opvangstaaf, wijzigt de hoogte, hernoemt of verwijdert hem
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Verplaatst een behuizing of een ruimte in de volgorde van de boom van behuizingen en ruimten: voor of na een andere (een gekoppelde behuizing binnen haar koppeling, opnieuw gekoppeld, of met haar koppeling; een ruimte tussen de ruimten, op de verdieping van de andere)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
@@ -1132,6 +1136,7 @@ Number of pieces (default: until all connection points of the part are drawn)	Aa
 Number of rows	Aantal rijen
 Number of the control point along the route, from 1	Nummer van het steunpunt langs de route, vanaf 1
 Number of the control point along the route, from 1 (all if missing)	Nummer van het steunpunt langs de route, vanaf 1 (alle als het ontbreekt)
+Number of the entered accessory, as get_strip lists it	Nummer van het ingevoerde toebehoren, zoals get_strip het vermeldt
 Number of the point after which a new point at x, z is added	Nummer van het punt waarna een nieuw punt op x, z wordt toegevoegd
 Number of the point that goes to x, z (1: the start)	Nummer van het punt dat naar x, z gaat (1: het begin)
 Number of the point that is taken out	Nummer van het punt dat wordt verwijderd
@@ -1264,6 +1269,7 @@ Parameters of the prompt	Parameters van de prompt
 Part lifecycle	Levenscyclus van artikelen
 Part number of a luminaire for the ceiling	Artikelnummer van een armatuur voor het plafond
 Part number of a terminal part; empty: the area has the parts of the strip	Artikelnummer van een klemartikel; leeg: het gebied heeft de artikelen van de strook
+Part number of the accessory, a part of the project or the built-in catalog	Artikelnummer van het toebehoren, een artikel van het project of de ingebouwde catalogus
 Part number of the base	Artikelnummer van de basis
 Part number of the cable	Artikelnummer van de kabel
 Part number of the carrier (per metre)	Artikelnummer van de kabeldrager (per meter)
@@ -1721,6 +1727,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Haalt een meubel uit zijn ruimte
 Takes a task area out of its room	Haalt een taakgebied uit zijn ruimte
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Zet een tekst van een symbool, draad of kabeldefinitielijn terug op de automatische plaats en instellingen; zonder veld alleen de plaatsen van de codering, de aanduiding of naam, de kruisverwijzing en de teksten van de grafiek van een symbool
+Takes an accessory entered on a strip off it	Haalt een op een strook ingevoerd toebehoren er weer af
 Takes an escape route off its level	Haalt een vluchtroute van zijn niveau
 Takes an observer out of its room	Haalt een waarnemer uit zijn ruimte
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Neemt elementen van de pagina op in een macrokader, uit een ander waarin ze zitten tenzij dat om het kader heen ligt, of geeft ze eruit vrij; op de pagina verschuift niets. Een update van het kader vervangt de elementen die het dan heeft

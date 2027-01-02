@@ -978,6 +978,59 @@ fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &
     menu.response.on_disabled_hover_text(can.1);
 }
 
+/// The accessories entered on `strip`, each with its terminal, and the menu that adds one. `can`: whether the
+/// commands are there, else why not.
+fn entered_accessories(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &str), steps: &mut Vec<Step>) {
+    let prj = &session.prj;
+    let entered = prj.strips.get(strip).map(|d| d.accessories.as_slice()).unwrap_or_default();
+    let terminals = strips::all_terminals(prj, strip);
+    for (index, a) in entered.iter().enumerate() {
+        let response = ui.add_enabled_ui(can.0, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Accessory"));
+                ui.label(RichText::new(&a.part).monospace());
+                let to = |terminal: Option<&strips::Terminal>, before| Step::MoveAccessory { strip: strip.to_string(), index, terminal: terminal.map(|t| t.key.clone()), before };
+                let at = terminals.iter().find(|t| t.id == a.terminal);
+                egui::ComboBox::from_id_salt(("strip_accessory", index)).selected_text(openecraft_core::strip_accessories::place_title(prj, strip, a)).show_ui(ui, |ui| {
+                    if ui.selectable_label(a.terminal == 0 && !a.before, tr("at the end of the strip")).clicked() {
+                        steps.push(to(None, false));
+                    }
+                    if ui.selectable_label(a.terminal == 0 && a.before, tr("at the start of the strip")).clicked() {
+                        steps.push(to(None, true));
+                    }
+                    for t in &terminals {
+                        if ui.selectable_label(a.terminal == t.id, tr_fmt!("after terminal {}", t.key)).clicked() {
+                            steps.push(to(Some(t), false));
+                        }
+                    }
+                });
+                let mut before = a.before;
+                if at.is_some() && ui.checkbox(&mut before, tr("Before the terminal")).changed() {
+                    steps.push(to(at, before));
+                }
+                if icons::button(ui, Icon::Delete, tr("Remove the accessory")).clicked() {
+                    steps.push(Step::RemoveAccessory { strip: strip.to_string(), index });
+                }
+            });
+        });
+        response.response.on_disabled_hover_text(can.1);
+    }
+    ui.add_enabled_ui(can.0, |ui| {
+        ui.menu_button(tr("Add accessory…"), |ui| {
+            egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| !strips::is_terminal_part(p)) {
+                    if ui.button(format!("{}  {}", p.number, p.description)).clicked() {
+                        steps.push(Step::AddAccessory { strip: strip.to_string(), part: p.number.clone() });
+                        ui.close();
+                    }
+                }
+            });
+        })
+        .response
+        .on_hover_text(tr("A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals"));
+    });
+}
+
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
 #[derive(Default)]
 struct StripKept {
@@ -1253,7 +1306,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 ui.horizontal_wrapped(|ui| {
                     for e in &layout {
                         let text = RichText::new(e.kind.title()).monospace();
-                        let accessory = matches!(e.kind, strips::ElementKind::EndBracket | strips::ElementKind::EndPlate);
+                        let accessory = e.kind.is_accessory();
                         let label = if accessory { ui.label(text.weak()) } else { ui.label(text) };
                         if !e.part.is_empty() {
                             label.on_hover_text(format!("{} – {:.1} mm", e.part, e.width));
@@ -1262,13 +1315,14 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     ui.separator();
                     ui.label(tr_fmt!("{} mm", format!("{:.1}", layout.iter().map(|e| e.width).sum::<f32>())));
                 });
-                let accessories = layout.iter().any(|e| matches!(e.kind, strips::ElementKind::EndBracket | strips::ElementKind::EndPlate));
+                let accessories = layout.iter().any(|e| e.kind.is_accessory());
                 if !data.manual_accessories && !accessories && !layout.is_empty() {
                     ui.weak(tr("The terminal parts name no end brackets or end plates (tech data End bracket, End plate)."));
                 }
                 if let Some(id) = strip_areas(ui, session, &strip, (commands, &off), sections, &mut out.steps) {
                     out.area_part = Some((strip.clone(), id));
                 }
+                entered_accessories(ui, session, &strip, (commands && shut.spares.is_none(), &why(&shut.spares)), &mut out.steps);
                 for j in &jumpers {
                     ui.horizontal_wrapped(|ui| {
                         ui.label(tr_fmt!("Jumper {}", j.number));

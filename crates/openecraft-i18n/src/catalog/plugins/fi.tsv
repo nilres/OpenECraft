@@ -257,6 +257,7 @@ Bar width, mm (default 20)	Kiskon leveys, mm (oletus 20)
 Base point of the offset: insertion, centre or pin:<number>	Siirtymän peruspiste: insertion, centre tai pin:<numero>
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Liittää kotelon toisen kotelon sivuseinän liitoskehykseen (esim. Striebel & Johnin CZ3): sen oikealle puolelle oikean seinän kehyksessä, vasemmalle vasemman seinän kehyksessä
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Rivittää kotelon toisen kotelon oikealle puolelle (rivitys); ilman right_of-arvoa se poistuu rivityksestään
+Before the terminal instead of after it; without a terminal at the start of the strip	Ennen riviliitintä eikä sen jälkeen; ilman riviliitintä riman alussa
 Bend radius in drag chains as a multiple of the cable diameter	Taivutussäde kaapelinvetoketjuissa kaapelin halkaisijan monikertana
 Bend radius of a drag chain in mm	Kaapelinvetoketjun taivutussäde mm
 Bend radius of cables as a multiple of the diameter	Kaapelien taivutussäde halkaisijan monikertana
@@ -620,6 +621,7 @@ Description of each device	Kunkin laitteen kuvaus
 Description of the check scheme	Tarkistuskaavion kuvaus
 Description; empty removes that of the language	Kuvaus; tyhjä poistaa kyseisen kielen kuvauksen
 Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]	Suunnittelumäärittely: name, description, company, date ja loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (moottorit, enintään 15)}]
+Designation or key of the terminal it stands beside; without it at the end of the strip	Sen riviliittimen nimitys tai avain, jonka vieressä se on; ilman sitä riman lopussa
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Ensimmäisen liittimen tunnukset pilkuilla erotettuina, alin kerros ensin (1, 1a, 1b, 1PE): niiden ensimmäinen numero kasvaa jokaisella seuraavalla liittimellä; PE-tunnus on suojamaaliitin. Lopussa oleva alue kertoo montako arvon count sijasta (1,1a,1b,1PE,2-4PE tai 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Kirjaimia sisältävät nimitykset: skip (ne säilyvät; oletus), keep (vain niiden ensimmäinen numero korvataan; peräkkäiset, joilla on sama numero, saavat yhteisen) tai replace (numero tulee niiden tilalle)
 Detaches the pages of a frozen report block: they become pages of their own that keep their content, and the block has none until it is unfrozen and generated	Irrottaa jäädytetyn raporttilohkon sivut: niistä tulee itsenäisiä sivuja, jotka säilyttävät sisältönsä, eikä lohkolla ole sivuja ennen kuin sen jäädytys poistetaan ja se luodaan
@@ -797,6 +799,7 @@ End of the band in mm	Kaistan loppu millimetreinä
 End, from the left edge of the face in mm	Loppupiste pinnan vasemmasta reunasta millimetreinä
 End, from the top edge of the face in mm	Loppupiste pinnan yläreunasta millimetreinä
 End: device tag and connection point, e.g. -S1:14	Loppu: laitetunnus ja liitäntäpiste, esim. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Lisää tarvikeosan (väliseinä, päätylevy, merkintäpidike) riman kiskolle riviliittimen viereen, jonka mukana se siirtyy; se korvaa vieressään olevan saman osan automaattisen tarvikkeen ja sisältyy osaluetteloon, riviliitinkaavioon ja riman pituuteen
 Enters the automatic function text of the functions without a function text of their own as their function text, which then stays when the circuit changes	Kirjaa ilman omaa toimintotekstiä olevien toimintojen automaattisen toimintotekstin niiden omaksi toimintotekstiksi, joka säilyy piirin muuttuessa
 Escape route: its id as calculate_emergency_lighting shows it	Poistumisreitti: sen tunnus, kuten calculate_emergency_lighting sen näyttää
 Estimate the lengths along the installation zones instead of routing in 3D (faster)	Arvioi pituudet asennusvyöhykkeitä pitkin 3D-reitityksen sijaan (nopeampi)
@@ -1692,6 +1695,7 @@ Moves a symbol of the project library before another symbol of its library in th
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Siirtää riviliittimen saman riman toisen riviliittimen eteen; rimassa, jonka symboleilla on kerroksia, koko lohko siirtyy; mitään ei numeroida uudelleen
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Siirtää symbolin, johdon tai kaapelimääritysviivan tekstiä annetun siirtymän verran millimetreinä, kuten vetäminen tekstitilassa
 Moves a wall of a room outwards (negative: inwards) or gives it a length; the neighbouring walls follow	Siirtää huoneen seinää ulospäin (negatiivinen: sisäänpäin) tai antaa sille pituuden; viereiset seinät seuraavat mukana
+Moves an accessory entered on a strip beside another terminal	Siirtää rimaan lisätyn tarvikkeen toisen riviliittimen viereen
 Moves an air-termination rod, changes its height, renames or removes it	Siirtää ukkosenjohdatintankoa, muuttaa sen korkeutta, nimeää sen uudelleen tai poistaa sen
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Siirtää koteloa tai tilaa kotelo- ja tilapuun järjestyksessä: toisen eteen tai taakse (rivitetyn kotelon rivityksensä sisällä uudelleen rivitettynä tai koko rivityksen; tilan tilojen kesken toisen tilan kerrokseen)
 Moves an inner wall across itself (towards side A), changes its length or thickness, or removes it with everything on it	Siirtää väliseinää poikittain (puolta A kohti), muuttaa sen pituutta tai paksuutta tai poistaa sen kaikkine siinä olevine kohteineen
@@ -2001,6 +2005,7 @@ Number of rows	Rivien määrä
 Number of the control point along the route, from 1	Ohjauspisteen numero reitin varrella, alkaen 1:stä
 Number of the control point along the route, from 1 (all if missing)	Ohjauspisteen numero reitin varrella, alkaen 1:stä (kaikki, jos puuttuu)
 Number of the control point the stretch leads to, from 1; one more than there are for the stretch to the end of the route	Ohjauspisteen numero, johon osuus johtaa, alkaen 1:stä; yksi enemmän kuin pisteitä on reitin loppuun johtavalle osuudelle
+Number of the entered accessory, as get_strip lists it	Lisätyn tarvikkeen numero sellaisena kuin get_strip sen luettelee
 Number of the function (list_part_functions)	Toiminnon numero (list_part_functions)
 Number of the point after which a new point at x, z is added	Sen pisteen numero, jonka jälkeen uusi piste kohtaan x, z lisätään
 Number of the point as get_shape_segments lists it, from 1	Pisteen numero komennon get_shape_segments mukaisesti, alkaen luvusta 1
@@ -2239,6 +2244,7 @@ Part number of a luminaire for the ceiling	Katon valaisimen osanumero
 Part number of a mounting rail, cable duct or busbar system, e.g. GEN.RAIL-TS35-1M	Asennuskiskon, johtokourun tai virtakiskojärjestelmän osanumero, esim. GEN.RAIL-TS35-1M
 Part number of a terminal part; empty: the area has the parts of the strip	Riviliitinosan osanumero; tyhjä: alueella on riman osat
 Part number of the accessory or key of an accessory list	Lisävarusteen osanumero tai lisävarusteluettelon avain
+Part number of the accessory, a part of the project or the built-in catalog	Tarvikkeen osanumero, projektin tai sisäisen luettelon osa
 Part number of the base	Pohjalevyn osanumero
 Part number of the cable	Kaapelin osanumero
 Part number of the carrier (per metre)	Kannattimen osanumero (metriä kohden)
@@ -3010,6 +3016,7 @@ Takes a piece of furniture out of its room	Poistaa kalusteen sen tilasta
 Takes a symbol variant away from a part of the project; symbols already placed keep it, and another import of the part does not bring it back	Poistaa symbolimuunnelman projektin osalta; jo sijoitetut symbolit säilyttävät sen, eikä osan uusi tuonti tuo sitä takaisin
 Takes a task area out of its room	Poistaa tehtäväalueen sen tilasta
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Palauttaa symbolin, johdon tai kaapelimääritysviivan tekstin automaattiselle paikalleen ja automaattisiin asetuksiinsa; ilman kenttää vain symbolin tunnuksen, nimen, ristiviittauksen ja grafiikan tekstien paikat
+Takes an accessory entered on a strip off it	Poistaa rimasta siihen lisätyn tarvikkeen
 Takes an accessory or an accessory list from a project part; devices keep the accessories they have	Poistaa lisävarusteen tai lisävarusteluettelon projektin osalta; laitteet säilyttävät niillä olevat lisävarusteet
 Takes an escape route off its level	Poistaa poistumisreitin sen kerroksesta
 Takes an observer out of its room	Poistaa tarkkailijan sen tilasta

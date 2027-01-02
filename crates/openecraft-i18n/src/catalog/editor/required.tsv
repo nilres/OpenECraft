@@ -197,6 +197,7 @@ A page with the installation plan of this level for printing and the PDF export	
 A page without rows while no group has any	Eine Seite ohne Zeilen, solange keine Gruppe welche hat	Une page sans lignes tant qu'aucun groupe n'en a	Una página sin filas mientras ningún grupo tenga
 A part of a page, a page or a panel layout kept for reuse and inserted as often as it is needed.	Ein Teil einer Seite, eine Seite oder ein Schaltschrankaufbau, der zur Wiederverwendung aufbewahrt und beliebig oft eingefügt wird.	Une partie de page, une page ou une implantation d'armoire conservée pour être réutilisée et insérée aussi souvent que nécessaire.	Una parte de una página, una página o una disposición de armario guardada para reutilizarla e insertarla tantas veces como haga falta.
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Ein Teil des Verlaufs ist beschädigt oder nicht lesbar, daher ist unsicher, wer ein Objekt gelöscht hat	Une partie de l'historique est endommagée ou illisible : l'auteur d'une suppression est donc incertain	Una parte del historial está dañada o no se puede leer, por lo que no es seguro quién eliminó un objeto
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Ein Artikel auf der Schiene neben einer Klemme, etwa eine Trennwand oder ein Abschlussdeckel: ein Artikel des Projekts oder des eingebauten Katalogs, Gruppe Klemmen	Un article sur le rail à côté d’une borne, p. ex. une cloison ou un flasque d’extrémité : un article du projet ou du catalogue intégré, groupe Bornes	Un artículo en el carril junto a un borne, p. ej. una placa separadora o una tapa final: un artículo del proyecto o del catálogo integrado, grupo Bornes
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
 A profile needs a name that no other profile has	Ein Profil braucht einen Namen, den kein anderes Profil hat	Un profil a besoin d'un nom qu'aucun autre profil n'a	Un perfil necesita un nombre que ningún otro perfil tenga
@@ -276,6 +277,7 @@ Add a rule…	Regel hinzufügen…	Ajouter une règle…	Añadir una regla…
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
+Add accessory…	Zubehör hinzufügen…	Ajouter un accessoire…	Añadir accesorio…
 Add an AI service	KI-Dienst hinzufügen	Ajouter un service IA	Añadir un servicio de IA
 Add as a new machine	Als neue Maschine hinzufügen	Ajouter comme nouvelle machine	Añadir como máquina nueva
 Add binding	Bindung hinzufügen	Ajouter une liaison	Añadir enlace
@@ -623,6 +625,7 @@ Bayed to the neighbouring enclosure: no side panel, a baying kit instead	An das 
 Bayed to the right of	Rechts angereiht an	Juxtaposée à droite de	Alineado a la derecha de
 Becomes section {}	Wird Abschnitt {}	Devient la section {}	Pasa a ser la sección {}
 Before	Vorher	Avant	Antes
+Before the terminal	Vor der Klemme	Avant la borne	Antes del borne
 Before: {}	Vorher: {}	Avant : {}	Antes: {}
 Begin again	Neu beginnen	Recommencer	Reiniciar
 Belongs to device	Gehört zum Betriebsmittel	Appartient à l'appareil	Pertenece al dispositivo
@@ -4243,6 +4246,7 @@ Remove scheme	Schema entfernen	Retirer le schéma	Quitar esquema
 Remove segment	Segment entfernen	Supprimer le segment	Eliminar segmento
 Remove shield	Schirm entfernen	Supprimer le blindage	Quitar pantalla
 Remove station	Station entfernen	Supprimer la station	Eliminar estación
+Remove the accessory	Zubehör entfernen	Retirer l’accessoire	Quitar el accesorio
 Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again	Die Stützpunkte und die Folge-Beziehung der gewählten Leitung, des Kabels, Schlauchs oder Rohrs entfernen: Die automatische Verlegung verlegt sie neu	Supprimer les points de passage du fil, câble, flexible ou tuyau sélectionné et ce qu'il suit : le routage automatique le pose à nouveau	Eliminar los puntos de paso del hilo, cable, manguera o tubería seleccionado y lo que sigue: el enrutado automático lo tiende de nuevo
 Remove the definition (pages and devices keep the identifier)	Definition entfernen (Seiten und Betriebsmittel behalten das Kennzeichen)	Supprimer la définition (les pages et appareils gardent l'identificateur)	Eliminar la definición (páginas y dispositivos conservan el identificador)
 Remove the exception	Ausnahme entfernen	Supprimer l'exception	Quitar la excepción

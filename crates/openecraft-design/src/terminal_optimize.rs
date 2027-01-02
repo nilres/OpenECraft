@@ -4,7 +4,7 @@
 //! before and after are compared; a run that would change them is refused.
 
 use crate::member_numbers;
-use crate::model::jumper_links;
+use crate::model::{jumper_links, strip_accessories};
 use crate::model::member_numbering::Numbering;
 use crate::model::*;
 use crate::netlist::{Connection, Netlist};
@@ -515,12 +515,13 @@ fn change(prj: &mut Project, id: u64, with: impl FnOnce(&mut SymbolInst)) {
     }
 }
 
-/// The jumpers of the terminals that are pieces now go to their terminals.
+/// The jumpers and accessories of the terminals that are pieces now go to their terminals.
 fn follow(prj: &mut Project, strip: &str, gone: &HashMap<u64, u64>) {
     let Some(data) = prj.strips.get_mut(strip).filter(|_| !gone.is_empty()) else { return };
     let new = |id: u64| Some(gone.get(&id).copied().unwrap_or(id));
     let lone: Vec<bool> = data.links.iter().map(JumperLink::is_lone).collect();
     let links = jumper_links::remapped(&data.links, new);
+    data.accessories = strip_accessories::remapped(&data.accessories, new);
     data.links = links.into_iter().zip(lone).filter(|(l, lone)| *lone || !l.is_lone()).map(|(l, _)| l).collect();
     jumper_links::dedup(&mut data.links);
 }

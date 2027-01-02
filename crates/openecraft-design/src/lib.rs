@@ -66,6 +66,7 @@ pub mod shortest;
 pub mod shield_point;
 pub mod sizing;
 pub mod shield_symbol;
+pub mod strip_accessories;
 pub mod strips;
 pub mod terminal_join;
 pub mod terminal_sides;

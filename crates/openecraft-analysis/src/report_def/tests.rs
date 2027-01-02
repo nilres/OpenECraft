@@ -890,6 +890,7 @@ fn lineup_table(prj: &Project) -> Table {
                 openecraft_core::strips::ElementKind::Spare(l) => (tr("Spare terminal"), l.clone(), None),
                 openecraft_core::strips::ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
                 openecraft_core::strips::ElementKind::EndPlate => (tr("End plate"), String::new(), None),
+                openecraft_core::strips::ElementKind::Accessory(_) => (tr("Accessory"), String::new(), None),
             };
             let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let row = vec![

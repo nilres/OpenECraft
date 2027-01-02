@@ -624,6 +624,9 @@ impl Follow {
         for data in prj.strips.values_mut().filter(|d| d.links.iter().any(|l| self.heirs.contains_key(&l.a.symbol) || self.heirs.contains_key(&l.b.symbol))) {
             data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.heirs.get(&id).copied().unwrap_or(id)));
         }
+        for a in prj.strips.values_mut().flat_map(|d| &mut d.accessories) {
+            a.terminal = self.heirs.get(&a.terminal).copied().unwrap_or(a.terminal);
+        }
         let heirs: HashSet<u64> = self.heirs.values().copied().collect();
         prj.property_rows.remove_where(|o| heirs.contains(&o));
         for (&gone, &heir) in &self.heirs {
@@ -703,6 +706,9 @@ pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
     for data in prj.strips.values_mut().filter(|d| !d.links.is_empty()) {
         data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
         crate::model::jumper_links::dedup(&mut data.links);
+    }
+    for data in prj.strips.values_mut().filter(|d| !d.accessories.is_empty()) {
+        data.accessories = crate::model::strip_accessories::remapped(&data.accessories, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
     }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in linked_mut(prj).filter(|s| s.is_placement()) {

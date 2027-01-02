@@ -128,6 +128,7 @@ Bar thickness, mm (default 5)	Tloušťka přípojnice, mm (výchozí 5)
 Bar width, mm (default 20)	Šířka přípojnice, mm (výchozí 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Připojí skříň u spojovacího rámečku v boční stěně jiné skříně (např. CZ3 od Striebel & John): vpravo od ní u rámečku v pravé stěně, vlevo u rámečku v levé stěně
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Připojí skříň do řady vpravo od jiné (řazení do řady); bez right_of ji z řady vyjme
+Before the terminal instead of after it; without a terminal at the start of the strip	Před svorkou místo za ní; bez svorky na začátku svorkovnice
 Bend radius in drag chains as a multiple of the cable diameter	Poloměr ohybu v energetických řetězech jako násobek průměru kabelu
 Bend radius of a drag chain in mm	Poloměr ohybu energetického řetězu v mm
 Bend radius of cables as a multiple of the diameter	Poloměr ohybu kabelů jako násobek průměru
@@ -344,6 +345,7 @@ Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a gra
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Odstraní bloky výkazů na úrovni struktury a pod ní se stránkami, které vygenerovaly; pevné stránky z jiného projektu zůstanou
 Depth in mm	Hloubka v mm
 Description of each device	Popis každého přístroje
+Designation or key of the terminal it stands beside; without it at the end of the strip	Označení nebo klíč svorky, vedle které stojí; bez údaje na konci svorkovnice
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Označení první svorky, oddělená čárkami, nejprve spodní patro (1, 1a, 1b, 1PE): jejich první číslo se zvyšuje s každou další svorkou; označení s PE je ochranná svorka. Rozsah na konci říká místo count, kolik jich je (1,1a,1b,1PE,2-4PE nebo 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Označení s písmeny: skip (zůstanou; výchozí), keep (nahradí se jen jejich první číslo; po sobě jdoucí se stejným číslem si ponechají jedno společné) nebo replace (číslo nastoupí na jejich místo)
 Device description id (empty: from the parts)	ID popisu zařízení (prázdné: z artiklů)
@@ -450,6 +452,7 @@ Enclosures, panel items, accessories and panel macros	Skříně, prvky rozvádě
 End brackets and end plates from the tech data of the terminal parts	Koncové držáky a koncové desky z technických údajů artiklů svorek
 End holes from the bar end as a multiple of the width	Koncové otvory od konce přípojnice jako násobek šířky
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Zadá artikl příslušenství (přepážka, koncový kryt, držák štítků) na lištu svorkovnice vedle svorky, se kterou se přesouvá; nahradí automatické se stejným artiklem vedle něj a je v kusovníku, ve schématu svorkovnice a v délce svorkovnice
 Escape route: its id as calculate_emergency_lighting shows it	Úniková cesta: její id, jak ho zobrazuje calculate_emergency_lighting
 Every designation is a terminal of its own instead of a level of one terminal	Každé označení je samostatná svorka místo patra jedné svorky
 Every macro box of the project	Všechny rámečky maker projektu
@@ -963,6 +966,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Přesune symbol knihovny projektu před jiný symbol jeho knihovny v centru vkládání; mění se jen klíče řazení
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Přesune svorku před jinou svorku její svorkovnice; ve svorkovnici s patry na symbolech se přesune celý blok; nic se nepřečísluje
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Posune text symbolu, vodiče nebo čáry definice kabelu o posun v mm, jako při tažení v textovém režimu
+Moves an accessory entered on a strip beside another terminal	Přesune příslušenství zadané na svorkovnici vedle jiné svorky
 Moves an air-termination rod, changes its height, renames or removes it	Přesune jímací tyč, změní její výšku, přejmenuje ji nebo odstraní
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Přesune skříň nebo místnost v pořadí stromu skříní a místností: před jinou nebo za ni (skříň v řadě v rámci své řady, znovu seřazenou, nebo s celou řadou; místnost mezi místnostmi, na podlaží té druhé)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Přesune jeden konec vodiče: odpojí se od toho, k čemu je připojen, a připojí se k tomu, na co narazí; vodič zůstane pravoúhlý
@@ -1132,6 +1136,7 @@ Number of pieces (default: until all connection points of the part are drawn)	Po
 Number of rows	Počet řádků
 Number of the control point along the route, from 1	Číslo průchozího bodu podél trasy, od 1
 Number of the control point along the route, from 1 (all if missing)	Číslo průchozího bodu podél trasy, od 1 (všechny, pokud chybí)
+Number of the entered accessory, as get_strip lists it	Číslo zadaného příslušenství, jak je uvádí get_strip
 Number of the point after which a new point at x, z is added	Číslo bodu, za který se přidá nový bod v x, z
 Number of the point that goes to x, z (1: the start)	Číslo bodu, který se přesune na x, z (1: začátek)
 Number of the point that is taken out	Číslo bodu, který se odebere
@@ -1264,6 +1269,7 @@ Parameters of the prompt	Parametry promptu
 Part lifecycle	Životní cyklus artiklu
 Part number of a luminaire for the ceiling	Číslo artiklu stropního svítidla
 Part number of a terminal part; empty: the area has the parts of the strip	Číslo artiklu svorky; prázdné: oblast má artikly svorkovnice
+Part number of the accessory, a part of the project or the built-in catalog	Číslo artiklu příslušenství, artikl projektu nebo vestavěného katalogu
 Part number of the base	Číslo artiklu základní desky
 Part number of the cable	Číslo dílu kabelu
 Part number of the carrier (per metre)	Číslo artiklu nosné konstrukce (na metr)
@@ -1721,6 +1727,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Odebere kus nábytku z jeho místnosti
 Takes a task area out of its room	Odebere oblast zrakového úkolu z její místnosti
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Vrátí text symbolu, vodiče nebo čáry definice kabelu na automatické místo a k automatickému nastavení; bez pole jen místa označení, popisu nebo názvu, křížového odkazu a textů grafiky symbolu
+Takes an accessory entered on a strip off it	Odebere ze svorkovnice příslušenství, které na ní bylo zadáno
 Takes an escape route off its level	Odebere únikovou cestu z jejího podlaží
 Takes an observer out of its room	Odebere pozorovatele z jeho místnosti
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Zahrne prvky stránky do rámečku makra, z jiného, ve kterém jsou, je vyjme, pokud neobklopuje tento rámeček, nebo je z něj uvolní; na stránce se nic nepohne. Aktualizace rámečku nahradí prvky, které v něm tehdy jsou

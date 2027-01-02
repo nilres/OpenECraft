@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	O pagină pentru fiecare nivel care nu are încă una
 A page without rows while no group has any	O pagină fără rânduri cât timp nicio grupă nu are
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	O parte a istoricului este deteriorată sau nu poate fi citită, deci nu este sigur cine a șters un obiect
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Un articol pe șină lângă o bornă, de exemplu un perete despărțitor sau o placă de capăt: un articol al proiectului sau al catalogului integrat, grupa Borne
 A picture kept in the form, e.g. the company logo	O imagine păstrată în formular, de ex. sigla firmei
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profil mapează câmpurile neutre la numele de coloane ale unui anumit sistem (de ex. MATNR pentru numărul ERP în SAP). Fără mapare, sunt recunoscute numele uzuale în engleză și germană.
 A profile needs a name that no other profile has	Un profil are nevoie de un nume pe care nu îl are niciun alt profil
@@ -170,6 +171,7 @@ Add a protection	Adaugă o protecție
 Add a spare terminal	Adăugați o bornă de rezervă
 Add a standard	Adaugă un standard
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
+Add accessory…	Adaugă accesoriu…
 Add an AI service	Adăugare serviciu IA
 Add as a new machine	Adaugă ca mașină nouă
 Add control point	Adăugare punct de trecere
@@ -395,6 +397,7 @@ Bayed	Alăturat
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Alăturat carcasei vecine: fără perete lateral, în schimb un set de alăturare
 Bayed to the right of	Alăturat în dreapta lui
 Becomes section {}	Devine secțiunea {}
+Before the terminal	Înainte de bornă
 Begin again	Reîncepe
 Below the ceiling	Sub tavan
 Below the symbol	Sub simbol
@@ -2847,6 +2850,7 @@ Remove property	Eliminare proprietate
 Remove scheme	Elimină schema
 Remove segment	Eliminare segment
 Remove station	Eliminare stație
+Remove the accessory	Elimină accesoriul
 Remove the definition (pages and devices keep the identifier)	Eliminare definiție (paginile și dispozitivele păstrează identificatorul)
 Remove the exception	Elimină excepția
 Remove the folder from the database	Eliminarea folderului din baza de date

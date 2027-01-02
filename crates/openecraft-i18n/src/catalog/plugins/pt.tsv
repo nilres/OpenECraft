@@ -128,6 +128,7 @@ Bar thickness, mm (default 5)	Espessura da barra, mm (padrão 5)
 Bar width, mm (default 20)	Largura da barra, mm (padrão 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Acopla um gabinete no quadro de união numa parede lateral de outro (como o CZ3 da Striebel & John): à sua direita para um quadro na parede direita, à sua esquerda para um na parede esquerda
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Acopla um gabinete lado a lado à direita de outro (fileira); sem right_of, ele sai de sua fileira
+Before the terminal instead of after it; without a terminal at the start of the strip	Antes do borne em vez de depois dele; sem borne, no início da régua
 Bend radius in drag chains as a multiple of the cable diameter	Raio de curvatura em esteiras porta-cabos como múltiplo do diâmetro do cabo
 Bend radius of a drag chain in mm	Raio de curvatura de uma esteira porta-cabos em mm
 Bend radius of cables as a multiple of the diameter	Raio de curvatura dos cabos como múltiplo do diâmetro
@@ -344,6 +345,7 @@ Deletes symbols, wires, texts and shapes	Exclui símbolos, fios, textos e formas
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Exclui os blocos de relatório de um nível de estrutura e dos níveis abaixo com as páginas que geraram; páginas fixas de outro projeto permanecem
 Depth in mm	Profundidade em mm
 Description of each device	Descrição de cada dispositivo
+Designation or key of the terminal it stands beside; without it at the end of the strip	Designação ou chave do borne ao lado do qual fica; sem ela, no fim da régua
 Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Designações do primeiro borne, separadas por vírgulas, nível inferior primeiro (1, 1a, 1b, 1PE): o primeiro número delas é incrementado a cada borne seguinte; uma com PE é um borne de terra de proteção. Um intervalo no fim indica quantos em vez de count (1,1a,1b,1PE,2-4PE ou 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designações com letras: skip (permanecem; padrão), keep (apenas o primeiro número é substituído; as consecutivas com o mesmo número mantêm um só número) ou replace (o número toma o seu lugar)
 Device description id (empty: from the parts)	ID da descrição de dispositivo (vazio: das peças)
@@ -450,6 +452,7 @@ Enclosures, panel items, accessories and panel macros	Gabinetes, itens do painel
 End brackets and end plates from the tech data of the terminal parts	Batentes finais e placas de fechamento a partir dos dados técnicos das peças de borne
 End holes from the bar end as a multiple of the width	Furos de extremidade a partir do fim da barra como múltiplo da largura
 End: device tag and connection point, e.g. -S1:14	Fim: identificador de dispositivo e ponto de conexão, por exemplo, -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Insere uma peça acessória (divisória, tampa final, porta-etiquetas) no trilho de uma régua ao lado de um borne, com o qual se desloca; toma o lugar de uma automática da mesma peça ao lado dela e consta da lista de materiais, do diagrama de bornes e do comprimento da régua
 Escape route: its id as calculate_emergency_lighting shows it	Rota de fuga: seu id como calculate_emergency_lighting o mostra
 Every designation is a terminal of its own instead of a level of one terminal	Cada designação é um borne próprio em vez de um nível de um borne
 Every macro box of the project	Todas as caixas de macro do projeto
@@ -963,6 +966,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Move um símbolo da biblioteca do projeto para antes de outro símbolo da sua biblioteca na central de inserção; só mudam as chaves de ordenação
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Move um borne para antes de outro borne da sua régua; numa régua com níveis nos seus símbolos o bloco inteiro se move; nada é renumerado
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Move um texto de um símbolo, fio ou linha de definição de cabo por um deslocamento em mm, como ao arrastá-lo no modo de texto
+Moves an accessory entered on a strip beside another terminal	Move um acessório inserido numa régua para o lado de outro borne
 Moves an air-termination rod, changes its height, renames or removes it	Move um captor tipo haste, altera a sua altura, renomeia-o ou remove-o
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Move um gabinete ou uma sala na ordem da árvore de gabinetes e salas: antes ou depois de outro (um gabinete acoplado dentro da sua fileira, acoplado de novo, ou com a sua fileira; uma sala entre as salas, para o pavimento da outra)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Move uma extremidade de um fio: ela deixa aquilo a que está conectada e se conecta ao que encontra; o fio continua ortogonal
@@ -1132,6 +1136,7 @@ Number of pieces (default: until all connection points of the part are drawn)	N�
 Number of rows	Número de linhas
 Number of the control point along the route, from 1	Número do ponto de passagem ao longo da rota, a partir de 1
 Number of the control point along the route, from 1 (all if missing)	Número do ponto de passagem ao longo da rota, a partir de 1 (todos se omitido)
+Number of the entered accessory, as get_strip lists it	Número do acessório inserido, como get_strip o indica
 Number of the point after which a new point at x, z is added	Número do ponto após o qual um novo ponto em x, z é adicionado
 Number of the point that goes to x, z (1: the start)	Número do ponto que vai para x, z (1: o início)
 Number of the point that is taken out	Número do ponto que é removido
@@ -1264,6 +1269,7 @@ Parameters of the prompt	Parâmetros do prompt
 Part lifecycle	Ciclo de vida da peça
 Part number of a luminaire for the ceiling	Número de peça de uma luminária para o teto
 Part number of a terminal part; empty: the area has the parts of the strip	Número de peça de uma peça de borne; vazio: a área tem as peças da régua
+Part number of the accessory, a part of the project or the built-in catalog	Número da peça do acessório, uma peça do projeto ou do catálogo integrado
 Part number of the base	Número da peça da base
 Part number of the cable	Número de peça do cabo
 Part number of the carrier (per metre)	Número de peça do suporte (por metro)
@@ -1721,6 +1727,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Remove uma mobília de sua sala
 Takes a task area out of its room	Remove uma área de tarefa de sua sala
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Devolve um texto de um símbolo, fio ou linha de definição de cabo ao lugar e às configurações automáticos; sem campo, somente os lugares da identificação, da designação ou do nome, da referência cruzada e dos textos do gráfico de um símbolo
+Takes an accessory entered on a strip off it	Retira de uma régua um acessório inserido nela
 Takes an escape route off its level	Remove uma rota de fuga de seu nível
 Takes an observer out of its room	Remove um observador de sua sala
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Inclui itens da página em uma caixa de macro, retirando-os de outra em que estejam, salvo se ela envolver a caixa, ou os libera dela; nada se move na página. Uma atualização da caixa substitui os itens que ela tiver então

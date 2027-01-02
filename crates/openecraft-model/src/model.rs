@@ -54,6 +54,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod strip_accessories;
 pub mod part_refs;
 pub mod harness;
 pub mod config;
@@ -125,6 +126,7 @@ pub mod file_format;
 pub mod part_symbols;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
+pub use strip_accessories::StripAccessory;
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 pub use shared_list::{EnclosureList, PageList, SharedList};
 /// The file format this version writes and the newest it reads: 3 has the hidden
@@ -253,6 +255,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`ConnDef::group`], roadmap F25.4), left out when not set, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
+/// A terminal strip can have entered accessories ([`StripData::accessories`], roadmap F08.4), left out where there are none,
+/// which 0.1.8 would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -3941,6 +3945,9 @@ pub struct StripData {
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
+    /// Accessories entered at their place on the rail, those beside one terminal in this order.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub accessories: Vec<StripAccessory>,
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_accessories: bool,

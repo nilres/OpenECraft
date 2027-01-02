@@ -2327,6 +2327,7 @@ Strip element {}	Prvek svorkovnice {}
 Strip elements	Prvky svorkovnice
 Strip {} already has {} spare terminals	Svorkovnice {} už má {} rezervních svorek
 Strip {} does not use main terminals: its parts are those of the whole strip	Svorkovnice {} nepoužívá hlavní svorky: její artikly jsou artikly celé svorkovnice
+Strip {} has no entered accessory {}	Svorkovnice {} nemá zadané příslušenství {}
 Stripping from (mm)	Odizolování od (mm)
 Stripping to (mm)	Odizolování do (mm)
 Stroke	Zdvih
@@ -3016,6 +3017,7 @@ auto: {} (project default)	auto: {} (výchozí nastavení projektu)
 automatic	automatický
 back-up {}	záložní {}
 bayed (open)	spojeno do řady (otevřeno)
+before terminal {}	před svorkou {}
 below	dole
 black	černá
 blue	modrá
@@ -3075,6 +3077,7 @@ it is open	je otevřená
 it is placed by itself in the panel layout	je v rozvržení rozváděče umístěna samostatně
 its page is not evaluated	její stránka se nevyhodnocuje
 its part names no connection points; give a part or their number	její artikl neuvádí přípojné body; zadejte artikl nebo jejich počet
+its terminal is gone: at the end of the strip	jeho svorka už není: na konci svorkovnice
 leakage	únik
 low	nízká
 measuring	měřicí
@@ -3219,6 +3222,7 @@ yellow	žlutá
 {} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
 {} is a setting of the user: only the settings file of the user holds it	{} je nastavení uživatele: obsahuje ho jen soubor nastavení uživatele
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v dialogu nastavení nebo pomocí set_setting_level
+{} is a terminal, not an accessory	{} je svorka, ne příslušenství
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}
@@ -3402,6 +3406,7 @@ yellow	žlutá
 {}: jumper {} connects terminals of different parts	{}: propojka {} spojuje svorky různých artiklů
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: propojka {} spojuje svorky na různých patrech; použijte drátovou propojku
 {}: jumper {} crosses an end plate or end bracket	{}: propojka {} přechází přes koncový kryt nebo koncovou příchytku
+{}: jumper {} crosses the accessory {}	{}: propojka {} přechází přes příslušenství {}
 {}: jumper {} includes a PE terminal	{}: propojka {} zahrnuje svorku PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: propojka {} potřebuje {} pólů, nejdelší artikl propojky má {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: propouští {} A²s, kabel {} snese {} A²s

@@ -94,7 +94,7 @@ fn a_piece_follows_its_terminal_and_takes_its_place() {
     assert_eq!(strips::terminals(&prj, "-X5").len(), 1);
 }
 
-/// The piece that takes the place of a deleted terminal has its place on the strip: the area, the state, the levels above and the jumpers.
+/// The piece that takes the place of a deleted terminal has its place on the strip: the area, the state, the levels above, the jumpers and the accessories.
 #[test]
 fn the_heir_of_a_terminal_takes_its_place_on_the_strip() {
     use openecraft_core::model::{jumper_links::JumperLink, JumperKind};
@@ -107,7 +107,9 @@ fn the_heir_of_a_terminal_takes_its_place_on_the_strip() {
             (s.block, s.level) = (x1, Some(2));
         }
     }
-    prj.strips.entry("-X1".into()).or_default().links = vec![JumperLink::new(x1, next, JumperKind::default())];
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.links = vec![JumperLink::new(x1, next, JumperKind::default())];
+    data.accessories = vec![openecraft_core::model::StripAccessory { part: "ACME.PLATE".into(), terminal: x1, before: false }];
     let before = prj.clone();
     prj.pages[0].symbols.retain(|s| s.id != x1);
     placements::changes(&prj, &before).apply(&mut prj, &before);
@@ -117,6 +119,7 @@ fn the_heir_of_a_terminal_takes_its_place_on_the_strip() {
     assert_eq!(find(upper).block, piece);
     let link = &prj.strips["-X1"].links[0];
     assert_eq!((link.a.symbol, link.b.symbol), (piece, next));
+    assert_eq!(prj.strips["-X1"].accessories[0].terminal, piece);
 }
 
 #[test]

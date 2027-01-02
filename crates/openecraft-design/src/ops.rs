@@ -1726,6 +1726,9 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, ids: impl Fn(u64)
         strip.no_main_terminals = data.no_main_terminals;
         strip.left_out.clone_from(&data.left_out);
     }
+    // Those beside a pasted terminal come with it, those of no terminal only with a new strip.
+    let accessories = crate::model::strip_accessories::remapped(&data.accessories, &ids);
+    strip.accessories.extend(accessories.into_iter().filter(|a| new || a.terminal != 0));
     // A jumper begun on one terminal is shown by its place in the strip, not the number of the clip.
     strip.links.extend(crate::model::jumper_links::remapped(&data.links, ids).into_iter().map(|l| crate::model::JumperLink { number: 0, ..l }));
     if *strip == StripData::default() {

@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Лист для каждого уровня, у которого его ещё нет
 A page without rows while no group has any	Лист без строк, пока ни в одной группе их нет
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Часть истории повреждена или не читается, поэтому неясно, кто удалил объект
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Изделие на рейке рядом с клеммой, например перегородка или концевая крышка: изделие проекта или встроенного каталога, группа «Клеммы»
 A picture kept in the form, e.g. the company logo	Изображение, хранящееся в форме, например логотип компании
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профиль сопоставляет нейтральные поля с именами столбцов конкретной системы (например, MATNR для номера ERP в SAP). Без сопоставления распознаются распространенные английские и немецкие имена.
 A profile needs a name that no other profile has	Профилю нужно имя, которого нет ни у одного другого профиля
@@ -170,6 +171,7 @@ Add a protection	Добавить защиту
 Add a spare terminal	Добавить резервную клемму
 Add a standard	Добавить стандарт
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
+Add accessory…	Добавить принадлежность…
 Add an AI service	Добавить ИИ-службу
 Add as a new machine	Добавить как новый станок
 Add control point	Добавить опорную точку
@@ -395,6 +397,7 @@ Bayed	В ряду
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Пристыкован к соседнему корпусу: без боковой стенки, вместо неё соединительный комплект
 Bayed to the right of	Пристыкован справа к
 Becomes section {}	Становится разделом {}
+Before the terminal	Перед клеммой
 Begin again	Начинать заново
 Below the ceiling	Под потолком
 Below the symbol	Под символом
@@ -2846,6 +2849,7 @@ Remove property	Удалить свойство
 Remove scheme	Удалить схему
 Remove segment	Удалить сегмент
 Remove station	Удалить станцию
+Remove the accessory	Удалить принадлежность
 Remove the definition (pages and devices keep the identifier)	Удалить определение (листы и устройства сохраняют идентификатор)
 Remove the exception	Удалить исключение
 Remove the folder from the database	Удалить папку из базы данных

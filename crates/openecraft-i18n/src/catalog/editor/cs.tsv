@@ -119,6 +119,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Stránka pro každé podlaží, které ji ještě nemá
 A page without rows while no group has any	Stránka bez řádků, dokud žádná skupina žádné nemá
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Část historie je poškozená nebo ji nelze přečíst, proto není jisté, kdo objekt smazal
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Artikl na liště vedle svorky, např. přepážka nebo koncový kryt: artikl projektu nebo vestavěného katalogu, skupina Svorky
 A picture kept in the form, e.g. the company logo	Obrázek uložený ve formuláři, např. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutrální pole na názvy sloupců konkrétního systému (např. MATNR pro číslo ERP v SAP). Bez mapování se rozpoznají běžné anglické a německé názvy.
 A profile needs a name that no other profile has	Profil potřebuje název, který nemá žádný jiný profil
@@ -170,6 +171,7 @@ Add a protection	Přidat ochranu
 Add a spare terminal	Přidat rezervní svorku
 Add a standard	Přidat normu
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
+Add accessory…	Přidat příslušenství…
 Add an AI service	Přidat službu AI
 Add as a new machine	Přidat jako nový stroj
 Add control point	Přidat průchozí bod
@@ -395,6 +397,7 @@ Bayed	Spojeno do řady
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Spojeno do řady se sousední skříní: bez boční stěny, místo ní spojovací sada
 Bayed to the right of	Připojeno do řady vpravo od
 Becomes section {}	Stane se oddílem {}
+Before the terminal	Před svorkou
 Begin again	Začít znovu
 Below the ceiling	Pod stropem
 Below the symbol	Pod symbolem
@@ -2847,6 +2850,7 @@ Remove property	Odebrat vlastnost
 Remove scheme	Odebrat schéma
 Remove segment	Odebrat segment
 Remove station	Odebrat stanici
+Remove the accessory	Odebrat příslušenství
 Remove the definition (pages and devices keep the identifier)	Odebrat definici (stránky a přístroje si identifikátor ponechají)
 Remove the exception	Odebrat výjimku
 Remove the folder from the database	Odebrat složku z databáze

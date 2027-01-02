@@ -2330,6 +2330,7 @@ Strip element {}	Plintradselement {}
 Strip elements	Plintradselement
 Strip {} already has {} spare terminals	Plintraden {} har redan {} reservplintar
 Strip {} does not use main terminals: its parts are those of the whole strip	Plintraden {} använder inga huvudplintar: dess artiklar är hela plintradens
+Strip {} has no entered accessory {}	Plintraden {} har inget infört tillbehör {}
 Stripping from (mm)	Avisolering från (mm)
 Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd
@@ -3021,6 +3022,7 @@ auto: {} (project default)	auto: {} (projektstandard)
 automatic	automatisk
 back-up {}	back-up {}
 bayed (open)	sammanbyggd (öppen)
+before terminal {}	före plint {}
 below	nedan
 black	svart
 blue	blå
@@ -3080,6 +3082,7 @@ it is open	den är öppen
 it is placed by itself in the panel layout	den är placerad för sig i skåplayouten
 its page is not evaluated	dess sida utvärderas inte
 its part names no connection points; give a part or their number	dess artikel anger inga anslutningspunkter; ange en artikel eller deras antal
+its terminal is gone: at the end of the strip	dess plint är borta: i slutet av plintraden
 leakage	läckage
 low	låg
 measuring	mät
@@ -3225,6 +3228,7 @@ yellow	gul
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
+{} is a terminal, not an accessory	{} är en plint, inte ett tillbehör
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
@@ -3408,6 +3412,7 @@ yellow	gul
 {}: jumper {} connects terminals of different parts	{}: bygel {} förbinder plintar av olika artiklar
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: bygel {} förbinder plintar på olika våningar; använd en trådbygel
 {}: jumper {} crosses an end plate or end bracket	{}: bygel {} korsar en gavelplatta eller ett ändstopp
+{}: jumper {} crosses the accessory {}	{}: bygel {} korsar tillbehöret {}
 {}: jumper {} includes a PE terminal	{}: bygel {} omfattar en PE-plint
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: bygel {} behöver {} poler, den längsta bygelartikeln har {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: släpper igenom {} A²s, kabeln {} tål {} A²s

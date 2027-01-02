@@ -2323,6 +2323,7 @@ Strip element {}	{}. sorkapocsléc-elem
 Strip elements	Sorkapocsléc-elemek
 Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
 Strip {} does not use main terminals: its parts are those of the whole strip	A(z) {} sorkapocsléc nem használ fő sorkapcsokat: alkatrészei az egész léc alkatrészei
+Strip {} has no entered accessory {}	A(z) {} lécen nincs {} számú bevitt tartozék
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
 Stroke	Löket
@@ -3012,6 +3013,7 @@ auto: {} (project default)	auto: {} (projekt alapértelmezése)
 automatic	automatikus
 back-up {}	tartalékvédelem: {}
 bayed (open)	sorolt (nyitott)
+before terminal {}	a(z) {} sorkapocs előtt
 below	lent
 black	fekete
 blue	kék
@@ -3071,6 +3073,7 @@ it is open	nyitott
 it is placed by itself in the panel layout	önállóan van elhelyezve a szekrényelrendezésben
 its page is not evaluated	az oldala nincs kiértékelve
 its part names no connection points; give a part or their number	az alkatrésze nem ad meg csatlakozási pontokat; adjon meg egy alkatrészt vagy a pontok számát
+its terminal is gone: at the end of the strip	a sorkapcsa már nincs meg: a léc végén
 leakage	szivárgó
 low	alacsony
 measuring	mérő
@@ -3214,6 +3217,7 @@ yellow	sárga
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
 {} is a setting of the user: only the settings file of the user holds it	A(z) {} a felhasználó beállítása: csak a felhasználó beállításfájlja tartalmazza
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
+{} is a terminal, not an accessory	{} sorkapocs, nem tartozék
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába
 {} is damaged: {}	{} sérült: {}
@@ -3396,6 +3400,7 @@ yellow	sárga
 {}: jumper {} connects terminals of different parts	{}: a(z) {} áthidalás különböző alkatrészek sorkapcsait köti össze
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: a(z) {} áthidalás különböző szinteken lévő sorkapcsokat köt össze; használjon huzaláthidalót
 {}: jumper {} crosses an end plate or end bracket	{}: a(z) {} áthidalás zárófedélen vagy végbakon halad át
+{}: jumper {} crosses the accessory {}	{}: a(z) {} áthidalás a(z) {} tartozékon halad át
 {}: jumper {} includes a PE terminal	{}: a(z) {} áthidalás PE-sorkapcsot is tartalmaz
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: a(z) {} áthidaláshoz {} pólus szükséges, a leghosszabb áthidaló-alkatrész {} pólusú
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s-ot enged át, a(z) {} kábel {} A²s-ot bír ki
