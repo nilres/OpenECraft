@@ -263,7 +263,7 @@ fn page_connections(db: &Db, (key, schematic): (u64, u64)) -> Result<Page, Error
         let (scan, scan_open) = (db.get(&SCAN, (key, 1))?, db.get(&SCAN, (key, 0))?);
         let (bridged, apart) = (inert(&scan, &nl, pi), inert(&scan_open, &open, pi));
         // Where a conductor runs through a device is read by the wires it runs over ([`feedthroughs`]).
-        for s in page.symbols.iter_mut().filter(|s| bridged.contains(&s.id) && apart.contains(&s.id) && !s.may_let_through()) {
+        for s in page.symbols.iter_mut().filter(|s| bridged.contains(&s.id) && apart.contains(&s.id) && !s.conductor_passes()) {
             (s.pos, s.rot, s.mirror, s.size) = (crate::geom::p(0.0, 0.0), 0, false, None);
             s.outline.clear();
         }
@@ -650,7 +650,7 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     // The nets whose connections need no more of the drawing than the order of their connection points, with it, and the others.
     let per_wire = rest.wire_numbering.per == crate::model::NumberPer::Wire;
     // The pages with a device a conductor runs through: which wires run through it, and its tag.
-    let through: HashSet<usize> = nets.pages.iter().copied().filter(|&pi| prj.pages[pi].symbols.iter().any(SymbolInst::may_let_through)).collect();
+    let through: HashSet<usize> = nets.pages.iter().copied().filter(|&pi| prj.pages[pi].symbols.iter().any(SymbolInst::conductor_passes)).collect();
     let (mut plain, mut chains, mut drawn) = (Vec::new(), Vec::new(), Vec::new());
     for (at, net) in nets.open.nets.iter().enumerate() {
         match page_ends::chain(&prj, net, &ends).filter(|_| !per_wire && !paths.traced(at) && !net.wires.iter().any(|w| through.contains(&w.0))) {
