@@ -627,15 +627,17 @@ pub fn existing(prj: &Project, connections: &[Connection], line: u64) -> Vec<Exi
         lists.entry(c.wires.as_ptr()).or_insert_with(|| c.wires.iter().any(|w| w.1 == line));
     }
     let is_own = |c: &Connection| lists[&c.wires.as_ptr()];
-    let own: Vec<[String; 2]> = connections.iter().filter(|c| is_own(c)).map(ends).collect();
+    // Looked up by name: on a long net the own ones are many too.
+    let own: HashSet<[String; 2]> = connections.iter().filter(|c| is_own(c)).map(ends).collect();
+    let own_ends: HashSet<&String> = own.iter().flatten().collect();
     let plans: HashMap<ConnectionKey, u64> = prj.pages.iter().flat_map(|p| &p.conn_defs).filter_map(|c| c.planned().map(|(a, b)| (ConnectionKey::new(a.into(), b.into()), c.id))).collect();
     let mut out: Vec<Existing> = connections.iter().filter(|c| c.joint.is_empty() && c.cable.is_empty() && !is_own(c)).filter_map(|c| {
         let id = if c.planned { *plans.get(&c.key)? } else { c.wires.first()?.1 };
         let at = ends(c);
-        let common = |o: &[String; 2]| at.iter().filter(|e| o.contains(e)).count();
-        let fit = match own.iter().map(common).max() {
-            Some(2) => Fit::Both,
-            Some(1) => Fit::One,
+        let turned = [at[1].clone(), at[0].clone()];
+        let fit = match at.iter().filter(|e| own_ends.contains(e)).count() {
+            2 if own.contains(&at) || own.contains(&turned) => Fit::Both,
+            1 | 2 => Fit::One,
             _ if c.planned => Fit::Unplaced,
             _ => Fit::Other,
         };
