@@ -54,11 +54,32 @@ los dos puntos, lo que está conectado allí y el cable con el conductor. Un pun
 conexión no tiene destino. Un puente no es un destino: su número está en la primera fila del borne. Un borne dibujado en
 varias partes tiene los puntos de todas sus partes. Una regleta excluida del diagrama de bornes tampoco aparece aquí.
 
+**Lista de artículos y vistas generales de conectores, fabricantes, símbolos, formularios,
+marcos y opciones**: la *Lista de artículos (por aparato)* (`device_parts_list`) tiene una fila por
+cada artículo en el aparato que lo usa, con los componentes de un conjunto debajo: las
+líneas que suma la lista de materiales. La *Vista general de conectores* (`plug_overview`)
+muestra los conectores con sus pines, los conectados y los no usados, la contraparte y los
+artículos. *Fabricantes y proveedores* (`part_companies`) nombra las empresas de los artículos
+usados con sus números de artículo; los artículos sin empresa van al final con el nombre
+vacío. La *Vista general de símbolos* (`symbol_overview`), la *Documentación de formularios*
+(`forms_overview`), la *Documentación de marcos* (`frame_overview`) y la *Vista general de
+opciones del proyecto* (`options_overview`) muestran con qué está dibujado el proyecto y en
+qué páginas.
+
 **Seguimiento de conexiones**: *Seguimiento de conexiones* (`connection_tracking`) lista las conexiones en el orden en que
 se siguen de aparato en aparato, a través de bornes, conectores acoplados, polos y contactos (abiertos o cerrados): camino,
 paso, los dos puntos de conexión, potencial, número de hilo, cable, conductor y página. Cada conexión está en un solo
 camino. Donde un camino se divide, la primera rama continúa y cada una de las demás es un camino propio; un bucle termina
 donde se cierra. Un filtro del formulario de informe en *Camino de conexión* o *Potencial* muestra uno de ellos.
+
+**Resumen de conjuntos y de tarjetas PLC**: el *Resumen de conjuntos* (`assembly_overview`) lista los conjuntos usados
+con sus componentes a cualquier profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. El *Resumen de
+tarjetas PLC* (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y
+salidas dibujadas y los bytes que ocupan en la imagen de proceso. La *Página de título* (`title_page`) lista los datos del propio
+proyecto: sus propiedades con valor (nombre, cliente, planta, red, número de páginas …) y las suyas propias, sin los
+ajustes. La portada dibujada sigue siendo un tipo de página aparte. *Macros colocadas* (`placed_macros`) lista las macros de
+ventana de las páginas con su variante y los valores de sus marcadores de posición; la descripción y el conjunto de
+valores solo aparecen en las macros que el proyecto conserva (las que tienen parámetros), en las demás ambos quedan vacíos.
 
 **Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
 de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su
@@ -145,6 +166,27 @@ de cualquiera de sus páginas (`set_report_page per_group= follow=`). Un bloque 
 actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyecto*
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
+
+**Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
+cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
+la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 12 con 5 y
+10 da 20), para la primera página o, con *Desplazamiento para cada grupo*, para cada
+regleta, conector o cable; las demás páginas de un grupo toman los números siguientes o se
+convierten en subpáginas (`20.1`). Sin ello, las páginas conservan sus nombres. La
+*Descripción de la página* admite los marcadores `{report}`, `{group}`, `{from}` y `{to}` (el
+grupo de la primera y la última fila de la página), `{page}`, `{pages}` y las columnas del
+informe por su encabezado, como en la primera fila: `{report} {from} – {to}`. *Páginas en la
+estructura de su grupo* coloca el esquema de bornes de `=A1+CAB1-X1` en `=A1+CAB1`; un
+identificador sin estructura se queda en la del bloque. El comando es `set_report_block` con
+`description`, `own_structure` y `numbering`.
+
+**Bloques que valen para algunos proyectos**: la *Condición* de un bloque de informe es un
+formato del proyecto (`project.name = "Line 1"`, cualquier propiedad del proyecto). Un bloque
+cuya condición no es verdadera no tiene páginas; así un proyecto plantilla puede contener dos
+portadas o listas de materiales y cada proyecto genera la de su cliente o su norma. Una
+condición que falla detiene la generación con su motivo y deja las páginas como están.
+`generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
+informe.
 
 **Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
 que un bloque de informes da a sus páginas lo sitúan en la estructura.

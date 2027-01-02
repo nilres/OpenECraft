@@ -50,11 +50,29 @@ number, one with nothing connected has no target. A jumper is no target: its num
 terminal. A terminal drawn in pieces has the points of all its pieces. A strip left out of the terminal diagram is left out
 here too.
 
+**Parts list, plug, company, symbol, form, frame and option overviews**: *Parts list
+(per device)* (`device_parts_list`) has a row for every part at the device that uses it, the
+components of an assembly below it: the lines the bill of materials sums. *Plug overview*
+(`plug_overview`) lists the plugs with their pins, connected and unused ones, counterpart
+and parts. *Manufacturers and suppliers* (`part_companies`) names the companies of the parts
+used with their part numbers; parts without a company come last with an empty name.
+*Symbol overview* (`symbol_overview`), *Forms documentation* (`forms_overview`), *Plot
+frame documentation* (`frame_overview`) and *Project options overview*
+(`options_overview`) list what the project is drawn with and the pages that use it.
+
 **Connection tracking**: *Connection tracking* (`connection_tracking`) lists the connections in the order they are
 followed from device to device, through terminals, coupled plugs, poles and contacts (open or closed): path, step, both
 connection points, potential, wire number, cable, core and page. Every connection is on one path. Where a path
 branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A filter of
 the report form on *Connection path* or *Potential* shows one of them.
+
+**Assembly and PLC card overview**: *Assembly overview* (`assembly_overview`) lists the assemblies used with their
+components at any depth: how many one assembly has, how many the project needs. *PLC card overview*
+(`plc_card_overview`) lists the cards by station, rack and slot with their part, the inputs and outputs drawn and the
+bytes they take in the process image. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value
+(name, customer, plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own. *Placed macros* (`placed_macros`) lists the
+window macros on the pages with their variant and the values of their placeholders; the description and the value set are
+shown for the macros the project keeps (those with parameters), for the others both stay empty.
 
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
@@ -149,6 +167,24 @@ be renamed, and another one take its old name, without a page changing hands. Fr
 last page. *Least rows of a group* (`group_rows=`) is for several groups on one page: a group
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
+
+**Names, descriptions and structure of the pages of a block**: *Number the pages with every
+generation* counts the pages on from the last page before the block: *Offset* is the
+distance from it and *Next multiple of* rounds up (page 12 with 5 and 10 gives 20), for
+the first page or with *Offset for every group* for each strip, plug or cable; further
+pages of a group take the next numbers or become subpages (`20.1`). Without it pages keep
+the names they have. *Page description* takes the placeholders `{report}`, `{group}`,
+`{from}` and `{to}` (the group of the first and last row of the page), `{page}`, `{pages}`
+and the columns of the report by their header, as in the first row: `{report} {from} –
+{to}`. *Pages in the structure of their group* puts the terminal diagram of `=A1+CAB1-X1`
+at `=A1+CAB1`; a tag without a structure stays at that of the block. The command is
+`set_report_block` with `description`, `own_structure` and `numbering`.
+**Blocks that apply to some projects**: the *Condition* of a report block is a format of the
+project (`project.name = "Line 1"`, any property of the project). A block whose condition is
+not true has no pages, so that a template project can hold two title sheets or parts lists
+and each project generates the one for its customer or standard; a condition that fails
+stops the generation with its reason and leaves the pages as they are.
+`generate_report_blocks kind=terminal_diagram` generates all blocks of one report again.
 
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in

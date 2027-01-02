@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (standard), tom for intet eller et andet tegn som -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: fra venstre / øverste arm lige til den anden arm, derefter til stammen · 2: det samme fra højre / nederste arm · 3: fra stammen til venstre / øverste arm, derefter til den anden · 4: fra stammen først til højre / nederste arm (standard 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens øverste / venstre ende går på tværs til højre / nederste arm · 2: til venstre / øverste arm (standard 2)
+A break point has nothing to change	Der er intet at ændre ved et brudpunkt
 A cable definition needs a start and an end point	En kabeldefinition kræver et start- og et slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	En almindelig solafskærmning: screen, roller_blind, blackout, venetian_25 eller louvres_80
 A connection needs two different connection points	En forbindelse kræver to forskellige tilslutningspunkter
@@ -253,6 +254,7 @@ Counting step (default 1)	Tællertrin (standard 1)
 Covers fitted; false takes them off	Afdækninger monteret; false tager dem af
 Creates a bus cable for the connection (without cable tag)	Opretter et buskabel til forbindelsen (uden kabelmærkning)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Opretter et kabel af bustypen (type, ledere, tværsnit) til hver busforbindelse uden kabel
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Opretter enheder uden symbol til senere placering: én eller flere talt videre fra en mærkning, hver med en beskrivelse og en hovedartikel (med dens påkrævede tilbehør); intet oprettes, hvis en mærkning allerede findes
 Creates or changes a PCT loop of the pre-planning	Opretter eller ændrer en PCT-sløjfe i forplanlægningen
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Opretter eller ændrer en PLC-station (controller, decentral I/O, drev, HMI). Ændring af adresseskemaet konverterer adresserne på dens punkter
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Opretter eller ændrer et bussystem (PROFINET, EtherCAT, …)
@@ -327,6 +329,7 @@ Deletes a work area	Sletter et arbejdsområde
 Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og figurer
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
+Description of each device	Beskrivelse af hver enhed
 Description of the macro	Makroens beskrivelse
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
 Device boxes	Enhedsbokse
@@ -435,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Flugtvej: dens id,
 Every macro box of the project	Alle makrobokse i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bytter kilde og mål for en forbindelse i ét trin; afslutningerne og de øvrige data for hver ende bliver ved dens tilslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Udskifter symbolet for en placering med et med samme antal tilslutningspunkter; data og ledninger bevares. update_symbol accepterer også et med et andet antal
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Bytter to enheders mærkninger i ét trin: hver beholder sine funktioner, artikler, data, pladser og forbindelser
 Explain a page	Forklar en side
 Explains the circuits and devices of a page	Forklarer kredsene og enhederne på en side
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksporterer projektet i et format fra list_exports; binære formater (dwg, jt) kræver en outputfil
@@ -503,6 +507,7 @@ Functional assignment (==) the box sets; empty = inherited	Funktionel tilordning
 Functional assignment (==) the region gives; empty = inherited	Funktionel tilordning (==), som området giver; tom = arvet
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspektet funktionel tilordning (==) for siden; enhederne på siden flytter med
 Functional assignment filter (==)	Filter for funktionel tilordning (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funktioner med et overtaget mærke beholder det i stedet for at overtage den nye nabos
 Furniture: its id as list_lighting shows it	Møbel: dets id, som list_lighting viser det
 Further device tags of the loop, separated by commas or blanks	Yderligere enhedsmærkninger for sløjfen, adskilt af kommaer eller mellemrum
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
@@ -524,6 +529,7 @@ Give either before or steps	Angiv enten before eller steps
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
 Give only one of {}	Angiv kun én af {}
+Give tag or structure, not both: a tag names its structure itself	Angiv tag eller structure, ikke begge: en mærkning angiver selv sin struktur
 Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
@@ -646,6 +652,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
 Invalid form: {}	Ugyldig formular: {}
+Invalid page numbering: {}	Ugyldig sidenummerering: {}
 Invalid region type: {}	Ugyldig områdetype: {}
 Invalid report definition: {}	Ugyldig rapportdefinition: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
@@ -717,6 +724,7 @@ Layer of the outline of the sheet (placeholder {face})	Lag for pladens omrids (p
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Lag for gevindene (pladsholdere {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Lag for svejseboltene (pladsholdere {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Lag, det skal placeres foran; uden: til sidst
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Lag, hvis farve, linjetype og linjetykkelse forbindelserne tegnes med (tom = intet)
 Layers not to print, separated by commas (* for all)	Lag der ikke skal udskrives, adskilt af kommaer (* for alle)
 Layers to hide, separated by commas (* for all)	Lag der skal skjules, adskilt af kommaer (* for alle)
 Layers to print, separated by commas (* for all)	Lag der skal udskrives, adskilt af kommaer (* for alle)
@@ -830,6 +838,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Viser, hvad belysningsberegningen ved om rummene: anvendelse, krævet belysningsstyrke (lx), jævnhed, arbejdsplan, reflektanser og armaturerne med deres placering i rummets plantegning (x, z i mm), højde over gulvet, lysstrøm (lm), effekt (W) og hvor deres lysfordeling kommer fra (file, flux: kun lysstrømmen er kendt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Viser, hvor en enhed forekommer: dens symboler på sider og dens elementer i tavlelayoutet, hver med sin repræsentationstype (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Viser, hvor en tilbehørsartikel passer i en kapsling: de frie felter i et måler- eller fordelingsskab (artikeldata Fields og Rows), de frie åbninger i dets sidevægge til en ramme, der forbinder kapslinger (artikeldata Opening og Side openings), siderne af kapslingen, den er tilbehør til, enhederne, hvis artikel den passer til
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Viser, hvor hvert potentiale er på tegningen: dets potentialesymboler og afbrydelsespunkter med deres krydshenvisninger, dets sider og dets ledninger
 Load losses of the transformer in W (0: typical)	Transformerens belastningstab i W (0: typisk)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
 Loads the potential definitions of a standard (replaces those of the same name)	Indlæser potentialedefinitionerne fra en standard (erstatter dem med samme navn)
@@ -1061,6 +1070,7 @@ Nothing to remove: {} {}	Intet at fjerne: {} {}
 Number of columns	Antal kolonner
 Number of copies (default 1)	Antal kopier (standard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Antal ledere i kablet (standard: 3, trefaset 5)
+Number of devices (default 1)	Antal enheder (standard 1)
 Number of equal bars	Antal ens skinner
 Number of indexed values (0 = a single value)	Antal indekserede værdier (0 = én enkelt værdi)
 Number of objects of the group to skip (default 0)	Antal objekter i gruppen, der springes over (standard 0)
@@ -1110,6 +1120,7 @@ Only schematic, overview and graphics pages keep a grid size	Kun diagram-, overs
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
+Only the blocks of this report, e.g. terminal_diagram	Kun blokkene for denne rapport, f.eks. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Kun enhederne i denne struktur og det, der ligger under den, f.eks. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Kun enheder indsat til senere nummerering (-K1?); alle andre beholder deres betegnelser
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Kun betegnelserne for et aspekt har et ekstra felt, ikke koderne for et sideaspekt
@@ -1204,6 +1215,7 @@ Part of the key or name	Del af nøglen eller navnet
 Part of the rod (empty: the one of its material and diameter)	Del til stangen (tom: den til dens materiale og diameter)
 Part {} has no function with a symbol	Artiklen {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {}, der kan bruges
+Part {} states no cores	Artikel {} angiver ingen ledere
 Parts phased out or discontinued	Artikler, der udfases eller er udgået
 Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
@@ -1218,6 +1230,7 @@ Place of the second end on the face in mm, without other	Placering af den anden 
 Placed by hand: X offset of its first contact from the insertion point in mm	Placeret manuelt: X-forskydning af den første kontakt fra indsætningspunktet i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placeret manuelt: Y-forskydning af den første kontakt fra indsætningspunktet i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Pladsholderværdier KEY=værdi; KEY2=værdi (kan bruge {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Placerer et brudpunkt: automatiske forbindelser løber ikke hen over det, og en forbindelse tegnet gennem det fjernes til næste tilslutningspunkt eller forgrening på begge sider
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerer en bro, hvor fire ledere mødes: forbindelsen kommer ind på én side og går til de tre andre, den modsatte først, derefter venstre / øverste, derefter højre / nederste
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning efter dens ID og andelen af dens længde fra starten; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
@@ -1273,6 +1286,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Positionen {} / {} mm lig
 Potential definitions, wire defaults and wire colours	Potentialdefinitioner, standarder for forbindelser og ledningsfarver
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentialtyper, hvis forbindelser ikke får et nummer, adskilt af kommaer (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potentialenavn, f.eks. L1 eller +24V
+Potential name; left out: all	Potentialets navn; udeladt: alle
 Potential {} already exists	Potentialet {} findes allerede
 Pre-planning (CSV)	Forprojektering (CSV)
 Pre-planning (Excel)	Forprojektering (Excel)
@@ -1549,7 +1563,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lameller: den andel
 Slats: their distance in mm	Lameller: deres afstand i mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lameller: deres hældning i grader, 0 fladt til 90 lukket med ydrekanten nede (negativ: ydrekanten oppe)
 Slats: their width in mm	Lameller: deres bredde i mm
-Slot number	Slotnummer
 Smallest bend radius in mm	Mindste bøjningsradius i mm
 Smallest distance in mm	Mindste afstand i mm
 Smallest distance of holes from the sheet edge	Mindste afstand fra huller til pladekanten
@@ -1588,6 +1601,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Gemmer de kalibrerede faktorer
 Strip along the walls that is no part of the working plane, in mm (default 500)	Strimmel langs væggene, der ikke er en del af arbejdsplanet, i mm (standard 500)
 Structure identifiers, aspects, work areas and letter codes	Strukturbetegnelser, aspekter, arbejdsområder og bogstavkoder
+Structure of a tag given automatically, e.g. =A1+CAB1	Struktur for en mærkning, der gives automatisk, f.eks. =A1+CAB1
 Structure of the target page: different (default), always or never	Målsidens struktur: different (standard), always eller never
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
@@ -1608,6 +1622,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Mærkning af den første enhed; dens sidste nummer tælles videre (standard: den næste ledige mærkning med artiklens bogstaver)
+Tag of the other device	Den anden enheds mærkning
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
@@ -1958,6 +1974,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Med sider for hver gruppe: en side uden rækker, så længe ingen gruppe har nogen (standard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different kun målsidens afvigende aspekter: +CAB2/3.4 (standard false)
 With the daylight factor of every point of the grid	Med dagslysfaktoren for hvert punkt i gitteret
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Ord i nøglen eller navnet, alle; også med AND, OR og NOT imellem og tekster i anførselstegn
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Working area in x, mm	Arbejdsområde i x, mm
 Working area in y, mm	Arbejdsområde i y, mm

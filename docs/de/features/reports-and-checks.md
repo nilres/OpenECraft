@@ -55,12 +55,32 @@ einer ohne Verbindung hat kein Ziel. Eine Brücke ist kein Ziel: Ihre Nummer ste
 verteilt gezeichnete Klemme hat die Anschlüsse aller ihrer Teile. Eine Leiste, die aus dem Klemmenplan herausgelassen ist,
 fehlt auch hier.
 
+**Artikelstückliste, Stecker-, Firmen-, Symbol-, Formular-, Rahmen- und Optionenübersicht**:
+Die *Artikelstückliste (je Betriebsmittel)* (`device_parts_list`) hat eine Zeile für jeden Artikel
+bei dem Betriebsmittel, das ihn verwendet, darunter die Bestandteile einer Baugruppe: die
+Zeilen, die die Stückliste summiert. Die *Steckerübersicht* (`plug_overview`) listet die
+Stecker mit ihren Pins, den angeschlossenen und unbenutzten, Gegenstück und Artikeln.
+*Hersteller und Lieferanten* (`part_companies`) nennt die Firmen der verwendeten Artikel mit
+ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
+*Symbolübersicht* (`symbol_overview`), *Formulardokumentation* (`forms_overview`),
+*Plotrahmendokumentation* (`frame_overview`) und *Projektoptionenübersicht*
+(`options_overview`) listen, womit das Projekt gezeichnet ist und auf welchen Seiten.
+
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
 in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
 (offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede
 Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste Zweig weiter, jeder weitere ist ein
 eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
 einen davon.
+
+**Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
+Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
+*SPS-Kartenübersicht* (`plc_card_overview`) listet die Karten nach Station, Baugruppenträger und Steckplatz mit
+Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen. Das *Titelblatt* (`title_page`) listet die Daten
+des Projekts selbst: seine Eigenschaften mit einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine
+Einstellungen. Das gezeichnete Deckblatt bleibt ein eigener Seitentyp. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer
+Variante und den Werten ihrer Platzhalter; Beschreibung und Wertesatz stehen nur bei Makros, die das Projekt aufbewahrt
+(denen mit Parametern), bei den anderen bleiben beide leer.
 
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
@@ -148,6 +168,26 @@ Seiteneigenschaften jeder seiner Seiten (`set_report_page per_group= follow=`). 
 Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt dem Projekt*
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
+
+**Namen, Beschreibungen und Struktur der Seiten eines Blocks**: *Seiten bei jedem Erzeugen
+nummerieren* zählt die Seiten ab der letzten Seite vor dem Block weiter: *Versatz* ist der
+Abstand zu ihr und *Nächstes Vielfaches von* rundet auf (Seite 12 mit 5 und 10 ergibt
+20), für die erste Seite oder mit *Versatz für jede Gruppe* für jede Leiste, jeden Stecker
+oder jedes Kabel; weitere Seiten einer Gruppe bekommen die nächsten Nummern oder werden
+Unterseiten (`20.1`). Ohne sie behalten die Seiten ihre Namen. Die *Seitenbeschreibung*
+nimmt die Platzhalter `{report}`, `{group}`, `{from}` und `{to}` (die Gruppe der ersten und
+letzten Zeile der Seite), `{page}`, `{pages}` und die Spalten der Auswertung mit ihrer
+Überschrift, wie in der ersten Zeile: `{report} {from} – {to}`. *Seiten in der Struktur
+ihrer Gruppe* legt den Klemmenplan von `=A1+CAB1-X1` nach `=A1+CAB1`; ein Kennzeichen ohne
+Struktur bleibt bei der des Blocks. Der Befehl ist `set_report_block` mit `description`,
+`own_structure` und `numbering`.
+**Blöcke, die für manche Projekte gelten**: Die *Bedingung* eines Auswertungsblocks ist ein
+Format des Projekts (`project.name = "Line 1"`, jede Eigenschaft des Projekts). Ein Block,
+dessen Bedingung nicht wahr ist, hat keine Seiten; so kann ein Vorlagenprojekt zwei
+Deckblätter oder Stücklisten enthalten, und jedes Projekt erzeugt die für seinen Kunden oder
+seine Norm. Eine Bedingung, die scheitert, hält das Erzeugen mit ihrem Grund an und lässt
+die Seiten, wie sie sind. `generate_report_blocks kind=terminal_diagram` erzeugt alle Blöcke
+einer Auswertung neu.
 
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
