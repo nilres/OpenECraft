@@ -440,7 +440,7 @@ fn drilling_pattern(prj: &Project) -> Table {
     t.other_tag_columns = vec![8];
     for e in &prj.layout.enclosures {
         let page = drilling_page(prj, e);
-        for f in openecraft_core::production::drilling(e, &prj.parts) {
+        for f in openecraft_core::production::drilling(e, prj) {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for (k, kind) in f.kinds.iter().enumerate() {
                 for x in f.features.iter().filter(|x| x.kind == k) {
@@ -489,7 +489,7 @@ fn cutout_legend(prj: &Project) -> Table {
     let some = |v: f32| if v.abs() < 0.05 { String::new() } else { dim(v) };
     for e in &prj.layout.enclosures {
         let page = drilling_page(prj, e);
-        for f in openecraft_core::production::drilling(e, &prj.parts) {
+        for f in openecraft_core::production::drilling(e, prj) {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for x in &f.features {
                 let kind = &f.kinds[x.kind];

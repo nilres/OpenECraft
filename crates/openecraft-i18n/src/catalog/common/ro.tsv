@@ -715,6 +715,7 @@ Place	Loc
 Placed	Plasat
 Placement	Plasare
 Placement scheme	Schemă de plasare
+Placement schemes	Scheme de plasare
 Plate on stand-offs	Placă pe distanțiere
 Plate standoff	Distanțier de placă
 Plinth	Soclu
@@ -962,6 +963,7 @@ Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
+Switched off	Dezactivate
 Symbol	Simbol
 Symbol key	Cheie simbol
 Symbol: {}	Simbol: {}
@@ -1069,6 +1071,7 @@ Unknown command: {}	Comandă necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown enclosure system: {}	Sistem de carcase necunoscut: {}
+Unknown face {}	Față necunoscută {}
 Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
@@ -1103,6 +1106,7 @@ Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
 Used	Utilizat
+Used for	Folosit pentru
 User	Utilizator
 User name	Nume de utilizator
 Users	Utilizatori
@@ -1201,6 +1205,7 @@ yes	da
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} on page {}	{} pe pagina {}
+{} pages	Pagini: {}
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori
