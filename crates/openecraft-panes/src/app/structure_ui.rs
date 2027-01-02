@@ -7,19 +7,24 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table, wrapped_cell_height};
 use openecraft_i18n::{tr, tr_fmt};
+use super::structure_bulk_ui::{bulk_section, bulk_step, refusal, Bulk, BulkUi};
 use super::{edit_copy, plugins_ui};
 use crate::session::Session;
 use openecraft_api::Plugins;
+use openecraft_core::collab::ReadOnly;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::letter_codes::{self, LetterScheme};
+use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
+use openecraft_core::structure_edit;
 use egui::RichText;
 use serde_json::json;
 use std::collections::{BTreeSet, HashMap};
+use std::sync::Arc;
 
+/// What is typed and chosen in the pane of one project window.
 pub struct StructureUi {
-    pub open: bool,
     pub template: usize,
     pub filter: String,
     pub new_aspect: Aspect,
@@ -27,6 +32,10 @@ pub struct StructureUi {
     pub new_description: String,
     /// Identifier being renamed and the new name.
     pub renaming: Option<(Aspect, String, String)>,
+    /// The rename leaves the levels below the identifier as they are.
+    pub rename_alone: bool,
+    /// Find and replace, upper case and pasted rows.
+    pub bulk: BulkUi,
     /// Identifiers whose levels below are hidden.
     pub collapsed: BTreeSet<(Aspect, String)>,
     /// Code of a page aspect being renamed and the new name.
@@ -41,13 +50,14 @@ pub struct StructureUi {
 impl Default for StructureUi {
     fn default() -> Self {
         StructureUi {
-            open: false,
             template: 0,
             filter: String::new(),
             new_aspect: Aspect::Function,
             new_id: String::new(),
             new_description: String::new(),
             renaming: None,
+            rename_alone: false,
+            bulk: BulkUi::default(),
             collapsed: BTreeSet::new(),
             renaming_code: None,
             new_code: String::new(),
@@ -86,8 +96,10 @@ pub enum Step {
     Remove(Aspect, String),
     /// Moves an identifier before another one of its level (None: to its end).
     Move(Aspect, String, Option<String>),
-    /// Renames an identifier and the levels below it in the whole project.
-    Rename(Aspect, String, String),
+    /// Renames an identifier in the whole project, with the levels below it or (true) alone.
+    Rename(Aspect, String, String, bool),
+    /// Changes many identifiers as their preview showed.
+    Bulk(Bulk),
     /// Chooses the letter codes (none: the letters of the symbols).
     Letters(Option<LetterScheme>),
     /// Renames the devices whose letters do not fit the scheme.
@@ -129,6 +141,11 @@ pub fn open_structures(session: &mut Session, after: Structures) -> Result<(), S
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::structures(session.prj.structures.clone()), FieldValue::structures(after));
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Renames an identifier with the levels below it or `alone`.
+pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str, alone: bool) -> Result<usize, String> {
+    if alone { structure_edit::rename_alone(prj, aspect, old, new) } else { openecraft_core::ops::rename_level(prj, aspect, old, new) }
 }
 
 /// Runs the click `step` as one undo step; gives the message to show, if any. A step refused (a rename onto
@@ -174,12 +191,19 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
         Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
         Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
         Step::Move(aspect, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": aspect.key(), "id": id }), before)).map(|_| None),
-        Step::Rename(aspect, old, new) => {
+        Step::Rename(aspect, old, new, alone) => {
             edit_copy(session, "rename_structure", |prj| {
-                n = openecraft_core::ops::rename_level(prj, aspect, &old, &new)?;
+                n = rename(prj, aspect, &old, &new, alone)?;
                 Ok(())
             })?;
             Ok(Some(tr_fmt!("{} renamed: {} pages and devices", aspect.format(&old), n)))
+        }
+        Step::Bulk(bulk) => {
+            edit_copy(session, bulk_step(&bulk.edit), |prj| {
+                n = bulk.run(prj)?;
+                Ok(())
+            })?;
+            Ok(Some(tr_fmt!("{} identifiers changed, on {} pages and devices", bulk.changes.len(), n)))
         }
         Step::Letters(scheme) => edit_copy(session, "set_letter_codes", |prj| {
             prj.structures.letters = scheme.as_ref().map(letter_codes::stored);
@@ -555,8 +579,9 @@ pub struct StructureOut {
 }
 
 /// Draws the pane on a copy of the structures and makes what was typed an open edit; the click is given back.
+/// `view_only` and the working sections `sections` say what may not be changed.
 #[allow(clippy::too_many_lines)]
-pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut StructureUi, ui: &mut egui::Ui) -> StructureOut {
+pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut StructureUi, view_only: bool, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> StructureOut {
     let mut action = None;
     let rows = structure::overview(&session.prj);
     let schemes: Vec<LetterScheme> = plugins.letter_schemes().cloned().collect();
@@ -826,9 +851,12 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         ui.horizontal(|ui| {
                             let renaming = st.renaming.as_ref().is_some_and(|(a, old, _)| *a == aspect && old == id);
                             if renaming {
-                                if ui.button(tr("Rename")).on_hover_text(tr("Renames the identifier and the levels below it on all pages and in all device tags")).offered(tr("Rename")).clicked() {
+                                let why = refusal(plugins, "rename_structure", view_only);
+                                let button = ui.add_enabled(why.is_none(), egui::Button::new(tr("Rename"))).on_hover_text(tr("Renames the identifier on all pages and in all device tags")).offered(tr("Rename"));
+                                let button = if let Some(why) = &why { button.refused(why) } else { button };
+                                if button.clicked() {
                                     if let Some((a, old, new)) = st.renaming.take() {
-                                        action = Some(Action::Edit(Step::Rename(a, old, new)));
+                                        action = Some(Action::Edit(Step::Rename(a, old, new, st.rename_alone)));
                                     }
                                 }
                                 if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
@@ -837,6 +865,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                             } else {
                                 if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
                                     st.renaming = Some((aspect, id.clone(), id.clone()));
+                                    st.rename_alone = false;
                                 }
                                 let level = siblings.get(&(aspect, parent(aspect, id))).map_or(&[][..], Vec::as_slice);
                                 let at = level.iter().position(|s| s == id).unwrap_or(0);
@@ -860,6 +889,18 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     });
                     menu.end_at(row_ui, &[row.response().rect]);
                 });
+                if let Some((a, old, new)) = &st.renaming {
+                    let others: Vec<&String> = tree.iter().filter(|(_, b, id, _)| b == a && id != old).map(|(_, _, id, _)| id).collect();
+                    if others.iter().any(|id| structure::at_or_below(*a, id, old)) {
+                        let mut with = !st.rename_alone;
+                        ui.checkbox(&mut with, tr("With the levels below")).on_hover_text(tr("On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays"));
+                        st.rename_alone = !with;
+                    }
+                    let to = structure::clean_aspect(new);
+                    if others.contains(&&to) {
+                        ui.colored_label(crate::style::lock(), tr("Joins the identifier that exists")).on_hover_text(tr("Another identifier has this text: both become one"));
+                    }
+                }
                 ui.horizontal_wrapped(|ui| {
                     egui::ComboBox::from_id_salt("structure_new_aspect").selected_text(st.new_aspect.title()).show_ui(ui, |ui| {
                         for a in Aspect::ALL {
@@ -880,6 +921,9 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         st.new_description.clear();
                     }
                 });
+                if let Some(step) = bulk_section(ui, session, plugins, &mut st.bulk, view_only, sections) {
+                    action = Some(Action::Edit(step));
+                }
                 if structures.entries().next().is_some() {
                     ui.weak(tr("Identifiers in use that are not defined are reported by the check."));
                 }

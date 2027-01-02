@@ -209,6 +209,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Проводник �
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
 Bonding {}	Уравнивание потенциалов {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки по дереву страниц (structure, по умолчанию) или группой на каждый тип страницы (page_type)
 Both ends	Оба конца
 Bounce time	Время дребезга
 Brake (electromagnetic)	Тормоз (электромагнитный)
@@ -733,6 +734,7 @@ Fail-safe	Отказобезопасный
 Fan 1-phase	Вентилятор однофазный
 Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Быстрый просмотр в сети: программа показывает страницы PDF на веб-сервере, не загружая сначала весь файл
 Feeder 1	Фидер 1
 Feeder 2	Фидер 2
 Ferrule from	Наконечник, начало
@@ -1181,6 +1183,7 @@ Macro {} has version {} and version {} (page {})	Макрос {} имеет ве
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема обновления берёт только некоторые его рамки, а проект хранит один макрос с каждым именем. Обновите все его рамки
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
@@ -1376,7 +1379,6 @@ No connection between {} and {}	Нет соединения между {} и {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
 No enclosure has a hole or a cutout	Ни в одном корпусе нет отверстия или выреза
-No enclosure in the panel layout yet.	В компоновке шкафа ещё нет корпуса.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
@@ -1439,6 +1441,7 @@ Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
 Not connected	Не подключён
 Not found	Не найдено
+Not grouped	Без группировки
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
@@ -1649,6 +1652,7 @@ Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
+Part {} has no position number in the bill of materials	У изделия {} нет номера позиции в спецификации
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
 Partition {}	Перегородка {}
@@ -1660,6 +1664,8 @@ Passing NO contact, on actuation	Кратковременно замыкающи
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
 Passive components	Пассивные компоненты
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, который программа чтения запрашивает перед открытием PDF, из букв, цифр и знаков английской клавиатуры; файл шифруется AES-256 (не с pdfa)
+Per manufacturer	По производителям
+Per product group	По группам продуктов
 Performance level (PL)	Уровень эффективности защиты (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазный проводник (L)
@@ -1714,8 +1720,9 @@ Pollution degree	Степень загрязнения
 Port size	Размер присоединения
 Port {} has more than {} cables	У порта {} больше {} кабелей
 Port {} is connected more than once	Порт {} подключён более одного раза
-Pos	Поз.
 Position (mm)	Положение (мм)
+Position number {} of the bill of materials is given to several parts: {}	Номер позиции {} спецификации присвоен нескольким изделиям: {}
+Position numbers of the bill of materials	Номера позиций спецификации
 Position of the main function	Положение главной функции
 Position switch NC	Путевой выключатель, размыкающий
 Position switch NC LS (JIS)	Позиционный выключатель, размыкающий контакт LS (JIS)
@@ -1992,6 +1999,8 @@ Row without a key not taken: {}	Строка без ключа не принят
 Row {} not found	Строка {} не найдена
 Row {}: no job	Строка {}: нет задания
 Row {}: unknown status {}	Строка {}: неизвестный статус {}
+Row {}: {}	Строка {}: {}
+Rows {} and {} have the same identifier {}	У строк {} и {} один и тот же идентификатор {}
 Rule check {}	Проверка правила {}
 Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
@@ -2085,6 +2094,7 @@ Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
 Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
 Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
+Several pages would have the same full name: {}. Rename or renumber them first	У нескольких листов было бы одинаковое полное имя: {}. Сначала переименуйте или перенумеруйте их
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -2476,6 +2486,7 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
+The position numbers would go beyond {}: choose a smaller start or step	Номера позиций превысили бы {}: выберите меньшее начало или меньший шаг
 The program name is longer than {} characters	Имя программы длиннее {} символов
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Имя программы {} не является номером, как имя первой программы: задайте цифры в качестве его конца (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
@@ -2492,6 +2503,7 @@ The project has no report blocks	В проекте нет блоков отчё�
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	В проекте есть номера позиций спецификации, но у какого-то изделия его нет или у нескольких изделий он одинаков, поэтому список, называющий изделия по позиции, неоднозначен. Исправление: пронумеруйте изделия без номера на панели «Спецификация» или измените там один из номеров.
 The project name must not contain these characters: {}	Имя проекта не должно содержать эти символы: {}
 The project name must not end in a dot or a space	Имя проекта не должно заканчиваться точкой или пробелом
 The project name must not start with a dot	Имя проекта не должно начинаться с точки
@@ -2536,10 +2548,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	В шаблоне нет ни одного раздела
 The template is longer than {} characters	Шаблон длиннее {} символов
 The template of {} has no section [{}]	В шаблоне станка {} нет раздела [{}]
+The text to find must not be empty	Искомый текст не должен быть пустым
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основная надпись {} взята из стандарта {}: чтобы изменить надпись проекта, удалите её из стандарта или уберите стандарт из списка
 The turn or the corner radius is not a number	Поворот или радиус угла не является числом
+The update scheme needs a name	Схеме обновления нужно имя
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема обновления {} взята из стандарта {}: чтобы изменить собственную схему проекта, удалите её из стандарта или уберите стандарт из списка
 The view {} has no input named {}	В представлении {} нет поля ввода с именем {}
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
@@ -2691,6 +2706,7 @@ Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown page aspect: {}	Неизвестный аспект листа: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
@@ -2700,6 +2716,7 @@ Unknown tool {}	Неизвестный инструмент {}
 Unknown type {}	Неизвестный тип {}
 Unknown use of a room: {}	Неизвестное назначение помещения: {}
 Unknown variable {}	Неизвестная переменная {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Неизвестный масштаб {}: keep, page или от 10 до 1600 процентов
 Unused connection points	Неиспользуемые точки подключения
 Upper limit of the setting range	Верхняя граница диапазона уставок
 Upstream	Вышестоящий
@@ -2765,6 +2782,7 @@ Wearing part	Быстроизнашивающаяся деталь
 Weld stud	Приварная шпилька
 Weld studs	Приварные шпильки
 Wetted material	Материал, контактирующий со средой
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Что показывает ссылка на место страницы: keep (масштаб программы просмотра, по умолчанию), page (вся страница) или процент от размера чертежа, напр. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Какую долю дневного света оставляет загрязнение на стекле, больше 0 и не более 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	То, что листы планов помещений рисуют рядом со своими помещениями, например легенды и примечания
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Где продолжаются провода, заканчивающиеся на ссылке ({}): ни одна ссылка другого листа не указывает обратно
