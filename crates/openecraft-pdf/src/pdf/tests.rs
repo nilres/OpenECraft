@@ -1037,8 +1037,8 @@ fn a_document_of_several_languages_holds_an_attached_file_once() {
 fn the_pages_of_the_devices_follow_with_links_both_ways() {
     let prj = demo_project();
     let an = openecraft_analysis::builtin_analysis(&prj);
-    let options = Options { devices: Some(""), ..Default::default() };
-    let devices = device_pages::pages(&prj, &an, &(0..prj.pages.len()).collect::<Vec<_>>(), "");
+    let options = Options { devices: Some(&Default::default()), ..Default::default() };
+    let devices = device_pages::pages(&prj, &an, &(0..prj.pages.len()).collect::<Vec<_>>(), &Default::default());
     let (n, all) = (prj.pages.len(), prj.pages.len() + devices.len());
     let k1 = n + devices.iter().position(|d| d.tag == "-K1").unwrap();
     // The pages the links of page `k` of a PDF lead to.
@@ -1057,7 +1057,8 @@ fn the_pages_of_the_devices_follow_with_links_both_ways() {
     assert!(back.contains(&home) && e.auxs.iter().all(|l| back.contains(&l.page)), "and to every placement: {back:?}");
     assert!(pdf.contains("/Title (Devices)") && pdf.contains("/Title (-K1)"));
     // Only the devices that match: the others have neither a page nor a link to one.
-    let chosen = document_pages_with(&prj, &an, &(0..n).collect::<Vec<_>>(), Options { devices: Some("-k1"), ..Default::default() });
+    let k1_only = device_pages::Choice::new(&prj, "-k1", "", "", "").unwrap();
+    let chosen = document_pages_with(&prj, &an, &(0..n).collect::<Vec<_>>(), Options { devices: Some(&k1_only), ..Default::default() });
     assert_eq!(chosen.matches("/Type /Page ").count(), n + devices.iter().filter(|d| d.tag == "-K1").count());
     assert!((0..n).flat_map(|i| targets(&chosen, i)).filter(|t| *t >= n).all(|t| t == n) && targets(&chosen, home).contains(&n));
     // In two languages each part has its own.

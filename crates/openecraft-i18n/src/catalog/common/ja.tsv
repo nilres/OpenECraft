@@ -616,6 +616,7 @@ Object	オブジェクト
 Off	オフ
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
+Only cables with a question mark in their tag get a number	タグに「?」を含むケーブルだけに番号が付きます
 Only rows containing this text	このテキストを含む行のみ
 Only the boxes this update scheme takes	この更新スキームの対象となるボックスのみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
@@ -1054,6 +1055,7 @@ Unknown command: {}	不明なコマンド：{}
 Unknown connector: {}	不明なコネクター: {}
 Unknown device: {}	不明な機器: {}
 Unknown enclosure system: {}	不明なエンクロージャーシステム: {}
+Unknown face {}	不明な面 {}
 Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
@@ -1088,6 +1090,7 @@ Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途
 Used	使用済み
+Used for	用途
 User	ユーザー
 User name	ユーザー名
 Users	ユーザー
@@ -1180,6 +1183,7 @@ yes	はい
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} on page {}	ページ {1} 上の {0}
+{} pages	{} ページ
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人

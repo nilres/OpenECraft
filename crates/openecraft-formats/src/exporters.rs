@@ -49,6 +49,9 @@ const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by th
 const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
 const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at"));
 const DEVICE_FILTER: Param = optional("device_filter", Kind::Str, tr_const!("Only the devices whose tag matches, with device_pages: * and ? as placeholders, several separated by commas, e.g. *-K*, =A1* (default: all)"));
+const DEVICE_AREAS: Param = optional("device_areas", Kind::Str, tr_const!("Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)"));
+const DEVICE_PROPERTIES: Param = optional("device_properties", Kind::Str, tr_const!("Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)"));
+const PART_PROPERTIES: Param = optional("part_properties", Kind::Str, tr_const!("Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)"));
 const JUMP_CHAIN: Param = optional("jump_chain", Kind::Bool, tr_const!("Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)"));
 const SKIP_MISSING: Param = optional("skip_missing", Kind::Bool, tr_const!("Also when linked files are not collected in the project: they are left out (default: the export is refused)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
@@ -85,12 +88,14 @@ fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Ex
 
 /// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
 fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, String)]) -> Result<String, String> {
-    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: a.flag("device_pages").then(|| a.str("device_filter").unwrap_or_default().trim()), jump_chain: a.flag("jump_chain"), documents };
+    let text = |name: &str| a.str(name).unwrap_or_default().trim();
+    let devices = if a.flag("device_pages") { Some(device_pages::Choice::new(prj, text("device_filter"), text("device_areas"), text("device_properties"), text("part_properties"))?) } else { None };
+    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: devices.as_ref(), jump_chain: a.flag("jump_chain"), documents };
     let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
     if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
         return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
     }
-    if let Some(filter) = options.devices.filter(|f| !f.is_empty() && device_pages::devices(an, &pages, f).next().is_none()) {
+    if let Some(filter) = options.devices.map(|c| c.filter.as_str()).filter(|f| !f.is_empty() && device_pages::devices(an, &pages, f).next().is_none()) {
         return Err(tr_fmt!("No device on the exported pages matches {}", filter));
     }
     if languages.is_empty() {
@@ -329,14 +334,14 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, DEVICE_AREAS, DEVICE_PROPERTIES, PART_PROPERTIES, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
     .own_languages()
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
-    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, DEVICE_AREAS, DEVICE_PROPERTIES, PART_PROPERTIES, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
         let documents = page_files::documents(prj);
         let missing = collected_files::missing(prj);
         if !missing.is_empty() && !a.flag("skip_missing") {

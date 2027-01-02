@@ -1182,3 +1182,18 @@ fn a_device_without_parts_costs_and_weighs_nothing() {
     let device = Object::Device("-K1".into());
     assert_eq!(["device.price", "device.total_weight"].map(|key| computed(&prj, &device, key).unwrap()), ["0", "0"]);
 }
+
+/// F06.6: renamed cores stay twisted with each other, another number of cores has no pairs yet.
+#[test]
+fn other_cores_of_a_cable_have_none_of_the_old_pairs() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let cable = Object::Cable("-W1".into());
+    let mut pairs = |key: &str, value: &str| {
+        set(&mut prj, &cable, key, value).unwrap();
+        prj.cable("-W1").unwrap().core_pairs.clone()
+    };
+    pairs("cable.cores", "1 2 3 4");
+    assert_eq!(pairs("cable.core_pairs", "1 1 2 2"), "1 1 2 2");
+    assert_eq!(pairs("cable.cores", "WH BN GN YE"), "1 1 2 2");
+    assert_eq!(pairs("cable.cores", "WH BN"), "");
+}
