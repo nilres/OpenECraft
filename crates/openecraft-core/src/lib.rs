@@ -36,6 +36,8 @@ pub use openecraft_design::{
     macro_class,
     macros,
     manufacturing,
+    member_numbers,
+    member_order,
     netlist,
     ops,
     panel,
@@ -62,6 +64,7 @@ pub use openecraft_design::{
     structure_boxes,
     structure_edit,
     symbol_inputs,
+    terminal_join,
     tracking,
     wirenum,
 };

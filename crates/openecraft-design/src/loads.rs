@@ -240,7 +240,7 @@ fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
                     if switches(prj, o) {
                         todo.extend((0..o.pins.len()).filter(|&j| j != pr.pin).filter_map(|j| nl.pin_net.get(&(o.id, j)).copied()));
                     }
-                    if prj.symbol(&o.sym).is_some_and(|d| !o.func(&d).is_feedthrough()) && !is_protective(prj, o) {
+                    if prj.symbol(&o.sym).is_some_and(|d| !o.passes_on(&d)) && !is_protective(prj, o) {
                         tags.insert(o.tag.clone());
                     }
                 }
