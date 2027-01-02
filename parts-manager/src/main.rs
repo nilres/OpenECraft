@@ -6,6 +6,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod check;
 mod session;
 
 /// Puts the settings levels of this computer in place (`openecraft_core::settings`), as the

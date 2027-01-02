@@ -599,3 +599,30 @@ fn connections_are_grouped_by_what_they_are() {
     let unit = units.iter().find(|u| u.wires.contains(&c.wires[0])).unwrap();
     assert_eq!(unit.potential, c.potential);
 }
+
+/// Pages of two structures with the same name are two groups.
+#[test]
+fn connections_of_pages_named_alike_stand_apart() {
+    let mut prj = sample::demo_project();
+    let wired: Vec<usize> = (0..prj.pages.len()).filter(|&i| !prj.pages[i].wires.is_empty()).take(2).collect();
+    for (&i, location) in wired.iter().zip(["S1", "S2"]) {
+        prj.pages[i].name = "77".into();
+        prj.pages[i].location = location.into();
+    }
+    let an = Analysis::build(&prj);
+    let pages: BTreeSet<String> = wire_units(&prj, &an).into_iter().filter(|u| wired.contains(&u.wires[0].0)).map(|u| u.page).collect();
+    assert_eq!(pages, wired.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect());
+    assert_eq!(pages.len(), 2);
+}
+
+#[test]
+fn a_page_filter_limits_the_pages_but_not_the_one_open() {
+    let prj = sample::demo_project();
+    let def = view("pages");
+    let all = rows(&prj, &Index::build(&prj), &def).unwrap();
+    let kept = BTreeSet::from([prj.pages[1].id]);
+    let shown = |current: Option<Object>| tree(&prj, &def, &all, &ViewParams { pages: Some(&kept), current, ..Default::default() }).unwrap().count;
+    assert_eq!(shown(None), 1);
+    assert_eq!(shown(Some(Object::Page(prj.pages[0].id))), 2);
+    assert_eq!(shown(Some(Object::Page(prj.pages[1].id))), 1);
+}

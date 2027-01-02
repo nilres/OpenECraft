@@ -157,7 +157,8 @@ impl Change {
 /// connections does: on its points placed by hand, all of them, else on a new one in the middle
 /// of the wire that shows its number. A value given empty is taken off the points and the wires, so
 /// that the connection takes the one of its class, its potential or the project again. The
-/// number is that of the numbering unit of the wire. Returns whether anything changed.
+/// number and the description are those of the numbering unit of the wire: with one number per wire a
+/// net has several. Returns whether anything changed.
 pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change) -> bool {
     let (Some(net), Some(unit)) = (open.net_of_wire(line).cloned(), crate::wirenum::unit_of_wire(prj, open, line)) else { return false };
     let pages: std::collections::BTreeSet<usize> = net.wires.iter().map(|w| w.0).collect();
@@ -168,13 +169,16 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
     }
     let change = Change { number: None, ..change.clone() };
     if !change.is_empty() {
-        let mut points: Vec<(usize, u64)> = {
+        let (mut points, mut own): (Vec<(usize, u64)>, HashSet<u64>) = {
             let index = Index::new(prj, net.wires.iter().map(|w| w.0));
-            let ids: HashSet<u64> = definition_points_of(&index, &net.wires).into_iter().filter(|c| !c.hidden).map(|c| c.id).collect();
-            pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect()
+            let placed = |wires: &[(usize, u64)]| -> HashSet<u64> { definition_points_of(&index, wires).into_iter().filter(|c| !c.hidden).map(|c| c.id).collect() };
+            let ids = placed(&net.wires);
+            let points = pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect();
+            (points, placed(&unit.wires))
         };
-        let gives = [&change.color, &change.cross_section, &change.class, &change.description].into_iter().flatten().any(|v| !v.is_empty());
-        if points.is_empty() && gives {
+        let gives = [&change.color, &change.cross_section, &change.class].into_iter().flatten().any(|v| !v.is_empty());
+        let describes = change.description.as_ref().is_some_and(|v| !v.is_empty());
+        if points.is_empty() && gives || own.is_empty() && describes {
             let first = unit.wires.iter().map(|w| w.0).min().unwrap_or_default();
             let at = crate::wirenum::label_wire(&prj.pages[first], first, &unit).map(|w| (w.id, w.at_share(0.5)));
             if let Some((on, pos)) = at {
@@ -185,6 +189,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
                 adopt_core(prj, open, first, &mut cd);
                 prj.pages[first].conn_defs.push(cd);
                 points.push((first, id));
+                own.insert(id);
             }
         }
         for (value, field) in [
@@ -200,9 +205,11 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
                 }
             }
         }
+        let others = Change { description: None, ..change.clone() };
         for &(pi, id) in &points {
             if let Some(cd) = prj.pages[pi].conn_defs.iter_mut().find(|c| c.id == id) {
-                change.put(cd);
+                let given = if own.contains(&id) { &change } else { &others };
+                given.put(cd);
             }
         }
         let mut cores = Vec::new();
