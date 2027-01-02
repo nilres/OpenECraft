@@ -1062,7 +1062,9 @@ cable). `unused_cores` lista los conductores de un cable que no llevan ninguna c
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
-artículo toma una libre. `generate_lines` crea, para cada par de dispositivos cuyas conexiones no
+artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
+para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
