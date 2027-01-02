@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Новому типу
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Схемі нумерації потрібні сегменти, кожен зі своїм ключем і кроком не менше 1
 A page type key is lower case letters, digits and _: {}	Ключ типу сторінки складається з малих літер, цифр і _: {}
 A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Пароль у параметрах не може починатися або закінчуватися пробілом, мати кому в кінці або дві коми поспіль
 A pipe run keeps its corners: remove it and add it anew	Траса трубопроводу зберігає свої кути: видаліть її та додайте знову
 A report definition named {} exists already	Визначення звіту з назвою {} уже існує
 A round cutout, a hexagon and an octagon have one size: give a diameter	Круглий виріз, шестикутник і восьмикутник мають один розмір: вкажіть діаметр

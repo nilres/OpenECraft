@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Egy új oldaltípusho
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Egy számozási sémához szegmensek kellenek, mindegyik saját kulccsal és legalább 1 lépésközzel
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	A beállításokban megadott jelszó nem kezdődhet és nem végződhet szóközzel, és nem lehet vessző a végén vagy kettő egymás után
 A pipe run keeps its corners: remove it and add it anew	A csővezeték-nyomvonal megtartja sarkait: távolítsa el, és adja hozzá újra
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
 A round cutout, a hexagon and an octagon have one size: give a diameter	A kerek kivágásnak, a hatszögnek és a nyolcszögnek egy mérete van: adjon meg átmérőt

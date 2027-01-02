@@ -2,6 +2,7 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+- - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
 10 · Pump room	10 · Pumprum
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Ett PDF/A-dokument tillåter varken lösenord eller skrivskyddad utmatning
 A blind is lowered by 0 to 1 of its window	Ett solskydd är neddraget 0 till 1 av sitt fönster
 A checkpoint needs a name	En kontrollpunkt behöver ett namn
 A column of a view has only a header, a format and a width	En kolumn i en vy har bara en rubrik, ett format och en bredd
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	En kapsling kan inte vara sin egen mall
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An escape route has at least two points	En utrymningsväg har minst två punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En utrymningsväg är {} till {} mm bred; en bredare är en öppen yta eller flera vägar
+An export profile cannot keep a password: everyone who opens the project could read it	En exportprofil kan inte spara ett lösenord: alla som öppnar projektet skulle kunna läsa det
 An observer has to stand in the floor plan of {}	En observatör måste stå i planritningen för {}
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 An outline has 3 to {} corners, not {}	En kontur har 3 till {} hörn, inte {}
@@ -1351,6 +1354,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Namn på varje fil med ritningshuvudenas platshållare, / mellan mappar, t.ex. {page.function}/{page.name} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn)
 Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
@@ -1621,6 +1625,7 @@ Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längr
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
 Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
+Pages as PDF documents (ZIP)	Sidor som PDF-dokument (ZIP)
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Panel 1	Skåp 1
 Panel 2	Skåp 2
@@ -1656,6 +1661,7 @@ Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
 Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
 Passing NO contact, on release	Impulskontakt slutande, vid återgång
 Passive components	Passiva komponenter
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Lösenord som läsprogrammet frågar efter innan PDF-filen öppnas, med bokstäver, siffror och tecken från det engelska tangentbordet; filen krypteras med AES-256 (inte med pdfa)
 Performance level (PL)	Prestandanivå (PL)
 Permitted (s)	Tillåten (s)
 Phase (L)	Fasledare (L)
@@ -2333,6 +2339,7 @@ The DXF file is incomplete: its end is missing	DXF-filen är ofullständig: dess
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-filen kan läsas, skrivas ut och kopieras men inte ändras eller kommenteras; läsprogrammen följer regeln, den är inget lås (inte med pdfa)
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
 The PLC has no input or output {}	PLC:n har ingen ingång eller utgång {}
 The SolidCraft design has no bodies	SolidCraft-designen har inga kroppar
@@ -2464,6 +2471,7 @@ The pages were changed after the submission; submit the revision again	Sidorna �
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Lösenordet till en PDF har upp till 127 bokstäver, siffror och tecken från det engelska tangentbordet
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
@@ -2684,6 +2692,7 @@ Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
+Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2791,6 +2800,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Inom en skåprad, fristående
 Within a suite, wall mounted	Inom en skåprad, väggmonterad
 Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täckt tak
+Without a node: {}	Utan nod: {}
 Word document	Word-dokument
 Working line	Arbetsledning
 Workshop, fine work	Verkstad, finarbete

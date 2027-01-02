@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Новому типу
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Схеме нумерации нужны сегменты, каждый со своим ключом и шагом не меньше 1
 A page type key is lower case letters, digits and _: {}	Ключ типа листа состоит из строчных букв, цифр и _: {}
 A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Пароль в параметрах не может начинаться или заканчиваться пробелом, иметь запятую в конце или две запятые подряд
 A pipe run keeps its corners: remove it and add it anew	Трасса трубопровода сохраняет свои углы: удалите её и добавьте заново
 A report definition named {} exists already	Определение отчёта с именем {} уже существует
 A round cutout, a hexagon and an octagon have one size: give a diameter	У круглого выреза, шестиугольника и восьмиугольника один размер: укажите диаметр

@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Nový typ stránky po
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schéma číslování potřebuje segmenty, každý s vlastním klíčem a krokem 1 nebo více
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Heslo v možnostech nesmí začínat ani končit mezerou, ani mít čárku na konci nebo dvě za sebou
 A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponechává své rohy: odstraňte ji a přidejte znovu
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Kruhový výřez, šestiúhelník a osmiúhelník mají jeden rozměr: zadejte průměr
