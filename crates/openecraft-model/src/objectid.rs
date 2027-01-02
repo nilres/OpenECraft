@@ -130,7 +130,7 @@ pub fn object_of_guid(project: &str, guid: &str) -> Option<u64> {
         return None;
     }
     let hex: String = guid.trim().chars().filter(|c| *c != '-').collect();
-    if hex.len() != 32 || guid.trim().len() != 36 {
+    if hex.len() != 32 || guid.trim().len() != 36 || !hex.is_ascii() {
         return None;
     }
     let hi = u64::from_str_radix(&hex[..16], 16).ok()?;
