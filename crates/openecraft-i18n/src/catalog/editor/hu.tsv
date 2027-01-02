@@ -89,6 +89,7 @@ A folder of EPLAN symbol library exports (.esl, Master data › Symbols › Expo
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Mappa oldalanként, készülékenként és cikkenként egy kis fájllal egyetlen projektfájl helyett, verziókezeléshez, például githez
 A format that gives true for the objects listed; empty: all of them	Formátum, amely igazat ad a felsorolt objektumokra; üres: mindegyik
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
+A function drawn in {} shows its cross references to {}	A(z) {} ábrázolású funkció mutatja a kereszthivatkozásait ide: {}
 A further view of the model beside the others, at the same scale	A modell egy további nézete a többi mellett, azonos léptékben
 A grid size the page keeps as its own; (your grid size): the page uses yours	Az oldal által sajátként megtartott rácsméret; (az Ön rácsmérete): az oldal az Önét használja
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Nagy szöveg minden oldalon keresztben, pl. TERVEZET, amíg egy revízió készül; a szövegek helyőrzőket fogadnak, üres: nincs bélyegző.
@@ -155,7 +156,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
 Add a command	Parancs hozzáadása
+Add a fixing here	Rögzítés hozzáadása itt
 Add a level	Szint hozzáadása
+Add a protection	Védelem hozzáadása
 Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a standard	Szabvány hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
@@ -848,6 +851,7 @@ Delete template	Sablon törlése
 Delete the group	A csoport törlése
 Delete the layer; its items move to the default layer	A réteg törlése; elemei az alapértelmezett rétegre kerülnek
 Delete the property and all its values	Tulajdonság törlése az összes értékével együtt
+Delete the segment	Szakasz törlése
 Delete the symbol {}?	Törli a(z) {} szimbólumot?
 Delete this view	A nézet törlése
 Delete this workspace	A munkaterület törlése
@@ -901,6 +905,8 @@ Devices in the box: {}	Készülékek a keretben: {}
 Devices of a channel	Egy csatorna készülékei
 Devices of {}	{} eszközei
 Devices placed on the page get its structure; their tags are shown without it.	Az oldalon elhelyezett készülékek megkapják annak struktúráját; azonosítóik nélküle jelennek meg.
+Devices placed: {}	Elhelyezett készülékek: {}
+Devices placed: {}, no room here for {}	Elhelyezett készülékek: {}, itt nincs hely ennyinek: {}
 Devices to place	Elhelyezendő készülékek
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Azok a készülékek, amelyek főfunkciója a keretben van, az itt megadott azonosítókat kapják; az üres aspektusok az oldaltól vagy egy befoglaló kerettől öröklődnek.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Készülékek, összeköttetések és sorkapcsok: szűrés, kitöltés, keresés és csere, CSV
@@ -1217,6 +1223,7 @@ Fit page	Oldal méretre igazítása
 Fits {}	Illeszkedik ehhez: {}
 Fitted	Felszerelve
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	A téglalapba illesztve, a méretarány megtartásával (PNG, JPEG)
+Fixing {} added	{} rögzítés hozzáadva
 Float	Leválasztás
 Floor	Fenéklemez
 Floor above ground	Padló a terep felett
@@ -1372,6 +1379,7 @@ Heights above floor (IEC 60204-1)	Padló feletti magasságok (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Kattintás, mozgatás vagy görgetés közben nyomva tartva. macOS-en a Ctrl a Cmd.
 Help	Súgó
 Hide PV modules	PV modulok elrejtése
+Hide harnesses	Kábelkötegek elrejtése
 Hide pane to edge	Panel elrejtése a szélre
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
@@ -1476,6 +1484,7 @@ In emergency operation	Biztonsági üzemben
 In every section counting starts again after the section number (2.3.1).	Minden szakaszban a számozás újrakezdődik a szakasz száma után (2.3.1).
 In half of the hours	Az órák felében
 In one file with placeholders	Egy fájlban helyőrzőkkel
+In parentheses	Zárójelben
 In review	Ellenőrzés alatt
 In strip order; PE and other non-numeric terminals keep their designation	Lécsorrendben; a PE és más nem numerikus sorkapcsok megtartják a megnevezésüket
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	A böngészőben csak azok a szolgáltatások működnek, amelyek engedélyezik a weboldalakról érkező kéréseket (az Anthropic igen; Ollamához állítsa be az OLLAMA_ORIGINS változót).
@@ -1548,6 +1557,7 @@ Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
 Join identifiers that get the same text	Az azonos szöveget kapó azonosítók összevonása
+Join the segments here	Szakaszok összekapcsolása itt
 Joins	Összeköt
 Joins the identifier that exists	Összeolvad a meglévő azonosítóval
 Joins wire pieces in a line where nothing else connects (current page)	Egyesíti az egy vonalba eső vezetékdarabokat ott, ahol semmi más nem csatlakozik (aktuális oldal)
@@ -1556,6 +1566,7 @@ Jumps over the other:	Átugorja a másikat:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kötődobozok, csatlakozódobozok fixen bekötött készülékekhez és füstérzékelők
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
+Keep a wire out of it	Vezeték távoltartása tőle
 Keep connections	Kapcsolatok megtartása
 Keep its content	A tartalmát megtartja
 Keep on this page	Megtartás ezen az oldalon
@@ -1614,7 +1625,9 @@ Layout checks	Elrendezési ellenőrzések
 Layout properties	Elrendezés tulajdonságai
 Layout space	Szerelési tér
 Layout spaces	Szerelési terek
+Lead a wire through it	Vezeték átvezetése rajta
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	A nyomvonal átvezetése egy itteni ponton: húzza el a vezeték, kábel vagy cső újrafektetéséhez a hajlítási sugarával és mindentől távol
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	A tervezett kábelkötegek elhagyása a 3D nézetben: szakaszaik, védelmeik és rögzítéseik
 Leave out the ceilings of the rooms and the roofs in the 3D view	A helyiségek mennyezetének és a tetőknek az elhagyása a 3D nézetben
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	A 3D nézetben elhagyja az összes kábelcsatorna fedelét: a bennük lévő vezetékek láthatók
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
@@ -1930,6 +1943,7 @@ New scenario	Új forgatókönyv
 New schematic page	Új kapcsolásirajz-oldal
 New scheme	Új séma
 New section	Új szakasz
+New segment to	Új szakasz ide:
 New shaft	Új akna
 New stair	Új lépcső
 New standard, e.g. acme	Új szabvány, pl. acme
@@ -2039,6 +2053,7 @@ No terminal strips: place terminals in a schematic first.	Nincsenek sorkapocslé
 No user symbols yet. Create one or copy a built-in symbol.	Még nincsenek felhasználói szimbólumok. Hozzon létre egyet, vagy másoljon egy beépített szimbólumot.
 No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem éri el ezt a vezetéket
 Node	Csomópont
+Node {} and segment {} added	{} csomópont és {} szakasz hozzáadva
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 None: it stays dark	Nincs: sötét marad
@@ -2148,8 +2163,10 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Csak sima fura
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
 Only the devices of a structure	Csak egy struktúra készülékei
+Only the differing aspects of another page	Csak egy másik oldal eltérő aspektusai
 Only the largest body	Csak a legnagyobb test
 Only the selected devices ({})	Csak a kijelölt készülékek ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Csak az utolsó lista óta új vagy módosult vezetékek, minden kábelkötegből és szekrényből; mentés után exportáltként lesznek rögzítve
 Only when filled	Csak ha ki van töltve
 Only while the messages are of an earlier state and the project as it is now is analysed	Csak amíg az üzenetek egy korábbi állapotból valók, és a projekt jelenlegi állapota elemezve van
 Only within the structure	Csak a struktúrán belül
@@ -2260,6 +2277,7 @@ Own groups	Saját csoportok
 Own picture	Saját kép
 Own place	Saját hely
 Own template	Saját sablon
+P&I diagram	P&I-diagram
 PCT loops (pre-planning)	PCT-körök (előtervezés)
 PDF with comments	PDF megjegyzésekkel
 PDF {}	PDF {}
@@ -2301,6 +2319,7 @@ Pages of the panel layout and of buildings stay in their project	A szekrényelre
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
+Pair cross-reference	Párhivatkozás
 Pair objects by	Objektumok párosítása
 Paired objects: {}	Párosított objektumok: {}
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
@@ -2386,6 +2405,7 @@ Place the georeferenced point everything is measured from	A georeferált pont el
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
 Place the imported symbol	Importált szimbólum elhelyezése
 Place with the mouse	Elhelyezés egérrel
+Place {} devices in a row	{} készülék elhelyezése egy sorban
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
 Placed here: {}	Itt elhelyezve: {}
@@ -2401,8 +2421,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Egyszerre helyezi el a lista összes készülékét, mindegyiket az előző mellé. Ctrl+kattintás vagy Shift+kattintás a listában néhányat választ ki.
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
+Placing {} devices in a row	{} készülék elhelyezése sorban
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Készülékek tervezése az egyvonalas rajzon, a kapcsolási rajz generálása és a kettő szinkronban tartása
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Tervezett készülékek, amelyekből az értékeiket tartalmazó készülék lett, valamint a tárolók és szegmensek, amelyekben nincs más. A készülékek megmaradnak; a tervezett teljesítmény és feszültség is törlődik.
 Plant layout	Létesítmény-elrendezés
@@ -2457,6 +2479,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Az alkatrésze
 Power: {} W	Teljesítmény: {} W
 Pre-planning (CSV, Excel)	Előtervezés (CSV, Excel)
 Prefix	Előtag
+Prefix by the kind of the target page	Előtag a céloldal fajtája szerint
 Press a key…	Nyomjon le egy billentyűt…
 Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
@@ -2513,6 +2536,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
+Protection {} added	{} védelem hozzáadva
 Publish	Közzététel
 Punch of the size, else contour	Méretnek megfelelő lyukasztó, különben kontúr
 Punching code	Lyukasztókód
@@ -2772,8 +2796,10 @@ Routing around symbols	Szimbólumok kikerülése
 Routing path	Fektetési út
 Routing path {} – double-click or Enter to finish	Fektetési út {} – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Routing paths	Fektetési utak
+Routing rule set for the wire {}	Nyomvonalszabály beállítva a(z) {} vezetékhez
 Routing the cables and wires again… the routes shown are from before the last change	A kábelek és vezetékek újravezetése folyamatban… a látható nyomvonalak az utolsó módosítás előttiek
 Row	Sor
+Row before the column	Sor az oszlop előtt
 Row distance	Sortávolság
 Row drawing	Sorrajz
 Row labels	Sorfeliratok
@@ -2823,11 +2849,13 @@ Save locally	Mentés helyben
 Save locally to {}	Mentés helyben ide: {}
 Save locally; {} on the project server stays unchanged	Mentés helyben; a projektkiszolgálón lévő {} változatlan marad
 Save machine…	Gép mentése…
+Save new wires…	Új vezetékek mentése…
 Save or cancel the changes to edit another property.	Mentse vagy vesse el a módosításokat egy másik tulajdonság szerkesztéséhez.
 Save page as macro…	Oldal mentése makróként…
 Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
 Save programs…	Programok mentése…
+Save removal list…	Eltávolítási lista mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
@@ -2900,8 +2928,11 @@ See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment table	Szakasztáblázat
 Segment {}	{} szegmens
+Segment {} added	{} szakasz hozzáadva
+Segment {} deleted	{} szakasz törölve
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
+Segments joined to {}	Szakaszok összekapcsolva: {}
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
 Select / move (Esc)	Kijelölés / mozgatás (Esc)
@@ -3118,6 +3149,7 @@ Spline	Spline
 Split down	Felosztás lefelé
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
+Split the segment here	Szakasz felosztása itt
 Stamp	Bélyegző
 Standard cable	Szabványos kábel
 Standard form of the report	A kimutatás szabványos űrlapja
@@ -3247,6 +3279,7 @@ Take the room out of the building; it stays where it stands	A helyiség kivétel
 Take the selection into the macro box; an update of the box replaces it	A kijelölés felvétele a makródobozba; a doboz frissítése lecseréli
 Take the selection out of the macro box; its items stay on the page	A kijelölés kivétele a makródobozból; elemei az oldalon maradnak
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
+Taken out	Kiszerelve
 Taken over: {} mounting plates and planes, {} items changed	Átvett szerelőlapok és szerelősíkok: {}, módosított elemek: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
@@ -3580,6 +3613,7 @@ The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli 
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
 The wires get the free cores of the cable in order (left to right)	A vezetékek sorrendben (balról jobbra) megkapják a kábel szabad ereit
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
+The workshop has taken these wires out: they leave the removal list	A műhely kiszerelte ezeket a vezetékeket: lekerülnek az eltávolítási listáról
 The workspace file holds no workspace	A munkaterület-fájl nem tartalmaz munkaterületet
 The workspace of the command line could not be opened: {}	A parancssor munkaterülete nem nyitható meg: {}
 The year of the room is calculated sky patch by sky patch	A helyiség évét égfoltonként számítják
@@ -3811,6 +3845,7 @@ Where the roof was clicked in the 3D view	Ahol a 3D nézetben a tetőre kattinto
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Honnan származik a készülék struktúrája: a szimbólum körüli struktúrával egyező aspektusok öröklődnek, és követik, ha a szimbólum struktúrakeretbe kerül vagy kikerül onnan; a többi aspektus a készülék sajátja és megmarad.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	A vezeték kezdete és vége: az alkatrészadatokból származó csatlakozási pont, a funkciósablonból generált pont, vagy a készülék közepe, ha egyik csatlakozási pont sem egyezik
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Az oszlopok minden oldalon újrakezdődnek-e, vagy folytatódnak a projekt vagy ugyanazon struktúra oldalain
+Which representation types refer to each other	Mely ábrázolástípusok hivatkoznak egymásra
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Amíg egy eszköz pontra vár: írja be mm-ben x y-ként a bázisponttól, @dx dy vagy @hossz<szög alakban az utolsó ponttól, vagy !x y-ként a lapon; kattintásként hat
 Who created the project on the project server and when; not the drawing author below	Ki és mikor hozta létre a projektet a projektszerveren; nem a lenti rajz szerzője
 Who deleted an object is shown once the changes are saved	Az, hogy ki törölt egy objektumot, a módosítások mentése után látható
@@ -3851,6 +3886,7 @@ Wire {} – {}  {} mm	{} – {} vezeték  {} mm
 Wires and potentials	Vezetékek és potenciálok
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	A fluidtechnikai és P&ID-szimbólumok csatlakozásai közötti vezetékek tömlők / csövek: saját hálózatok, a vezetékszámozással számozva, a tömlőlistában felsorolva.
 Wires crossing without connection	Csatlakozás nélkül keresztező vezetékek
+Wires for wire machines	Vezetékek vezetékfeldolgozó gépekhez
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Innen mind a négy irányban vezetéknek kell indulnia. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Egy osztály vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján; az osztály soha nem köti össze őket.
 Wires of the connection	A kapcsolat vezetékei
@@ -3874,6 +3910,7 @@ Without bus system	Buszrendszer nélkül
 Without it, a report with no rows has no page. A block without groups always has one.	Enélkül a sorok nélküli jelentésnek nincs oldala. A csoportok nélküli blokknak mindig van.
 Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
+Without the page on the same page	Az oldal nélkül ugyanazon az oldalon
 Work area	Munkaterület
 Work area {}	{} munkaterület
 Work areas	Munkaterületek
@@ -4134,6 +4171,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} hiba, {} figyelmeztetés, {} megjegyzés a projektadatokban; mérnöki ellenőrzés: {} hiba, {} figyelmeztetés
 {} example catalog parts refreshed	{} példakatalógus-alkatrész frissítve
+{} exported wires were deleted or changed	{} exportált vezeték törölve vagy módosítva
 {} favorites added	Hozzáadott kedvencek: {}
 {} field wiring problems (see Check)	{} terepi huzalozási probléma (lásd: Ellenőrzés)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	A projekt {} fájlja megváltozott az itteni utolsó mentés óta (egyesítés?), és a projektadatok ellenőrzése {} hibát talált: ellenőrizze a projektet a megtekintésükhöz és javításukhoz
@@ -4200,6 +4238,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} áthelyezve
 {} names were taken there and were given new ones.	{} név ott már foglalt volt, ezek újat kaptak.
 {} new texts in the dictionary	{} új szöveg a szótárban
+{} new, {} changed, {} exported and unchanged	{} új, {} módosult, {} exportált és változatlan
 {} notes	Megjegyzések: {}
 {} objects	{} objektum
 {} objects copied to {}	{} objektum átmásolva ide: {}
@@ -4292,6 +4331,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} vezetékdarab egyesítve
 {} wires changed	{} vezeték módosítva
 {} wires numbered	{} vezeték számozva
+{} wires recorded as exported	{} vezeték exportáltként rögzítve
 {} wires, {} cables and {} tubes routed	{} vezeték, {} kábel és {} cső fektetve
 {} wires, {} – {} mm	{} vezeték, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} áthalad a támpontjain: {} mm

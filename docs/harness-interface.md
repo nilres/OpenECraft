@@ -129,6 +129,22 @@ shows the same terminals and stripping lengths where the harness sets them, and
 otherwise the end treatment of the panel wiring, which also knows twin ferrules, a
 termination chosen for one wire and ferrules fitted to the opening.
 
+The list and the machine formats below also take the single wires of the panel layout
+(`source`: `harness`, `panel` or `all`; `enclosure`: the cabinet they start in). In their
+rows `harness`, `cable`, `core` and the seals are empty, and the terminals and stripping
+lengths are those of the panel wiring: a twin ferrule is named at the first of its two wires
+that is in the list, the other end is only stripped.
+
+With `scope=new` the list and the machine formats hold only the wires no machine got yet, or
+got otherwise; `mark_wires_exported` records the wires of a list as given to the machine. The
+exporter `wire_removals` lists the exported wires that are not in the project as they were made
+(CSV, the same separator):
+
+`reason;wire;harness;cable;core;color;cross_section_mm2;cut_length_mm;from;to;exported;id`
+
+`reason` is `deleted`, `changed` or `not_routed`. The other fields are those of the day of the
+export (`exported`), `id` is the stable ID of the wire.
+
 ## Wire machine formats
 
 The same rows in the order of the processing list, with the column and element names
@@ -200,6 +216,7 @@ the `Specified_…` occurrences of assembly parts.
 | `store_harness_topology`, `clear_harness_topology` | store the derived topology for editing, drop it |
 | `place_harness`, `release_harness` | lay the harness out in an enclosure (`enclosure`), take it out again |
 | `set_harness_node`, `set_harness_segment` | add, change or remove nodes and segments (stores the derived topology first); no wire is laid through a segment that is `closed` |
+| `split_harness_segment`, `join_harness_segments` | split a segment at a `location` (gives the new `node` and `segment`), join the two segments at a `node` |
 | `set_harness_protection`, `set_harness_fixing` | protections and fixings |
 | `set_harness_end` | terminal, seal, cavity plug, stripping length and KBL usage of a connector or pin |
 | `set_harness_part` | accessories, co-pack parts, assemblies, components |

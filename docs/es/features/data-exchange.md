@@ -13,7 +13,7 @@ el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
 `paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
 abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
-(`bookmarks`), si se desea de solo lectura
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
 (`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
 vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
@@ -77,6 +77,12 @@ proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina
 perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
 `export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
 una página vacía significa todas las páginas. Una contraseña nunca se guarda.
+
+Los archivos que nombran los enlaces del proyecto acompañan a la exportación *Documento PDF con sus documentos enlazados (ZIP)*
+(`pdf_documents`): el PDF y junto a él una carpeta `documents` con los archivos recopilados en el proyecto
+(`collect_referenced_files`), a los que llevan los enlaces de los textos; los archivos del disco no se leen. Si hay archivos
+enlazados sin recopilar, la exportación los nombra y no crea ningún archivo; con `skip_missing` los omite y dice cuáles. Una
+contraseña protege el PDF, no los documentos que están junto a él.
 
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
