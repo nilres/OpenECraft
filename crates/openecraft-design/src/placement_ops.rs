@@ -170,6 +170,7 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let sel = with_points(prj, from, &BTreeSet::from([id]));
     if from == page {
         routing::move_selection(prj, page, &sel, d);
+        crate::adoption::after_move(prj, page, &sel);
         return Ok(0);
     }
     let mut symbols: Vec<SymbolInst> = prj.pages[from].symbols.iter().filter(|s| sel.contains(&s.id)).cloned().collect();
@@ -178,6 +179,7 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
         s.pos = s.pos + d;
     }
     prj.pages[page].symbols.extend(symbols);
+    crate::adoption::after_move(prj, page, &sel);
     Ok(routing::insert_into_wires(prj, page, &sel))
 }
 
