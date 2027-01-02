@@ -850,6 +850,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Vypíše, čím obvod v simulaci pohybuje: pohyby projektu a pohyby vytvořené pro válce tekutinového schématu, s přístroji, které jimi pohybují, a jejich polohovými spínači
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Vypíše, co výpočet osvětlení ví o místnostech: využití, požadovanou osvětlenost (lx), rovnoměrnost, pracovní rovinu, činitele odrazu a svítidla s jejich místem v půdorysu místnosti (x, z v mm), výškou nad podlahou, světelným tokem (lm), příkonem (W) a původem jejich rozložení svítivosti (file, flux: je znám pouze světelný tok, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Vypíše, kde se zařízení vyskytuje: jeho symboly na stránkách a jeho prvky v sestavě rozváděče, každý s typem zobrazení (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Vypíše, kde se používá uživatelská vlastnost: objekty s její hodnotou a formáty, položky knihovny, nastavení a revize, které ji jmenují
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Vypíše, kam se díl příslušenství hodí ve skříni: volná pole elektroměrové nebo rozváděčové skříně (data dílu Fields a Rows), volné otvory v jeho bočních stěnách pro rámeček spojující skříně (data dílu Opening a Side openings), strany skříně, jejímž je příslušenstvím, přístroje, k jejichž dílu se hodí
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Vypíše, kde na výkresu leží každý potenciál: jeho symboly potenciálu a přerušovací body s křížovými odkazy, jeho stránky a jeho vodiče
 Load losses of the transformer in W (0: typical)	Ztráty nakrátko transformátoru ve W (0: typické)
@@ -894,6 +895,7 @@ Manufacturing package (CNC programs, JSON)	Výrobní balíček (programy CNC, JS
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Popisy oddělené čárkou: device, terminal, wire, cable (prázdné: vše)
 Marks a panel item as mounted or as a problem, or as open again	Označí prvek rozváděče jako namontovaný, jako problém nebo znovu jako otevřený
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Označí vedený vodič jako zapojený, připojený na jednom konci, uzamčený nebo jako problém, nebo znovu jako otevřený; vodič se zadává svými dvěma konci
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Označí uživatelskou vlastnost jako zastaralou: její hodnoty zůstanou a zobrazují se, ale k novému použití se už nenabízí
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiál: galvanised_steel, stainless_steel, copper, copper_bonded_steel nebo aluminium
 Maximum fill of a carrier in percent	Maximální zaplnění nosné konstrukce v procentech
 Maximum operating pressure in bar	Maximální provozní tlak v bar
@@ -1393,7 +1395,7 @@ Removes a routing path or reservation	Odebere trasu vedení nebo rezervaci
 Removes a segment with everything below it	Odebere segment se vším, co je pod ním
 Removes a station; its cards stay unassigned, its bus connections are removed	Odebere stanici; její karty zůstanou nepřiřazené, její sběrnicová spojení se odeberou
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Odstraní symbol přístroje. Pokud nese data své funkce, převezme je další umístění; jediné umístění hlavní funkce se neodstraní (delete_device odstraní přístroj). Odebere také přístroj z rozvržení rozváděče
-Removes a user property with all its values and placements	Odebere uživatelskou vlastnost se všemi hodnotami a umístěními
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Odstraní uživatelskou vlastnost, kterou nic nepoužívá; používaná je odmítnuta, viz find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Odebere všechna čísla pozic kusovníku; výstup své řádky opět počítá
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Odebere rámečky maker; jejich prvky zůstanou na stránkách a makro už nesledují. Zadejte jeden rámeček, název makra nebo všechny. Rámečky generovaných, uvolněných a zamčených stránek zůstanou
 Removes the bus connection of a port	Odebere sběrnicové spojení portu
@@ -1403,6 +1405,7 @@ Removes the machine from the project	Odebere stroj z projektu
 Removes the mounting marks of panel items that no longer exist	Odebere značky montáže prvků rozváděče, které již neexistují
 Removes the project's value, so the setting resolves from the level above	Odstraní hodnotu projektu, takže nastavení vyplývá z úrovně nad ním
 Removes the rule	Odebere pravidlo
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Odstraní uživatelské vlastnosti, které nic v projektu nepoužívá. Jen je vypíše, pokud dry_run není false
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Přejmenovat i nižší úrovně (A1.1 s A1), výchozí; false: zůstanou
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
@@ -1945,6 +1948,7 @@ Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
 Unknown units: {} (mm, in or fraction)	Neznámé jednotky: {} (mm, in nebo fraction)
+Unknown usage {}: use used, unused or deprecated	Neznámé použití {}: zadejte used, unused nebo deprecated
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
 Unknown way of opening: {}	Neznámý způsob otevírání: {}
@@ -2044,6 +2048,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx i dy jsou 0: funkce by ležely na sobě
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)
+false takes the mark back (default: true)	false označení zruší (výchozí: true)
 foundation, ring or rod	foundation, ring nebo rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted nebo middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker nebo other
@@ -2089,6 +2094,7 @@ too long	příliš dlouhé
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (výchozí), ladder, trunking, conduit, drag_chain, buried nebo free
 true: delete the pages and objects of the option too; it has to be switched off	true: odstranit i stránky a objekty volby; musí být vypnutá
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: otočit oba texty podél vodiče svislého bodu (vyžaduje stranu auto, zruší ručně umístěné texty); false: opět vodorovně
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused nebo deprecated: jen tyto uživatelské vlastnosti, každá s počtem míst, která ji používají
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit nebo other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from nebo to (tento konec je připojen), locked (zatím nezapojovat), unlocked, problem nebo open
 x of the foot of the rod in the floor plan of the building, mm	x paty tyče v půdorysu budovy, mm
@@ -2114,6 +2120,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is already placed in enclosure {}: change its position with set_panel_item	{} je již umístěno ve skříni {}: změňte polohu pomocí set_panel_item
 {} is ambiguous: use #id:pin	{} je nejednoznačné: použijte #id:pin
 {} is an enclosure already	{} je již skříň
+{} is in use and cannot be removed. Number of places: {} ({})	{} se používá a nelze ji odstranit. Počet míst: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} není variantou EPLAN artiklu {} ani symbolem projektu
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} není položka knihovny, která se liší od hlavní knihovny (názvy jsou <kind>:<key>, jak je vypisuje zkušební běh)
 {} is no pair from>to of representation types	{} není dvojice z>na typů zobrazení

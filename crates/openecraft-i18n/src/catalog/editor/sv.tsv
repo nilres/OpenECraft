@@ -888,7 +888,7 @@ Delete string	Ta bort sträng
 Delete template	Ta bort mall
 Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
-Delete the property and all its values	Ta bort egenskapen och alla dess värden
+Delete the property	Ta bort egenskapen
 Delete the segment	Ta bort segmentet
 Delete the symbol {}?	Ta bort symbolen {}?
 Delete this view	Ta bort den här vyn
@@ -905,6 +905,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Tar bort de markerade enheterna från hela projektet: deras funktioner på alla sidor, deras platser i skåplayouten och i 3D-vyn, deras enhetsdata; en markerad plint tas bort ensam
 Deletes this copy of your changes for good	Tar bort den här kopian av dina ändringar för gott
 Demo and example projects	Demo- och exempelprojekt
+Deprecated	Föråldrad
 Depth / mounted at	Djup / monterad vid
 Depth below the ground	Djup under mark
 Depth from / to	Djup från / till
@@ -1172,6 +1173,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
+Every user property is in use	Alla användaregenskaper används
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
 Everything solid	Allt ogenomskinligt
@@ -1258,6 +1260,7 @@ Find and replace in the whole project	Sök och ersätt i hela projektet
 Find results	Sökresultat
 Find similar enclosures	Sök liknande kapslingar
 Find unused library items	Sök oanvända biblioteksobjekt
+Find where used	Sök användningar
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Söker Vault-objekten för projektartiklarna via objektnummer eller egenskapen Part Number och visar ändringarna av artikel-ID, revision och livscykelstatus för granskning
 Find…	Sök…
 Fine	Fin
@@ -2182,6 +2185,7 @@ Not counted, cables without a weight or a route: {}	Räknas inte, kablar utan vi
 Not counted, single wires: {} ({} m routed)	Räknas inte, enskilda ledare: {} ({} m dragna)
 Not declared	Ej angiven
 Not every setting of the settings files of this computer could be read	Alla inställningar i den här datorns inställningsfiler kunde inte läsas
+Not for new use	Inte för ny användning
 Not found: {}	Hittades inte: {}
 Not imported, as a standard of the project has them: {}	Inte importerade, eftersom en standard i projektet har dem: {}
 Not imported, as the project has newer revisions of them: {}	Inte importerade, eftersom projektet har nyare revisioner av dem: {}
@@ -2219,6 +2223,7 @@ Nothing to send: the target has every library item of the project as it is.	Inge
 Nothing to show	Inget att visa
 Nothing to show.	Inget att visa.
 Nothing to show: the other sections are hidden.	Inget att visa: de andra avsnitten är dolda.
+Nothing uses it	Inget använder den
 Nothing was taken over	Inget togs över
 Number by rule…	Numrera enligt regel…
 Number cables	Numrera kablar
@@ -2229,6 +2234,7 @@ Number devices	Numrera apparater
 Number of points	Antal punkter
 Number of recently used entries	Antal senast använda poster
 Number of rungs	Antal stegpinnar
+Number of uses	Antal användningar
 Number pins	Numrera stift
 Number prefix	Nummerprefix
 Number terminals	Numrera plintar
@@ -2569,7 +2575,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Platshållare: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Placeringsalternativ
-Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerar alla apparater i listan på en gång, var och en bredvid den föregående. Ctrl+klick eller Skift+klick i listan väljer några av dem.
@@ -2688,7 +2693,6 @@ Property definitions	Egenskapsdefinitioner
 Property definitions, function definitions, placement schemes and the values of all objects	Egenskapsdefinitioner, funktionsdefinitioner, placeringsscheman och värdena för alla objekt
 Property groups	Egenskapsgrupper
 Property placement	Egenskapsplacering
-Property removed with {} values	Egenskapen med {} värden borttagen
 Protection {} added	Skyddet {} har lagts till
 Protections	Skydd
 Protective conductor (PE)	Skyddsledare (PE)
@@ -2821,6 +2825,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Removes the section; its objects stay in the option	Tar bort avsnittet; dess objekt stannar i alternativet
+Removes the user properties nothing in the project uses, in one undo step: {}	Tar i ett ångra-steg bort de användaregenskaper som inget i projektet använder: {}
 Rename	Byt namn
 Rename device	Byt namn på apparat
 Rename devices	Döp om apparater
@@ -3413,7 +3418,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sväng ut svängramarna ur det öppna skåpet eller in igen: det som är monterat på en ram vrids med den, dess ledare fram till gångjärnet
 Switch off the check \"{}\"	Stäng av kontrollen \"{}\"
 Switch the option on	Slå på alternativet
-Switched off	Avstängda
 Switched off for this installation ({})	Avstängt för den här installationen ({})
 Switched off on this computer ({})	Avstängt på den här datorn ({})
 Switched on	Påslagna
@@ -3654,6 +3658,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Numret i slutet av beteckningen räknas vidare
 The object belongs to option {}, which is switched off.	Objektet hör till alternativet {}, som är avstängt.
 The object has changed in the meantime	Objektet har ändrats under tiden
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Objekten med ett värde av den, och formaten, biblioteksobjekten, inställningarna och revisionerna som nämner den
 The open project already has your version	Det öppna projektet har redan din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det öppna projektet har ändringar som ännu inte är sparade på projektservern. Du får frågan om de ska sparas först; endast sparade ändringar ingår i kopian.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
@@ -3743,6 +3748,7 @@ The project's own title blocks and report schemes	Projektets egna namnrutor och 
 The properties of the open project; changing them locks the project data	Egenskaperna för det öppna projektet; att ändra dem låser projektdata
 The properties of the selection in a window beside the page	Markeringens egenskaper i ett fönster bredvid sidan
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
+The property is in use; Find where used lists the places	Egenskapen används; Sök användningar listar ställena
 The quantity of every device as a table to edit in a spreadsheet and import again	Antalet för varje apparat som en tabell att redigera i ett kalkylprogram och importera igen
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
@@ -3816,6 +3822,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Enhetlig bländningsvärdering (UGR) för de armaturer observatören ser, som nya
 The update failed	Uppdateringen misslyckades
 The values are texts in the source language: the dictionary translates them and the missing words list them	Värdena är texter på källspråket: ordlistan översätter dem och listan över saknade ord visar dem
+The values stay and show; the property is no longer offered where it has none	Värdena finns kvar och visas; där egenskapen saknar värde erbjuds den inte längre
 The vertical wire	Den lodräta ledningen
 The view keeps its angle, zoom and place while you go from one to the next	Vyn behåller vinkel, zoom och plats när du går från den ena till nästa
 The web version is updated on its server.	Webbversionen uppdateras på sin server.
@@ -3974,12 +3981,14 @@ Use main terminals	Använd huvudplintar
 Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
+Used and unused	Använda och oanvända
 Used by {} pages	Används av {} sidor
 Used on {} of {} pages	Används på {} av {} sidor
 User / group	Användare / grupp
 User defined property	Användardefinierad egenskap
 User names, separated by commas	Användarnamn, åtskilda med kommatecken
 User setting: the page of the target in projects created with New project	Användarinställning: målets sida i projekt som skapas med Nytt projekt
+Uses of the properties	Egenskapernas användning
 Value sets	Värdeuppsättningar
 Values (KEY=value; …)	Värden (KEY=värde; …)
 Values separated by commas	Värden åtskilda med kommatecken
@@ -4066,6 +4075,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Där taket klickades i 3D-vyn
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Varifrån apparatens struktur kommer: aspekter som är lika med strukturen runt symbolen ärvs och följer med när den flyttas in i eller ut ur en strukturruta; andra aspekter är apparatens egna och står kvar.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Var ledningen börjar och slutar: en anslutningspunkt från artikeldata, en som genererats från funktionsmallen eller apparatens mitt om ingen anslutningspunkt matchar
+Where {} is used	Var {} används
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolumnerna börjar om på varje sida eller fortsätter över projektets sidor eller sidorna i samma struktur
 Which representation types refer to each other	Vilka representationstyper som hänvisar till varandra
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Medan ett verktyg väntar på en punkt: skriv den i mm som x y från baspunkten, @dx dy eller @längd<vinkel från senaste punkten, eller !x y på sidan; fungerar som ett klick
@@ -4311,6 +4321,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopia {})
 {} (copy)	{} (kopia)
 {} (default)	{} (standard)
+{} (deprecated)	{} (föråldrad)
 {} (first column)	{} (första kolumnen)
 {} (fixed page from another project)	{} (fast sida från ett annat projekt)
 {} (in development)	{} (under utveckling)
@@ -4425,6 +4436,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, högst {} h
 {} has no function with a symbol; assign it to a device in its properties	{} har ingen funktion med symbol; tilldela den till en apparat i apparatens egenskaper
 {} has no page to copy the objects onto.	{} har ingen sida att kopiera objekten till.
+{} has no place on a page	{} har ingen plats på en sida
 {} has tripped at {} A	{} har löst ut vid {} A
 {} has unsaved changes. Discard them?	{} har osparade ändringar. Släng dem?
 {} identifiers changed, on {} pages and devices	{} beteckningar ändrade, på {} sidor och apparater

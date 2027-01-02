@@ -880,6 +880,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Devrenin simülasyonda hareket ettirdiklerini listeler: projenin hareketleri ve akışkan şemasındaki silindirler için oluşturulanlar, onları hareket ettiren cihazlar ve konum şalterleriyle birlikte
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Aydınlatma hesaplamasının odalar hakkında bildiklerini listeler: kullanım, gerekli aydınlık şiddeti (lx), düzgünlük, çalışma düzlemi, yansıtma oranları ve armatürler; odanın kat planındaki yerleri (x, z mm cinsinden), tabandan yükseklikleri, ışık akısı (lm), güç (W) ve ışık dağılımlarının kaynağı (file, flux: yalnızca ışık akısı biliniyor, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Bir cihazın nerede göründüğünü listeler: sayfalardaki sembolleri ve pano yerleşimindeki öğeleri, her biri gösterim türüyle (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Bir kullanıcı özelliğinin nerede kullanıldığını listeler: değeri olan nesneler ve onu adlandıran biçimler, kitaplık öğeleri, ayarlar ve revizyonlar
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Bir aksesuar parçasının panoda nereye uyduğunu listeler: sayaç veya dağıtım panosunun boş alanları (parça verisi Fields ve Rows), panoları birleştiren bir çerçeve için yan duvarlarındaki boş açıklıklar (parça verisi Opening ve Side openings), aksesuarı olduğu panonun yüzleri, parçasına uyduğu cihazlar
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Her potansiyelin çizimde nerede olduğunu listeler: çapraz referanslarıyla potansiyel sembolleri ve kesinti noktaları, sayfaları ve telleri
 Load losses of the transformer in W (0: typical)	Transformatörün W cinsinden yük kayıpları (0: tipik)
@@ -925,6 +926,7 @@ Manufacturing package (CNC programs, JSON)	Üretim paketi (CNC programları, JSO
 Markers, comma separated: device, terminal, wire, cable (empty: all)	İşaretleyiciler, virgülle ayrılmış: device, terminal, wire, cable (boş: tümü)
 Marks a panel item as mounted or as a problem, or as open again	Bir pano öğesini monte edildi veya sorunlu ya da yeniden açık olarak işaretler
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Yönlendirilmiş bir teli kablolandı, bir ucundan bağlı, kilitli, sorunlu veya yeniden açık olarak işaretler; tel iki ucuyla belirtilir
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Bir kullanıcı özelliğini kullanımdan kalkmış olarak işaretler: değerleri kalır ve gösterilir, ancak yeni kullanım için artık sunulmaz
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Malzeme: galvanised_steel, stainless_steel, copper, copper_bonded_steel veya aluminium
 Maximum fill of a carrier in percent	Yüzde cinsinden bir taşıyıcının maksimum doluluğu
 Maximum operating pressure in bar	bar cinsinden maksimum çalışma basıncı
@@ -1454,7 +1456,7 @@ Removes a routing path or reservation	Bir yönlendirme yolunu veya ayrılmış a
 Removes a segment with everything below it	Bir segmenti altındaki her şeyle birlikte kaldırır
 Removes a station; its cards stay unassigned, its bus connections are removed	Bir istasyonu kaldırır; kartları atanmamış kalır, bus bağlantıları kaldırılır
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Bir cihazın sembolünü kaldırır. Sembol fonksiyonunun verilerini taşıyorsa, verileri bir ek yerleştirme devralır; bir ana fonksiyonun tek yerleştirmesi kaldırılmaz (delete_device cihazı siler). Bir cihazı pano yerleşiminden de kaldırır
-Removes a user property with all its values and placements	Bir kullanıcı özelliğini tüm değerleri ve yerleştirmeleriyle birlikte kaldırır
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Hiçbir şeyin kullanmadığı bir kullanıcı özelliğini kaldırır; kullanımda olan reddedilir, bkz. find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Malzeme listesinin tüm pozisyon numaralarını kaldırır; rapor satırlarını yeniden sayar
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Makro kutularını kaldırır; öğeleri sayfalarda kalır ve artık makroyu izlemez. Bir kutu, bir makronun adını ya da tümünü verin. Oluşturulmuş, yayımlanmış ve kilitli sayfaların kutuları kalır
 Removes the bus connection of a port	Bir portun bus bağlantısını kaldırır
@@ -1465,6 +1467,7 @@ Removes the machine from the project	Makineyi projeden kaldırır
 Removes the mounting marks of panel items that no longer exist	Artık var olmayan pano öğelerinin montaj işaretlerini kaldırır
 Removes the project's value, so the setting resolves from the level above	Projenin değerini kaldırır; ayar bir üst düzeyden gelir
 Removes the rule	Kuralı kaldırır
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Projede hiçbir şeyin kullanmadığı kullanıcı özelliklerini kaldırır. dry_run false olmadıkça yalnızca listeler
 Removes the view; without the last one the page places its views automatically again	Görünümü kaldırır; sonuncusu da kalkınca sayfa görünümlerini yeniden otomatik yerleştirir
 Removes the wiring marks of wires that no longer exist	Artık var olmayan tellerin kablolama işaretlerini kaldırır
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Altındaki seviyeleri de yeniden adlandır (A1 ile A1.1), varsayılan; false: olduğu gibi kalırlar
@@ -2027,6 +2030,7 @@ Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Bilinmeyen metin alanı: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable veya cable_definition)
 Unknown units: {} (mm, in or fraction)	Bilinmeyen birimler: {} (mm, in veya fraction)
+Unknown usage {}: use used, unused or deprecated	Bilinmeyen kullanım {}: used, unused veya deprecated kullanın
 Unknown value for per: {} (connection or wire)	per için bilinmeyen değer: {} (connection veya wire)
 Unknown vertical anchor: {}	Bilinmeyen dikey bağlama noktası: {}
 Unknown way of opening: {}	Bilinmeyen açılış şekli: {}
@@ -2131,6 +2135,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx ve dy ikisi de 0: fonksiyonlar üst üste gelirdi
 error, warning, info, off, or default to take the change back	error, warning, info, off veya değişikliği geri almak için default
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
+false takes the mark back (default: true)	false işareti geri alır (varsayılan: true)
 foundation, ring or rod	foundation, ring veya rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted veya middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker veya other
@@ -2178,6 +2183,7 @@ too long	çok uzun
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (varsayılan), ladder, trunking, conduit, drag_chain, buried veya free
 true: delete the pages and objects of the option too; it has to be switched off	true: seçeneğin sayfalarını ve nesnelerini de sil; seçenek kapalı olmalıdır
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: dikey bir noktanın iki metnini iletken boyunca döndür (auto tarafını gerektirir, elle yerleştirilen metinleri atar); false: yeniden yatay
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused veya deprecated: yalnızca bu kullanıcı özellikleri, her biri onu kullanan yerlerin sayısıyla
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit veya other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from veya to (bu uç bağlı), locked (şimdilik kablolanmayacak), unlocked, problem veya open
 x of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağının binanın planındaki x'i, mm
@@ -2203,6 +2209,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is already placed in enclosure {}: change its position with set_panel_item	{} zaten {} panosuna yerleştirilmiş: konumunu set_panel_item ile değiştirin
 {} is ambiguous: use #id:pin	{} belirsiz: #id:pin kullanın
 {} is an enclosure already	{} zaten bir pano
+{} is in use and cannot be removed. Number of places: {} ({})	{} kullanımda ve kaldırılamaz. Yer sayısı: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} ne {} parçasının bir EPLAN varyantı ne de projenin bir sembolü
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} ana kütüphaneden farklı bir kütüphane öğesi değil (adlar, deneme çalıştırmasının listelediği gibi <kind>:<key> biçimindedir)
 {} is no pair from>to of representation types	{}, gösterim türlerinin kaynak>hedef çifti değil

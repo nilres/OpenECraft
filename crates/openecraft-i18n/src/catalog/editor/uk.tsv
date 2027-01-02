@@ -886,7 +886,7 @@ Delete string	Видалити ланцюжок
 Delete template	Видалити шаблон
 Delete the group	Видалити групу
 Delete the layer; its items move to the default layer	Видалити шар; його об’єкти переміщуються на стандартний шар
-Delete the property and all its values	Видалити властивість з усіма значеннями
+Delete the property	Видалити властивість
 Delete the segment	Видалити сегмент
 Delete the symbol {}?	Видалити символ {}?
 Delete this view	Видалити цей вигляд
@@ -903,6 +903,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Видаляє вибрані пристрої з усього проєкту: їхні функції на всіх сторінках, їхні місця в компонуванні шафи та в 3D-вигляді, їхні дані пристрою; вибрана клема видаляється окремо
 Deletes this copy of your changes for good	Остаточно видаляє цю копію ваших змін
 Demo and example projects	Демонстраційний проєкт і приклади проєктів
+Deprecated	Застаріла
 Depth / mounted at	Глибина / монтаж на
 Depth below the ground	Глибина під землею
 Depth from / to	Глибина від / до
@@ -1170,6 +1171,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Кожен запуск починається без проєкту: останні проєкти, демонстраційний проєкт і приклади та навчальний посібник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
+Every user property is in use	Усі властивості користувача використовуються
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
 Everything	Усе
 Everything solid	Усе непрозоре
@@ -1256,6 +1258,7 @@ Find and replace in the whole project	Знайти й замінити в усь
 Find results	Результати пошуку
 Find similar enclosures	Знайти схожі корпуси
 Find unused library items	Знайти невикористані елементи бібліотеки
+Find where used	Знайти використання
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Знаходить елементи Vault для виробів проєкту за номером елемента або властивістю Part Number і показує зміни ідентифікатора позиції, ревізії та стану життєвого циклу для перегляду
 Find…	Знайти…
 Fine	Точне
@@ -2180,6 +2183,7 @@ Not counted, cables without a weight or a route: {}	Не враховано, к�
 Not counted, single wires: {} ({} m routed)	Не враховано, одиночні проводи: {} ({} м прокладено)
 Not declared	Не вказано
 Not every setting of the settings files of this computer could be read	Не всі налаштування з файлів налаштувань цього комп’ютера вдалося прочитати
+Not for new use	Не для нового використання
 Not found: {}	Не знайдено: {}
 Not imported, as a standard of the project has them: {}	Не імпортовано, бо вони є у стандарті проєкту: {}
 Not imported, as the project has newer revisions of them: {}	Не імпортовано, бо проєкт має їх новіші ревізії: {}
@@ -2217,6 +2221,7 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нічого показати
 Nothing to show.	Немає даних для показу.
 Nothing to show: the other sections are hidden.	Нічого показати: решту розділів приховано.
+Nothing uses it	Ніде не використовується
 Nothing was taken over	Нічого не перейнято
 Number by rule…	Нумерувати за правилом…
 Number cables	Пронумерувати кабелі
@@ -2227,6 +2232,7 @@ Number devices	Нумерувати пристрої
 Number of points	Кількість точок
 Number of recently used entries	Кількість нещодавно використаних записів
 Number of rungs	Кількість щаблів
+Number of uses	Кількість використань
 Number pins	Нумерувати контакти
 Number prefix	Префікс номера
 Number terminals	Нумерувати клеми
@@ -2567,7 +2573,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заповнювачі: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Параметри розміщення
-Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Розміщує одразу всі пристрої списку, кожен поруч із попереднім. Ctrl+клацання або Shift+клацання у списку вибирає деякі з них.
@@ -2686,7 +2691,6 @@ Property definitions	Визначення властивостей
 Property definitions, function definitions, placement schemes and the values of all objects	Визначення властивостей, визначення функцій, схеми розміщення та значення всіх об’єктів
 Property groups	Групи властивостей
 Property placement	Розміщення властивостей
-Property removed with {} values	Властивість вилучено разом зі значеннями: {}
 Protection {} added	Захист {} додано
 Protections	Захист
 Protective conductor (PE)	Захисний провідник (PE)
@@ -2819,6 +2823,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
 Removes the section; its objects stay in the option	Вилучає розділ; його об’єкти залишаються в опції
+Removes the user properties nothing in the project uses, in one undo step: {}	Видаляє одним кроком скасування властивості користувача, які ніщо в проєкті не використовує: {}
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -3409,7 +3414,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернути поворотні рами з відкритої шафи або назад: усе, що змонтовано на рамі, повертається з нею, її проводи — до петлі
 Switch off the check \"{}\"	Вимкнути перевірку «{}»
 Switch the option on	Увімкнути опцію
-Switched off	Вимкнені
 Switched off for this installation ({})	Вимкнено для цієї інсталяції ({})
 Switched off on this computer ({})	Вимкнено на цьому комп'ютері ({})
 Switched on	Увімкнені
@@ -3649,6 +3653,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Номер у кінці позначення лічиться далі
 The object belongs to option {}, which is switched off.	Об'єкт належить до опції {}, яку вимкнено.
 The object has changed in the meantime	Об'єкт тим часом змінився
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Об'єкти з її значенням, а також формати, елементи бібліотеки, налаштування та ревізії, де її названо
 The open project already has your version	Відкритий проєкт уже містить вашу версію
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	У відкритому проєкті є зміни, ще не збережені на сервері проєктів. Вас запитають, чи зберегти їх спочатку; до копії входять лише збережені зміни.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Відкритий проєкт — локальна копія відновлення цього проєкту. Його змін немає на сервері проєктів, і до копії вони не входять.
@@ -3738,6 +3743,7 @@ The project's own title blocks and report schemes	Власні основні н
 The properties of the open project; changing them locks the project data	Властивості відкритого проєкту; їх зміна блокує дані проєкту
 The properties of the selection in a window beside the page	Властивості виділеного у вікні поруч зі сторінкою
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тим часом властивості було змінено на сервері проєктів. Перезавантаження покаже їх; введене вами буде замінено.
+The property is in use; Find where used lists the places	Властивість використовується; «Знайти використання» показує місця
 The quantity of every device as a table to edit in a spreadsheet and import again	Кількість для кожного пристрою як таблиця для зміни в електронній таблиці та повторного імпорту
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка або монтажна основа; її приладдя — гаки, затискачі та баласт
 The recalculation keeps frozen routes as long as they are still possible	Під час перерахунку зафіксовані траси зберігаються, доки це можливо
@@ -3811,6 +3817,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Уніфікована оцінка засліплення (UGR) від світильників, які бачить спостерігач, у новому стані
 The update failed	Не вдалося виконати оновлення
 The values are texts in the source language: the dictionary translates them and the missing words list them	Значення — тексти мовою оригіналу: словник перекладає їх, а список відсутніх слів показує їх
+The values stay and show; the property is no longer offered where it has none	Значення залишаються й показуються; там, де значення немає, властивість більше не пропонується
 The vertical wire	Вертикальний провід
 The view keeps its angle, zoom and place while you go from one to the next	Вигляд зберігає кут, масштаб і місце під час переходу від одного до наступного
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
@@ -3969,12 +3976,14 @@ Use main terminals	Використовувати головні клеми
 Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
+Used and unused	Використовувані й невикористовувані
 Used by {} pages	Використовується на {} сторінках
 Used on {} of {} pages	Використовується на {} з {} сторінок
 User / group	Користувач / група
 User defined property	Користувацька властивість
 User names, separated by commas	Імена користувачів через кому
 User setting: the page of the target in projects created with New project	Налаштування користувача: сторінка цілі в проєктах, створених командою Новий проєкт
+Uses of the properties	Використання властивостей
 Value sets	Набори значень
 Values (KEY=value; …)	Значення (KEY=значення; …)
 Values separated by commas	Значення через кому
@@ -4061,6 +4070,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Де у 3D-вигляді клацнули по даху
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Звідки береться структура пристрою: аспекти, що збігаються зі структурою навколо символу, успадковуються і змінюються, коли він переміщується в рамку структури або з неї; інші аспекти належать пристрою і зберігаються.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Де провід починається й закінчується: точка підключення з даних виробу, згенерована із шаблону функцій або центр пристрою, якщо жодна точка підключення не підходить
+Where {} is used	Де використовується {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Чи починаються стовпці заново на кожній сторінці, чи продовжуються сторінками проєкту або тієї самої структури
 Which representation types refer to each other	Які типи подання посилаються один на одного
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Поки інструмент чекає на точку: введіть її в мм як x y від базової точки, @dx dy або @довжина<кут від останньої точки чи !x y на сторінці; діє як клацання
@@ -4306,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (копія {})
 {} (copy)	{} (копія)
 {} (default)	{} (за замовчуванням)
+{} (deprecated)	{} (застаріла)
 {} (first column)	{} (перший стовпець)
 {} (fixed page from another project)	{} (фіксована сторінка з іншого проєкту)
 {} (in development)	{} (у розробці)
@@ -4420,6 +4431,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, не більше {} h
 {} has no function with a symbol; assign it to a device in its properties	{} не має функції із символом; призначте його пристрою в його властивостях
 {} has no page to copy the objects onto.	У {} немає сторінки, на яку можна скопіювати об’єкти.
+{} has no place on a page	{} не розміщено на жодній сторінці
 {} has tripped at {} A	{}: спрацювання за {} A
 {} has unsaved changes. Discard them?	У {} є незбережені зміни. Скасувати їх?
 {} identifiers changed, on {} pages and devices	Змінено позначень: {}, на сторінках і пристроях: {}

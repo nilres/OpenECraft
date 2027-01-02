@@ -850,6 +850,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listar vad kretsen flyttar i simuleringen: projektets rörelser och de som skapats för fluidschemats cylindrar, med apparaterna som flyttar dem och deras lägesbrytare
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listar vad belysningsberäkningen vet om rummen: användning, krävd belysningsstyrka (lx), jämnhet, arbetsplan, reflektanser och armaturerna med sin plats i rummets planritning (x, z i mm), höjd över golvet, ljusflöde (lm), effekt (W) och varifrån deras ljusfördelning kommer (file, flux: bara ljusflödet är känt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Visar var en enhet förekommer: dess symboler på sidor och dess objekt i skåpslayouten, vart och ett med sin representationstyp (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Listar var en användaregenskap används: objekten med ett värde av den, och formaten, biblioteksobjekten, inställningarna och revisionerna som nämner den
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listar var en tillbehörsartikel passar i en kapsling: de lediga fälten i ett mätar- eller fördelningsskåp (artikeldata Fields och Rows), de fria öppningarna i dess sidoväggar för en ram som förbinder kapslingar (artikeldata Opening och Side openings), sidorna på kapslingen den är tillbehör till, enheterna vars artikel den passar
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Listar var varje potential finns på ritningen: dess potentialsymboler och avbrottspunkter med korsreferenser, dess sidor och ledningar
 Load losses of the transformer in W (0: typical)	Transformatorns belastningsförluster i W (0: typiskt värde)
@@ -894,6 +895,7 @@ Manufacturing package (CNC programs, JSON)	Tillverkningspaket (CNC-program, JSON
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Märkningar, kommaavgränsade: device, terminal, wire, cable (tomt: alla)
 Marks a panel item as mounted or as a problem, or as open again	Markerar ett layoutobjekt som monterat eller som ett problem, eller som öppet igen
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Markerar en dragen ledning som inkopplad, ansluten i ena änden, låst eller som ett problem, eller som öppen igen; ledningen anges med sina två ändar
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Märker en användaregenskap som föråldrad: dess värden finns kvar och visas, men den erbjuds inte längre för ny användning
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel eller aluminium
 Maximum fill of a carrier in percent	Högsta fyllnadsgrad för en kabelbärare i procent
 Maximum operating pressure in bar	Maximalt drifttryck i bar
@@ -1393,7 +1395,7 @@ Removes a routing path or reservation	Tar bort en dragningsväg eller reservatio
 Removes a segment with everything below it	Tar bort ett segment med allt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Tar bort en station; dess kort förblir otilldelade, dess bussanslutningar tas bort
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten). Tar även bort en apparat från skåplayouten
-Removes a user property with all its values and placements	Tar bort en användaregenskap med alla dess värden och placeringar
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Tar bort en användaregenskap som inget använder; en som används nekas, se find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Tar bort alla positionsnummer i stycklistan; rapporten räknar sina rader igen
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Tar bort makrorutor; deras objekt stannar på sidorna och följer inte längre makrot. Ange en ruta, namnet på ett makro eller alla. Rutor på genererade, frisläppta och låsta sidor stannar
 Removes the bus connection of a port	Tar bort bussanslutningen för en port
@@ -1403,6 +1405,7 @@ Removes the machine from the project	Tar bort maskinen från projektet
 Removes the mounting marks of panel items that no longer exist	Tar bort monteringsmarkeringarna för layoutobjekt som inte längre finns
 Removes the project's value, so the setting resolves from the level above	Tar bort projektets värde, så att inställningen kommer från nivån ovanför
 Removes the rule	Tar bort regeln
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Tar bort de användaregenskaper som inget i projektet använder. Listar dem bara om dry_run inte är false
 Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarkeringarna för ledningar som inte längre finns
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Byt även namn på nivåerna under den (A1.1 med A1), standard; false: de blir kvar
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
@@ -1945,6 +1948,7 @@ Unknown table: {}	Okänd tabell: {}
 Unknown termination: {}	Okänd avslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Okänt textfält: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
 Unknown units: {} (mm, in or fraction)	Okända enheter: {} (mm, in eller fraction)
+Unknown usage {}: use used, unused or deprecated	Okänd användning {}: ange used, unused eller deprecated
 Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (connection eller wire)
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}
@@ -2044,6 +2048,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx och dy är båda 0: funktionerna skulle ligga på varandra
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default för att ta tillbaka ändringen
 false takes the acceptance back (default true)	false tar tillbaka godkännandet (standard true)
+false takes the mark back (default: true)	false tar bort markeringen (standard: true)
 foundation, ring or rod	foundation, ring eller rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted eller middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker eller other
@@ -2089,6 +2094,7 @@ too long	för lång
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
 true: delete the pages and objects of the option too; it has to be switched off	true: ta även bort alternativets sidor och objekt; det måste vara avstängt
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: vrid båda texterna längs ledaren för en lodrät punkt (kräver sidan auto, tar bort handplacerade texter); false: vågrätt igen
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused eller deprecated: bara dessa användaregenskaper, var och en med antalet ställen som använder den
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit eller other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from eller to (den här änden är ansluten), locked (ska inte kopplas in tills vidare), unlocked, problem eller open
 x of the foot of the rod in the floor plan of the building, mm	x för stavens fot i byggnadens planritning, mm
@@ -2114,6 +2120,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is already placed in enclosure {}: change its position with set_panel_item	{} är redan placerad i kapslingen {}: ändra läget med set_panel_item
 {} is ambiguous: use #id:pin	{} är tvetydig: använd #id:pin
 {} is an enclosure already	{} är redan en kapsling
+{} is in use and cannot be removed. Number of places: {} ({})	{} används och kan inte tas bort. Antal ställen: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} är varken en EPLAN-variant av artikeln {} eller en symbol i projektet
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} är inget biblioteksobjekt som skiljer sig från huvudbiblioteket (namnen är <kind>:<key>, som provkörningen listar dem)
 {} is no pair from>to of representation types	{} är inget par från>till av representationstyper

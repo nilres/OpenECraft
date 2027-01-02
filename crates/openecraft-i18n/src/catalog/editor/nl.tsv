@@ -888,7 +888,7 @@ Delete string	String verwijderen
 Delete template	Sjabloon verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
-Delete the property and all its values	Eigenschap met alle waarden verwijderen
+Delete the property	Eigenschap verwijderen
 Delete the segment	Segment verwijderen
 Delete the symbol {}?	Het symbool {} verwijderen?
 Delete this view	Deze weergave verwijderen
@@ -905,6 +905,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
 Demo and example projects	Demo- en voorbeeldprojecten
+Deprecated	Verouderd
 Depth / mounted at	Diepte / gemonteerd op
 Depth below the ground	Diepte onder maaiveld
 Depth from / to	Diepte van / tot
@@ -1172,6 +1173,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
+Every user property is in use	Elke gebruikerseigenschap is in gebruik
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
 Everything solid	Alles ondoorzichtig
@@ -1258,6 +1260,7 @@ Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
 Find similar enclosures	Vergelijkbare behuizingen zoeken
 Find unused library items	Ongebruikte bibliotheekitems zoeken
+Find where used	Zoeken waar gebruikt
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Zoekt de Vault-items van de projectartikelen op itemnummer of de eigenschap Part Number en toont de wijzigingen van item-ID, revisie en levenscyclusstatus ter beoordeling
 Find…	Zoeken…
 Fine	Fijn
@@ -2182,6 +2185,7 @@ Not counted, cables without a weight or a route: {}	Niet meegeteld, kabels zonde
 Not counted, single wires: {} ({} m routed)	Niet meegeteld, losse draden: {} ({} m gelegd)
 Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
+Not for new use	Niet voor nieuw gebruik
 Not found: {}	Niet gevonden: {}
 Not imported, as a standard of the project has them: {}	Niet geïmporteerd, omdat een norm van het project ze heeft: {}
 Not imported, as the project has newer revisions of them: {}	Niet geïmporteerd, omdat het project er nieuwere revisies van heeft: {}
@@ -2219,6 +2223,7 @@ Nothing to send: the target has every library item of the project as it is.	Niet
 Nothing to show	Niets weer te geven
 Nothing to show.	Niets om weer te geven.
 Nothing to show: the other sections are hidden.	Niets om te tonen: de andere secties zijn verborgen.
+Nothing uses it	Niets gebruikt ze
 Nothing was taken over	Er is niets overgenomen
 Number by rule…	Nummeren volgens regel…
 Number cables	Kabels nummeren
@@ -2229,6 +2234,7 @@ Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number of recently used entries	Aantal recent gebruikte items
 Number of rungs	Aantal rungen
+Number of uses	Aantal keer gebruikt
 Number pins	Pennen nummeren
 Number prefix	Nummervoorvoegsel
 Number terminals	Klemmen nummeren
@@ -2569,7 +2575,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Plaatsingsopties
-Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plaatst alle apparaten in de lijst in één keer, elk naast het vorige. Ctrl+klik of Shift+klik in de lijst kiest er enkele.
@@ -2688,7 +2693,6 @@ Property definitions	Eigenschapsdefinities
 Property definitions, function definitions, placement schemes and the values of all objects	Eigenschapsdefinities, functiedefinities, plaatsingsschema's en de waarden van alle objecten
 Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
-Property removed with {} values	Eigenschap met {} waarden verwijderd
 Protection {} added	Bescherming {} toegevoegd
 Protections	Beschermingen
 Protective conductor (PE)	Beschermingsgeleider (PE)
@@ -2821,6 +2825,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Removes the section; its objects stay in the option	Verwijdert de sectie; de objecten ervan blijven in de optie
+Removes the user properties nothing in the project uses, in one undo step: {}	Verwijdert in één stap voor ongedaan maken de gebruikerseigenschappen die niets in het project gebruikt: {}
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -3413,7 +3418,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
 Switch the option on	Optie inschakelen
-Switched off	Uitgeschakeld
 Switched off for this installation ({})	Uitgeschakeld voor deze installatie ({})
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switched on	Ingeschakeld
@@ -3654,6 +3658,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Het nummer aan het einde van de aanduiding wordt doorgeteld
 The object belongs to option {}, which is switched off.	Het object hoort bij optie {}, die is uitgeschakeld.
 The object has changed in the meantime	Het object is intussen gewijzigd
+The objects with a value of it, and the formats, library items, settings and revisions that name it	De objecten met een waarde ervan, en de formaten, bibliotheekitems, instellingen en revisies die haar noemen
 The open project already has your version	Het geopende project heeft je versie al
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Het geopende project heeft wijzigingen die nog niet op de projectserver zijn opgeslagen. Je krijgt de vraag of ze eerst moeten worden opgeslagen; alleen opgeslagen wijzigingen horen bij de kopie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Het geopende project is een lokale herstelkopie van dit project. De wijzigingen ervan staan niet op de projectserver en horen niet bij de kopie.
@@ -3743,6 +3748,7 @@ The project's own title blocks and report schemes	De eigen titelblokken en rappo
 The properties of the open project; changing them locks the project data	De eigenschappen van het geopende project; wijzigen vergrendelt de projectgegevens
 The properties of the selection in a window beside the page	De eigenschappen van de selectie in een venster naast de pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	De eigenschappen zijn intussen op de projectserver gewijzigd. Opnieuw laden toont ze; je invoer wordt vervangen.
+The property is in use; Find where used lists the places	De eigenschap is in gebruik; Zoeken waar gebruikt toont de plaatsen
 The quantity of every device as a table to edit in a spreadsheet and import again	Het aantal van elk apparaat als tabel om in een spreadsheet te bewerken en weer te importeren
 The rail or mounting base; its accessories are the hooks, clamps and ballast	De rail of montagevoet; zijn toebehoren zijn de haken, klemmen en ballast
 The recalculation keeps frozen routes as long as they are still possible	De herberekening behoudt bevroren routes zolang deze nog mogelijk zijn
@@ -3816,6 +3822,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	De verenigde verblindingswaarde (UGR) van de armaturen die de waarnemer ziet, zoals nieuw
 The update failed	De update is mislukt
 The values are texts in the source language: the dictionary translates them and the missing words list them	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en de lijst met ontbrekende woorden toont ze
+The values stay and show; the property is no longer offered where it has none	De waarden blijven en worden getoond; waar de eigenschap er geen heeft, wordt ze niet meer aangeboden
 The vertical wire	De verticale draad
 The view keeps its angle, zoom and place while you go from one to the next	De weergave houdt hoek, zoom en plaats terwijl u van de een naar de volgende gaat
 The web version is updated on its server.	De webversie wordt op haar server bijgewerkt.
@@ -3974,12 +3981,14 @@ Use main terminals	Hoofdklemmen gebruiken
 Use schemes	Schema's gebruiken
 Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
+Used and unused	Gebruikt en ongebruikt
 Used by {} pages	Gebruikt door {} pagina's
 Used on {} of {} pages	Gebruikt op {} van {} pagina's
 User / group	Gebruiker / groep
 User defined property	Door de gebruiker gedefinieerde eigenschap
 User names, separated by commas	Gebruikersnamen, gescheiden door komma's
 User setting: the page of the target in projects created with New project	Gebruikersinstelling: de pagina van het doel in projecten die met Nieuw project worden gemaakt
+Uses of the properties	Gebruik van de eigenschappen
 Value sets	Waardensets
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
@@ -4066,6 +4075,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is geklikt
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
+Where {} is used	Waar {} wordt gebruikt
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
 Which representation types refer to each other	Welke weergavetypen naar elkaar verwijzen
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
@@ -4311,6 +4321,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopie {})
 {} (copy)	{} (kopie)
 {} (default)	{} (standaard)
+{} (deprecated)	{} (verouderd)
 {} (first column)	{} (eerste kolom)
 {} (fixed page from another project)	{} (vaste pagina uit een ander project)
 {} (in development)	{} (in ontwikkeling)
@@ -4425,6 +4436,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} uur, hoogstens {} uur
 {} has no function with a symbol; assign it to a device in its properties	{} heeft geen functie met symbool; wijs het toe aan een apparaat in de eigenschappen daarvan
 {} has no page to copy the objects onto.	{} heeft geen pagina om de objecten op te kopiëren.
+{} has no place on a page	{} heeft geen plaats op een pagina
 {} has tripped at {} A	{} is aangesproken bij {} A
 {} has unsaved changes. Discard them?	{} heeft niet-opgeslagen wijzigingen. Verwerpen?
 {} identifiers changed, on {} pages and devices	{} aanduidingen gewijzigd, op {} pagina's en apparaten

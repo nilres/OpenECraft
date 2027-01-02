@@ -849,6 +849,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Перелічує те, що схема переміщує в симуляції: рухи проєкту та створені для циліндрів гідропневматичної схеми, з пристроями, які їх рухають, та їхніми кінцевими вимикачами
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перелічує, що розрахунок освітлення знає про приміщення: призначення, потрібну освітленість (lx), рівномірність, робочу площину, коефіцієнти відбиття та світильники з їхнім місцем на плані приміщення (x, z у mm), висотою над підлогою, світловим потоком (lm), потужністю (W) і походженням їхнього світлорозподілу (file, flux: відомий лише світловий потік, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показує, де трапляється пристрій: його символи на сторінках і його елементи в компонуванні шафи, кожен із типом подання (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Показує, де використовується властивість користувача: об'єкти з її значенням, а також формати, елементи бібліотеки, налаштування та ревізії, де її названо
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перелічує, куди приладдя підходить у корпусі: вільні поля лічильникової або розподільної шафи (дані виробу Fields і Rows), вільні отвори в його бічних стінках для рамки, що з'єднує шафи (дані виробу Opening і Side openings), сторони корпусу, приладдям якого воно є, пристрої, до виробу яких воно підходить
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Перелічує, де на кресленні розташований кожен потенціал: його символи потенціалу й точки розриву з перехресними посиланнями, його сторінки та проводи
 Load losses of the transformer in W (0: typical)	Втрати короткого замикання трансформатора у W (0: типові)
@@ -893,6 +894,7 @@ Manufacturing package (CNC programs, JSON)	Виробничий пакет (пр
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Маркери через кому: device, terminal, wire, cable (порожньо: усі)
 Marks a panel item as mounted or as a problem, or as open again	Позначає елемент компонування як встановлений, як проблемний або знову як відкритий
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Позначає прокладений провід як змонтований, підключений з одного кінця, заблокований, як проблему або знову як відкритий; провід задається двома кінцями
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Позначає властивість користувача як застарілу: її значення залишаються й показуються, але для нового використання вона більше не пропонується
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Матеріал: galvanised_steel, stainless_steel, copper, copper_bonded_steel або aluminium
 Maximum fill of a carrier in percent	Максимальне заповнення кабельної конструкції у відсотках
 Maximum operating pressure in bar	Максимальний робочий тиск у bar
@@ -1392,7 +1394,7 @@ Removes a routing path or reservation	Вилучає трасу проклада
 Removes a segment with everything below it	Вилучає сегмент з усім, що під ним
 Removes a station; its cards stay unassigned, its bus connections are removed	Вилучає станцію; її плати залишаються непризначеними, її шинні з’єднання вилучаються
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Видаляє символ пристрою. Якщо він містить дані своєї функції, їх переймає додаткове розміщення; єдине розміщення головної функції не видаляється (delete_device видаляє пристрій). Також прибирає пристрій із компонування шафи
-Removes a user property with all its values and placements	Вилучає властивість користувача з усіма значеннями та розміщеннями
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Видаляє властивість користувача, яку ніщо не використовує; використовувана не видаляється, див. find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Видаляє всі номери позицій специфікації; звіт знову рахує свої рядки
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Видаляє рамки макросів; їхні елементи залишаються на сторінках і більше не слідують за макросом. Укажіть одну рамку, назву макросу або всі. Рамки згенерованих, випущених і заблокованих сторінок залишаються
 Removes the bus connection of a port	Вилучає шинне з’єднання порту
@@ -1402,6 +1404,7 @@ Removes the machine from the project	Вилучає верстат із проє
 Removes the mounting marks of panel items that no longer exist	Вилучає позначки монтажу елементів компонування, яких більше не існує
 Removes the project's value, so the setting resolves from the level above	Видаляє значення проєкту, і налаштування береться з рівня вище
 Removes the rule	Вилучає правило
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Видаляє властивості користувача, які ніщо в проєкті не використовує. Лише перелічує їх, якщо dry_run не дорівнює false
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Перейменувати й рівні під ним (A1.1 разом з A1), типово; false: вони залишаються
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
@@ -1944,6 +1947,7 @@ Unknown table: {}	Невідома таблиця: {}
 Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
+Unknown usage {}: use used, unused or deprecated	Невідоме використання {}: вкажіть used, unused або deprecated
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}
@@ -2043,6 +2047,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx і dy обидва дорівнюють 0: функції лежали б одна на одній
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
+false takes the mark back (default: true)	false знімає позначку (типово: true)
 foundation, ring or rod	foundation, ring або rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted або middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker або other
@@ -2088,6 +2093,7 @@ too long	задовга
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (за замовчуванням), ladder, trunking, conduit, drag_chain, buried або free
 true: delete the pages and objects of the option too; it has to be switched off	true: видалити також сторінки та об’єкти опції; вона має бути вимкнена
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: повернути обидва тексти вздовж провідника вертикальної точки (потрібна сторона auto, прибирає вручну розміщені тексти); false: знову горизонтально
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused або deprecated: лише ці властивості користувача, кожна з кількістю місць, де вона використовується
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit або other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from або to (цей кінець підключено), locked (поки не монтувати), unlocked, problem або open
 x of the foot of the rod in the floor plan of the building, mm	x основи стрижня на плані будівлі, мм
@@ -2113,6 +2119,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is already placed in enclosure {}: change its position with set_panel_item	{} вже розміщено в шафі {}: змініть положення за допомогою set_panel_item
 {} is ambiguous: use #id:pin	{} неоднозначне: використайте #id:pin
 {} is an enclosure already	{} уже є корпусом
+{} is in use and cannot be removed. Number of places: {} ({})	{} використовується, її не можна видалити. Кількість місць: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} не є ні варіантом EPLAN виробу {}, ні символом проєкту
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не є елементом бібліотеки, що відрізняється від основної бібліотеки (імена мають вигляд <kind>:<key>, як їх перелічує пробний запуск)
 {} is no pair from>to of representation types	{} не є парою від>до типів подання

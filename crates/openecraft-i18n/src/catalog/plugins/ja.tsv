@@ -838,6 +838,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	照明計算が部屋について把握している内容を一覧にします: 用途、必要照度(lx)、均斉度、作業面、反射率、そして照明器具について部屋の平面図での位置(x、z、mm)、床からの高さ、光束(lm)、電力(W)、配光の出所(file、flux: 光束のみ既知、none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	機器が現れる場所を一覧表示します。ページ上のシンボルと盤レイアウト内のアイテムを、それぞれ表現タイプとともに示します (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	ユーザープロパティの使用箇所を一覧表示します: その値を持つオブジェクトと、それを参照する書式、ライブラリ項目、設定、リビジョン
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	付属部品がエンクロージャー内のどこに適合するかを一覧表示します: メーター盤または分電盤の空き列（部品データ Fields と Rows）、エンクロージャーをつなぐフレーム用の側壁の空き開口部（部品データ Opening と Side openings）、それを付属品とするエンクロージャーの面、その部品に適合するデバイス
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	各電位が図面のどこにあるかを一覧表示します: 電位シンボルと中断ポイントおよびその相互参照、ページ、電線
 Load losses of the transformer in W (0: typical)	変圧器の負荷損 (W) (0: 標準値)
@@ -882,6 +883,7 @@ Manufacturing package (CNC programs, JSON)	製造パッケージ (CNC プログ�
 Markers, comma separated: device, terminal, wire, cable (empty: all)	マーカー (カンマ区切り): device、terminal、wire、cable (空欄: すべて)
 Marks a panel item as mounted or as a problem, or as open again	盤アイテムを取付済み、問題あり、または未完了としてマークします
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	配線ルートが設定された電線を配線済み、片方の端のみ接続、ロック、問題あり、または再び未完了としてマークします。電線はその両端で指定します
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	ユーザープロパティを非推奨にします: 値は残り表示されますが、新しい使用には表示されなくなります
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	材料: galvanised_steel, stainless_steel, copper, copper_bonded_steel または aluminium
 Maximum fill of a carrier in percent	支持材の最大占有率 (%)
 Maximum operating pressure in bar	最大使用圧力 (bar)
@@ -1374,7 +1376,7 @@ Removes a routing path or reservation	配線経路または予約領域を削除
 Removes a segment with everything below it	セグメントをその下位のすべてとともに削除します
 Removes a station; its cards stay unassigned, its bus connections are removed	ステーションを削除します。そのカードは未割り当てのまま残り、バス接続は削除されます
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	デバイスのシンボルを削除します。シンボルが機能のデータを保持している場合は、追加の配置がデータを引き継ぎます。主機能の配置が 1 つしかない場合、その配置は削除されません (デバイスの削除は delete_device)。盤レイアウトからデバイスを削除することもできます
-Removes a user property with all its values and placements	ユーザープロパティをそのすべての値と配置とともに削除します
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	どこでも使用されていないユーザープロパティを削除します。使用中のものは拒否されます。find_property_uses を参照
 Removes all position numbers of the bill of materials; the report counts its lines again	部品表の位置番号をすべて削除します。レポートは再び行を数えます
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	マクロボックスを削除します。アイテムはページに残り、マクロに従わなくなります。ボックス、マクロの名前、またはすべてを指定します。生成されたページ、リリース済みのページ、ロックされたページのボックスは残ります
 Removes the bus connection of a port	ポートのバス接続を削除します
@@ -1384,6 +1386,7 @@ Removes the machine from the project	機械をプロジェクトから削除し�
 Removes the mounting marks of panel items that no longer exist	存在しなくなった盤アイテムの取付マークを削除します
 Removes the project's value, so the setting resolves from the level above	プロジェクトの値を削除し、設定が上のレベルから決まるようにします
 Removes the rule	ルールを削除します
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	プロジェクト内で使用されていないユーザープロパティを削除します。dry_run が false でない限り一覧表示のみです
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	下位の階層の名前も変更します (A1 と一緒に A1.1)。既定の動作です。false: そのまま残ります
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
@@ -1919,6 +1922,7 @@ Unknown table: {}	不明な表: {}
 Unknown termination: {}	不明な端末処理：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	不明なテキストフィールド: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition)
 Unknown units: {} (mm, in or fraction)	不明な単位: {}（mm、in または fraction）
+Unknown usage {}: use used, unused or deprecated	不明な使用状態 {}: used、unused、deprecated のいずれかを指定してください
 Unknown value for per: {} (connection or wire)	per の値が不明です: {}（connection または wire）
 Unknown vertical anchor: {}	不明な垂直アンカー: {}
 Unknown way of opening: {}	不明な開き方：{}
@@ -2018,6 +2022,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx と dy がどちらも 0 です：機能が重なってしまいます
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
+false takes the mark back (default: true)	false でマークを解除します (既定: true)
 foundation, ring or rod	foundation、ring または rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing、wall_mounted、end_free_standing、end_wall_mounted、middle_free_standing、middle_wall_mounted、または middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland、emc_gland、connector、strain_relief、shield_clamp、protective_hose、end_sleeve、marker または other
@@ -2063,6 +2068,7 @@ too long	長すぎます
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (既定)、ladder、trunking、conduit、drag_chain、buried または free
 true: delete the pages and objects of the option too; it has to be switched off	true: オプションのページとオブジェクトも削除します。オプションは無効になっている必要があります
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 垂直な点の導体に沿って両方のテキストを回転 (側が auto である必要があり、手動配置のテキストは破棄)。false: 再び水平
+used, unused or deprecated: only these user properties, each with the number of places that use it	used、unused、deprecated: これらのユーザープロパティのみ、それぞれ使用している箇所の数を付けて
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit、または other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired、from または to (この端は接続済み)、locked (今は配線しない)、unlocked、problem、または open
 x of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の x、mm
@@ -2087,6 +2093,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is already placed in enclosure {}: change its position with set_panel_item	{} は既に盤 {} に配置されています: set_panel_item で位置を変更してください
 {} is ambiguous: use #id:pin	{} があいまいです: #id:pin を使用してください
 {} is an enclosure already	{} は既にエンクロージャーです
+{} is in use and cannot be removed. Number of places: {} ({})	{} は使用中のため削除できません。箇所の数: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} は部品 {} の EPLAN バリアントでもプロジェクトのシンボルでもありません
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} はマスターライブラリと異なるライブラリ項目ではありません (名前は dry_run が一覧表示する <kind>:<key> です)
 {} is no pair from>to of representation types	{}は表現タイプの元>先の組ではありません

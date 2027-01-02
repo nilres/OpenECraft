@@ -888,7 +888,7 @@ Delete string	Slet streng
 Delete template	Slet skabelon
 Delete the group	Slet gruppen
 Delete the layer; its items move to the default layer	Slet laget; dets elementer flyttes til standardlaget
-Delete the property and all its values	Slet egenskaben og alle dens værdier
+Delete the property	Slet egenskaben
 Delete the segment	Slet segmentet
 Delete the symbol {}?	Slet symbolet {}?
 Delete this view	Slet denne visning
@@ -905,6 +905,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Sletter de markerede enheder fra hele projektet: deres funktioner på alle sider, deres pladser i skabslayoutet og i 3D-visningen, deres enhedsdata; en markeret klemme slettes alene
 Deletes this copy of your changes for good	Sletter denne kopi af dine ændringer for altid
 Demo and example projects	Demo- og eksempelprojekter
+Deprecated	Forældet
 Depth / mounted at	Dybde / monteret ved
 Depth below the ground	Dybde under terræn
 Depth from / to	Dybde fra / til
@@ -1172,6 +1173,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Hver start begynder uden projekt: seneste projekter, demo- og eksempelprojekterne og selvstudiet
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
+Every user property is in use	Alle brugeregenskaber er i brug
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Hver ledning mellem to tilslutningspunkter får sit eget nummer, f.eks. til forafkortede ledninger: en forbindelse fra A over B til C får to.
 Everything	Alt
 Everything solid	Alt ugennemsigtigt
@@ -1258,6 +1260,7 @@ Find and replace in the whole project	Søg og erstat i hele projektet
 Find results	Søgeresultater
 Find similar enclosures	Find lignende kapslinger
 Find unused library items	Find ubrugte bibliotekselementer
+Find where used	Find anvendelser
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Finder Vault-elementerne for projektartiklerne via varenummer eller egenskaben Part Number og viser ændringerne af vare-id, revision og livscyklusstatus til gennemgang
 Find…	Søg…
 Fine	Fin
@@ -2182,6 +2185,7 @@ Not counted, cables without a weight or a route: {}	Ikke talt med, kabler uden v
 Not counted, single wires: {} ({} m routed)	Ikke talt med, enkelte ledninger: {} ({} m ført)
 Not declared	Ikke angivet
 Not every setting of the settings files of this computer could be read	Ikke alle indstillinger i denne computers indstillingsfiler kunne læses
+Not for new use	Ikke til ny brug
 Not found: {}	Ikke fundet: {}
 Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
 Not imported, as the project has newer revisions of them: {}	Ikke importeret, da projektet har nyere revisioner af dem: {}
@@ -2219,6 +2223,7 @@ Nothing to send: the target has every library item of the project as it is.	Inte
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
 Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
+Nothing uses it	Intet bruger den
 Nothing was taken over	Intet blev overtaget
 Number by rule…	Nummerér efter regel…
 Number cables	Nummerér kabler
@@ -2229,6 +2234,7 @@ Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number of recently used entries	Antal senest brugte poster
 Number of rungs	Antal trin
+Number of uses	Antal anvendelser
 Number pins	Nummerér ben
 Number prefix	Nummerpræfiks
 Number terminals	Nummerér klemmer
@@ -2569,7 +2575,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Pladsholdere: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Placeringsindstillinger
-Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerer alle apparater på listen på én gang, hvert ved siden af det forrige. Ctrl+klik eller Shift+klik på listen vælger nogle af dem.
@@ -2688,7 +2693,6 @@ Property definitions	Egenskabsdefinitioner
 Property definitions, function definitions, placement schemes and the values of all objects	Egenskabsdefinitioner, funktionsdefinitioner, placeringsskemaer og værdierne for alle objekter
 Property groups	Egenskabsgrupper
 Property placement	Placering af egenskaber
-Property removed with {} values	Egenskab fjernet med {} værdier
 Protection {} added	Beskyttelse {} tilføjet
 Protections	Beskyttelser
 Protective conductor (PE)	Beskyttelsesleder (PE)
@@ -2821,6 +2825,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
 Removes the section; its objects stay in the option	Fjerner afsnittet; dets objekter bliver i optionen
+Removes the user properties nothing in the project uses, in one undo step: {}	Fjerner i ét fortryd-trin de brugeregenskaber, som intet i projektet bruger: {}
 Rename	Omdøb
 Rename device	Omdøb enhed
 Rename devices	Omdøb enheder
@@ -3413,7 +3418,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sving svingrammerne ud af det åbne skab eller ind igen: det, der er monteret på en ramme, drejer med den, dens ledninger hen til hængslet
 Switch off the check \"{}\"	Slå kontrollen \"{}\" fra
 Switch the option on	Tænd optionen
-Switched off	Slukket
 Switched off for this installation ({})	Slået fra for denne installation ({})
 Switched off on this computer ({})	Slået fra på denne computer ({})
 Switched on	Tændt
@@ -3654,6 +3658,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Nummeret i slutningen af mærkningen tælles videre
 The object belongs to option {}, which is switched off.	Objektet hører til option {}, som er slukket.
 The object has changed in the meantime	Objektet er ændret i mellemtiden
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Objekterne med en værdi af den og de formater, bibliotekselementer, indstillinger og revisioner, der nævner den
 The open project already has your version	Det åbne projekt har allerede din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
@@ -3743,6 +3748,7 @@ The project's own title blocks and report schemes	Projektets egne tegningshovede
 The properties of the open project; changing them locks the project data	Egenskaberne for det åbne projekt; ændring af dem låser projektdata
 The properties of the selection in a window beside the page	Markeringens egenskaber i et vindue ved siden af siden
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaberne er i mellemtiden ændret på projektserveren. Genindlæs viser dem; dine indtastninger erstattes.
+The property is in use; Find where used lists the places	Egenskaben er i brug; Find anvendelser viser stederne
 The quantity of every device as a table to edit in a spreadsheet and import again	Antallet for hver enhed som en tabel, der kan redigeres i et regneark og importeres igen
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skinnen eller monteringsfoden; dens tilbehør er kroge, klemmer og ballast
 The recalculation keeps frozen routes as long as they are still possible	Genberegningen bevarer fastlåste føringer, så længe de stadig er mulige
@@ -3816,6 +3822,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Forenet blændingsvurdering (UGR) for de armaturer, observatøren ser, i ny tilstand
 The update failed	Opdateringen mislykkedes
 The values are texts in the source language: the dictionary translates them and the missing words list them	Værdierne er tekster på kildesproget: ordbogen oversætter dem, og listen over manglende ord viser dem
+The values stay and show; the property is no longer offered where it has none	Værdierne bliver og vises; hvor egenskaben ingen har, tilbydes den ikke længere
 The vertical wire	Den lodrette ledning
 The view keeps its angle, zoom and place while you go from one to the next	Visningen beholder vinkel, zoom og sted, mens du går fra den ene til den næste
 The web version is updated on its server.	Webversionen opdateres på sin server.
@@ -3974,12 +3981,14 @@ Use main terminals	Brug hovedklemmer
 Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
+Used and unused	Brugte og ubrugte
 Used by {} pages	Bruges af {} sider
 Used on {} of {} pages	Brugt på {} af {} sider
 User / group	Bruger / gruppe
 User defined property	Brugerdefineret egenskab
 User names, separated by commas	Brugernavne, adskilt af kommaer
 User setting: the page of the target in projects created with New project	Brugerindstilling: målets side i projekter oprettet med Nyt projekt
+Uses of the properties	Egenskabernes anvendelse
 Value sets	Værdisæt
 Values (KEY=value; …)	Værdier (KEY=værdi; …)
 Values separated by commas	Værdier adskilt af kommaer
@@ -4066,6 +4075,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Hvor der blev klikket på taget i 3D-visningen
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Hvor enhedens struktur kommer fra: aspekter, der er lig med strukturen omkring symbolet, arves og følger med, når det flyttes ind i eller ud af en strukturboks; andre aspekter er enhedens egne og bliver.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Hvor ledningen starter og slutter: et tilslutningspunkt fra artikeldataene, et genereret fra funktionsskabelonen eller enhedens midte, hvis intet tilslutningspunkt passer
+Where {} is used	Hvor {} bruges
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolonnerne starter forfra på hver side eller fortsætter over projektets sider eller siderne i samme struktur
 Which representation types refer to each other	Hvilke repræsentationstyper der henviser til hinanden
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mens et værktøj venter på et punkt: skriv det i mm som x y fra basispunktet, @dx dy eller @længde<vinkel fra det sidste punkt, eller !x y på siden; virker som et klik
@@ -4311,6 +4321,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopi {})
 {} (copy)	{} (kopi)
 {} (default)	{} (standard)
+{} (deprecated)	{} (forældet)
 {} (first column)	{} (første kolonne)
 {} (fixed page from another project)	{} (fast side fra et andet projekt)
 {} (in development)	{} (under udvikling)
@@ -4425,6 +4436,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, højst {} h
 {} has no function with a symbol; assign it to a device in its properties	{} har ingen funktion med symbol; tildel den til en enhed i enhedens egenskaber
 {} has no page to copy the objects onto.	{} har ingen side at kopiere objekterne over på.
+{} has no place on a page	{} har ingen plads på en side
 {} has tripped at {} A	{} har udløst ved {} A
 {} has unsaved changes. Discard them?	{} har ikke-gemte ændringer. Kassér dem?
 {} identifiers changed, on {} pages and devices	{} betegnelser ændret, på {} sider og enheder
