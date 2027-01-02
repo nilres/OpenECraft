@@ -3,6 +3,7 @@
 mod cable_voltage;
 mod climate;
 mod conndef;
+mod core_rules;
 pub(crate) mod device_boxes;
 mod electrical;
 mod harness;

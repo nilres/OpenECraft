@@ -678,6 +678,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
     ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
+    // core_rules: what a connection asks of its cable core (F09.4)
+    ("core_rules", &["model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),

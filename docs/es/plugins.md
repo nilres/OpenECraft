@@ -137,6 +137,9 @@ importación y los perfiles de exportación son elementos de biblioteca (`import
 maestra de la empresa (`set_library_master`, `sync_library`), y en la línea de comandos `import_into` y
 `export` también encuentran uno de la biblioteca maestra que le falta al proyecto (el del proyecto con el mismo nombre, el propio o el de una de sus normas, tiene prioridad). Una norma del proyecto también puede contenerlos. Una carpeta de un diseño anterior los guarda en su índice hasta el
 siguiente guardado.
+Un `style` o un `since` vacío del perfil cuenta (el estilo integrado, la última revisión liberada), una `page` vacía
+significa todas las páginas también en el editor, que de lo contrario da la página abierta; las demás opciones sin valor
+se omiten.
 
 Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
 `style` (un estilo de revisión del proyecto por su nombre; vacío: el integrado) y `since` (la
@@ -1059,7 +1062,9 @@ cable). `unused_cores` lista los conductores de un cable que no llevan ninguna c
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
-artículo toma una libre. `generate_lines` crea, para cada par de dispositivos cuyas conexiones no
+artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
+para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los

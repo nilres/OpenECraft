@@ -77,6 +77,13 @@ above it is an error. Nothing is taken as good for want of data: without a rated
 states none, or with several phases of 230 V that may have 400 V between them, the answer is not verified.
 `list_cable_voltages` lists the comparison.
 
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
