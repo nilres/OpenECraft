@@ -300,6 +300,7 @@ As all sheet metal faces	与所有钣金面相同
 As defined by the check	按检查的定义
 As files beside the drawing	作为图纸旁的文件
 As in the project	与项目相同
+As its surface	与其表面相同
 As set all year	全年按设定
 As set for the device	按设备设置
 As set for the project	按项目设置
@@ -1369,6 +1370,8 @@ Holding tabs	连接点
 Holds the time of the simulation; devices can still be operated	挂起仿真时间；仍可操作设备
 Hole to sheet edge	孔到板边距离
 Holes and cutouts by machine	由机器加工孔和开孔
+Holes of horizontal rails and ducts counted from	水平导轨和线槽的孔计算起点
+Holes of vertical rails and ducts counted from	垂直导轨和线槽的孔计算起点
 Holes without a tool of their size	没有相应尺寸刀具的孔
 Home	开始
 Hook distance	挂钩间距
@@ -1707,6 +1710,8 @@ Macros inserted from now on are recorded as macro boxes.	此后插入的宏将�
 Macros not read ({})	未读取的宏 ({})
 Macros placed on the pages (not printed)	页上放置的宏（不打印）
 Macro…	宏…
+Made by hand, as the machining strategy says: {}	按加工策略由手工制作：{}
+Made by machine	由机器制作
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
 Main working window	主工作窗口
@@ -2073,6 +2078,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	关闭：其孔和开孔不计入钻孔图和机器程序，手工制作或已经存在
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	关：时钟按场地经度所在的时区运行。开：输入其相对 UTC 提前的小时数，含夏令时
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	关闭：这些表面的孔和开孔不包含在钻孔图和程序中，元素另有设置时除外
 Offer it again	重新提供
 Offset from one row to the next: downwards for lists, sideways for rows side by side	从一行到下一行的偏移：列表向下，并排的行向侧面
 Older version: {}	较旧版本：{}
@@ -2441,6 +2447,7 @@ Production wire list and bill of materials	生产导线列表和物料清单
 Profile name	配置文件名称
 Profiles	配置文件
 Program format	程序格式
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	仅包含在柜体布局中所选元素的孔和开孔的程序，保存在一个 ZIP 文件中
 Project (stays unless chosen)	项目（未选择则保留）
 Project access	项目访问权限
 Project and user settings in one dialog	在一个对话框中进行项目和用户设置
@@ -2788,11 +2795,13 @@ Save page as template	将页另存为模板
 Save page as template…	将页另存为模板…
 Save programs…	保存程序…
 Save removal list…	保存移除列表…
+Save selected items…	保存所选元素…
 Save selected wires…	保存所选导线…
 Save selection as macro…	将所选内容另存为宏…
 Save shared projects to the project server automatically	自动将共享项目保存到项目服务器
 Save the box content as the macro in the library	将边框内容另存为库中的宏
 Save this program	保存此程序
+Save ticked faces…	保存勾选的面…
 Save to project server	保存到项目服务器
 Save to project server: {}	保存到项目服务器：{}
 Save to project server: {} – the connection is lost, saving tries again	保存到项目服务器：{} – 连接已断开，保存将重试
@@ -3205,6 +3214,7 @@ Taken over: {} mounting plates and planes, {} items changed	已接受：{} 个�
 Takes over the layers of a settings scheme, e.g. exported from another project	采用设置方案中的图层，例如从其他项目导出的方案
 Takes the comments as function texts (matched by address)	将注释作为功能文本采用（按地址匹配）
 Takes the connection point designations of all functions of this device from the function templates of its parts	从部件的功能模板中采用此设备所有功能的连接点标识
+Takes the item's own setting off: made as the machining strategy says of its surface	取消元素自己的设置：按加工策略对其表面的设置制作
 Takes the point out of the route	将点从路线中移除
 Takes the rights of the role away, whatever other grants give	收回该角色的权限，不论其他授权如何
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	采用权重最小的路径：以栅格步数计的长度，每个弯折 1.2，每跨过一根导线 1.5。关闭：导线拉伸并保留其拐角。

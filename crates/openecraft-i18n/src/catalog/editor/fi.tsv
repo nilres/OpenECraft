@@ -466,6 +466,7 @@ As all sheet metal faces	Kuten kaikki levypinnat
 As defined by the check	Tarkistuksen määrittämä
 As files beside the drawing	Tiedostoina piirustuksen vieressä
 As in the project	Kuten projektissa
+As its surface	Kuten sen pinta
 As set all year	Kuten asetettu koko vuoden
 As set for the device	Laitteen asetuksen mukaan
 As set for the project	Projektin asetuksen mukaan
@@ -2055,6 +2056,8 @@ Holds the program at its next step until you resume it	Pysäyttää ohjelman seu
 Holds the time of the simulation; devices can still be operated	Pysäyttää simulaation ajan; laitteita voi edelleen käyttää
 Hole to sheet edge	Reiän etäisyys levyn reunasta
 Holes and cutouts by machine	Reiät ja aukot koneella
+Holes of horizontal rails and ducts counted from	Vaakasuorien kiskojen ja kourujen reiät lasketaan puolelta
+Holes of vertical rails and ducts counted from	Pystysuorien kiskojen ja kourujen reiät lasketaan puolelta
 Holes without a tool of their size	Reiät, joiden koolle ei ole työkalua
 Home	Aloitus
 Hook distance	Koukkujen väli
@@ -2521,6 +2524,8 @@ Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisät
 Macros not read ({})	Lukematta jääneet makrot ({})
 Macros placed on the pages (not printed)	Sivuille sijoitetut makrot (ei tulosteta)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Tehdään käsin, kuten koneistusstrategia sanoo: {}
+Made by machine	Tehdään koneella
 Made the pull request #{}	Luotiin pull request #{}
 Main earthing busbar	Päämaadoituskisko
 Main part of the device	Laitteen pääosa
@@ -3058,6 +3063,7 @@ Off: no triangle with the revision index, also where the revision style puts one
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Pois: säävuoden aikana kaihtimet ovat asetetulla tavalla tunteina, jolloin aurinko paistaa työtasolle, ja nostettuina muina aikoina. Päällä: ne pysyvät asetettuina koko vuoden
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Pois: kellot käyvät aikavyöhykkeellä, jolla tontin pituusaste sijaitsee. Päällä: kirjoitetaan, kuinka paljon ne ovat UTC:n edellä, kesäaika mukaan lukien
 Off: the colour of the revision style's mark, else the highlight colour	Pois: revisiotyylin merkinnän väri, muuten korostusväri
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Pois: näiden pintojen reiät ja aukot jätetään pois porauskuviosta ja ohjelmista, ellei kohde sano muuta
 Offer it again	Tarjoa uudelleen
 Offset	Siirtymä
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Siirtymä rivistä seuraavaan: alaspäin luetteloille, sivuttain vierekkäisille riveille
@@ -3562,6 +3568,7 @@ Program of the AI agent	Tekoälyagentin ohjelma
 Programs and AI agents	Ohjelmat ja tekoälyagentit
 Programs and AI agents and the check settings: {}	Ohjelmat, tekoälyagentit ja tarkistusasetukset: {}
 Programs in your own git settings (git config --global) are used	Omien Git-asetustesi (git config --global) ohjelmia käytetään
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Ohjelmat, joissa on vain kaapin layoutissa valittujen kohteiden reiät ja aukot, yhdessä ZIP-tiedostossa
 Project (newer)	Projekti (uudempi)
 Project (stays unless chosen)	Projekti (säilyy, ellei valita)
 Project access	Projektin käyttöoikeudet
@@ -4078,11 +4085,13 @@ Save page as template…	Tallenna sivu mallina…
 Save programs…	Tallenna ohjelmat…
 Save removal list…	Tallenna poistoluettelo…
 Save scheme	Tallenna malli
+Save selected items…	Tallenna valitut kohteet…
 Save selected wires…	Tallenna valitut johdot…
 Save selection as macro…	Tallenna valinta makrona…
 Save shared projects to the project server automatically	Tallenna jaetut projektit projektipalvelimelle automaattisesti
 Save the box content as the macro in the library	Tallenna laatikon sisältö makrona kirjastoon
 Save this program	Tallenna tämä ohjelma
+Save ticked faces…	Tallenna rastitetut pinnat…
 Save to project server	Tallenna projektipalvelimelle
 Save to project server: {}	Tallenna projektipalvelimelle: {}
 Save to project server: {} – not available, keep working on a local copy	Tallennus projektipalvelimelle: {} – ei saatavilla, jatka työskentelyä paikallisella kopiolla
@@ -4694,6 +4703,7 @@ Taken over: {} mounting plates and planes, {} items changed	Käyttöön otettuja
 Takes over the layers of a settings scheme, e.g. exported from another project	Ottaa käyttöön asetusskeeman tasot, esim. toisesta projektista viedyn
 Takes the comments as function texts (matched by address)	Ottaa kommentit toimintoteksteiksi (kohdistetaan osoitteen mukaan)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Ottaa tämän laitteen kaikkien toimintojen liitäntäpisteiden merkinnät sen osien toimintomalleista
+Takes the item's own setting off: made as the machining strategy says of its surface	Poistaa kohteen oman asetuksen: tehdään niin kuin koneistusstrategia sanoo sen pinnasta
 Takes the journal's value wherever it can be taken	Ottaa toimintolokin arvon käyttöön kaikkialla, missä se on mahdollista
 Takes the journal's values chosen as one step that can be undone and keeps the files' values of the others	Ottaa valitut toimintolokin arvot käyttöön yhtenä kumottavana askeleena ja säilyttää muiden osalta tiedostojen arvot
 Takes the parts of their own off these terminals	Poistaa näiltä riviliittimiltä niiden omat osat

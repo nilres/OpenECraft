@@ -311,6 +311,7 @@ As all sheet metal faces	Zoals alle plaatvlakken
 As defined by the check	Zoals gedefinieerd door de controle
 As files beside the drawing	Als bestanden naast de tekening
 As in the project	Zoals in het project
+As its surface	Zoals het oppervlak
 As set all year	Zoals het hele jaar ingesteld
 As set for the device	Zoals ingesteld voor het apparaat
 As set for the project	Zoals ingesteld voor het project
@@ -1406,6 +1407,8 @@ Holding tabs	Bevestigingsbruggen
 Holds the time of the simulation; devices can still be operated	Zet de tijd van de simulatie stil; apparaten kunnen nog steeds worden bediend
 Hole to sheet edge	Boring tot plaatrand
 Holes and cutouts by machine	Gaten en uitsparingen door de machine
+Holes of horizontal rails and ducts counted from	Gaten van horizontale rails en goten geteld vanaf
+Holes of vertical rails and ducts counted from	Gaten van verticale rails en goten geteld vanaf
 Holes without a tool of their size	Gaten zonder gereedschap van hun maat
 Home	Start
 Hook distance	Haakafstand
@@ -1757,6 +1760,8 @@ Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu wo
 Macros not read ({})	Niet gelezen macro's ({})
 Macros placed on the pages (not printed)	Op de pagina's geplaatste macro's (niet afgedrukt)
 Macro…	Macro…
+Made by hand, as the machining strategy says: {}	Met de hand gemaakt, zoals de bewerkingsstrategie zegt: {}
+Made by machine	Machinaal gemaakt
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
 Main working window	Hoofdwerkvenster
@@ -2137,6 +2142,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Va
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Uit: de gaten en uitsparingen ontbreken in het boorpatroon en de programma's van de machines, met de hand gemaakt of al aanwezig
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Uit: de klokken lopen in de tijdzone waarin de lengtegraad van het perceel ligt. Aan: hoeveel ze voorlopen op UTC wordt ingetypt, zomertijd meegerekend
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Uit: de gaten en uitsparingen van deze oppervlakken ontbreken in het boorpatroon en de programma's, tenzij een element iets anders zegt
 Offer it again	Opnieuw aanbieden
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Verschuiving van de ene rij naar de volgende: omlaag voor lijsten, zijwaarts voor rijen naast elkaar
 Older version: {}	Oudere versie: {}
@@ -2516,6 +2522,7 @@ Production wire list and bill of materials	Productiedraadlijst en stuklijst
 Profile name	Profielnaam
 Profiles	Profielen
 Program format	Programma-indeling
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programma's met alleen de gaten en uitsparingen van de elementen die in de kastindeling zijn geselecteerd, in één ZIP-bestand
 Project (stays unless chosen)	Project (blijft tenzij gekozen)
 Project access	Projecttoegang
 Project and user settings in one dialog	Project- en gebruikersinstellingen in één dialoogvenster
@@ -2876,11 +2883,13 @@ Save page as template	Pagina opslaan als sjabloon
 Save page as template…	Pagina opslaan als sjabloon…
 Save programs…	Programma's opslaan…
 Save removal list…	Verwijderlijst opslaan…
+Save selected items…	Geselecteerde elementen opslaan…
 Save selected wires…	Geselecteerde draden opslaan…
 Save selection as macro…	Selectie opslaan als macro…
 Save shared projects to the project server automatically	Gedeelde projecten automatisch op de projectserver opslaan
 Save the box content as the macro in the library	De inhoud van het kader als de macro in de bibliotheek opslaan
 Save this program	Dit programma opslaan
+Save ticked faces…	Aangevinkte vlakken opslaan…
 Save to project server	Opslaan op de projectserver
 Save to project server: {}	Opslaan op projectserver: {}
 Save to project server: {} – the connection is lost, saving tries again	Opslaan op projectserver: {} – de verbinding is verbroken, opslaan probeert het opnieuw
@@ -3311,6 +3320,7 @@ Taken over: {} mounting plates and planes, {} items changed	Overgenomen: {} mont
 Takes over the layers of a settings scheme, e.g. exported from another project	Neemt de lagen van een instellingenschema over, bijv. geëxporteerd uit een ander project
 Takes the comments as function texts (matched by address)	Neemt de commentaren over als functieteksten (gekoppeld via het adres)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Neemt de aansluitbenamingen van alle functies van dit apparaat over uit de functiesjablonen van de artikelen ervan
+Takes the item's own setting off: made as the machining strategy says of its surface	Haalt de eigen instelling van het element weg: gemaakt zoals de bewerkingsstrategie van zijn oppervlak zegt
 Takes the point out of the route	Haalt het punt uit de route
 Takes the rights of the role away, whatever other grants give	Ontneemt de rechten van de rol, ongeacht wat andere toekenningen geven
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Neemt de weg met het laagste gewicht: de lengte in rasterstappen, 1,2 per bocht en 1,5 per gekruiste draad. Uit: de draden rekken op en houden hun hoeken.

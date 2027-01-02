@@ -1067,6 +1067,7 @@ Only shows what would change	Toont alleen wat er zou veranderen
 Only the area around the items, in the middle	Alleen het gebied rond de elementen, in het midden
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Alleen de apparaten van deze structuur en van wat eronder ligt, bijv. =A1, +L1 of =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Alleen de apparaten die zijn geplakt om later te nummeren (-K1?); alle andere behouden hun aanduidingen
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Alleen de gaten en uitsparingen van deze elementen, gescheiden door komma's: apparaatcoderingen of element-ID's (standaard: alle)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Alleen de aanduidingen van een aspect hebben een aanvullend veld, niet de codes van een pagina-aspect
 Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only the items whose number starts with these segments, e.g. 1.10	Alleen de items waarvan het nummer met deze segmenten begint, bijv. 1.10
@@ -1078,6 +1079,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Alleen de symbolen van dit apparaat of de kabeldefinities van deze kabel (de tag)
 Only the texts of this symbol, wire or cable definition line	Alleen de teksten van dit symbool, deze draad of deze kabeldefinitielijn
 Only these devices (tags separated by commas)	Alleen deze apparaten (aanduidingen gescheiden door komma's)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Alleen deze vlakken, gescheiden door komma's: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... voor losse platen (standaard: alle)
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Alleen deze items, als <kind>:<key> gescheiden door komma's (de namen die het antwoord toont). Een item met uncertain wordt alleen verzonden als het hier wordt genoemd: de geschiedenis toont niet dat zijn toestand uit die van de hoofdbibliotheek is gemaakt, die het verzenden voor iedereen overschrijft
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1473,6 +1475,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Toont de normen van het project in hun volgorde, de lijsten van afzonderlijke soorten, de vastgezette items en hoeveel items elke norm bevat
 Shows which standard a key of a library item resolves from and which standards have it	Toont uit welke norm de sleutel van een bibliotheekitem wordt opgelost en welke normen hem hebben
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Toont welke draden de draadmachines kregen: hoeveel er sindsdien nieuw of gewijzigd zijn, en de geëxporteerde draden die zijn verwijderd of gewijzigd
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Kant vanaf waar de gaten van de horizontale rails en kabelgoten worden geteld: left (links), right (rechts) of even (gelijkmatig tussen beide uiteinden)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Kant vanaf waar de gaten van de verticale rails en kabelgoten worden geteld: top (boven), bottom (onder) of even (gelijkmatig tussen beide uiteinden)
 Side of the plug the cable leaves: socket or pin (default: socket)	Zijde van de connector waar de kabel vertrekt: socket of pin (standaard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Zijde van het rack van waaruit het onderdeel wordt gemonteerd: front (standaard) of rear (op de achterste profielen)
 Side the connection comes from: left, right, up or down (default up)	Zijde waar de verbinding vandaan komt: left, right, up of down (standaard up)
@@ -1538,6 +1542,7 @@ Suggest parts	Artikelen voorstellen
 Suggests parts for the devices that have none	Stelt artikelen voor voor de apparaten die er geen hebben
 Supplementary field: a second text beside the description; not for a code of a page aspect	Aanvullend veld: een tweede tekst naast de beschrijving; niet voor een code van een pagina-aspect
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Voeding (spanning, aardingsstelsel, kortsluitstromen) en installatieomstandigheden van de geleiders; wijzigt de opgegeven waarden
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Oppervlakken waarvan de gaten en uitsparingen met de hand worden gemaakt, tenzij een element iets anders zegt, gescheiden door komma's: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; leeg: geen
 Switch checks off, change message levels, accept messages as checked	Controles uitschakelen, meldingsniveaus wijzigen, meldingen als gecontroleerd accepteren
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Schakelt een controle in of uit, stelt het niveau van haar meldingen of haar categorie in het controleschema in dat het project gebruikt (namen zoals weergegeven door list_checks)
 Switches the project options with a condition by the configurator options	Schakelt de projectopties met een voorwaarde volgens de configuratoropties
@@ -1570,6 +1575,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Haalt de verwijderde en gewijzigde draden van de verwijderlijst, zodra de werkplaats ze heeft uitgenomen
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Haalt de eigen bewerkingsinstelling van het element weg: machinaal of met de hand gemaakt zoals zijn oppervlak (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Maakt het vastzetten ongedaan: een synchronisatie biedt nieuwere kopieën van het element weer aan
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Neemt de tekstgrootten over van een project dat is gemaakt voordat ze hoogten van de hoofdletters waren (ISO 3098): scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan (de teksten worden ongeveer 11 % groter afgedrukt)
 Target language code	Code van de doeltaal
@@ -1776,7 +1782,6 @@ Unknown door hinge: {}	Onbekende scharnierzijde: {}
 Unknown door leaves: {}	Onbekende deurvleugels: {}
 Unknown earth electrode: {}	Onbekende aardelektrode: {}
 Unknown earthing system: {}	Onbekend aardingsstelsel: {}
-Unknown face {}	Onbekend vlak {}
 Unknown fastening: {}	Onbekende bevestiging: {}
 Unknown field object: {}	Onbekend veldobject: {}
 Unknown group kind: {}	Onbekend groepstype: {}
@@ -1816,11 +1821,13 @@ Unknown separator: {}	Onbekend scheidingsteken: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Onbekende vorm {}: rect, round, slot, hexagon of octagon
 Unknown shield ends: {}	Onbekende afschermingsuiteinden: {}
 Unknown side of a rack: {} (front or rear)	Onbekende zijde van een rack: {} (front of rear)
+Unknown side {}	Onbekende kant {}
 Unknown side {} (socket or pin)	Onbekende zijde {} (socket of pin)
 Unknown side: {}	Onbekende zijde: {}
 Unknown source rule: {}	Onbekende bronregel: {}
 Unknown state: {}	Onbekende status: {}
 Unknown station kind: {}	Onbekend stationstype: {}
+Unknown surface {}	Onbekend oppervlak {}
 Unknown table: {}	Onbekende tabel: {}
 Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)

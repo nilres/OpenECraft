@@ -1120,6 +1120,7 @@ Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Yalnızca bu öğelerin delikleri ve kesimleri, virgülle ayrılmış: cihaz etiketleri veya öğe kimlikleri (varsayılan: tümü)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Yalnızca bir yönün tanımlayıcılarının ek alanı vardır, bir sayfa yönünün kodlarının yoktur
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
@@ -1133,6 +1134,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Yalnızca bu cihazın sembolleri veya bu kablonun kablo tanımları (etiketi)
 Only the texts of this symbol, wire or cable definition line	Yalnızca bu sembolün, telin veya kablo tanımı çizgisinin metinleri
 Only these devices (tags separated by commas)	Yalnızca bu cihazlar (virgülle ayrılmış etiketler)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Yalnızca bu yüzeyler, virgülle ayrılmış: plate, door, left, right, rear, roof, bottom; tek saclar için door_left, door_right, plane1, plane2, ... (varsayılan: tümü)
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Yalnızca bu öğeler, virgülle ayrılmış <kind>:<key> olarak (yanıtın listelediği adlar). uncertain olarak işaretlenen bir öğe yalnızca burada belirtilirse gönderilir: geçmiş, durumunun ana kitaplıktakinden yapıldığını göstermiyor ve gönderim onu herkes için değiştirir
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1542,6 +1544,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Projenin standartlarını sırasıyla, tek türlerin listelerini, sabitlenmiş öğeleri ve her standardın kaç öğe içerdiğini gösterir
 Shows which standard a key of a library item resolves from and which standards have it	Bir kütüphane öğesinin anahtarının hangi standarttan çözüldüğünü ve hangi standartlarda olduğunu gösterir
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Tel makinelerinin hangi telleri aldığını gösterir: o zamandan beri kaçının yeni veya değişmiş olduğunu ve silinen veya değiştirilen dışa aktarılmış telleri
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Yatay montaj raylarının ve kablo kanallarının deliklerinin sayıldığı taraf: left (sol), right (sağ) veya even (iki uç arasında eşit aralıklı)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Dikey montaj raylarının ve kablo kanallarının deliklerinin sayıldığı taraf: top (üst), bottom (alt) veya even (iki uç arasında eşit aralıklı)
 Side of the plug the cable leaves: socket or pin (default: socket)	Kablonun çıktığı konnektör tarafı: socket veya pin (varsayılan: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Parçanın monte edildiği rack tarafı: front (varsayılan) veya rear (arka profillere)
 Side the connection comes from: left, right, up or down (default up)	Bağlantının geldiği taraf: left, right, up veya down (varsayılan up)
@@ -1607,6 +1611,7 @@ Suggest parts	Parça öner
 Suggests parts for the devices that have none	Parçası olmayan cihazlar için parça önerir
 Supplementary field: a second text beside the description; not for a code of a page aspect	Ek alan: açıklamanın yanında ikinci bir metin; bir sayfa yönünün kodu için değil
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Besleme (gerilim, topraklama sistemi, kısa devre akımları) ve iletkenlerin kurulum koşulları; verilen değerleri değiştirir
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Bir öğe aksini söylemedikçe delikleri ve kesimleri elle yapılan yüzeyler, virgülle ayrılmış: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; boş: hiçbiri
 Switch checks off, change message levels, accept messages as checked	Kontrolleri kapatın, mesaj seviyelerini değiştirin, mesajları kontrol edildi olarak kabul edin
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Bir kontrolü açar veya kapatır, projenin kullandığı kontrol şemasında mesajlarının seviyesini veya kategorisini ayarlar (adlar list_checks tarafından gösterildiği gibi)
 Switches the project options with a condition by the configurator options	Koşullu proje seçeneklerini yapılandırıcı seçeneklerine göre değiştirir
@@ -1640,6 +1645,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Atölye onları çıkardıktan sonra silinen ve değişen telleri çıkarma listesinden alır
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Öğenin kendi işleme ayarını kaldırır: yüzeyi gibi makineyle veya elle yapılır (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Sabitlemeyi geri alır: eşitleme öğenin daha yeni kopyalarını yeniden sunar
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu
@@ -1858,7 +1864,6 @@ Unknown door hinge: {}	Bilinmeyen menteşe tarafı: {}
 Unknown door leaves: {}	Bilinmeyen kapı kanatları: {}
 Unknown earth electrode: {}	Bilinmeyen topraklama elektrodu: {}
 Unknown earthing system: {}	Bilinmeyen topraklama sistemi: {}
-Unknown face {}	Bilinmeyen yüzey {}
 Unknown fastening: {}	Bilinmeyen sabitleme: {}
 Unknown field object: {}	Bilinmeyen saha nesnesi: {}
 Unknown group kind: {}	Bilinmeyen grup türü: {}
@@ -1898,11 +1903,13 @@ Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Bilinmeyen şekil {}: rect, round, slot, hexagon veya octagon
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
 Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)
+Unknown side {}	Bilinmeyen taraf {}
 Unknown side {} (socket or pin)	Bilinmeyen taraf {} (socket veya pin)
 Unknown side: {}	Bilinmeyen taraf: {}
 Unknown source rule: {}	Bilinmeyen kaynak kuralı: {}
 Unknown state: {}	Bilinmeyen durum: {}
 Unknown station kind: {}	Bilinmeyen istasyon türü: {}
+Unknown surface {}	Bilinmeyen yüzey türü {}
 Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Bilinmeyen metin alanı: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable veya cable_definition)

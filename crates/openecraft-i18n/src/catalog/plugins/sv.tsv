@@ -1067,6 +1067,7 @@ Only shows what would change	Visar bara vad som skulle ändras
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Endast apparaterna i denna struktur och det som ligger under den, t.ex. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Endast apparater inklistrade för senare numrering (-K1?); alla andra behåller sina beteckningar
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Bara hålen och urtagen för dessa objekt, åtskilda med komma: apparatbeteckningar eller objekt-id (standard: alla)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Bara beteckningarna för en aspekt har ett tilläggsfält, inte koderna för en sidaspekt
 Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Bara objekten vars nummer börjar med dessa segment, t.ex. 1.10
@@ -1078,6 +1079,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Endast symbolerna för denna enhet eller kabeldefinitionerna för denna kabel (dess beteckning)
 Only the texts of this symbol, wire or cable definition line	Endast texterna för denna symbol, ledning eller kabeldefinitionslinje
 Only these devices (tags separated by commas)	Endast dessa apparater (beteckningar åtskilda med kommatecken)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Bara dessa ytor, åtskilda med komma: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... för enskilda plåtar (standard: alla)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Endast dessa objekt, som <kind>:<key> åtskilda av kommatecken (namnen som svaret listar). Ett objekt markerat uncertain skickas bara när det anges här: historiken visar inte att dess läge gjordes av det i huvudbiblioteket, som sändningen skriver över för alla
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1473,6 +1475,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Visar projektets standarder i deras ordning, listorna för enskilda typer, de fästa objekten och hur många objekt varje standard innehåller
 Shows which standard a key of a library item resolves from and which standards have it	Visar från vilken standard ett biblioteksobjekts nyckel löses och vilka standarder som har den
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Visar vilka ledningar ledningsmaskinerna har fått: hur många som är nya eller ändrade sedan dess, och de exporterade ledningar som tagits bort eller ändrats
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Sida från vilken hålen i de vågräta skenorna och kabelkanalerna räknas: left (vänster), right (höger) eller even (jämnt fördelade mellan ändarna)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Sida från vilken hålen i de lodräta skenorna och kabelkanalerna räknas: top (uppe), bottom (nere) eller even (jämnt fördelade mellan ändarna)
 Side of the plug the cable leaves: socket or pin (default: socket)	Kontaktens sida där kabeln går ut: socket eller pin (standard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Sida av racket som delen monteras från: front (standard) eller rear (på de bakre profilerna)
 Side the connection comes from: left, right, up or down (default up)	Sidan förbindelsen kommer från: left, right, up eller down (standard up)
@@ -1538,6 +1542,7 @@ Suggest parts	Föreslå artiklar
 Suggests parts for the devices that have none	Föreslår artiklar för apparater som saknar artikel
 Supplementary field: a second text beside the description; not for a code of a page aspect	Tilläggsfält: en andra text bredvid beskrivningen; inte för en kod för en sidaspekt
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Matning (spänning, jordningssystem, kortslutningsströmmar) och förläggningsförhållanden för ledarna; ändrar de angivna värdena
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Ytor vars hål och urtag görs för hand, om inte ett objekt säger annat, åtskilda med komma: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; tomt: inga
 Switch checks off, change message levels, accept messages as checked	Stäng av kontroller, ändra meddelandenivåer, godkänn meddelanden som kontrollerade
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Slår på eller av en kontroll, anger nivån för dess meddelanden eller dess kategori i det kontrollschema som projektet använder (namn som de visas av list_checks)
 Switches the project options with a condition by the configurator options	Kopplar projektalternativen med villkor enligt konfiguratoralternativen
@@ -1570,6 +1575,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Överför återkoppling från produktionen (CSV eller JSON): order, program, operation, objekt, status, avvikelser, tid, meddelande
 Takes pages or page items out of their project option (hidden content is shown again)	Tar ut sidor eller sidobjekt ur deras projektalternativ (dolt innehåll visas igen)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Tar bort de borttagna och ändrade ledningarna från borttagningslistan, när verkstaden har tagit ut dem
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Tar bort objektets egen inställning för bearbetning: görs i maskin eller för hand som dess yta (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Tar bort fästningen: en synkronisering erbjuder nyare kopior av objektet igen
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Tar över textstorlekarna i ett projekt som gjordes innan de var versalhöjder (ISO 3098): scale behåller den utskrivna höjden, scale_round avrundar den till 0,1 mm, keep lämnar talen (texterna skrivs ut cirka 11 % större)
 Target language code	Målspråkskod
@@ -1776,7 +1782,6 @@ Unknown door hinge: {}	Okänd gångjärnssida: {}
 Unknown door leaves: {}	Okända dörrblad: {}
 Unknown earth electrode: {}	Okänt jordtag: {}
 Unknown earthing system: {}	Okänt jordningssystem: {}
-Unknown face {}	Okänd yta {}
 Unknown fastening: {}	Okänd fastsättning: {}
 Unknown field object: {}	Okänt fältobjekt: {}
 Unknown group kind: {}	Okänd grupptyp: {}
@@ -1816,11 +1821,13 @@ Unknown separator: {}	Okänd avgränsare: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Okänd form {}: rect, round, slot, hexagon eller octagon
 Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)
+Unknown side {}	Okänd sida {}
 Unknown side {} (socket or pin)	Okänd sida {} (socket eller pin)
 Unknown side: {}	Okänd sida: {}
 Unknown source rule: {}	Okänd källregel: {}
 Unknown state: {}	Okänd status: {}
 Unknown station kind: {}	Okänd stationstyp: {}
+Unknown surface {}	Okänd typ av yta {}
 Unknown table: {}	Okänd tabell: {}
 Unknown termination: {}	Okänd avslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Okänt textfält: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)

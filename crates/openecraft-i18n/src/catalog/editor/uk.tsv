@@ -310,6 +310,7 @@ As all sheet metal faces	Як усі грані з листового метал
 As defined by the check	Як визначено перевіркою
 As files beside the drawing	Файлами поруч із кресленням
 As in the project	Як у проєкті
+As its surface	Як його поверхня
 As set all year	Як задано протягом усього року
 As set for the device	Як задано для пристрою
 As set for the project	Як задано для проєкту
@@ -1404,6 +1405,8 @@ Holding tabs	Утримувальні перемички
 Holds the time of the simulation; devices can still be operated	Зупиняє час симуляції; пристрої й далі можна приводити в дію
 Hole to sheet edge	Від отвору до краю листа
 Holes and cutouts by machine	Отвори та вирізи верстатом
+Holes of horizontal rails and ducts counted from	Отвори горизонтальних рейок і каналів відлічують від
+Holes of vertical rails and ducts counted from	Отвори вертикальних рейок і каналів відлічують від
 Holes without a tool of their size	Отвори без інструмента їхнього розміру
 Home	Основне
 Hook distance	Крок гаків
@@ -1755,6 +1758,8 @@ Macros inserted from now on are recorded as macro boxes.	Макроси, вст�
 Macros not read ({})	Непрочитані макроси ({})
 Macros placed on the pages (not printed)	Макроси, розміщені на сторінках (не друкуються)
 Macro…	Макрос…
+Made by hand, as the machining strategy says: {}	Робиться вручну, як задає стратегія обробки: {}
+Made by machine	Робиться на верстаті
 Main earthing busbar	Головна заземлювальна шина
 Main part of the device	Основний виріб пристрою
 Main working window	Головне робоче вікно
@@ -2135,6 +2140,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	В
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Вимк.: отвори та вирізи не входять до схеми свердління та програм верстатів, зроблені вручну або вже є
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Вимк.: протягом року погоди сонцезахист у години, коли сонце світить на робочу площину, залишається як задано, а в інші години піднятий. Увімк.: він залишається як задано протягом усього року
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Вимк.: годинники йдуть за часовим поясом, у якому лежить довгота ділянки. Увімк.: вводиться, на скільки вони випереджають UTC, з урахуванням літнього часу
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Вимкнено: отвори та вирізи цих поверхонь не входять до схеми свердління та програм, якщо елемент не задає інше
 Offer it again	Пропонувати знову
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Зміщення від одного рядка до наступного: донизу для списків, убік для рядків, розташованих поруч
 Older version: {}	Старіша версія: {}
@@ -2514,6 +2520,7 @@ Production wire list and bill of materials	Виробничий перелік �
 Profile name	Назва профілю
 Profiles	Профілі
 Program format	Формат програми
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Програми лише з отворами та вирізами елементів, вибраних у компонуванні шафи, в одному файлі ZIP
 Project (stays unless chosen)	Проєкт (залишається, якщо не вибрано)
 Project access	Доступ до проєкту
 Project and user settings in one dialog	Параметри проєкту й користувача в одному діалозі
@@ -2874,11 +2881,13 @@ Save page as template	Зберегти сторінку як шаблон
 Save page as template…	Зберегти сторінку як шаблон…
 Save programs…	Зберегти програми…
 Save removal list…	Зберегти список на видалення…
+Save selected items…	Зберегти вибрані елементи…
 Save selected wires…	Зберегти вибрані проводи…
 Save selection as macro…	Зберегти виділене як макрос…
 Save shared projects to the project server automatically	Автоматично зберігати спільні проєкти на сервері проєктів
 Save the box content as the macro in the library	Зберегти вміст рамки як макрос у бібліотеці
 Save this program	Зберегти цю програму
+Save ticked faces…	Зберегти позначені грані…
 Save to project server	Зберегти на сервері проєктів
 Save to project server: {}	Зберегти на сервері проєктів: {}
 Save to project server: {} – the connection is lost, saving tries again	Зберегти на сервері проєктів: {} – з'єднання втрачено, збереження спробує знову
@@ -3306,6 +3315,7 @@ Taken over: {} mounting plates and planes, {} items changed	Перейнято �
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Бере позначення точок підключення всіх функцій цього пристрою із шаблонів функцій його виробів
+Takes the item's own setting off: made as the machining strategy says of its surface	Знімає власне налаштування елемента: робиться так, як стратегія обробки задає для його поверхні
 Takes the point out of the route	Вилучає точку зі шляху
 Takes the rights of the role away, whatever other grants give	Позбавляє прав ролі незалежно від того, що надають інші призначення
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Обирає шлях із найменшою вагою: його довжина в кроках сітки, 1,2 за згин і 1,5 за перетнутий провід. Вимк.: проводи розтягуються та зберігають свої кути.

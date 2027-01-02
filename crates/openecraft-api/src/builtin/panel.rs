@@ -443,6 +443,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
             optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
             optional("machining", Kind::Bool, tr_const!("The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)")),
+            optional("machining_preset", Kind::Bool, tr_const!("Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -862,6 +863,7 @@ fn bool_arg(a: &Args, name: &str) -> Option<bool> {
 pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
     let part = openecraft_core::parts::find_part(prj, None, &it.part);
     let part = part.as_deref();
+    let enclosure = prj.layout.enclosures.iter().find(|e| e.items.iter().any(|i| i.id == it.id));
     let mut v = json!({
         "id": it.id,
         "kind": panel::types::item_type(it.kind).key,
@@ -869,7 +871,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "terminal":it.terminal,
         "single_part":it.single_part,
         "owner_device":it.owner_device,"bom_excluded":it.bom_excluded,
-        "mounting_height":prj.layout.enclosures.iter().find(|e|e.items.iter().any(|i|i.id==it.id)).and_then(|e|panel::mounting_height(e,it)),
+        "mounting_height":enclosure.and_then(|e|panel::mounting_height(e,it)),
         "part": it.part,
         "face": item_face_key(prj, it),
         "x": it.x, "y": it.y, "w": it.w, "h": it.h, "z": it.z, "d": it.d,
@@ -883,7 +885,8 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
         "closed":it.closed,"preferred":it.preferred,
-        "machining":!it.not_machined,
+        "machining":enclosure.is_none_or(|e| prj.layout.manufacturing.strategy.machines(e, it, it.face)),
+        "machining_preset":it.not_machined.is_none(),
     });
     if it.kind == ItemKind::Cutout && it.opening.is_cutout() {
         v["shape"] = if it.round { "round" } else { it.cutout.shape.key() }.into();
@@ -1705,7 +1708,10 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     it.closed = closed.unwrap_or(it.closed);
     it.preferred = preferred.unwrap_or(it.preferred);
     if let Some(machining) = bool_arg(a, "machining") {
-        it.not_machined = !machining;
+        it.not_machined = Some(!machining);
+    }
+    if a.flag("machining_preset") {
+        it.not_machined = None;
     }
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}

@@ -1051,6 +1051,7 @@ Only shows what would change	변경될 내용만 표시
 Only the area around the items, in the middle	항목 주변 영역만, 가운데에
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	이 구조와 그 아래에 있는 장치만, 예: =A1, +L1 또는 =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	나중에 번호를 매기려고 붙여넣은 장치만 (-K1?); 다른 장치는 모두 태그를 유지합니다
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	이 항목의 구멍과 컷아웃만, 쉼표로 구분: 장치 태그 또는 항목 ID (기본값: 모두)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	추가 필드는 측면의 식별자에만 있고 페이지 측면의 코드에는 없습니다
 Only the items of this kind, e.g. part, symbol or title_block	이 종류의 항목만 (예: part, symbol 또는 title_block)
 Only the items whose number starts with these segments, e.g. 1.10	번호가 이 세그먼트로 시작하는 항목만, 예: 1.10
@@ -1062,6 +1063,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
 Only the texts of this symbol, wire or cable definition line	이 심볼, 전선 또는 케이블 정의 선의 텍스트만
 Only these devices (tags separated by commas)	이 장치만 (쉼표로 구분한 태그)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	이 면만, 쉼표로 구분: plate, door, left, right, rear, roof, bottom; 개별 판은 door_left, door_right, plane1, plane2, ... (기본값: 모두)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	이 항목만, <kind>:<key> 형식으로 쉼표로 구분 (응답이 나열하는 이름). uncertain으로 표시된 항목은 여기에 지정한 경우에만 전송됩니다. 해당 상태가 마스터 라이브러리의 상태에서 만든 것임을 기록이 보여 주지 않으며, 전송하면 모든 사용자의 상태를 덮어씁니다
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1453,6 +1455,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	프로젝트의 표준을 순서대로, 개별 종류의 목록, 고정된 항목, 각 표준이 가진 항목 수와 함께 보여 줍니다
 Shows which standard a key of a library item resolves from and which standards have it	라이브러리 항목의 키가 어느 표준에서 찾아지는지, 어느 표준에 있는지 보여 줍니다
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	전선 가공 기계에 전달한 전선을 표시합니다: 그 후 새로 추가되거나 변경된 수와 삭제되거나 변경된 내보낸 전선
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	수평 레일과 케이블 덕트의 구멍을 세기 시작하는 쪽: left (왼쪽), right (오른쪽) 또는 even (양 끝 사이에 같은 간격)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	수직 레일과 케이블 덕트의 구멍을 세기 시작하는 쪽: top (위), bottom (아래) 또는 even (양 끝 사이에 같은 간격)
 Side of the plug the cable leaves: socket or pin (default: socket)	케이블이 나가는 플러그 측: socket 또는 pin (기본값: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	부품을 장착하는 랙의 쪽: front(기본) 또는 rear(후면 레일)
 Side the connection comes from: left, right, up or down (default up)	연결이 들어오는 쪽: left, right, up 또는 down (기본 up)
@@ -1518,6 +1522,7 @@ Suggest parts	부품 제안
 Suggests parts for the devices that have none	부품이 없는 장치에 부품을 제안합니다
 Supplementary field: a second text beside the description; not for a code of a page aspect	추가 필드: 설명 외의 두 번째 텍스트. 페이지 측면의 코드에는 사용할 수 없습니다
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	전원 공급(전압, 접지 계통, 단락 전류) 및 도체의 설치 조건. 지정된 값을 변경합니다
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	항목에 다른 설정이 없으면 구멍과 컷아웃을 수작업으로 만드는 표면, 쉼표로 구분: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; 비어 있음: 없음
 Switch checks off, change message levels, accept messages as checked	검사 끄기, 메시지 수준 변경, 메시지를 확인됨으로 승인
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	검사를 켜거나 끄고, 프로젝트가 사용하는 검사 스키마에서 메시지 수준 또는 범주를 설정합니다(list_checks에 표시되는 이름)
 Switches the project options with a condition by the configurator options	조건이 있는 프로젝트 옵션을 컨피규레이터 옵션에 따라 전환합니다
@@ -1550,6 +1555,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	생산 피드백(CSV 또는 JSON)을 적용합니다: 작업, 프로그램, 공정, 항목, 상태, 편차, 시간, 메시지
 Takes pages or page items out of their project option (hidden content is shown again)	페이지 또는 페이지 항목을 프로젝트 옵션에서 제외합니다(숨겨진 내용이 다시 표시됨)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	작업장에서 제거한 후 삭제되거나 변경된 전선을 제거 목록에서 삭제합니다
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	항목 자체의 가공 설정을 해제: 표면과 같이 기계 또는 수작업으로 제작 (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	고정을 해제합니다: 동기화가 항목의 더 새로운 사본을 다시 제공합니다
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	텍스트 크기가 대문자 높이(ISO 3098)가 되기 전에 만든 프로젝트의 텍스트 크기를 넘겨받습니다. scale은 인쇄 높이를 유지하고, scale_round는 0.1 mm로 반올림하며, keep은 숫자를 그대로 둡니다(텍스트가 약 11 % 더 크게 인쇄됨)
 Target language code	대상 언어 코드
@@ -1750,7 +1756,6 @@ Unknown door hinge: {}	알 수 없는 힌지 쪽: {}
 Unknown door leaves: {}	알 수 없는 도어 날개: {}
 Unknown earth electrode: {}	알 수 없는 접지극: {}
 Unknown earthing system: {}	알 수 없는 접지 계통: {}
-Unknown face {}	알 수 없는 면 {}
 Unknown fastening: {}	알 수 없는 고정 방식: {}
 Unknown field object: {}	알 수 없는 필드 개체: {}
 Unknown group kind: {}	알 수 없는 그룹 종류: {}
@@ -1790,11 +1795,13 @@ Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	알 수 없는 모양 {}: rect, round, slot, hexagon 또는 octagon
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}
 Unknown side of a rack: {} (front or rear)	알 수 없는 랙의 쪽: {}(front 또는 rear)
+Unknown side {}	알 수 없는 쪽 {}
 Unknown side {} (socket or pin)	알 수 없는 측 {} (socket 또는 pin)
 Unknown side: {}	알 수 없는 위치: {}
 Unknown source rule: {}	알 수 없는 원본 규칙: {}
 Unknown state: {}	알 수 없는 상태: {}
 Unknown station kind: {}	알 수 없는 스테이션 종류: {}
+Unknown surface {}	알 수 없는 표면 {}
 Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	알 수 없는 텍스트 필드: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition)

@@ -1051,6 +1051,7 @@ Only shows what would change	仅显示将要更改的内容
 Only the area around the items, in the middle	仅显示对象周围的区域，居中
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	仅限此结构及其下的设备，例如 =A1、+L1 或 =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	仅限粘贴后稍后编号的设备 (-K1?)；其他设备均保留其标识符
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	仅这些元素的孔和开孔，用逗号分隔：设备标识或元素 ID（默认：全部）
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	只有方面的标识符有附加字段，页方面的代码没有
 Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only the items whose number starts with these segments, e.g. 1.10	仅限编号以这些分段开头的条目，例如 1.10
@@ -1062,6 +1063,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	仅此设备的符号或此电缆的电缆定义（其标识）
 Only the texts of this symbol, wire or cable definition line	仅此符号、导线或电缆定义线的文本
 Only these devices (tags separated by commas)	仅限这些设备（标识符以逗号分隔）
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	仅这些面，用逗号分隔：plate, door, left, right, rear, roof, bottom；单独的板用 door_left, door_right, plane1, plane2, ...（默认：全部）
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	仅这些条目，格式为 <kind>:<key>，以逗号分隔（回答中列出的名称）。标记为 uncertain 的条目仅在此处指定时才发送：历史未显示其状态是由主库中的状态生成的，发送会为所有人覆盖该状态
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1453,6 +1455,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	按顺序显示项目的标准、单独类型的列表、固定的项以及每个标准包含的项数
 Shows which standard a key of a library item resolves from and which standards have it	显示库项的键从哪个标准解析，以及哪些标准包含它
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	显示导线加工机得到了哪些导线：此后新增或更改的数量，以及被删除或更改的已导出导线
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	水平安装导轨和线槽的孔从哪一侧开始计算：left（左）、right（右）或 even（在两端之间均匀分布）
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	垂直安装导轨和线槽的孔从哪一侧开始计算：top（上）、bottom（下）或 even（在两端之间均匀分布）
 Side of the plug the cable leaves: socket or pin (default: socket)	电缆引出的插头侧：socket 或 pin（默认：socket）
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部件从机架的哪一侧安装：front（默认）或 rear（安装在后导轨上）
 Side the connection comes from: left, right, up or down (default up)	连接进入的一侧：left、right、up 或 down（默认 up）
@@ -1518,6 +1522,7 @@ Suggest parts	建议部件
 Suggests parts for the devices that have none	为没有部件的设备建议部件
 Supplementary field: a second text beside the description; not for a code of a page aspect	附加字段：描述之外的第二个文本；不用于页方面的代码
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	电源进线（电压、接地系统、短路电流）和导体的敷设条件；更改指定的值
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	孔和开孔由手工制作的表面（元素另有设置时除外），用逗号分隔：mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier；空：无
 Switch checks off, change message levels, accept messages as checked	关闭检查、更改消息级别、将消息接受为已检查
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	打开或关闭检查，在项目使用的检查方案中设置其消息级别或类别（名称如 list_checks 所示）
 Switches the project options with a condition by the configurator options	根据配置器选项切换带条件的项目选项
@@ -1550,6 +1555,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
 Takes pages or page items out of their project option (hidden content is shown again)	将页或页元素从其项目选项中移出（隐藏的内容将重新显示）
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	车间取出后，将已删除和更改的导线从移除列表中去掉
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	取消元素自己的加工设置：与其表面一样由机器或手工制作（machining_strategy by_hand）
 Takes the pin back: a sync offers newer copies of the item again	取消固定：同步会再次提供该项的较新副本
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	接管在文本尺寸采用大写字母高度 (ISO 3098) 之前创建的项目的文本尺寸：scale 保持打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值（文本打印时约大 11 %）
 Target language code	目标语言代码
@@ -1750,7 +1756,6 @@ Unknown door hinge: {}	未知的铰链侧：{}
 Unknown door leaves: {}	未知的门扇：{}
 Unknown earth electrode: {}	未知接地极：{}
 Unknown earthing system: {}	未知接地系统：{}
-Unknown face {}	未知面 {}
 Unknown fastening: {}	未知紧固方式：{}
 Unknown field object: {}	未知现场对象：{}
 Unknown group kind: {}	未知组类型：{}
@@ -1790,11 +1795,13 @@ Unknown separator: {}	未知分隔符：{}
 Unknown shape {}: rect, round, slot, hexagon or octagon	未知形状 {}：rect、round、slot、hexagon 或 octagon
 Unknown shield ends: {}	未知屏蔽端：{}
 Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）
+Unknown side {}	未知侧 {}
 Unknown side {} (socket or pin)	未知的侧 {}（socket 或 pin）
 Unknown side: {}	未知方位: {}
 Unknown source rule: {}	未知的来源规则：{}
 Unknown state: {}	未知状态：{}
 Unknown station kind: {}	未知站类型：{}
+Unknown surface {}	未知表面 {}
 Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	未知文本字段：{} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition)

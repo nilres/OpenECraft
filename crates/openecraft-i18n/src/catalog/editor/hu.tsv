@@ -311,6 +311,7 @@ As all sheet metal faces	Mint minden lemezfelület
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As files beside the drawing	Fájlokként a rajz mellett
 As in the project	Ahogy a projektben
+As its surface	Mint a felülete
 As set all year	Egész évben a beállítás szerint
 As set for the device	Az eszköz beállítása szerint
 As set for the project	A projekt beállítása szerint
@@ -1407,6 +1408,8 @@ Holding tabs	Tartóhidak
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
 Holes and cutouts by machine	Furatok és kivágások géppel
+Holes of horizontal rails and ducts counted from	Vízszintes sínek és csatornák furatai számolva innen
+Holes of vertical rails and ducts counted from	Függőleges sínek és csatornák furatai számolva innen
 Holes without a tool of their size	Furatok a méretüknek megfelelő szerszám nélkül
 Home	Kezdőlap
 Hook distance	Kampótávolság
@@ -1758,6 +1761,8 @@ Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt m
 Macros not read ({})	Be nem olvasott makrók ({})
 Macros placed on the pages (not printed)	Az oldalakon elhelyezett makrók (nem nyomtatódnak)
 Macro…	Makró…
+Made by hand, as the machining strategy says: {}	Kézzel készül, ahogy a megmunkálási stratégia mondja: {}
+Made by machine	Géppel készül
 Main earthing busbar	Fő földelősín
 Main part of the device	Az eszköz fő alkatrésze
 Main working window	Fő munkaablak
@@ -2140,6 +2145,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	A 
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Ki: a furatai és kivágásai kimaradnak a furatképből és a gépek programjaiból, kézzel készülnek vagy már megvannak
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Ki: ezeknek a felületeknek a furatai és kivágásai kimaradnak a fúrási képből és a programokból, ha egy elem mást nem mond
 Offer it again	Újbóli felajánlás
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
@@ -2519,6 +2525,7 @@ Production wire list and bill of materials	Gyártási vezetéklista és anyagjeg
 Profile name	Profilnév
 Profiles	Profilok
 Program format	Programformátum
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programok csak a szekrényelrendezésben kijelölt elemek furataival és kivágásaival, egy ZIP-fájlban
 Project (stays unless chosen)	Projekt (marad, ha nincs kiválasztva)
 Project access	Projekthozzáférés
 Project and user settings in one dialog	Projekt- és felhasználói beállítások egy párbeszédablakban
@@ -2879,11 +2886,13 @@ Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
 Save programs…	Programok mentése…
 Save removal list…	Eltávolítási lista mentése…
+Save selected items…	Kijelölt elemek mentése…
 Save selected wires…	Kijelölt vezetékek mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
 Save this program	E program mentése
+Save ticked faces…	Bejelölt felületek mentése…
 Save to project server	Mentés a projektszerverre
 Save to project server: {}	Mentés a projektkiszolgálóra: {}
 Save to project server: {} – the connection is lost, saving tries again	Mentés a projektkiszolgálóra: {} – a kapcsolat megszakadt, a mentés újrapróbálkozik
@@ -3311,6 +3320,7 @@ Taken over: {} mounting plates and planes, {} items changed	Átvett szerelőlapo
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
 Takes the connection point designations of all functions of this device from the function templates of its parts	A készülék összes funkciójának csatlakozásmegnevezéseit az alkatrészei funkciósablonjaiból veszi át
+Takes the item's own setting off: made as the machining strategy says of its surface	Törli az elem saját beállítását: úgy készül, ahogy a megmunkálási stratégia a felületéről mondja
 Takes the point out of the route	Kiveszi a pontot az útvonalból
 Takes the rights of the role away, whatever other grants give	Visszavonja a szerepkör jogosultságait, függetlenül attól, hogy más hozzárendelések mit adnak
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	A legkisebb súlyú utat választja: hossza rácslépésekben, töréspontonként 1,2 és keresztezett vezetékenként 1,5. Ki: a vezetékek megnyúlnak, és megtartják a sarkaikat.

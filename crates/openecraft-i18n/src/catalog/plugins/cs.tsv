@@ -1067,6 +1067,7 @@ Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Jen otvory a výřezy těchto prvků, oddělených čárkami: označení přístrojů nebo ID prvků (výchozí: všechny)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Doplňkové pole mají jen identifikátory aspektu, ne kódy aspektu stránky
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
@@ -1078,6 +1079,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
 Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto symbolu, vodiče nebo čáry definice kabelu
 Only these devices (tags separated by commas)	Pouze tyto přístroje (označení oddělená čárkami)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Jen tyto plochy, oddělené čárkami: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... pro jednotlivé plechy (výchozí: všechny)
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Jen tyto položky, jako <kind>:<key> oddělené čárkami (názvy, které vypisuje odpověď). Položka označená uncertain se odešle jen tehdy, je-li zde uvedena: historie neukazuje, že její stav vznikl ze stavu v hlavní knihovně, který odeslání všem přepíše
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1473,6 +1475,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Zobrazí normy projektu v jejich pořadí, seznamy jednotlivých druhů, připnuté položky a kolik položek každá norma obsahuje
 Shows which standard a key of a library item resolves from and which standards have it	Zobrazí, ze které normy se klíč položky knihovny řeší a které normy jej mají
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Ukáže, které vodiče stroje na vodiče dostaly: kolik je od té doby nových nebo změněných a exportované vodiče, které byly smazány nebo změněny
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Strana, od které se počítají otvory vodorovných lišt a kabelových žlabů: left (vlevo), right (vpravo) nebo even (rovnoměrně mezi oběma konci)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Strana, od které se počítají otvory svislých lišt a kabelových žlabů: top (nahoře), bottom (dole) nebo even (rovnoměrně mezi oběma konci)
 Side of the plug the cable leaves: socket or pin (default: socket)	Strana konektoru, ze které vychází kabel: socket nebo pin (výchozí: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Strana racku, ze které se díl montuje: front (výchozí) nebo rear (na zadní profily)
 Side the connection comes from: left, right, up or down (default up)	Strana, odkud spojení přichází: left, right, up nebo down (výchozí up)
@@ -1538,6 +1542,7 @@ Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
 Supplementary field: a second text beside the description; not for a code of a page aspect	Doplňkové pole: druhý text vedle popisu; ne pro kód aspektu stránky
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Povrchy, jejichž otvory a výřezy se dělají ručně, pokud prvek neříká jinak, oddělené čárkami: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; prázdné: žádné
 Switch checks off, change message levels, accept messages as checked	Vypnout kontroly, změnit úrovně hlášení, přijmout hlášení jako zkontrolovaná
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Zapne nebo vypne kontrolu, nastaví úroveň jejích hlášení nebo její kategorii ve schématu kontroly, které projekt používá (názvy, jak je zobrazuje list_checks)
 Switches the project options with a condition by the configurator options	Přepne projektové volby s podmínkou podle voleb konfigurátoru
@@ -1570,6 +1575,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
 Takes pages or page items out of their project option (hidden content is shown again)	Vyjme stránky nebo prvky stránek z jejich projektové volby (skrytý obsah se opět zobrazí)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Odebere smazané a změněné vodiče ze seznamu k odstranění, jakmile je dílna vyjmula
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Zruší vlastní nastavení obrábění prvku: dělá se strojem nebo ručně jako jeho povrch (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Zruší připnutí: synchronizace opět nabídne novější kopie položky
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Převezme velikosti textů projektu vytvořeného dříve, než byly výškami velkých písmen (ISO 3098): scale zachová tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla (texty se tisknou asi o 11 % větší)
 Target language code	Kód cílového jazyka
@@ -1776,7 +1782,6 @@ Unknown door hinge: {}	Neznámá strana závěsů: {}
 Unknown door leaves: {}	Neznámá křídla dveří: {}
 Unknown earth electrode: {}	Neznámý zemnič: {}
 Unknown earthing system: {}	Neznámá soustava uzemnění: {}
-Unknown face {}	Neznámá plocha {}
 Unknown fastening: {}	Neznámé upevnění: {}
 Unknown field object: {}	Neznámý objekt v poli: {}
 Unknown group kind: {}	Neznámý druh skupiny: {}
@@ -1816,11 +1821,13 @@ Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Neznámý tvar {}: rect, round, slot, hexagon nebo octagon
 Unknown shield ends: {}	Neznámé konce stínění: {}
 Unknown side of a rack: {} (front or rear)	Neznámá strana racku: {} (front nebo rear)
+Unknown side {}	Neznámá strana {}
 Unknown side {} (socket or pin)	Neznámá strana {} (socket nebo pin)
 Unknown side: {}	Neznámá strana: {}
 Unknown source rule: {}	Neznámé pravidlo zdroje: {}
 Unknown state: {}	Neznámý stav: {}
 Unknown station kind: {}	Neznámý druh stanice: {}
+Unknown surface {}	Neznámý povrch {}
 Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)

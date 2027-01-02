@@ -724,6 +724,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Úniková cesta {}: {} lx v nejtmavším bodě jejího středního pásu v nouzovém provozu, požadováno je {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Úniková cesta {}: {} m z ní leží mimo místnosti jejího podlaží nebo v nábytku a nepočítají se
 Estimated	Odhadnuto
+Evenly spaced	Rovnoměrně rozložené
 Every page and all data of the project	Všechny stránky a všechna data projektu
 Every page but the report pages; the report blocks stay to generate them again	Všechny stránky kromě stránek výkazů; bloky výkazů zůstanou, aby je bylo možné znovu vygenerovat
 Every wire of the list was exported already and has not changed since	Každý vodič seznamu už byl exportován a od té doby se nezměnil
@@ -2136,6 +2137,7 @@ Short circuit between {} and {}	Zkrat mezi {} a {}
 Short circuit between {} and {} through {}	Zkrat mezi {} a {} přes {}
 Shut-off valve	Uzavírací ventil
 Side of the connection point designations	Strana označení přípojných bodů
+Side panel	Bočnice
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signál
 Signal and operating devices	Signalizační a ovládací přístroje
@@ -2569,6 +2571,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The section needs a name	Oddíl potřebuje název
 The segment {} has no length to split there	Úsek {} tam nemá délku k rozdělení
+The selection has no hole or cutout to make	Výběr nemá žádný otvor ani výřez k výrobě
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus

@@ -311,6 +311,7 @@ As all sheet metal faces	Som alle pladeflader
 As defined by the check	Som defineret af kontrollen
 As files beside the drawing	Som filer ved siden af tegningen
 As in the project	Som i projektet
+As its surface	Som dets overflade
 As set all year	Som indstillet hele året
 As set for the device	Som indstillet for enheden
 As set for the project	Som angivet for projektet
@@ -1406,6 +1407,8 @@ Holding tabs	Holdetapper
 Holds the time of the simulation; devices can still be operated	Standser simuleringens tid; enhederne kan stadig betjenes
 Hole to sheet edge	Hul til pladekant
 Holes and cutouts by machine	Huller og udskæringer med maskine
+Holes of horizontal rails and ducts counted from	Huller i vandrette skinner og kanaler tælles fra
+Holes of vertical rails and ducts counted from	Huller i lodrette skinner og kanaler tælles fra
 Holes without a tool of their size	Huller uden værktøj i deres størrelse
 Home	Hjem
 Hook distance	Krogafstand
@@ -1757,6 +1760,8 @@ Macros inserted from now on are recorded as macro boxes.	Makroer, der indsættes
 Macros not read ({})	Ikke læste makroer ({})
 Macros placed on the pages (not printed)	Makroer placeret på siderne (udskrives ikke)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Laves i hånden, som bearbejdningsstrategien siger: {}
+Made by machine	Laves på maskine
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
 Main working window	Hovedarbejdsvindue
@@ -2137,6 +2142,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Fra: dets huller og udskæringer udelades af boremønsteret og maskinernes programmer, laves i hånden eller findes allerede
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Fra: over et vejrår er solafskærmningen som indstillet i de timer, hvor solen skinner på arbejdsplanet, og hævet i de øvrige. Til: den forbliver som indstillet hele året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Fra: urene går i den tidszone, grundens længdegrad ligger i. Til: det, de er foran UTC, indtastes, sommertid medregnet
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Fra: hullerne og udskæringerne i disse overflader udelades af boremønstret og programmerne, medmindre et element siger andet
 Offer it again	Tilbyd igen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Forskydning fra én række til den næste: nedad for lister, sidelæns for rækker side om side
 Older version: {}	Ældre version: {}
@@ -2516,6 +2522,7 @@ Production wire list and bill of materials	Produktionsledningsliste og stykliste
 Profile name	Profilnavn
 Profiles	Profiler
 Program format	Programformat
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programmer med kun hullerne og udskæringerne for de elementer, der er valgt i tavlelayoutet, i én ZIP-fil
 Project (stays unless chosen)	Projekt (bliver, hvis ikke valgt)
 Project access	Projektadgang
 Project and user settings in one dialog	Projekt- og brugerindstillinger i én dialog
@@ -2876,11 +2883,13 @@ Save page as template	Gem side som skabelon
 Save page as template…	Gem side som skabelon…
 Save programs…	Gem programmer…
 Save removal list…	Gem liste til fjernelse…
+Save selected items…	Gem valgte elementer…
 Save selected wires…	Gem valgte ledninger…
 Save selection as macro…	Gem markering som makro…
 Save shared projects to the project server automatically	Gem delte projekter automatisk på projektserveren
 Save the box content as the macro in the library	Gem boksens indhold som makroen i biblioteket
 Save this program	Gem dette program
+Save ticked faces…	Gem afkrydsede flader…
 Save to project server	Gem på projektserveren
 Save to project server: {}	Gem på projektserveren: {}
 Save to project server: {} – the connection is lost, saving tries again	Gem på projektserveren: {} – forbindelsen er mistet, gemning prøver igen
@@ -3311,6 +3320,7 @@ Taken over: {} mounting plates and planes, {} items changed	Overtaget: {} monter
 Takes over the layers of a settings scheme, e.g. exported from another project	Overtager lagene fra et indstillingsskema, f.eks. eksporteret fra et andet projekt
 Takes the comments as function texts (matched by address)	Overtager kommentarerne som funktionstekster (tilknyttet via adressen)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Overtager tilslutningsbetegnelserne for alle funktioner i denne enhed fra funktionsskabelonerne for dens artikler
+Takes the item's own setting off: made as the machining strategy says of its surface	Fjerner elementets egen indstilling: laves, som bearbejdningsstrategien siger om dets overflade
 Takes the point out of the route	Fjerner punktet fra vejen
 Takes the rights of the role away, whatever other grants give	Fratager rollens rettigheder, uanset hvad andre tildelinger giver
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Vælger vejen med den laveste vægt: dens længde i gittertrin, 1,2 pr. knæk og 1,5 pr. krydset ledning. Fra: ledningerne strækkes og beholder deres hjørner.

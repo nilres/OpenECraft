@@ -3759,7 +3759,7 @@ fn draw_enclosure_tagged(
     }
     // Drilling pattern (holes hidden under other devices and the labels of ducts are
     // left out); weld studs as a filled dot.
-    for h in crate::production::fixing_points(e, parts, face) {
+    for h in crate::production::fixing_points(e, prj, face) {
         let c = tf(h.pos.x, h.pos.y);
         let covered = !tags.hide_devices && e.items.iter().any(|i| i.kind == ItemKind::Device && i.face == face && i.id != h.item && i.rect().contains(h.pos));
         if covered || labels.iter().any(|r| r.contains(c)) {

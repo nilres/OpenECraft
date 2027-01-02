@@ -302,6 +302,7 @@ As all sheet metal faces	모든 판금 면과 같게
 As defined by the check	검사에서 정의한 대로
 As files beside the drawing	도면 옆의 파일로
 As in the project	프로젝트와 동일
+As its surface	표면과 같음
 As set all year	연중 설정대로
 As set for the device	장치 설정대로
 As set for the project	프로젝트 설정대로
@@ -1370,6 +1371,8 @@ Holding tabs	고정 탭
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
 Holes and cutouts by machine	구멍과 컷아웃를 기계로
+Holes of horizontal rails and ducts counted from	수평 레일과 덕트의 구멍을 세는 기준 쪽
+Holes of vertical rails and ducts counted from	수직 레일과 덕트의 구멍을 세는 기준 쪽
 Holes without a tool of their size	크기에 맞는 공구가 없는 구멍
 Home	홈
 Hook distance	후크 간격
@@ -1708,6 +1711,8 @@ Macros inserted from now on are recorded as macro boxes.	지금부터 삽입되�
 Macros not read ({})	읽지 못한 매크로 ({})
 Macros placed on the pages (not printed)	페이지에 배치된 매크로(인쇄되지 않음)
 Macro…	매크로…
+Made by hand, as the machining strategy says: {}	가공 방식에 따라 수작업으로 제작: {}
+Made by machine	기계로 제작
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
 Main working window	주 작업 창
@@ -2075,6 +2080,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	끔: 구멍과 컷아웃이 드릴 패턴과 기계 프로그램에서 제외됩니다. 수동으로 만들거나 이미 있습니다
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	끔: 항목에 다른 설정이 없으면 이 표면의 구멍과 컷아웃은 드릴 패턴과 프로그램에서 제외됩니다
 Offer it again	다시 제안
 Offset from one row to the next: downwards for lists, sideways for rows side by side	한 행에서 다음 행까지의 오프셋: 목록은 아래쪽, 나란히 놓인 행은 옆쪽
 Older version: {}	이전 버전: {}
@@ -2443,6 +2449,7 @@ Production wire list and bill of materials	생산용 전선 목록 및 자재 �
 Profile name	프로필 이름
 Profiles	프로필
 Program format	프로그램 형식
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	패널 레이아웃에서 선택한 항목의 구멍과 컷아웃만 있는 프로그램, 하나의 ZIP 파일
 Project (stays unless chosen)	프로젝트(선택하지 않으면 유지)
 Project access	프로젝트 액세스
 Project and user settings in one dialog	프로젝트 설정과 사용자 설정을 한 대화 상자에서
@@ -2790,11 +2797,13 @@ Save page as template	페이지를 템플릿으로 저장
 Save page as template…	페이지를 템플릿으로 저장…
 Save programs…	프로그램 저장…
 Save removal list…	제거 목록 저장…
+Save selected items…	선택한 항목 저장…
 Save selected wires…	선택한 전선 저장…
 Save selection as macro…	선택 항목을 매크로로 저장…
 Save shared projects to the project server automatically	공유 프로젝트를 프로젝트 서버에 자동으로 저장
 Save the box content as the macro in the library	박스 내용을 라이브러리에 매크로로 저장
 Save this program	이 프로그램 저장
+Save ticked faces…	선택한 면 저장…
 Save to project server	프로젝트 서버에 저장
 Save to project server: {}	프로젝트 서버에 저장: {}
 Save to project server: {} – the connection is lost, saving tries again	프로젝트 서버에 저장: {} – 연결이 손실되었습니다. 저장을 다시 시도합니다
@@ -3208,6 +3217,7 @@ Taken over: {} mounting plates and planes, {} items changed	적용됨: 장착 �
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)
 Takes the connection point designations of all functions of this device from the function templates of its parts	이 장치의 모든 기능의 연결 지점 명칭을 부품의 기능 템플릿에서 가져옵니다
+Takes the item's own setting off: made as the machining strategy says of its surface	항목 자체의 설정을 해제: 가공 방식이 표면에 대해 정한 대로 제작
 Takes the point out of the route	경로에서 점을 제거합니다
 Takes the rights of the role away, whatever other grants give	다른 권한 부여와 관계없이 역할의 권한을 박탈합니다
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	가중치가 가장 작은 경로를 택합니다: 그리드 단위 길이, 꺾임마다 1.2, 교차하는 전선마다 1.5. 사용 안 함: 전선이 늘어나며 모서리를 유지합니다.

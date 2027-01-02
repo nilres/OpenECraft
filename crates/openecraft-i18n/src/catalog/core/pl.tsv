@@ -732,6 +732,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Droga ewakuacyjna {}: {} lx w najciemniejszym punkcie jej pasa środkowego podczas pracy awaryjnej, wymagane jest {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Droga ewakuacyjna {}: {} m jej długości leży poza pomieszczeniami jej poziomu lub w meblach i nie jest obliczane
 Estimated	Oszacowany
+Evenly spaced	Równomiernie rozłożone
 Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
 Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Every wire of the list was exported already and has not changed since	Każdy przewód listy został już wyeksportowany i od tego czasu się nie zmienił
@@ -2152,6 +2153,7 @@ Short circuit between {} and {}	Zwarcie między {} a {}
 Short circuit between {} and {} through {}	Zwarcie między {} a {} przez {}
 Shut-off valve	Zawór odcinający
 Side of the connection point designations	Strona oznaczeń punktów połączeń
+Side panel	Ściana boczna
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sygnał
 Signal and operating devices	Aparatura sygnalizacyjna i sterownicza
@@ -2589,6 +2591,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The section needs a name	Sekcja musi mieć nazwę
 The segment {} has no length to split there	Odcinek {} nie ma tam długości do podziału
+The selection has no hole or cutout to make	Wybór nie ma otworu ani wycięcia do wykonania
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC

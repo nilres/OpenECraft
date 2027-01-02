@@ -690,6 +690,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	피난 경로 {}: 비상 운전 시 중간 띠의 가장 어두운 점 {} lx, {} lx 요구
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	피난 경로 {}: {} m가 레벨의 방 밖이나 가구 안에 있어 계산되지 않습니다
 Estimated	추정
+Evenly spaced	같은 간격
 Every page and all data of the project	프로젝트의 모든 페이지와 모든 데이터
 Every page but the report pages; the report blocks stay to generate them again	보고서 페이지를 제외한 모든 페이지. 보고서 블록은 다시 생성할 수 있도록 유지됩니다
 Every wire of the list was exported already and has not changed since	목록의 모든 전선은 이미 내보내기되었으며 그 후 변경되지 않았습니다
@@ -2046,6 +2047,7 @@ Short circuit between {} and {}	{}와(과) {} 사이가 단락되었습니다
 Short circuit between {} and {} through {}	{}와(과) {} 사이가 {}을(를) 통해 단락되었습니다
 Shut-off valve	차단 밸브
 Side of the connection point designations	연결 지점 명칭의 쪽
+Side panel	측면 패널
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	신호
 Signal and operating devices	신호 및 조작 장치
@@ -2448,6 +2450,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	구역 [{}]에는 자리 표시자 {}이(가) 필요합니다
 The section needs a name	구역에는 이름이 필요합니다
 The segment {} has no length to split there	세그먼트 {}에는 그곳에서 분할할 길이가 없습니다
+The selection has no hole or cutout to make	선택에 만들 구멍이나 컷아웃이 없습니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The sides of the outline cross or touch each other	외곽선의 변이 서로 교차하거나 닿습니다
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	시뮬레이션이 {} s에서 단계 {} 중에 중단되었습니다: 회로와 PLC 프로그램이 계산할 것이 너무 많습니다. 더 짧게 기다리거나 PLC 사이클을 늘리세요

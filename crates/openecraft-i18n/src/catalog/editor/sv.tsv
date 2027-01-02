@@ -311,6 +311,7 @@ As all sheet metal faces	Som alla plåtytor
 As defined by the check	Som kontrollen definierar
 As files beside the drawing	Som filer bredvid ritningen
 As in the project	Som i projektet
+As its surface	Som dess yta
 As set all year	Som inställt hela året
 As set for the device	Som inställt för enheten
 As set for the project	Enligt projektets inställning
@@ -1406,6 +1407,8 @@ Holding tabs	Hållflikar
 Holds the time of the simulation; devices can still be operated	Stoppar simuleringens tid; apparater kan fortfarande manövreras
 Hole to sheet edge	Hål till plåtkant
 Holes and cutouts by machine	Hål och urtag med maskin
+Holes of horizontal rails and ducts counted from	Hål i vågräta skenor och kanaler räknas från
+Holes of vertical rails and ducts counted from	Hål i lodräta skenor och kanaler räknas från
 Holes without a tool of their size	Hål utan verktyg i sin storlek
 Home	Start
 Hook distance	Krokavstånd
@@ -1757,6 +1760,8 @@ Macros inserted from now on are recorded as macro boxes.	Makron som infogas frå
 Macros not read ({})	Ej lästa makron ({})
 Macros placed on the pages (not printed)	Makron som placerats på sidorna (skrivs inte ut)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Görs för hand, som bearbetningsstrategin säger: {}
+Made by machine	Görs i maskin
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
 Main working window	Huvudarbetsfönster
@@ -2137,6 +2142,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Av: dess hål och urtag utelämnas ur borrmönstret och maskinernas program, görs för hand eller finns redan
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Av: över ett väderår är solskydden som inställda under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga. På: de förblir som inställda hela året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Av: klockorna går i den tidszon där tomtens longitud ligger. På: hur mycket de går före UTC anges, sommartid inräknad
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Av: hålen och urtagen i dessa ytor utelämnas ur borrbilden och programmen, om inte ett objekt säger annat
 Offer it again	Erbjud igen
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Förskjutning från en rad till nästa: nedåt för listor, åt sidan för rader bredvid varandra
 Older version: {}	Äldre version: {}
@@ -2516,6 +2522,7 @@ Production wire list and bill of materials	Tillverkningsledningslista och styckl
 Profile name	Profilnamn
 Profiles	Profiler
 Program format	Programformat
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Program med bara hålen och urtagen för objekten som är valda i skåplayouten, i en ZIP-fil
 Project (stays unless chosen)	Projekt (stannar om det inte väljs)
 Project access	Projektåtkomst
 Project and user settings in one dialog	Projekt- och användarinställningar i en dialogruta
@@ -2876,11 +2883,13 @@ Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
 Save programs…	Spara program…
 Save removal list…	Spara borttagningslista…
+Save selected items…	Spara valda objekt…
 Save selected wires…	Spara valda ledningar…
 Save selection as macro…	Spara markering som makro…
 Save shared projects to the project server automatically	Spara delade projekt automatiskt på projektservern
 Save the box content as the macro in the library	Spara rutans innehåll som makrot i biblioteket
 Save this program	Spara det här programmet
+Save ticked faces…	Spara markerade ytor…
 Save to project server	Spara på projektservern
 Save to project server: {}	Spara på projektservern: {}
 Save to project server: {} – the connection is lost, saving tries again	Spara på projektservern: {} – anslutningen är förlorad, sparandet försöker igen
@@ -3311,6 +3320,7 @@ Taken over: {} mounting plates and planes, {} items changed	Övertaget: {} monte
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Hämtar anslutningspunktsbeteckningarna för alla funktioner i den här apparaten från dess artiklars funktionsmallar
+Takes the item's own setting off: made as the machining strategy says of its surface	Tar bort objektets egen inställning: görs som bearbetningsstrategin säger om dess yta
 Takes the point out of the route	Tar bort punkten från vägen
 Takes the rights of the role away, whatever other grants give	Tar bort rollens behörigheter, oavsett vad andra tilldelningar ger
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Tar vägen med lägst vikt: dess längd i rastersteg, 1,2 per böj och 1,5 per korsad ledning. Av: ledningarna sträcks och behåller sina hörn.

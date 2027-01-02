@@ -311,6 +311,7 @@ As all sheet metal faces	Jak wszystkie powierzchnie blaszane
 As defined by the check	Zgodnie z definicją kontroli
 As files beside the drawing	Jako pliki obok rysunku
 As in the project	Jak w projekcie
+As its surface	Jak jego powierzchnia
 As set all year	Jak ustawiono przez cały rok
 As set for the device	Jak ustawiono dla urządzenia
 As set for the project	Jak ustawiono dla projektu
@@ -1407,6 +1408,8 @@ Holding tabs	Mostki podtrzymujące
 Holds the time of the simulation; devices can still be operated	Zatrzymuje czas symulacji; urządzenia można nadal przełączać
 Hole to sheet edge	Otwór od krawędzi blachy
 Holes and cutouts by machine	Otwory i wycięcia maszynowo
+Holes of horizontal rails and ducts counted from	Otwory poziomych szyn i korytek liczone od
+Holes of vertical rails and ducts counted from	Otwory pionowych szyn i korytek liczone od
 Holes without a tool of their size	Otwory bez narzędzia o ich rozmiarze
 Home	Narzędzia główne
 Hook distance	Odstęp haków
@@ -1758,6 +1761,8 @@ Macros inserted from now on are recorded as macro boxes.	Makra wstawiane od tera
 Macros not read ({})	Nieodczytane makra ({})
 Macros placed on the pages (not printed)	Makra umieszczone na stronach (niedrukowane)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Wykonywane ręcznie, jak mówi strategia obróbki: {}
+Made by machine	Wykonywane maszynowo
 Main earthing busbar	Główna szyna uziemiająca
 Main part of the device	Główny artykuł urządzenia
 Main working window	Główne okno robocze
@@ -2138,6 +2143,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ś
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Wyłączone: otwory i wycięcia są pominięte we wzorze wierceń i programach maszyn, wykonane ręcznie lub już istnieją
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Wył.: zegary chodzą w strefie czasowej, w której leży długość geograficzna działki. Wł.: wpisuje się, o ile wyprzedzają UTC, wliczając czas letni
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Wyłączone: otwory i wycięcia tych powierzchni są pominięte w szablonie wiercenia i programach, chyba że element mówi inaczej
 Offer it again	Proponuj ponownie
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Przesunięcie od jednego wiersza do następnego: w dół dla list, w bok dla wierszy obok siebie
 Older version: {}	Starsza wersja: {}
@@ -2517,6 +2523,7 @@ Production wire list and bill of materials	Produkcyjna lista przewodów i zestaw
 Profile name	Nazwa profilu
 Profiles	Profile
 Program format	Format programu
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programy tylko z otworami i wycięciami elementów wybranych w zabudowie szafy, w jednym pliku ZIP
 Project (stays unless chosen)	Projekt (zostaje, jeśli nie wybrano)
 Project access	Dostęp do projektu
 Project and user settings in one dialog	Ustawienia projektu i użytkownika w jednym oknie dialogowym
@@ -2877,11 +2884,13 @@ Save page as template	Zapisz stronę jako szablon
 Save page as template…	Zapisz stronę jako szablon…
 Save programs…	Zapisz programy…
 Save removal list…	Zapisz listę do usunięcia…
+Save selected items…	Zapisz wybrane elementy…
 Save selected wires…	Zapisz zaznaczone przewody…
 Save selection as macro…	Zapisz zaznaczenie jako makro…
 Save shared projects to the project server automatically	Zapisuj projekty współdzielone na serwerze projektów automatycznie
 Save the box content as the macro in the library	Zapisz zawartość ramki jako makro w bibliotece
 Save this program	Zapisz ten program
+Save ticked faces…	Zapisz zaznaczone powierzchnie…
 Save to project server	Zapisz na serwerze projektów
 Save to project server: {}	Zapisz na serwerze projektów: {}
 Save to project server: {} – the connection is lost, saving tries again	Zapisz na serwerze projektów: {} – połączenie zostało utracone, zapis spróbuje ponownie
@@ -3312,6 +3321,7 @@ Taken over: {} mounting plates and planes, {} items changed	Przejęto płyty i p
 Takes over the layers of a settings scheme, e.g. exported from another project	Przejmuje warstwy ze schematu ustawień, np. wyeksportowanego z innego projektu
 Takes the comments as function texts (matched by address)	Przejmuje komentarze jako teksty funkcji (przyporządkowane według adresu)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Przejmuje oznaczenia punktów połączeń wszystkich funkcji tego urządzenia z szablonów funkcji jego artykułów
+Takes the item's own setting off: made as the machining strategy says of its surface	Usuwa własne ustawienie elementu: wykonany tak, jak strategia obróbki mówi o jego powierzchni
 Takes the point out of the route	Usuwa punkt z drogi
 Takes the rights of the role away, whatever other grants give	Odbiera uprawnienia roli niezależnie od tego, co dają inne przydziały
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Wybiera drogę o najmniejszej wadze: jej długość w krokach siatki, 1,2 za załamanie i 1,5 za skrzyżowany przewód. Wyłączone: przewody się rozciągają i zachowują narożniki.

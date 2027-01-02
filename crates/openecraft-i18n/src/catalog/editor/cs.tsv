@@ -310,6 +310,7 @@ As all sheet metal faces	Jako všechny plechové plochy
 As defined by the check	Podle definice kontroly
 As files beside the drawing	Jako soubory vedle výkresu
 As in the project	Jako v projektu
+As its surface	Jako jeho povrch
 As set all year	Celoročně podle nastavení
 As set for the device	Podle nastavení zařízení
 As set for the project	Podle nastavení projektu
@@ -1405,6 +1406,8 @@ Holding tabs	Přídržné můstky
 Holds the time of the simulation; devices can still be operated	Zastaví čas simulace; přístroje lze dále ovládat
 Hole to sheet edge	Otvor od okraje plechu
 Holes and cutouts by machine	Otvory a výřezy strojem
+Holes of horizontal rails and ducts counted from	Otvory vodorovných lišt a žlabů počítané od
+Holes of vertical rails and ducts counted from	Otvory svislých lišt a žlabů počítané od
 Holes without a tool of their size	Otvory bez nástroje své velikosti
 Home	Domů
 Hook distance	Vzdálenost háků
@@ -1756,6 +1759,8 @@ Macros inserted from now on are recorded as macro boxes.	Makra vložená od tét
 Macros not read ({})	Nenačtená makra ({})
 Macros placed on the pages (not printed)	Makra umístěná na stránkách (netisknou se)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Dělá se ručně, jak říká strategie obrábění: {}
+Made by machine	Dělá se strojem
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
 Main working window	Hlavní pracovní okno
@@ -2136,6 +2141,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vn
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Vypnuto: jeho otvory a výřezy chybí ve vrtacím obrazci a v programech strojů, dělají se ručně nebo už existují
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Vypnuto: hodiny jdou v časovém pásmu, v němž leží zeměpisná délka pozemku. Zapnuto: zadává se, o kolik předcházejí UTC, včetně letního času
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Vypnuto: otvory a výřezy těchto povrchů chybí ve vrtacím plánu a v programech, pokud prvek neříká jinak
 Offer it again	Nabídnout znovu
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Posun z jednoho řádku na další: dolů pro seznamy, do strany pro řádky vedle sebe
 Older version: {}	Starší verze: {}
@@ -2515,6 +2521,7 @@ Production wire list and bill of materials	Výrobní seznam vodičů a kusovník
 Profile name	Název profilu
 Profiles	Profily
 Program format	Formát programu
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programy jen s otvory a výřezy prvků vybraných v rozložení rozvaděče, v jednom souboru ZIP
 Project (stays unless chosen)	Projekt (zůstane, pokud není vybráno)
 Project access	Přístup k projektu
 Project and user settings in one dialog	Nastavení projektu a uživatele v jednom dialogu
@@ -2875,11 +2882,13 @@ Save page as template	Uložit stránku jako šablonu
 Save page as template…	Uložit stránku jako šablonu…
 Save programs…	Uložit programy…
 Save removal list…	Uložit seznam k odstranění…
+Save selected items…	Uložit vybrané prvky…
 Save selected wires…	Uložit vybrané vodiče…
 Save selection as macro…	Uložit výběr jako makro…
 Save shared projects to the project server automatically	Automaticky ukládat sdílené projekty na projektový server
 Save the box content as the macro in the library	Uložit obsah rámečku jako makro do knihovny
 Save this program	Uložit tento program
+Save ticked faces…	Uložit zaškrtnuté plochy…
 Save to project server	Uložit na server projektů
 Save to project server: {}	Uložit na server projektů: {}
 Save to project server: {} – the connection is lost, saving tries again	Uložit na server projektů: {} – spojení je ztraceno, ukládání to zkusí znovu
@@ -3307,6 +3316,7 @@ Taken over: {} mounting plates and planes, {} items changed	Převzaté montážn
 Takes over the layers of a settings scheme, e.g. exported from another project	Převezme vrstvy ze schématu nastavení, např. exportovaného z jiného projektu
 Takes the comments as function texts (matched by address)	Převezme komentáře jako texty funkcí (přiřazené podle adresy)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Převezme označení přípojných bodů všech funkcí tohoto přístroje ze šablon funkcí jeho artiklů
+Takes the item's own setting off: made as the machining strategy says of its surface	Zruší vlastní nastavení prvku: dělá se tak, jak strategie obrábění říká o jeho povrchu
 Takes the point out of the route	Odebere bod z cesty
 Takes the rights of the role away, whatever other grants give	Odebere práva role bez ohledu na to, co dávají jiná přidělení
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Zvolí cestu s nejmenší váhou: její délka v krocích mřížky, 1,2 za ohyb a 1,5 za křížený vodič. Vypnuto: vodiče se natáhnou a ponechají si rohy.

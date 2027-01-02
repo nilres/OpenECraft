@@ -310,6 +310,7 @@ As all sheet metal faces	Как все листовые поверхности
 As defined by the check	Как задано проверкой
 As files beside the drawing	Файлами рядом с чертежом
 As in the project	Как в проекте
+As its surface	Как его поверхность
 As set all year	Как задано, весь год
 As set for the device	Как задано для устройства
 As set for the project	Как задано для проекта
@@ -1404,6 +1405,8 @@ Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
 Holes and cutouts by machine	Отверстия и вырезы на станке
+Holes of horizontal rails and ducts counted from	Отверстия горизонтальных реек и каналов отсчитываются от
+Holes of vertical rails and ducts counted from	Отверстия вертикальных реек и каналов отсчитываются от
 Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
@@ -1755,6 +1758,8 @@ Macros inserted from now on are recorded as macro boxes.	Макросы, вст�
 Macros not read ({})	Непрочитанные макросы ({})
 Macros placed on the pages (not printed)	Макросы, размещённые на листах (не печатаются)
 Macro…	Макрос…
+Made by hand, as the machining strategy says: {}	Делается вручную, как задаёт стратегия обработки: {}
+Made by machine	Делается на станке
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
 Main working window	Главное рабочее окно
@@ -2135,6 +2140,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	О
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Выключено: отверстия и вырезы этих поверхностей не входят в схему сверления и программы, если элемент не задаёт иное
 Offer it again	Предлагать снова
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Смещение от одной строки к следующей: вниз для списков, вбок для строк, расположенных рядом
 Older version: {}	Более старая версия: {}
@@ -2514,6 +2520,7 @@ Production wire list and bill of materials	Производственный сп
 Profile name	Имя профиля
 Profiles	Профили
 Program format	Формат программы
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Программы только с отверстиями и вырезами элементов, выбранных в компоновке шкафа, в одном файле ZIP
 Project (stays unless chosen)	Проект (остаётся, если не выбрано)
 Project access	Доступ к проекту
 Project and user settings in one dialog	Настройки проекта и пользователя в одном диалоге
@@ -2874,11 +2881,13 @@ Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
 Save programs…	Сохранить программы…
 Save removal list…	Сохранить список на удаление…
+Save selected items…	Сохранить выбранные элементы…
 Save selected wires…	Сохранить выбранные провода…
 Save selection as macro…	Сохранить выделенное как макрос…
 Save shared projects to the project server automatically	Автоматически сохранять общие проекты на сервере проектов
 Save the box content as the macro in the library	Сохранить содержимое рамки как макрос в библиотеке
 Save this program	Сохранить эту программу
+Save ticked faces…	Сохранить отмеченные поверхности…
 Save to project server	Сохранить на сервере проектов
 Save to project server: {}	Сохранить на сервере проектов: {}
 Save to project server: {} – the connection is lost, saving tries again	Сохранить на сервере проектов: {} – соединение потеряно, сохранение повторит попытку
@@ -3306,6 +3315,7 @@ Taken over: {} mounting plates and planes, {} items changed	Перенято м�
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Принимает обозначения точек подключения всех функций этого устройства из шаблонов функций его изделий
+Takes the item's own setting off: made as the machining strategy says of its surface	Снимает собственную настройку элемента: делается так, как стратегия обработки задаёт для его поверхности
 Takes the point out of the route	Убирает точку из пути
 Takes the rights of the role away, whatever other grants give	Отнимает права роли независимо от того, что дают другие назначения
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Выбирает путь с наименьшим весом: его длина в шагах сетки, 1,2 за изгиб и 1,5 за пересечённый провод. Выкл.: провода растягиваются и сохраняют свои углы.

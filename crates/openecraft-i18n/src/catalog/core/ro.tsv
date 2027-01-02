@@ -723,6 +723,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Cale de evacuare {}: {} lx în cel mai întunecat punct al benzii sale centrale în funcționare de siguranță, se cer {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Cale de evacuare {}: {} m din ea se află în afara încăperilor nivelului ei sau în mobilier și nu sunt calculați
 Estimated	Estimat
+Evenly spaced	Distribuite uniform
 Every page and all data of the project	Toate paginile și toate datele proiectului
 Every page but the report pages; the report blocks stay to generate them again	Toate paginile, cu excepția paginilor de raport; blocurile de raport rămân pentru a le genera din nou
 Every wire of the list was exported already and has not changed since	Fiecare conductor din listă a fost deja exportat și nu s-a schimbat de atunci
@@ -2135,6 +2136,7 @@ Short circuit between {} and {}	Scurtcircuit între {} și {}
 Short circuit between {} and {} through {}	Scurtcircuit între {} și {} prin {}
 Shut-off valve	Robinet de închidere
 Side of the connection point designations	Partea denumirilor punctelor de conexiune
+Side panel	Perete lateral
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Semnal
 Signal and operating devices	Dispozitive de semnalizare și comandă
@@ -2568,6 +2570,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Secțiunea [{}] are nevoie de substituenții {}
 The section needs a name	Secțiunea are nevoie de un nume
 The segment {} has no length to split there	Segmentul {} nu are acolo lungime de împărțit
+The selection has no hole or cutout to make	Selecția nu are nicio gaură sau decupaj de făcut
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The sides of the outline cross or touch each other	Laturile conturului se intersectează sau se ating
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simularea s-a oprit la {} s în pasul {}: circuitul și programul PLC au prea mult de calculat. Așteptați mai puțin sau dați PLC-ului un ciclu mai lung

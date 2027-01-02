@@ -1066,6 +1066,7 @@ Only shows what would change	Только показывает, что изме�
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Только отверстия и вырезы этих элементов через запятую: обозначения устройств или идентификаторы элементов (по умолчанию: все)
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
@@ -1077,6 +1078,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Только символы этого устройства или определения кабеля этого кабеля (его обозначение)
 Only the texts of this symbol, wire or cable definition line	Только тексты этого символа, провода или линии определения кабеля
 Only these devices (tags separated by commas)	Только эти устройства (обозначения через запятую)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Только эти поверхности через запятую: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... для отдельных листов (по умолчанию: все)
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Только эти элементы, в виде <kind>:<key> через запятую (имена, которые перечисляет ответ). Элемент с пометкой uncertain отправляется, только если назван здесь: история не показывает, что его состояние получено из состояния в главной библиотеке, которое отправка перезапишет для всех
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Только эти виды, через запятую: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1472,6 +1474,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показывает стандарты проекта в их порядке, списки отдельных видов, закреплённые элементы и сколько элементов содержит каждый стандарт
 Shows which standard a key of a library item resolves from and which standards have it	Показывает, из какого стандарта находится ключ элемента библиотеки и в каких стандартах он есть
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Показывает, какие провода получили станки обработки проводов: сколько с тех пор новых или изменённых, и экспортированные провода, которые удалены или изменены
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Сторона, от которой отсчитываются отверстия горизонтальных реек и кабельных каналов: left (слева), right (справа) или even (равномерно между концами)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Сторона, от которой отсчитываются отверстия вертикальных реек и кабельных каналов: top (сверху), bottom (снизу) или even (равномерно между концами)
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
@@ -1537,6 +1541,7 @@ Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
 Supplementary field: a second text beside the description; not for a code of a page aspect	Дополнительное поле: второй текст рядом с описанием; не для кода аспекта листа
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Поверхности, отверстия и вырезы которых делают вручную, если элемент не задаёт иное, через запятую: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; пусто: нет
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Включает или отключает проверку, задаёт уровень её сообщений или её категорию в схеме проверки, которую использует проект (имена, как показывает list_checks)
 Switches the project options with a condition by the configurator options	Переключает опции проекта с условием по параметрам конфигуратора
@@ -1569,6 +1574,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
 Takes pages or page items out of their project option (hidden content is shown again)	Исключает листы или элементы листов из их опции проекта (скрытое содержимое снова отображается)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Убирает удалённые и изменённые провода из списка на удаление, когда мастерская их извлекла
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Снимает собственную настройку обработки элемента: на станке или вручную, как его поверхность (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Снимает закрепление: синхронизация снова предлагает более новые копии элемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводит размеры текстов проекта, созданного до того, как они стали высотами прописных букв (ISO 3098): scale сохраняет высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа (тексты печатаются примерно на 11 % крупнее)
 Target language code	Код целевого языка
@@ -1775,7 +1781,6 @@ Unknown door hinge: {}	Неизвестная сторона петель: {}
 Unknown door leaves: {}	Неизвестные створки двери: {}
 Unknown earth electrode: {}	Неизвестный заземлитель: {}
 Unknown earthing system: {}	Неизвестный тип системы заземления: {}
-Unknown face {}	Неизвестная поверхность {}
 Unknown fastening: {}	Неизвестное крепление: {}
 Unknown field object: {}	Неизвестный полевой объект: {}
 Unknown group kind: {}	Неизвестный вид группы: {}
@@ -1815,11 +1820,13 @@ Unknown separator: {}	Неизвестный разделитель: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Неизвестная форма {}: rect, round, slot, hexagon или octagon
 Unknown shield ends: {}	Неизвестные концы экрана: {}
 Unknown side of a rack: {} (front or rear)	Неизвестная сторона стойки: {} (front или rear)
+Unknown side {}	Неизвестная сторона {}
 Unknown side {} (socket or pin)	Неизвестная сторона {} (socket или pin)
 Unknown side: {}	Неизвестная сторона: {}
 Unknown source rule: {}	Неизвестное правило источника: {}
 Unknown state: {}	Неизвестное состояние: {}
 Unknown station kind: {}	Неизвестный вид станции: {}
+Unknown surface {}	Неизвестный тип поверхности {}
 Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Неизвестное текстовое поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition)

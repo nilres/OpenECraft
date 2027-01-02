@@ -317,6 +317,7 @@ As all sheet metal faces	Tüm sac yüzeyler gibi
 As defined by the check	Kontrolün tanımladığı gibi
 As files beside the drawing	Çizimin yanında dosyalar olarak
 As in the project	Projedeki gibi
+As its surface	Yüzeyi gibi
 As placed	Yerleştirildiği gibi
 As set all year	Yıl boyunca ayarlandığı gibi
 As set for the device	Cihaz için ayarlandığı gibi
@@ -1460,6 +1461,8 @@ Holding tabs	Tutma köprüleri
 Holds the time of the simulation; devices can still be operated	Simülasyonun zamanını durdurur; cihazlara yine de kumanda edilebilir
 Hole to sheet edge	Delikten sac kenarına
 Holes and cutouts by machine	Delikler ve kesimler makineyle
+Holes of horizontal rails and ducts counted from	Yatay ray ve kanal deliklerinin sayıldığı taraf
+Holes of vertical rails and ducts counted from	Dikey ray ve kanal deliklerinin sayıldığı taraf
 Holes without a tool of their size	Boyutunda takımı olmayan delikler
 Home	Giriş
 Hook distance	Kanca aralığı
@@ -1821,6 +1824,8 @@ Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen ma
 Macros not read ({})	Okunamayan makrolar ({})
 Macros placed on the pages (not printed)	Sayfalara yerleştirilen makrolar (yazdırılmaz)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	İşleme stratejisine göre elle yapılır: {}
+Made by machine	Makineyle yapılır
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
 Main working window	Ana çalışma penceresi
@@ -2208,6 +2213,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	D�
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Kapalı: delikleri ve kesimleri delik şablonuna ve makinelerin programlarına alınmaz, elle yapılır veya zaten vardır
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Kapalı: bir hava durumu yılı boyunca güneşlikler, güneşin çalışma düzlemine vurduğu saatlerde ayarlandığı gibi, diğerlerinde kaldırılmış olur. Açık: tüm yıl ayarlandığı gibi kalırlar
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Kapalı: saatler arsanın boylamının içinde bulunduğu saat diliminde işler. Açık: UTC'den ne kadar ileride oldukları yazılır, yaz saati dahil
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Kapalı: bir öğe aksini söylemedikçe bu yüzeylerin delikleri ve kesimleri delme şablonuna ve programlara alınmaz
 Offer it again	Yeniden öner
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Bir satırdan sonrakine kaydırma: listeler için aşağı doğru, yan yana satırlar için yana doğru
 Older version: {}	Daha eski sürüm: {}
@@ -2594,6 +2600,7 @@ Profile name	Profil adı
 Profiles	Profiller
 Program default ({})	Program varsayılanı ({})
 Program format	Program formatı
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Yalnızca pano yerleşiminde seçilen öğelerin deliklerini ve kesimlerini içeren programlar, tek bir ZIP dosyasında
 Project (stays unless chosen)	Proje (seçilmezse kalır)
 Project access	Proje erişimi
 Project and user settings in one dialog	Proje ve kullanıcı ayarları tek iletişim kutusunda
@@ -2961,11 +2968,13 @@ Save page as template	Sayfayı şablon olarak kaydet
 Save page as template…	Sayfayı şablon olarak kaydet…
 Save programs…	Programları kaydet…
 Save removal list…	Çıkarma listesini kaydet…
+Save selected items…	Seçili öğeleri kaydet…
 Save selected wires…	Seçili telleri kaydet…
 Save selection as macro…	Seçimi makro olarak kaydet…
 Save shared projects to the project server automatically	Paylaşılan projeleri proje sunucusuna otomatik olarak kaydet
 Save the box content as the macro in the library	Kutu içeriğini kütüphanede makro olarak kaydet
 Save this program	Bu programı kaydet
+Save ticked faces…	İşaretli yüzeyleri kaydet…
 Save to project server	Proje sunucusuna kaydet
 Save to project server: {}	Proje sunucusuna kaydet: {}
 Save to project server: {} – the connection is lost, saving tries again	Proje sunucusuna kaydet: {} – bağlantı kesildi, kaydetme yeniden dener
@@ -3407,6 +3416,7 @@ Takes over the layers of a settings scheme, e.g. exported from another project	B
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Bu cihazın tüm fonksiyonlarının bağlantı noktası tanımlarını parçalarının fonksiyon şablonlarından alır
 Takes the defaults of new mounting layout pages from Settings › Mounting layout	Yeni montaj planı sayfalarının varsayılanlarını Ayarlar › Montaj planı bölümünden alır
+Takes the item's own setting off: made as the machining strategy says of its surface	Öğenin kendi ayarını kaldırır: işleme stratejisi yüzeyi için ne diyorsa öyle yapılır
 Takes the point out of the route	Noktayı yoldan çıkarır
 Takes the rights of the role away, whatever other grants give	Diğer atamalar ne verirse versin rolün haklarını geri alır
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	En düşük ağırlıklı yolu seçer: ızgara adımı cinsinden uzunluğu, büküm başına 1,2 ve kesişilen tel başına 1,5. Kapalı: teller uzar ve köşelerini korur.

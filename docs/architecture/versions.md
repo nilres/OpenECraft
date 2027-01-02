@@ -222,10 +222,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
-- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
+- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save. The field is left out while the item has no setting of its own; false says that the machine makes them although the surface is made by hand.
 
 **Manufacturing and wiring**
 
+- The surfaces whose holes and cutouts are made by hand, and the sides from which the holes of horizontal and vertical mounting rails and cable ducts are counted (`Strategy::by_hand`, `holes_from_x`, `holes_from_y`, F26.1), left out at their defaults; 0.1.8 would make all surfaces and space the holes evenly.
 - The tool of holes without one of their size with its largest difference (`Strategy::next_tool`, `next_limit`, F26.3) and the diameters a machine makes with a tool of another size (`Machine::exceptions`, F26.3).
 - The program format of a machine as a template (`Dialect::Template`, `Machine::template`, F26.5); 0.1.8 cannot read it.
 - The names of the programs of a machine (`Machine::program_name`, F26.2).

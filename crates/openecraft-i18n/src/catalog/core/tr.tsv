@@ -727,6 +727,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Kaçış yolu {}: acil durum işletiminde orta şeridinin en karanlık noktasında {} lx, istenen {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Kaçış yolu {}: {} m'si seviyesinin odalarının dışında veya mobilya içinde kalır ve hesaplanmaz
 Estimated	Tahmini
+Evenly spaced	Eşit aralıklı
 Every page and all data of the project	Projenin tüm sayfaları ve tüm verileri
 Every page but the report pages; the report blocks stay to generate them again	Rapor sayfaları dışındaki tüm sayfalar; rapor blokları onları yeniden oluşturmak için kalır
 Every wire of the list was exported already and has not changed since	Listedeki her tel zaten dışa aktarıldı ve o zamandan beri değişmedi
@@ -2142,6 +2143,7 @@ Short circuit between {} and {}	{} ile {} arasında kısa devre
 Short circuit between {} and {} through {}	{} ile {} arasında {} üzerinden kısa devre
 Shut-off valve	Kesme vanası
 Side of the connection point designations	Bağlantı noktası tanımlarının tarafı
+Side panel	Yan panel
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinyal
 Signal and operating devices	Sinyal ve kumanda cihazları
@@ -2577,6 +2579,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The section needs a name	Bölümün bir ada ihtiyacı var
 The segment {} has no length to split there	Bölüm {} orada ayrılacak uzunluğa sahip değil
+The selection has no hole or cutout to make	Seçimde yapılacak delik veya kesim yok
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin

@@ -310,6 +310,7 @@ As all sheet metal faces	Ca toate fețele din tablă
 As defined by the check	Așa cum este definit de verificare
 As files beside the drawing	Ca fișiere lângă desen
 As in the project	Ca în proiect
+As its surface	Ca suprafața sa
 As set all year	Așa cum sunt setate, tot anul
 As set for the device	Conform dispozitivului
 As set for the project	Conform setării proiectului
@@ -1405,6 +1406,8 @@ Holding tabs	Punți de fixare
 Holds the time of the simulation; devices can still be operated	Oprește timpul simulării; dispozitivele pot fi acționate în continuare
 Hole to sheet edge	Gaură față de marginea tablei
 Holes and cutouts by machine	Găuri și decupaje cu mașina
+Holes of horizontal rails and ducts counted from	Găurile șinelor și canalelor orizontale numărate de la
+Holes of vertical rails and ducts counted from	Găurile șinelor și canalelor verticale numărate de la
 Holes without a tool of their size	Găuri fără o sculă de mărimea lor
 Home	Pornire
 Hook distance	Distanța cârligelor
@@ -1756,6 +1759,8 @@ Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de
 Macros not read ({})	Macro-uri necitite ({})
 Macros placed on the pages (not printed)	Macro-uri plasate pe pagini (netipărite)
 Macro…	Macro…
+Made by hand, as the machining strategy says: {}	Făcut manual, cum spune strategia de prelucrare: {}
+Made by machine	Făcut de mașină
 Main earthing busbar	Bara principală de împământare
 Main part of the device	Articolul principal al echipamentului
 Main working window	Fereastra de lucru principală
@@ -2136,6 +2141,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Di
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Dezactivat: găurile și decupajele lui lipsesc din șablonul de găurire și din programele mașinilor, făcute manual sau deja existente
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Dezactivat: pe un an meteorologic, jaluzelele sunt așa cum sunt setate în orele în care soarele luminează planul util și ridicate în celelalte. Activat: rămân așa cum sunt setate tot anul
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Dezactivat: ceasurile merg în fusul orar în care se află longitudinea terenului. Activat: avansul lor față de UTC este introdus, cu ora de vară inclusă
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Oprit: găurile și decupajele acestor suprafețe sunt omise din schema de găurire și din programe, dacă un element nu spune altceva
 Offer it again	Oferă din nou
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Decalajul de la un rând la următorul: în jos pentru liste, lateral pentru rânduri alăturate
 Older version: {}	Versiune mai veche: {}
@@ -2515,6 +2521,7 @@ Production wire list and bill of materials	Listă de conductoare pentru producț
 Profile name	Nume profil
 Profiles	Profiluri
 Program format	Formatul programului
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programe doar cu găurile și decupajele elementelor selectate în dispunerea dulapului, într-un fișier ZIP
 Project (stays unless chosen)	Proiect (rămâne dacă nu este ales)
 Project access	Acces la proiect
 Project and user settings in one dialog	Setările proiectului și ale utilizatorului într-un singur dialog
@@ -2875,11 +2882,13 @@ Save page as template	Salvare pagină ca șablon
 Save page as template…	Salvare pagină ca șablon…
 Save programs…	Salvează programele…
 Save removal list…	Salvare listă de eliminare…
+Save selected items…	Salvează elementele selectate…
 Save selected wires…	Salvare conductoare selectate…
 Save selection as macro…	Salvare selecție ca macro…
 Save shared projects to the project server automatically	Salvează automat proiectele partajate pe serverul de proiecte
 Save the box content as the macro in the library	Salvarea conținutului casetei ca macro în bibliotecă
 Save this program	Salvează acest program
+Save ticked faces…	Salvează fețele bifate…
 Save to project server	Salvare pe serverul de proiecte
 Save to project server: {}	Salvează pe serverul de proiecte: {}
 Save to project server: {} – the connection is lost, saving tries again	Salvează pe serverul de proiecte: {} – conexiunea s-a pierdut, salvarea încearcă din nou
@@ -3307,6 +3316,7 @@ Taken over: {} mounting plates and planes, {} items changed	Preluate: {} plăci 
 Takes over the layers of a settings scheme, e.g. exported from another project	Preia straturile dintr-o schemă de setări, de ex. exportată din alt proiect
 Takes the comments as function texts (matched by address)	Preia comentariile ca texte de funcție (asociate după adresă)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Preia denumirile punctelor de conexiune ale tuturor funcțiilor acestui dispozitiv din șabloanele de funcție ale articolelor sale
+Takes the item's own setting off: made as the machining strategy says of its surface	Elimină setarea proprie elementului: făcut așa cum spune strategia de prelucrare despre suprafața sa
 Takes the point out of the route	Elimină punctul de pe cale
 Takes the rights of the role away, whatever other grants give	Retrage drepturile rolului, indiferent de ce acordă alte atribuiri
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Alege drumul cu cea mai mică pondere: lungimea în pași de grilă, 1,2 pe cot și 1,5 pe fir încrucișat. Dezactivat: firele se întind și își păstrează colțurile.

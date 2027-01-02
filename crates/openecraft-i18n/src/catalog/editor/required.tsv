@@ -493,6 +493,7 @@ As files beside the drawing	Als Dateien neben der Zeichnung	En fichiers à côt�
 As functions in general	Wie Funktionen allgemein	Comme les fonctions en général	Como las funciones en general
 As in ISO 1219-2	Wie in ISO 1219-2	Comme dans ISO 1219-2	Como en ISO 1219-2
 As in the project	Wie im Projekt	Comme dans le projet	Como en el proyecto
+As its surface	Wie die Oberfläche	Comme sa surface	Como su superficie
 As placed	Wie platziert	Comme placé	Como se colocó
 As set all year	Ganzjährig wie eingestellt	Comme réglés toute l'année	Como ajustadas todo el año
 As set for the device	Wie am Gerät eingestellt	Comme défini pour l'appareil	Según el dispositivo
@@ -2165,6 +2166,8 @@ Holds the program at its next step until you resume it	Hält das Programm beim n
 Holds the time of the simulation; devices can still be operated	Hält die Zeit der Simulation an; Betriebsmittel lassen sich weiter betätigen	Arrête le temps de la simulation ; les appareils peuvent toujours être actionnés	Detiene el tiempo de la simulación; los dispositivos se pueden seguir accionando
 Hole to sheet edge	Bohrung zum Blechrand	Perçage au bord de la tôle	Taladro al borde de la chapa
 Holes and cutouts by machine	Bohrungen und Ausschnitte durch die Maschine	Trous et découpes par la machine	Taladros y recortes con la máquina
+Holes of horizontal rails and ducts counted from	Bohrungen waagrechter Schienen und Kanäle gezählt von	Perçages des rails et goulottes horizontaux comptés depuis	Taladros de carriles y canaletas horizontales contados desde
+Holes of vertical rails and ducts counted from	Bohrungen senkrechter Schienen und Kanäle gezählt von	Perçages des rails et goulottes verticaux comptés depuis	Taladros de carriles y canaletas verticales contados desde
 Holes without a tool of their size	Bohrungen ohne Werkzeug ihrer Größe	Perçages sans outil de leur taille	Taladros sin herramienta de su tamaño
 Home	Start	Accueil	Inicio
 Home of the view cube goes to this view; click for the usual one	Start am Ansichtswürfel führt zu dieser Ansicht; Klick für die übliche	Accueil du cube de vue mène à cette vue ; cliquez pour la vue habituelle	Inicio del cubo de vistas lleva a esta vista; clic para la habitual
@@ -2650,6 +2653,8 @@ Macros inserted from now on are recorded as macro boxes.	Ab jetzt eingefügte Ma
 Macros not read ({})	Nicht gelesene Makros ({})	Macros non lues ({})	Macros no leídas ({})
 Macros placed on the pages (not printed)	Auf den Seiten platzierte Makros (nicht gedruckt)	Macros placées sur les pages (non imprimées)	Macros colocadas en las páginas (no se imprimen)
 Macro…	Makro…	Macro…	Macro…
+Made by hand, as the machining strategy says: {}	Von Hand gemacht, wie es die Bearbeitungsstrategie sagt: {}	Fait à la main, comme le dit la stratégie d'usinage : {}	Hecho a mano, como dice la estrategia de mecanizado: {}
+Made by machine	Von der Maschine gemacht	Fait par la machine	Hecho a máquina
 Made the pull request #{}	Pull Request #{} erstellt	Pull request n° {} créée	Pull request n.º {} creado
 Main earthing busbar	Haupterdungsschiene	Borne principale de terre	Barra principal de tierra
 Main part of the device	Hauptartikel des Betriebsmittels	Article principal du matériel	Artículo principal del equipo
@@ -3208,6 +3213,7 @@ Off: no triangle with the revision index, also where the revision style puts one
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Aus: Über ein Wetterjahr ist der Sonnenschutz in den Stunden, in denen die Sonne auf die Nutzebene scheint, wie eingestellt und in den anderen hochgezogen. Ein: Er bleibt das ganze Jahr wie eingestellt	Désactivé : sur une année météorologique, les stores sont comme réglés aux heures où le soleil éclaire le plan utile, et relevés aux autres. Activé : ils restent comme réglés toute l'année	Desactivado: a lo largo de un año meteorológico las persianas están como ajustadas en las horas en que el sol da en el plano de trabajo, y subidas en las demás. Activado: se quedan como ajustadas todo el año
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Aus: Die Uhren gehen in der Zeitzone, in der die Länge des Grundstücks liegt. Ein: Was sie der UTC vorausgehen, wird eingegeben, die Sommerzeit eingerechnet	Désactivé : les horloges suivent le fuseau horaire où se trouve la longitude du terrain. Activé : leur avance sur l'UTC est saisie, heure d'été comprise	Desactivado: los relojes van en el huso horario en el que está la longitud de la parcela. Activado: se introduce lo que adelantan al UTC, incluido el horario de verano
 Off: the colour of the revision style's mark, else the highlight colour	Aus: die Farbe der Markierung des Revisionsstils, sonst die Hervorhebungsfarbe	Désactivé : la couleur de la marque du style de révision, sinon la couleur de surbrillance	Desactivado: el color de la marca del estilo de revisión; si no, el color de resaltado
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Aus: Die Bohrungen und Ausschnitte dieser Oberflächen fehlen im Bohrbild und in den Programmen, wenn ein Element nichts anderes sagt	Désactivé : les perçages et découpes de ces surfaces sont absents du plan de perçage et des programmes, sauf si un élément dit autre chose	Desactivado: los taladros y recortes de estas superficies se omiten del plano de taladrado y de los programas, salvo que un elemento diga otra cosa
 Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Versatz von einer Zeile zur nächsten: nach unten für Listen, seitlich für nebeneinanderliegende Zeilen	Décalage d'une ligne à la suivante : vers le bas pour les listes, sur le côté pour des lignes côte à côte	Desplazamiento de una fila a la siguiente: hacia abajo para listas, hacia el lado para filas una junto a otra
@@ -3726,6 +3732,7 @@ Program of the AI agent	Programm des KI-Agenten	Programme de l'agent IA	Programa
 Programs and AI agents	Programme und KI-Agenten	Programmes et agents IA	Programas y agentes de IA
 Programs and AI agents and the check settings: {}	Programme und KI-Agenten und die Prüfeinstellungen: {}	Programmes et agents IA et les réglages de vérification : {}	Programas y agentes de IA y los ajustes de comprobación: {}
 Programs in your own git settings (git config --global) are used	Programme in Ihren eigenen git-Einstellungen (git config --global) werden verwendet	Les programmes de vos propres réglages git (git config --global) sont utilisés	Los programas de sus propios ajustes de git (git config --global) sí se usan
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programme nur mit den Bohrungen und Ausschnitten der im Schaltschrankaufbau ausgewählten Elemente, in einer ZIP-Datei	Programmes avec seulement les perçages et découpes des éléments sélectionnés dans l'implantation, dans un fichier ZIP	Programas solo con los taladros y recortes de los elementos seleccionados en la disposición del armario, en un archivo ZIP
 Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project (stays unless chosen)	Projekt (bleibt, wenn nicht gewählt)	Projet (reste sauf choix)	Proyecto (se queda si no se elige)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
@@ -4262,11 +4269,13 @@ Save page as template…	Seite als Vorlage speichern…	Enregistrer la page comm
 Save programs…	Programme speichern…	Enregistrer les programmes…	Guardar programas…
 Save removal list…	Ausbauliste speichern…	Enregistrer la liste de retrait…	Guardar lista de retirada…
 Save scheme	Schema speichern	Enregistrer le schéma	Guardar esquema
+Save selected items…	Ausgewählte Elemente speichern…	Enregistrer les éléments sélectionnés…	Guardar los elementos seleccionados…
 Save selected wires…	Ausgewählte Leitungen speichern…	Enregistrer les fils sélectionnés…	Guardar hilos seleccionados…
 Save selection as macro…	Auswahl als Makro speichern…	Enregistrer la sélection comme macro…	Guardar selección como macro…
 Save shared projects to the project server automatically	Gemeinsame Projekte automatisch auf dem Projektserver speichern	Enregistrer automatiquement les projets partagés sur le serveur de projets	Guardar automáticamente los proyectos compartidos en el servidor de proyectos
 Save the box content as the macro in the library	Inhalt des Kastens als Makro in der Bibliothek speichern	Enregistrer le contenu de la boîte comme macro dans la bibliothèque	Guardar el contenido de la caja como macro en la biblioteca
 Save this program	Dieses Programm speichern	Enregistrer ce programme	Guardar este programa
+Save ticked faces…	Angehakte Flächen speichern…	Enregistrer les faces cochées…	Guardar las caras marcadas…
 Save to project server	Auf dem Projektserver speichern	Enregistrer sur le serveur de projets	Guardar en el servidor de proyectos
 Save to project server: {}	Auf dem Projektserver speichern: {}	Enregistrer sur le serveur de projets : {}	Guardar en el servidor de proyectos: {}
 Save to project server: {} – not available, keep working on a local copy	Auf dem Projektserver speichern: {} – nicht verfügbar, arbeiten Sie mit einer lokalen Kopie weiter	Enregistrer sur le serveur de projets : {} – non disponible, continuez sur une copie locale	Guardar en el servidor de proyectos: {} – no disponible, siga trabajando en una copia local
@@ -4909,6 +4918,7 @@ Takes over the layers of a settings scheme, e.g. exported from another project	�
 Takes the comments as function texts (matched by address)	Übernimmt die Kommentare als Funktionstexte (zugeordnet über die Adresse)	Reprend les commentaires comme textes de fonction (associés par l'adresse)	Toma los comentarios como textos de función (asignados por la dirección)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Übernimmt die Anschlussbezeichnungen aller Funktionen dieses Betriebsmittels aus den Funktionsvorlagen seiner Artikel	Reprend les désignations de connexion de toutes les fonctions de cet appareil à partir des modèles de fonction de ses articles	Toma las designaciones de conexión de todas las funciones de este dispositivo de las plantillas de función de sus artículos
 Takes the defaults of new mounting layout pages from Settings › Mounting layout	Übernimmt die Standards neuer Montageplan-Seiten aus Einstellungen › Montageplan	Reprend les valeurs des nouvelles pages d'implantation depuis Paramètres › Implantation	Toma los valores de las páginas de distribución de montaje nuevas de Ajustes › Distribución de montaje
+Takes the item's own setting off: made as the machining strategy says of its surface	Nimmt die eigene Einstellung des Elements zurück: gemacht, wie es die Bearbeitungsstrategie für seine Oberfläche sagt	Retire le réglage propre à l'élément : fait comme la stratégie d'usinage le dit pour sa surface	Quita el ajuste propio del elemento: hecho como la estrategia de mecanizado dice de su superficie
 Takes the journal's value wherever it can be taken	Übernimmt den Wert des Journals überall, wo er übernommen werden kann	Reprend la valeur du journal partout où elle peut être reprise	Toma el valor del diario dondequiera que se pueda tomar
 Takes the journal's values chosen as one step that can be undone and keeps the files' values of the others	Übernimmt die gewählten Werte des Journals als ein Schritt, der rückgängig gemacht werden kann, und behält bei den anderen die Werte der Dateien	Reprend les valeurs du journal choisies en une étape qui peut être annulée et garde les valeurs des fichiers pour les autres	Toma los valores del diario elegidos como un paso que se puede deshacer y conserva los valores de los archivos en los demás
 Takes the parts of their own off these terminals	Nimmt diesen Klemmen ihre eigenen Artikel	Retire à ces bornes leurs articles propres	Quita a estos bornes sus artículos propios

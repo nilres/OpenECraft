@@ -725,6 +725,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Via di fuga {}: {} lx nel punto più buio della sua fascia centrale in funzionamento di emergenza, sono richiesti {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Via di fuga {}: {} m di essa si trovano fuori dai locali del suo livello o negli arredi e non vengono calcolati
 Estimated	Stimata
+Evenly spaced	Distribuiti uniformemente
 Every page and all data of the project	Tutte le pagine e tutti i dati del progetto
 Every page but the report pages; the report blocks stay to generate them again	Tutte le pagine tranne le pagine di report; i blocchi di report restano per generarle di nuovo
 Every wire of the list was exported already and has not changed since	Ogni filo dell'elenco è già stato esportato e da allora non è cambiato
@@ -2140,6 +2141,7 @@ Short circuit between {} and {}	Cortocircuito tra {} e {}
 Short circuit between {} and {} through {}	Cortocircuito tra {} e {} tramite {}
 Shut-off valve	Valvola di intercettazione
 Side of the connection point designations	Lato delle designazioni dei punti di connessione
+Side panel	Pannello laterale
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Segnale
 Signal and operating devices	Dispositivi di segnalazione e comando
@@ -2577,6 +2579,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}
 The section needs a name	La sezione ha bisogno di un nome
 The segment {} has no length to split there	Il segmento {} non ha lunghezza da dividere in quel punto
+The selection has no hole or cutout to make	La selezione non ha fori o aperture da realizzare
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo
