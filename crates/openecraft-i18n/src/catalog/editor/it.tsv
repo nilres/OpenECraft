@@ -573,6 +573,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Fai clic sugli angoli di una macchina o di un edificio, doppio clic per terminare
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clicca sui vertici del confine del lotto · clicca sul primo, doppio clic o Invio: chiudi · Backspace: indietro · Esc: termina
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Fai clic sul punto per cui la macro sarà agganciata al cursore · Esc o clic destro per annullare
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Fare clic sui punti per cui passa la curva · doppio clic, {} o clic destro completa la spline · Esc per terminare
 Click to add a node of the route network	Fai clic per aggiungere un nodo della rete dei percorsi cavi
 Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
@@ -1527,6 +1528,7 @@ Insert with	Inserisci con
 Insert {} pages	Inserisci {} pagine
 Inserted as	Inserita come
 Inserted {}	Inserito {}
+Insertion handle	Punto di aggancio
 Inserts a point in the middle of the segment	Inserisce un punto al centro del segmento
 Inside temperature	Temperatura interna
 Inside without cooling	Interna senza raffreddamento
@@ -3009,6 +3011,7 @@ Servers	Server
 Service space in front	Spazio di servizio anteriore
 Session log	Registro della sessione
 Set base point	Imposta punto base
+Set by a click	Imposta con un clic
 Set by hand	Imposta a mano
 Set length	Lunghezza impostata
 Set the cable lengths to the planned cut lengths	Imposta le lunghezze dei cavi sulle lunghezze di taglio pianificate
@@ -3531,6 +3534,7 @@ The plugin of wiring is switched off	Il plugin della cablatura è disattivato
 The plugin {} is switched off	Il plugin {} è disattivato
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Impossibile leggere i plugin conservati dalle sessioni precedenti. Restano come sono; i plugin caricati ora da un file valgono solo per questa sessione.
 The plugins of the last session are still being read. Try again in a moment.	I plugin dell'ultima sessione sono ancora in lettura. Riprova tra un momento.
+The point of the page the macro hangs on the cursor by when it is inserted	Il punto della pagina per cui la macro è agganciata al cursore durante l'inserimento
 The point the handle is on; choosing one moves the item there	Il punto su cui si trova il punto di presa; sceglierne uno sposta lì l'elemento
 The point the item is held by when it is moved or mounted	Il punto per cui l'elemento è tenuto quando viene spostato o montato
 The point's coordinates in the coordinate reference system	Le coordinate del punto nel sistema di riferimento delle coordinate
@@ -4094,6 +4098,7 @@ vertical	verticale
 with bus cables	con cavi bus
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y dal punto base · @dx dy o @lunghezza<angolo dall'ultimo punto · !x y sulla pagina (sempre mm, anche in unità di griglia; gradi in senso antiorario) · Invio nel campo vuoto termina la forma
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} nel testo è il numero del piolo.
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento

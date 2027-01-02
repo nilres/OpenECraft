@@ -557,6 +557,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	单击宏挂在光标上的点 · Esc 或右键单击取消
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	点击曲线经过的点 · 双击、{} 或右键结束样条曲线 · Esc 结束
 Click to add a node of the route network	单击以添加布线网络的节点
 Click to add to the selected text.	单击以添加到所选文本。
@@ -1487,6 +1488,7 @@ Insert with	插入方式
 Insert {} pages	插入 {} 页
 Inserted as	插入为
 Inserted {}	已插入 {}
+Insertion handle	插入控制点
 Inside temperature	内部温度
 Inside without cooling	无冷却时的内部温度
 Install OpenECraft {}	安装 OpenECraft {}
@@ -2915,6 +2917,7 @@ Servers	服务器
 Service space in front	前方维护空间
 Session log	会话日志
 Set base point	设置基点
+Set by a click	单击设置
 Set by hand	手动设置
 Set length	设定长度
 Set the cable lengths to the planned cut lengths	将电缆长度设置为规划的下料长度
@@ -3418,6 +3421,7 @@ The plugin of wiring is switched off	接线插件已关闭
 The plugin {} is switched off	插件{}已关闭
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	无法读取以前会话保留的插件。它们保持原样；现在从文件加载的插件仅用于本次会话。
 The plugins of the last session are still being read. Try again in a moment.	仍在读取上次会话的插件。请稍后重试。
+The point of the page the macro hangs on the cursor by when it is inserted	插入时宏挂在光标上的页面点
 The point the handle is on; choosing one moves the item there	固定点所在的点；选择一个点会将元件移动到该处
 The point the item is held by when it is moved or mounted	移动或安装元件时所用的点
 The point's coordinates in the coordinate reference system	该点在坐标参考系中的坐标
@@ -3965,6 +3969,7 @@ vertical	垂直
 with bus cables	带总线电缆
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	相对基点的 x y · 相对上一点的 @dx dy 或 @长度<角度 · 页面上的 !x y（始终为 mm，栅格单位下也是；逆时针角度） · 在空字段中按 Enter 结束图形
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	文本中的 {rung} 是梯级的编号。
 {}   {} m east, {} m north of the reference point	{}   参考点以东 {} m、以北 {} m

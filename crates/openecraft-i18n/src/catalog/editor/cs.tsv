@@ -572,6 +572,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Klikněte na rohy stroje nebo budovy, poklikáním dokončete
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klikněte na rohy hranice pozemku · klik na první, dvojklik nebo Enter: uzavřít · Backspace: zpět · Esc: ukončit
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klikněte na bod, za který bude makro viset na kurzoru · Esc nebo pravé tlačítko zruší
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
@@ -1526,6 +1527,7 @@ Insert with	Vložit s
 Insert {} pages	Vložit stránky: {}
 Inserted as	Vloženo jako
 Inserted {}	Vloženo {}
+Insertion handle	Úchopový bod
 Inserts a point in the middle of the segment	Vloží bod doprostřed segmentu
 Inside temperature	Vnitřní teplota
 Inside without cooling	Uvnitř bez chlazení
@@ -3008,6 +3010,7 @@ Servers	Servery
 Service space in front	Servisní prostor vpředu
 Session log	Protokol relace
 Set base point	Nastavit základní bod
+Set by a click	Nastavit kliknutím
 Set by hand	Nastavit ručně
 Set length	Zadaná délka
 Set the cable lengths to the planned cut lengths	Nastavit délky kabelů na plánované délky řezu
@@ -3527,6 +3530,7 @@ The plugin of wiring is switched off	Plugin zapojování je vypnutý
 The plugin {} is switched off	Zásuvný modul {} je vypnutý
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginy uložené z dřívějších relací nelze přečíst. Zůstanou, jak jsou; pluginy načtené nyní ze souboru platí jen pro tuto relaci.
 The plugins of the last session are still being read. Try again in a moment.	Pluginy z poslední relace se ještě čtou. Zkuste to za okamžik znovu.
+The point of the page the macro hangs on the cursor by when it is inserted	Bod stránky, za který makro při vkládání visí na kurzoru
 The point the handle is on; choosing one moves the item there	Bod, na kterém leží úchopový bod; výběr tam prvek přesune
 The point the item is held by when it is moved or mounted	Bod, za který se prvek drží při přesunu nebo montáži
 The point's coordinates in the coordinate reference system	Souřadnice bodu v souřadnicovém referenčním systému
@@ -4090,6 +4094,7 @@ vertical	svisle
 with bus cables	se sběrnicovými kabely
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y od základního bodu · @dx dy nebo @délka<úhel od posledního bodu · !x y na stránce (vždy mm, i v jednotkách mřížky; stupně proti směru hodinových ručiček) · Enter v prázdném poli ukončí tvar
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} v textu je číslo příčky.
 {}   {} m east, {} m north of the reference point	{}   {} m východně, {} m severně od referenčního bodu

@@ -88,6 +88,7 @@ Also the items of layers that are not printed	A nem nyomtatott rétegek elemei i
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	A beszúrási fogópontnak handle_x és handle_y értéke is van, és egy oldal elemeiből álló makróhoz való
 An object without a value of its own takes the value of the innermost region that contains it and has one	A saját érték nélküli objektum az őt tartalmazó legbelső olyan tartomány értékét kapja, amelynek van értéke
 An outline is the shape and the size of the cutout	A körvonal a kivágás alakja és mérete
 An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
@@ -611,6 +612,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Belső magasság mm-ben (0 = korlátlan)
 Inner radius as a multiple of the thickness	Belső sugár a vastagság többszöröseként
 Inner width in mm (0 = no limit)	Belső szélesség mm-ben (0 = korlátlan)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Beszúrási fogópont, az oldal azon pontja, amely a makró beszúrásakor az x és y helyre kerül: x mm-ben (alapértelmezés: az elemek bal felső sarka)
+Insertion handle: y in mm, downwards	Beszúrási fogópont: y mm-ben, lefelé
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D-makrót szúr be szerelvényként: a horgonyzott elemeket a helyükre, a többit a felületen lévő x / y ponthoz képest
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Natív makrót szúr be a szimbólumdefinícióival: egy oldalra makródobozként, vagy új oldalként utána, ha teljes oldalt tartalmaz
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installációs terv: a megjelenített készülékazonosító-aspektusok vesszővel elválasztva (assignment, function, installation, location, other, product vagy ==, =, ++, +, #, -); all: a teljes azonosító

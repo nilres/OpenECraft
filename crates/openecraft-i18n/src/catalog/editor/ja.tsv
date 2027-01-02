@@ -559,6 +559,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	マクロをカーソルに合わせる点をクリック · Esc または右クリックでキャンセル
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
@@ -1490,6 +1491,7 @@ Insert with	挿入方法
 Insert {} pages	{} ページを挿入
 Inserted as	挿入後の名前
 Inserted {}	{} に挿入済み
+Insertion handle	挿入ハンドル
 Inside temperature	内部温度
 Inside without cooling	冷却なしの内部温度
 Install OpenECraft {}	OpenECraft {} をインストール
@@ -2921,6 +2923,7 @@ Servers	サーバー
 Service space in front	前面のサービススペース
 Session log	セッションログ
 Set base point	基点を設定
+Set by a click	クリックで設定
 Set by hand	手動で設定
 Set length	指定した長さ
 Set the cable lengths to the planned cut lengths	ケーブル長を計画された切断長に設定します
@@ -3424,6 +3427,7 @@ The plugin of wiring is switched off	配線作業のプラグインがオフに�
 The plugin {} is switched off	プラグイン {} はオフです
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	以前のセッションから保存されているプラグインを読み取れませんでした。そのまま残されます。今ファイルから読み込むプラグインはこのセッションでのみ有効です。
 The plugins of the last session are still being read. Try again in a moment.	前回のセッションのプラグインをまだ読み取っています。少し後でもう一度試してください。
+The point of the page the macro hangs on the cursor by when it is inserted	挿入時にマクロをカーソルに合わせるページ上の点
 The point the handle is on; choosing one moves the item there	基準点がある点。選択すると部品がそこに移動します
 The point the item is held by when it is moved or mounted	部品を移動または取り付けるときの基準となる点
 The point's coordinates in the coordinate reference system	座標参照系での点の座標
@@ -3972,6 +3976,7 @@ vertical	垂直
 with bus cables	バスケーブル付き
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	基点からの x y · 前の点からの @dx dy または @長さ<角度 · ページ上の !x y（常に mm、グリッド単位でも同じ。反時計回りの度） · 空の欄で Enter を押すと図形を終了
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	テキスト内の {rung} はラングの番号です。
 {}   {} m east, {} m north of the reference point	{}   基準点から東へ {} m、北へ {} m

@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Także elementy warstw, które nie
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
 Altitude of the site in m	Wysokość miejsca instalacji w m n.p.m.
 Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Uchwyt wstawiania ma handle_x i handle_y i jest dla makra z elementów strony
 An object without a value of its own takes the value of the innermost region that contains it and has one	Obiekt bez własnej wartości przejmuje wartość najbardziej wewnętrznego obszaru, który go zawiera i ma wartość
 An outline is the shape and the size of the cutout	Obrys to kształt i rozmiar wycięcia
 An outline needs {} points at least	Obrys wymaga co najmniej {} punktów
@@ -613,6 +614,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Wysokość wewnętrzna w mm (0 = bez ograniczenia)
 Inner radius as a multiple of the thickness	Promień wewnętrzny jako wielokrotność grubości
 Inner width in mm (0 = no limit)	Szerokość wewnętrzna w mm (0 = bez ograniczenia)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Uchwyt wstawiania, punkt strony, który przy wstawianiu makra trafia na x i y: x w mm (domyślnie: lewy górny róg elementów)
+Insertion handle: y in mm, downwards	Uchwyt wstawiania: y w mm, w dół
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Wstawia makro 3D jako zespół: zakotwiczone elementy na swoje miejsce, pozostałe względem x / y na ścianie
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Wstawia natywne makro z jego definicjami symboli: na stronie jako ramkę makra lub jako nową stronę po niej, jeśli zawiera całą stronę
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan instalacji: wyświetlane aspekty oznaczeń urządzeń, oddzielone przecinkami (assignment, function, installation, location, other, product lub ==, =, ++, +, #, -); all: pełne oznaczenie

@@ -1419,7 +1419,8 @@ también para la copia de un proyecto que no tiene norma ni fijación para ella)
 colocarla en el editor; una macro de una página entera se inserta como página nueva tras `page`
 (`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
 (`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
-artículos que usa, sin cambiar el proyecto.
+artículos que usa, sin cambiar el proyecto. `handle_x` y `handle_y` (mm en esa página, ambos o ninguno) fijan su punto de agarre, el que
+queda en `x` / `y`; la macro lo guarda en `clip.anchor`, que falta si no hay ninguno.
 
 Una macro puede contener varios tipos de representación (`representations`):
 multifilar (sus propios elementos si `representation` no nombra otro tipo), unifilar,

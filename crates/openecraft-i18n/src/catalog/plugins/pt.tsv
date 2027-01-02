@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Também os itens de camadas que n�
 Also what inactive project options switch off; these hits name their option	Também o que as opções de projeto inativas desativam; estes resultados indicam a sua opção
 Altitude of the site in m	Altitude do local em m
 Ambient temperature of the conductors in °C	Temperatura ambiente dos condutores em °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Um ponto de encaixe tem handle_x e handle_y e é para uma macro de itens de uma página
 An object without a value of its own takes the value of the innermost region that contains it and has one	Um objeto sem valor próprio recebe o valor da região mais interna que o contém e tem um
 An outline is the shape and the size of the cutout	Um contorno é a forma e o tamanho do recorte
 An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Ponto de encaixe, o ponto da página que vai para x e y quando a macro é inserida: x em mm (padrão: o canto superior esquerdo dos itens)
+Insertion handle: y in mm, downwards	Ponto de encaixe: y em mm, para baixo
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Insere uma macro 3D como conjunto: itens ancorados em seu lugar, os demais em relação a x / y na face
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Insere uma macro nativa com suas definições de símbolos: em uma página como caixa de macro, ou como nova página após ela se contiver uma página inteira
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plano de instalação: os aspectos exibidos dos identificadores de dispositivo, separados por vírgula (assignment, function, installation, location, other, product ou ==, =, ++, +, #, -); all: o identificador completo

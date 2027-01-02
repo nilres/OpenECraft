@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Și elementele straturilor care nu
 Also what inactive project options switch off; these hits name their option	Și ceea ce dezactivează opțiunile de proiect inactive; aceste rezultate își indică opțiunea
 Altitude of the site in m	Altitudinea amplasamentului în m
 Ambient temperature of the conductors in °C	Temperatura ambiantă a conductoarelor în °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Un punct de prindere are atât handle_x, cât și handle_y și este pentru un macro din elemente ale unei pagini
 An object without a value of its own takes the value of the innermost region that contains it and has one	Un obiect fără o valoare proprie preia valoarea celei mai interioare regiuni care îl conține și are una
 An outline is the shape and the size of the cutout	Un contur este forma și dimensiunea decupajului
 An outline needs {} points at least	Un contur necesită cel puțin {} puncte
@@ -611,6 +612,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Înălțime interioară în mm (0 = fără limită)
 Inner radius as a multiple of the thickness	Raza interioară ca multiplu al grosimii
 Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Punct de prindere, punctul paginii care ajunge la x și y la inserarea macro-ului: x în mm (implicit: colțul din stânga sus al elementelor)
+Insertion handle: y in mm, downwards	Punct de prindere: y în mm, în jos
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserează un macro 3D ca ansamblu: elementele ancorate la locul lor, celelalte relativ la x / y pe față
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Inserează un macro nativ cu definițiile sale de simboluri: pe o pagină ca casetă macro sau ca pagină nouă după aceasta, dacă conține o pagină întreagă
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan de instalare: aspectele afișate ale identificatorilor de dispozitiv, separate prin virgulă (assignment, function, installation, location, other, product sau ==, =, ++, +, #, -); all: identificatorul complet

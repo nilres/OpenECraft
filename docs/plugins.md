@@ -1337,7 +1337,8 @@ variants (default the first). It is pasted at `x` / `y` and recorded as a
 macro box (the answer's `macro_box`), as when placing it in the editor; a macro of a
 whole page is inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
-devices, cables and parts it uses, without changing the project.
+devices, cables and parts it uses, without changing the project. `handle_x` and `handle_y` (mm on that page, both or none) set
+its insertion handle, the point that comes to `x` / `y`; the macro holds it as `clip.anchor`, left out when there is none.
 
 A macro may hold several representation types (`representations`): multi-line (its own
 items unless `representation` names another type), single-line, panel layout

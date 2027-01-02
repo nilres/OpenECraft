@@ -1421,7 +1421,8 @@ als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im E
 ein Makro einer ganzen Seite wird als neue Seite nach `page` eingefügt (`page` der Antwort).
 `make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
 den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
-ohne das Projekt zu ändern.
+ohne das Projekt zu ändern. `handle_x` und `handle_y` (mm auf dieser Seite, beide oder keiner) setzen seinen Einfügegriff, den Punkt, der
+auf `x` / `y` kommt; das Makro hält ihn als `clip.anchor`, ohne Griff fehlt das Feld.
 
 Ein Makro kann mehrere Darstellungsarten enthalten (`representations`): mehrpolig
 (seine eigenen Elemente, wenn `representation` keine andere Art nennt), einpolig,

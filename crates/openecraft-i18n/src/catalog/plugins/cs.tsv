@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Také prvky vrstev, které se neti
 Also what inactive project options switch off; these hits name their option	Také to, co vypínají neaktivní projektové volby; tyto nálezy uvádějí svou volbu
 Altitude of the site in m	Nadmořská výška místa v m
 Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Úchopový bod má handle_x i handle_y a je pro makro z prvků stránky
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekt bez vlastní hodnoty převezme hodnotu nejvnitřnější oblasti, která jej obsahuje a hodnotu má
 An outline is the shape and the size of the cutout	Obrys je tvar i velikost výřezu
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Úchopový bod, bod stránky, který při vložení makra přijde na x a y: x v mm (výchozí: levý horní roh prvků)
+Insertion handle: y in mm, downwards	Úchopový bod: y v mm, směrem dolů
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Vloží 3D makro jako sestavu: ukotvené prvky na své místo, ostatní relativně k x / y na ploše
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Vloží nativní makro s jeho definicemi symbolů: na stránku jako rámeček makra, nebo jako novou stránku za ni, pokud obsahuje celou stránku
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Instalační plán: zobrazené aspekty označení přístrojů, oddělené čárkami (assignment, function, installation, location, other, product nebo ==, =, ++, +, #, -); all: celé označení

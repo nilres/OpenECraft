@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Ook de elementen van lagen die nie
 Also what inactive project options switch off; these hits name their option	Ook wat inactieve projectopties uitschakelen; deze treffers noemen hun optie
 Altitude of the site in m	Hoogte van de opstellingsplaats in m
 Ambient temperature of the conductors in °C	Omgevingstemperatuur van de geleiders in °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Een invoeggreep heeft handle_x en handle_y en is voor een macro van elementen van een pagina
 An object without a value of its own takes the value of the innermost region that contains it and has one	Een object zonder eigen waarde krijgt de waarde van het binnenste gebied dat het bevat en er een heeft
 An outline is the shape and the size of the cutout	Een contour is de vorm en de grootte van de uitsparing
 An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Binnenhoogte in mm (0 = onbeperkt)
 Inner radius as a multiple of the thickness	Binnenradius als veelvoud van de dikte
 Inner width in mm (0 = no limit)	Binnenbreedte in mm (0 = onbeperkt)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Invoeggreep, het punt van de pagina dat bij het invoegen van de macro op x en y komt: x in mm (standaard: de hoek linksboven van de elementen)
+Insertion handle: y in mm, downwards	Invoeggreep: y in mm, naar beneden
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Voegt een 3D-macro in als samenstel: verankerde elementen op hun plaats, de andere ten opzichte van x / y op het vlak
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Voegt een native macro met zijn symbooldefinities in: op een pagina als macrokader, of als nieuwe pagina erna als hij een hele pagina bevat
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installatieplan: de getoonde aspecten van de apparaataanduidingen, gescheiden door komma's (assignment, function, installation, location, other, product of ==, =, ++, +, #, -); all: de volledige aanduiding

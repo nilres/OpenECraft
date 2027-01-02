@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Также элементы неп
 Also what inactive project options switch off; these hits name their option	Также то, что отключают неактивные опции проекта; в этих результатах указана их опция
 Altitude of the site in m	Высота места установки над уровнем моря в м
 Ambient temperature of the conductors in °C	Температура окружающей среды проводников в °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	У точки захвата есть и handle_x, и handle_y; она для макроса из элементов листа
 An object without a value of its own takes the value of the innermost region that contains it and has one	Объект без собственного значения получает значение самой внутренней содержащей его области, у которой оно есть
 An outline is the shape and the size of the cutout	Контур — это форма и размер выреза
 An outline needs {} points at least	Для контура требуется не менее {} точек
@@ -611,6 +612,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Внутренняя высота в мм (0 = без ограничения)
 Inner radius as a multiple of the thickness	Внутренний радиус как кратное толщины
 Inner width in mm (0 = no limit)	Внутренняя ширина в мм (0 = без ограничения)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Точка захвата – точка листа, которая попадает в x и y при вставке макроса: x в мм (по умолчанию: левый верхний угол элементов)
+Insertion handle: y in mm, downwards	Точка захвата: y в мм, вниз
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляет 3D-макрос как сборку: привязанные элементы – на своё место, остальные – относительно x / y на поверхности
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Вставляет нативный макрос с его определениями символов: на лист как рамку макроса или, если он содержит весь лист, как новый лист после него
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План электроустановки: показываемые аспекты обозначений устройств через запятую (assignment, function, installation, location, other, product или ==, =, ++, +, #, -); all: полное обозначение

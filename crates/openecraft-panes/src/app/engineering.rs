@@ -143,7 +143,7 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
 }
 
 /// The rows of a grid for the description, the version and the source of a macro.
-fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData, description: &mut String) {
+pub fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData, description: &mut String) {
     ui.label(tr("Description"));
     ui.text_edit_multiline(description);
     ui.end_row();

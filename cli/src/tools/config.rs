@@ -89,6 +89,8 @@ pub static TOOLS: &[Tool] = &[
             optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
             optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
             optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
+            optional("handle_x", Kind::Num, openecraft_api::builtin::drawing::HANDLE_X_HELP),
+            optional("handle_y", Kind::Num, openecraft_api::builtin::drawing::HANDLE_Y_HELP),
         ],
         needs_project: true,
         run: save_macro,
@@ -298,6 +300,7 @@ fn save_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
+    openecraft_api::builtin::drawing::given_handle(a, &mut m)?;
     if let Some(old) = lib.get(name).filter(|old| old.kind != m.kind) {
         return Err(if old.kind == MacroKind::Page { tr_fmt!("Macro {} holds a whole page", name) } else { tr_fmt!("Macro {} holds items of a page", name) });
     }

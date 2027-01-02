@@ -83,6 +83,12 @@ actualización sustituye lo introducido por lo que indica la macro, y lo comunic
 generar las macros. Comandos: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de
 `define_macro_box`, `make_macro`, `define_macro` y `save_macro`.
 
+**Punto de agarre**: al guardar una selección como macro, *Fijar con un clic* en el diálogo *Guardar como macro* toma el siguiente clic en la
+página como el punto por el que la macro cuelga del cursor al insertarla; sin él es la esquina superior izquierda de los elementos. El punto
+pertenece a la variante, se conserva al guardar de vuelta una caja de macro y es el que nombran `x` / `y` de `insert_macro`. Comandos:
+`handle_x` y `handle_y` (mm en la página) de `make_macro` y `save_macro`. El diálogo toma también la versión, el proyecto de origen
+(rellenado con el proyecto abierto) y el origen.
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos

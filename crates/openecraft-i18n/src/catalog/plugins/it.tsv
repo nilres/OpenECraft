@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Anche gli elementi dei livelli non
 Also what inactive project options switch off; these hits name their option	Anche ciò che le opzioni di progetto inattive disattivano; questi risultati indicano la loro opzione
 Altitude of the site in m	Altitudine del sito in m
 Ambient temperature of the conductors in °C	Temperatura ambiente dei conduttori in °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Un punto di aggancio ha sia handle_x sia handle_y ed è per una macro di elementi di una pagina
 An object without a value of its own takes the value of the innermost region that contains it and has one	Un oggetto senza un valore proprio prende il valore della regione più interna che lo contiene e ne ha uno
 An outline is the shape and the size of the cutout	Un contorno è la forma e la misura dell'apertura
 An outline needs {} points at least	Un contorno richiede almeno {} punti
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Altezza interna in mm (0 = nessun limite)
 Inner radius as a multiple of the thickness	Raggio interno come multiplo dello spessore
 Inner width in mm (0 = no limit)	Larghezza interna in mm (0 = nessun limite)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Punto di aggancio, il punto della pagina che va in x e y quando si inserisce la macro: x in mm (predefinito: l'angolo superiore sinistro degli elementi)
+Insertion handle: y in mm, downwards	Punto di aggancio: y in mm, verso il basso
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserisce una macro 3D come assieme: gli elementi ancorati al loro posto, gli altri rispetto a x / y sulla faccia
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Inserisce una macro nativa con le sue definizioni di simboli: su una pagina come riquadro macro, o come nuova pagina dopo di essa se contiene una pagina intera
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Piano di installazione: gli aspetti delle sigle dispositivo mostrati, separati da virgola (assignment, function, installation, location, other, product o ==, =, ++, +, #, -); all: la sigla completa

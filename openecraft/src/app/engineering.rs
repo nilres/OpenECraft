@@ -28,7 +28,9 @@ impl App {
         } else {
             macros::capture(&self.session.prj, self.session.page, Some(&items), "")
         };
-        let Ok(m) = m else { return };
+        let Ok(mut m) = m else { return };
+        m.data.source_project.clone_from(&self.session.prj.info.name);
+        self.editor.macro_handle = None;
         self.eng.saving = Some(m);
         self.eng.saving_variant.clear();
     }
@@ -146,7 +148,14 @@ impl App {
 
     pub(super) fn save_macro_dialog(&mut self, ctx: &egui::Context) {
         let Some(m) = &mut self.eng.saving else { return };
-        let (mut save, mut cancel) = (false, false);
+        // The page waits for the click that sets the handle.
+        if self.editor.tool == Tool::MacroHandle {
+            return;
+        }
+        if let Some(handle) = self.editor.macro_handle.take() {
+            m.clip.anchor = Some(handle);
+        }
+        let (mut save, mut cancel, mut pick) = (false, false, false);
         let (window, esc) = self.dialogs.window(ctx, tr("Save as macro"), "save_macro", None);
         window.resizable(false).show(ctx, |ui| {
             ui.label(if m.kind == MacroKind::Page { tr_fmt!("Whole page: {}", m.summary()) } else { tr_fmt!("Selection: {}", m.summary()) });
@@ -161,9 +170,21 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut self.eng.saving_variant).hint_text(macros::FIRST_VARIANT).desired_width(60.0))
                     .on_hover_text(tr("Another variant of an existing macro with this name (e.g. B), chosen when inserting"));
                 ui.end_row();
-                ui.label(tr("Description"));
-                ui.text_edit_multiline(&mut m.description);
-                ui.end_row();
+                data_fields(ui, &mut m.data, &mut m.description);
+                if m.kind == MacroKind::Window {
+                    ui.label(tr("Insertion handle"));
+                    ui.horizontal(|ui| {
+                        match m.clip.anchor {
+                            Some(at) => ui.label(tr_fmt!("x {} mm, y {} mm", format!("{:.2}", at.x), format!("{:.2}", at.y))),
+                            None => ui.weak(tr("Top left corner")),
+                        };
+                        pick = ui.button(tr("Set by a click")).on_hover_text(tr("The point of the page the macro hangs on the cursor by when it is inserted")).clicked();
+                        if m.clip.anchor.is_some() && ui.button(tr("Reset")).clicked() {
+                            m.clip.anchor = None;
+                        }
+                    });
+                    ui.end_row();
+                }
             });
             ui.weak(tr("Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting."));
             ui.horizontal(|ui| {
@@ -171,12 +192,21 @@ impl App {
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
+        if pick {
+            self.set_tool(Tool::MacroHandle);
+        }
         if save {
-            let m = self.eng.saving.take().unwrap();
+            let mut m = self.eng.saving.take().unwrap();
             let variant = self.eng.saving_variant.trim().to_string();
             let name = m.name.clone();
             let existed = self.macro_lib.get(&name).is_some();
+            let data = std::mem::take(&mut m.data);
             let replaced = self.macro_lib.upsert_variant(m, &variant);
+            // They are of the macro, not of the variant: what is left empty stays.
+            if let Some(saved) = self.macro_lib.macros.iter_mut().find(|m| m.name == name) {
+                let was = std::mem::replace(&mut saved.data, data);
+                saved.data.fill(was);
+            }
             self.eng.macro_sel = Some(name.clone());
             self.eng.macro_variant = variant.clone();
             let msg = match (existed, replaced) {

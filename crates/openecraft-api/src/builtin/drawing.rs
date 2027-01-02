@@ -49,6 +49,11 @@ const MACRO_VERSION: Param = optional("version", Kind::Str, tr_const!("Version o
 const MACRO_PROJECT: Param = optional("source_project", Kind::Str, tr_const!("Project the macro was made in"));
 const MACRO_REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number"));
 const MACRO_DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description of the macro"));
+/// The insertion handle of a macro, as `given_handle` reads it.
+const HANDLE_X: Param = optional("handle_x", Kind::Num, HANDLE_X_HELP);
+const HANDLE_Y: Param = optional("handle_y", Kind::Num, HANDLE_Y_HELP);
+pub const HANDLE_X_HELP: &str = tr_const!("Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)");
+pub const HANDLE_Y_HELP: &str = tr_const!("Insertion handle: y in mm, downwards");
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
@@ -243,6 +248,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             MACRO_VERSION,
             MACRO_PROJECT,
             MACRO_REFERENCE,
+            HANDLE_X,
+            HANDLE_Y,
         ],
         run: |c, a| make_macro(c.project(), a),
     },
@@ -2732,6 +2739,18 @@ fn generate_macros(prj: &Project) -> Result<Value, String> {
     Ok(json!({ "macros": names, "files": files, "library": lib }))
 }
 
+/// Gives the window macro `m` the insertion handle `a` states, if any.
+pub fn given_handle(a: &Args, m: &mut macros::Macro) -> Result<(), String> {
+    match (a.num("handle_x"), a.num("handle_y")) {
+        (None, None) => Ok(()),
+        (Some(x), Some(y)) if m.kind == MacroKind::Window && x.is_finite() && y.is_finite() => {
+            m.clip.anchor = Some(p(x, y));
+            Ok(())
+        }
+        _ => Err(tr("An insertion handle has both handle_x and handle_y and is for a macro of items of a page").into()),
+    }
+}
+
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
@@ -2745,6 +2764,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
         m.description = d.to_string();
     }
     given_data(a, &mut m.data);
+    given_handle(a, &mut m)?;
     Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 

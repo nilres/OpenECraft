@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Også elementerne på lag, der ikk
 Also what inactive project options switch off; these hits name their option	Også det, som inaktive projektoptioner slår fra; disse fund angiver deres option
 Altitude of the site in m	Opstillingsstedets højde i m
 Ambient temperature of the conductors in °C	Ledernes omgivelsestemperatur i °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Et indsættelsesgreb har både handle_x og handle_y og er til en makro af elementer på en side
 An object without a value of its own takes the value of the innermost region that contains it and has one	Et objekt uden egen værdi får værdien fra det inderste område, der indeholder det og har en
 An outline is the shape and the size of the cutout	Et omrids er udskæringens form og størrelse
 An outline needs {} points at least	Et omrids skal have mindst {} punkter
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Indvendig højde i mm (0 = ingen grænse)
 Inner radius as a multiple of the thickness	Indvendig radius som et multiplum af tykkelsen
 Inner width in mm (0 = no limit)	Indvendig bredde i mm (0 = ingen grænse)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Indsættelsesgreb, det punkt på siden, der kommer til x og y, når makroen indsættes: x i mm (standard: elementernes øverste venstre hjørne)
+Insertion handle: y in mm, downwards	Indsættelsesgreb: y i mm, nedad
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Indsætter en 3D-makro som en samling: forankrede elementer på deres plads, de andre i forhold til x / y på fladen
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Indsætter en nativ makro med dens symboldefinitioner: på en side som makroboks eller som en ny side efter den, hvis den indeholder en hel side
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsplan: de viste aspekter af enhedsmærkningerne, kommasepareret (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hele mærkningen

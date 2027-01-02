@@ -1646,6 +1646,27 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
 }
 
 #[test]
+fn a_macro_is_made_with_a_handle_and_placed_by_it() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap();
+    let make = |more: Value| {
+        let mut args = json!({"page": page.name, "ids": [motor.id], "name": "Motor"});
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    let plain = run(&mut s, "make_macro", make(json!({}))).unwrap();
+    assert!(plain["macro"]["clip"].get("anchor").is_none(), "an empty handle is left out");
+    assert!(run(&mut s, "make_macro", make(json!({"handle_x": 10}))).is_err());
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "name": "Page", "handle_x": 10, "handle_y": 10})).is_err());
+    let made = run(&mut s, "make_macro", make(json!({"handle_x": motor.pos.x, "handle_y": motor.pos.y}))).unwrap();
+    let placed = run(&mut s, "insert_macro", json!({"page": page.name, "macro": made["macro"].to_string(), "x": 300, "y": 200})).unwrap();
+    let id = placed["ids"][0].as_u64().unwrap();
+    let new = s.project().unwrap().pages[1].symbols.iter().find(|x| x.id == id).unwrap().pos;
+    assert!((new - p(300.0, 200.0)).len() < 4.0, "{new:?}");
+}
+
+#[test]
 fn update_symbol_draws_another_symbol_with_the_data_and_wires_of_the_placed_one() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"pb_no","x":60,"y":120})).unwrap();

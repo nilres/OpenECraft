@@ -85,6 +85,7 @@ Also the items of layers that are not printed	인쇄되지 않는 레이어의 �
 Also what inactive project options switch off; these hits name their option	비활성 프로젝트 옵션이 끈 내용도 포함합니다. 이러한 결과에는 해당 옵션이 표시됩니다
 Altitude of the site in m	설치 장소의 고도(m)
 Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	삽입 기준점에는 handle_x와 handle_y가 모두 필요하며 페이지 요소의 매크로에만 사용합니다
 An object without a value of its own takes the value of the innermost region that contains it and has one	자체 값이 없는 개체는 그것을 포함하고 값이 있는 가장 안쪽 영역의 값을 받습니다
 An outline is the shape and the size of the cutout	외곽선은 컷아웃의 모양이자 크기입니다
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
@@ -606,6 +607,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
 Inner width in mm (0 = no limit)	내부 폭(mm, 0 = 제한 없음)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	삽입 기준점(매크로를 삽입할 때 x와 y에 오는 페이지의 점): x(mm, 기본값: 요소의 왼쪽 위 모서리)
+Insertion handle: y in mm, downwards	삽입 기준점: y(mm, 아래쪽 방향)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D 매크로를 어셈블리로 삽입합니다: 앵커가 있는 항목은 제자리에, 나머지는 면의 x / y를 기준으로
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	고유 형식 매크로를 심볼 정의와 함께 삽입합니다. 페이지에 매크로 박스로 삽입하거나, 페이지 전체를 포함하면 그 뒤의 새 페이지로 삽입합니다
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	설치 평면도: 표시할 장치 태그의 측면, 쉼표로 구분(assignment, function, installation, location, other, product 또는 ==, =, ++, +, #, -). all: 전체 태그

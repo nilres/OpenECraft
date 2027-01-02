@@ -87,6 +87,8 @@ pub enum Tool {
     DeviceBox,
     /// Device box: the corners of an outline of any shape.
     DeviceBoxOutline,
+    /// The point of the page a macro that is being saved hangs on the cursor by (`Editor::macro_handle`).
+    MacroHandle,
 }
 
 impl Tool {
@@ -817,6 +819,8 @@ pub struct Editor {
     /// The window macro (with its placeholder values) `insert` comes from: recorded as
     /// a macro box when placed.
     pub insert_macro: Option<(openecraft_core::macros::Macro, std::collections::BTreeMap<String, String>)>,
+    /// The point picked with `Tool::MacroHandle`, until the application takes it.
+    pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
     /// Macro boxes are drawn.
@@ -1155,6 +1159,7 @@ impl Default for Editor {
             read_only_reason: String::new(),
             review_layer: true,
             insert_macro: None,
+            macro_handle: None,
             insert_copies: None,
             show_macro_boxes: true,
             review_selected: None,
@@ -1496,6 +1501,7 @@ impl Editor {
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
+            Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
         }
@@ -1587,9 +1593,10 @@ impl Editor {
         }
     }
 
-    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy ends, its items are on this one.
+    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy and the handle of a macro end, their items are
+    /// on this one.
     fn stop(&mut self) {
-        if self.insert_copies.is_some() {
+        if self.insert_copies.is_some() || self.tool == Tool::MacroHandle {
             self.set_tool(Tool::Select);
         }
         self.wire_start = None;
@@ -2363,6 +2370,15 @@ impl Editor {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
+        } else if self.tool == Tool::MacroHandle {
+            // Nothing of the page changes: released pages too.
+            let clicked = resp.clicked_by(PointerButton::Primary).then_some(snapped).flatten();
+            if let Some(q) = clicked.or_else(|| self.typed.take()) {
+                self.macro_handle = Some(q);
+                self.set_tool(Tool::Select);
+            } else if self.gestures.clicked(MouseAction::CancelTool, &resp, ui.input(|i| i.modifiers)) {
+                self.set_tool(Tool::Select);
+            }
         } else if self.view_measure.is_some() || self.view_region.is_some() {
             // The points go to the view of the mounting layout.
         } else if editable && self.text_mode {
@@ -2540,7 +2556,7 @@ impl Editor {
                 self.previews(&mut g, prj, an, page_i, w, sn);
             }
             if (self.tool != Tool::Select || self.full_crosshair || placement_drag)
-                && (editable || self.tool.is_review() || self.tool == Tool::Select)
+                && (editable || self.tool.is_review() || matches!(self.tool, Tool::Select | Tool::MacroHandle))
             {
                 let point = self.crosshair_point(&prj.pages[page_i], w, snapped.unwrap_or(w));
                 let center = self.w2s(rect, point);
@@ -2900,7 +2916,7 @@ impl Editor {
                     draw_hints(g, &routing::autoconnect_junction(&prj.symbol_table(), page, &j));
                 }
             }
-            Tool::Comment | Tool::Markup(..) => {}
+            Tool::Comment | Tool::Markup(..) | Tool::MacroHandle => {}
             Tool::Insert => {
                 if let Some(clip) = &self.insert {
                     let d = ops::paste_offset(clip, sn);

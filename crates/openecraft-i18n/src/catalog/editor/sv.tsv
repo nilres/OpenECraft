@@ -573,6 +573,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Klicka på hörnen av en maskin eller byggnad, dubbelklicka för att avsluta
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klicka på tomtgränsens hörn · klicka på det första, dubbelklicka eller Enter: stäng · Backsteg: tillbaka · Esc: sluta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klicka på punkten som makrot ska hänga i vid markören · Esc eller högerklick avbryter
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
@@ -1527,6 +1528,7 @@ Insert with	Infoga med
 Insert {} pages	Infoga {} sidor
 Inserted as	Infogas som
 Inserted {}	Infogat {}
+Insertion handle	Infogningshandtag
 Inserts a point in the middle of the segment	Infogar en punkt mitt på segmentet
 Inside temperature	Innertemperatur
 Inside without cooling	Inne utan kylning
@@ -3009,6 +3011,7 @@ Servers	Servrar
 Service space in front	Serviceutrymme framför
 Session log	Sessionslogg
 Set base point	Ange baspunkt
+Set by a click	Ange med ett klick
 Set by hand	Sätt manuellt
 Set length	Angiven längd
 Set the cable lengths to the planned cut lengths	Ställ in kabellängderna på de planerade kaplängderna
@@ -3531,6 +3534,7 @@ The plugin of wiring is switched off	Inkopplingens plugin är avstängt
 The plugin {} is switched off	Tillägget {} är avstängt
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins som behållits från tidigare sessioner kunde inte läsas. De lämnas som de är; plugins som läses in från en fil nu gäller bara för den här sessionen.
 The plugins of the last session are still being read. Try again in a moment.	Plugins från senaste sessionen läses fortfarande. Försök igen om en stund.
+The point of the page the macro hangs on the cursor by when it is inserted	Punkten på sidan som makrot hänger i vid markören när det infogas
 The point the handle is on; choosing one moves the item there	Punkten som greppunkten ligger på; ett val flyttar elementet dit
 The point the item is held by when it is moved or mounted	Punkten som elementet hålls i när det flyttas eller monteras
 The point's coordinates in the coordinate reference system	Punktens koordinater i referenssystemet
@@ -4094,6 +4098,7 @@ vertical	vertikal
 with bus cables	med busskablar
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y från baspunkten · @dx dy eller @längd<vinkel från senaste punkten · !x y på sidan (alltid mm, även i rutnätsenheter; grader moturs) · Enter i det tomma fältet avslutar formen
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} i texten är stegpinnens nummer.
 {}   {} m east, {} m north of the reference point	{}   {} m öster, {} m norr om referenspunkten

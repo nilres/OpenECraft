@@ -572,6 +572,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Клацайте кути машини або будівлі, двічі клацніть для завершення
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Клацайте по кутах межі ділянки · по першому, подвійне клацання або Enter: замкнути · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Клацніть точку, за яку макрос триматиметься на курсорі · Esc або права кнопка – скасувати
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
@@ -1525,6 +1526,7 @@ Insert with	Вставити з
 Insert {} pages	Вставити сторінки: {}
 Inserted as	Вставляється як
 Inserted {}	Вставлено {}
+Insertion handle	Точка захоплення
 Inserts a point in the middle of the segment	Вставляє точку в середину сегмента
 Inside temperature	Внутрішня температура
 Inside without cooling	Усередині без охолодження
@@ -3007,6 +3009,7 @@ Servers	Сервери
 Service space in front	Простір для обслуговування спереду
 Session log	Журнал сеансу
 Set base point	Задати базову точку
+Set by a click	Задати клацанням
 Set by hand	Задати вручну
 Set length	Задана довжина
 Set the cable lengths to the planned cut lengths	Установити довжини кабелів відповідно до запланованих довжин відрізання
@@ -3526,6 +3529,7 @@ The plugin of wiring is switched off	Плагін монтажу проводі�
 The plugin {} is switched off	Плагін «{}» вимкнено
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не вдалося прочитати плагіни, збережені з попередніх сеансів. Вони залишаються як є; плагіни, завантажені зараз із файлу, діють лише в цьому сеансі.
 The plugins of the last session are still being read. Try again in a moment.	Плагіни останнього сеансу ще зчитуються. Спробуйте ще раз за мить.
+The point of the page the macro hangs on the cursor by when it is inserted	Точка сторінки, за яку макрос тримається на курсорі під час вставлення
 The point the handle is on; choosing one moves the item there	Точка, на якій лежить точка захоплення; вибір переміщує елемент туди
 The point the item is held by when it is moved or mounted	Точка, за яку елемент тримають під час переміщення або монтажу
 The point's coordinates in the coordinate reference system	Координати точки в системі координат
@@ -4089,6 +4093,7 @@ vertical	вертикально
 with bus cables	із шинними кабелями
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y від базової точки · @dx dy або @довжина<кут від останньої точки · !x y на сторінці (завжди мм, також в одиницях сітки; градуси проти годинникової стрілки) · Enter у порожньому полі завершує фігуру
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} у тексті — номер щабля.
 {}   {} m east, {} m north of the reference point	{}   {} м на схід, {} м на північ від опорної точки

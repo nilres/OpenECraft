@@ -391,6 +391,25 @@ fn macro_insertion_waits_for_the_click() {
 }
 
 #[test]
+fn the_handle_of_a_macro_is_picked_on_a_released_page_too() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::MacroHandle);
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 60.0));
+    let handle = ed.macro_handle.take().expect("the click gives the point");
+    assert!((handle - p(40.0, 60.0)).len() < 5.0 && ed.tool == Tool::Select, "{handle:?}");
+    // Another page ends the tool without a point, as Esc does.
+    ed.set_tool(Tool::MacroHandle);
+    ed.leave_page();
+    assert!(ed.tool == Tool::Select && ed.macro_handle.is_none());
+    assert_eq!(prj, before);
+}
+
+#[test]
 fn released_pages_are_not_edited() {
     let mut prj = demo_project();
     let page = 1;

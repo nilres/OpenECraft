@@ -871,6 +871,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the first point	Napsauta ensimmäistä pistettä
 Click the next point	Napsauta seuraavaa pistettä
 Click the one that is to follow	Napsauta sitä, jonka on määrä seurata
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Napsauta pistettä, josta makro riippuu osoittimessa · Esc tai oikea napsautus peruuttaa
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Napsauta pisteet, joiden kautta käyrä kulkee · kaksoisnapsautus, {} tai oikea napsautus päättää splinin · Esc lopettaa
 Click the route it is laid beside: it goes along when that one changes	Napsauta reittiä, jonka viereen se asetetaan: se kulkee mukana, kun kyseinen reitti muuttuu
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Napsauta kaksi mitattavaa pistettä ja sitten mittaviivan sijainti · Esc tai oikea napsautus lopettaa
@@ -2205,6 +2206,7 @@ Insert without	Lisää ilman
 Insert {} pages	Lisää {} sivua
 Inserted as	Lisätään nimellä
 Inserted {}	Liitetty {}
+Insertion handle	Lisäyskahva
 Insertion point	Lisäyspiste
 Inserts a point in the middle of the segment	Lisää pisteen segmentin keskelle
 Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags	Lisää kopioidut sivut nykyisen sivun jälkeen (Ctrl+V sivuluettelossa): kopiot saavat vapaat sivunimet ja niiden laitteet uudet laitetunnukset
@@ -4242,6 +4244,7 @@ Service fuse	Liittymäsulake
 Service space in front	Huoltotila edessä
 Session log	Istuntoloki
 Set base point	Aseta peruspiste
+Set by a click	Aseta napsauttamalla
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
 Set length	Asetettu pituus
@@ -5078,6 +5081,7 @@ The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytös
 The plugin {} is switched off	Lisäosa {} on poistettu käytöstä
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
 The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
+The point of the page the macro hangs on the cursor by when it is inserted	Sivun piste, josta makro riippuu osoittimessa lisättäessä
 The point the handle is on; choosing one moves the item there	Piste, jolla tartuntapiste on; valinta siirtää osan siihen
 The point the item is held by when it is moved or mounted	Piste, josta osaa pidetään kiinni siirrettäessä tai asennettaessa
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
@@ -5898,6 +5902,7 @@ wires and graphics changed by hand ({})	käsin muutetut johdot ja grafiikat ({})
 with bus cables	väyläkaapeleineen
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y peruspisteestä · @dx dy tai @pituus<kulma viimeisestä pisteestä · !x y sivulla (aina mm, myös ruudukon yksiköissä; astetta vastapäivään) · Enter tyhjässä kentässä päättää muodon
+x {} mm, y {} mm	x {} mm, y {} mm
 x {} mm, z {} mm	x {} mm, z {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} tekstissä on askelman numero.

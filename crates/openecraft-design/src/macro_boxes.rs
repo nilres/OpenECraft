@@ -379,9 +379,10 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
     // every update would move the content.
     let here = ops::copy(&prj.pages[pi], &old);
     let placed = here.bounds();
-    let from = clip.anchor.unwrap_or_else(|| clip.bounds().min);
+    let corner = clip.bounds().min;
+    let from = clip.anchor.unwrap_or(corner);
     // By what both draw: an item that was moved, or taken into the box or out of it, can be the corner.
-    let at = change::offset(&clip, &here).map(|(_, d)| from + d).unwrap_or(if placed.is_valid() { placed.min } else { from });
+    let at = change::offset(&clip, &here).map(|(_, d)| from + d).unwrap_or(if placed.is_valid() { placed.min + (from - corner) } else { from });
     // Device tags (renamed when placed) and hidden ids of the old symbols by symbol and place.
     let old_tags: Vec<(String, crate::geom::P, String, u64)> =
         prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && !s.tag.is_empty()).map(|s| (s.sym.clone(), s.pos - at, s.tag.clone(), s.id)).collect();
@@ -727,6 +728,11 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         }
         m.description = old.drawn(&variant).map_or_else(|| old.description.clone(), |v| v.description);
         m.autoconnect = old.autoconnect;
+        // The handle stays at the same place of what is drawn.
+        let drawn = if own { old.drawn(&variant).map(|k| k.clip) } else { old.representations.iter().find(|r| r.kind == b.representation).map(|r| r.clip.clone()) };
+        if let Some(was) = drawn.filter(|c| c.anchor.is_some()).map(|clip| Macro { clip, ..Default::default() }.resolve(&b.values)) {
+            m.clip.anchor = was.anchor.map(|handle| handle + change::offset(&was, &m.clip).map_or_else(|| m.clip.bounds().min - was.bounds().min, |(_, d)| d));
+        }
     }
     if let Some(mut changed) = lib.get(&b.name).filter(|_| !own).cloned() {
         // Only the drawing of its type changes, not the macro's own.

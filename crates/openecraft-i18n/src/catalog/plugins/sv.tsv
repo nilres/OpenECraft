@@ -88,6 +88,7 @@ Also the items of layers that are not printed	Även objekten på lager som inte 
 Also what inactive project options switch off; these hits name their option	Även det som inaktiva projektalternativ stänger av; dessa träffar anger sitt alternativ
 Altitude of the site in m	Platsens höjd över havet i m
 Ambient temperature of the conductors in °C	Ledarnas omgivningstemperatur i °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Ett infogningshandtag har både handle_x och handle_y och är för ett makro av element på en sida
 An object without a value of its own takes the value of the innermost region that contains it and has one	Ett objekt utan eget värde får värdet från det innersta område som innehåller det och har ett
 An outline is the shape and the size of the cutout	En kontur är urtagets form och storlek
 An outline needs {} points at least	En kontur behöver minst {} punkter
@@ -612,6 +613,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Inre höjd i mm (0 = obegränsad)
 Inner radius as a multiple of the thickness	Innerradie som en multipel av tjockleken
 Inner width in mm (0 = no limit)	Inre bredd i mm (0 = obegränsad)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Infogningshandtag, punkten på sidan som hamnar på x och y när makrot infogas: x i mm (standard: elementens övre vänstra hörn)
+Insertion handle: y in mm, downwards	Infogningshandtag: y i mm, nedåt
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Infogar ett 3D-makro som en byggrupp: förankrade objekt på sin plats, de övriga relativt x / y på ytan
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Infogar ett nativt makro med dess symboldefinitioner: på en sida som makroruta, eller som en ny sida efter den om det innehåller en hel sida
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsritning: de visade aspekterna av apparatbeteckningarna, kommaavgränsade (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hela beteckningen

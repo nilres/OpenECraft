@@ -197,6 +197,7 @@ Ambient temperature of the conductors in °C	Johtimien ympäristön lämpötila 
 An archive is loaded from an address over https only	Arkisto ladataan osoitteesta vain https-yhteyden kautta
 An event handler cannot call the command {} like this	Tapahtumakäsittelijä ei voi kutsua komentoa {} tällä tavalla
 An expression of a script reads single values: name an element of a list by its position, as in pages[1].name	Skriptin lauseke lukee yksittäisiä arvoja: nimeä luettelon elementti sijaintinsa mukaan, kuten pages[1].name
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Lisäyskahvalla on sekä handle_x että handle_y, ja se on sivun kohteista tehdylle makrolle
 An installation plan page needs its building and level	Asennussuunnitelmasivu tarvitsee rakennuksensa ja kerroksensa
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekti, jolla ei ole omaa arvoa, saa arvon sisimmältä sen sisältävältä alueelta, jolla on arvo
 An outline is the shape and the size of the cutout	Ääriviiva on aukon muoto ja koko
@@ -1096,6 +1097,8 @@ Inner height in mm (0 = no limit)	Sisäkorkeus mm (0 = ei rajaa)
 Inner radius as a multiple of the thickness	Sisäsäde paksuuden monikertana
 Inner width in mm (0 = no limit)	Sisäleveys mm (0 = ei rajaa)
 Insert the list complete: a part that requires the list brings all its accessories, else one of them has to be chosen (default off)	Lisää luettelo kokonaisena: luetteloa vaativa osa tuo mukanaan kaikki sen lisävarusteet, muuten yksi niistä on valittava (oletus pois päältä)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Lisäyskahva, sivun piste, joka tulee kohtaan x ja y makroa lisättäessä: x millimetreinä (oletus: kohteiden vasen yläkulma)
+Insertion handle: y in mm, downwards	Lisäyskahva: y millimetreinä, alaspäin
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Lisää 3D-makron kokoonpanona: ankkuroidut kohteet paikoilleen, muut suhteessa pinnan x / y -koordinaatteihin
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Lisää natiivin makron symbolimäärittelyineen: sivulle makrolaatikkona tai uutena sivuna sen jälkeen, jos se sisältää koko sivun
 Inserts the copies after this page (default: after the last of the pages copied)	Lisää kopiot tämän sivun jälkeen (oletus: viimeisen kopioidun sivun jälkeen)

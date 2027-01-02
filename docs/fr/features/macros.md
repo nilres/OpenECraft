@@ -82,6 +82,12 @@ et l'enregistrement de la boîte donne ce qui a été saisi à sa macro. Une mis
 boîtes d'une macro avec des versions différentes sont refusées à la génération. Commandes : `set_macro_box_data` (`macro_box`, `version`,
 `source_project`, `reference`, `description`) et les mêmes paramètres de `define_macro_box`, `make_macro`, `define_macro` et `save_macro`.
 
+**Poignée d'insertion** : à l'enregistrement d'une sélection comme macro, *Définir par un clic* dans le dialogue *Enregistrer comme macro* prend
+le prochain clic dans la page comme point par lequel la macro est tenue au curseur lors de l'insertion ; sans lui, c'est le coin supérieur
+gauche des éléments. La poignée appartient à la variante, reste quand une boîte de macro est enregistrée en retour et est le point que
+désignent `x` / `y` de `insert_macro`. Commandes : `handle_x` et `handle_y` (mm sur la page) de `make_macro` et `save_macro`. Le dialogue
+prend aussi la version, le projet source (rempli avec le projet ouvert) et la source.
+
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
 (*Mettre à jour les macros 3D placées*) donne à chacun de ses ensembles les nouveaux
