@@ -176,6 +176,7 @@ Asset number	Numero cespite
 Assumed	Ipotizzato
 At most {} pieces can be drawn at once	Si possono disegnare al massimo {} parti alla volta
 Author of the last revision	Autore dell'ultima revisione
+Automatic connections do not run across it	I collegamenti automatici non lo attraversano
 Autotransformer 1-phase	Autotrasformatore monofase
 Autotransformer 1-phase, adjustable	Autotrasformatore monofase, regolabile
 Autotransformer 3-phase	Autotrasformatore trifase
@@ -235,6 +236,7 @@ Brake voltage	Tensione del freno
 Braking chopper	Chopper di frenatura
 Braking resistor	Resistenza di frenatura
 Branches	Derivazioni
+Break point on page {} lies on a wire: the connection is not interrupted	Il punto di taglio a pagina {} si trova su un conduttore: il collegamento non è interrotto
 Breaking capacity (kA)	Potere di interruzione (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Il ponte a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nelle quattro direzioni e nessun punto di collegamento lì
 Bridge rectifier	Raddrizzatore a ponte
@@ -1510,7 +1512,6 @@ Number of auxiliary functions	Numero di funzioni ausiliarie
 Number of changeover contacts	Numero di contatti di scambio
 Number of columns of the plot frame	Numero di colonne della cornice
 Number of cores	Numero di anime
-Number of devices	Numero di dispositivi
 Number of functions	Numero di funzioni
 Number of motor poles	Numero di poli del motore
 Number of pages	Numero di pagine
@@ -2442,6 +2443,7 @@ The comment does not end	Il commento non termina
 The comparison scheme {} has more than one rule for the kind {}	Lo schema di confronto {} ha più di una regola per il tipo {}
 The comparison scheme {} has no usable matching key for the kind {}	Lo schema di confronto {} non ha una chiave di abbinamento utilizzabile per il tipo {}
 The computer ID does not belong to project {}	L'ID del computer non appartiene al progetto {}
+The condition of the report block {} fails: {}	La condizione del blocco di report {} non riesce: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Le condizioni delle opzioni {} e {} sono entrambe soddisfatte, ma può essere attiva solo un'opzione del gruppo {}
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The connection point at {} has no name.	Il punto di connessione in {} non ha un nome.
@@ -2531,6 +2533,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Il prossimo ID libero è già in uso
 The node {} does not lie between two segments	Il nodo {} non si trova tra due segmenti
 The node {} has connectors: its segments end there	Il nodo {} ha connettori: i suoi segmenti terminano lì
+The number of devices must be between 1 and {}	Il numero di dispositivi deve essere compreso tra 1 e {}
 The number of the simulation step is too large: {}	Il numero del passo di simulazione è troppo grande: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
@@ -3112,6 +3115,7 @@ yellow	giallo
 {} has no door or window {}	{} non ha porta né finestra {}
 {} has no input or output {}	{} non ha alcun ingresso o uscita {}
 {} has no input {}	{} non ha alcun ingresso {}
+{} has no number at its end to count on	{} non termina con un numero da incrementare
 {} has no part {}	{} non ha l'articolo {}
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ha il progetto aperto con OpenECraft {} (versione di connessione {}), questo programma è OpenECraft {} (versione di connessione {}): tutti coloro che condividono la cartella devono usare la stessa versione

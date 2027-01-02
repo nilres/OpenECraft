@@ -176,6 +176,7 @@ Asset number	Aktivnummer
 Assumed	Antaget
 At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
 Author of the last revision	Forfatter til den seneste revision
+Automatic connections do not run across it	Automatiske forbindelser løber ikke hen over det
 Autotransformer 1-phase	Autotransformer 1-faset
 Autotransformer 1-phase, adjustable	Autotransformer 1-faset, justerbar
 Autotransformer 3-phase	Autotransformer 3-faset
@@ -235,6 +236,7 @@ Brake voltage	Bremsespænding
 Braking chopper	Bremsechopper
 Braking resistor	Bremsemodstand
 Branches	Forgreninger
+Break point on page {} lies on a wire: the connection is not interrupted	Brudpunktet på side {} ligger på en ledning: forbindelsen er ikke afbrudt
 Breaking capacity (kA)	Brydeevne (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Broen på side {} passer ikke til sine ledere: den kræver en leder i alle fire retninger og intet tilslutningspunkt der
 Bridge rectifier	Broensretter
@@ -1509,7 +1511,6 @@ Number of auxiliary functions	Antal hjælpefunktioner
 Number of changeover contacts	Antal skiftekontakter
 Number of columns of the plot frame	Antal kolonner i plotrammen
 Number of cores	Antal ledere
-Number of devices	Antal enheder
 Number of functions	Antal funktioner
 Number of motor poles	Motorens poltal
 Number of pages	Antal sider
@@ -2438,6 +2439,7 @@ The comment does not end	Kommentaren afsluttes ikke
 The comparison scheme {} has more than one rule for the kind {}	Sammenligningsskemaet {} har mere end én regel for typen {}
 The comparison scheme {} has no usable matching key for the kind {}	Sammenligningsskemaet {} har ingen brugbar tilordningsnøgle for typen {}
 The computer ID does not belong to project {}	Computer-ID'et hører ikke til projektet {}
+The condition of the report block {} fails: {}	Betingelsen for rapportblokken {} mislykkes: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Betingelserne for optionerne {} og {} er begge opfyldt, men kun én option i gruppen {} kan være aktiv
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
@@ -2527,6 +2529,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Det næste ledige id er allerede i brug
 The node {} does not lie between two segments	Knuden {} ligger ikke mellem to segmenter
 The node {} has connectors: its segments end there	Knuden {} har stik: dens segmenter ender der
+The number of devices must be between 1 and {}	Antallet af enheder skal være mellem 1 og {}
 The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
@@ -3107,6 +3110,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dør eller vindue {}
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}
+{} has no number at its end to count on	{} har intet nummer til sidst at tælle videre fra
 {} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har intet at producere
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet åbent med OpenECraft {} (forbindelsesversion {}), dette program er OpenECraft {} (forbindelsesversion {}): alle, der deler mappen, skal bruge samme version

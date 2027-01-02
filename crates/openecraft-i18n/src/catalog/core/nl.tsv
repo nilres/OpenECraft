@@ -176,6 +176,7 @@ Asset number	Assetnummer
 Assumed	Aangenomen
 At most {} pieces can be drawn at once	Er kunnen hoogstens {} delen tegelijk worden getekend
 Author of the last revision	Auteur van de laatste revisie
+Automatic connections do not run across it	Automatische verbindingen lopen er niet overheen
 Autotransformer 1-phase	Spaartransformator 1-fasig
 Autotransformer 1-phase, adjustable	Spaartransformator 1-fasig, instelbaar
 Autotransformer 3-phase	Spaartransformator 3-fasig
@@ -235,6 +236,7 @@ Brake voltage	Remspanning
 Braking chopper	Remchopper
 Braking resistor	Remweerstand
 Branches	Aftakkingen
+Break point on page {} lies on a wire: the connection is not interrupted	Breekpunt op pagina {} ligt op een draad: de verbinding is niet onderbroken
 Breaking capacity (kA)	Uitschakelvermogen (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	De brug op pagina {} past niet bij zijn draden: hij heeft een draad in alle vier richtingen en geen aansluitpunt daar nodig
 Bridge rectifier	Bruggelijkrichter
@@ -1511,7 +1513,6 @@ Number of auxiliary functions	Aantal hulpfuncties
 Number of changeover contacts	Aantal wisselcontacten
 Number of columns of the plot frame	Aantal kolommen van het plotkader
 Number of cores	Aantal aders
-Number of devices	Aantal apparaten
 Number of functions	Aantal functies
 Number of motor poles	Poolaantal van de motor
 Number of pages	Aantal pagina's
@@ -2443,6 +2444,7 @@ The comment does not end	Het commentaar wordt niet afgesloten
 The comparison scheme {} has more than one rule for the kind {}	Het vergelijkingsschema {} heeft meer dan één regel voor de soort {}
 The comparison scheme {} has no usable matching key for the kind {}	Het vergelijkingsschema {} heeft geen bruikbare koppelsleutel voor de soort {}
 The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
+The condition of the report block {} fails: {}	De voorwaarde van het rapportblok {} mislukt: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Aan de voorwaarden van de opties {} en {} is allebei voldaan, maar slechts één optie van de groep {} kan actief zijn
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
@@ -2532,6 +2534,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	De volgende vrije ID is al in gebruik
 The node {} does not lie between two segments	Het knooppunt {} ligt niet tussen twee segmenten
 The node {} has connectors: its segments end there	Het knooppunt {} heeft connectoren: zijn segmenten eindigen daar
+The number of devices must be between 1 and {}	Het aantal apparaten moet tussen 1 en {} liggen
 The number of the simulation step is too large: {}	Het getal van de simulatiestap is te groot: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
@@ -3113,6 +3116,7 @@ yellow	geel
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
+{} has no number at its end to count on	{} heeft aan het einde geen nummer om door te tellen
 {} has no part {}	{} heeft geen artikel {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} heeft het project geopend met OpenECraft {} (verbindingsversie {}), dit programma is OpenECraft {} (verbindingsversie {}): iedereen die de map deelt, moet dezelfde versie gebruiken

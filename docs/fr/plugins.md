@@ -1660,16 +1660,23 @@ principales sont signalées par les contrôles. Deux borniers, connecteurs, cart
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
 
-`list_function_texts` liste les fonctions d'un appareil (`tag`) sur les pages avec leurs textes de fonction ;
-`set_function_texts` donne à toutes un même `text`, ou à certaines les `texts` (`[{id, text}]`), en une étape. Avec
-`text`, les fonctions des pages libérées gardent le leur et figurent dans `released` ; dans `texts`, une telle fonction
-est refusée.
+`create_devices` crée des appareils sans symbole, à placer plus tard : `count` appareils (par défaut 1) à
+partir de `tag`, dont le dernier numéro est incrémenté et garde ses zéros de tête, chacun avec
+`description` et l'article principal `part`. Sans `tag`, le prochain repère libre est pris, avec les
+lettres de l'article et dans `structure`. Si l'un des repères existe déjà, rien n'est créé.
+`list_unplaced_devices` liste les appareils qui ont des données, aucun symbole et aucune place dans l'implantation
+d'armoire (`tag`, `description`, `parts`).
 
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).
 Supprimer entièrement dans l'éditeur (Ctrl+Delete) utilise la même opération ; une borne
 sélectionnée y est supprimée seule.
+
+`list_function_texts` liste les fonctions d'un appareil (`tag`) sur les pages avec leurs textes de fonction ;
+`set_function_texts` donne à toutes un même `text`, ou à certaines les `texts` (`[{id, text}]`), en une étape. Avec
+`text`, les fonctions des pages libérées gardent le leur et figurent dans `released` ; dans `texts`, une telle fonction
+est refusée.
 
 ### Orientation explicite dans l'armoire
 

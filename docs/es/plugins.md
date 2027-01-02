@@ -1658,15 +1658,22 @@ regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos 
 resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
 existente.
 
-`list_function_texts` muestra las funciones de un dispositivo (`tag`) en las páginas con sus textos de función;
-`set_function_texts` da a todas un mismo `text`, o a algunas los `texts` (`[{id, text}]`), en un paso. Con `text`, las
-funciones de páginas liberadas conservan el suyo y figuran en `released`; en `texts` se rechaza una función así.
+`create_devices` crea dispositivos sin símbolo para colocarlos más tarde: `count` dispositivos (predeterminado
+1) a partir de `tag`, cuyo último número se sigue contando y conserva sus ceros iniciales, cada uno con
+`description` y el artículo principal `part`. Sin `tag` se toma el siguiente identificador libre, con las
+letras del artículo y en `structure`. Si uno de los identificadores ya existe, no se crea nada.
+`list_unplaced_devices` lista los dispositivos con datos, sin símbolo y sin lugar en el diseño del armario
+(`tag`, `description`, `parts`).
 
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones
 (`kept`). Eliminar por completo en el editor (Ctrl+Delete) usa la misma operación; un borne
 seleccionado allí se elimina solo.
+
+`list_function_texts` muestra las funciones de un dispositivo (`tag`) en las páginas con sus textos de función;
+`set_function_texts` da a todas un mismo `text`, o a algunas los `texts` (`[{id, text}]`), en un paso. Con `text`, las
+funciones de páginas liberadas conservan el suyo y figuran en `released`; en `texts` se rechaza una función así.
 
 ### Orientación explícita en el armario
 

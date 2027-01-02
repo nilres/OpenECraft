@@ -148,6 +148,26 @@ laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mi
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
 
+**Noms, descriptions et structure des pages d'un bloc** : *Numéroter les pages à chaque
+génération* continue le compte depuis la dernière page avant le bloc : *Décalage* est la
+distance à celle-ci et *Multiple suivant de* arrondit vers le haut (la page 12 avec 5 et 10
+donne 20), pour la première page ou, avec *Décalage pour chaque groupe*, pour chaque bornier,
+connecteur ou câble ; les autres pages d'un groupe prennent les numéros suivants ou
+deviennent des sous-pages (`20.1`). Sans cela, les pages gardent leur nom. La *Description
+de la page* prend les paramètres `{report}`, `{group}`, `{from}` et `{to}` (le groupe de la
+première et de la dernière ligne de la page), `{page}`, `{pages}` et les colonnes du rapport
+par leur en-tête, comme dans la première ligne : `{report} {from} – {to}`. *Pages dans la
+structure de leur groupe* place le plan de bornes de `=A1+CAB1-X1` en `=A1+CAB1` ; un repère
+sans structure reste à celle du bloc. La commande est `set_report_block` avec
+`description`, `own_structure` et `numbering`.
+
+**Blocs valables pour certains projets** : la *Condition* d'un bloc de rapport est un format du
+projet (`project.name = "Line 1"`, toute propriété du projet). Un bloc dont la condition
+n'est pas vraie n'a pas de pages ; un projet modèle peut ainsi contenir deux pages de garde
+ou nomenclatures, et chaque projet génère celle de son client ou de sa norme. Une condition
+qui échoue arrête la génération avec sa raison et laisse les pages telles quelles.
+`generate_report_blocks kind=terminal_diagram` génère à nouveau tous les blocs d'un rapport.
+
 **Blocs de rapports par niveau de structure** : la fonction (`=`) et l'emplacement (`+`)
 qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`
 liste les blocs en arbre par ces niveaux (d'abord les niveaux de fonction, `=A1` au-dessus

@@ -348,6 +348,7 @@ Assumed	Oletettu
 At most {} pieces can be drawn at once	Kerralla voidaan piirtää enintään {} palaa
 Attribute mapping needs NAME=target, got {}	Attribuuttikuvaus vaatii muodon NIMI=kohde, saatiin {}
 Author of the last revision	Viimeisimmän revision tekijä
+Automatic connections do not run across it	Automaattiset yhteydet eivät kulje sen yli
 Automatic function text	Automaattinen toimintoteksti
 Autotransformer 1-phase	Säästömuuntaja, 1-vaiheinen
 Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettävä
@@ -421,6 +422,7 @@ Brake voltage	Jarrun jännite
 Braking chopper	Jarrukatkoja
 Braking resistor	Jarruvastus
 Branches	Haarat
+Break point on page {} lies on a wire: the connection is not interrupted	Katkaisupiste sivulla {} on johtimen päällä: yhteys ei ole katkaistu
 Breaking capacity (kA)	Katkaisukyky (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sivun {} silta ei sovi johtimiinsa: se tarvitsee johtimen kaikkiin neljään suuntaan eikä liitäntäpistettä siinä
 Bridge rectifier	Siltatasasuuntaaja
@@ -2112,7 +2114,6 @@ Number of auxiliary functions	Aputoimintojen määrä
 Number of changeover contacts	Vaihtokoskettimien määrä
 Number of columns of the plot frame	Piirustuskehyksen sarakkeiden määrä
 Number of cores	Johdinten määrä
-Number of devices	Laitteiden määrä
 Number of functions	Toimintojen määrä
 Number of motor poles	Moottorin napaluku
 Number of pages	Sivujen määrä
@@ -3425,6 +3426,7 @@ The comparison scheme {} has no usable matching key for the kind {}	Vertailukaav
 The component of the page fails	Sivun komponentti epäonnistuu
 The component {} is not pinned	Komponenttia {} ei ole kiinnitetty
 The computer ID does not belong to project {}	Tietokoneen tunnus ei kuulu projektiin {}
+The condition of the report block {} fails: {}	Raporttilohkon {} ehto epäonnistuu: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Vaihtoehtojen {} ja {} ehdot täyttyvät molemmat, mutta vain yksi ryhmän {} vaihtoehto voi olla aktiivinen
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The configuration needs a name	Kokoonpano tarvitsee nimen
@@ -3645,6 +3647,7 @@ The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The node {} does not lie between two segments	Solmu {} ei ole kahden osuuden välissä
 The node {} has connectors: its segments end there	Solmussa {} on liittimiä: sen osuudet päättyvät siihen
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
+The number of devices must be between 1 and {}	Laitteiden määrän on oltava välillä 1–{}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
@@ -4613,6 +4616,7 @@ yellow	keltainen
 {} has no input or output {}	Kohteessa {} ei ole tuloa eikä lähtöä {}
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	Valmistajalla {} ei ole tähän suunnitelmaan sopivaa kentällistä mittarikeskusta: käytetään yleistä keskuskaappijärjestelmää
+{} has no number at its end to count on	Tunnuksen {} lopussa ei ole numeroa, josta jatkaa
 {} has no part {}	Kohteella {} ei ole osaa {}
 {} has no unit	Kohteella {} ei ole yksikköä
 {} has no value to freeze	Kohteella {} ei ole jäädytettävää arvoa

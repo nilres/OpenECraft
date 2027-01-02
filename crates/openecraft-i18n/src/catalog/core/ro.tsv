@@ -174,6 +174,7 @@ Asset number	Număr de inventar
 Assumed	Presupus
 At most {} pieces can be drawn at once	Se pot desena cel mult {} părți odată
 Author of the last revision	Autorul ultimei revizii
+Automatic connections do not run across it	Conexiunile automate nu trec peste el
 Autotransformer 1-phase	Autotransformator monofazat
 Autotransformer 1-phase, adjustable	Autotransformator monofazat, reglabil
 Autotransformer 3-phase	Autotransformator trifazat
@@ -233,6 +234,7 @@ Brake voltage	Tensiune de frână
 Braking chopper	Chopper de frânare
 Braking resistor	Rezistor de frânare
 Branches	Ramificații
+Break point on page {} lies on a wire: the connection is not interrupted	Punctul de separare de pe pagina {} se află pe un conductor: conexiunea nu este întreruptă
 Breaking capacity (kA)	Capacitate de rupere (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Puntea de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în toate cele patru direcții și niciun punct de conexiune acolo
 Bridge rectifier	Redresor în punte
@@ -1505,7 +1507,6 @@ Number of auxiliary functions	Număr de funcții auxiliare
 Number of changeover contacts	Număr de contacte comutatoare
 Number of columns of the plot frame	Numărul de coloane al chenarului
 Number of cores	Număr de fire
-Number of devices	Număr de dispozitive
 Number of functions	Număr de funcții
 Number of motor poles	Număr de poli ai motorului
 Number of pages	Număr de pagini
@@ -2433,6 +2434,7 @@ The comment does not end	Comentariul nu se încheie
 The comparison scheme {} has more than one rule for the kind {}	Schema de comparare {} are mai mult de o regulă pentru tipul {}
 The comparison scheme {} has no usable matching key for the kind {}	Schema de comparare {} nu are nicio cheie de potrivire utilizabilă pentru tipul {}
 The computer ID does not belong to project {}	ID-ul calculatorului nu aparține proiectului {}
+The condition of the report block {} fails: {}	Condiția blocului de raport {} eșuează: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Condițiile opțiunilor {} și {} sunt ambele îndeplinite, dar numai o opțiune a grupului {} poate fi activă
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
@@ -2522,6 +2524,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Următorul ID liber este deja utilizat
 The node {} does not lie between two segments	Nodul {} nu se află între două segmente
 The node {} has connectors: its segments end there	Nodul {} are conectori: segmentele lui se termină acolo
+The number of devices must be between 1 and {}	Numărul de dispozitive trebuie să fie între 1 și {}
 The number of the simulation step is too large: {}	Numărul din pasul de simulare este prea mare: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de numerotare aleasă pentru indicele de revizie nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schema de numerotare a tipului {} provine din standardul {}, mai jos în listă decât {}
@@ -3102,6 +3105,7 @@ yellow	galben
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}
+{} has no number at its end to count on	{} nu are la sfârșit un număr de continuat
 {} has no part {}	{} nu are articolul {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat

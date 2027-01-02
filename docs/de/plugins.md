@@ -1660,16 +1660,23 @@ SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso w
 Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
 
-`list_function_texts` listet die Funktionen eines Betriebsmittels (`tag`) auf den Seiten mit ihren
-Funktionstexten; `set_function_texts` gibt allen einen `text` oder einzelnen die `texts` (`[{id, text}]`), in einem
-Schritt. Mit `text` behalten Funktionen auf freigegebenen Seiten ihren und stehen in `released`; in `texts` wird eine
-solche Funktion abgelehnt.
+`create_devices` legt Betriebsmittel ohne Symbol an, die später platziert werden: `count` Stück (Standard 1)
+ab `tag`, dessen letzte Nummer weitergezählt wird und ihre führenden Nullen behält, jedes mit
+`description` und dem Hauptartikel `part`. Ohne `tag` gilt das nächste freie Kennzeichen, mit den
+Buchstaben des Artikels und in `structure`. Existiert eines der Kennzeichen schon, wird nichts angelegt.
+`list_unplaced_devices` listet die Betriebsmittel mit Daten, ohne Symbol und ohne Platz im Schaltschrankaufbau
+(`tag`, `description`, `parts`).
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine
 Betriebsmitteldaten. Seiten, die nicht bearbeitet werden können, behalten ihre Funktionen
 (`kept`). Vollständig löschen im Editor (Ctrl+Delete) verwendet dieselbe Operation; eine
 dort gewählte Klemme wird allein gelöscht.
+
+`list_function_texts` listet die Funktionen eines Betriebsmittels (`tag`) auf den Seiten mit ihren
+Funktionstexten; `set_function_texts` gibt allen einen `text` oder einzelnen die `texts` (`[{id, text}]`), in einem
+Schritt. Mit `text` behalten Funktionen auf freigegebenen Seiten ihren und stehen in `released`; in `texts` wird eine
+solche Funktion abgelehnt.
 
 ### Explizite Ausrichtung im Schaltschrank
 

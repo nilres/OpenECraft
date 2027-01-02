@@ -206,6 +206,8 @@ pub struct App {
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// The dialog for new devices without a symbol.
+    new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     /// The dialog with the function texts of a device.
     function_texts: Option<function_texts_ui::Draft>,
     rename_cable: Option<cable_rename::Draft>,
@@ -791,6 +793,7 @@ impl App {
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            new_device: None,
             function_texts: None,
             rename_cable: None,
             replace_symbol: None,

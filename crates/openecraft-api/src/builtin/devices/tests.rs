@@ -1064,6 +1064,33 @@ fn the_accessory_commands_make_typed_steps_that_undo() {
 }
 
 #[test]
+fn devices_are_created_listed_placed_and_deleted_without_a_symbol() {
+    let mut s = demo_session();
+    let made = run(&mut s, "create_devices", json!({ "tag": "-P90", "count": 2, "part": "GEN.LMP-GN-24", "description": "Ready" })).unwrap();
+    assert_eq!(made["created"], json!(["-P90", "-P91"]));
+    let find = |s: &mut Session, tag: &str| run(s, "list_unplaced_devices", json!({})).unwrap().as_array().unwrap().iter().find(|d| d["tag"] == tag).cloned();
+    let p90 = find(&mut s, "-P90").unwrap();
+    assert_eq!((&p90["description"], &p90["parts"][0]["number"]), (&json!("Ready"), &json!("GEN.LMP-GN-24")));
+    // The device has its part before it is placed; its function takes the template.
+    let page = s.project().unwrap().pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.tag == "-K1")).unwrap().name.clone();
+    run(&mut s, "place_open_template", json!({ "tag": "-P90", "page": page, "x": 400.0, "y": 280.0 })).unwrap();
+    assert!(find(&mut s, "-P90").is_none(), "placed");
+    // Issue #1848: a device whose part has no function templates is found too, and a part can be chosen for it.
+    run(&mut s, "create_devices", json!({ "tag": "-Q95" })).unwrap();
+    assert!(find(&mut s, "-Q95").is_some());
+    run(&mut s, "select_part", json!({ "tag": "-Q95", "part": "GEN.LMP-GN-24" })).unwrap();
+    assert_eq!(find(&mut s, "-Q95").unwrap()["parts"][0]["number"], "GEN.LMP-GN-24");
+    run(&mut s, "delete_device", json!({ "tag": "-Q95" })).unwrap();
+    assert!(find(&mut s, "-Q95").is_none());
+    // Without a tag: the letters of the part's symbol, in the structure given.
+    let made = run(&mut s, "create_devices", json!({ "part": "GEN.LMP-GN-24", "structure": "=B7" })).unwrap();
+    assert_eq!(made["created"], json!(["=B7-P1"]));
+    for args in [json!({ "tag": "-P91" }), json!({ "tag": "-K90", "structure": "=B7" }), json!({ "tag": "-K90", "part": "NO.SUCH" }), json!({ "tag": "-K90", "count": 0 })] {
+        assert!(run(&mut s, "create_devices", args.clone()).is_err(), "{args}");
+    }
+}
+
+#[test]
 fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     use openecraft_core::model::DeviceData;
     let mut s = demo_session();

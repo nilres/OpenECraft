@@ -176,6 +176,7 @@ Asset number	Numer inwentarzowy
 Assumed	Przyjęte
 At most {} pieces can be drawn at once	Liczba części rysowanych naraz: najwyżej {}
 Author of the last revision	Autor ostatniej rewizji
+Automatic connections do not run across it	Połączenia automatyczne przez niego nie przechodzą
 Autotransformer 1-phase	Autotransformator 1-fazowy
 Autotransformer 1-phase, adjustable	Autotransformator 1-fazowy, regulowany
 Autotransformer 3-phase	Autotransformator 3-fazowy
@@ -236,6 +237,7 @@ Brake voltage	Napięcie hamulca
 Braking chopper	Czoper hamowania
 Braking resistor	Rezystor hamowania
 Branches	Odgałęzienia
+Break point on page {} lies on a wire: the connection is not interrupted	Punkt rozdzielenia na stronie {} leży na przewodzie: połączenie nie jest przerwane
 Breaking capacity (kA)	Zdolność wyłączania (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Mostek na stronie {} nie pasuje do swoich przewodów: potrzebuje przewodu we wszystkich czterech kierunkach i braku punktu przyłączenia w tym miejscu
 Bridge rectifier	Prostownik mostkowy
@@ -1519,7 +1521,6 @@ Number of auxiliary functions	Liczba funkcji pomocniczych
 Number of changeover contacts	Liczba styków przełącznych
 Number of columns of the plot frame	Liczba kolumn ramki
 Number of cores	Liczba żył
-Number of devices	Liczba urządzeń
 Number of functions	Liczba funkcji
 Number of motor poles	Liczba biegunów silnika
 Number of pages	Liczba stron
@@ -2454,6 +2455,7 @@ The comment does not end	Komentarz nie jest zakończony
 The comparison scheme {} has more than one rule for the kind {}	Schemat porównania {} ma więcej niż jedną regułę dla rodzaju {}
 The comparison scheme {} has no usable matching key for the kind {}	Schemat porównania {} nie ma użytecznego klucza dopasowania dla rodzaju {}
 The computer ID does not belong to project {}	Identyfikator komputera nie należy do projektu {}
+The condition of the report block {} fails: {}	Warunek bloku raportu {} nie działa: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Warunki opcji {} i {} są spełnione jednocześnie, ale aktywna może być tylko jedna opcja grupy {}
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
@@ -2543,6 +2545,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
 The node {} does not lie between two segments	Węzeł {} nie leży między dwoma odcinkami
 The node {} has connectors: its segments end there	Węzeł {} ma złącza: jego odcinki tam się kończą
+The number of devices must be between 1 and {}	Liczba urządzeń musi wynosić od 1 do {}
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
@@ -3125,6 +3128,7 @@ yellow	żółty
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
+{} has no number at its end to count on	{} nie ma na końcu numeru do dalszego liczenia
 {} has no part {}	{} nie ma artykułu {}
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ma projekt otwarty w OpenECraft {} (wersja połączenia {}), ten program to OpenECraft {} (wersja połączenia {}): wszyscy, którzy współdzielą folder, muszą używać tej samej wersji

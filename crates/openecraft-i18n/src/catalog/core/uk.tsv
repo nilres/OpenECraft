@@ -173,6 +173,7 @@ Asset number	Інвентарний номер
 Assumed	Прийнято
 At most {} pieces can be drawn at once	За один раз можна накреслити не більше {} частин
 Author of the last revision	Автор останньої ревізії
+Automatic connections do not run across it	Автоматичні з’єднання через неї не проходять
 Autotransformer 1-phase	Автотрансформатор однофазний
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазний, регульований
 Autotransformer 3-phase	Автотрансформатор трифазний
@@ -232,6 +233,7 @@ Brake voltage	Напруга гальма
 Braking chopper	Гальмівний переривник
 Braking resistor	Гальмівний резистор
 Branches	Відгалуження
+Break point on page {} lies on a wire: the connection is not interrupted	Точка розділення на сторінці {} лежить на проводі: з’єднання не розірвано
 Breaking capacity (kA)	Відключна здатність (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Міст на сторінці {} не відповідає своїм проводам: потрібен провід у всіх чотирьох напрямках і жодної точки підключення там
 Bridge rectifier	Мостовий випрямляч
@@ -1504,7 +1506,6 @@ Number of auxiliary functions	Кількість допоміжних функц
 Number of changeover contacts	Кількість перемикальних контактів
 Number of columns of the plot frame	Кількість стовпців рамки
 Number of cores	Кількість жил
-Number of devices	Кількість пристроїв
 Number of functions	Кількість функцій
 Number of motor poles	Кількість полюсів двигуна
 Number of pages	Кількість сторінок
@@ -2431,6 +2432,7 @@ The comment does not end	Коментар не закрито
 The comparison scheme {} has more than one rule for the kind {}	Схема порівняння {} має більше одного правила для виду {}
 The comparison scheme {} has no usable matching key for the kind {}	Схема порівняння {} не має придатного ключа зіставлення для виду {}
 The computer ID does not belong to project {}	ID комп'ютера не належить до проєкту {}
+The condition of the report block {} fails: {}	Умова блока звіту {} не виконується: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Умови опцій {} і {} виконано одночасно, але в групі {} може бути активна лише одна опція
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The connection point at {} has no name.	Точка підключення в {} не має назви.
@@ -2520,6 +2522,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
 The node {} does not lie between two segments	Вузол {} не лежить між двома сегментами
 The node {} has connectors: its segments end there	Вузол {} має з’єднувачі: його сегменти там закінчуються
+The number of devices must be between 1 and {}	Кількість пристроїв має бути від 1 до {}
 The number of the simulation step is too large: {}	Завелике число в кроці симуляції: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
@@ -3100,6 +3103,7 @@ yellow	жовтий
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
+{} has no number at its end to count on	{} не має в кінці номера для продовження лічби
 {} has no part {}	У {} немає виробу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій

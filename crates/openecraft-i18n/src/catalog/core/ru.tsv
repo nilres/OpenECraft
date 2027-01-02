@@ -173,6 +173,7 @@ Asset number	Инвентарный номер
 Assumed	Принято
 At most {} pieces can be drawn at once	За один раз можно начертить не более {} частей
 Author of the last revision	Автор последней ревизии
+Automatic connections do not run across it	Автоматические соединения через неё не проходят
 Autotransformer 1-phase	Автотрансформатор однофазный
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазный, регулируемый
 Autotransformer 3-phase	Автотрансформатор трёхфазный
@@ -232,6 +233,7 @@ Brake voltage	Напряжение тормоза
 Braking chopper	Тормозной прерыватель
 Braking resistor	Тормозной резистор
 Branches	Ответвления
+Break point on page {} lies on a wire: the connection is not interrupted	Точка разделения на листе {} лежит на проводе: соединение не разорвано
 Breaking capacity (kA)	Отключающая способность (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Мост на странице {} не соответствует своим проводам: нужен провод во всех четырёх направлениях и никакой точки подключения там
 Bridge rectifier	Мостовой выпрямитель
@@ -1505,7 +1507,6 @@ Number of auxiliary functions	Число вспомогательных функ
 Number of changeover contacts	Число переключающих контактов
 Number of columns of the plot frame	Число столбцов рамки
 Number of cores	Число жил
-Number of devices	Число устройств
 Number of functions	Число функций
 Number of motor poles	Число полюсов двигателя
 Number of pages	Число листов
@@ -2432,6 +2433,7 @@ The comment does not end	Комментарий не закрыт
 The comparison scheme {} has more than one rule for the kind {}	В схеме сравнения {} больше одного правила для вида {}
 The comparison scheme {} has no usable matching key for the kind {}	В схеме сравнения {} нет пригодного ключа сопоставления для вида {}
 The computer ID does not belong to project {}	ID компьютера не относится к проекту {}
+The condition of the report block {} fails: {}	Условие блока отчёта {} не выполняется: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Условия опций {} и {} выполнены одновременно, но в группе {} может быть активна только одна опция
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The connection point at {} has no name.	У точки подключения в {} нет имени.
@@ -2521,6 +2523,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Следующий свободный идентификатор уже занят
 The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
 The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
+The number of devices must be between 1 and {}	Число устройств должно быть от 1 до {}
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
@@ -3101,6 +3104,7 @@ yellow	жёлтый
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
+{} has no number at its end to count on	{} не имеет в конце номера для продолжения счёта
 {} has no part {}	У {} нет изделия {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство

@@ -161,6 +161,7 @@ Asset number	자산 번호
 Assumed	가정됨
 At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
 Author of the last revision	마지막 개정 작성자
+Automatic connections do not run across it	자동 연결이 이 점을 지나지 않습니다
 Autotransformer 1-phase	단상 단권 변압기
 Autotransformer 1-phase, adjustable	단상 단권 변압기, 조정 가능
 Autotransformer 3-phase	3상 단권 변압기
@@ -217,6 +218,7 @@ Brake voltage	브레이크 전압
 Braking chopper	제동 초퍼
 Braking resistor	제동 저항기
 Branches	분기
+Break point on page {} lies on a wire: the connection is not interrupted	페이지 {}의 분리점이 전선 위에 있습니다: 연결이 분리되지 않았습니다
 Breaking capacity (kA)	차단 용량(kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	페이지 {}의 브리지가 연결선과 맞지 않습니다: 네 방향 모두에 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Bridge rectifier	브리지 정류기
@@ -1427,7 +1429,6 @@ Number of auxiliary functions	보조 기능 수
 Number of changeover contacts	c접점 수
 Number of columns of the plot frame	플롯 프레임의 열 수
 Number of cores	심선 수
-Number of devices	장치 수
 Number of functions	기능 수
 Number of motor poles	모터 극수
 Number of pages	페이지 수
@@ -2329,6 +2330,7 @@ The codes set class by class for this project; a project template passes them on
 The comment does not end	주석이 끝나지 않았습니다
 The comparison scheme {} has more than one rule for the kind {}	비교 스키마 {}에 종류 {}의 규칙이 둘 이상 있습니다
 The comparison scheme {} has no usable matching key for the kind {}	비교 스키마 {}에 종류 {}에 사용할 수 있는 일치 키가 없습니다
+The condition of the report block {} fails: {}	보고서 블록 {}의 조건 실패: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	옵션 {} 및 {}의 조건이 모두 충족되지만 그룹 {}에서는 옵션 하나만 활성일 수 있습니다
 The configuration is not a JSON object	구성이 JSON 개체가 아닙니다
 The connection point at {} has no name.	{}의 연결 지점에 이름이 없습니다.
@@ -2407,6 +2409,7 @@ The mounting plate of {} does not fit into {}	{}의 장착 플레이트가 {}에
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The node {} does not lie between two segments	노드 {}이(가) 두 세그먼트 사이에 있지 않습니다
 The node {} has connectors: its segments end there	노드 {}에 커넥터가 있어 세그먼트가 그곳에서 끝납니다
+The number of devices must be between 1 and {}	장치 수는 1에서 {} 사이여야 합니다
 The number of the simulation step is too large: {}	시뮬레이션 단계의 숫자가 너무 큽니다: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
@@ -2974,6 +2977,7 @@ yellow	노랑
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다
+{} has no number at its end to count on	{} 끝에 이어서 셀 번호가 없습니다
 {} has nothing to manufacture	{}에는 제작할 항목이 없습니다
 {} has three phases: it needs a three-phase protective device	{}은(는) 3상입니다: 3상 보호 장치가 필요합니다
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{}에 병합 충돌의 양쪽 버전이 모두 들어 있습니다. git에서 충돌을 해결한 다음 프로젝트를 다시 여십시오

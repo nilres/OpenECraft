@@ -173,6 +173,7 @@ Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 At most {} pieces can be drawn at once	Egyszerre legfeljebb {} rész rajzolható meg
 Author of the last revision	Az utolsó revízió szerzője
+Automatic connections do not run across it	Az automatikus összeköttetések nem haladnak át rajta
 Autotransformer 1-phase	Takarékkapcsolású transzformátor, egyfázisú
 Autotransformer 1-phase, adjustable	Takarékkapcsolású transzformátor, egyfázisú, állítható
 Autotransformer 3-phase	Takarékkapcsolású transzformátor, háromfázisú
@@ -232,6 +233,7 @@ Brake voltage	Fékfeszültség
 Braking chopper	Fékchopper
 Braking resistor	Fékellenállás
 Branches	Elágazások
+Break point on page {} lies on a wire: the connection is not interrupted	A(z) {} oldalon a töréspont egy vezetéken van: az összeköttetés nincs megszakítva
 Breaking capacity (kA)	Megszakítóképesség (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A(z) {}. lapon lévő híd nem illik a vezetékeihez: mind a négy irányban vezeték kell, és nem lehet ott csatlakozási pont
 Bridge rectifier	Hídegyenirányító
@@ -1504,7 +1506,6 @@ Number of auxiliary functions	Segédfunkciók száma
 Number of changeover contacts	Váltóérintkezők száma
 Number of columns of the plot frame	A rajzkeret oszlopainak száma
 Number of cores	Erek száma
-Number of devices	Készülékek száma
 Number of functions	Funkciók száma
 Number of motor poles	Motor pólusszáma
 Number of pages	Oldalak száma
@@ -2431,6 +2432,7 @@ The comment does not end	A megjegyzés nincs lezárva
 The comparison scheme {} has more than one rule for the kind {}	A(z) {} összehasonlítási sémának egynél több szabálya van ehhez a fajtához: {}
 The comparison scheme {} has no usable matching key for the kind {}	A(z) {} összehasonlítási sémának nincs használható párosítási kulcsa ehhez a fajtához: {}
 The computer ID does not belong to project {}	A számítógép azonosítója nem tartozik a(z) {} projekthez
+The condition of the report block {} fails: {}	A(z) {} kimutatásblokk feltétele hibás: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	A(z) {} és a(z) {} opció feltétele is teljesül, de a(z) {} csoportból csak egy opció lehet aktív
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
@@ -2520,6 +2522,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	A következő szabad azonosító már foglalt
 The node {} does not lie between two segments	A(z) {} csomópont nem két szakasz között van
 The node {} has connectors: its segments end there	A(z) {} csomópontnak csatlakozói vannak: szakaszai ott végződnek
+The number of devices must be between 1 and {}	A készülékek számának 1 és {} között kell lennie
 The number of the simulation step is too large: {}	A szimulációs lépés száma túl nagy: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
@@ -3100,6 +3103,7 @@ yellow	sárga
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
+{} has no number at its end to count on	{} végén nincs folytatható szám
 {} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége

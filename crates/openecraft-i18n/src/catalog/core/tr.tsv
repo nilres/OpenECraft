@@ -174,6 +174,7 @@ Asset number	Demirbaş numarası
 Assumed	Varsayım
 At most {} pieces can be drawn at once	Bir defada en fazla {} bölüm çizilebilir
 Author of the last revision	Son revizyonun yazarı
+Automatic connections do not run across it	Otomatik bağlantılar üzerinden geçmez
 Autotransformer 1-phase	Ototransformatör 1 fazlı
 Autotransformer 1-phase, adjustable	Ototransformatör 1 fazlı, ayarlanabilir
 Autotransformer 3-phase	Ototransformatör 3 fazlı
@@ -233,6 +234,7 @@ Brake voltage	Fren gerilimi
 Braking chopper	Fren kıyıcısı
 Braking resistor	Fren direnci
 Branches	Kollar
+Break point on page {} lies on a wire: the connection is not interrupted	{} sayfasındaki kesme noktası bir telin üzerinde: bağlantı kesilmemiş
 Breaking capacity (kA)	Kesme kapasitesi (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki köprü tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
 Bridge rectifier	Köprü doğrultucu
@@ -1509,7 +1511,6 @@ Number of auxiliary functions	Yardımcı işlev sayısı
 Number of changeover contacts	Değiştirici kontak sayısı
 Number of columns of the plot frame	Çizim çerçevesinin sütun sayısı
 Number of cores	Damar sayısı
-Number of devices	Cihaz sayısı
 Number of functions	Fonksiyon sayısı
 Number of motor poles	Motor kutup sayısı
 Number of pages	Sayfa sayısı
@@ -2441,6 +2442,7 @@ The comment does not end	Açıklama sonlanmıyor
 The comparison scheme {} has more than one rule for the kind {}	{} karşılaştırma şemasında şu tür için birden fazla kural var: {}
 The comparison scheme {} has no usable matching key for the kind {}	{} karşılaştırma şemasında şu tür için kullanılabilir eşleştirme anahtarı yok: {}
 The computer ID does not belong to project {}	Bilgisayar kimliği {} projesine ait değil
+The condition of the report block {} fails: {}	{} rapor bloğunun koşulu başarısız: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	{} ve {} seçeneklerinin koşullarının ikisi de sağlanıyor, ancak {} grubunun yalnızca bir seçeneği etkin olabilir
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
@@ -2531,6 +2533,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The node {} does not lie between two segments	Düğüm {} iki bölüm arasında değil
 The node {} has connectors: its segments end there	Düğüm {} konnektörlere sahip: bölümleri orada biter
+The number of devices must be between 1 and {}	Cihaz sayısı 1 ile {} arasında olmalıdır
 The number of the simulation step is too large: {}	Simülasyon adımının sayısı çok büyük: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
@@ -3114,6 +3117,7 @@ yellow	sarı
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
+{} has no number at its end to count on	{} sonunda devam ettirilecek bir numara yok
 {} has no part {}	{} cihazında {} parçası yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
