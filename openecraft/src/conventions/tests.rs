@@ -578,7 +578,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
     ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
-    ("adoption", &["device_boxes", "model", "ops", "placement_ops", "strips", "symbols"]),
+    ("adoption", &["device_boxes", "issue", "model", "ops", "placement_ops", "strips", "symbols"]),
     ("placement_ops", &["adoption", "device_boxes", "geom", "model", "ops", "panel", "part_macros", "placements", "properties", "representation", "routing", "shield_point", "symbols", "symlib"]),
     ("shield_point", &["issue", "model"]),
     ("engine", &["finite", "geom", "limits", "model", "objectid", "options"]),
@@ -592,7 +592,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
     ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
-    ("unplaced", &["model", "parts", "plc", "plc_hw", "plugs", "symbols"]),
+    ("unplaced", &["index", "letter_codes", "model", "ops", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
     ("wirenum", &["frame", "model", "netlist"]),
@@ -657,7 +657,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
     ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
-    ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
+    // a label shows the data of the part of what it marks (F14.12)
+    ("marking", &["index", "model", "netlist", "panel", "parts", "strips", "structure", "xlsx"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
     ("fluid", &["issue", "model", "netlist", "panel", "parts", "symbols", "wirenum"]),
     ("interruption", &["geom", "model", "properties", "references", "symbols"]),
@@ -694,8 +695,10 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
     ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
+    // shield_symbol: the shields drawn at cable definition lines (F09.2)
+    ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // core_rules: what a connection asks of its cable core (F09.4)
-    ("core_rules", &["model", "netlist", "potentials", "production"]),
+    ("core_rules", &["cabledef", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
@@ -727,7 +730,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
     ("cover", &["frame", "geom", "model", "ops", "page_templates", "properties", "symbols", "text"]),
-    ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
+    ("report_blocks", &["analysis", "block_format", "ext", "format_lang", "forms", "model", "ops", "properties", "sections", "strips", "structure", "symbols", "table"]),
     ("item_numbers", &["forms", "frame", "functions", "issue", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "sort_key", "symbols"]),
     ("testkit", &["analysis", "geom", "issue", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
@@ -760,7 +763,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),
-    ("epj", &["cabledef", "frame", "geom", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
+    ("epj", &["cabledef", "frame", "geom", "interchange", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("visio", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "structure", "symbols", "xml", "zip"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
@@ -2144,6 +2147,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-core/src/subproject.rs", "a subproject takes it along"),
         ("crates/openecraft-core/src/transfer.rs", "a copied page takes it along"),
         ("crates/openecraft-core/src/transfer/adapt.rs", "the data of a device with a switched-off function stays when its page is replaced"),
+        ("crates/openecraft-core/src/unplaced.rs", "a device of a switched-off symbol is not to be placed"),
         ("crates/openecraft-core/src/verify.rs", "the integrity of all data"),
         ("crates/openecraft-design/src/conndef.rs", "an end that is switched off is no orphan"),
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),
