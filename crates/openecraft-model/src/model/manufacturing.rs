@@ -306,6 +306,8 @@ pub struct Program {
     /// It cuts the holding tabs that the program of the same sheet before it leaves.
     pub rework: bool,
     pub operations: usize,
+    /// Holding tabs it leaves, or cuts when it is a [`Program::rework`].
+    pub tabs: usize,
     /// Of a sheet; 0 for the copper bars.
     pub tool_changes: usize,
     /// Estimated machine time, s.

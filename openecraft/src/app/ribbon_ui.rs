@@ -209,7 +209,9 @@ impl App {
                 if icons::button(ui, Icon::Help, tr("Help")).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::Help);
                 }
-                if !self.ribbon_window {
+                // Without the room they would cover the last tabs; View › Panes has them too.
+                let toggles = 3.0 * (ui.spacing().interact_size.y + ui.spacing().item_spacing.x) + 6.0 + ui.spacing().item_spacing.x;
+                if !self.ribbon_window && ui.available_width() >= toggles {
                     ui.separator();
                     for (cmd, on_icon, off_icon) in [
                         (Cmd::ToggleRightPanel, Icon::PanelRight, Icon::PanelRightOff),

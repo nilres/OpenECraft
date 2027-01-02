@@ -186,6 +186,11 @@ description est écrite à nouveau chaque fois.
 
 ## Formulaires
 
+**Nouvelle page quand une valeur change** : chaque colonne choisie sous *Nouvelle page* commence une nouvelle page du rapport
+là où sa valeur diffère de celle de la ligne au-dessus. Triez les lignes d'après la colonne
+pour que les pages d'une valeur se suivent. Dans
+`set_report_scheme` et `set_report_form` (formulaire standard) : `new_page`.
+
 Les cartouches sont des listes de lignes, de rectangles, de textes avec des espaces
 réservés (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`,
 `{rev.date}`, tableaux de révisions avec `{rev.1.name}`, `{rev.2.name}` …, propriétés
