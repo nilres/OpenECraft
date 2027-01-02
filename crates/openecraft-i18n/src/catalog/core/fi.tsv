@@ -1076,6 +1076,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Poistumisreitti {}: {} lx keskikaistan tummimmassa pisteessä hätäkäytössä, {} lx vaaditaan
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Poistumisreitti {}: {} m siitä on kerroksensa tilojen ulkopuolella tai kalusteissa, eikä sitä lasketa
 Estimated	Arvioitu
+Evenly spaced	Tasavälein
 Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.	Jokaisella KNX-laitteella on oltava oma yksilöllinen osoite (alue.linja.laite) ja jokaisella linjalla KNX-teholähde, joka tuottaa vähintään sen laitteiden kuluttaman väylävirran (10 mA, jos osatiedoissa ei ole ilmoitettu arvoa). Linjasegmenttiin mahtuu 64 laitetta. Korjaus: aseta laitteen väyläosoite (komento number_knx_addresses numeroi linjan), lisää teholähde tai linjavahvistin.
 Every page and all data of the project	Projektin kaikki sivut ja kaikki tiedot
 Every page but the report pages; the report blocks stay to generate them again	Kaikki sivut paitsi raporttisivut; raporttilohkot säilyvät, jotta ne voidaan luoda uudelleen
@@ -1707,6 +1708,7 @@ Macro {} has version {} and version {} (page {})	Makrolla {} on versio {} ja ver
 Macro {} is defined as a page macro and as a window macro (page {})	Makro {} on määritetty sekä sivumakroksi että ikkunamakroksi (sivu {})
 Macro {} representation {} is defined twice (page {})	Makron {} esitystapa {} on määritetty kahdesti (sivu {})
 Macro {} variant {} is defined twice (page {})	Makron {} muunnelma {} on määritetty kahdesti (sivu {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: usean sivun makrolla ei voi olla parametreja eikä komponentteja
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: optio kytkee osan sen kohteista pois päältä. Kytke se päälle makron muuttamiseksi
 Macro {}: missing on the page: {}	Makro {}: puuttuu sivulta: {}
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro on muuttunut tämän laatikon sijoittamisen jälkeen. Päivitä ensin laatikko
@@ -2145,6 +2147,7 @@ Observer {}	Tarkkailija {}
 Octagon	Kahdeksankulmio
 Of the free space	Vapaan tilan mukaan
 Of the nearest rail or duct	Lähimmän kiskon tai kanavan mukaan
+Of the whole face	Koko pinnan mukaan
 Office	Toimisto
 Ohm	Ohmi
 Ohmmeter	Resistanssimittari
@@ -3045,6 +3048,7 @@ Shortest trip time of selective RCDs at 5 × IΔn (ms)	Selektiivisten vikavirtas
 Shortest trip time of selective RCDs at IΔn (ms)	Selektiivisten vikavirtasuojien lyhin laukaisuaika virralla IΔn (ms)
 Shut-off valve	Sulkuventtiili
 Side of the connection point designations	Liitäntäpisteiden merkintöjen puoli
+Side panel	Sivuseinä
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Sign the inspection report	Allekirjoita tarkastuspöytäkirja
 Sign the inspection report as {}	Allekirjoita tarkastuspöytäkirja nimellä {}
@@ -3213,6 +3217,9 @@ Suitable for drag chains	Soveltuu kaapelinvetoketjuihin
 Sum	Summa
 Sun {} h a year, {} h where it shines longest	Aurinko {} h vuodessa, {} h siellä, missä se paistaa pisimpään
 Supplementary bonding	Lisäsuojapotentiaalintasaus
+Supplementary field of the page's document kind (structure management)	Sivun dokumenttilajin lisäkenttä (rakennetunnusten hallinta)
+Supplementary field of the page's function (structure management)	Sivun toiminnon lisäkenttä (rakennetunnusten hallinta)
+Supplementary field of the page's location (structure management)	Sivun sijainnin lisäkenttä (rakennetunnusten hallinta)
 Supplementary fields	Lisäkentät
 Suppliers	Toimittajat
 Supply and metering	Syöttö ja mittaus
@@ -3644,6 +3651,7 @@ The macro is empty	Makro on tyhjä
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The macro {} contains others, which the rule does not insert and a component would	Makro {} sisältää muita makroja, joita sääntö ei lisää mutta komponentti lisäisi
 The macro {} has more than {} components with these values	Makrolla {} on näillä arvoilla yli {} komponenttia
+The macro {} holds several pages: it can only be inserted as pages	Makro {} sisältää useita sivuja: sen voi lisätä vain sivuina
 The macro {} is a part of a page: components are macros of a whole page, or macros without a drawing that only contain others	Makro {} on osa sivua: komponentit ovat koko sivun makroja tai piirustuksettomia makroja, jotka sisältävät vain muita makroja
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Osan makrolla {} on sama nimi kuin toisella makrolla standardissa {}: makrokehysten päivitys korvaisi sen piirustuksen
 The macro {} reads a value named variant, which chooses the variant of a component	Makro {} lukee variant-nimisen arvon, joka valitsee komponentin variantin
@@ -3863,6 +3871,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
 The section needs a name	Osio tarvitsee nimen
 The segment {} has no length to split there	Osuudella {} ei ole siinä jaettavaa pituutta
+The selection has no hole or cutout to make	Valinnassa ei ole tehtävää reikää eikä aukkoa
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
