@@ -140,7 +140,7 @@ impl PanelUi {
                 ui.label(tr("Offset")).on_hover_text(tr("From the point clicked to where it goes, to the right and down"));
                 ui.horizontal(|ui| {
                     for (v, axis) in [(&mut self.place_options.offset.x, "X "), (&mut self.place_options.offset.y, "Y ")] {
-                        ui.add(egui::DragValue::new(v).speed(0.5).range(-10000.0..=10000.0).prefix(axis).suffix(" mm"));
+                        ui.add(egui::DragValue::new(v).speed(0.5).range(-10000.0..=10000.0).clamp_existing_to_range(false).prefix(axis).suffix(" mm"));
                     }
                 });
                 ui.end_row();
@@ -153,7 +153,7 @@ impl PanelUi {
                 }
                 if several || lengths {
                     ui.label(tr("Count"));
-                    ui.add(egui::DragValue::new(&mut self.place_options.count).speed(0.1).range(1..=placing::MAX_COUNT));
+                    ui.add(egui::DragValue::new(&mut self.place_options.count).speed(0.1).range(1..=placing::MAX_COUNT).clamp_existing_to_range(false));
                     ui.end_row();
                     if self.place_options.count > 1 {
                         ui.label(tr("Direction"));
