@@ -2,7 +2,6 @@
 
 
 use serde::{Deserialize, Serialize};
-use std::borrow::Cow;
 use super::options::Item;
 use super::Project;
 use openecraft_i18n::tr;
@@ -20,30 +19,15 @@ pub struct WireDefaults {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
-    /// How the wires are terminated where nothing is chosen at their end.
-    #[serde(skip_serializing_if = "EndDefault::is_unset")]
-    pub ends: EndDefault,
     /// The defaults also reach the connections of a defined potential, for each value the potential does not
     /// set (decision D-06-1): on in new projects, off where the file does not have it, so that a project
     /// from before shows what it did.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub through_potentials: bool,
-    /// The layers the connections of a type of potential are drawn as where neither the potential nor a definition
-    /// point names one.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub type_layers: Vec<TypeLayer>,
     /// Colour codes of the project (`LBU` light blue, `DBU` dark blue), accepted wherever a
     /// wire colour is.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub colors: Vec<ColorCode>,
-}
-
-/// The layer of the connections of one type of potential.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(default)]
-pub struct TypeLayer {
-    pub kind: PotentialKind,
-    pub layer: String,
 }
 
 /// A wire colour code the project defines: its code (upper case letters), its name and the
@@ -54,32 +38,6 @@ pub struct ColorCode {
     pub code: String,
     pub name: String,
     pub rgb: [u8; 3],
-}
-
-/// The termination and the stripping length a level of the defaults (connection class, potential, project) gives to wire ends.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Default)]
-#[serde(default)]
-pub struct EndDefault {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub kind: Option<super::panel::Termination>,
-    /// Stripping length, mm (0: that of the termination).
-    #[serde(skip_serializing_if = "is_zero")]
-    pub strip: f32,
-}
-
-impl EndDefault {
-    pub fn is_unset(&self) -> bool {
-        self.kind.is_none() && self.strip == 0.0
-    }
-
-    /// With what the level `below` adds: a termination, and a stripping length unless this level names a termination, whose
-    /// own length then counts.
-    pub fn or(self, below: EndDefault) -> EndDefault {
-        match self.kind {
-            Some(_) => self,
-            None => EndDefault { kind: below.kind, strip: if self.strip > 0.0 { self.strip } else { below.strip } },
-        }
-    }
 }
 
 /// The highest frequency a potential can be given, in Hz.
@@ -94,10 +52,6 @@ fn is_zero(v: &f32) -> bool {
 pub struct PotentialDef {
     /// Potential name as on the potential connection points, e.g. `L1`.
     pub name: String,
-    /// The potential this name is a signal of (`1L1` behind the breaker of `L1`): what the signal does not
-    /// set itself it takes from there ([`Project::potential`]). Empty: a potential.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub signal_of: String,
     pub kind: PotentialKind,
     /// e.g. "400 V AC".
     pub voltage: String,
@@ -118,9 +72,6 @@ pub struct PotentialDef {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
-    /// How the wires are terminated where nothing is chosen at their end.
-    #[serde(skip_serializing_if = "EndDefault::is_unset")]
-    pub ends: EndDefault,
     pub description: String,
     /// Layer whose colour, line type and line weight its connections are drawn with
     /// (`openecraft_model::graphics::Look`).
@@ -147,9 +98,6 @@ pub struct ConnectionClass {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
-    /// How the wires are terminated where nothing is chosen at their end.
-    #[serde(skip_serializing_if = "EndDefault::is_unset")]
-    pub ends: EndDefault,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
 }
@@ -170,20 +118,6 @@ pub enum PotentialKind {
 impl WireDefaults {
     pub fn is_default(&self) -> bool {
         *self == WireDefaults::default()
-    }
-
-    /// The layer of the potentials of the type `kind`; empty: none.
-    pub fn type_layer(&self, kind: PotentialKind) -> &str {
-        self.type_layers.iter().find(|t| t.kind == kind).map_or("", |t| t.layer.as_str())
-    }
-
-    /// Gives the potentials of the type `kind` the layer `layer` (empty: none).
-    pub fn set_type_layer(&mut self, kind: PotentialKind, layer: &str) {
-        self.type_layers.retain(|t| t.kind != kind);
-        if !layer.is_empty() {
-            self.type_layers.push(TypeLayer { kind, layer: layer.to_string() });
-            self.type_layers.sort_by_key(|t| PotentialKind::ALL.iter().position(|k| *k == t.kind));
-        }
     }
 }
 
@@ -259,52 +193,16 @@ impl Preset {
     }
 }
 
-/// Gives the signals of the potential `old` in `potentials` and the counter potentials that name it its new name.
-pub fn rename_references(potentials: &mut [PotentialDef], old: &str, new: &str) {
+/// Gives the counter potentials of `potentials` that name the potential `old` its new name.
+pub fn rename_counters(potentials: &mut [PotentialDef], old: &str, new: &str) {
     if !old.is_empty() {
-        potentials.iter_mut().flat_map(|d| std::iter::once(&mut d.signal_of).chain(&mut d.counters)).filter(|n| *n == old).for_each(|n| *n = new.to_string());
+        potentials.iter_mut().flat_map(|d| &mut d.counters).filter(|c| *c == old).for_each(|c| *c = new.to_string());
     }
 }
 
 impl Project {
-    /// The definition of the potential or signal `name`; a signal with the values it does not set itself
-    /// taken from its potential ([`Project::potential_of`]). What it sets itself: [`Project::potentials`].
-    pub fn potential(&self, name: &str) -> Option<Cow<'_, PotentialDef>> {
-        let d = self.potentials.iter().find(|p| p.name == name)?;
-        let Some(of) = self.potential_of(d) else { return Some(Cow::Borrowed(d)) };
-        let mut d = d.clone();
-        if d.kind == PotentialKind::Other {
-            d.kind = of.kind;
-        }
-        if d.frequency == 0.0 {
-            d.frequency = of.frequency;
-        }
-        if d.counters.is_empty() {
-            d.counters.clone_from(&of.counters);
-        }
-        d.ends = d.ends.or(of.ends);
-        for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part), (&mut d.layer, &of.layer)] {
-            if own.is_empty() {
-                own.clone_from(given);
-            }
-        }
-        Some(Cow::Owned(d))
-    }
-
-    /// The definition of the potential the definition `d` is a signal of; none for a potential, and
-    /// where the name it states is unknown or that of a signal.
-    pub fn potential_of(&self, d: &PotentialDef) -> Option<&PotentialDef> {
-        self.potentials.iter().find(|p| !d.signal_of.is_empty() && p.name == d.signal_of && p.signal_of.is_empty() && p.name != d.name)
-    }
-
-    /// The name of the potential of `name`: that of its potential for a signal, else itself.
-    pub fn potential_root<'a>(&'a self, name: &'a str) -> &'a str {
-        self.potentials.iter().find(|p| p.name == name).and_then(|d| self.potential_of(d)).map_or(name, |p| p.name.as_str())
-    }
-
-    /// Gives the signals of the potential `old` and the counter potentials that name it its new name.
-    pub fn rename_signal_potential(&mut self, old: &str, new: &str) {
-        rename_references(&mut self.potentials, old, new);
+    pub fn potential(&self, name: &str) -> Option<&PotentialDef> {
+        self.potentials.iter().find(|p| p.name == name)
     }
 
     /// The connection class `name`; none for an empty or unknown name.
@@ -364,7 +262,7 @@ impl Project {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
                 // It names nothing else: that stays.
-                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ends: p.ends, ..d },
+                Some(p) => *p = PotentialDef { frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
                 None => self.potentials.push(d),
             }
         }

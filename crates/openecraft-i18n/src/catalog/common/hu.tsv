@@ -84,6 +84,7 @@ Cable overview	Kábeláttekintés
 Cable tag	Kábelazonosító
 Cable tag, e.g. -W20	Kábel jelölése, pl. -W20
 Cables	Kábelek
+Cables made by hand too	A kézzel készített kábelek is
 Calculate	Számítás
 Calculating …	Számítás …
 Cancel	Mégse
@@ -168,6 +169,7 @@ Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
 Copper bars	Rézsínek
+Copy	Másolás
 Core	Ér
 Cores	Erek
 Corner	Sarok
@@ -215,6 +217,7 @@ Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
 Device box	Eszközdoboz
+Device boxes	Eszközdobozok
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -237,6 +240,7 @@ Documentation	Dokumentáció
 Documents	Dokumentumok
 Done	Kész
 Door	Ajtó
+Door (inside)	Ajtó (belülről)
 Door cutout	Ajtókivágás
 Download	Letöltés
 Download the report as an Excel workbook	A jegyzőkönyv letöltése Excel-munkafüzetként
@@ -321,6 +325,7 @@ Function definitions	Funkciódefiníciók
 Function template	Funkciósablon
 Function test	Működéspróba
 Function text	Funkciószöveg
+Function texts	Funkciószövegek
 Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
@@ -700,11 +705,13 @@ Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Part {} exists already	A(z) {} alkatrész már létezik
 Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
+Paste	Beillesztés
 Phase sequence	Fázissorrend
 Phases	Fázisok
 Phone	Telefon

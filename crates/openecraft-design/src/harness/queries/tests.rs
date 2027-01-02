@@ -76,7 +76,6 @@ fn harnesses(n: u64) -> (Project, Conns) {
         description: String::new(),
         route_traced: false,
         planned: false,
-        ends: Default::default(),
     });
     let an = Conns(conns.collect(), Netlist::default(), Routing::default());
     (prj, an)

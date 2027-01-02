@@ -19,7 +19,7 @@ mod page_ends;
 mod read_alike;
 pub use read_alike::pages_read_alike;
 mod supply;
-pub(crate) use supply::{name_given, on_definition_point};
+pub(crate) use supply::name_given;
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 
@@ -27,7 +27,6 @@ use crate::geom::P;
 use crate::device_boxes;
 use crate::model::{MovedLine, Page, Project, SymbolInst};
 pub use crate::model::connection::ConnectionKey;
-pub use crate::potentials::WireEnds;
 use crate::model::connection::KeptPages;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -285,6 +284,9 @@ struct PageScan {
     /// (symbol index, symbol id, pin, node, fluid port, touches nothing else)
     pins: Vec<(usize, u64, usize, usize, bool, bool)>,
     connection_points: Vec<(u64, usize, usize)>,
+    /// (symbol index, symbol id, pin) where a conductor that runs through a device ([`passed`]) meets nothing, without those left
+    /// free on purpose.
+    passed_open: Vec<(usize, u64, usize)>,
     /// (wire id, node)
     wires: Vec<(u64, usize)>,
     /// (strip, terminal designation) -> node
@@ -305,15 +307,15 @@ struct PageScan {
 }
 
 /// The connection points a symbol joins inside: the bridges of its definition, those of a terminal or plug pin only where
-/// `sides_join`, and the two of a conductor that runs through it ([`crate::model::SymbolInst::conductor_passes`]).
+/// `sides_join`, and the pairs a conductor runs through ([`crate::model::SymbolInst::passages`]).
 pub(crate) fn inner_links<'a>(def: &'a crate::symbols::SymbolDef, s: &crate::model::SymbolInst, sides_join: bool) -> impl Iterator<Item = (usize, usize)> + 'a {
     let bridges = if sides_join || !def.func.is_feedthrough() { def.bridges.as_slice() } else { &[] };
-    bridges.iter().copied().chain((s.conductor_passes() && def.pins.len() > 1).then_some((0, 1)))
+    bridges.iter().copied().chain(s.passages(def))
 }
 
-/// The connection point `pin` only shows where a conductor runs through `s`: no wire ends at it.
-fn passed(s: &crate::model::SymbolInst, pin: usize) -> bool {
-    pin < 2 && s.conductor_passes()
+/// The connection point `pin` only shows where a conductor runs through its symbol: no wire ends at it.
+fn passed(passages: &[(usize, usize)], pin: usize) -> bool {
+    passages.iter().any(|(a, b)| pin == *a || pin == *b)
 }
 
 impl PageScan {
@@ -324,13 +326,14 @@ impl PageScan {
             s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
         };
         scan.unused = scan.pins.iter().filter(|p| p.5 && unused(p.0, p.2)).map(|p| (p.0, p.2)).collect();
+        scan.passed_open.retain(|(si, _, pin)| !unused(*si, *pin));
         scan
     }
 
     /// Whether a netlist joins this scan as it joins `now`: the same but for the tags and designations of devices, which
     /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals and plugs.
     fn joins_alike(&self, now: &PageScan, bridge_terminals: bool) -> bool {
-        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused } = self;
+        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused, passed_open } = self;
         *nodes == now.nodes
             && *pins == now.pins
             && *connection_points == now.connection_points
@@ -340,6 +343,7 @@ impl PageScan {
             && shown.len() == now.shown.len()
             && shown.iter().zip(&now.shown).all(|(a, b)| (a.sym, a.id, a.pin, a.node) == (b.sym, b.id, b.pin, b.node))
             && *unused == now.unused
+            && *passed_open == now.passed_open
     }
 
     /// The scan of a page whose wires join by the points they share; [`contacts::scan`] has the pages with rules of their own.
@@ -351,6 +355,7 @@ impl PageScan {
         let mut degree: HashMap<usize, usize> = HashMap::new();
         let mut pins = Vec::new();
         let mut wires = Vec::new();
+        let mut passed_pins = Vec::new();
         let mut scan = PageScan::default();
         let mut ends = wire_ends(page);
         // Crossings and bridges connect the wires passing through their point.
@@ -358,13 +363,13 @@ impl PageScan {
             ends.entry(j.pos.key()).or_insert((j.pos, 0)).1 += 1;
         }
         // An internal attachment point joins a conductor passing through it (e.g. a
-        // terminal jumper rail), as a potential definition point does; other pins need a wire end.
+        // terminal jumper rail); other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if s.unwired(&def) {
                 continue;
             }
-            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal || s.sym == crate::symbols::POTENTIAL_POINT) {
+            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 ends.entry(q.key()).or_insert((q, 0));
             }
@@ -392,13 +397,14 @@ impl PageScan {
             }
             let mut nodes = Vec::new();
             let view = device_boxes::is_view_point(prj, page, s);
+            let passages = s.passages(&def);
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 let n = point(&mut uf, q);
                 *degree.entry(n).or_default() += 1;
                 nodes.push(n);
                 scan.connection_points.push((s.id, i, n));
-                if def.func != Func::Junction && !def.pins[i].internal && !passed(s, i) {
+                if def.func != Func::Junction && !def.pins[i].internal && !passed(&passages, i) {
                     match device_pin_key(&def, s, i) {
                         Some(key) if view => scan.shown.push(ShownPin { key, sym: si, id: s.id, pin: i, node: n, wired: false }),
                         key => {
@@ -416,6 +422,7 @@ impl PageScan {
             for (x, y) in inner_links(&def, s, sides.joins(s)) {
                 uf.union(nodes[x], nodes[y]);
             }
+            passed_pins.extend(passages.iter().flat_map(|(a, b)| [*a, *b]).map(|i| (si, s.id, i, nodes[i])));
             if def.func == Func::Terminal && !nodes.is_empty() {
                 let base = bases.get(&s.block).filter(|(tag, _)| s.block != s.id && *tag == s.tag).map(|(_, label)| label.as_str());
                 scan.terminals.push(((s.tag.clone(), crate::model::terminal_blocks::key(s, base)), nodes[0]));
@@ -432,6 +439,7 @@ impl PageScan {
                 _ => {}
             }
         }
+        scan.passed_open = passed_pins.into_iter().filter(|(.., n)| degree.get(n).copied().unwrap_or(0) <= 1).map(|(si, id, i, _)| (si, id, i)).collect();
         // Local nodes: one per group of connected points.
         let mut local: HashMap<usize, usize> = HashMap::new();
         let mut node = |uf: &mut Uf, n: usize| {
@@ -646,8 +654,7 @@ fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
             }
         }
     }
-    // A potential definition point lies on its wire: nothing branches off there.
-    for s in page.symbols.iter().filter(|s| s.sym != crate::symbols::POTENTIAL_POINT) {
+    for s in &page.symbols {
         if let Some(def) = prj.symbol(&s.sym) {
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
@@ -817,6 +824,7 @@ impl Netlist {
                     nl.unconnected.push((*pi, sym_id, pin));
                 }
             }
+            nl.unconnected.extend(scan.passed_open.iter().map(|&(_, id, pin)| (*pi, id, pin)));
         }
         for (pi, scan, first) in &offsets {
             for v in &scan.shown {
@@ -961,8 +969,6 @@ pub struct Connection {
     /// What joins its ends instead of a wire: the code of the jumper between two terminals
     /// ([`crate::model::JumperKind::code`], [`crate::model::JumperKind::RAIL`]); empty: a wire.
     pub joint: &'static str,
-    /// How its ends are terminated where nothing is chosen at them ([`crate::production::Ends`]).
-    pub ends: WireEnds,
     /// Native wire segments on this physical route (page index, wire ID).
     /// Shared by the connections of a net without traced routes.
     pub wires: Arc<[(usize,u64)]>,
@@ -1498,7 +1504,6 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
         } else {
             data = data.or_defaults(prj, &named);
         }
-        let wire_ends = if joint.is_empty() { WireEnds::of(prj, wires.iter().map(|w| w.class.as_str()), &named) } else { WireEnds::default() };
         let [a, b] = ends::orient(prj, *pair, stated);
         // Without a way of its own it has the wires at its point, not those of the cores of the net.
         let at_shield = shield.filter(|_| route.is_none() && ways.is_none() && net_core.is_some()).and_then(|p| Some((p.page, p.world(prj)?)));
@@ -1521,7 +1526,6 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             core,
             harness,
             joint,
-            ends: wire_ends,
             wires: route.or(at_shield.as_ref()).or_else(|| ways.as_ref().map(|w| &w[i])).map_or_else(|| net_list.clone(), |r| r.as_slice().into()),
             route_traced: traced.is_some(),
             planned: false,
@@ -1548,7 +1552,6 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
         let net = nl.pin_net.get(&(from.0, from.1)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default();
         out.push(Connection {
             key,
-            ends: WireEnds::of(prj, [cd.class.as_str()], &net),
             potential: net.clone(),
             net,
             a,

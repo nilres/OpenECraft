@@ -559,20 +559,19 @@ impl DerivedRows {
                 let (pins, pages) = crate::reports::potential_cells(prj, net);
                 let name = crate::reports::potential_name(prj, net);
                 let defined = prj.potential(&name);
-                let def = defined.as_deref().cloned().unwrap_or_default();
+                let def = defined.cloned().unwrap_or_default();
                 let values = vec![
                     text_value(&name),
                     Value::Bool(net.named),
-                    text_value(defined.as_ref().map(|d| d.kind.title()).unwrap_or_default()),
+                    text_value(defined.map(|d| d.kind.title()).unwrap_or_default()),
                     // The names of the variants are what the file has.
-                    text_value(&defined.as_ref().map(|d| format!("{:?}", d.kind)).unwrap_or_default()),
+                    text_value(&defined.map(|d| format!("{:?}", d.kind)).unwrap_or_default()),
                     quantity_value(&def.voltage, UnitGroup::Voltage),
                     text_value(&def.color),
                     // Typed with `mm²`, which a quantity would show as `mm2`: a text, as in the overview.
                     text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
-                    text_value(&def.signal_of),
                     measured(def.frequency, UnitGroup::Frequency, "Hz"),
                     list_value(&def.counters),
                 ];
@@ -734,7 +733,6 @@ impl DerivedRows {
             .map(|c| {
                 let index = of_net.entry(&c.net).or_default();
                 *index += 1;
-                let signal = openecraft_core::potentials::signal_name(prj, &c.potential);
                 let mut values = crate::reports::connection_cells(prj, c).map(|v| text_value(&v)).to_vec();
                 values.extend([
                     text_value(&c.key.to_string()),
@@ -768,7 +766,6 @@ impl DerivedRows {
                     None => String::new(),
                 };
                 values.extend([c.a, c.b].map(|p| text_value(&torque(p))));
-                values.extend([text_value(signal), text_value(if signal.is_empty() { "" } else { prj.potential_root(signal) })]);
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

@@ -83,6 +83,7 @@ Cable overview	Обзор кабелей
 Cable tag	Обозначение кабеля
 Cable tag, e.g. -W20	Обозначение кабеля, напр. -W20
 Cables	Кабели
+Cables made by hand too	Также кабели, созданные вручную
 Calculate	Рассчитать
 Calculating …	Расчёт …
 Cancel	Отмена
@@ -167,6 +168,7 @@ Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
 Copper bars	Медные шины
+Copy	Копировать
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -214,6 +216,7 @@ Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
 Device box	Блок устройства
+Device boxes	Блоки устройств
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -236,6 +239,7 @@ Documentation	Документация
 Documents	Документы
 Done	Выполнено
 Door	Дверь
+Door (inside)	Дверь (изнутри)
 Door cutout	Вырез в двери
 Download	Скачать
 Download the report as an Excel workbook	Скачать протокол как книгу Excel
@@ -318,6 +322,7 @@ Function definitions	Определения функций
 Function template	Шаблон функции
 Function test	Проверка функционирования
 Function text	Текст функции
+Function texts	Тексты функций
 Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
@@ -697,11 +702,13 @@ Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Part {} exists already	Изделие {} уже существует
 Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставить из буфера
 Phase sequence	Чередование фаз
 Phases	Фазы
 Phone	Телефон

@@ -653,6 +653,34 @@ fn a_merge_leaves_one_place_and_one_test_record_and_keeps_ordered_parts_and_fore
 }
 
 #[test]
+fn the_conflicts_of_a_merge_are_listed_and_a_value_is_chosen() {
+    use openecraft_core::properties::{get, put, Object};
+    let mut s = demo_session();
+    for (tag, note) in [("-K1", "one"), ("-Q1", "two")] {
+        put(s.project_mut().unwrap(), &Object::Device(tag.into()), "device.note", note);
+    }
+    let before = s.project().unwrap().to_json();
+    let found = run(&mut s, "list_merge_conflicts", json!({ "tag": "-K1", "into": "-Q1" })).unwrap();
+    assert_eq!(s.project().unwrap().to_json(), before);
+    assert_eq!(found["problem"], Value::Null);
+    let note = found["conflicts"].as_array().unwrap().iter().find(|c| c["key"] == "device.note").unwrap();
+    assert_eq!((&note["kind"], &note["kept"], &note["dropped"]), (&json!("value"), &json!("two"), &json!("one")));
+    for args in [json!({ "tag": "-K1", "into": "-K1" }), json!({ "tag": "-K1", "into": "-NOT-THERE" })] {
+        assert!(run(&mut s, "list_merge_conflicts", args.clone()).is_err(), "{args}");
+    }
+    let mut merge = |args: Value| {
+        let mut all = json!({ "tag": "-K1", "new_tag": "-Q1" });
+        all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(&mut s, "rename_device", all)
+    };
+    assert!(merge(json!({ "take": ["device.note"] })).is_err(), "take needs merge");
+    assert!(merge(json!({ "merge": true, "take": ["device.asset"] })).is_err(), "no conflict");
+    assert!(merge(json!({ "merge": true, "take": "device.note" })).is_err(), "no list");
+    merge(json!({ "merge": true, "take": ["device.note"] })).unwrap();
+    assert_eq!(get(s.project().unwrap(), &Object::Device("-Q1".into()), "device.note"), "one");
+}
+
+#[test]
 fn devices_that_cannot_be_merged_are_refused_and_stay_as_they_are() {
     let (mut prj, ..) = mcb();
     prj.cables.push(openecraft_core::model::Cable { id: 900, tag: "-W1".into(), ..Default::default() });
@@ -1138,6 +1166,68 @@ fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     prj.devices.insert("-Q96".into(), DeviceData { description: "Fan".into(), ..Default::default() });
     prj.field.places.push(openecraft_core::model::field::Place { tag: "-Q96".into(), ..Default::default() });
     assert_eq!(tags(&mut s), before);
+}
+
+/// F25.8: a device placed without a tag gets it from the offline run, each command being one undo step.
+#[test]
+fn a_device_placed_without_a_tag_is_numbered_later() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    refused(&p, &prj, "device_tags", json!({ "insertion": "never" }));
+    let prj = step(&p, &prj, "device_tags", json!({ "insertion": "empty" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "");
+    let prj = step(&p, &prj, "renumber_devices", json!({ "untagged": true }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
+}
+
+/// F25.8: copies without a choice of their own follow the project, one given goes before it.
+#[test]
+fn copies_follow_the_paste_setting_of_the_project() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let mut prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    let id = prj.pages[0].symbols[0].id;
+    refused(&p, &prj, "device_tags", json!({ "paste": "other" }));
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste"), "the default is not stored");
+    let copy = json!({ "page": "1", "ids": [id], "dx": 0, "dy": 40 });
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    for (paste, tag) in [("keep", "-K1"), ("later", "-K1?"), ("new", "-K2")] {
+        prj = step(&p, &prj, "device_tags", json!({ "paste": paste }), true, &[]);
+        assert_eq!(last(&step(&p, &prj, "copy_items", copy.clone(), true, &[page])), tag);
+        let mut given = copy.clone();
+        given["tags"] = json!("new");
+        assert_eq!(last(&step(&p, &prj, "copy_items", given, true, &[page])), "-K2", "{paste}: the choice given goes first");
+    }
+}
+
+/// F25.8: the automatic numbering is switched off for groups of devices.
+#[test]
+fn groups_of_devices_are_left_out_of_the_automatic_numbering() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let place = |prj: &Project, symbol: &str, x: i32| step(&p, prj, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": 40 }), true, &[page]);
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    let prj = place(&prj, "coil", 80);
+    let id = prj.pages[0].symbols[0].id;
+    refused(&p, &prj, "device_tags", json!({ "not_numbered": "general, other" }));
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("not_numbered"), "the default is not stored");
+    let off = step(&p, &prj, "device_tags", json!({ "not_numbered": "plugs, general" }), true, &[]);
+    assert_eq!(last(&place(&off, "coil", 160)), "-K1?");
+    assert_eq!(last(&place(&off, "term", 160)), "-X1");
+    let copy = json!({ "page": "1", "ids": [id], "dx": 0, "dy": 40 });
+    assert_eq!(last(&step(&p, &off, "copy_items", copy.clone(), true, &[page])), "-K1");
+    let mut given = copy;
+    given["tags"] = json!("new");
+    assert_eq!(last(&step(&p, &off, "copy_items", given, true, &[page])), "-K2", "the choice given goes first");
+    let on = step(&p, &off, "device_tags", json!({ "not_numbered": "" }), true, &[]);
+    assert_eq!(last(&place(&on, "coil", 160)), "-K2");
 }
 
 #[test]

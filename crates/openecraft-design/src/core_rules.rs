@@ -62,26 +62,33 @@ struct Core {
     cross_section: Option<f32>,
 }
 
-/// The pair indexes the definition points placed by hand name for the cores of their connections ([`ConnDef::pair`]), by wire.
-pub struct PairsAsked<'a>(HashMap<(usize, u64), &'a str>);
+/// The pair indexes the definition points placed by hand name for the cores of their connections ([`ConnDef::pair`]).
+pub struct PairsAsked<'a> {
+    by_wire: HashMap<(usize, u64), &'a str>,
+    /// Those of connections not drawn yet, which have no wire.
+    planned: HashMap<ConnectionKey, &'a str>,
+}
 
 impl<'a> PairsAsked<'a> {
     pub fn new(prj: &'a Project) -> PairsAsked<'a> {
-        let mut by_wire = HashMap::new();
+        let (mut by_wire, mut planned) = (HashMap::new(), HashMap::new());
         for (pi, pg) in prj.pages.iter().enumerate() {
             for d in pg.conn_defs.iter().filter(|d| !d.hidden && !d.pair.is_empty()) {
-                by_wire.entry((pi, d.line)).or_insert(d.pair.as_str());
+                match d.planned() {
+                    Some((from, to)) => planned.entry(ConnectionKey::new(from.into(), to.into())).or_insert(d.pair.as_str()),
+                    None => by_wire.entry((pi, d.line)).or_insert(d.pair.as_str()),
+                };
             }
         }
-        PairsAsked(by_wire)
+        PairsAsked { by_wire, planned }
     }
 
     /// The pair named for the core of `c`, empty where there is none.
     pub fn of(&self, c: &Connection) -> &'a str {
-        if self.0.is_empty() {
-            return "";
+        if c.planned {
+            return self.planned.get(&c.key).copied().unwrap_or_default();
         }
-        c.wires.iter().find_map(|w| self.0.get(w)).copied().unwrap_or_default()
+        c.wires.iter().find_map(|w| self.by_wire.get(w)).copied().unwrap_or_default()
     }
 }
 
@@ -89,7 +96,6 @@ fn asks(prj: &Project, pairs: &PairsAsked, c: &Connection) -> Asks {
     let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
     let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
     let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
-    let potential = potential.as_deref();
     Asks {
         kind: kind_of(prj, c),
         pair: pairs.of(c).to_string(),

@@ -32,6 +32,9 @@ Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition a
 und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespeichert)
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
+Die Adern von Kabeln werden in der Farbe der Ader gezeichnet. *Farbe der Adern von Kabeln* in *Verbindungen › Leitungskreuzungen…*
+(`set_wire_colors --cores potential`) zeichnet sie stattdessen in der Farbe ihres Potentials; eine am Draht selbst gesetzte
+Farbe gewinnt, und Auswertungen behalten die Farbe der Ader.
 *Farbcodes des Projekts* (im selben Fenster oder `set_wire_color_code`) ergänzen die Codes
 der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, etwa
 `LBU` hellblau für den Neutralleiter und `DBU` dunkelblau für DC-Steuerstromkreise; sie
@@ -50,9 +53,7 @@ Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbi
 Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
 des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
 der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
-vor, ein Signal übernimmt die Ebene seines Potenzials. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
-Eine Ebene für einen ganzen **Potenzialtyp** (*Ebene je Potenzialtyp* unter den Definitionen, `set_potential_type_layer`) gilt, wo weder das
-Potenzial noch ein Punkt eine nennt: alle Außenleiter dick, der Schutzleiter gestrichelt.
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
 
 **Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
 Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
@@ -64,13 +65,6 @@ durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung eine
 Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
 auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
 und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
-*Symbol platzieren* setzt mit dem nächsten Klick ein Potenzialsymbol mit dem Namen auf die Seite; dafür stehen auch die definierten Potenziale ohne Symbol in der Liste.
-
-Ein Name kann ein **Signal** eines Potenzials sein: `1L1` hinter dem Schutzschalter von `L1`, gewählt in *Signal von* im Bereich
-Potenziale oder mit `signal_of` von `set_potential`. Das Signal übernimmt Typ, Spannung, Farbe, Querschnitt, Leitertyp und Artikel von
-seinem Potenzial, wo es selbst nichts setzt. *Potenzial verfolgen* läuft durch die Signale eines Potenzials, *Signal verfolgen* bleibt auf
-einem. `list_connections` gibt das `signal` aus, Auswertungsformate lesen `connection.signal` und `connection.signal_potential`, und die Prüfung der
-Potenzialdefinitionen meldet ein Signal, dessen Potenzial nicht definiert ist.
 
 **Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
 Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
@@ -111,18 +105,6 @@ und `L3` für `L1`). Die Prüfung der Potenzialdefinitionen meldet einen Motor, 
 eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale nennt und keines das andere; ein Schutzleiter passt zu jedem
 Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
 Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
-
-Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
-ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
-Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes
-Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
-das ganze Potenzial.
-
-Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
-Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
-nennt, beendet die Suche; ihre Länge ist die daneben, sonst die der Endenbehandlung. Ohne Vorgabe entscheidet der Aufbau (*Leitungsenden mit Aderendhülsen*). Nennt der Artikel des Anschlusses eine Abisolierlänge, nimmt ein blankes Ende diese vor jeder Vorgabe. Die Eigenschaften der Leitung nennen die Stufe, von der die Vorgabe kommt. Die Vorgabe des Projekts erreicht die Verbindungen eines
-definierten Potenzials nur, wo das Projekt seine Vorgaben weitergibt. `set_connection_class`, `set_potential` und `set_wire_defaults` nehmen
-`termination` und `stripping_length`.
 
 ## Verbindungsklassen
 
@@ -166,6 +148,10 @@ in den Leitungseigenschaften (oder `update_wire` mit leerem `core_offset` /
 platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
+
+Das Filterfeld des Kabel-Navigators behält die Kabel, deren Kennzeichen, Typ, Artikel oder
+Beschreibung den Text enthält. *Ansicht wählen* im Bereichsmenü (`⋯`) bietet *Kabel nach Struktur*,
+*Kabel nach Typ* und *Kabel nach Artikel* an; dieselben Ansichten zeigt `run_view`, mit dem Text als Eingabe `text`.
 
 Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
 Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
@@ -215,6 +201,17 @@ Fragezeichen im Kennzeichen (`-W?`). Jedes Kabel behält seine Buchstaben, solan
 *Kennbuchstaben jedes Kabels behalten* an ist. Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
 werden genannt.
 
+**Kabelartikel wählen…** in *Verbindungen › Kabel* gibt den erzeugten Kabeln (oder allen) einen
+Artikel: den ersten der Vorauswahlliste mit genug Adern für die Verbindungen und die Reserveadern.
+Ein Schutzleiter braucht eine grün-gelbe Ader, und kein anderer Leiter kommt auf eine solche. Ein
+Artikel ist nie dünner als das geplante Kabel und nie für eine niedrigere Spannung, als seine
+Potenziale angeben; von mehreren Spannungen wird die niedrigste genommen, die reicht. Was wegen
+fehlender Daten nicht verglichen werden kann, steht unter *Nicht nachgewiesen*. Die Liste, die
+Reserveadern und die Spannung jedes Eintrags gehören zum Projekt; ohne Liste kommt jeder Kabelartikel
+in Frage. *Artikel nur von Hand wählen* im Kabel-Navigator nimmt ein Kabel von der Auswahl aus.
+*Kabel erzeugen…* kann die Kabel im selben Schritt nummerieren und ihre Artikel wählen.
+Kabel freigegebener Seiten behalten ihren Artikel und werden genannt.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
@@ -232,6 +229,15 @@ seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schi
 Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; P1 und P2 zeigen nur, wo sie durchläuft. Potenziale, Strom und Schutz
 gehen durch wie bisher. `list_connections` und Auswertungsformate nennen die Wandler, durch die eine Verbindung läuft (`feedthroughs`), für alle, die nach der
 Liste verdrahten; wo sich mehrere Verbindungen die Leitungen eines Netzes teilen, wird keiner genannt. Ohne die Einstellung enden die Leitungen an P1 und P2.
+
+**Spleiße und Leitungsverbinder** (Symbole *Spleiß*, *Spleiß, vier Anschlüsse* und *Leitungsverbinder* bei den
+Klemmen) sind Betriebsmittel mit Kennzeichen und Artikeln. Jede Leitung endet an ihnen und ist eine eigene Verbindung, während das Potenzial durchgeht,
+anders als bei einem T-Stück, das nur sagt, wie ein Netz verdrahtet ist. *Durchgehende Verbindungen* in den Eigenschaften eines Spleißes
+(`function.continuous_points`, z. B. `1:2`, oder `1:2 3:4` bei vier Anschlüssen) nennt die Anschlüsse, zwischen denen ein Leiter ungeschnitten durchläuft,
+wie bei einer Abzweigklemme auf einer Leitung: Das ist eine Verbindung mit einer Nummer und einer Länge, die Listen nennen den Spleiß als einen, durch den
+sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Spleiß.
+Die Prüfung *Durchgehende Verbindungen von Spleißen* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
+einem Anschluss, den der Spleiß nicht hat.
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
@@ -668,3 +674,12 @@ Kennzeichen wieder in Einklang mit ihren Plätzen. Einmal vergebene Nummern werd
 wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewählt; jedes
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
+
+*Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
+(`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
+Betriebsmittel und seine Kontakte unbenannt; Klemmen, Spleiße, Stecker, SPS-Karten, Gerätekästen und platzierte
+Artikel erhalten immer eines, ebenso ein Symbol, dessen Kennzeichen eingegeben wurde. *Betriebsmittel
+nummerieren…* mit *Auch Betriebsmittel ohne Kennzeichen* nummeriert die Hauptfunktionen ohne Kennzeichen
+auf den Schaltplanseiten; Kontakte ohne Kennzeichen behalten keines, da ihr Betriebsmittel nicht bekannt
+ist. Bis dahin nennt die Prüfung `open_tags` diese Betriebsmittel. Befehle: `device_tags` mit `insertion`,
+`renumber_devices` mit `untagged`.

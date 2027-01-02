@@ -323,8 +323,6 @@ pub fn points_in<'a>(prj: &Project, index: &crate::model::connection::Index<'a>,
 /// to its ends `a` and `b` (infinite where not reached) and its own drawn length.
 fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, f32)>> {
     let mut pins = net.pins.clone();
-    // A potential definition point on the wire is no end of it.
-    pins.retain(|p| !crate::netlist::on_definition_point(prj, *p));
     pins.sort_by_key(|p| (p.page, p.sym, p.pin));
     pins.dedup();
     let [a, b] = pins[..] else { return None };
@@ -540,7 +538,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
     }
     let mut group_number: HashMap<usize, String> = HashMap::new();
     let points = crate::model::connection::Index::all(prj);
-    let def_of = |name: &str| prj.potential(name);
+    let def_of = |name: &str| prj.potentials.iter().find(|d| d.name == name);
     // The numbers of the connections planned and not drawn yet are taken.
     let mut used: HashSet<String> = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some() && !c.number.is_empty()).map(|c| c.number.clone()).collect();
     // The connections that stay out of it, with the numbers they have.
@@ -622,7 +620,6 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
             NumberScheme::Format => {
                 let pot = potential_of(prj, net, bridged).filter(|p| p.named);
                 let def = pot.and_then(|p| def_of(&p.name));
-                let def = def.as_deref();
                 let w = wires_of(prj, net);
                 let color = w.iter().map(|w| w.color.as_str()).find(|c| !c.is_empty()).or(def.map(|d| d.color.as_str())).unwrap_or("");
                 let cs = w.iter().map(|w| w.cross_section.as_str()).find(|c| !c.is_empty()).or(def.map(|d| d.cross_section.as_str())).unwrap_or("");

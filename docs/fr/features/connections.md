@@ -31,6 +31,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
@@ -50,9 +53,7 @@ potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien d
 Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
 point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
 de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
-le potentiel, un signal prend le calque de son potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
-Un calque pour tout un **type de potentiel** (*Calque par type de potentiel* sous les définitions, `set_potential_type_layer`) vaut là où ni le
-potentiel ni un point n'en nomme un : toutes les phases épaisses, le conducteur de protection en tirets.
+le potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
 
 **Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
 tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
@@ -64,13 +65,6 @@ les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête o�
 La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
 même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
 *Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
-*Placer le symbole* pose un symbole de potentiel de ce nom sur la page au prochain clic ; les potentiels définis sans symbole figurent donc aussi dans la liste.
-
-Un nom peut être un **signal** d'un potentiel : `1L1` derrière le disjoncteur de `L1`, choisi dans *Signal de* du volet Potentiels ou
-avec `signal_of` de `set_potential`. Le signal prend de son potentiel le type, la tension, la couleur, la section, le type de conducteur et
-l'article qu'il ne définit pas. *Suivre le potentiel* traverse les signaux d'un potentiel, *Suivre le signal* reste sur un seul.
-`list_connections` donne le `signal`, les formats de rapport lisent `connection.signal` et `connection.signal_potential`, et la vérification des
-définitions de potentiel signale un signal dont le potentiel n'est pas défini.
 
 **Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
 point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
@@ -112,19 +106,6 @@ prise entre deux potentiels dont l'un indique ses contre-potentiels et dont aucu
 potentiel. Elle ne connaît que les potentiels qui atteignent le consommateur par leur nom, à travers les fusibles ou les contacts principaux : une bobine
 derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-potentiels non plus. `set_potential` prend `frequency` et `counter_potentials`.
 
-Un **point de définition de potentiel** (*Insertion › Point de définition de potentiel*, symbole `pot_def`) se trouve sur un fil et nomme le
-potentiel de son réseau, aussi là où aucun symbole de potentiel n'est à une extrémité. Un clic en place un avec le nom que le réseau a déjà, ou un nom
-libre (`P1`) ; un glissement sur plusieurs fils en place un sur chacun. La liaison entre les appareils reste une seule. Les propriétés du point,
-et de tout symbole de potentiel, définissent le potentiel : signal, type, tension, fréquence, contre-potentiels, couleur, section, type de
-conducteur, article et calque, pour tout le potentiel.
-
-Où rien n'est choisi à une extrémité, à son point de connexion ni à son appareil, les **valeurs par défaut** comptent : *Extrémités du fil* de la classe
-de liaison, puis du potentiel (un signal prend celles de son potentiel), puis du projet, avec une terminaison et une longueur de dénudage. Un niveau qui
-nomme une terminaison arrête la recherche ; sa longueur est celle à côté, sinon celle de la terminaison. Sans valeur par défaut, l'implantation décide
-(*Extrémités de fil avec embouts*). Où l'article du point de connexion indique une longueur de dénudage, une extrémité nue prend celle-ci avant toute valeur par défaut. Les propriétés du fil nomment le niveau d'où vient la valeur. Celle du projet n'atteint les liaisons d'un potentiel
-défini que si le projet transmet ses valeurs par défaut. `set_connection_class`, `set_potential` et `set_wire_defaults` prennent `termination` et
-`stripping_length`.
-
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
@@ -165,6 +146,10 @@ fil sélectionné peuvent être glissés en place et gardent leur décalage à p
 câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
+
+Le champ de filtre du navigateur des câbles garde les câbles dont le repère, le type, l'article ou la
+description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
+*Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
 
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
@@ -216,6 +201,17 @@ repère contient un point d'interrogation (`-W?`). Chaque câble garde ses lettr
 *Conserver les lettres repères de chaque câble* est activé. Les câbles des pages libérées gardent leur repère et
 sont nommés.
 
+**Choisir les articles de câble…** dans *Liaisons › Câbles* donne aux câbles générés (ou à tous) un
+article : le premier de la liste de présélection qui a assez de conducteurs pour les liaisons et les
+conducteurs de réserve. Un conducteur de protection demande un conducteur vert-jaune, et aucun autre
+n'y est placé. Un article n'est jamais plus fin que le câble prévu, ni pour une tension plus basse que
+celle de ses potentiels ; parmi plusieurs tensions, la plus basse qui suffit est prise. Ce qui ne peut
+pas être comparé faute de données est indiqué sous *Non vérifié*. La liste, les conducteurs de réserve
+et la tension de chaque entrée appartiennent au projet ; sans liste, chaque câble est candidat.
+*Choisir l'article à la main seulement* dans le navigateur des câbles exclut un câble de la sélection.
+*Générer des câbles…* peut numéroter les câbles et choisir leurs articles dans la même étape.
+Les câbles des pages libérées gardent leur article et sont nommés.
+
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
 protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
@@ -234,6 +230,14 @@ alors de l'appareil placé avant à celui placé après, avec un numéro, une lo
 Les potentiels, le courant et la protection passent comme avant. `list_connections` et les formats de rapport nomment les transformateurs qu'une liaison
 traverse (`feedthroughs`), pour qui câble d'après la liste ; là où plusieurs liaisons partagent les fils d'un réseau, aucun n'est nommé. Sans ce réglage,
 les fils se terminent en P1 et P2.
+
+**Épissures et raccords de fil** (symboles *Épissure*, *Épissure, quatre raccordements* et *Raccord de fil* parmi les bornes) sont des appareils avec un
+repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tandis que le potentiel passe, contrairement à une pièce en T, qui dit seulement
+comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
+raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
+seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
+toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
+exemple avec un point de raccordement que l'épissure n'a pas.
 
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
@@ -638,3 +642,11 @@ fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
+
+*Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
+n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes, épissures,
+connecteurs, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole
+dont le repère a été saisi. *Numérotation des appareils…* avec *Aussi les appareils sans repère* numérote
+les fonctions principales sans repère sur les pages de schéma ; les contacts sans repère n'en reçoivent
+pas, car leur appareil n'est pas connu. D'ici là, le contrôle `open_tags` nomme ces appareils.
+Commandes : `device_tags` avec `insertion`, `renumber_devices` avec `untagged`.

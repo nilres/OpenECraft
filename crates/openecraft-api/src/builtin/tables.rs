@@ -135,7 +135,7 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
     Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
-               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"feedthroughs":c.feedthroughs,"part":c.part,"length":c.length,"description":c.description,"signal":openecraft_core::potentials::signal_name(prj,&c.potential),"cable":c.cable,"core":c.core,"pair":cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core)),"pair_asked":pairs.of(c),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
+               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"feedthroughs":c.feedthroughs,"part":c.part,"length":c.length,"description":c.description,"cable":c.cable,"core":c.core,"pair":cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core)),"pair_asked":pairs.of(c),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
 
@@ -175,7 +175,7 @@ fn track_connection(prj: &Project, a: &Args) -> Result<Value, String> {
     let mut points: Vec<String> = found.pins.iter().map(|&q| openecraft_core::netlist::pin_designation(prj, q)).collect();
     points.sort_by(|x, y| openecraft_core::model::natural_cmp(x, y));
     points.dedup();
-    Ok(json!({ "extent": extent.code(), "potential": found.potential, "signal": found.signal, "pages": pages, "points": points }))
+    Ok(json!({ "extent": extent.code(), "potential": found.potential, "pages": pages, "points": points }))
 }
 
 fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {

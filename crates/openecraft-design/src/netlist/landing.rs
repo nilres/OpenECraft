@@ -97,11 +97,11 @@ pub fn landings(prj: &Project, page_i: usize) -> HashMap<u64, PinRef> {
                 }
             }
             f if f.has_tag() => {
-                let passes = s.conductor_passes() && nodes.len() > 1;
-                if passes {
-                    g.link(nodes[0], nodes[1], 0.0);
+                let passages = s.passages(def);
+                for &(a, b) in &passages {
+                    g.link(nodes[a], nodes[b], 0.0);
                 }
-                for (i, &n) in nodes.iter().enumerate().filter(|(i, _)| !def.pins[*i].internal && !(passes && *i < 2)) {
+                for (i, &n) in nodes.iter().enumerate().filter(|(i, _)| !def.pins[*i].internal && !super::passed(&passages, *i)) {
                     g.targets.entry(n).or_default().push((si, i));
                 }
             }

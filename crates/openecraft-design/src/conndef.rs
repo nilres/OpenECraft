@@ -346,7 +346,7 @@ pub fn label(cd: &ConnDef) -> String {
 }
 
 /// Connections whose points placed by hand give different numbers, colours,
-/// cross-sections, connection classes, wire types, parts, layers, pairs or, on one wire, lengths and cable cores (check
+/// cross-sections, connection classes, wire types, parts, layers or, on one wire, lengths, core pairs and cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
@@ -376,7 +376,7 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 || differs(&c.class, &win.class.text)
                 || differs(&c.wire_type, &win.wire_type.text)
                 || differs(&c.part, &win.part.text)
-                || differs(&c.pair, &win.pair.text)
+                || crate::model::line::pair_number(&c.pair) != crate::model::line::pair_number(&line.pair.text) && !c.pair.is_empty()
                 || c.length > 0.0 && points.iter().any(|o| o.line == c.line && o.length > 0.0 && o.length != c.length)
                 || differs(&c.layer, &win.layer.text)
                 || differs(&c.cable, &line.cable.text)
@@ -401,7 +401,7 @@ pub struct Merge {
 /// The connections with several points placed by hand, those the wires `wires` are on or all, each joined in the point that
 /// counts first ([`crate::wirenum::points_in`]): it takes the values the others give and it does not, their descriptions
 /// one after the other. The connection keeps its values; a point stays that says something of its own wire alone (a cable
-/// core, a length where several connections share the net) or whose going would change them. The point is for the number only
+/// core, a length or a core pair where several connections share the net) or whose going would change them. The point is for the number only
 /// where all of them are.
 pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge> {
     let mut nets: Vec<&Net> = wires.map_or_else(|| open.nets.iter().collect(), |ids| ids.iter().filter_map(|w| open.net_of_wire(*w)).collect());
@@ -430,7 +430,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
             let [first, rest @ ..] = &own[..] else { continue };
             let joins = |c: &&ConnDef| {
                 let here = c.line == first.line;
-                (here || c.cable.is_empty() && c.core.is_empty()) && (here || single || c.length == 0.0) && c.targets == first.targets
+                (here || c.cable.is_empty() && c.core.is_empty()) && (here || single || c.length == 0.0 && c.pair.is_empty()) && c.targets == first.targets
             };
             let gone: Vec<&ConnDef> = rest.iter().copied().filter(joins).collect();
             if gone.is_empty() {

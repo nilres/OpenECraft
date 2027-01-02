@@ -1349,7 +1349,7 @@ impl DerivedKind {
     /// A check of a definition takes the names from here.
     pub fn names(self) -> &'static [&'static str] {
         match self {
-            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages", "signal_of", "frequency", "counter_potentials"],
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages", "frequency", "counter_potentials"],
             DerivedKind::PlcChannel => &[
                 "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
                 "slot", "byte", "bit",
@@ -1365,7 +1365,7 @@ impl DerivedKind {
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
                 "harness", "route_traced", "pair", "feedthroughs", "color_name", "description",
                 "net", "net_index", "kind", "administration", "part", "length", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part",
-                "from_torque", "to_torque", "signal", "signal_potential",
+                "from_torque", "to_torque",
             ],
             DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed", "type"],
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
@@ -1739,11 +1739,18 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
 }
 
 /// The function definition that decides which properties an object shows and gives
-/// their defaults: the symbol's own, a device's main function's.
+/// their defaults: the symbol's own, a device's main function's, else that of a function of it on no page. A device
+/// without any, as one added in the panel layout, has the one of the product group of its part.
 pub fn function_def<'a>(prj: &'a Project, obj: &Object) -> Option<&'a FunctionDef> {
     match obj {
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| functions::of_symbol(prj, s)),
-        Object::Device(tag) => device_symbols(prj, tag).first().and_then(|(_, s)| functions::of_symbol(prj, s)),
+        Object::Device(tag) => match device_symbols(prj, tag).first() {
+            Some((_, s)) => functions::of_symbol(prj, s),
+            None => match prj.unplaced_functions().find(|s| s.tag == *tag) {
+                Some(s) => functions::of_symbol(prj, s),
+                None => crate::parts::main_part(prj, None, tag).and_then(|n| crate::parts::find_part(prj, None, n)).and_then(|p| functions::of_part(&p)),
+            },
+        },
         _ => None,
     }
 }
@@ -1791,7 +1798,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn Valu
 /// the pins left free on purpose) and the values the views of a PLC channel share
 /// (`plc_hw::bindings`): in the values of a page or a symbol ([`PageValues`], [`SymbolValues`]),
 /// most of them as fields, written under `values` as before.
-pub const MODEL_KEYS: [&str; 12] = [
+pub const MODEL_KEYS: [&str; 13] = [
     "page.explicit_wire_junctions",
     "page.use_drawn_wire_targets",
     "page.cable_per_connection",
@@ -1800,6 +1807,7 @@ pub const MODEL_KEYS: [&str; 12] = [
     "function.unused_pins",
     "function.star_source",
     "function.conductor_passes",
+    "function.continuous_points",
     "function.plc_address",
     "function.plc_symbol",
     "function.plc_comment",
@@ -2904,7 +2912,7 @@ pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Optio
         Func::Main { .. } => DeviceRole::Main,
         Func::Aux(_) | Func::Auxiliary => DeviceRole::Aux,
         Func::Plc => DeviceRole::Plc,
-        Func::Terminal | Func::Plug(_) | Func::Connection => DeviceRole::Other,
+        Func::Terminal | Func::Plug(_) | Func::Connection | Func::Splice => DeviceRole::Other,
         Func::Overview => DeviceRole::Overview,
         Func::Interruption | Func::Potential | Func::Junction | Func::Graphic => return None,
     })

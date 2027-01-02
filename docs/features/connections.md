@@ -31,6 +31,9 @@ conductors and PE in other colours, manual values that differ from the definitio
 and potentials without definition. *View › Wire colours* (saved with the project)
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
+The cores of cables are drawn in the colour of the core. *Colour of the cores of cables* in *Connections › Wire crossings…*
+(`set_wire_colors --cores potential`) draws them in the colour of their potential instead; a colour set on the wire itself
+wins, and reports keep the colour of the core.
 *Colour codes of the project* (in the same window, or `set_wire_color_code`) add codes
 beside those of IEC 60757, each with its name and the colour it is drawn in, such as
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
@@ -47,10 +50,7 @@ switched on in the Potentials pane, which says first how many connections get ot
 
 A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
-weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential, a
-signal takes the layer of its potential. Hiding the layer, or not printing it, does not hide the connections.
-A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
-the potential nor a point names one: all phases thick, the protective conductor dashed.
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
 
 **Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
 turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
@@ -62,13 +62,6 @@ main contacts and main switches too. Tracking stops where a wire has a potential
 The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
-*Place symbol* puts a potential symbol of the name on the page with the next click; the defined potentials without a symbol are listed for it too.
-
-A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
-`signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets
-none itself. *Track potential* runs through the signals of a potential, *Track signal* stays on one. `list_connections` gives the
-`signal`, report formats read `connection.signal` and `connection.signal_potential`, and the check of the potential definitions reports a
-signal whose potential is not defined.
 
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
@@ -105,18 +98,6 @@ A potential states its **frequency** and its **counter potentials**: those a con
 states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
 reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
 without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
-
-A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
-also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
-wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
-the potential: signal, type, voltage, frequency, counter potentials, colour, cross-section, wire type, part and layer, for the whole potential.
-
-Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
-potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
-the search; its length is the one beside it, else that of the termination. Without any default the layout decides (*Wire ends with ferrules*).
-Where the part of the connection point states a stripping length, a bare end takes that one before any default.
-The wire properties name the level the default comes from. The project default reaches the connections of a defined potential only where the
-project passes its defaults on. `set_connection_class`, `set_potential` and `set_wire_defaults` take `termination` and `stripping_length`.
 
 ## Connection classes
 
@@ -155,6 +136,10 @@ in the wire properties (or `update_wire` with an empty `core_offset` / `cable_of
 places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
+
+The filter box of the cable navigator keeps the cables whose tag, type, part or description contains
+the text. *Choose view* in the pane menu (`⋯`) offers *Cables by structure*, *Cables by type* and *Cables by part*;
+the same views run with `run_view`, with the text as its input `text`.
 
 For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
 is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
@@ -200,6 +185,16 @@ drawing, counted per structure and identifying letters, with a list of old and n
 existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
 The cables of released pages keep their tags and are named.
 
+**Select cable parts…** in *Connections › Cables* gives the generated cables (or all of them) a part:
+the first of the preselection list with enough cores for the connections and the spare cores. A
+protective conductor needs a green-yellow core, and no other conductor is put on one. A part is never
+thinner than the cable planned, nor for a lower voltage than its potentials state; of several
+voltages the lowest that suffices is taken. What cannot be compared because the data is missing is
+listed as *Not verified*. The list, the spare cores and the voltage of each entry belong to the
+project; without a list every cable part is a candidate. *Choose the part by hand only* in the cable
+navigator keeps a cable out of the selection. *Generate cables…* can number the cables and choose
+their parts in the same step. Cables of released pages keep the part they have and are named.
+
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
@@ -216,6 +211,14 @@ conductor of its primary runs through it in one piece, as in a ring or bar trans
 behind it, with one number, one length and two wire ends; P1 and P2 only show where it passes. Potentials, the current and the protection pass as
 before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
 connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
+
+**Splices and line connectors** (symbols *Splice*, *Splice, four connections* and *Line connector* among the terminals) are devices with a tag and parts.
+Every wire ends at them and is a connection of its own, while the potential passes, unlike at a T-junction, which only says how a net is wired. *Continuous
+connections* in the properties of a splice (`function.continuous_points`, e.g. `1:2`, or `1:2 3:4` at four connections) names the connection points
+between which a conductor runs through uncut, as with a tap clamped onto a wire: that is one connection with one number and one length, the lists name the
+splice as one it runs through (`feedthroughs`), and the branch still ends at the splice.
+The check *Continuous connections of splices* (`continuous_connections`) reports a pair that lets no conductor through, such as one with a connection point
+the splice lacks.
 
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
@@ -584,3 +587,10 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+*When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
+up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, splices, plugs, PLC cards, device
+boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with
+*Devices without a tag too* numbers the main functions without a tag on the schematic pages; contacts
+without one keep none, as their device is not known. Until then the check `open_tags` names these
+devices. Commands: `device_tags` with `insertion`, `renumber_devices` with `untagged`.

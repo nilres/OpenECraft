@@ -83,6 +83,7 @@ Cable overview	Panoramica cavi
 Cable tag	Sigla cavo
 Cable tag, e.g. -W20	Sigla del cavo, ad es. -W20
 Cables	Cavi
+Cables made by hand too	Anche i cavi creati a mano
 Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
@@ -167,6 +168,7 @@ Controller	Controllore
 Cooling	Raffreddamento
 Copper	Rame
 Copper bars	Barre di rame
+Copy	Copia
 Core	Anima
 Cores	Anime
 Corner	Angolo
@@ -214,6 +216,7 @@ Designation	Designazione
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (generatore fotovoltaico) a cui appartengono i moduli; i suoi articoli li contano allora nella distinta base
 Device box	Box dispositivo
+Device boxes	Box dispositivi
 Device connection point	Punto di connessione del dispositivo
 Device description	Descrizione dispositivo
 Device tag	Sigla dispositivo
@@ -236,6 +239,7 @@ Documentation	Documentazione
 Documents	Documenti
 Done	Completato
 Door	Porta
+Door (inside)	Porta (interno)
 Door cutout	Foratura della porta
 Download	Scarica
 Download the report as an Excel workbook	Scarica il rapporto come cartella di lavoro Excel
@@ -318,6 +322,7 @@ Function definitions	Definizioni di funzione
 Function template	Modello di funzione
 Function test	Prova di funzionamento
 Function text	Testo funzione
+Function texts	Testi di funzione
 Functional safety	Sicurezza funzionale
 Functions	Funzioni
 Fuse	Fusibile
@@ -697,11 +702,13 @@ Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
+Part {} exists already	L'articolo {} esiste già
 Partition	Parete divisoria
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Superato
 Password	Password
+Paste	Incolla
 Phase sequence	Senso ciclico delle fasi
 Phases	Fasi
 Phone	Telefono

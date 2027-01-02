@@ -10,7 +10,6 @@ use openecraft_core::model::Project;
 use openecraft_core::geom::{dist_to_segment, P};
 use openecraft_core::parts::opening_depth;
 use openecraft_core::parts::vec3::V3;
-use openecraft_core::potentials::WireProps;
 use openecraft_core::production::{self, Termination};
 use openecraft_i18n::{tr, tr_fmt};
 
@@ -33,7 +32,7 @@ fn choose(ui: &mut egui::Ui, id: impl egui::AsIdSalt, current: Option<Option<Ter
             }
         })
         .response
-        .on_hover_text(tr("How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as its class, its potential or the project says, else as the layout sets ferrules"));
+        .on_hover_text(tr("How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules"));
     picked
 }
 
@@ -156,12 +155,6 @@ impl PanelUi {
                     production::choose_termination(prj, &an.ends, at, other, kind);
                 }
                 ui.end_row();
-                let given = an.ends.given(at, other);
-                if current.is_none() && production::termination_of(prj, at, "").is_none() && !given.given.is_unset() {
-                    ui.label("");
-                    ui.label(RichText::new(WireProps::hint(default.title(), &given.source)).weak());
-                    ui.end_row();
-                }
                 ui.label("");
                 ui.label(RichText::new(gets(prj, &an.ends, at, other, cross_section)).weak());
                 ui.end_row();

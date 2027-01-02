@@ -766,6 +766,8 @@ pub(crate) fn loc_str(prj: &Project, page: usize, pos: openecraft_core::geom::P)
 fn toc(prj: &Project) -> Table {
     use openecraft_core::page_tree::Level;
     let mut levels = openecraft_core::page_tree::levels(&prj.structures);
+    // The type of a page has its column anyway.
+    levels.retain(|l| *l != Level::Type);
     if levels.is_empty() {
         levels = openecraft_core::structure::PAGE_ASPECTS.iter().filter(|k| prj.structures.page_aspect(k.key).is_some() || prj.pages.iter().any(|p| !k.of(p).is_empty())).map(Level::Page).collect();
     }
@@ -775,7 +777,7 @@ fn toc(prj: &Project) -> Table {
     let mut t = Table::with_widths(&cols);
     for (i, pg) in prj.pages.iter().enumerate() {
         let mut row = vec![pg.name.clone()];
-        row.extend(levels.iter().map(|l| l.of(pg)));
+        row.extend(levels.iter().map(|l| l.of(prj, pg)));
         row.extend([pg.description.clone(), pg.kind.label(), pg.symbols.len().to_string()]);
         t.push(row, Some((i, 0)));
     }
@@ -1502,7 +1504,7 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
     for net in nets {
         let (pins, pages) = potential_cells(prj, net);
         let name = potential_name(prj, net);
-        let def = prj.potential(&name).map(std::borrow::Cow::into_owned).unwrap_or_default();
+        let def = prj.potential(&name).cloned().unwrap_or_default();
         let kind = if prj.potential(&name).is_some() { def.kind.title().to_string() } else { String::new() };
         t.push(vec![name, kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
     }
