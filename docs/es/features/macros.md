@@ -389,12 +389,14 @@ La ordenación cambia la vista, no los datos del proyecto.
 color, sección, cable, conductor), bornes (regleta, número, texto de función) y el
 informe de inspección y ensayo (los resultados, una fila por circuito; sus datos y la
 inspección visual, una fila por valor) como
-filas; filtrar, editar las celdas en su sitio, rellenar una
+filas; filtrar, editar las celdas en su sitio (con los
+editores que los complementos tienen para la propiedad de una columna, véase [Editores de propiedades](../plugins.md#editores-de-propiedades)), rellenar una
 columna o buscar y reemplazar en las filas filtradas; exportación / importación CSV para
 cambios en una hoja de cálculo (filas por clave, solo se aplican las celdas cambiadas;
 las filas añadidas sin clave no se aplican y se nombran);
 las filas de páginas liberadas quedan sin cambios. Renombrar un dispositivo se lleva
 consigo sus datos de regleta, de conector y de tarjeta de PLC.
+Los artículos del proyecto son una tabla propia: textos, números, precio, valores eléctricos, tamaño y peso.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por
