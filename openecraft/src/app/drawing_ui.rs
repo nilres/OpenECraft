@@ -166,7 +166,8 @@ impl App {
             self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
         }
         if let Some((from, to)) = out.carry {
-            self.drawing_steps(ctx, vec![Step::Run("carry_over_wire_number", serde_json::json!({ "from": from, "to": to }))]);
+            let (name, args) = openecraft_panes::app::carry_over::command(&from, &to);
+            self.drawing_steps(ctx, vec![Step::Run(name, args)]);
         }
         if let Some((pg, wid)) = out.define {
             if let Some(Done::Id(id)) = self.drawing_steps(ctx, vec![Step::NewConnDef(pg, wid)]).pop() {
