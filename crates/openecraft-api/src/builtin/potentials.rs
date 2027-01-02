@@ -234,7 +234,8 @@ fn list_places(prj: &Project, a: &Args) -> Result<Value, String> {
         let at = openecraft_core::index::Loc { page: q.page, sym_id: s.id, pos: s.pos };
         json!({ "id": s.id, "page": page(q.page), "reference": at.reference(prj) })
     };
-    Ok(Value::Array(
+    // The references count the columns of the pages before: once for all of them.
+    Ok(openecraft_core::frame::with_column_offsets(prj, || Value::Array(
         all.iter()
             .map(|p| {
                 json!({
@@ -246,7 +247,7 @@ fn list_places(prj: &Project, a: &Args) -> Result<Value, String> {
                 })
             })
             .collect(),
-    ))
+    )))
 }
 
 fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
