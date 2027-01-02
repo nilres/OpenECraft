@@ -1994,9 +1994,9 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation（丢弃手动排定的顺序）、page（逐页，从左到右）、cable（按外部电缆及其芯线）、jumper（同一跳线的端子并排放置）或 numeric（按第一个数字）
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；face：面或安装板从一边到另一边的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
 dx and dy are both 0: the functions would lie on each other	dx 和 dy 均为 0：功能会互相重叠
-drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；face：面或安装板从一边到另一边的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改
 false takes the acceptance back (default true)	false 撤销接受（默认 true）
 foundation, ring or rod	foundation、ring 或 rod

@@ -1994,9 +1994,9 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (手動で決めた順序を破棄)、page (ページごと、左から右)、cable (外部ケーブルとその心線順)、jumper (ジャンパーの端子を並べて配置)、または numeric (最初の数値順)
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。face: 面または取付板の端から端までの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
 dx and dy are both 0: the functions would lie on each other	dx と dy がどちらも 0 です：機能が重なってしまいます
-drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。face: 面または取付板の端から端までの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod
