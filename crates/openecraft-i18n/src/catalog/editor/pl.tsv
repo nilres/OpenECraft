@@ -155,7 +155,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktywn
 Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
 Add a command	Dodaj polecenie
+Add a fixing here	Dodaj tutaj mocowanie
 Add a level	Dodaj poziom
+Add a protection	Dodaj osłonę
 Add a spare terminal	Dodaj zacisk rezerwowy
 Add a standard	Dodaj normę
 Add a target language to translate the project texts.	Dodaj język docelowy, aby przetłumaczyć teksty projektu.
@@ -855,6 +857,7 @@ Delete template	Usuń szablon
 Delete the group	Usuń grupę
 Delete the layer; its items move to the default layer	Usuń warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Delete the property and all its values	Usuń właściwość wraz ze wszystkimi wartościami
+Delete the segment	Usuń odcinek
 Delete the symbol {}?	Usunąć symbol {}?
 Delete this view	Usuń ten widok
 Delete this workspace	Usuń ten obszar roboczy
@@ -1227,6 +1230,7 @@ Fit page	Dopasuj stronę
 Fits {}	Pasuje do {}
 Fitted	Założona
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Dopasowany do prostokąta z zachowaniem proporcji (PNG, JPEG)
+Fixing {} added	Dodano mocowanie {}
 Float	Odepnij
 Floor	Podłoga
 Floor above ground	Podłoga nad terenem
@@ -1383,6 +1387,7 @@ Heights above floor (IEC 60204-1)	Wysokości nad podłogą (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Przytrzymywany podczas klikania, przesuwania lub przewijania. Ctrl to Cmd w macOS.
 Help	Pomoc
 Hide PV modules	Ukryj moduły PV
+Hide harnesses	Ukryj wiązki
 Hide pane to edge	Ukryj panel przy krawędzi
 Hide the Discord button (shown again in Settings › Appearance)	Ukryj przycisk Discord (ponownie pokażesz go w Ustawienia › Wygląd)
 Hide the details, the buttons and the note	Ukryj szczegóły, przyciski i notatkę
@@ -1561,6 +1566,7 @@ Join collinear wires	Scal współliniowe przewody
 Join identifiers that get the same text	Połącz identyfikatory, które otrzymują ten sam tekst
 Join the marked rows in groups of {}	Połącz zaznaczone wiersze w grupy po {}
 Join the marked rows into one terminal	Połącz zaznaczone wiersze w jeden zacisk
+Join the segments here	Połącz odcinki tutaj
 Joins	Łączy
 Joins the identifier that exists	Łączy się z istniejącym identyfikatorem
 Joins wire pieces in a line where nothing else connects (current page)	Scala odcinki przewodów leżące w jednej linii, do których nic innego nie jest podłączone (bieżąca strona)
@@ -1569,6 +1575,7 @@ Jumps over the other:	Przeskakuje nad drugim:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Puszki rozgałęźne, puszki przyłączeniowe dla urządzeń stałych i czujki dymu
 K, Q, MM …	K, Q, MM …
 Keep	Zachowaj
+Keep a wire out of it	Nie prowadź przez niego przewodu
 Keep connections	Zachowaj połączenia
 Keep its content	Zachowaj jej zawartość
 Keep on this page	Zachowaj na tej stronie
@@ -1627,7 +1634,9 @@ Layout checks	Kontrole zabudowy
 Layout properties	Właściwości zabudowy
 Layout space	Przestrzeń montażowa
 Layout spaces	Przestrzenie montażowe
+Lead a wire through it	Poprowadź przewód przez niego
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Poprowadź trasę przez punkt w tym miejscu: przeciągnij go, aby ponownie poprowadzić przewód, kabel lub wąż z zachowaniem promienia gięcia i z dala od wszystkiego
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Pomiń wiązki zaprojektowanych wiązek przewodów w widoku 3D: ich odcinki, osłony i mocowania
 Leave out the ceilings of the rooms and the roofs in the 3D view	Pomiń sufity pomieszczeń i dachy w widoku 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	W widoku 3D pomija pokrywy wszystkich korytek kablowych: przewody w nich są widoczne
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
@@ -1951,6 +1960,7 @@ New scenario	Nowy scenariusz
 New schematic page	Nowa strona schematu
 New scheme	Nowy schemat
 New section	Nowa sekcja
+New segment to	Nowy odcinek do
 New shaft	Nowy szyb
 New stair	Nowe schody
 New standard, e.g. acme	Nowa norma, np. acme
@@ -2060,6 +2070,7 @@ No terminal strips: place terminals in a schematic first.	Brak listew zaciskowyc
 No user symbols yet. Create one or copy a built-in symbol.	Brak symboli użytkownika. Utwórz nowy lub skopiuj symbol wbudowany.
 No voltage: no source reaches this wire	Brak napięcia: żadne źródło nie dociera do tego przewodu
 Node	Węzeł
+Node {} and segment {} added	Dodano węzeł {} i odcinek {}
 None – draw it with the redline / greenline tools of the toolbar.	Brak – narysuj je narzędziami redline / greenline z paska narzędzi.
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 None: it stays dark	Brak: pozostaje ciemna
@@ -2538,6 +2549,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupy właściwości
 Property placement	Umieszczanie właściwości
 Property removed with {} values	Usunięto właściwość z {} wartościami
+Protection {} added	Dodano osłonę {}
 Protective conductor (PE)	Przewód ochronny (PE)
 Publish	Opublikuj
 Punch of the size, else contour	Stempel o danym rozmiarze, w przeciwnym razie kontur
@@ -2799,6 +2811,7 @@ Routing around symbols	Prowadzenie wokół symboli
 Routing path	Ścieżka prowadzenia
 Routing path {} – double-click or Enter to finish	Ścieżka prowadzenia {} – dwukrotne kliknięcie lub Enter kończy
 Routing paths	Ścieżki prowadzenia
+Routing rule set for the wire {}	Ustawiono regułę trasowania dla przewodu {}
 Routing the cables and wires again… the routes shown are from before the last change	Ponowne prowadzenie kabli i przewodów… pokazane trasy są sprzed ostatniej zmiany
 Row	Wiersz
 Row distance	Odstęp rzędów
@@ -2927,8 +2940,11 @@ See-through PV modules	Przezroczyste moduły PV
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Widok od strony styku; kolory to kolory przewodów i żył kabla na pinach.
 Segment table	Tabela segmentów
 Segment {}	Segment {}
+Segment {} added	Dodano odcinek {}
+Segment {} deleted	Usunięto odcinek {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} ma ten sam identyfikator co inny segment i nie można go tu zmienić
 Segments	Odcinki
+Segments joined to {}	Odcinki połączono w {}
 Segregation	Separacja
 Segregation factor	Współczynnik separacji
 Select / move (Esc)	Zaznacz / przesuń (Esc)
@@ -3148,6 +3164,7 @@ Split down	Podziel w dół
 Split into single terminals	Rozdziel na pojedyncze zaciski
 Split project	Projekt podzielony
 Split right	Podziel w prawo
+Split the segment here	Podziel odcinek tutaj
 Stamp	Stempel
 Standard form of the report	Formularz standardowy raportu
 Standard size	Rozmiar standardowy
