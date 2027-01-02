@@ -678,6 +678,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     // second_cross_section: the alternative cross-section of a cable beside its cross-section (F09.1)
     ("second_cross_section", &["conductors", "issue", "model"]),
+    // core_rules: what a connection asks of its cable core (F09.4)
+    ("core_rules", &["model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
