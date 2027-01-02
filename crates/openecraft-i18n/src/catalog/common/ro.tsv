@@ -319,6 +319,7 @@ Glare rating	Indice de orbire
 Graphics	Grafică
 Grid	Grilă
 Group	Grup
+Group by	Grupare după
 Group the pages by structure	Gruparea paginilor după structură
 Groups	Grupe
 Harness	Cablaj
@@ -503,6 +504,7 @@ Never	Niciodată
 New	Nou
 New accessory list	Listă nouă de accesorii
 New group	Grup nou
+New identifier	Identificator nou
 New installation	Instalație nouă
 New name	Nume nou
 New part number	Număr de articol nou
@@ -567,6 +569,7 @@ No terminal strip {}	Nu există șirul de borne {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block named {}	Niciun cartuș numit {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
+No update scheme {}	Nicio schemă de actualizare {}
 No user defined property {}	Nu există proprietatea definită de utilizator {}
 No wire with id {}	Niciun conductor cu ID-ul {}
 No workspace named {}	Niciun spațiu de lucru numit {}
@@ -602,6 +605,7 @@ Off	Dezactivat
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
+Only the boxes this update scheme takes	Numai casetele pe care le ia această schemă de actualizare
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Only {} connected	Doar {} conectat
 Open	Deschis
@@ -698,6 +702,7 @@ Plugs	Conectori
 Polarity	Polaritate
 Poles	Poli
 Ports	Porturi
+Pos	Poz.
 Position	Poziție
 Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Position switches	Limitatoare de cursă
@@ -1053,6 +1058,7 @@ Unknown symbol: {}	Simbol necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
 Unplaced	Neplasate
 Update	Actualizare
+Update schemes of macros	Scheme de actualizare a macro-urilor
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare

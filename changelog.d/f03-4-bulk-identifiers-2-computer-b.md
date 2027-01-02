@@ -1,0 +1,1 @@
+- **Edit several identifiers:** the structure management replaces text in several identifiers and their descriptions, turns them into upper case and takes rows pasted from a spreadsheet, with a preview and one undo step each. A rename there asks whether the levels below follow ([#2019](https://github.com/nilres/OpenECraft/issues/2019)).
