@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Bir görünüm sütun
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var: sonra numaralandırılmak üzere yapıştırılmış. Çözüm: soru işaretli etiketler için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var ya da bir cihazın etiketi yok: sonra numaralandırılmak üzere yerleştirilmiş veya yapıştırılmış; etiketi olmayan bir cihaz hiçbir raporda listelenmez. Çözüm: bunlar için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir kumaş ışığın 0 ila 1'ini geçirir ve açıklıkları en fazla o kadardır
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Bir birleştirme, rebase veya cherry-pick sürüyor: önce iptal edin (git merge --abort, git rebase --abort veya git cherry-pick --abort), sonra resolve_client_clash çalıştırın
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A new row needs a value in the column {}	Yeni satır için {} sütununda bir değer gerekir
 A number for every level	Her kat için bir numara
 A page named {} already exists	{} adlı bir sayfa zaten var
 A page needs a name	Bir sayfanın adı olmalı
@@ -155,6 +156,7 @@ An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 An outline has 3 to {} corners, not {}	Bir dış hattın 3 ile {} arasında köşesi olur, {} değil
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
+Analysed: its symbols and wires give devices, connections and reports	Analiz edilir: sembolleri ve telleri cihazları, bağlantıları ve raporları verir
 Analysis	Analiz
 Another program changed library items of the master library during the send: the contents before that are in {}	Gönderim sırasında başka bir program ana kitaplığın öğelerini değiştirdi: önceki içerik şurada: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Projeyi açık tutan başka bir programın işlem günlüğünde henüz dosyalarda olmayan değişiklikleri var: bunlar ona bırakılıyor
@@ -428,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	{} b
 Connections of the conductors	İletken bağlantıları
 Connector pin-outs and flat cables	Konnektör pin dizilimleri ve yassı kablolar
 Connector pin-outs: mating faces and pin tables (SVG)	Konnektör pin dizilimleri: eşleşme yüzleri ve pin tabloları (SVG)
+Connects automatically: the connections are made from the drawing	Otomatik bağlar: bağlantılar çizimden oluşturulur
 Contact material	Kontak malzemesi
 Contactor (single-line)	Kontaktör (tek hat)
 Contactor at least (AC-3)	Kontaktör en az (AC-3)
@@ -648,6 +651,7 @@ Downward shift of the connection point designations	Bağlantı noktası tanımla
 Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
+Drawing only: takes no functions	Yalnızca çizim: fonksiyon almaz
 Drawn	Çizilmiş
 Drill	Matkap
 Drilling	Delme
@@ -1238,6 +1242,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: güncelleme şeması kutularının yalnızca bazılarını alıyor ve proje her addan tek makro tutar. Tüm kutularını güncelleyin
 Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
+Made from a report	Bir rapordan oluşturulur
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
@@ -1500,6 +1505,7 @@ Not a valid property library: {}	Geçerli bir özellik kütüphanesi değil: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Tel renk kodu değil: {} (bir ila altı harf, ör. LBU)
 Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
+Not analysed: its symbols and wires give no connections	Analiz edilmez: sembolleri ve telleri bağlantı vermez
 Not connected	Bağlı değil
 Not found	Bulunamadı
 Not grouped	Gruplandırılmamış
@@ -1690,7 +1696,10 @@ Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page types	Sayfa tipleri
+Page {} already exists	{} sayfası zaten var
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
+Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is locked	Sayfa {} kilitli
 Page {} is no schematic, overview or graphics page: it takes no objects	{} sayfası bir şema, genel bakış veya grafik sayfası değil: nesne alamaz
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
@@ -3002,6 +3011,7 @@ auto: {} (cable {})	otomatik: {} (kablo {})
 auto: {} (connection class {})	otomatik: {} (bağlantı sınıfı {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
 auto: {} (project default)	otomatik: {} (proje varsayılanı)
+automatic	otomatik
 back-up {}	yedek koruma {}
 bayed (open)	yan yana bağlı (açık)
 below	altta
@@ -3045,6 +3055,7 @@ in {}	{} içinde
 in-line	geçiş
 incl.	dahil
 instead of {}	{} yerine
+interactive	etkileşimli
 intolerable	dayanılmaz
 ip (kA)	ip (kA)
 is	eşittir
@@ -3138,6 +3149,7 @@ yellow	sarı
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin
+{} and {} have no different values of {}	{} ve {} için farklı {} değeri yok
 {} and {} join more than one connection	{} ile {} birden fazla bağlantıyı birleştiriyor
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz
@@ -3173,11 +3185,13 @@ yellow	sarı
 {} has neither a light distribution nor a luminous flux	{} öğesinin ne ışık dağılımı ne de ışık akısı var
 {} has no MTTFd, B10d, PL or PFHd	{} için MTTFd, B10d, PL veya PFHd yok
 {} has no copper bars	{} için bakır bara yok
+{} has no device tag	{} için cihaz etiketi yok
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
 {} has no number at its end to count on	{} sonunda devam ettirilecek bir numara yok
 {} has no part {}	{} cihazında {} parçası yok
+{} has no symbol for a function text	{} için fonksiyon metni alacak sembol yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
@@ -3326,6 +3340,7 @@ yellow	sarı
 {}: a cable has 1 to {} cores	{}: bir kabloda 1 ile {} arası damar bulunur
 {}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
+{}: a new row cannot make a page of the type {}	{}: yeni satır {} türünde sayfa oluşturamaz
 {}: a shield is drawn, but the cable is set to have none	{}: bir ekran çizilmiş, ancak kablo ekransız olarak ayarlı
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: katlı bir klemens numarası set_terminal, klemens tablosu ya da düzenleyici özellikleriyle ayarlanır
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm² tel, bağlantı noktasının aldığından kalın (en fazla {} mm²)

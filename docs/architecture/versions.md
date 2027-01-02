@@ -114,6 +114,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The structure aspects and the document kind that only describe a page (`Structures::describing`, [#1957](https://github.com/nilres/OpenECraft/issues/1957), F03.1); 0.1.8 shows them in the full names of the pages again.
 - The line types of symbol graphics by name (`Dash`, [#1594](https://github.com/nilres/OpenECraft/issues/1594)); 0.1.8 cannot read them.
 - The layer the connections of a potential or of a connection definition point are drawn as (`PotentialDef::layer`, `ConnDef::layer`, F06.6).
+- The views of a 3D model view page placed by hand and what they take from the page (`ModelView::placed`, `defaults`, [#3171](https://github.com/nilres/OpENECraft/issues/3171)).
+- The inside of the door as a view: of a model view page (`ViewDir::DoorInside`), which 0.1.8 cannot read, and of a mounting layout page (`FaceView::door_inside`), and the background of the device tags (`tag_background`).
 - What new dimensions take (built-in properties 553 to 555, `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`, F02.11).
 - A dimension of a page can be of a radius, a diameter or an angle (`DimKind`), which 0.1.8 cannot read, with the second leg of an angle (`Dimension::leg`), and have a prefix, a suffix and line ends.
 - A page can have break points (`JunctionKind::Break`, F06.1), a kind of connection symbol; 0.1.8 cannot read it.
@@ -121,6 +123,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
+- The page type of a page template (`PageTemplate::type_key`, [#3149](https://github.com/nilres/OPENECraft/issues/3149), F02.2) and the page type as a level of the page tree (`page_type` in `Structures::page_tree`), which 0.1.8 keeps and leaves out of the tree.
+- The kinds of texts and the types of pages that are not translated (`Languages::skip_texts`, `skip_pages`, F22.4); 0.1.8 translates them.
 - The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 - The supplementary field of a code of a page aspect, such as a document kind (`Code::supplement`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
@@ -130,8 +134,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The tag a newly placed symbol gets (`DeviceTags::insertion`, F25.8), left out at its default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
+- Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
 
 **Parts**
 
@@ -149,6 +155,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The text of interruption points on fluid lines (`CrossRefs::fluid_interruption_text`, F17.10).
 - The rows and the limit of the references of an interruption point (`CrossRefs::interruption_columns`, `interruption_limit`, F07.3).
 - An interruption point can be the source of a star (`function.star_source`, F07.3); 0.1.8 keeps the value and does not read it.
+- The place of an interruption point among those of its name (`SymbolInst::sort_key`, which terminals and plug pins have too, F06.11); 0.1.8 keeps the key and does not read it.
 
 **Terminals and plugs**
 
@@ -188,6 +195,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - How the routes laid by hand lie (`RouteRule::way`).
 - Which cables the cable generation made (`Cable::generated`, F09.7).
 - Which cable definition lines it made (`CableDef::generated`, F09.7).
+- The preselection list of cable parts with its spare cores (`WireSettings::cables`, F09.9).
+- The cables whose part is chosen by hand only (`Cable::manual_part`, F09.9).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
