@@ -246,6 +246,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Propriétés d'un fichier IFC
+
+Les jeux de propriétés d'un fichier IFC (`.ifc`, IFC2x3 à IFC4.3), par exemple une maquette de bâtiment d'un
+autre corps d'état, sont lus sur les appareils du projet ouvert : *Fichier › Import › Importer dans le projet ouvert*, en ligne
+de commande et par MCP `import_into --merger ifc_properties`. L'aperçu de l'import montre d'abord chaque
+modification ; elle est appliquée en une seule étape annulable.
+
+- **Quel appareil :** un élément est trouvé par son GlobalId, celui d'un export d'OpenECraft ou celui qu'un
+  import précédent a conservé, si bien qu'un appareil renommé depuis est retrouvé. Seul un ID inconnu est associé par le repère ou le
+  nom de l'élément (ou par la propriété que nomme le paramètre `tag`), et son ID est alors conservé. Aucun appareil n'est créé :
+  un élément dont le projet n'a pas le repère est listé, les autres sont seulement comptés.
+- **Quelle propriété :** une propriété du fichier remplit celle du même nom définie dans le projet. Le
+  paramètre `map` en affecte d'autres : `Pset_Motor.Efficiency=user.class`, plusieurs séparées par des points-virgules.
+- **Valeurs :** les valeurs simples de l'élément et de son type, avec leurs unités. Un nombre dont le fichier n'indique
+  pas l'unité, ou dont l'unité n'est pas SI, et une valeur que la propriété n'accepte pas sont listés et non repris. Les listes,
+  les tableaux et les jeux de quantités ne sont pas lus, ni la géométrie, les espaces et les cheminements de câbles.
+
 ## Projets d'Elektroplanung
 
 Les projets du logiciel gratuit *Elektroplanung* (`.epr`) s'ouvrent comme un projet à

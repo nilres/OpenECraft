@@ -1139,7 +1139,8 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
         ids: page_ids(prj, sel),
         paper,
-        titles: sel.iter().map(|&i| page_title(prj, i, bookmark_text)).collect(),
+        // A pattern can name the columns of the pages: counted once.
+        titles: openecraft_core::frame::with_column_offsets(prj, || sel.iter().map(|&i| page_title(prj, i, bookmark_text)).collect()),
         nodes: match bookmarks {
             Bookmarks::Structure => outline_nodes(prj, sel),
             Bookmarks::PageType => outline_by_type(prj, sel),

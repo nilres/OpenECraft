@@ -25,6 +25,19 @@ gaines et gaines thermorétractables sur (des parties de) segments, clips, colli
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
 
+Dans un faisceau placé dans une armoire, un câble passe dans le faisceau comme un tout : il
+compte avec son diamètre extérieur, ses conducteurs ont une seule longueur et les exports
+indiquent son blindage.
+
+## Matériel
+
+Le matériel d'un faisceau comprend les contacts, joints et bouchons d'alvéole de ses extrémités, ses protections selon
+la longueur couverte (en mètres si l'article est vendu au mètre), ses fixations et ses autres articles. La nomenclature
+contient l'article d'un faisceau, ou le matériel d'un faisceau sans article ; le choix *Faisceaux dans la nomenclature*
+dans la fenêtre des faisceaux (réglage `project.harness_material`) en fait toujours le matériel, ou les deux. L'embout
+d'un fil du faisceau est compté avec le faisceau et non une seconde fois avec le câblage de l'armoire. La fenêtre des
+faisceaux et la commande `harness_material` listent le matériel.
+
 ## KBL
 
 VDA 4964, schéma KBL 2.4 SR-1, vérifié par rapport au schéma dans les tests : un
@@ -56,3 +69,11 @@ que son toron, avec les clous, les longueurs de branche et le tableau de brochag
 chaque connecteur, sur A3 à la plus petite échelle normalisée qui convient (fenêtre
 des faisceaux › *Plan de clouage (SVG)…*, exporteur `nailboard`, commande
 `harness_nailboard`).
+
+Un faisceau dont la topologie est enregistrée est dessiné avec cette topologie : chaque
+segment à sa longueur réglée et aussi épais que les fils qui y passent, les branches là
+où elles quittent le toron, un clou à chaque noeud, les protections et les fixations à
+leur place et listées dessous avec leurs pièces. Les branches restent écartées, les
+directions sont donc celles de la planche et non celles de l'armoire. Un segment qui
+ferme une boucle est une ligne en tirets, un segment trop court pour l'échelle porte une
+marque de coupure. Un grand toron reçoit une feuille plus grande, jusqu'à A0.
