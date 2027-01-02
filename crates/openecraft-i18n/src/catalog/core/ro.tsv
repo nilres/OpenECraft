@@ -155,6 +155,7 @@ An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 An outline has 3 to {} corners, not {}	Un contur are între 3 și {} colțuri, nu {}
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
+Analysed: its symbols and wires give devices, connections and reports	Analizată: simbolurile și firele ei dau aparate, conexiuni și rapoarte
 Analysis	Analiză
 Another program changed library items of the master library during the send: the contents before that are in {}	Alt program a modificat elemente ale bibliotecii principale în timpul trimiterii: conținutul anterior este în {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Un alt program care are proiectul deschis are modificări în jurnalul operațiilor care nu sunt încă în fișiere: îi sunt lăsate lui
@@ -428,6 +429,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Cone
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
+Connects automatically: the connections are made from the drawing	Conectează automat: conexiunile se obțin din desen
 Contact material	Material de contact
 Contactor (single-line)	Contactor (monofilar)
 Contactor at least (AC-3)	Contactor minim (AC-3)
@@ -645,6 +647,7 @@ Downward shift of the connection point designations	Deplasarea denumirilor punct
 Downwards	În jos
 Drag chain	Lanț portcablu
 Drawing number	Număr desen
+Drawing only: takes no functions	Doar desen: nu acceptă funcții
 Drawn	Desenat
 Drill	Burghiu
 Drilling	Găurire
@@ -1235,6 +1238,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizarea casetei desenează în locul lui pe cel al standardului {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: schema de actualizare ia numai unele dintre casetele sale, iar proiectul păstrează un singur macro cu un nume. Actualizați toate casetele sale
 Macros {} and {} have the same item number {}	Macrocomenzile {} și {} au același număr de element {}
+Made from a report	Creată dintr-un raport
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
@@ -1497,6 +1501,7 @@ Not a valid property library: {}	Nu este o bibliotecă de proprietăți validă:
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Nu este un cod de culoare a conductorului: {} (una până la șase litere, de ex. LBU)
 Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Neanalizată: simbolurile și firele ei nu dau conexiuni
 Not connected	Neconectat
 Not found	Negăsit
 Not grouped	Negrupat
@@ -1685,7 +1690,9 @@ Page property of the property database (by key)	Proprietate de pagină din baza 
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page types	Tipuri de pagină
 Page {} already exists	Pagina {} există deja
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
+Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
 Page {} is locked	Pagina {} este blocată
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
@@ -2992,6 +2999,7 @@ auto: {} (cable {})	auto: {} (cablu {})
 auto: {} (connection class {})	auto: {} (clasa de conexiune {})
 auto: {} (potential {})	auto: {} (potențial {})
 auto: {} (project default)	auto: {} (implicit proiect)
+automatic	automat
 back-up {}	protecție de rezervă {}
 bayed (open)	alăturat (deschis)
 below	jos
@@ -3035,6 +3043,7 @@ in {}	în {}
 in-line	trecere
 incl.	incl.
 instead of {}	în loc de {}
+interactive	interactiv
 intolerable	intolerabilă
 ip (kA)	ip (kA)
 is	este

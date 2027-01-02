@@ -1,0 +1,1 @@
+- **Interruption points in an order of your own:** *Points with this name* in the properties lists the points of a name, shows them with a click and moves them up and down; pairs, star and chain follow that order. *Names* offers the names in use, those without a counterpart first. Commands `list_interruption_points` and `sort_interruption_points`.
