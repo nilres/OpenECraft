@@ -195,6 +195,7 @@ Corner radius	Eckenradius	Rayon d'angle	Radio de esquina
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes
+Counter	Zähler	Compteur	Contador
 Counterpart	Gegenstecker	Contre-connecteur	Conector complementario
 Cover sheet	Deckblatt	Page de garde	Portada
 Created by	Erstellt von	Créé par	Creado por
@@ -719,8 +720,8 @@ Orientation	Ausrichtung	Orientation	Orientación
 Origin	Herkunft	Origine	Origen
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
-Out of date	Veraltet	Périmé	Desactualizado
 Other aspect (#)	Sonstiger Aspekt (#)	Autre aspect (#)	Otro aspecto (#)
+Out of date	Veraltet	Périmé	Desactualizado
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
 Outline	Kontur	Contour	Contorno
 Output	Ausgang	Sortie	Salida
