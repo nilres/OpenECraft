@@ -491,7 +491,10 @@ impl PropRef {
         let s = p.pages.iter_mut().filter(|pg| pg.symbols.iter().any(|s| s.id == id)).flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id).ok_or(EngineError::Missing(id))?;
         match (self, v) {
             (PropRef::SymbolTag, Value::Text(t)) => {
+                // The mark of an adopted tag is a field of its own in the step.
+                let adopted = s.adopted;
                 s.set_tag(t.clone());
+                s.adopted = adopted;
                 s.device = crate::model::device_ref::DeviceRef(names.get(t.as_str()).copied().unwrap_or(0));
             }
             (PropRef::SymbolLabel, Value::Text(t)) => s.label = t.clone(),

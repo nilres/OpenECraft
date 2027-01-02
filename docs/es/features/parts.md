@@ -179,7 +179,10 @@ rápido.
   artículo muestra el suyo. Los precios nunca se convierten: un artículo sin precio en la moneda
   elegida muestra `?`, igual que las sumas de las que forma parte. Columna CSV `Prices` (un objeto
   JSON por moneda). En la línea de comandos / MCP, `set_part_data` define los textos, los precios y
-  la regla de variante de un artículo del proyecto.
+  la regla de variante de un artículo del proyecto, `paste_part_data` pasa áreas elegidas de un artículo a
+  muchos otros y `compare_parts` pone artículos uno al lado del otro. En la gestión de artículos, *Pasar datos…* y
+  *Comparar artículos* hacen lo mismo con los artículos marcados en el árbol. *Copiar* pregunta qué variantes
+  del artículo se copian también (`copy_project_part`).
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
@@ -240,8 +243,8 @@ rápido.
   colocar la variante; el cambio se ve en cada colocación del proyecto, el propio artículo conserva el dibujo
   importado. La predeterminada y las retiradas se mantienen al importar de nuevo el artículo o al actualizarlo desde el
   servidor de artículos. Para recuperar una variante retirada, eliminar el artículo de la base de datos de artículos e
-  importarlo de nuevo, y después sincronizar los artículos del proyecto desde la base de datos (menú *Extras*), lo que
-  sustituye las copias de todos los artículos del proyecto por las de la base. Comandos: `list_part_variants`,
+  importarlo de nuevo, y después comparar los artículos del proyecto con la base de datos (menú *Extras*) y adoptar lo
+  que difiera en este artículo. Comandos: `list_part_variants`,
   `set_part_variant_default`, `remove_part_variant`.
 - **Puntos de conexión** por artículo (designación, posición en la vista frontal, la
   dirección por la que sale el hilo); los artículos que no tienen propios los reciben de
@@ -260,6 +263,10 @@ rápido.
   la puerta. *Abertura* es la profundidad a la que entra el conductor: la longitud de las
   punteras la sigue. En la columna CSV están detrás de los límites de los hilos:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longitud de pelado* es la del conductor para el borne: un extremo desnudo se pela así, y donde
+  no se conoce la abertura una puntera es como mucho igual de larga. El *Par de apriete* mínimo y máximo de su
+  tornillo, en Nm, se muestra en el asistente de cableado. En la columna CSV
+  están al final: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Gráficos y modelos 3D
 
@@ -323,11 +330,14 @@ una sala.
 ## Artículos en el proyecto
 
 - **Artículos del proyecto**: los artículos se copian al proyecto cuando se asignan;
-  sincronizar proyecto ← base de datos, transferir proyecto → base de datos, quitar los
+  *Extras › Comparar los artículos del proyecto con la base de datos…* lista las diferencias
+  campo por campo y adopta los campos marcados (comandos `list_project_part_differences`,
+  `sync_project_parts`); transferir proyecto → base de datos, quitar los
   artículos del proyecto no usados.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
-  dispositivo con cantidad (contactor + bloque auxiliar).
+  dispositivo con cantidad (contactor + bloque auxiliar). *Comparar artículos* pone uno al lado
+  del otro los artículos marcados en su árbol; el que se elige allí pasa al dispositivo.
 - **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
   dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
   en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
@@ -387,10 +397,24 @@ informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicaci�
 dispositivos. Un clic en el título de una columna la ordena. Un clic en un número de artículo
 muestra sus dispositivos debajo de la lista: allí se cambia la cantidad, se reemplaza el
 artículo y un clic en el identificador lleva al dispositivo en su página o en la disposición
-del armario. Los cables, las envolventes y el material de cableado y de marcado se nombran allí
-sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`. Los números
-de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
-`list_bill_of_materials`.
+del armario. Las envolventes, los planos de montaje, los accesorios, los carriles, las canaletas
+y los embarrados de la disposición del armario y los cables que necesitan el artículo también
+tienen filas allí: un clic lleva al lugar y el artículo se reemplaza allí. Su cantidad se deriva
+del proyecto y no se edita; al señalarla se ve de qué. Los artículos que se derivan del sistema y
+del tamaño de una envolvente, como los paneles laterales, se cambian en la envolvente. Los mazos y
+el material de cableado y de marcado solo se nombran; un cable por metros sin longitud cuenta como
+`?`. Los números de artículo que solo difieren en mayúsculas o espacios se nombran entre sí.
+Comandos: `list_bill_of_materials` y, para los lugares, `set_panel_item`, `set_enclosure`,
+`set_mounting_plane` y `apply_cable_part`.
+
+*Agrupar por* en ese panel convierte la lista en un árbol: elija fabricante, grupo de productos,
+estructura o ubicación, añada niveles con *Luego por…* (ubicación, luego fabricante) o tome con
+*➕ Propiedad* cualquier propiedad del artículo o del dispositivo, también las suyas. Cada grupo
+muestra el número de sus filas y se pliega con un clic. Un artículo que necesitan varios grupos
+está en cada uno con la cantidad usada allí; juntas dan el total. *Sin valor* contiene lo que no
+tiene ninguno, como los cables y el material de cableado cuando el valor lo dan los dispositivos.
+La agrupación se conserva para usted, no en el proyecto. En el comando, `group_by` nombra los
+niveles: `location,manufacturer` o `part.supplier`.
 
 *Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
 o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
@@ -414,7 +438,9 @@ en `editable` las cuenta el programa, como cables, armarios y cableado. Exportac
 *Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
 artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
-se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
+se convierte allí en un dispositivo. El menú de un artículo (clic derecho) lo muestra en la gestión
+de artículos o lo quita del proyecto. Comandos: `list_parts_without_device`, `place_part`,
+`delete_project_part`.
 
 **Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
 o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
@@ -513,12 +539,33 @@ Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`;
   EPLAN (`.zw1`), el archivo STEP y los documentos PDF se guardan como adjuntos.
 - **Archivos ZIP** como los ofrecen los fabricantes para descargar: sin lista de
   materiales, un archivo se lee según los ficheros que contiene. Todos sus ficheros EDZ, XML
-  de artículos de EPLAN (de un solo artículo con las macros e imágenes que lo acompañan),
+  de artículos de EPLAN (con las macros, imágenes y hojas de datos que lo acompañan),
   BMEcat, CSV y JSON se importan de una vez, sus artículos se combinan con los conocidos
   como se indica abajo; de un artículo que está en varios ficheros se toma el primero, en
   este orden. Un archivo que solo tiene macros de EPLAN no es un artículo: el mensaje las
   nombra. Puede tener 10.000 ficheros y ocupar 1 GB descomprimido, incluidos los ficheros
-  EDZ; los archivos ZIP que contiene no se abren.
+  EDZ; los archivos ZIP que contiene solo se abren en los paquetes CAD.
+- **Gemelos administrativos (AAS)** (`.aasx`, IEC 63278; metamodelos 2.0 y 3.0, XML y
+  JSON): la placa de características da el fabricante, la referencia, el tipo y la
+  designación, cada valor restante pasa a ser una línea de los datos técnicos
+  (`Input/Voltage: 18 … 30`) y las piezas nombradas, accesorios. Los documentos, dibujos
+  y modelos del paquete se guardan como adjuntos, las direcciones web como enlaces; un
+  dibujo DXF da la vista frontal y el único modelo STEP, el modelo 3D.
+- **Paquetes DXF del EPLAN Data Portal** (ZIP con `commercialdata.csv` y las macros como
+  dibujos): los datos comerciales dan los artículos; un dibujo multifilar se convierte,
+  por cada caja negra, en un símbolo con sus puntos de conexión, y en la plantilla de
+  funciones del artículo; los dibujos unifilares y de vista general se convierten en
+  símbolos sin puntos de conexión en la lista de redes, el diseño del armario en la
+  vista frontal y las medidas.
+- **Paquetes de WSCAD Universe** (`.wspak`, también varios en un archivo ZIP): el
+  artículo con sus datos y puntos de conexión, y su símbolo, que se puede colocar en
+  cualquier proyecto. Lo que un paquete contiene sin equivalente en el artículo se
+  notifica.
+- **Paquetes CAD** (ZIP de fabricantes y portales CAD con `<número>_front.dxf`,
+  `<número>_left.dxf`, …, un modelo STEP o un archivo EDZ, también en archivos ZIP
+  propios): las vistas dan las medidas y la vista frontal, las de un armario con
+  `CAD_MPL_…_front.dxf` también `Mounting size`. Una medida distinta de la que indica el
+  dibujo queda abierta. Lo que un paquete deja sin aclarar se notifica, no se adivina.
 - **Un artículo ya conocido:** un archivo EDZ, un XML de artículos de EPLAN o un
   paquete de envolvente cuyo artículo ya está en la base de artículos, en el servidor
   de artículos o en un catálogo incluido en OpenECraft se combina con ese artículo en

@@ -260,6 +260,12 @@ los textos en filas junto al símbolo. La pestaña **Galería** de la **Base de 
 como una tabla de E/S de PLC, una lista de E/S de PLC o el cableado de un aparato, con una vista previa; uno forma parte
 del proyecto solo después de **Añadir al proyecto**.
 
+La pestaña **Definiciones de propiedades** cuenta dónde se usa cada propiedad de usuario y filtra la lista por usadas,
+sin usar u obsoletas. **Buscar dónde se usa** lista los objetos con un valor y los formatos, elementos de biblioteca,
+ajustes y revisiones que nombran la propiedad; **Mostrar** va a un objeto en su página. **Eliminar los no usados**
+elimina exactamente las propiedades que nada usa, en un solo paso de deshacer; una en uso no se puede eliminar. Una
+propiedad marcada como **Obsoleta** conserva y muestra sus valores, pero ya no se ofrece para un uso nuevo.
+
 El texto de función contiene solo lo que se ha escrito. **Texto de función automático** muestra ese texto y, donde no se ha
 escrito ninguno, lo que da un formato; sin formato es el texto de función de ruta de la columna. **Formato del texto de
 función automático** se fija para el proyecto, en una definición de función o para una sola función. Con

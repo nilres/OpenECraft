@@ -202,11 +202,15 @@ In der Strukturverwaltung macht *Mehrere Kennzeichen bearbeiten* dasselbe: Es ze
 was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gleichem neuen
 Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
 Ebenen darunter*.
+Im Bereich *Seiten*, nach Struktur gruppiert, bietet ein Rechtsklick auf eine Gruppe (`=F1`, `+L1`, `&EFS`)
+*Im ganzen Projekt umbenennen* an: Die Strukturkennzeichenverwaltung öffnet sich, und der neue Name des Kennzeichens
+kann sofort eingegeben werden.
 
-**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen hat eine Beschreibung und ein *Zusatzfeld*, einen
+**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen oder ein Code eines Seitenaspekts hat eine Beschreibung und ein *Zusatzfeld*, einen
 zweiten Text (`define_structure --supplement`). Beide werden wie die anderen Texte des Projekts übersetzt: In einem
 Projekt mit Zielsprachen zeigt und ändert *Sprache* über der Tabelle sie in einer davon (Befehl `set_translation`),
-und die fehlenden Wörter führen sie auf. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
+und die fehlenden Wörter führen sie auf. Schriftfelder zeigen das Zusatzfeld mit `{page.function.supplement}`,
+`{page.location.supplement}` und `{page.document.supplement}`. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
 Umbenennung hieß; die Ebenen darunter, die nur folgen, behalten ihre eigene. *Sortierung* bringt die Kennzeichen
 eines Aspekts, Ebene für Ebene, oder die Codes eines Seitenaspekts in die Reihenfolge ihres Textes oder ihrer
 Beschreibung (Befehl `sort_structure`). Sie sortiert einmal: Danach lassen sie sich wieder von Hand verschieben.
@@ -575,8 +579,23 @@ Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objek
 (Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
 *Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
 gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
-Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
-mit `objects`.
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg.
+*Gleichen Typ im Rahmen auswählen*, an denselben Stellen, nimmt nur, was im kleinsten Rahmen
+um die Auswahl liegt: einem Strukturkasten, einer Region oder einer Gerätebox. Ein Symbol oder
+ein Text liegt mit seinem Einfügepunkt darin, alles andere als Ganzes. Befehl:
+`set_properties` mit `objects`.
+
+*Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
+*Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die
+Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere Hauptfunktion
+als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
+mit `tags` und `to_page`.
+
+*Einfügen, später nummerieren* gibt den eingefügten Betriebsmitteln Kennzeichen mit Fragezeichen
+(`-K1?`) und verbraucht keine Nummer. Die Betriebsmittelnummerierung mit *Nur Kennzeichen mit
+Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. Bis dahin nennt
+sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
+mit `tags` `later`, `renumber_devices` mit `only_open`.
 
 ## Texte
 
@@ -607,6 +626,11 @@ Auswahl; der DXF- / DWG-Import behält Drehung, Ausrichtung und Breitenfaktor de
 Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in den
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
+
+*Funktionstexte des Betriebsmittels…* (*Betriebsmittel* oder das Menü eines gewählten Symbols) listet alle Funktionen eines
+Betriebsmittels auf den Seiten mit ihren Funktionstexten. *Für alle übernehmen* überträgt einen Text samt
+Übersetzungen auf die anderen; *Übernehmen* trägt das Bearbeitete in einem Schritt ein. Eine Funktion auf einer
+freigegebenen Seite behält ihren Text. Kommandozeile / MCP: `list_function_texts`, `set_function_texts`.
 
 ## Schaltplangrafik
 
@@ -905,7 +929,7 @@ Schaltschrankaufbau, dort in der 2D- und der 3D-Ansicht. Ein Klick geht dorthin.
 
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der
 Strukturkennzeichenverwaltung), Betriebsmittel (auf der Seite auswählen, weitere
-Funktionen platzieren, umbenennen), Verbindungen (filtern, zeigen, auswählen, eine
+Funktionen platzieren, umbenennen, einen Artikel wählen), Verbindungen (filtern, zeigen, auswählen, eine
 Verbindungsdefinition hinzufügen), Kabel (Adern in ihrer Reihenfolge mit ihren Leitungen, *Nach oben* / *Nach unten*,
 Kabeldefinitionen, eine Kabeldefinition zeichnen), Ebenen und die Prüfung.
 Die Registerkarte *Nicht platziert* listet, was die Projektdaten haben, der Schaltplan
@@ -916,6 +940,20 @@ definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davo
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
+
+Die Registerkarte *Betriebsmittel* listet auch die Betriebsmittel ohne Symbol, gekennzeichnet mit
+*(kein Symbol)*: die vorab geplanten und die, deren Symbole gelöscht wurden, während ihre Daten
+blieben. *Neues Betriebsmittel…* (die Schaltfläche der Registerkarte und *Betriebsmittel › Betriebsmittel* im Menüband) legt sie
+mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzte Nummer weitergezählt wird (`-K08`, `-K09`,
+`-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit der Funktion, die mit ihren Daten aufbewahrt ist, sonst mit dem Symbol seines Artikels, wählt einen
+Artikel oder löscht das Betriebsmittel mit seinen Daten.
+Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Alle offenen Funktionen nacheinander platzieren* (Kontextmenü eines Betriebsmittels) und *Alle
+nacheinander platzieren* (an einem Betriebsmittel der Registerkarte *Nicht platziert*, auch für die freien
+Kanäle einer SPS-Karte) platzieren mit jedem Klick eine Funktion, zuerst die mit ihren Daten aufbewahrten, mit Kennzeichen und Bezeichnungen;
+Esc beendet es, der Rest bleibt nicht platziert. Mit *Alle Funktionen eines Betriebsmittels platzieren*
+im Menü des Einfügezentrums geht ein von dort platziertes Betriebsmittel mit seinen weiteren Funktionen weiter.
 
 *Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,

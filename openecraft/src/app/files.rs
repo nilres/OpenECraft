@@ -1715,8 +1715,8 @@ impl App {
             return self.notify_error(ctx, tr("Answer the open question first, then drop the project again"));
         }
         let plugins = &self.plugins;
-        let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
-        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()));
+        let found = dropped.iter().filter(|f| !self.dropped_into(f.path())).find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()) || self.dropped_into(f.path()));
         if let (None, Some(file)) = (&found, into()) {
             return self.drop_into_project(ctx, file.clone(), window);
         }
@@ -1857,7 +1857,7 @@ impl App {
 
     /// A file read for `loaded.purpose`: opened, or imported into the open project as one undo step.
     pub(super) fn file_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
-        if matches!(loaded.purpose, Purpose::ProjectTemplate | Purpose::Compare | Purpose::Subproject) {
+        if matches!(loaded.purpose, Purpose::ProjectTemplate | Purpose::Compare | Purpose::Subproject | Purpose::CopyPages) {
             // The file may be one of an open project folder.
             return self.after_files(ctx, Need::Read, move |app, ctx| app.take_loaded(ctx, loaded));
         }
@@ -1866,7 +1866,7 @@ impl App {
 
     /// The project of `loaded`, only read beside the open one; tells what became of the changes only the journal of a
     /// project folder held.
-    fn read_beside(&mut self, ctx: &egui::Context, loaded: &Loaded) -> Result<openecraft_core::model::Project, String> {
+    pub(super) fn read_beside(&mut self, ctx: &egui::Context, loaded: &Loaded) -> Result<openecraft_core::model::Project, String> {
         let (prj, notes) = io::read_project(&loaded.name, &loaded.bytes)?;
         if !notes.is_empty() {
             self.notify(ctx, format!("{}: {}", io::short_name(&loaded.name), notes.join("\n")));
@@ -2033,6 +2033,7 @@ impl App {
             Purpose::RuleSets => self.import_rule_sets(ctx, &loaded.text()),
             Purpose::PropertyLibrary => self.import_property_library(ctx, &loaded.text()),
             Purpose::Subproject => self.insert_subproject(ctx, &loaded),
+            Purpose::CopyPages => self.copy_source_loaded(ctx, &loaded),
             Purpose::Integration => self.integration_file_loaded(ctx, &loaded.name, &loaded.bytes),
             Purpose::Ribbon => self.import_ribbon(ctx, &loaded.text()),
             Purpose::Workspaces => self.import_layouts(ctx, &loaded.text()),
@@ -2106,9 +2107,27 @@ impl App {
     /// importer does and it is no project file.
     pub(super) fn imports_into(&self, name: &str) -> bool {
         let name = io::short_name(name);
+        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && self.merges(name)
+    }
+
+    /// Whether an import into the open project reads files of the name.
+    fn merges(&self, name: &str) -> bool {
         // Several imports read a workbook, and the preview offers them; a .json that several read may be a project.
         let workbook = || name.to_lowercase().ends_with(".xlsx") && !self.plugins.mergers_for(name).is_empty();
-        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || workbook() || self.reads_automationml(name))
+        self.plugins.merger_for(name).is_some() || workbook() || self.reads_automationml(name)
+    }
+
+    /// Whether the file is for the open project though a project importer reads files of its name too.
+    fn holds_no_project(&self, name: &str, bytes: &[u8]) -> bool {
+        let name = io::short_name(name);
+        self.plugins.importer_for(name).is_some() && self.merges(name) && !openecraft_formats::importers::is_project(name, bytes)
+    }
+
+    /// The same for a dropped file. The browser hands out its content later: there it is told once it is read.
+    fn dropped_into(&self, path: &std::path::Path) -> bool {
+        let name = path.display().to_string();
+        let name = io::short_name(&name);
+        self.plugins.importer_for(name).is_some() && self.merges(name) && openecraft_ui::io::has_file_system() && std::fs::read(path).is_ok_and(|bytes| self.holds_no_project(name, &bytes))
     }
 
     /// A file only an import into the open project reads, dropped or chosen in File › Open:
@@ -2192,6 +2211,9 @@ impl App {
         };
         if let Some(p) = target {
             self.bring_to_front(p);
+        }
+        if self.holds_no_project(&loaded.name, &loaded.bytes) {
+            return self.open_into_project(ctx, loaded);
         }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);

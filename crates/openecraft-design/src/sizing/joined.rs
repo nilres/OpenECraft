@@ -16,6 +16,8 @@ pub(super) struct Joined<'a> {
     drawn: HashSet<&'a str>,
     /// The splices a conductor runs through in one piece, by both of its ends, and its ends by the splice.
     taps: HashMap<PinRef, Vec<Tap>>,
+    /// The points of the terminal at each point of a piece of it, and the other way round.
+    pieces: HashMap<PinRef, Vec<PinRef>>,
 }
 
 /// A splice on a conductor that runs through it: what is tapped there hangs on the conductor.
@@ -50,7 +52,7 @@ impl<'a> Joined<'a> {
         let named: HashMap<(usize, u64), &str> = wires.filter(|(_, w)| !w.cable.is_empty()).map(|(pi, w)| ((pi, w.id), w.cable.as_str())).collect();
         let rows = prj.cables.iter().filter(|c| c.core_rows.iter().any(|r| r.connection.is_some())).map(|c| c.tag.as_str());
         let drawn = named.values().copied().chain(rows).collect();
-        Joined { prj, ends, named, drawn, taps }
+        Joined { prj, ends, named, drawn, taps, pieces: join_pieces(prj) }
     }
 
     /// The drawing does not tell which connections the cable has (`on`: those it is taken to
@@ -85,6 +87,11 @@ impl<'a> Joined<'a> {
     /// The splices between the cable of the conductor from `at` to `other` and `at`: the cable feeds what is tapped there.
     pub fn tapped(&self, at: PinRef, other: PinRef) -> impl Iterator<Item = PinRef> + '_ {
         self.taps.get(&at).into_iter().flatten().filter(move |t| t.near && [(at, other), (other, at)].contains(&t.of)).map(|t| t.to)
+    }
+
+    /// The points of the pieces of the distributed terminal `p` is a point of, or those of the terminal of a piece.
+    pub fn pieces(&self, p: PinRef) -> &[PinRef] {
+        self.pieces.get(&p).map_or(&[], |v| v)
     }
 }
 
@@ -132,4 +139,25 @@ fn near(prj: &Project, k: &Connection, splice: PinRef, end: PinRef) -> bool {
     let reaches = |p: PinRef| p.page == page && points(p).is_some_and(|q| reached.contains(&q.key()));
     let other = if end == k.a { k.b } else { k.a };
     reaches(end) || !reaches(other)
+}
+
+/// The points of terminals and their pieces that are one: as the netlist joins them, which keeps the pieces apart where
+/// the sides of the terminals are.
+fn join_pieces(prj: &Project) -> HashMap<PinRef, Vec<PinRef>> {
+    let mut out: HashMap<PinRef, Vec<PinRef>> = HashMap::new();
+    let pieces = prj.pieces();
+    if pieces.is_empty() {
+        return out;
+    }
+    for (page, sym, s) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(pi, p)| p.symbols.iter().enumerate().map(move |(si, s)| (pi, si, s))) {
+        for &(piece_page, piece) in pieces.get(&s.id).into_iter().flatten() {
+            for pin in 0..prj.pages[piece_page].symbols[piece].pins.len() {
+                let Some(last) = s.pins.len().checked_sub(1) else { continue };
+                let (own, there) = (PinRef { page, sym, pin: pin.min(last) }, PinRef { page: piece_page, sym: piece, pin });
+                out.entry(own).or_default().push(there);
+                out.entry(there).or_default().push(own);
+            }
+        }
+    }
+    out
 }
