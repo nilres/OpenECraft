@@ -113,6 +113,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Strona dla każdego poziomu, który jeszcze jej nie ma
 A page without rows while no group has any	Strona bez wierszy, dopóki żadna grupa ich nie ma
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Część historii jest uszkodzona lub nie można jej odczytać, dlatego nie ma pewności, kto usunął obiekt
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Artykuł na szynie obok zacisku, np. przegroda lub pokrywa końcowa: artykuł projektu lub wbudowanego katalogu, grupa Zaciski
 A picture kept in the form, e.g. the company logo	Obraz zapisany w formularzu, np. logo firmy
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil mapuje neutralne pola na nazwy kolumn konkretnego systemu (np. MATNR dla numeru ERP w SAP). Bez mapowania rozpoznawane są typowe nazwy angielskie i niemieckie.
 A profile needs a name that no other profile has	Profil potrzebuje nazwy, której nie ma żaden inny profil
@@ -163,6 +164,7 @@ Add a protection	Dodaj osłonę
 Add a spare terminal	Dodaj zacisk rezerwowy
 Add a standard	Dodaj normę
 Add a target language to translate the project texts.	Dodaj język docelowy, aby przetłumaczyć teksty projektu.
+Add accessory…	Dodaj akcesorium…
 Add an AI service	Dodaj usługę AI
 Add as a new machine	Dodaj jako nową maszynę
 Add control point	Dodaj punkt pośredni
@@ -384,6 +386,7 @@ Bayed	Szeregowana
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Szeregowana z sąsiednią obudową: bez ściany bocznej, zamiast niej łącznik szeregowania
 Bayed to the right of	Szeregowana z prawej strony
 Becomes section {}	Staje się sekcją {}
+Before the terminal	Przed zaciskiem
 Begin again	Zacznij od nowa
 Below the ceiling	Pod sufitem
 Below the symbol	Pod symbolem
@@ -2766,6 +2769,7 @@ Remove property	Usuń właściwość
 Remove scheme	Usuń schemat
 Remove segment	Usuń segment
 Remove station	Usuń stację
+Remove the accessory	Usuń akcesorium
 Remove the definition (pages and devices keep the identifier)	Usuń definicję (strony i urządzenia zachowują identyfikator)
 Remove the exception	Usuń wyjątek
 Remove the folder from the database	Usuń folder z bazy danych

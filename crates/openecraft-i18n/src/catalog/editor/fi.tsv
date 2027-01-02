@@ -179,6 +179,7 @@ A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei v
 A page with the installation plan of this level for printing and the PDF export	Sivu, jolla on tämän kerroksen asennussuunnitelma tulostusta ja PDF-vientiä varten
 A page without rows while no group has any	Sivu ilman rivejä, kun missään ryhmässä ei ole rivejä
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Osa historiasta on vaurioitunut tai sitä ei voi lukea, joten kohteen poistaja on epävarma
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Osa kiskolla riviliittimen vieressä, esimerkiksi väliseinä tai päätylevy: projektin tai sisäisen luettelon osa, ryhmä Riviliittimet
 A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva, esim. yrityksen logo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
 A profile needs a name that no other profile has	Profiililla on oltava nimi, jota millään toisella profiililla ei ole
@@ -252,6 +253,7 @@ Add a protection	Lisää suojaus
 Add a spare terminal	Lisää varariviliitin
 Add a standard	Lisää standardi
 Add a target language to translate the project texts.	Lisää kohdekieli kääntääksesi projektin tekstit.
+Add accessory…	Lisää tarvike…
 Add an AI service	Lisää tekoälypalvelu
 Add as a new machine	Lisää uutena koneena
 Add binding	Lisää sidonta
@@ -565,6 +567,7 @@ Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Rivitet
 Bayed to the right of	Rivitetty oikealle kohteesta
 Becomes section {}	Muuttuu osioksi {}
 Before	Ennen
+Before the terminal	Ennen riviliitintä
 Before: {}	Ennen: {}
 Begin again	Aloita alusta
 Belongs to device	Kuuluu laitteelle
@@ -3895,6 +3898,7 @@ Remove scheme	Poista kaava
 Remove segment	Poista segmentti
 Remove shield	Poista suojavaippa
 Remove station	Poista asema
+Remove the accessory	Poista tarvike
 Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again	Poista valitun johdon, kaapelin, letkun tai putken ohjauspisteet ja seurattava reitti: automaattinen reititys reitittää sen uudelleen
 Remove the definition (pages and devices keep the identifier)	Poista määritys (sivut ja laitteet säilyttävät tunnuksen)
 Remove the exception	Poista poikkeus

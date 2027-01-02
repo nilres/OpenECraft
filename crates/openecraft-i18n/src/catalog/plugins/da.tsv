@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Skinnetykkelse, mm (standard 5)
 Bar width, mm (default 20)	Skinnebredde, mm (standard 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Sammenbygger en kapsling ved forbindelsesrammen i en sidevæg på en anden (f.eks. CZ3 fra Striebel & John): til højre for den ved en ramme i højre væg, til venstre ved en i venstre væg
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Sammenbygger en kapsling side om side til højre for en anden (sammenbygning); uden right_of forlader den sin sammenbygning
+Before the terminal instead of after it; without a terminal at the start of the strip	Før klemmen i stedet for efter den; uden klemme i begyndelsen af klemrækken
 Bend radius in drag chains as a multiple of the cable diameter	Bøjningsradius i slæbekæder som et multiplum af kabeldiameteren
 Bend radius of a drag chain in mm	Bøjningsradius for en slæbekæde i mm
 Bend radius of cables as a multiple of the diameter	Bøjningsradius for kabler som et multiplum af diameteren
@@ -333,6 +334,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Dybde i mm
 Description of each device	Beskrivelse af hver enhed
 Description of the macro	Makroens beskrivelse
+Designation or key of the terminal it stands beside; without it at the end of the strip	Betegnelse eller nøgle på den klemme, det står ved siden af; uden den i slutningen af klemrækken
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
 Device boxes	Enhedsbokse
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
@@ -437,6 +439,7 @@ Enclosures, panel items, accessories and panel macros	Kapslinger, layoutelemente
 End brackets and end plates from the tech data of the terminal parts	Endestop og endeplader ud fra klemmeartiklernes tekniske data
 End holes from the bar end as a multiple of the width	Endehuller fra skinneenden som et multiplum af bredden
 End: device tag and connection point, e.g. -S1:14	Slut: enhedsmærkning og tilslutningspunkt, f.eks. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Indsætter en tilbehørsartikel (skillevæg, endeplade, skilteholder) på klemrækkens skinne ved siden af en klemme, som den flytter med; den tager pladsen for et automatisk tilbehør med samme artikel ved siden af og er med i styklisten, klemdiagrammet og klemrækkens længde
 Escape route: its id as calculate_emergency_lighting shows it	Flugtvej: dens id, som calculate_emergency_lighting viser den
 Every macro box of the project	Alle makrobokse i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bytter kilde og mål for en forbindelse i ét trin; afslutningerne og de øvrige data for hver ende bliver ved dens tilslutningspunkt
@@ -923,6 +926,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flytter et symbol i projektbiblioteket foran et andet symbol i dets bibliotek i indsætningscenteret; kun sorteringsnøgler ændres
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flytter en klemme foran en anden klemme på dens klemrække; på en klemrække med etager på symbolerne flyttes hele blokken; intet omnummereres
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Flytter en tekst for et symbol, en ledning eller en kabeldefinitionslinje med en forskydning i mm, som når den trækkes i teksttilstanden
+Moves an accessory entered on a strip beside another terminal	Flytter et tilbehør, der er indsat på en klemrække, til en anden klemme
 Moves an air-termination rod, changes its height, renames or removes it	Flytter en fangstang, ændrer dens højde, omdøber eller fjerner den
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Flytter en kapsling eller et rum i rækkefølgen i træet af kapslinger og rum: før eller efter en anden (en sammenbygget kapsling inden for sin sammenbygning, sammenbygget på ny, eller med sin sammenbygning; et rum blandt rummene, til den andens etage)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flytter én ende af en ledning: den forlader det, den er tilsluttet, og forbindes med det, den møder; ledningen forbliver vinkelret
@@ -1086,6 +1090,7 @@ Number of pieces (default: until all connection points of the part are drawn)	An
 Number of rows	Antal rækker
 Number of the control point along the route, from 1	Støttepunktets nummer langs føringen, fra 1
 Number of the control point along the route, from 1 (all if missing)	Støttepunktets nummer langs føringen, fra 1 (alle, hvis det mangler)
+Number of the entered accessory, as get_strip lists it	Nummeret på det indsatte tilbehør, som get_strip angiver det
 Number of the point after which a new point at x, z is added	Nummer på det punkt, et nyt punkt ved x, z tilføjes efter
 Number of the point that goes to x, z (1: the start)	Nummer på det punkt, der flyttes til x, z (1: starten)
 Number of the point that is taken out	Nummer på det punkt, der fjernes
@@ -1206,6 +1211,7 @@ Parameters of the prompt	Promptens parametre
 Part lifecycle	Artiklens livscyklus
 Part number of a luminaire for the ceiling	Artikelnummer på en loftarmatur
 Part number of a terminal part; empty: the area has the parts of the strip	Artikelnummer på en klemmeartikel; tomt: området har klemrækkens artikler
+Part number of the accessory, a part of the project or the built-in catalog	Tilbehørets artikelnummer, en artikel i projektet eller det indbyggede katalog
 Part number of the base	Artikelnummer for basen
 Part number of the cable	Kablets varenummer
 Part number of the carrier (per metre)	Kabelbærerens artikelnummer (pr. meter)
@@ -1648,6 +1654,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Fjerner et møbel fra dets rum
 Takes a task area out of its room	Fjerner et synsopgaveområde fra dets rum
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Fører en tekst for et symbol, en ledning eller en kabeldefinitionslinje tilbage til dens automatiske plads og indstillinger; uden felt kun pladserne for betegnelsen, navnet, krydshenvisningen og teksterne i et symbols grafik
+Takes an accessory entered on a strip off it	Fjerner et tilbehør, der er indsat på en klemrække
 Takes an escape route off its level	Fjerner en flugtvej fra dens niveau
 Takes an observer out of its room	Fjerner en observatør fra dens rum
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Tager elementer fra siden med i en makroboks, ud af en anden, de er i, medmindre den ligger om boksen, eller frigiver dem fra den; intet flyttes på siden. En opdatering af boksen erstatter de elementer, den har på det tidspunkt

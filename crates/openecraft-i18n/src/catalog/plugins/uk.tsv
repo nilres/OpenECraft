@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Товщина шини, мм (за замовчу
 Bar width, mm (default 20)	Ширина шини, мм (за замовчуванням 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Прибудовує шафу біля з'єднувальної рамки в бічній стінці іншої шафи (наприклад, CZ3 від Striebel & John): праворуч від неї для рамки в правій стінці, ліворуч для рамки в лівій стінці
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Приєднує корпус праворуч від іншого (з’єднання в ряд); без right_of корпус виходить зі свого ряду
+Before the terminal instead of after it; without a terminal at the start of the strip	Перед клемою, а не після неї; без клеми — на початку колодки
 Bend radius in drag chains as a multiple of the cable diameter	Радіус згину в кабельних ланцюгах як кратне діаметра кабелю
 Bend radius of a drag chain in mm	Радіус згину кабельного ланцюга в мм
 Bend radius of cables as a multiple of the diameter	Радіус згину кабелів як кратне діаметра
@@ -332,6 +333,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Глибина в мм
 Description of each device	Опис кожного пристрою
 Description of the macro	Опис макросу
+Designation or key of the terminal it stands beside; without it at the end of the strip	Позначення або ключ клеми, поруч з якою він стоїть; без нього — у кінці колодки
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Позначення з літерами: skip (залишаються; типово), keep (замінюється лише їхній перший номер; ті, що йдуть поспіль з однаковим номером, зберігають спільний номер) або replace (номер стає на їхнє місце)
 Device boxes	Блоки пристроїв
 Device description id (empty: from the parts)	Ідентифікатор опису пристрою (порожньо: з виробів)
@@ -436,6 +438,7 @@ Enclosures, panel items, accessories and panel macros	Шафи, елементи
 End brackets and end plates from the tech data of the terminal parts	Кінцеві фіксатори та кінцеві кришки з технічних даних виробів клем
 End holes from the bar end as a multiple of the width	Кінцеві отвори від кінця шини як кратне ширини
 End: device tag and connection point, e.g. -S1:14	Кінець: позначення пристрою та точка підключення, напр. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Вводить аксесуар (перегородку, кінцеву кришку, тримач маркування) на рейку колодки поруч із клемою, разом з якою він переміщується; він займає місце автоматичного з тим самим виробом поруч і входить до специфікації, схеми клем і довжини колодки
 Escape route: its id as calculate_emergency_lighting shows it	Евакуаційний шлях: його id, як його показує calculate_emergency_lighting
 Every macro box of the project	Усі рамки макросів проєкту
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Міняє місцями джерело і ціль з'єднання за один крок; оконцювання та інші дані кожного кінця залишаються біля його точки підключення
@@ -922,6 +925,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Переміщує символ бібліотеки проєкту перед іншим символом його бібліотеки в центрі вставлення; змінюються лише ключі сортування
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Переміщує клему перед іншою клемою її колодки; у колодці з ярусами на символах переміщується весь блок; нічого не перенумеровується
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Зсуває текст символу, проводу або лінії визначення кабелю на зміщення в мм, як під час перетягування в режимі тексту
+Moves an accessory entered on a strip beside another terminal	Переміщує введений на колодці аксесуар до іншої клеми
 Moves an air-termination rod, changes its height, renames or removes it	Переміщує блискавкоприймальний стрижень, змінює його висоту, перейменовує чи видаляє його
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Переміщує корпус або приміщення в порядку дерева корпусів і приміщень: перед іншим або після нього (корпус у ряду — в межах ряду з новим з’єднанням або разом із рядом; приміщення — серед приміщень, на поверх іншого)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Переміщує один кінець проводу: він від'єднується від того, до чого підключений, і підключається до того, чого торкається; провід залишається прямокутним
@@ -1085,6 +1089,7 @@ Number of pieces (default: until all connection points of the part are drawn)	К
 Number of rows	Кількість рядків
 Number of the control point along the route, from 1	Номер опорної точки вздовж траси, починаючи з 1
 Number of the control point along the route, from 1 (all if missing)	Номер опорної точки вздовж траси, починаючи з 1 (усі, якщо не вказано)
+Number of the entered accessory, as get_strip lists it	Номер введеного аксесуара, як його наводить get_strip
 Number of the point after which a new point at x, z is added	Номер точки, після якої додається нова точка в x, z
 Number of the point that goes to x, z (1: the start)	Номер точки, яка переміщується в x, z (1: початок)
 Number of the point that is taken out	Номер точки, яка вилучається
@@ -1205,6 +1210,7 @@ Parameters of the prompt	Параметри промпту
 Part lifecycle	Життєвий цикл виробу
 Part number of a luminaire for the ceiling	Номер виробу стельового світильника
 Part number of a terminal part; empty: the area has the parts of the strip	Артикул виробу-клеми; порожньо: область має вироби колодки
+Part number of the accessory, a part of the project or the built-in catalog	Номер виробу аксесуара, виріб проєкту або вбудованого каталогу
 Part number of the base	Номер виробу основи
 Part number of the cable	Номер виробу кабелю
 Part number of the carrier (per metre)	Номер виробу кабельної конструкції (на метр)
@@ -1647,6 +1653,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Вилучає меблі з їхнього приміщення
 Takes a task area out of its room	Вилучає зону зорової задачі з її приміщення
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Повертає текст символу, проводу або лінії визначення кабелю на автоматичне місце та до автоматичних налаштувань; без поля лише місця позначення, напису або назви, перехресного посилання та текстів графіки символу
+Takes an accessory entered on a strip off it	Знімає з колодки введений на ній аксесуар
 Takes an escape route off its level	Вилучає евакуаційний шлях з його рівня
 Takes an observer out of its room	Вилучає спостерігача з його приміщення
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Включає елементи сторінки до рамки макросу, вилучаючи їх з іншої, у якій вони є, якщо вона не оточує цю рамку, або звільняє їх із неї; на сторінці нічого не зміщується. Оновлення рамки замінює елементи, які вона тоді має

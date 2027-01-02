@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Spessore della barra, mm (predefinito 5)
 Bar width, mm (default 20)	Larghezza della barra, mm (predefinito 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Affianca un involucro al telaio di collegamento in una parete laterale di un altro (come il CZ3 di Striebel & John): alla sua destra per un telaio nella parete destra, alla sua sinistra per uno nella parete sinistra
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Affianca un armadio a destra di un altro (affiancamento); senza right_of esce dal suo affiancamento
+Before the terminal instead of after it; without a terminal at the start of the strip	Prima del morsetto invece che dopo; senza morsetto all’inizio della morsettiera
 Bend radius in drag chains as a multiple of the cable diameter	Raggio di curvatura nelle catene portacavi come multiplo del diametro del cavo
 Bend radius of a drag chain in mm	Raggio di curvatura di una catena portacavi in mm
 Bend radius of cables as a multiple of the diameter	Raggio di curvatura dei cavi come multiplo del diametro
@@ -333,6 +334,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Profondità in mm
 Description of each device	Descrizione di ciascun dispositivo
 Description of the macro	Descrizione della macro
+Designation or key of the terminal it stands beside; without it at the end of the strip	Designazione o chiave del morsetto accanto al quale si trova; senza, alla fine della morsettiera
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designazioni con lettere: skip (restano; predefinito), keep (viene sostituito solo il loro primo numero; quelle consecutive con lo stesso numero mantengono un solo numero) o replace (il numero ne prende il posto)
 Device boxes	Box dispositivi
 Device description id (empty: from the parts)	ID della descrizione dispositivo (vuoto: dagli articoli)
@@ -437,6 +439,7 @@ Enclosures, panel items, accessories and panel macros	Armadi, elementi del layou
 End brackets and end plates from the tech data of the terminal parts	Fermi terminali e piastre terminali dai dati tecnici degli articoli dei morsetti
 End holes from the bar end as a multiple of the width	Fori di estremità dall'estremità della barra come multiplo della larghezza
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Inserisce un articolo accessorio (separatore, coperchio terminale, portaetichette) sulla guida di una morsettiera accanto a un morsetto, con cui si sposta; prende il posto di uno automatico dello stesso articolo accanto ad esso e compare nella distinta base, nello schema morsetti e nella lunghezza della morsettiera
 Escape route: its id as calculate_emergency_lighting shows it	Via di fuga: il suo id come lo mostra calculate_emergency_lighting
 Every macro box of the project	Tutti i riquadri macro del progetto
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Scambia fonte e destinazione di una connessione in un solo passo; le terminazioni e gli altri dati di ogni estremità restano al suo punto di connessione
@@ -923,6 +926,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Sposta un simbolo della libreria del progetto prima di un altro simbolo della sua libreria nel centro di inserimento; cambiano solo le chiavi di ordinamento
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Sposta un morsetto prima di un altro morsetto della sua morsettiera; in una morsettiera con livelli sui simboli si sposta l'intero blocco; non viene rinumerato nulla
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Sposta un testo di un simbolo, di un conduttore o di una linea di definizione cavo di uno scostamento in mm, come trascinandolo in modalità testo
+Moves an accessory entered on a strip beside another terminal	Sposta accanto a un altro morsetto un accessorio inserito su una morsettiera
 Moves an air-termination rod, changes its height, renames or removes it	Sposta un'asta di captazione, ne modifica l'altezza, la rinomina o la rimuove
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Sposta un armadio o un locale nell'ordine dell'albero di armadi e locali: prima o dopo un altro (un armadio affiancato nel suo affiancamento, affiancato di nuovo, o con il suo affiancamento; un locale tra i locali, sul piano dell'altro)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Sposta un'estremità di un conduttore: lascia ciò a cui è collegata e si collega a ciò che incontra; il conduttore resta ortogonale
@@ -1086,6 +1090,7 @@ Number of pieces (default: until all connection points of the part are drawn)	Nu
 Number of rows	Numero di righe
 Number of the control point along the route, from 1	Numero del punto di passaggio lungo il percorso, da 1
 Number of the control point along the route, from 1 (all if missing)	Numero del punto di passaggio lungo il percorso, da 1 (tutti se assente)
+Number of the entered accessory, as get_strip lists it	Numero dell’accessorio inserito, come lo elenca get_strip
 Number of the point after which a new point at x, z is added	Numero del punto dopo il quale viene aggiunto un nuovo punto in x, z
 Number of the point that goes to x, z (1: the start)	Numero del punto che va in x, z (1: la partenza)
 Number of the point that is taken out	Numero del punto che viene rimosso
@@ -1206,6 +1211,7 @@ Parameters of the prompt	Parametri del prompt
 Part lifecycle	Ciclo di vita degli articoli
 Part number of a luminaire for the ceiling	Numero articolo di un apparecchio di illuminazione per soffitto
 Part number of a terminal part; empty: the area has the parts of the strip	Numero di articolo di un articolo morsetto; vuoto: l’area ha gli articoli della morsettiera
+Part number of the accessory, a part of the project or the built-in catalog	Codice articolo dell’accessorio, un articolo del progetto o del catalogo integrato
 Part number of the base	Codice articolo della base
 Part number of the cable	Codice articolo del cavo
 Part number of the carrier (per metre)	Codice articolo del supporto portacavi (al metro)
@@ -1648,6 +1654,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Rimuove un arredo dal suo locale
 Takes a task area out of its room	Rimuove un'area del compito visivo dal suo locale
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Riporta un testo di un simbolo, di un conduttore o di una linea di definizione cavo alla posizione e alle impostazioni automatiche; senza campo solo le posizioni della sigla, della designazione o del nome, del riferimento incrociato e dei testi della grafica di un simbolo
+Takes an accessory entered on a strip off it	Toglie da una morsettiera un accessorio inserito
 Takes an escape route off its level	Rimuove una via di fuga dal suo livello
 Takes an observer out of its room	Rimuove un osservatore dal suo locale
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Include elementi della pagina in un riquadro macro, togliendoli da un altro in cui si trovano, a meno che circondi il riquadro, oppure li toglie da esso; nella pagina non si sposta nulla. Un aggiornamento del riquadro sostituisce gli elementi che ha in quel momento

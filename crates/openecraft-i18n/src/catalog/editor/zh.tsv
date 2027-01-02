@@ -112,6 +112,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	为每个还没有页的楼层添加一页
 A page without rows while no group has any	所有组都没有行时保留一个空页
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	部分历史记录已损坏或无法读取，因此无法确定是谁删除了对象
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	导轨上端子旁边的部件，例如隔板或终端盖板：项目或内置目录中“端子”组的部件
 A picture kept in the form, e.g. the company logo	保存在表单中的图像，例如公司标志
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	配置文件将中性字段映射到特定系统的列名（例如 SAP 中 ERP 编号对应的 MATNR）。没有映射时，可识别常见的英文和德文名称。
 A profile needs a name that no other profile has	配置文件需要一个其他配置文件没有使用的名称
@@ -162,6 +163,7 @@ Add a protection	添加保护
 Add a spare terminal	添加备用端子
 Add a standard	添加标准
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
+Add accessory…	添加附件…
 Add an AI service	添加 AI 服务
 Add as a new machine	添加为新机器
 Add control point	添加控制点
@@ -372,6 +374,7 @@ Bayed	并柜
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	与相邻机柜并柜：无侧板，改用并柜连接件
 Bayed to the right of	并柜于其右侧
 Becomes section {}	成为分节 {}
+Before the terminal	在端子之前
 Begin again	重新开始
 Below the ceiling	天花板下方
 Below the symbol	符号下方
@@ -2682,6 +2685,7 @@ Remove property	删除属性
 Remove scheme	删除方案
 Remove segment	删除规划段
 Remove station	移除站
+Remove the accessory	删除附件
 Remove the definition (pages and devices keep the identifier)	移除定义（页和设备保留该标识符）
 Remove the exception	移除例外
 Remove the folder from the database	从数据库中删除该文件夹

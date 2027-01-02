@@ -2204,6 +2204,7 @@ Strip element {}	端子排元件 {}
 Strip elements	端子排元件
 Strip {} already has {} spare terminals	端子排 {} 已有 {} 个备用端子
 Strip {} does not use main terminals: its parts are those of the whole strip	端子排 {} 不使用主端子：其部件即整个端子排的部件
+Strip {} has no entered accessory {}	端子排 {} 没有已输入的附件 {}
 Stripping from (mm)	起点端剥线长度 (mm)
 Stripping to (mm)	终点端剥线长度 (mm)
 Stroke	行程
@@ -2842,6 +2843,7 @@ auto: {} (potential {})	自动：{}（电位 {}）
 auto: {} (project default)	自动：{}（项目默认值）
 back-up {}	后备 {}
 bayed (open)	并柜（开放）
+before terminal {}	在端子 {} 之前
 below	下方
 black	黑色
 blue	蓝色
@@ -2893,6 +2895,7 @@ is none of	不属于
 is not	不等于
 is not empty	不为空
 is one of	属于
+its terminal is gone: at the end of the strip	其端子已不存在：在端子排末尾
 leakage	泄漏
 low	低
 measuring	测量
@@ -3021,6 +3024,7 @@ yellow	黄色
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
 {} is a setting of the user: only the settings file of the user holds it	{} 是用户的设置：只有用户的设置文件包含它
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} 是这台计算机的设置：请在设置对话框中或用 set_setting_level 设置
+{} is a terminal, not an accessory	{} 是端子，不是附件
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
@@ -3190,6 +3194,7 @@ yellow	黄色
 {}: jumper {} connects terminals of different parts	{}：跳线 {} 连接了不同部件的端子
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}：跳线 {} 连接了不同层上的端子；请使用导线跳线
 {}: jumper {} crosses an end plate or end bracket	{}：跳线 {} 跨越终端盖板或终端固定件
+{}: jumper {} crosses the accessory {}	{}：跳线 {} 跨越附件 {}
 {}: jumper {} includes a PE terminal	{}：跳线 {} 包含 PE 端子
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}：跳线 {} 需要 {} 极，最长的跳线部件只有 {} 极
 {}: lets through {} A²s, cable {} withstands {} A²s	{}：允通 {} A²s，电缆 {} 可承受 {} A²s

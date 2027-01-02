@@ -2316,6 +2316,7 @@ Strip element {}	Klemrækkeelement {}
 Strip elements	Klemrækkeelementer
 Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
 Strip {} does not use main terminals: its parts are those of the whole strip	Klemrækken {} bruger ikke hovedklemmer: dens artikler er hele klemrækkens
+Strip {} has no entered accessory {}	Klemrække {} har intet indsat tilbehør {}
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
 Stroke	Slaglængde
@@ -2991,6 +2992,7 @@ auto: {} (potential {})	auto: {} (potentiale {})
 auto: {} (project default)	auto: {} (projektstandard)
 back-up {}	backup {}
 bayed (open)	sammenbygget (åben)
+before terminal {}	før klemme {}
 below	neden
 black	sort
 blue	blå
@@ -3042,6 +3044,7 @@ is none of	er ingen af
 is not	er ikke
 is not empty	er ikke tom
 is one of	er en af
+its terminal is gone: at the end of the strip	dets klemme er væk: i slutningen af klemrækken
 leakage	læk
 low	lav
 measuring	måle
@@ -3179,6 +3182,7 @@ yellow	gul
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
 {} is a setting of the user: only the settings file of the user holds it	{} er en indstilling for brugeren: kun brugerens indstillingsfil indeholder den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} er en indstilling for denne computer: angiv den i indstillingsdialogen eller med set_setting_level
+{} is a terminal, not an accessory	{} er en klemme, ikke et tilbehør
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}
@@ -3355,6 +3359,7 @@ yellow	gul
 {}: jumper {} connects terminals of different parts	{}: Broen {} forbinder klemmer fra forskellige artikler
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: bro {} forbinder klemmer på forskellige etager; brug en ledningsbro
 {}: jumper {} crosses an end plate or end bracket	{}: Broen {} krydser en endeplade eller endeholder
+{}: jumper {} crosses the accessory {}	{}: Broen {} krydser tilbehøret {}
 {}: jumper {} includes a PE terminal	{}: Broen {} omfatter en PE-klemme
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: Broen {} kræver {} poler, den længste broartikel har {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: slipper {} A²s igennem, kablet {} tåler {} A²s

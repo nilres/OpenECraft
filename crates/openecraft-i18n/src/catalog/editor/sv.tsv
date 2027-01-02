@@ -113,6 +113,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	En sida för varje våning som ännu inte har någon
 A page without rows while no group has any	En sida utan rader så länge ingen grupp har några
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	En del av historiken är skadad eller kan inte läsas, så det är osäkert vem som tog bort ett objekt
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	En artikel på skenan bredvid en plint, till exempel en skiljevägg eller en gavelplatta: en artikel i projektet eller i den inbyggda katalogen, gruppen Plintar
 A picture kept in the form, e.g. the company logo	En bild som sparas i formuläret, t.ex. företagets logotyp
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil mappar de neutrala fälten till kolumnnamnen i ett visst system (t.ex. MATNR för ERP-numret i SAP). Utan mappning identifieras vanliga engelska och tyska namn.
 A profile needs a name that no other profile has	En profil behöver ett namn som ingen annan profil har
@@ -163,6 +164,7 @@ Add a protection	Lägg till ett skydd
 Add a spare terminal	Lägg till en reservplint
 Add a standard	Lägg till en standard
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
+Add accessory…	Lägg till tillbehör…
 Add an AI service	Lägg till en AI-tjänst
 Add as a new machine	Lägg till som ny maskin
 Add control point	Lägg till stödpunkt
@@ -384,6 +386,7 @@ Bayed	Sammanbyggd
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Sammanbyggd med grannkapslingen: ingen sidovägg, i stället en sammanbyggnadssats
 Bayed to the right of	Sammanbyggd till höger om
 Becomes section {}	Blir avsnitt {}
+Before the terminal	Före plinten
 Begin again	Börja om
 Below the ceiling	Under taket
 Below the symbol	Under symbolen
@@ -2765,6 +2768,7 @@ Remove property	Ta bort egenskap
 Remove scheme	Ta bort schema
 Remove segment	Ta bort segment
 Remove station	Ta bort station
+Remove the accessory	Ta bort tillbehöret
 Remove the definition (pages and devices keep the identifier)	Ta bort definitionen (sidor och apparater behåller beteckningen)
 Remove the exception	Ta bort undantaget
 Remove the folder from the database	Ta bort mappen från databasen

@@ -2317,6 +2317,7 @@ Strip element {}	Elemento della morsettiera {}
 Strip elements	Elementi della morsettiera
 Strip {} already has {} spare terminals	La morsettiera {} ha già {} morsetti di riserva
 Strip {} does not use main terminals: its parts are those of the whole strip	La morsettiera {} non usa morsetti principali: i suoi articoli sono quelli dell’intera morsettiera
+Strip {} has no entered accessory {}	La morsettiera {} non ha l’accessorio inserito {}
 Stripping from (mm)	Spelatura da (mm)
 Stripping to (mm)	Spelatura a (mm)
 Stroke	Corsa
@@ -2996,6 +2997,7 @@ auto: {} (potential {})	auto: {} (potenziale {})
 auto: {} (project default)	auto: {} (predefinito del progetto)
 back-up {}	back-up {}
 bayed (open)	affiancato (aperto)
+before terminal {}	prima del morsetto {}
 below	sotto
 black	nero
 blue	blu
@@ -3047,6 +3049,7 @@ is none of	non è nessuno di
 is not	non è
 is not empty	non è vuoto
 is one of	è uno di
+its terminal is gone: at the end of the strip	il suo morsetto non c’è più: alla fine della morsettiera
 leakage	drenaggio
 low	bassa
 measuring	misura
@@ -3184,6 +3187,7 @@ yellow	giallo
 {} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
 {} is a setting of the user: only the settings file of the user holds it	{} è un'impostazione dell'utente: solo il file di impostazioni dell'utente la contiene
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} è un'impostazione di questo computer: impostala nella finestra delle impostazioni o con set_setting_level
+{} is a terminal, not an accessory	{} è un morsetto, non un accessorio
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}
@@ -3360,6 +3364,7 @@ yellow	giallo
 {}: jumper {} connects terminals of different parts	{}: il ponticello {} collega morsetti di articoli diversi
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: il ponticello {} collega morsetti su livelli diversi; usa un ponticello a filo
 {}: jumper {} crosses an end plate or end bracket	{}: il ponticello {} attraversa un coperchio terminale o un supporto terminale
+{}: jumper {} crosses the accessory {}	{}: il ponticello {} attraversa l’accessorio {}
 {}: jumper {} includes a PE terminal	{}: il ponticello {} include un morsetto PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: il ponticello {} richiede {} poli, l'articolo ponticello più lungo ne ha {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: lascia passare {} A²s, il cavo {} sopporta {} A²s

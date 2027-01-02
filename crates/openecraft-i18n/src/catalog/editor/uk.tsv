@@ -113,6 +113,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Сторінка для кожного рівня, який її ще не має
 A page without rows while no group has any	Сторінка без рядків, поки в жодній групі їх немає
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Частина історії пошкоджена або не читається, тому невідомо напевно, хто видалив об'єкт
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Виріб на рейці поруч із клемою, наприклад перегородка або кінцева кришка: виріб проєкту чи вбудованого каталогу, група «Клеми»
 A picture kept in the form, e.g. the company logo	Зображення, збережене у формі, наприклад логотип компанії
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профіль зіставляє нейтральні поля з назвами стовпців певної системи (напр. MATNR для номера ERP у SAP). Без зіставлення розпізнаються поширені англійські та німецькі назви.
 A profile needs a name that no other profile has	Профілю потрібна назва, якої немає в жодного іншого профілю
@@ -163,6 +164,7 @@ Add a protection	Додати захист
 Add a spare terminal	Додати резервну клему
 Add a standard	Додати стандарт
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
+Add accessory…	Додати аксесуар…
 Add an AI service	Додати ШІ-службу
 Add as a new machine	Додати як новий верстат
 Add control point	Додати опорну точку
@@ -383,6 +385,7 @@ Bayed	Приєднано в ряд
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Приєднано до сусіднього корпусу: без бічної стінки, натомість комплект для з’єднання шаф
 Bayed to the right of	Приєднано праворуч до
 Becomes section {}	Стає розділом {}
+Before the terminal	Перед клемою
 Begin again	Починати заново
 Below the ceiling	Під стелею
 Below the symbol	Під символом
@@ -2763,6 +2766,7 @@ Remove property	Вилучити властивість
 Remove scheme	Вилучити схему
 Remove segment	Вилучити сегмент
 Remove station	Вилучити станцію
+Remove the accessory	Вилучити аксесуар
 Remove the definition (pages and devices keep the identifier)	Вилучити визначення (сторінки та пристрої зберігають позначення)
 Remove the exception	Вилучити виняток
 Remove the folder from the database	Вилучити папку з бази даних

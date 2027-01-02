@@ -116,6 +116,7 @@ Bar thickness, mm (default 5)	铜排厚度，mm（默认 5）
 Bar width, mm (default 20)	铜排宽度，mm（默认 20）
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	在另一个机柜侧壁的连接框架处并接一个机柜（例如 Striebel & John 的 CZ3）：右壁中的框架并接在其右侧，左壁中的框架并接在其左侧
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	将一个机柜并排放置在另一个机柜的右侧（并柜排列）；不指定 right_of 时，它将脱离其并柜排列
+Before the terminal instead of after it; without a terminal at the start of the strip	在端子之前而不是之后；未指定端子时在端子排开头
 Bend radius in drag chains as a multiple of the cable diameter	拖链中的弯曲半径，为电缆直径的倍数
 Bend radius of a drag chain in mm	拖链的弯曲半径，单位 mm
 Bend radius of cables as a multiple of the diameter	电缆弯曲半径，为直径的倍数
@@ -328,6 +329,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	深度 (mm)
 Description of each device	每个设备的描述
 Description of the macro	宏的描述
+Designation or key of the terminal it stands beside; without it at the end of the strip	附件旁边的端子的标识或键；未指定时在端子排末尾
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	带字母的标识：skip（保持不变；默认）、keep（仅替换其第一个数字；连续且数字相同的标识保持同一个编号）或 replace（以编号取代）
 Device boxes	设备框
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）
@@ -432,6 +434,7 @@ Enclosures, panel items, accessories and panel macros	机柜、布局元件、�
 End brackets and end plates from the tech data of the terminal parts	根据端子部件的技术数据添加终端固定件和终端盖板
 End holes from the bar end as a multiple of the width	端孔距铜排端部的距离，为宽度的倍数
 End: device tag and connection point, e.g. -S1:14	终点：设备标识符和连接点，例如 -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	在端子排的导轨上、端子旁边输入附件部件（隔板、终端盖板、标签支架），附件随该端子移动；它取代旁边相同部件的自动附件，并包含在物料清单、端子图和端子排长度中
 Escape route: its id as calculate_emergency_lighting shows it	疏散路线：其 id，如 calculate_emergency_lighting 所示
 Every macro box of the project	项目的所有宏边框
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	一步交换连接的来源和目标；每一端的端接和其他数据保留在其连接点上
@@ -911,6 +914,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	在插入中心将项目库的一个符号移到其库中另一个符号之前；只改变排序键
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	将端子移到其端子排中另一个端子之前；在符号上带有层的端子排中整个块一起移动；不重新编号
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	将符号、导线或电缆定义线的文本移动指定偏移量（mm），与在文本模式中拖动相同
+Moves an accessory entered on a strip beside another terminal	将端子排上已输入的附件移到另一个端子旁边
 Moves an air-termination rod, changes its height, renames or removes it	移动接闪杆，更改其高度，重命名或删除
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	在机柜和房间树的顺序中，将机柜或房间移到另一个之前或之后（并柜的机柜在其并柜排列内重新排列，或随排列一起移动；房间在房间之间移动，并放到另一个房间的楼层）
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
@@ -1070,6 +1074,7 @@ Number of pieces (default: until all connection points of the part are drawn)	�
 Number of rows	行数
 Number of the control point along the route, from 1	控制点沿布线的编号，从 1 开始
 Number of the control point along the route, from 1 (all if missing)	控制点沿布线的编号，从 1 开始（缺省时为全部）
+Number of the entered accessory, as get_strip lists it	已输入附件的编号，与 get_strip 列出的一致
 Number of the point after which a new point at x, z is added	在其后于 x、z 处添加新点的点的编号
 Number of the point that goes to x, z (1: the start)	移至 x、z 的点的编号（1：起点）
 Number of the point that is taken out	被删除的点的编号
@@ -1189,6 +1194,7 @@ Parameters of the prompt	提示词参数
 Part lifecycle	部件生命周期
 Part number of a luminaire for the ceiling	天花板灯具的部件号
 Part number of a terminal part; empty: the area has the parts of the strip	端子部件的部件编号；留空：该区域使用端子排的部件
+Part number of the accessory, a part of the project or the built-in catalog	附件的部件编号，项目或内置目录中的部件
 Part number of the base	底板的部件编号
 Part number of the cable	电缆的部件编号
 Part number of the carrier (per metre)	电缆桥架的部件编号（每米）
@@ -1628,6 +1634,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	将家具从其房间中移除
 Takes a task area out of its room	将任务区从其房间中移除
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	将符号、导线或电缆定义线的文本恢复到自动位置和设置；不指定字段时，仅恢复符号的标识、名称、交叉引用和图形文本的位置
+Takes an accessory entered on a strip off it	从端子排上移除已输入的附件
 Takes an escape route off its level	将疏散路线从其楼层中移除
 Takes an observer out of its room	将观察者从其房间中移除
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	将页面元素加入宏边框，并从其所在的其他边框中移出（除非该边框包围此边框），或将其从边框移出；页面上没有任何移动。更新边框会替换其当时包含的元素

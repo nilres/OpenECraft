@@ -114,6 +114,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Egy oldal minden olyan szinthez, amelynek még nincs
 A page without rows while no group has any	Egy oldal sorok nélkül, amíg egyik csoportnak sincs sora
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Az előzmények egy része sérült vagy nem olvasható, ezért bizonytalan, ki törölt egy objektumot
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Alkatrész a sínen egy sorkapocs mellett, például elválasztólap vagy zárófedél: a projekt vagy a beépített katalógus alkatrésze, Sorkapcsok csoport
 A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl. a cég logója
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
 A profile needs a name that no other profile has	A profilnak olyan névre van szüksége, amilyen más profilnak nincs
@@ -164,6 +165,7 @@ Add a protection	Védelem hozzáadása
 Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a standard	Szabvány hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
+Add accessory…	Tartozék hozzáadása…
 Add an AI service	MI-szolgáltatás hozzáadása
 Add as a new machine	Hozzáadás új gépként
 Add control point	Támpont hozzáadása
@@ -384,6 +386,7 @@ Bayed	Sorolt
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	A szomszédos szekrényhez sorolva: oldalfal helyett sorolókészlet
 Bayed to the right of	Jobbra sorolva ehhez:
 Becomes section {}	{} szakasz lesz belőle
+Before the terminal	A sorkapocs előtt
 Begin again	Újrakezdés
 Below the ceiling	A mennyezet alatt
 Below the symbol	A szimbólum alatt
@@ -2768,6 +2771,7 @@ Remove property	Tulajdonság eltávolítása
 Remove scheme	Séma eltávolítása
 Remove segment	Szegmens eltávolítása
 Remove station	Állomás eltávolítása
+Remove the accessory	Tartozék eltávolítása
 Remove the definition (pages and devices keep the identifier)	A definíció eltávolítása (az oldalak és a készülékek megtartják az azonosítót)
 Remove the exception	Kivétel eltávolítása
 Remove the folder from the database	A mappa eltávolítása az adatbázisból

@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Grubość szyny, mm (domyślnie 5)
 Bar width, mm (default 20)	Szerokość szyny, mm (domyślnie 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Dołącza obudowę przy ramce łączącej w ścianie bocznej innej obudowy (np. CZ3 firmy Striebel & John): po jej prawej stronie dla ramki w prawej ścianie, po lewej dla ramki w lewej ścianie
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Szereguje obudowę obok innej, z jej prawej strony; bez right_of obudowa opuszcza swój szereg
+Before the terminal instead of after it; without a terminal at the start of the strip	Przed zaciskiem zamiast za nim; bez zacisku na początku listwy
 Bend radius in drag chains as a multiple of the cable diameter	Promień gięcia w prowadnikach kablowych jako wielokrotność średnicy kabla
 Bend radius of a drag chain in mm	Promień gięcia prowadnika kablowego w mm
 Bend radius of cables as a multiple of the diameter	Promień gięcia kabli jako wielokrotność średnicy
@@ -333,6 +334,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Głębokość w mm
 Description of each device	Opis każdego urządzenia
 Description of the macro	Opis makra
+Designation or key of the terminal it stands beside; without it at the end of the strip	Oznaczenie lub klucz zacisku, obok którego stoi; bez podania na końcu listwy
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Oznaczenia z literami: skip (pozostają; domyślnie), keep (zastępowany jest tylko ich pierwszy numer; kolejne z tym samym numerem zachowują jeden numer) lub replace (numer zajmuje ich miejsce)
 Device boxes	Skrzynki urządzeń
 Device description id (empty: from the parts)	Identyfikator opisu urządzenia (puste: z artykułów)
@@ -437,6 +439,7 @@ Enclosures, panel items, accessories and panel macros	Obudowy, elementy zabudowy
 End brackets and end plates from the tech data of the terminal parts	Uchwyty końcowe i pokrywy końcowe z danych technicznych artykułów zacisków
 End holes from the bar end as a multiple of the width	Otwory końcowe od końca szyny jako wielokrotność szerokości
 End: device tag and connection point, e.g. -S1:14	Koniec: oznaczenie urządzenia i punkt połączenia, np. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Wprowadza artykuł akcesorium (przegroda, pokrywa końcowa, uchwyt etykiet) na szynie listwy obok zacisku, z którym się przesuwa; zajmuje miejsce automatycznego o tym samym artykule obok niego i jest w zestawieniu materiałów, na schemacie zacisków i w długości listwy
 Escape route: its id as calculate_emergency_lighting shows it	Droga ewakuacyjna: jej id tak, jak pokazuje je calculate_emergency_lighting
 Every macro box of the project	Wszystkie ramki makr projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Zamienia źródło i cel połączenia w jednym kroku; zakończenia i inne dane każdego końca pozostają przy jego punkcie przyłączenia
@@ -924,6 +927,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Przesuwa symbol biblioteki projektu przed inny symbol jego biblioteki w centrum wstawiania; zmieniają się tylko klucze sortowania
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Przenosi zacisk przed inny zacisk tej samej listwy; na listwie z piętrami na symbolach przenoszony jest cały blok; nic nie jest przenumerowywane
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Przesuwa tekst symbolu, przewodu lub linii definicji kabla o przesunięcie w mm, jak przeciąganie w trybie tekstu
+Moves an accessory entered on a strip beside another terminal	Przenosi akcesorium wprowadzone na listwie obok innego zacisku
 Moves an air-termination rod, changes its height, renames or removes it	Przesuwa iglicę odgromową, zmienia jej wysokość, nazwę lub ją usuwa
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Przenosi obudowę lub pomieszczenie w kolejności drzewa obudów i pomieszczeń: przed inne lub za nie (obudowę w szeregu w obrębie szeregu, szeregując ją na nowo, albo razem z szeregiem; pomieszczenie między pomieszczeniami, na kondygnację tego drugiego)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Przesuwa jeden koniec przewodu: odłącza się od tego, do czego był podłączony, i łączy z tym, co napotka; przewód pozostaje prostokątny
@@ -1087,6 +1091,7 @@ Number of pieces (default: until all connection points of the part are drawn)	Li
 Number of rows	Liczba wierszy
 Number of the control point along the route, from 1	Numer punktu pośredniego wzdłuż trasy, od 1
 Number of the control point along the route, from 1 (all if missing)	Numer punktu pośredniego wzdłuż trasy, od 1 (wszystkie, jeśli brak)
+Number of the entered accessory, as get_strip lists it	Numer wprowadzonego akcesorium, jaki podaje get_strip
 Number of the point after which a new point at x, z is added	Numer punktu, po którym dodawany jest nowy punkt w x, z
 Number of the point that goes to x, z (1: the start)	Numer punktu, który przechodzi do x, z (1: początek)
 Number of the point that is taken out	Numer punktu, który jest usuwany
@@ -1207,6 +1212,7 @@ Parameters of the prompt	Parametry promptu
 Part lifecycle	Cykl życia artykułu
 Part number of a luminaire for the ceiling	Numer artykułu oprawy sufitowej
 Part number of a terminal part; empty: the area has the parts of the strip	Numer artykułu dla artykułu zacisku; puste: obszar ma artykuły listwy
+Part number of the accessory, a part of the project or the built-in catalog	Numer artykułu akcesorium, artykuł projektu lub wbudowanego katalogu
 Part number of the base	Numer artykułu płyty bazowej
 Part number of the cable	Numer artykułu kabla
 Part number of the carrier (per metre)	Numer artykułu nośnika kabli (na metr)
@@ -1649,6 +1655,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Usuwa mebel z jego pomieszczenia
 Takes a task area out of its room	Usuwa obszar zadania wzrokowego z jego pomieszczenia
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Przywraca tekst symbolu, przewodu lub linii definicji kabla do automatycznego miejsca i ustawień; bez pola tylko miejsca oznaczenia, opisu lub nazwy, odsyłacza i tekstów grafiki symbolu
+Takes an accessory entered on a strip off it	Zdejmuje z listwy wprowadzone na niej akcesorium
 Takes an escape route off its level	Usuwa drogę ewakuacyjną z jej poziomu
 Takes an observer out of its room	Usuwa obserwatora z jego pomieszczenia
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Włącza elementy strony do ramki makra, wyjmując je z innej, w której są, chyba że otacza ona tę ramkę, albo zwalnia je z niej; na stronie nic się nie przesuwa. Aktualizacja ramki zastępuje elementy, które wtedy ma

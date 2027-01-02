@@ -113,6 +113,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Henüz sayfası olmayan her kat için bir sayfa
 A page without rows while no group has any	Hiçbir grupta satır yokken satırsız bir sayfa
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Geçmişin bir bölümü hasarlı veya okunamıyor, bu nedenle bir nesneyi kimin sildiği kesin değil
+A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Ray üzerinde bir klemensin yanındaki parça, örneğin bir ayırma plakası veya uç kapağı: projenin ya da yerleşik kataloğun Klemensler grubundan bir parça
 A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü, ör. şirket logosu
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil, nötr alanları belirli bir sistemin sütun adlarıyla eşler (ör. SAP'de ERP numarası için MATNR). Eşleme yoksa İngilizce ve Almanca yaygın adlar tanınır.
 A profile needs a name that no other profile has	Bir profilin, başka hiçbir profilde olmayan bir adı olmalıdır
@@ -164,6 +165,7 @@ Add a protection	Koruma ekle
 Add a spare terminal	Yedek klemens ekle
 Add a standard	Standart ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
+Add accessory…	Aksesuar ekle…
 Add an AI service	Yapay zeka hizmeti ekle
 Add as a new machine	Yeni makine olarak ekle
 Add control point	Ara nokta ekle
@@ -397,6 +399,7 @@ Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
 Bayed to the right of	Şunun sağına yan yana bağlı
 Becomes section {}	{} bölümü olur
+Before the terminal	Klemensten önce
 Begin again	Yeniden başla
 Below the ceiling	Tavanın altında
 Below the symbol	Sembolün altında
@@ -2846,6 +2849,7 @@ Remove property	Özelliği kaldır
 Remove scheme	Şemayı kaldır
 Remove segment	Segmenti kaldır
 Remove station	İstasyonu kaldır
+Remove the accessory	Aksesuarı kaldır
 Remove the definition (pages and devices keep the identifier)	Tanımı kaldır (sayfalar ve cihazlar tanımlayıcıyı korur)
 Remove the exception	İstisnayı kaldır
 Remove the folder from the database	Klasörü veritabanından kaldır

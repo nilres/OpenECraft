@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Sínvastagság, mm (alapértelmezés: 5)
 Bar width, mm (default 20)	Sínszélesség, mm (alapértelmezés: 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Egy szekrényt egy másik oldalfalában lévő összekötő kerethez sorol (pl. a Striebel & John CZ3): jobb oldali falban lévő keretnél jobbra, bal oldali falban lévőnél balra
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Egy szekrényt egy másik jobb oldalához sorol (szekrénysor); right_of nélkül a szekrény kilép a szekrénysorból
+Before the terminal instead of after it; without a terminal at the start of the strip	A sorkapocs előtt, nem utána; sorkapocs nélkül a léc elején
 Bend radius in drag chains as a multiple of the cable diameter	Hajlítási sugár energialáncokban a kábelátmérő többszöröseként
 Bend radius of a drag chain in mm	Az energialánc hajlítási sugara mm-ben
 Bend radius of cables as a multiple of the diameter	A kábelek hajlítási sugara az átmérő többszöröseként
@@ -332,6 +333,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Mélység mm-ben
 Description of each device	Az egyes készülékek leírása
 Description of the macro	A makró leírása
+Designation or key of the terminal it stands beside; without it at the end of the strip	Annak a sorkapocsnak a megnevezése vagy kulcsa, amely mellett áll; nélküle a léc végén
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betűs megnevezések: skip (megmaradnak; alapértelmezett), keep (csak az első számuk cserélődik; az egymás után azonos számúak közös számot tartanak meg) vagy replace (a szám lép a helyükre)
 Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)
@@ -436,6 +438,7 @@ Enclosures, panel items, accessories and panel macros	Szekrények, elrendezési 
 End brackets and end plates from the tech data of the terminal parts	Végbakok és zárólapok a sorkapocs-alkatrészek műszaki adataiból
 End holes from the bar end as a multiple of the width	Végfuratok a sín végétől a szélesség többszöröseként
 End: device tag and connection point, e.g. -S1:14	Vég: készülékazonosító és csatlakozási pont, pl. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Tartozék alkatrészt (elválasztólap, zárófedél, címketartó) visz be a léc sínjére egy sorkapocs mellé, amellyel együtt mozog; a mellette lévő, azonos alkatrészű automatikus tartozék helyére lép, és szerepel az anyagjegyzékben, a sorkapocstervben és a léc hosszában
 Escape route: its id as calculate_emergency_lighting shows it	Menekülési útvonal: azonosítója, ahogy a calculate_emergency_lighting mutatja
 Every macro box of the project	A projekt összes makródoboza
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Egy lépésben felcseréli egy kapcsolat forrását és célját; az egyes végek végződései és egyéb adatai a csatlakozási pontjuknál maradnak
@@ -922,6 +925,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	A projektkönyvtár egy szimbólumát a könyvtára egy másik szimbóluma elé helyezi a beszúrási központban; csak a rendezési kulcsok változnak
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Egy szimbólum, vezeték vagy kábeldefiníciós vonal szövegét mm-ben megadott eltolással mozgatja, mint a húzás szöveg módban
+Moves an accessory entered on a strip beside another terminal	A lécre bevitt tartozékot egy másik sorkapocs mellé helyezi
 Moves an air-termination rod, changes its height, renames or removes it	Áthelyez egy felfogórudat, módosítja a magasságát, átnevezi vagy eltávolítja
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Áthelyez egy szekrényt vagy helyiséget a szekrények és helyiségek fájának sorrendjében: egy másik elé vagy mögé (a sorolt szekrényt a szekrénysorán belül, újra sorolva, vagy a szekrénysorral együtt; a helyiséget a helyiségek között, a másik szintjére)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Egy vezeték egyik végét mozgatja: leválik arról, amihez csatlakozik, és csatlakozik ahhoz, amibe ütközik; a vezeték derékszögű marad
@@ -1085,6 +1089,7 @@ Number of pieces (default: until all connection points of the part are drawn)	A 
 Number of rows	Sorok száma
 Number of the control point along the route, from 1	A támpont sorszáma a nyomvonal mentén, 1-től
 Number of the control point along the route, from 1 (all if missing)	A támpont sorszáma a nyomvonal mentén, 1-től (az összes, ha hiányzik)
+Number of the entered accessory, as get_strip lists it	A bevitt tartozék száma, ahogyan a get_strip felsorolja
 Number of the point after which a new point at x, z is added	Annak a pontnak a száma, amely után új pont adódik hozzá az x, z helyen
 Number of the point that goes to x, z (1: the start)	Annak a pontnak a száma, amely az x, z helyre kerül (1: a kezdet)
 Number of the point that is taken out	Az eltávolítandó pont száma
@@ -1205,6 +1210,7 @@ Parameters of the prompt	A prompt paraméterei
 Part lifecycle	Alkatrész életciklusa
 Part number of a luminaire for the ceiling	Mennyezeti lámpatest cikkszáma
 Part number of a terminal part; empty: the area has the parts of the strip	Egy sorkapocs-alkatrész cikkszáma; üres: a tartomány a léc alkatrészeit kapja
+Part number of the accessory, a part of the project or the built-in catalog	A tartozék cikkszáma, a projekt vagy a beépített katalógus alkatrésze
 Part number of the base	Az alaplap cikkszáma
 Part number of the cable	A kábel cikkszáma
 Part number of the carrier (per metre)	A kábeltartó cikkszáma (méterenként)
@@ -1647,6 +1653,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Kiveszi a bútort a helyiségéből
 Takes a task area out of its room	Kiveszi a látási feladat területét a helyiségéből
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Egy szimbólum, vezeték vagy kábeldefiníciós vonal szövegét visszaállítja automatikus helyére és beállításaira; mező nélkül csak egy szimbólum jelének, nevének, kereszthivatkozásának és grafikus szövegeinek helyét
+Takes an accessory entered on a strip off it	Leveszi a lécről a rajta bevitt tartozékot
 Takes an escape route off its level	Eltávolít egy menekülési útvonalat a szintjéről
 Takes an observer out of its room	Kiveszi a megfigyelőt a helyiségéből
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Az oldal elemeit egy makródobozba veszi fel, kivéve őket egy másikból, amelyben vannak, hacsak az nem öleli körül a dobozt, vagy elengedi őket belőle; az oldalon semmi sem mozdul el. A doboz frissítése lecseréli az akkor benne lévő elemeket

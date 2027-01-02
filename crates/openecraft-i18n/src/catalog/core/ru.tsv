@@ -2310,6 +2310,7 @@ Strip element {}	Элемент клеммной колодки {}
 Strip elements	Элементы клеммной колодки
 Strip {} already has {} spare terminals	У клеммной колодки {} уже {} резервных клемм
 Strip {} does not use main terminals: its parts are those of the whole strip	Колодка {} не использует главные клеммы: её изделия — это изделия всей колодки
+Strip {} has no entered accessory {}	На колодке {} нет введённой принадлежности {}
 Stripping from (mm)	Зачистка, начало (мм)
 Stripping to (mm)	Зачистка, конец (мм)
 Stroke	Ход
@@ -2984,6 +2985,7 @@ auto: {} (potential {})	авто: {} (потенциал {})
 auto: {} (project default)	авто: {} (по умолчанию для проекта)
 back-up {}	резервная защита {}
 bayed (open)	в ряду (открыто)
+before terminal {}	перед клеммой {}
 below	снизу
 black	чёрный
 blue	синий
@@ -3035,6 +3037,7 @@ is none of	ни одно из
 is not	не равно
 is not empty	не пусто
 is one of	одно из
+its terminal is gone: at the end of the strip	её клеммы больше нет: в конце колодки
 leakage	утечка
 low	низкий
 measuring	измерение
@@ -3170,6 +3173,7 @@ yellow	жёлтый
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
 {} is a setting of the user: only the settings file of the user holds it	{} — настройка пользователя: её содержит только файл настроек пользователя
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} является настройкой этого компьютера: задайте её в окне настроек или командой set_setting_level
+{} is a terminal, not an accessory	{} — клемма, а не принадлежность
 {} is above the last step	{} выше последней ступени
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку
 {} is damaged: {}	{} повреждён: {}
@@ -3345,6 +3349,7 @@ yellow	жёлтый
 {}: jumper {} connects terminals of different parts	{}: перемычка {} соединяет клеммы разных изделий
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: перемычка {} соединяет клеммы на разных ярусах; используйте проволочную перемычку
 {}: jumper {} crosses an end plate or end bracket	{}: перемычка {} пересекает концевую крышку или концевой держатель
+{}: jumper {} crosses the accessory {}	{}: перемычка {} пересекает принадлежность {}
 {}: jumper {} includes a PE terminal	{}: перемычка {} включает клемму PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: перемычке {} нужно полюсов: {}, у самого длинного изделия перемычки: {}
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: пропускает {} A²s, кабель {} выдерживает {} A²s

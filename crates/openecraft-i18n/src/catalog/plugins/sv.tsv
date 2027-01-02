@@ -120,6 +120,7 @@ Bar thickness, mm (default 5)	Skentjocklek, mm (standard 5)
 Bar width, mm (default 20)	Skenbredd, mm (standard 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Bygger ihop en kapsling vid förbindelseramen i en sidovägg på en annan (t.ex. CZ3 från Striebel & John): till höger om den för en ram i högra väggen, till vänster för en i vänstra väggen
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Bygger samman en kapsling sida vid sida till höger om en annan (skåprad); utan right_of lämnar den sin skåprad
+Before the terminal instead of after it; without a terminal at the start of the strip	Före plinten i stället för efter den; utan plint i början av plintraden
 Bend radius in drag chains as a multiple of the cable diameter	Böjradie i släpkedjor som en multipel av kabeldiametern
 Bend radius of a drag chain in mm	Böjradie för en släpkedja i mm
 Bend radius of cables as a multiple of the diameter	Böjradie för kablar som en multipel av diametern
@@ -333,6 +334,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	Djup i mm
 Description of each device	Beskrivning av varje apparat
 Description of the macro	Makrots beskrivning
+Designation or key of the terminal it stands beside; without it at the end of the strip	Beteckning eller nyckel för plinten det står bredvid; utan den i slutet av plintraden
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Beteckningar med bokstäver: skip (de behålls; standard), keep (bara deras första nummer ersätts; de som följer på varandra med samma nummer får ett gemensamt) eller replace (numret tar deras plats)
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
@@ -437,6 +439,7 @@ Enclosures, panel items, accessories and panel macros	Kapslingar, layoutobjekt, 
 End brackets and end plates from the tech data of the terminal parts	Ändstöd och ändplattor från plintartiklarnas tekniska data
 End holes from the bar end as a multiple of the width	Ändhål från skenänden som en multipel av bredden
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	För in en tillbehörsartikel (skiljevägg, gavelplatta, märkhållare) på plintradens skena bredvid en plint som den följer med; den tar platsen för ett automatiskt tillbehör med samma artikel intill och finns i stycklistan, plintschemat och plintradens längd
 Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: dess id som calculate_emergency_lighting visar det
 Every macro box of the project	Alla makrorutor i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
@@ -923,6 +926,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flyttar en symbol i projektbiblioteket före en annan symbol i dess bibliotek i infogningscentret; bara sorteringsnycklar ändras
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flyttar en plint före en annan plint på dess plintrad; på en plintrad med våningar på symbolerna flyttas hela blocket; inget numreras om
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Flyttar en text för en symbol, ledning eller kabeldefinitionslinje med en förskjutning i mm, som när den dras i textläget
+Moves an accessory entered on a strip beside another terminal	Flyttar ett tillbehör som förts in på en plintrad till en annan plint
 Moves an air-termination rod, changes its height, renames or removes it	Flyttar en spetsledare, ändrar dess höjd, byter namn på den eller tar bort den
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Flyttar en kapsling eller ett rum i ordningen i trädet av kapslingar och rum: före eller efter en annan (en sammanbyggd kapsling inom sin skåprad, sammanbyggd på nytt, eller med sin skåprad; ett rum bland rummen, till den andras våning)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flyttar en ände av en ledning: den lämnar det den är ansluten till och ansluts till det den möter; ledningen förblir vinkelrät
@@ -1086,6 +1090,7 @@ Number of pieces (default: until all connection points of the part are drawn)	An
 Number of rows	Antal rader
 Number of the control point along the route, from 1	Stödpunktens nummer längs dragningen, från 1
 Number of the control point along the route, from 1 (all if missing)	Stödpunktens nummer längs dragningen, från 1 (alla om det saknas)
+Number of the entered accessory, as get_strip lists it	Numret på det införda tillbehöret, så som get_strip anger det
 Number of the point after which a new point at x, z is added	Numret på punkten som en ny punkt vid x, z läggs till efter
 Number of the point that goes to x, z (1: the start)	Numret på punkten som flyttas till x, z (1: starten)
 Number of the point that is taken out	Numret på punkten som tas bort
@@ -1206,6 +1211,7 @@ Parameters of the prompt	Promptens parametrar
 Part lifecycle	Artikelns livscykel
 Part number of a luminaire for the ceiling	Artikelnummer för en takarmatur
 Part number of a terminal part; empty: the area has the parts of the strip	Artikelnummer för en plintartikel; tomt: området har plintradens artiklar
+Part number of the accessory, a part of the project or the built-in catalog	Tillbehörets artikelnummer, en artikel i projektet eller i den inbyggda katalogen
 Part number of the base	Bottenplattans artikelnummer
 Part number of the cable	Kabelns artikelnummer
 Part number of the carrier (per metre)	Kabelbärarens artikelnummer (per meter)
@@ -1648,6 +1654,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Tar bort en möbel från dess rum
 Takes a task area out of its room	Tar bort ett synuppgiftsområde från dess rum
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Återställer en text för en symbol, ledning eller kabeldefinitionslinje till dess automatiska plats och inställningar; utan fält endast platserna för beteckningen, namnet, korsreferensen och texterna i en symbols grafik
+Takes an accessory entered on a strip off it	Tar bort ett tillbehör som förts in på en plintrad
 Takes an escape route off its level	Tar bort en utrymningsväg från dess nivå
 Takes an observer out of its room	Tar bort en observatör från dess rum
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Tar in objekt från sidan i en makroruta, ut ur en annan som de ligger i om den inte omger rutan, eller släpper dem ur den; inget flyttas på sidan. En uppdatering av rutan ersätter de objekt den då har

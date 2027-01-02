@@ -127,6 +127,7 @@ Bar thickness, mm (default 5)	Bara kalınlığı, mm (varsayılan 5)
 Bar width, mm (default 20)	Bara genişliği, mm (varsayılan 20)
 Bays an enclosure at the joining frame in a side wall of another one (such as the CZ3 of Striebel & John): to its right for a frame in the right wall, to its left for one in the left wall	Bir panoyu başka bir panonun yan duvarındaki birleştirme çerçevesine ekler (Striebel & John CZ3 gibi): sağ duvardaki bir çerçevede sağına, sol duvardakinde soluna
 Bays an enclosure side by side to the right of another one (line-up); without right_of it leaves its line-up	Bir panoyu başka bir panonun sağına yan yana bağlar (yan yana dizilim); right_of verilmezse pano dizilimden çıkar
+Before the terminal instead of after it; without a terminal at the start of the strip	Klemensten sonra yerine önce; klemens verilmezse şeridin başında
 Bend radius in drag chains as a multiple of the cable diameter	Enerji zincirlerinde kablo çapının katı olarak bükülme yarıçapı
 Bend radius of a drag chain in mm	mm cinsinden enerji zinciri bükülme yarıçapı
 Bend radius of cables as a multiple of the diameter	Çapın katı olarak kabloların bükme yarıçapı
@@ -354,6 +355,7 @@ Depth in mm	mm cinsinden derinlik
 Description below the view, with the fields of the title	Görünümün altındaki açıklama, başlığın alanlarıyla
 Description of each device	Her cihazın açıklaması
 Description of the macro	Makronun açıklaması
+Designation or key of the terminal it stands beside; without it at the end of the strip	Yanında durduğu klemensin tanımı veya anahtarı; verilmezse şeridin sonunda
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Harfli tanımlar: skip (kalırlar; varsayılan), keep (yalnızca ilk numaraları değiştirilir; art arda gelen aynı numaralılar tek bir numarayı korur) veya replace (numara onların yerini alır)
 Device boxes	Cihaz kutuları
 Device description id (empty: from the parts)	Cihaz tanımı kimliği (boş: parçalardan)
@@ -460,6 +462,7 @@ Enclosures, panel items, accessories and panel macros	Panolar, pano öğeleri, a
 End brackets and end plates from the tech data of the terminal parts	Klemens parçalarının teknik verilerinden uç tutucular ve kapak plakaları
 End holes from the bar end as a multiple of the width	Genişliğin katı olarak bara ucundan uç delikleri
 End: device tag and connection point, e.g. -S1:14	Bitiş: cihaz etiketi ve bağlantı noktası, ör. -S1:14
+Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	Bir şeridin rayına, bir klemensin yanına aksesuar parçası (ayırma plakası, uç kapağı, etiket tutucu) girer; aksesuar klemensle birlikte taşınır, yanındaki aynı parçalı otomatik aksesuarın yerini alır ve malzeme listesinde, klemens şemasında ve şeridin uzunluğunda yer alır
 Escape route: its id as calculate_emergency_lighting shows it	Kaçış yolu: calculate_emergency_lighting'in gösterdiği şekliyle kimliği
 Every macro box of the project	Projenin tüm makro kutuları
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bir bağlantının kaynağını ve hedefini tek adımda değiştirir; her ucun sonlandırmaları ve diğer verileri bağlantı noktasında kalır
@@ -958,6 +961,7 @@ Moves a symbol of a device, also to another page: it keeps its id, its tag and i
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Proje kütüphanesindeki bir sembolü, ekleme merkezinde kendi kütüphanesindeki başka bir sembolün önüne taşır; yalnızca sıralama anahtarları değişir
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Bir klemensi şeridindeki başka bir klemensin önüne taşır; sembollerinde katları olan bir şeritte bloğun tamamı taşınır; hiçbir şey yeniden numaralandırılmaz
 Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	Bir sembolün, telin veya kablo tanımı çizgisinin metnini mm cinsinden bir miktar kaydırır; metin kipinde sürüklemek gibi
+Moves an accessory entered on a strip beside another terminal	Şeride girilmiş bir aksesuarı başka bir klemensin yanına taşır
 Moves an air-termination rod, changes its height, renames or removes it	Bir paratoner çubuğunu taşır, yüksekliğini değiştirir, yeniden adlandırır veya kaldırır
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Bir panoyu veya odayı pano ve oda ağacının sırasında başka birinin önüne veya arkasına taşır (yan yana dizilmiş bir panoyu dizilimi içinde yeniden dizerek ya da dizilimiyle birlikte; bir odayı odalar arasında, diğerinin katına)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Bir telin bir ucunu taşır: bağlı olduğu yerden ayrılır ve karşılaştığı şeye bağlanır; tel dik açılı kalır
@@ -1137,6 +1141,7 @@ Number of rows	Satır sayısı
 Number of the control point along the route, from 1	Güzergâh boyunca ara noktanın numarası, 1'den başlar
 Number of the control point along the route, from 1 (all if missing)	Güzergâh boyunca ara noktanın numarası, 1'den başlar (yoksa tümü)
 Number of the dimension of the view (1 is the first one), or width or height: the overall one	Görünümün ölçüsünün numarası (1 birincisidir) ya da width veya height: genel ölçü
+Number of the entered accessory, as get_strip lists it	Girilmiş aksesuarın get_strip listesindeki numarası
 Number of the point after which a new point at x, z is added	Ardından x, z konumunda yeni bir noktanın ekleneceği noktanın numarası
 Number of the point that goes to x, z (1: the start)	x, z konumuna giden noktanın numarası (1: başlangıç)
 Number of the point that is taken out	Çıkarılan noktanın numarası
@@ -1264,6 +1269,7 @@ Part lifecycle	Parça yaşam döngüsü
 Part number of a luminaire for the ceiling	Bir tavan armatürünün parça numarası
 Part number of a mounting rail, cable duct or busbar system, e.g. GEN.RAIL-TS35-1M	Montaj rayı, kablo kanalı veya bara sistemi parça numarası, örn. GEN.RAIL-TS35-1M
 Part number of a terminal part; empty: the area has the parts of the strip	Bir klemens parçasının parça numarası; boş: alan şeridin parçalarına sahiptir
+Part number of the accessory, a part of the project or the built-in catalog	Aksesuarın parça numarası, projenin veya yerleşik kataloğun bir parçası
 Part number of the base	Taban plakasının parça numarası
 Part number of the cable	Kablonun parça numarası
 Part number of the carrier (per metre)	Taşıyıcının parça numarası (metre başına)
@@ -1718,6 +1724,7 @@ Takes a machine with its tools, exceptions and program format from the file of t
 Takes a piece of furniture out of its room	Bir mobilya parçasını odasından çıkarır
 Takes a task area out of its room	Bir görev alanını odasından çıkarır
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Bir sembolün, telin veya kablo tanımı çizgisinin metnini otomatik yerine ve ayarlarına döndürür; alan verilmezse yalnızca bir sembolün etiketinin, adının, çapraz referansının ve grafik metinlerinin yerlerini
+Takes an accessory entered on a strip off it	Şeride girilmiş bir aksesuarı şeritten kaldırır
 Takes an escape route off its level	Bir kaçış yolunu seviyesinden çıkarır
 Takes an observer out of its room	Bir gözlemciyi odasından çıkarır
 Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Sayfanın öğelerini bir makro kutusuna alır, bulundukları başka bir kutudan, o kutu bunu çevrelemiyorsa, çıkarır ya da bu kutudan çıkarır; sayfada hiçbir şey yer değiştirmez. Kutunun güncellenmesi, o anda içindeki öğeleri değiştirir
