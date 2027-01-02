@@ -594,12 +594,14 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "cable_cores" => check_cable_cores(prj, &an.open, &an.connections),
         "core_count_mismatch" => check_core_count(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
+        "wiring_order" => [openecraft_core::panel::shorten::unordered(prj, &an.open, &an.connections), openecraft_core::conndef::changed_released(prj, &an.open)].concat(),
         "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open, &an.routing),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
             v
         }
+        "tag_adoption" => openecraft_core::adoption::problems(prj),
         "wires" => check_wires(prj, &an.netlist, &an.open, &an.connections),
         "terminal_strips_and_plc" => check_strips_and_plc(prj, &an.netlist),
         "letter_codes" => openecraft_core::letter_codes::problems(prj),
@@ -641,7 +643,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 /// terminal that is not placed, a device of a letter-code class that does not exist and a PLC station on a bus system
 /// that does not exist (so the PLC cards on the pages are not assigned to a station), a page with the name of
 /// another and interruption points running from page to page, the first of them set to incoming, a routing rule
-/// for a wire that does not exist and a crossing of a door leaf that does not exist.
+/// for a wire that does not exist, a crossing of a door leaf that does not exist and a net of three coils without the
+/// device the wiring rule puts first.
 fn odd_demo() -> Project {
     let mut odd = demo_project();
     odd.parts.push(openecraft_core::model::Part { number: "ODD.1".into(), width: -1.0, weight: f32::INFINITY, ..Default::default() });
@@ -652,6 +655,8 @@ fn odd_demo() -> Project {
     odd.bill_numbers.numbers.insert(odd.parts[0].number.clone(), 1);
     // A part the project does not use.
     odd.monitored_parts.push(openecraft_core::model::monitored::MonitoredPart { part: "NOT.USED".into(), allowed: 1, ..Default::default() });
+
+    odd.wire_settings.wiring_rules.0.push(openecraft_core::model::wiring_rules::WiringRule { first: "-ZZ*".into(), ..Default::default() });
     let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
     odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
     // Screwed onto the plate, without a part that says where.
@@ -686,6 +691,15 @@ fn odd_demo() -> Project {
     (frame.name, frame.columns) = ("Odd".into(), 4);
     openecraft_core::frame::set(&mut odd, frame).expect("the frame of the project");
     odd.pages[page].frame = "Odd".into();
+    // Three coils on one net, on a page of their own.
+    let mut coils = openecraft_core::testkit::Kit::new();
+    coils.prj.next_id = 999_100;
+    let ids = [60.0, 80.0, 100.0].map(|x| coils.sym("coil", x, 80.0, &format!("-K9{x}"), ""));
+    coils.wire_at((ids[0], 0), (ids[1], 0));
+    coils.wire_at((ids[1], 0), (ids[2], 0));
+    let mut own = coils.prj.pages[0].clone();
+    (own.id, own.name) = (odd.new_id(), "Coils".into());
+    odd.pages.push(own);
     let twice = odd.cables[0].clone();
     odd.cables.push(twice);
     // A cable with a core more than its part names.
@@ -708,6 +722,10 @@ fn odd_demo() -> Project {
         let id = odd.new_id();
         odd.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: "Overlapping note".into(), ..Default::default() });
     }
+    // A terminal that adopts its tag, with nothing in the search direction.
+    openecraft_core::settings::set(&mut odd, openecraft_core::settings::SEARCH_DIRECTION, "Left").expect("a setting");
+    let id = odd.new_id();
+    odd.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "term".into(), tag: "-X98".into(), label: "1".into(), adopted: true, pos: openecraft_core::geom::P { x: 4.0, y: 4.0 }, ..Default::default() });
     // A placed symbol without the value one of its inputs needs.
     let input = openecraft_core::symlib::SymbolInput { name: "usb".into(), ..Default::default() };
     odd.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:odd".into(), name: "Odd".into(), inputs: vec![input], ..Default::default() });

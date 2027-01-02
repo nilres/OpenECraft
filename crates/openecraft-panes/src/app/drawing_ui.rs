@@ -4,7 +4,7 @@
 
 use super::plugins_ui::{move_args, run_named};
 use super::properties_panel::PropertiesState;
-use super::Message;
+use super::{edit_step, Message};
 use crate::editor::Editor;
 use crate::session::Session;
 use crate::style::Level;
@@ -17,6 +17,8 @@ use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
+use openecraft_core::parts::PartsDb;
+use openecraft_core::unplaced::{self, NewDevices};
 use openecraft_core::{conndef, forms, potentials, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
@@ -622,29 +624,142 @@ pub enum DeviceAction {
     Place,
     StopPlacing,
     Rename,
+    SelectPart,
+    /// Of a device without a symbol: the device goes with its data.
+    Delete,
 }
 
-/// Context menu of a device in the device navigator. `placed` and `named`: why none of its functions may be placed and
-/// why it may not be renamed.
-pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: Option<&str>, named: Option<&str>) -> Option<DeviceAction> {
+/// Why working sections keep a device as it is: what none of its functions may be placed for, its name and its data.
+#[derive(Default)]
+pub struct MenuKeeps<'a> {
+    pub place: Option<&'a str>,
+    pub name: Option<&'a str>,
+    pub data: Option<&'a str>,
+}
+
+/// Context menu of a device in the device navigator; `placed`: a symbol of it is on a page.
+pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: bool, keeps: &MenuKeeps<'_>) -> Option<DeviceAction> {
+    let item = |ui: &mut egui::Ui, text: &str, why: Option<&str>| ui.add_enabled(why.is_none(), egui::Button::new(text)).on_disabled_hover_text(why.unwrap_or_default());
     let mut a = None;
-    if ui.button(tr("Select on this page")).clicked() {
+    if placed && ui.button(tr("Select on this page")).clicked() {
         a = Some(DeviceAction::Select);
     }
-    let place = ui.add_enabled(placed.is_none(), egui::Button::new(tr("Place functions of this device"))).on_disabled_hover_text(placed.unwrap_or_default());
-    if place.on_hover_text(tr("Symbols placed next get this device tag (contacts are numbered on)")).clicked() {
+    let (place, hint) = if placed {
+        (tr("Place functions of this device"), tr("Symbols placed next get this device tag (contacts are numbered on)"))
+    } else {
+        (tr("Place this device"), tr("Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag"))
+    };
+    if item(ui, place, keeps.place).on_hover_text(hint).clicked() {
         a = Some(DeviceAction::Place);
     }
     if placing && ui.button(tr("Stop placing for this device")).clicked() {
         a = Some(DeviceAction::StopPlacing);
     }
-    if ui.add_enabled(named.is_none(), egui::Button::new(tr("Rename…"))).on_disabled_hover_text(named.unwrap_or_default()).clicked() {
+    if item(ui, tr("Rename…"), keeps.name).clicked() {
         a = Some(DeviceAction::Rename);
+    }
+    if item(ui, tr("Select part…"), keeps.data).clicked() {
+        a = Some(DeviceAction::SelectPart);
+    }
+    if !placed && item(ui, tr("Delete device"), keeps.data).on_hover_text(tr("Removes the device with its data, its parts and its place in the panel layout")).clicked() {
+        a = Some(DeviceAction::Delete);
     }
     if a.is_some() {
         ui.close();
     }
     a
+}
+
+/// The dialog for new devices without a symbol.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NewDevice {
+    pub spec: NewDevices,
+    /// The structure of a tag offered.
+    structure: String,
+    /// The tag last offered: one typed is kept when a part is chosen.
+    offered: String,
+    /// The part selection is open for this dialog.
+    pub picking: bool,
+}
+
+/// What the dialog asks the window to do.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum NewDeviceAsk {
+    Nothing,
+    SelectPart,
+    Create,
+    Cancel,
+}
+
+impl NewDevice {
+    pub fn new(prj: &Project, db: &PartsDb, structure: String) -> Self {
+        let offered = unplaced::next_tag(prj, Some(db), &structure, "");
+        NewDevice { spec: NewDevices { first: offered.clone(), count: 1, ..Default::default() }, structure, offered, picking: false }
+    }
+
+    /// The part `number` was chosen: a tag not typed takes the letters of the part.
+    pub fn take_part(&mut self, prj: &Project, db: &PartsDb, number: &str) {
+        self.picking = false;
+        self.spec.part = number.to_string();
+        if self.spec.first == self.offered {
+            self.offered = unplaced::next_tag(prj, Some(db), &self.structure, number);
+            self.spec.first.clone_from(&self.offered);
+        }
+    }
+
+    pub fn ui(&mut self, ui: &mut egui::Ui, prj: &Project) -> NewDeviceAsk {
+        let mut ask = NewDeviceAsk::Nothing;
+        let mut enter = false;
+        egui::Grid::new("new_device").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Device tag"));
+            let tag = ui.text_edit_singleline(&mut self.spec.first);
+            enter |= tag.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.end_row();
+            ui.label(tr("Number of devices"));
+            ui.add(egui::DragValue::new(&mut self.spec.count).range(1..=unplaced::MAX_NEW).clamp_existing_to_range(false)).on_hover_text(tr("The number at the end of the tag is counted on"));
+            ui.end_row();
+            ui.label(tr("Part"));
+            ui.horizontal(|ui| {
+                if !self.spec.part.is_empty() {
+                    ui.monospace(&self.spec.part);
+                    if icons::button(ui, Icon::Close, tr("Without a part")).clicked() {
+                        self.spec.part.clear();
+                    }
+                }
+                if ui.add_enabled(!self.picking, egui::Button::new(tr("Select part…"))).clicked() {
+                    ask = NewDeviceAsk::SelectPart;
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Description"));
+            ui.text_edit_singleline(&mut self.spec.description);
+            ui.end_row();
+        });
+        let tags = unplaced::new_tags(prj, &self.spec.first, self.spec.count);
+        match &tags {
+            Ok(t) if t.len() > 1 => _ = ui.weak(format!("{} … {}", t[0], t[t.len() - 1])),
+            Ok(_) => {}
+            Err(e) => _ = ui.colored_label(crate::style::error(), e),
+        }
+        ui.horizontal(|ui| {
+            if ui.add_enabled(tags.is_ok(), egui::Button::new(tr("Create"))).clicked() || (enter && tags.is_ok()) {
+                ask = NewDeviceAsk::Create;
+            }
+            if ui.button(tr("Cancel")).clicked() {
+                ask = NewDeviceAsk::Cancel;
+            }
+        });
+        ask
+    }
+}
+
+/// Creates the devices of the dialog as the step `create_devices` of the command line, with the
+/// parts of the editor's database. Gives their tags.
+pub fn create_devices(session: &mut Session, db: &PartsDb, new: &NewDevices) -> Result<Vec<String>, String> {
+    edit_step(session, "create_devices", |prj| {
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        unplaced::create_devices(prj, db, new, required)
+    })
 }
 
 pub fn shape_title(s: &Shape) -> &'static str {
@@ -1199,6 +1314,99 @@ fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireDat
     found
 }
 
+/// Whether the connection of the wire `wire` has definition points to merge ([`conndef::merged`]), looked for once per analysis.
+fn points_to_merge(ui: &egui::Ui, session: &Session, wire: u64) -> bool {
+    let (id, now) = (egui::Id::unique("points_to_merge"), (session.analysis.id, wire));
+    if let Some((_, known)) = ui.data(|d| d.get_temp::<((u64, u64), bool)>(id)).filter(|k| k.0 == now) {
+        return known;
+    }
+    let found = !conndef::merged(&session.prj, &session.analysis.open, Some(&[wire])).is_empty();
+    ui.data_mut(|d| d.insert_temp(id, (now, found)));
+    found
+}
+
+/// How the net of the wire `wire` is wired, for a net of three or more connection points: their order to change, one after
+/// the other or all from the first. Gives the command that changes it, with its arguments.
+pub fn wiring_order(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<(&'static str, serde_json::Value)> {
+    use openecraft_core::netlist::order;
+    let (prj, an) = (&session.prj, &session.analysis);
+    let net = an.open.net_of_wire(wire)?;
+    // Long nets of potentials are not ordered by hand.
+    if net.fluid || !(3..=60).contains(&net.pins.len()) || order::joined(prj, net).len() < 3 {
+        return None;
+    }
+    const SET: &str = "set_wiring_order";
+    let mut out = None;
+    egui::CollapsingHeader::new(tr("Wiring order")).id_salt("wiring_order").show(ui, |ui| {
+        let index = openecraft_core::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+        let own = order::point_of(prj, &index, net).is_some();
+        if order::drawn(prj, &an.open, net) {
+            ui.weak(tr("The targets of the net are drawn: its connection symbols say how it is wired"));
+            if own && ui.button(tr("As drawn")).clicked() {
+                out = Some((SET, serde_json::json!({ "wire": wire })));
+            }
+            return;
+        }
+        let (mut points, star) = order::current(prj, &an.connections, net);
+        let mut now = star;
+        ui.horizontal(|ui| {
+            ui.selectable_value(&mut now, false, tr("One after the other"));
+            ui.selectable_value(&mut now, true, tr("All from the first"));
+        });
+        let mut moved = None;
+        for (i, p) in points.iter().enumerate() {
+            ui.horizontal(|ui| {
+                if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                    moved = Some((i, i - 1));
+                }
+                if ui.add_enabled_ui(i + 1 < points.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                    moved = Some((i, i + 1));
+                }
+                ui.label(RichText::new(pin_designation(prj, *p)).monospace());
+            });
+        }
+        let reset = own && ui.button(tr("As drawn")).on_hover_text(tr("The net is wired as the drawing and its connection symbols say again")).clicked();
+        let said = egui::Id::unique("shortest_wiring");
+        let button = if prj.wire_settings.wiring_rules.is_empty() {
+            ui.button(tr("Shortest in the panel layout")).on_hover_text(tr("One after the other, with the shortest wires between the devices as they are placed"))
+        } else {
+            ui.button(tr("By the rules")).on_hover_text(tr("As the first rule for this net in Connections › Wire crossings… says; without one the shortest wires between the devices as they are placed"))
+        };
+        if button.clicked() {
+            let found = openecraft_core::panel::shorten::shorter(prj, &an.open, &an.connections, Some(&[wire]));
+            let text = match (found.shorter.first(), found.left.first()) {
+                (Some(s), _) => {
+                    out = Some(("order_wiring", serde_json::json!({ "wires": [wire] })));
+                    match (s.lengths, s.rule) {
+                        (Some([before, after]), _) if after < before => tr_fmt!("{} mm less wire", (before - after).round()),
+                        (_, Some(rule)) => tr_fmt!("Ordered by rule {}", rule + 1),
+                        _ => String::new(),
+                    }
+                }
+                (None, Some((_, why))) => tr_fmt!("Not ordered: {}", tr(why)),
+                (None, None) => tr("There is no order with shorter wires").to_string(),
+            };
+            ui.data_mut(|d| d.insert_temp(said, (wire, text)));
+        }
+        if let Some((_, text)) = ui.data(|d| d.get_temp::<(u64, String)>(said)).filter(|t| t.0 == wire) {
+            ui.weak(text);
+        }
+        if !own {
+            ui.weak(tr("As drawn; a change is kept at a connection definition point on the net."));
+        }
+        if let Some((from, to)) = moved {
+            points.swap(from, to);
+        }
+        if reset {
+            out = Some((SET, serde_json::json!({ "wire": wire })));
+        } else if moved.is_some() || now != star {
+            let keys: Vec<String> = points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+            out = Some((SET, serde_json::json!({ "wire": wire, "points": keys, "star": now })));
+        }
+    });
+    out
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1483,6 +1691,10 @@ impl PropertiesState<'_> {
     pub fn junction_tool_properties(&mut self, ui: &mut egui::Ui) {
         let mut j = self.editor.symbol_proto.clone();
         ui.label(RichText::new(junctions::kind_name(j.kind)).strong());
+        if j.is_break() {
+            ui.weak(junctions::describe(&j));
+            return;
+        }
         let mut tool = Object::Junction(Box::new(j.clone()));
         let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[Attr::Dot(false)], None);
         attrs::visit(&mut tool, &attrs::On::default(), &mut super::attrs::take_from(&chosen));
@@ -1522,6 +1734,13 @@ impl PropertiesState<'_> {
         let Some(before) = pg.junctions.iter().find(|j| j.id == id).cloned() else { return };
         ui.label(RichText::new(junctions::kind_name(before.kind)).strong());
         let fits = junctions::fits(&self.session.prj, pg, &before);
+        if before.is_break() {
+            ui.weak(junctions::describe(&before));
+            if !fits {
+                ui.colored_label(crate::style::warning(), tr("It lies on a wire: the connection is not interrupted."));
+            }
+            return;
+        }
         self.object_cards(ui, pi, vec![Object::Junction(Box::new(before.clone()))], &[], None);
         if !fits {
             ui.colored_label(
@@ -1529,7 +1748,7 @@ impl PropertiesState<'_> {
                 match before.kind {
                     JunctionKind::Tee => tr("Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order."),
                     JunctionKind::Corner => tr("Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it."),
-                    JunctionKind::Crossing | JunctionKind::Bridge => tr("Wires must leave here in all four directions. Until then the connection is chained in schematic order."),
+                    JunctionKind::Crossing | JunctionKind::Bridge | JunctionKind::Break => tr("Wires must leave here in all four directions. Until then the connection is chained in schematic order."),
                 },
             );
         }
@@ -1572,6 +1791,19 @@ impl PropertiesState<'_> {
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
             });
             ui.end_row();
+            ui.label("");
+            let hint = tr("The point gives the wire number only: its other values are taken off it, the wires keep theirs");
+            if ui.checkbox(&mut cd.number_only, tr("Only the wire number")).on_hover_text(hint).changed() {
+                if cd.number_only {
+                    cd.keep_number_only();
+                } else {
+                    conndef::adopt_core(&self.session.prj, &self.session.analysis.open, pi, &mut cd);
+                }
+            }
+            ui.end_row();
+            if cd.number_only {
+                return;
+            }
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {
@@ -1608,11 +1840,16 @@ impl PropertiesState<'_> {
             ui.end_row();
         });
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
+        let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
+        let several = on_wire.filter(|w| points_to_merge(ui, self.session, *w));
+        let merge = several.filter(|_| ui.button(tr("Merge the points of the connection")).on_hover_text(tr("The point that counts first takes the values of the others, which are deleted; the connection keeps its values")).clicked());
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
+        steps.extend(order.map(|(name, args)| Step::Run(name, args)));
+        steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }

@@ -41,6 +41,7 @@ Approve	Goedkeuren
 Approvers	Goedkeurders
 Archive	Archief
 Area	Gebied
+As drawn	Zoals getekend
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -58,6 +59,7 @@ Bold	Vet
 Bottom	Bodem
 Bottom with removable gland plate	Bodem met afneembare wartelplaat
 Brake	Rem
+Break point	Breekpunt
 Breaking capacity	Uitschakelvermogen
 Breaking capacity of {} below the fault current at the origin	Uitschakelvermogen van {} lager dan de foutstroom bij de oorsprong
 Bridge	Brug
@@ -141,6 +143,7 @@ Connected to	Verbonden met
 Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
+Connection definition point	Verbindingsdefinitiepunt
 Connection point	Aansluitpunt
 Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
@@ -201,6 +204,7 @@ Depth	Diepte
 Descending	Aflopend
 Description	Beschrijving
 Description (for a whole page: default the page description)	Beschrijving (voor een hele pagina: standaard de paginabeschrijving)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Omschrijving van de gegenereerde pagina's; {report}, {group}, {from}, {to}, {page}, {pages} en kolomnamen tussen accolades worden vervangen; leeg: de titel van het rapport met de groep
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
@@ -295,6 +299,7 @@ Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Fluid power	Fluïdtechniek
 Format	Indeling
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formaat van het project dat zegt of het blok geldt, bijv. project.name = \"Line 1\"; een blok dat niet geldt heeft geen pagina's; leeg: het geldt
 Forms and frames	Formulieren en kaders
 Frame	Kader
 Frequency	Frequentie
@@ -353,6 +358,7 @@ Inch	Inch
 Incomplete	Onvolledig
 Info	Info
 Input	Ingang
+Input bytes	Ingangsbytes
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
 Inspection and test report	Inspectie- en testrapport
 Inspector	Inspecteur
@@ -492,6 +498,7 @@ Mounting layout	Montageplan
 Mounting layout {}	Montageplan {}
 Mounting plate	Montageplaat
 Mounting rail	Montagerail
+Multi-line	Meerpolig
 NC contact	Verbreekcontact
 NO contact	Maakcontact
 Name	Naam
@@ -588,6 +595,7 @@ Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
 Not applicable	Niet van toepassing
+Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
 Not passed	Afgekeurd
 Not placed	Niet geplaatst
@@ -599,9 +607,11 @@ Note	Opmerking
 Notes	Notities
 Number	Nummer
 Number of cables	Aantal kabels
+Number of devices	Aantal apparaten
 Number of down conductors (0: as many as the class needs for the walls)	Aantal afleidingen (0: zoveel als de klasse voor de muren nodig heeft)
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbering schemes of the revision index	Nummeringsschema's van de revisie-index
+Numbers the slots of the cards of a rack in the order of its table	Nummert de sleuven van de kaarten van een rack in de volgorde van zijn tabel
 OK	OK
 Object	Object
 Off	Uit
@@ -628,6 +638,7 @@ Other aspect	Ander aspect
 Outer diameter	Buitendiameter
 Outline	Contour
 Output	Uitgang
+Output bytes	Uitgangsbytes
 Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Output voltage (V)	Uitgangsspanning (V)
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
@@ -680,7 +691,7 @@ Part picture	Artikelafbeelding
 Part {}	Artikel {}
 Partition	Scheidingswand
 Parts	Artikelen
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
 Phase sequence	Fasevolgorde
@@ -901,12 +912,14 @@ Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Simulation	Simulatie
+Single-line	Eenlijnig
 Single-line / multi-line	Eenlijnig / meerlijnig
 Single-line diagram	Eenlijnschema
 Site	Terrein
 Site plan	Situatietekening
 Size	Grootte
 Slot	Sleuf
+Slot number	Slotnummer
 Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
@@ -974,15 +987,19 @@ The changes are listed as files only: {}	De wijzigingen worden alleen als bestan
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	De kopieën krijgen het volgende nummer na het hoogste van hun structuur of sectie
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
+The drawing has more than {} objects	De tekening heeft meer dan {} objecten
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
 The glare rating UGR {} is above its limit of {}	De verblindingswaarde UGR {} ligt boven zijn limiet van {}
 The identifier must not be empty	De aanduiding mag niet leeg zijn
+The line crosses no wire	De lijn kruist geen draad
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand
+The numbering scheme needs a name	Het nummeringsschema heeft een naam nodig
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
+The pages of a group take the function and location of its device tag instead of those of the block	De pagina's van een groep krijgen de functie en locatie van hun apparaatcodering in plaats van die van het blok
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
 The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
@@ -991,6 +1008,7 @@ The price refers to this many units	De prijs geldt voor dit aantal eenheden
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The project has no collected file {}	Het project heeft geen verzameld bestand {}
+The project has no numbering scheme {}	Het project heeft geen nummeringsschema {}
 The project is in no commit yet	Het project zit nog in geen enkele commit
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
 The project name is empty	De projectnaam is leeg
@@ -1010,6 +1028,7 @@ Thermal	Thermisch
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's
+Tightening torque	Aanhaalmoment
 Time	Tijd
 Time per drilling, punching or bending operation, s	Tijd per boor-, pons- of buigbewerking, s
 Time per tool change, s	Tijd per gereedschapswissel, s
@@ -1020,6 +1039,7 @@ To check	Te controleren
 Tools	Gereedschappen
 Top	Boven
 Total	Totaal
+Total quantity	Totaal aantal
 Total weight	Totaal gewicht
 Transformer	Transformator
 Tutorial	Tutorial
@@ -1076,6 +1096,8 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Value set	Waardenset
+Values	Waarden
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
