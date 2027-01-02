@@ -305,7 +305,7 @@ fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
     let made = placement_ops::distribute(&mut prj, x1, 0, None, row).unwrap();
     let pins: Vec<Vec<String>> = made.iter().map(|m| prj.pages[0].symbols.iter().find(|s| s.id == m.id).unwrap().pins.clone()).collect();
     assert_eq!(pins, [["c", "d"], ["e", "f"], ["g", ""]]);
-    assert!(strips::distributed::open_points(&prj, x1).is_empty() && strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(strips::distributed::open_points(&prj, x1).is_empty() && strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
     assert!(placement_ops::distribute(&mut prj, x1, 0, None, row).is_err(), "nothing is left");
     // A piece stands for its terminal; a number asks for more than the part names.
     assert_eq!(placement_ops::distribute(&mut prj, made[0].id, 0, Some(2), |i| Ok(p(20.0 + 20.0 * i as f32, 240.0))).unwrap().len(), 2);
