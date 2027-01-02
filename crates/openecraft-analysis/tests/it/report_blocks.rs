@@ -347,7 +347,7 @@ fn schemes_filter_and_sort_the_rows() {
     let an = openecraft_analysis::checked_analysis(&prj);
     let table = &an.report(&prj, ReportKind::ConnectionList).unwrap();
     let form = ReportForm {
-        filters: vec![RowFilter { column: "Cable".into(), op: FilterOp::Equals, value: "-w1".into() }],
+        filters: vec![RowFilter { column: "Cable".into(), op: FilterOp::Equals, value: "-w1".into(), ..Default::default() }],
         sort: vec![SortKey { column: "Core".into(), descending: true }],
         ..Default::default()
     };
@@ -355,8 +355,13 @@ fn schemes_filter_and_sort_the_rows() {
     let cores: Vec<&str> = t.rows.iter().map(|r| r[8].as_str()).collect();
     assert_eq!(cores, vec!["GY", "GNYE", "BN", "BK"]);
     assert_eq!(t.rows.len(), t.targets.len());
+    // Negated: all the others; switched off: all rows.
+    let shown = |f: RowFilter| scheme_table(table, Some(&ReportForm { filters: vec![f], ..Default::default() })).rows.len();
+    let negated = RowFilter { negated: true, ..form.filters[0].clone() };
+    assert_eq!(shown(negated.clone()), table.rows.len() - 4);
+    assert_eq!(shown(RowFilter { inactive: true, ..negated }), table.rows.len());
     // Unknown columns are ignored.
-    let form = ReportForm { filters: vec![RowFilter { column: "Nope".into(), op: FilterOp::Empty, value: String::new() }], ..Default::default() };
+    let form = ReportForm { filters: vec![RowFilter { column: "Nope".into(), op: FilterOp::Empty, ..Default::default() }], ..Default::default() };
     assert_eq!(scheme_table(table, Some(&form)).rows.len(), table.rows.len());
     assert!(RowFilter { op: FilterOp::NotEmpty, ..Default::default() }.passes("x"));
     assert!(RowFilter { op: FilterOp::StartsWith, value: "-K".into(), ..Default::default() }.passes("-k1:A1"));
