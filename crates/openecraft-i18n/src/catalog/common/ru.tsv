@@ -931,6 +931,7 @@ Subproject name	Имя подпроекта
 Subsystem	Подсистема
 Successor	Преемник
 Summary	Краткое описание
+Supplementary field	Дополнительное поле
 Supplier	Поставщик
 Supply	Снабжение
 Supply system	Питающая сеть
@@ -1038,6 +1039,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown handle: {}	Неизвестная точка захвата: {}
 Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}

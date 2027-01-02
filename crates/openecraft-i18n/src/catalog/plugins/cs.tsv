@@ -471,6 +471,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Základový zemnič: jeho největší oko, mm (výchozí 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Výchozí rámeček pro nový rámeček (výchozí: A3 landscape)
 Free space between two devices in mm (0 by default)	Volný prostor mezi dvěma přístroji v mm (výchozí 0)
+Free space between two of them in mm (0 by default)	Volný prostor mezi dvěma z nich v mm (výchozí 0)
 Free space in front of every device on the plate	Volný prostor před každým přístrojem na desce
 Freestanding PV arrays stand on posts (mounting ground)	Pozemní FV pole stojí na sloupcích (montáž ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Pozemní pole: výška spodní hrany modulů nad terénem v mm (výchozí 800)
@@ -573,6 +574,7 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko pod s
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
+How many are placed (1 by default); those that find no room are left out	Kolik se jich umístí (výchozí 1); ty, pro které není místo, se vynechají
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici
@@ -602,6 +604,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Osvětlenost pod otevřenou zataženou oblohou v lx, nad 0 (výchozí 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Osvětlenost pod otevřenou zataženou oblohou v lx; bez zadání: hodnota pozemku
 In front of the page name (default /)	Před názvem stránky (výchozí /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Uprostřed volného místa, mezi sousedy, jinak na své liště nebo ploše: podél lišty, řady nebo vlastní délky, jinak zleva doprava
 Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
@@ -874,6 +877,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Přesune symboly, vodiče a texty; připojené konce vodičů se posunou s nimi
 Moves the page before this page of its section (or of the section given)	Přesune stránku před tuto stránku jejího oddílu (nebo zadaného oddílu)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); oddíl si ponechá své číslo, pokud tam není obsazené (přečíslování pomocí renumber_pages sections)
+Moves what is placed from there down, in mm	Posune umísťovaný prvek dolů, v mm
+Moves what is placed from there to the right, in mm	Posune umísťovaný prvek doprava, v mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Přesune, otočí nebo změní velikost kusu nábytku v místnosti, zvedne ho od podlahy (police na stěně) nebo změní jeho název či činitel odrazu
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Přesune, otočí nebo změní velikost oblasti zrakového úkolu místnosti, nebo změní její název, výšku, využití či hodnoty, které musí dosáhnout
 NC data of a sheet (DWG)	NC data plechu (DWG)
@@ -1060,6 +1065,7 @@ Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Doplňkové pole mají jen identifikátory aspektu, ne kódy aspektu stránky
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -1200,6 +1206,7 @@ Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Bod (prvního) prvku, který přijde na x / y, s názvy jako v mount_panel_item; výchozí je levý horní roh
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Bod prvku nebo plochy: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Bod prvku: origin (jeho levý horní roh na montážní ploše, výchozí), start, center nebo end lištového úchytu přístroje nebo lišty, nebo bod jeho zadní strany či otvor s názvem jako v mount_panel_item
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
@@ -1494,6 +1501,7 @@ Smallest inner radius as a multiple of the thickness	Nejmenší vnitřní polom�
 Smallest room kept, m² (default 1; kept with the floor plan)	Nejmenší ponechaná místnost, m² (výchozí 1; ukládá se s půdorysem)
 Smallest web at cutouts	Nejmenší můstek u výřezů
 Smallest web between holes	Nejmenší můstek mezi otvory
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Seřadí identifikátory aspektu, úroveň po úrovni, nebo kódy aspektu stránky; potom je lze znovu přesouvat ručně a nic se nepřečíslovává
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Zdroj spojení: placement (konec umístěný jako první) nebo tag_order (konec, jehož označení zařízení je první)
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
@@ -1524,6 +1532,7 @@ Structure of the target page: different (default), always or never	Struktura cí
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
+Supplementary field: a second text beside the description; not for a code of a page aspect	Doplňkové pole: druhý text vedle popisu; ne pro kód aspektu stránky
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
 Switch checks off, change message levels, accept messages as checked	Vypnout kontroly, změnit úrovně hlášení, přijmout hlášení jako zkontrolovaná
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Zapne nebo vypne kontrolu, nastaví úroveň jejích hlášení nebo její kategorii ve schématu kontroly, které projekt používá (názvy, jak je zobrazuje list_checks)
@@ -1703,6 +1712,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Pohled {} nemá skupinu {}
 The walls of a room have doors and windows, no cutouts	Stěny místnosti mají dveře a okna, ne výřezy
 The way the row goes: right (default), left, top or bottom	Směr řady: right (výchozí), left, top nebo bottom
+The way they go: right (default), left, top or bottom	Směr, ve kterém jdou za sebou: right (výchozí), left, top nebo bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Celý formulář, jak jej bere set_report_scheme, s layout pro kreslený; bez něj výkaz dostane zpět vestavěný formulář
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
 The wire has no length	Spoj nemá délku
@@ -1898,6 +1908,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi neb
 copper or aluminium	copper nebo aluminium
 device (default), position, cross_section or number	device (výchozí), position, cross_section nebo number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)
 foundation, ring or rod	foundation, ring nebo rod
@@ -1906,6 +1917,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (držák tyče na střeše) nebo concrete_base (na plochých střechách)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical nebo aligned (přímo mezi body, výchozí)
 hose, tube or pipe	hose, tube nebo pipe
+identifier (default) or description (those without one last)	identifier (identifikátor, výchozí) nebo description (popis; ty bez popisu nakonec)
 identifiers, descriptions or both (default)	identifiers, descriptions nebo both (výchozí)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (stroje, fázové vodiče BK) nebo iec60445 (fázové vodiče BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (výchozí), csv nebo xlsx (Excel, vyžaduje path)

@@ -1079,6 +1079,7 @@ Subproject name	Aliprojektin nimi
 Subsystem	Osajärjestelmä
 Successor	Seuraaja
 Summary	Yhteenveto
+Supplementary field	Lisäkenttä
 Supplier	Toimittaja
 Supply	Syöttö
 Supply system	Syöttöverkko
@@ -1219,6 +1220,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}

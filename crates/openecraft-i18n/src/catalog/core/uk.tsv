@@ -160,6 +160,7 @@ Approvals	Допуски
 Approved by	Затвердив
 Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
+As drawn	Як накреслено
 Asset number	Інвентарний номер
 Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
@@ -319,6 +320,7 @@ Changeover switch, cam operated	Перемикач, з кулачковим пр
 Changeover switch, cam profile operated	Перемикач, з копірним приводом
 Changeover switch, manually operated	Перемикач, з ручним приводом
 Changeover switch, roller operated	Перемикач, з роликовим приводом
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Кодування списку: utf-8 (типово), utf-8-bom (з міткою BOM) або windows-1252; відсутній у ньому символ — помилка
 Check schemes	Схеми перевірки
 Check valve	Зворотний клапан
 Checked	Перевірено
@@ -1420,6 +1422,7 @@ No symbol {} in the project	Немає символу {} у проєкті
 No template of the user is named {}	Немає шаблону користувача з назвою {}
 No terminal {}	Немає клеми {}
 No window {}	Немає вікна {}
+No wire {} in the list	У списку немає проводу {}
 No wires at the pins of {}	Немає проводів на контактах {}
 Nominal discharge current	Номінальний розрядний струм
 Non-return valve	Зворотний клапан
@@ -1491,6 +1494,8 @@ OK, Not OK or Not applicable	OK, Не OK або Не застосовуєтьс�
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Observer {}	Спостерігач {}
 Octagon	Восьмикутник
+Of the free space	За вільним місцем
+Of the nearest rail or duct	За найближчою рейкою або каналом
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1509,6 +1514,7 @@ Only another enclosure can be bayed there	Туди можна прибудува
 Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
 Only symbols of the symbol library can be scaled	Масштабувати можна лише символи з бібліотеки символів
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Лише ці проводи через крапку з комою, кожен за двома кінцями (-S1:13|-K1:A1), номером або ID; між тими самими кінцями номер після них вказує один провід (-S1:13|-K1:A1|12), #2 — другий (типово: усі проводи джерела)
 Only {}	Лише {}
 Only {} of {} items were sent: {} cannot be written ({})	Надіслано лише {} з {} елементів: не вдалося записати {} ({})
 Open area	Антипанічна зона
@@ -1662,7 +1668,6 @@ Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
 Part numbers	Номери виробів
-Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part {} has no position number in the bill of materials	Виріб {} не має номера позиції у специфікації
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
@@ -2096,6 +2101,7 @@ Sensor	Датчик
 Sensor and measurement	Сенсорика і вимірювання
 Sensor, measuring transducer	Датчик, вимірювальний перетворювач
 Sensors	Датчики
+Separator of the fields: semicolon (default), comma or tab	Роздільник полів: semicolon (крапка з комою, типово), comma (кома) або tab (табуляція)
 Sequential (1, 2, 3 …)	Послідовно (1, 2, 3 …)
 Serial number	Серійний номер
 Service unit	Блок підготовки повітря
@@ -2264,7 +2270,6 @@ Suitable for drag chains	Придатний для кабельних ланцю
 Sum	Сума
 Sun {} h a year, {} h where it shines longest	Сонце {} h на рік, {} h там, де воно світить найдовше
 Supplementary bonding	Додаткове вирівнювання потенціалів
-Supplementary field	Додаткове поле
 Supplementary fields	Додаткові поля
 Suppliers	Постачальники
 Supply and metering	Живлення та облік
@@ -2720,10 +2725,10 @@ Unit of length of imported 3D models that name none	Одиниця довжин�
 Unit of measurement	Одиниця вимірювання
 Unit price	Ціна за одиницю
 Unknown cable {}	Невідомий кабель {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Невідоме кодування {}, використовуйте utf-8, utf-8-bom або windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
-Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
@@ -2735,6 +2740,7 @@ Unknown placeholder {} in the file name	Невідомий заповнювач 
 Unknown placeholder {} in the text of the bookmarks	Невідомий заповнювач {} у тексті закладок
 Unknown revision	Невідома ревізія
 Unknown scope {}, use all or new	Невідомий обсяг {}, використовуйте all або new
+Unknown separator {}, use semicolon, comma or tab	Невідомий роздільник {}, використовуйте semicolon, comma або tab
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown source {}, use panel, harness or all	Невідоме джерело {}, використовуйте panel, harness або all
 Unknown symbol '{}'	Невідомий символ '{}'
@@ -2820,6 +2826,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Х�
 Whole drawing	Усе креслення
 Width (mm)	Ширина (мм)
 Winding connection	Схема з’єднання обмоток
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	У Windows-1252 немає символу {} ({}): збережіть список у UTF-8 або змініть текст
 Wire assigned to unknown cable {}	Провід призначено невідомому кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Колір проводу GNYE зарезервовано для захисних провідників ({})
 Wire colours and cross-sections	Кольори та перерізи проводів

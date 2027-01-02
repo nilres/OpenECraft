@@ -423,6 +423,8 @@ Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
+By description	Efter beskrivelse
+By identifier	Efter betegnelse
 By macro	Efter makro
 By page	Efter side
 By placement: the end placed first	Efter placering: den ende, der blev placeret først
@@ -1280,6 +1282,7 @@ From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
 From the light the surfaces of the room reflect to the eyes	Ud fra det lys, rummets flader reflekterer til øjnene
 From the part data	Fra artikeldata
+From the point clicked to where it goes, to the right and down	Fra det klikkede punkt til stedet, hvor det kommer hen, til højre og nedad
 From the standard {}: copy it to change it	Fra standarden {}: kopiér den for at ændre den
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Fra start til udgang, i bygningens plantegning; i belysningsvisningen trækkes de, et dobbeltklik på vejen tilføjer et
 From the top left corner of the drawing area	Fra tegneområdets øverste venstre hjørne
@@ -1357,6 +1360,7 @@ Half down	Halvt nede
 Hand off as a job	Overdrag som ordre
 Handed off as job {}	Overdraget som ordre {}
 Handle	Grebspunkt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grebspunkt, forskydning, centrering, gentagelse og længde af det, der placeres. Forhåndsvisningen viser, hvad klikket gør.
 Handle: {} · {}: next handle	Grebspunkt: {} · {}: næste grebspunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
 Harness navigator	Ledningsnetnavigator
@@ -1495,6 +1499,7 @@ In strip order; PE and other non-numeric terminals keep their designation	I klem
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I browseren virker kun tjenester, der tillader anmodninger fra websider (Anthropic gør; for Ollama skal OLLAMA_ORIGINS sættes).
 In the filtered rows	I de filtrerede rækker
 In the middle of the first wire	Midt på den første ledning
+In the middle of the free space: between its neighbours, else on its rail or face	Midt i det frie rum: mellem naboerne, ellers på sin skinne eller flade
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Midt på den forreste eller højre tagflade, på fladt tag hældt fremad; flyt det til sin plads
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sideeditoren, symboleditoren, plantegningen og feltvisningen; udskrives eller eksporteres aldrig
 In the project	I projektet
@@ -2257,6 +2262,7 @@ Origin of the plant	Anlæggets origo
 Origin x	Oprindelse x
 Origin y	Oprindelse y
 Origin z	Oprindelse z
+Original designation	Oprindelig betegnelse
 Other service (OpenAI compatible)	Anden tjeneste (OpenAI-kompatibel)
 Other values ({})	Andre værdier ({})
 Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlægslayoutet eller ved siden af de andre sammenbygninger
@@ -2419,6 +2425,7 @@ Place {} devices in a row	Placer {} apparater på række
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
 Placed here: {}	Placeret her: {}
+Placed {} of {}: no room for more	{} af {} placeret: ikke plads til flere
 Placed {}× in the project	Placeret {}× i projektet
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Placeret, ikke i diagrammet: ingen beskyttelsesenhed valgt (markér den og brug Sæt i diagrammet)
 Placed, not in the schematic: {}	Placeret, ikke i diagrammet: {}
@@ -2428,6 +2435,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Pladsholdere udfy
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Pladsholdere som {MOTOR} i mærkninger, tekster og funktionstekster udfyldes ved indsættelse.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Pladsholdere: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Placeringsindstillinger
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
@@ -2869,6 +2877,7 @@ Save page as template	Gem side som skabelon
 Save page as template…	Gem side som skabelon…
 Save programs…	Gem programmer…
 Save removal list…	Gem liste til fjernelse…
+Save selected wires…	Gem valgte ledninger…
 Save selection as macro…	Gem markering som makro…
 Save shared projects to the project server automatically	Gem delte projekter automatisk på projektserveren
 Save the box content as the macro in the library	Gem boksens indhold som makroen i biblioteket
@@ -3145,6 +3154,7 @@ Sort by designation	Sortér efter betegnelse
 Sort by number	Sortér efter nummer
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterer betegnelserne på hvert niveau én gang; derefter kan de igen flyttes i hånden
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
 Source and target	Kilde og mål
 Source and target of connections	Kilde og mål for forbindelser
@@ -3444,6 +3454,7 @@ The list changed since it was shown	Listen er ændret, siden den blev vist
 The list changed since it was shown. Try again.	Listen er ændret, siden den blev vist. Prøv igen.
 The list changed since it was shown; nothing was changed.	Listen er ændret, siden den blev vist; intet er ændret.
 The list is not complete.	Listen er ikke komplet.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listen over de ledninger, der er valgt på den viste side, eksporteret eller ej; de registreres ikke som eksporteret
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
 The lock was refused	Låsen blev afvist
 The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dette område med bevaret billedformat
@@ -3846,6 +3857,7 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What the identifier was called before it was renamed for the first time	Hvad betegnelsen hed, før den blev omdøbt første gang
 What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
 What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes

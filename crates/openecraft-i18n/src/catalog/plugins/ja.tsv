@@ -466,6 +466,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	基礎接地極：最大の網目、mm (既定 20000)
 Frame to start from when the frame is new (default: A3 landscape)	新しい図枠の場合の元になる図枠 (既定: A3 landscape)
 Free space between two devices in mm (0 by default)	2 つの機器の間の空き (mm、既定は 0)
+Free space between two of them in mm (0 by default)	2 つの間の空き (mm、既定は 0)
 Free space in front of every device on the plate	取付板上の各デバイスの前面の空きスペース
 Freestanding PV arrays stand on posts (mounting ground)	野立てPVアレイは杭の上に立ちます (取付 ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	野立て：地面からのモジュール下端の高さ (mm) (既定 800)
@@ -567,6 +568,7 @@ How far below the middle of the line the shield is drawn, in mm	シールドを�
 How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれだけ下がるか(mm)(0: 天井に付く)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
 How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
+How many are placed (1 by default); those that find no room are left out	配置する数 (既定は 1)。場所がないものは省略
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス
@@ -596,6 +598,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	開けた曇天下の照度(lx)、0より大きい値(初期値 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	開けた曇天下の照度(lx)。省略時: 敷地の値
 In front of the page name (default /)	ページ名の前 (既定 /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	そこの空きスペースの中央、隣の間、なければレールまたは面の上: レール、列または自身の長さに沿って、それ以外は左から右へ
 Inner height in mm (0 = no limit)	内高 (mm) (0 = 制限なし)
 Inner radius as a multiple of the thickness	板厚に対する内側半径の倍率
 Inner width in mm (0 = no limit)	内幅 (mm) (0 = 制限なし)
@@ -862,6 +865,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	シンボル、電線、テキストを移動します。接続された電線端が追従します
 Moves the page before this page of its section (or of the section given)	ページをそのセクション（または指定したセクション）のこのページの前に移動します
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	セクションをその親（または指定した親）のこのセクションの前に移動します。番号は、移動先で使われていない限りそのままです（番号の振り直しは renumber_pages sections）
+Moves what is placed from there down, in mm	配置するものをそこから下へ移動 (mm)
+Moves what is placed from there to the right, in mm	配置するものをそこから右へ移動 (mm)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	部屋の家具を移動、回転、サイズ変更し、床から持ち上げ(壁の棚)、または名前や反射率を変更します
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	部屋の作業領域を移動、回転、サイズ変更し、または名前、高さ、用途、達するべき値を変更します
 NC data of a sheet (DWG)	板の NC データ (DWG)
@@ -1044,6 +1049,7 @@ Only shows what would change	変更内容の表示のみ
 Only the area around the items, in the middle	要素の周りの領域のみ、中央に
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	この構造とその下位のデバイスのみ、例: =A1、+L1、=A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	後で番号を付けるために貼り付けたデバイスのみ (-K1?)。他はすべてタグを維持します
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	補足フィールドがあるのはアスペクトの識別子だけで、ページアスペクトのコードにはありません
 Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the objects of this work area	この作業領域のオブジェクトのみ
@@ -1182,6 +1188,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	プラグイ
 Plugin {}: unknown event {}	プラグイン {}：不明なイベント {}
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	x / y に置かれる (最初の) 項目の点。名前は mount_panel_item と同じ。既定は左上の角
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	要素または面の点: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	部品の点: origin (取付面上の左上の角、既定)、機器のレール取付部またはレールの start、center、end、または mount_panel_item と同じ名前の背面の点か取付穴
 Points in between: [[x, y], …]	中間点: [[x, y], …]
@@ -1474,6 +1481,7 @@ Smallest inner radius as a multiple of the thickness	板厚に対する最小内
 Smallest room kept, m² (default 1; kept with the floor plan)	残す最小の部屋、m²（既定 1。平面図と一緒に保存）
 Smallest web at cutouts	切り欠きの最小残し幅
 Smallest web between holes	穴間の最小残し幅
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	アスペクトの識別子をレベルごとに、またはページアスペクトのコードを並べ替えます。その後も手動で移動でき、番号は振り直しません
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	接続のソース：placement（先に配置された端）または tag_order（機器タグが先に来る端）
 Spare terminals at the end of the strip	端子台の末尾の予備端子
@@ -1504,6 +1512,7 @@ Structure of the target page: different (default), always or never	参照先ペ�
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Suggest parts	部品を推奨
 Suggests parts for the devices that have none	部品のないデバイスに部品を推奨します
+Supplementary field: a second text beside the description; not for a code of a page aspect	補足フィールド: 説明とは別の2つ目のテキスト。ページアスペクトのコードには使えません
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	電源供給 (電圧、系統接地方式、短絡電流) と導体の布設条件。指定された値を変更します
 Switch checks off, change message levels, accept messages as checked	チェックのオフ、メッセージレベルの変更、メッセージの確認済み承認
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	チェックをオンまたはオフにし、プロジェクトが使うチェックスキームでそのメッセージレベルまたはカテゴリを設定します (名前は list_checks の表示どおり)
@@ -1677,6 +1686,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	ビュー {} にグループ {} はありません
 The walls of a room have doors and windows, no cutouts	部屋の壁にあるのはドアと窓で、切り欠きはありません
 The way the row goes: right (default), left, top or bottom	列の方向: right (既定)、left、top または bottom
+The way they go: right (default), left, top or bottom	並ぶ方向: right (既定)、left、top または bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme が受け取る形式のフォーム全体。描画フォームには layout を付けます。省略すると組み込みフォームに戻ります
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません
@@ -1872,6 +1882,7 @@ controller, io_device, drive, hmi or other	controller、io_device、drive、hmi�
 copper or aluminium	copper または aluminium
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod
@@ -1880,6 +1891,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 horizontal, vertical or aligned (straight between the points, default)	horizontal、vertical または aligned（点の間の直線、既定）
 hose, tube or pipe	hose、tube、または pipe
+identifier (default) or description (those without one last)	identifier (識別子、既定) または description (説明。説明のないものは最後)
 identifiers, descriptions or both (default)	identifiers、descriptions、both (既定)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (機械、相導体 BK) または iec60445 (相導体 BN、BK、GY)
 json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xlsx (Excel、path が必要)

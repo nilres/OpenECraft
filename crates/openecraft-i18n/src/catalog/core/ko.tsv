@@ -148,6 +148,7 @@ Approvals	인증
 Approved by	승인자
 Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
+As drawn	그린 대로
 Asset number	자산 번호
 Assumed	가정됨
 Author of the last revision	마지막 개정 작성자
@@ -298,6 +299,7 @@ Changeover switch, cam operated	전환 스위치, 캠 작동
 Changeover switch, cam profile operated	전환 스위치, 캠 프로파일 작동
 Changeover switch, manually operated	전환 스위치, 수동 작동
 Changeover switch, roller operated	전환 스위치, 롤러 작동
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	목록의 문자 집합: utf-8 (기본값), utf-8-bom (BOM 포함) 또는 windows-1252. 없는 문자는 오류입니다
 Check schemes	검사 구성표
 Check valve	체크 밸브
 Checked	검사됨
@@ -1350,6 +1352,7 @@ No symbol {} in the project	프로젝트에 심볼 {}이(가) 없습니다
 No template of the user is named {}	이름이 {}인 사용자 템플릿이 없습니다
 No terminal {}	단자 {} 없음
 No window {}	창문 {} 없음
+No wire {} in the list	목록에 전선 {}이(가) 없습니다
 No wires at the pins of {}	{}의 핀에 전선이 없습니다
 Nominal discharge current	공칭 방전 전류
 Non-return valve	논리턴 밸브
@@ -1414,6 +1417,8 @@ OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
 Octagon	8각형
+Of the free space	빈 공간에 맞춤
+Of the nearest rail or duct	가장 가까운 레일 또는 덕트에 맞춤
 Office	사무실
 Ohm	옴
 Ohmmeter	저항계
@@ -1432,6 +1437,7 @@ Only another enclosure can be bayed there	그곳에는 다른 외함만 연결�
 Only devices are mounted on a rail	레일에는 기기만 장착됩니다
 Only revisions that are not released can be submitted	릴리스되지 않은 개정만 제출할 수 있습니다
 Only symbols of the symbol library can be scaled	기호 라이브러리의 기호만 배율을 바꿀 수 있습니다
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	이 전선만, 세미콜론으로 구분하며 각각 양 끝 (-S1:13|-K1:A1), 번호 또는 ID로 지정합니다. 양 끝이 같으면 뒤의 번호가 한 전선을 지정하고 (-S1:13|-K1:A1|12), #2는 두 번째입니다 (기본값: 모든 전선)
 Only {}	{}만
 Only {} of {} items were sent: {} cannot be written ({})	{1}개 항목 중 {0}개만 전송되었습니다: {2}을(를) 쓸 수 없음 ({3})
 Open area	개방 영역
@@ -1581,7 +1587,6 @@ Part description	부품 설명
 Part differs	부품이 다름
 Part note	부품 메모
 Part numbers	부품 번호
-Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
@@ -2009,6 +2014,7 @@ Sensor	센서
 Sensor and measurement	센서 및 측정
 Sensor, measuring transducer	센서, 측정 변환기
 Sensors	센서
+Separator of the fields: semicolon (default), comma or tab	필드 구분 기호: semicolon (세미콜론, 기본값), comma (쉼표) 또는 tab (탭)
 Sequential (1, 2, 3 …)	순차(1, 2, 3 …)
 Serial number	일련 번호
 Service unit	서비스 유닛
@@ -2172,7 +2178,6 @@ Suitable for drag chains	케이블 체인 적합
 Sum	합계
 Sun {} h a year, {} h where it shines longest	연간 햇빛 {} h, 가장 오래 비치는 곳 {} h
 Supplementary bonding	보조 등전위 본딩
-Supplementary field	추가 필드
 Supplementary fields	추가 필드
 Suppliers	공급업체
 Supply and metering	수전 및 계량
@@ -2597,10 +2602,10 @@ Unexpected {}	예기치 않은 {}
 Unit of measurement	측정 단위
 Unit price	단가
 Unknown cable {}	알 수 없는 케이블 {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	알 수 없는 문자 집합: {}, utf-8, utf-8-bom 또는 windows-1252를 사용하세요
 Unknown copy scope {}: give full, without_reports, header or interactive	알 수 없는 복사 범위 {}: full, without_reports, header 또는 interactive를 지정하세요
 Unknown function {}	알 수 없는 함수 {}
 Unknown function {} in the formula	수식에 알 수 없는 함수 {}이(가) 있습니다
-Unknown handle: {}	알 수 없는 기준점: {}
 Unknown job {}	알 수 없는 작업 {}
 Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
@@ -2612,6 +2617,7 @@ Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 �
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요
+Unknown separator {}, use semicolon, comma or tab	알 수 없는 구분 기호: {}, semicolon, comma 또는 tab을 사용하세요
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown source {}, use panel, harness or all	알 수 없는 source: {}, panel, harness 또는 all을 사용하세요
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
@@ -2697,6 +2703,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	마
 Whole drawing	전체 도면
 Width (mm)	너비(mm)
 Winding connection	권선 결선
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252에 문자 {}이(가) 없습니다 ({}): 목록을 UTF-8로 저장하거나 텍스트를 변경하세요
 Wire assigned to unknown cable {}	알 수 없는 케이블 {}에 지정된 전선
 Wire colour GNYE is reserved for protective conductors ({})	전선 색상 GNYE는 보호 도체 전용입니다({})
 Wire colours and cross-sections	전선 색상 및 단면적

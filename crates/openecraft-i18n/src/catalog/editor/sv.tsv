@@ -423,6 +423,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By description	Efter beskrivning
+By identifier	Efter beteckning
 By macro	Efter makro
 By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
@@ -1280,6 +1282,7 @@ From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
 From the light the surfaces of the room reflect to the eyes	Utifrån det ljus som rummets ytor reflekterar till ögonen
 From the part data	Från artikeldata
+From the point clicked to where it goes, to the right and down	Från den klickade punkten till platsen där det hamnar, åt höger och nedåt
 From the standard {}: copy it to change it	Från standarden {}: kopiera den för att ändra den
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Från start till utgång, i byggnadens planritning; i belysningsvyn dras de, ett dubbelklick på vägen lägger till en
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
@@ -1357,6 +1360,7 @@ Half down	Halvt nere
 Hand off as a job	Lämna över som order
 Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
 Harness navigator	Kabelstamsnavigator
@@ -1495,6 +1499,7 @@ In strip order; PE and other non-numeric terminals keep their designation	I plin
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
+In the middle of the free space: between its neighbours, else on its rail or face	Mitt i det fria utrymmet: mellan grannarna, annars på sin skena eller yta
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sidredigeraren, symbolredigeraren, planritningen och fältvyn; skrivs aldrig ut eller exporteras
 In the project	I projektet
@@ -2257,6 +2262,7 @@ Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
 Origin y	Ursprung y
 Origin z	Ursprung z
+Original designation	Ursprunglig beteckning
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
@@ -2419,6 +2425,7 @@ Place {} devices in a row	Placera {} apparater i rad
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
 Placed here: {}	Placerat här: {}
+Placed {} of {}: no room for more	{} av {} placerade: ingen plats för fler
 Placed {}× in the project	Placerad {}× i projektet
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Placerad, inte i schemat: inget skyddsdon valt (markera den och använd Lägg i schemat)
 Placed, not in the schematic: {}	Placerad, inte i schemat: {}
@@ -2428,6 +2435,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fyl
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Platshållare: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Placeringsalternativ
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
@@ -2869,6 +2877,7 @@ Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
 Save programs…	Spara program…
 Save removal list…	Spara borttagningslista…
+Save selected wires…	Spara valda ledningar…
 Save selection as macro…	Spara markering som makro…
 Save shared projects to the project server automatically	Spara delade projekt automatiskt på projektservern
 Save the box content as the macro in the library	Spara rutans innehåll som makrot i biblioteket
@@ -3145,6 +3154,7 @@ Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
@@ -3444,6 +3454,7 @@ The list changed since it was shown	Listan har ändrats sedan den visades
 The list changed since it was shown. Try again.	Listan har ändrats sedan den visades. Försök igen.
 The list changed since it was shown; nothing was changed.	Listan har ändrats sedan den visades; ingenting ändrades.
 The list is not complete.	Listan är inte fullständig.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listan över ledningarna som är valda på den visade sidan, exporterade eller inte; de registreras inte som exporterade
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
 The lock was refused	Låset nekades
 The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas till detta område med bibehållet bildförhållande
@@ -3846,6 +3857,7 @@ What it may do	Vad det får göra
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
 What the copy holds	Vad kopian innehåller
+What the identifier was called before it was renamed for the first time	Vad beteckningen hette innan den bytte namn första gången
 What the program told since it was started: messages, warnings and errors with their time	Vad programmet har meddelat sedan starten: meddelanden, varningar och fel med sin tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det som väntade på projektets filer utfördes inte: ett annat projekt eller en annan gren visas där nu
 What waited for the files of the project was not done: the window closes	Det som väntade på projektets filer utfördes inte: fönstret stängs

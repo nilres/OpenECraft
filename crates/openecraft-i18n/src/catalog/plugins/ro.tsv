@@ -470,6 +470,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Priză de fundație: cel mai mare ochi al ei, mm (implicit 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Chenarul de pornire când chenarul este nou (implicit: A3 landscape)
 Free space between two devices in mm (0 by default)	Spațiu liber între două aparate în mm (implicit 0)
+Free space between two of them in mm (0 by default)	Spațiu liber între două dintre ele în mm (implicit 0)
 Free space in front of every device on the plate	Spațiu liber în fața fiecărui dispozitiv de pe placă
 Freestanding PV arrays stand on posts (mounting ground)	Câmpurile PV la sol stau pe stâlpi (montaj ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	La sol: înălțimea marginii inferioare a modulelor deasupra solului în mm (implicit 800)
@@ -572,6 +573,7 @@ How far below the middle of the line the shield is drawn, in mm	Cât de departe 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 How far right of the middle of the line the shield is drawn, in mm	Cât de departe la dreapta mijlocului liniei se desenează ecranul, în mm
+How many are placed (1 by default); those that find no room are left out	Câte se plasează (implicit 1); cele care nu au loc sunt omise
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală
@@ -601,6 +603,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Iluminarea sub cerul liber și înnorat în lx, peste 0 (implicit 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Iluminarea sub cerul liber și înnorat în lx; fără: cea a terenului
 In front of the page name (default /)	În fața numelui paginii (implicit /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	În mijlocul spațiului liber de acolo, între vecini, altfel pe șina sau fața sa: de-a lungul șinei, al rândului sau al propriei lungimi, altfel de la stânga la dreapta
 Inner height in mm (0 = no limit)	Înălțime interioară în mm (0 = fără limită)
 Inner radius as a multiple of the thickness	Raza interioară ca multiplu al grosimii
 Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită)
@@ -873,6 +876,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Mută simboluri, conductoare și texte; capetele conductoarelor conectate le urmează
 Moves the page before this page of its section (or of the section given)	Mută pagina înaintea acestei pagini din secțiunea ei (sau din secțiunea dată)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Mută secțiunea înaintea acestei secțiuni a părintelui ei (sau a părintelui dat); își păstrează numărul, cu excepția cazului în care acesta este ocupat acolo (renumerotare cu renumber_pages sections)
+Moves what is placed from there down, in mm	Mută elementul plasat în jos, în mm
+Moves what is placed from there to the right, in mm	Mută elementul plasat spre dreapta, în mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Mută, rotește sau redimensionează o piesă de mobilier a unei încăperi, o ridică de pe podea (un raft pe perete) sau îi schimbă numele ori factorul de reflexie
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Mută, rotește sau redimensionează o zonă de lucru a unei încăperi sau îi schimbă numele, înălțimea, utilizarea ori valorile pe care trebuie să le atingă
 NC data of a sheet (DWG)	Datele NC ale unei table (DWG)
@@ -1059,6 +1064,7 @@ Only shows what would change	Afișează numai ce s-ar modifica
 Only the area around the items, in the middle	Doar zona din jurul elementelor, la mijloc
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Numai dispozitivele acestei structuri și ale celor aflate dedesubt, de ex. =A1, +L1 sau =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Numai dispozitivele lipite pentru numerotare ulterioară (-K1?); toate celelalte își păstrează identificatorii
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Numai identificatorii unui aspect au un câmp suplimentar, nu și codurile unui aspect de pagină
 Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only the items whose number starts with these segments, e.g. 1.10	Doar elementele al căror număr începe cu aceste segmente, de ex. 1.10
 Only the objects of this work area	Numai obiectele acestei zone de lucru
@@ -1199,6 +1205,7 @@ Plugin {}: unknown event {}	Plugin {}: eveniment necunoscut {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: tip de modificare sau de obiect necunoscut {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Conectori și pinii lor
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Punctul (primului) element care ajunge la x / y, cu numele din mount_panel_item; implicit colțul din stânga sus
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Punctul elementului sau al feței: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Punctul elementului: origin (colțul său stânga sus pe suprafața de montaj, implicit), start, center sau end al clemei de șină a unui aparat sau al unei șine, ori un punct al spatelui sau o gaură, numite ca în mount_panel_item
 Points in between: [[x, y], …]	Puncte intermediare: [[x, y], …]
@@ -1493,6 +1500,7 @@ Smallest inner radius as a multiple of the thickness	Cea mai mică rază interio
 Smallest room kept, m² (default 1; kept with the floor plan)	Cea mai mică încăpere păstrată, m² (implicit 1; salvată cu planul)
 Smallest web at cutouts	Cea mai mică punte de material la decupaje
 Smallest web between holes	Cea mai mică punte de material între găuri
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sortează identificatorii unui aspect, nivel cu nivel, sau codurile unui aspect de pagină; apoi pot fi mutate din nou manual și nimic nu este renumerotat
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
@@ -1523,6 +1531,7 @@ Structure of the target page: different (default), always or never	Structura pag
 Subprojects, model options and the project data check	Subproiecte, opțiuni de model și verificarea datelor proiectului
 Suggest parts	Sugerează articole
 Suggests parts for the devices that have none	Sugerează articole pentru dispozitivele care nu au niciunul
+Supplementary field: a second text beside the description; not for a code of a page aspect	Câmp suplimentar: un al doilea text lângă descriere; nu pentru un cod al unui aspect de pagină
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentarea (tensiune, sistem de legare la pământ, curenți de scurtcircuit) și condițiile de pozare ale conductoarelor; modifică valorile indicate
 Switch checks off, change message levels, accept messages as checked	Dezactivați verificări, modificați nivelurile mesajelor, acceptați mesaje ca verificate
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Activează sau dezactivează o verificare, setează nivelul mesajelor ei sau categoria ei în schema de verificare pe care o folosește proiectul (nume așa cum sunt afișate de list_checks)
@@ -1702,6 +1711,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Vizualizarea {} nu are niciun grup {}
 The walls of a room have doors and windows, no cutouts	Pereții unei încăperi au uși și ferestre, nu decupaje
 The way the row goes: right (default), left, top or bottom	Direcția rândului: right (implicit), left, top sau bottom
+The way they go: right (default), left, top or bottom	Direcția în care urmează: right (implicit), left, top sau bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Formularul întreg, așa cum îl ia set_report_scheme, cu layout pentru unul desenat; fără el raportul revine la formularul integrat
 The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie între 0,1 și 10
 The wire has no length	Conexiunea nu are lungime
@@ -1897,6 +1907,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi sau
 copper or aluminium	copper sau aluminium
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
 foundation, ring or rod	foundation, ring sau rod
@@ -1905,6 +1916,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (un suport de tijă pe acoperiș) sau concrete_base (pe acoperișuri plate)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical sau aligned (drept între puncte, implicit)
 hose, tube or pipe	hose, tube sau pipe
+identifier (default) or description (those without one last)	identifier (identificator, implicit) sau description (descriere; cei fără descriere la sfârșit)
 identifiers, descriptions or both (default)	identifiers, descriptions sau both (implicit)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (mașini, faze BK) sau iec60445 (faze BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (implicit), csv sau xlsx (Excel, necesită path)

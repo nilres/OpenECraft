@@ -423,6 +423,8 @@ Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
+By description	Op beschrijving
+By identifier	Op aanduiding
 By macro	Per macro
 By page	Per pagina
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
@@ -1280,6 +1282,7 @@ From the function definition	Uit de functiedefinitie
 From the left end	Vanaf het linkeruiteinde
 From the light the surfaces of the room reflect to the eyes	Uit het licht dat de oppervlakken van de ruimte naar de ogen weerkaatsen
 From the part data	Uit de artikelgegevens
+From the point clicked to where it goes, to the right and down	Van het aangeklikte punt naar de plaats waar het komt, naar rechts en omlaag
 From the standard {}: copy it to change it	Uit norm {}: kopieer het om het te wijzigen
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Van het begin tot de uitgang, in de plattegrond van het gebouw; in de verlichtingsweergave worden ze versleept, een dubbelklik op de route voegt er een toe
 From the top left corner of the drawing area	Vanaf de linkerbovenhoek van het tekengebied
@@ -1357,6 +1360,7 @@ Half down	Half omlaag
 Hand off as a job	Overdragen als opdracht
 Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grijppunt, verschuiving, centreren, herhalen en lengte van wat wordt geplaatst. Het voorbeeld toont wat de klik doet.
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
 Harness navigator	Kabelboomnavigator
@@ -1495,6 +1499,7 @@ In strip order; PE and other non-numeric terminals keep their designation	In vol
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
 In the filtered rows	In de gefilterde rijen
 In the middle of the first wire	In het midden van de eerste draad
+In the middle of the free space: between its neighbours, else on its rail or face	In het midden van de vrije ruimte: tussen de buren, anders op de rail of het vlak
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	In het midden van het voorste of rechter dakvlak, op een plat dak naar voren gekanteld; verplaats het naar zijn plek
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	In de pagina-editor, de symbooleditor, de plattegrond en de veldweergave; wordt nooit afgedrukt of geëxporteerd
 In the project	In het project
@@ -2257,6 +2262,7 @@ Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
 Origin y	Oorsprong y
 Origin z	Oorsprong z
+Original designation	Oorspronkelijke aanduiding
 Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
@@ -2419,6 +2425,7 @@ Place {} devices in a row	Plaats {} apparaten op een rij
 Placed by hand	Handmatig geplaatst
 Placed by hand; choosing a side places them anew.	Handmatig geplaatst; een kant kiezen plaatst ze opnieuw.
 Placed here: {}	Hier geplaatst: {}
+Placed {} of {}: no room for more	{} van {} geplaatst: geen plaats voor meer
 Placed {}× in the project	{}× in het project geplaatst
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Geplaatst, niet in het schema: geen beveiligingsapparaat gekozen (selecteer het en gebruik In het schema zetten)
 Placed, not in the schematic: {}	Geplaatst, niet in het schema: {}
@@ -2428,6 +2435,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders wor
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Plaatsingsopties
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
@@ -2869,6 +2877,7 @@ Save page as template	Pagina opslaan als sjabloon
 Save page as template…	Pagina opslaan als sjabloon…
 Save programs…	Programma's opslaan…
 Save removal list…	Verwijderlijst opslaan…
+Save selected wires…	Geselecteerde draden opslaan…
 Save selection as macro…	Selectie opslaan als macro…
 Save shared projects to the project server automatically	Gedeelde projecten automatisch op de projectserver opslaan
 Save the box content as the macro in the library	De inhoud van het kader als de macro in de bibliotheek opslaan
@@ -3145,6 +3154,7 @@ Sort by designation	Sorteren op benaming
 Sort by number	Op nummer sorteren
 Sort order	Sorteervolgorde
 Sort pages by designation	Pagina's sorteren op aanduiding
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorteert de aanduidingen van elk niveau één keer; daarna kunnen ze weer met de hand worden verplaatst
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorteert de pagina's binnen hun secties op hun aanduiding: de niveaus van de paginaboom en de volgorde van de documentsoorten (structuurbeheer)
 Source and target	Bron en doel
 Source and target of connections	Bron en doel van verbindingen
@@ -3444,6 +3454,7 @@ The list changed since it was shown	De lijst is gewijzigd sinds hij werd getoond
 The list changed since it was shown. Try again.	De lijst is gewijzigd sinds hij werd getoond. Probeer het opnieuw.
 The list changed since it was shown; nothing was changed.	De lijst is gewijzigd sinds hij werd getoond; er is niets gewijzigd.
 The list is not complete.	De lijst is niet volledig.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	De lijst van de draden die op de getoonde pagina zijn geselecteerd, geëxporteerd of niet; ze worden niet als geëxporteerd vastgelegd
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
@@ -3846,6 +3857,7 @@ What it may do	Wat hij mag doen
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
 What the copy holds	Wat de kopie bevat
+What the identifier was called before it was renamed for the first time	Hoe de aanduiding heette voordat ze voor het eerst werd hernoemd
 What the program told since it was started: messages, warnings and errors with their time	Wat het programma sinds het starten heeft gemeld: meldingen, waarschuwingen en fouten met hun tijd
 What waited for the files of the project was not done: another project or branch is shown there now	Wat op de bestanden van het project wachtte, is niet uitgevoerd: daar wordt nu een ander project of een andere branch getoond
 What waited for the files of the project was not done: the window closes	Wat op de bestanden van het project wachtte, is niet uitgevoerd: het venster wordt gesloten

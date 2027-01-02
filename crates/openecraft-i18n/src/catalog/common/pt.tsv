@@ -931,6 +931,7 @@ Subproject name	Nome do subprojeto
 Subsystem	Subsistema
 Successor	Sucessor
 Summary	Resumo
+Supplementary field	Campo complementar
 Supplier	Fornecedor
 Supply	Abastecimento
 Supply system	Rede de alimentação
@@ -1038,6 +1039,7 @@ Unknown face: {}	Face desconhecida: {}
 Unknown field: {}	Campo desconhecido: {}
 Unknown format: {}	Formato desconhecido: {}
 Unknown function definition: {}	Definição de função desconhecida: {}
+Unknown handle: {}	Ponto de fixação desconhecido: {}
 Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown language: {}	Idioma desconhecido: {}

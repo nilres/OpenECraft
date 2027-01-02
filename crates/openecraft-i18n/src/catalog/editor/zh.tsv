@@ -410,6 +410,8 @@ Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
+By description	按描述
+By identifier	按标识符
 By macro	按宏
 By page	按页
 By placement: the end placed first	按放置：先放置的一端
@@ -1243,6 +1245,7 @@ From the function definition	来自功能定义
 From the left end	距左端
 From the light the surfaces of the room reflect to the eyes	来自房间表面反射到眼睛的光线
 From the part data	来自部件数据
+From the point clicked to where it goes, to the right and down	从单击的点到放置位置，向右和向下
 From the standard {}: copy it to change it	来自标准 {}：复制后再更改
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	从起点到出口，在建筑平面图中；在照明视图中可拖动，双击路线可添加一个点
 From the top left corner of the drawing area	从绘图区域左上角起
@@ -1320,6 +1323,7 @@ Half down	降一半
 Hand off as a job	作为作业移交
 Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、居中、重复和长度。预览显示单击的结果。
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
 Harness navigator	线束导航器
@@ -1455,6 +1459,7 @@ In strip order; PE and other non-numeric terminals keep their designation	按端
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	在浏览器中，只有允许网页请求的服务才可用（Anthropic 允许；Ollama 需设置 OLLAMA_ORIGINS）。
 In the filtered rows	在已筛选的行中
 In the middle of the first wire	在第一条导线的中间
+In the middle of the free space: between its neighbours, else on its rail or face	在空闲空间的中间：相邻对象之间，否则在其导轨或面上
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	在前坡或右坡中间，平屋顶上向前倾斜；将其移到位置
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	用于页面编辑器、符号编辑器、平面图和现场视图；不会打印或导出
 In the project	项目中
@@ -2189,6 +2194,7 @@ Origin of the plant	设施原点
 Origin x	原点 x
 Origin y	原点 y
 Origin z	原点 z
+Original designation	原始标识符
 Other service (OpenAI compatible)	其他服务（兼容 OpenAI）
 Other values ({})	其他值 ({})
 Otherwise from the plant layout, or next to the other line-ups	否则根据工厂布局放置，或放在其他柜排旁边
@@ -2347,6 +2353,7 @@ Place {} devices in a row	成排放置 {} 个设备
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
 Placed here: {}	放置在此处：{}
+Placed {} of {}: no room for more	已放置 {} / {}：没有更多空间
 Placed {}× in the project	在项目中已放置 {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	已放置，未加入原理图：未选择保护设备（选中它并使用“加入原理图”）
 Placed, not in the schematic: {}	已放置，未加入原理图：{}
@@ -2356,6 +2363,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	会填入占位�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	标识符、文本和功能文本中的占位符（如 {MOTOR}）将在插入时填充。
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	占位符：{n} 计数器（按其余文本的每个值分别计数）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。不含 {n} 时，文本相同的连接共用同一编号。
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	放置选项
 Placement schemes	放置方案
 Places	位置数
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一次放置列表中的所有设备，每个位于前一个旁边。在列表中 Ctrl+单击或 Shift+单击可选择其中一些。
@@ -2781,6 +2789,7 @@ Save page as template	将页另存为模板
 Save page as template…	将页另存为模板…
 Save programs…	保存程序…
 Save removal list…	保存移除列表…
+Save selected wires…	保存所选导线…
 Save selection as macro…	将所选内容另存为宏…
 Save shared projects to the project server automatically	自动将共享项目保存到项目服务器
 Save the box content as the macro in the library	将边框内容另存为库中的宏
@@ -3047,6 +3056,7 @@ Sort by designation	按标识排序
 Sort by number	按编号排序
 Sort order	排序顺序
 Sort pages by designation	按标识对页排序
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	对每个层级的标识符排序一次；之后仍可手动移动
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	在各分节内按标识对页排序：页树的层级和文档类型的顺序（结构标识符管理）
 Source and target	来源和目标
 Source and target of connections	连接的来源和目标
@@ -3333,6 +3343,7 @@ The list changed since it was shown	列表在显示后已更改
 The list changed since it was shown. Try again.	列表在显示后已更改。请重试。
 The list changed since it was shown; nothing was changed.	列表自显示以来已更改；未做任何更改。
 The list is not complete.	列表不完整。
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	当前页面上所选导线的列表，无论是否已导出；它们不会记录为已导出
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -3724,6 +3735,7 @@ What it may do	它可以做什么
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
 What the copy holds	副本包含的内容
+What the identifier was called before it was renamed for the first time	标识符第一次重命名之前的名称
 What the program told since it was started: messages, warnings and errors with their time	程序启动以来的通知：消息、警告和错误及其时间
 What waited for the files of the project was not done: another project or branch is shown there now	等待项目文件的操作未执行:那里现在显示的是另一个项目或分支
 What waited for the files of the project was not done: the window closes	等待项目文件的操作未执行:窗口正在关闭

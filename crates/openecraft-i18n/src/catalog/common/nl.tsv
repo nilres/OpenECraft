@@ -931,6 +931,7 @@ Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
 Successor	Opvolger
 Summary	Samenvatting
+Supplementary field	Aanvullend veld
 Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
@@ -1037,6 +1038,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown handle: {}	Onbekend grijppunt: {}
 Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}

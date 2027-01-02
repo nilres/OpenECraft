@@ -166,8 +166,10 @@ impl Project {
                 // The same identifier twice (two files joined): one row, defined if either was,
                 // keeping a manual place either had.
                 if s.defined && !kept[i].defined {
-                    kept[i].defined = true;
-                    kept[i].description = s.description;
+                    kept[i].define_as(s.clone());
+                }
+                if kept[i].original.is_empty() {
+                    kept[i].original = s.original;
                 }
                 if kept[i].sort_key.is_empty() {
                     kept[i].sort_key = s.sort_key;
@@ -188,7 +190,7 @@ impl Project {
         missing.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(a.1, b.1)));
         for (aspect, identifier) in missing {
             let id = self.new_id();
-            kept.push(StructureSegment { id, aspect, identifier: identifier.clone(), description: String::new(), defined: false, sort_key: String::new() });
+            kept.push(StructureSegment::new(id, aspect, identifier.as_str()));
         }
         self.structures.segments = kept;
         self.structures.sort();
@@ -201,10 +203,10 @@ impl Structures {
     /// key of an undefined row counts where both have the row (a move), not where a page
     /// edit added or dropped it.
     pub fn same_content(&self, other: &Structures) -> bool {
-        fn defined<'a>(s: &'a Structures, other: &Structures) -> Vec<(Aspect, &'a str, bool, &'a str, &'a str)> {
+        fn defined<'a>(s: &'a Structures, other: &Structures) -> Vec<(Aspect, &'a str, bool, [&'a str; 4])> {
             let there: HashSet<(Aspect, &str)> = other.segments.iter().map(|e| (e.aspect, e.identifier.as_str())).collect();
             let kept = s.segments.iter().filter(|e| e.defined || (!e.sort_key.is_empty() && there.contains(&(e.aspect, e.identifier.as_str()))));
-            let mut v: Vec<(Aspect, &str, bool, &str, &str)> = kept.map(|e| (e.aspect, e.identifier.as_str(), e.defined, e.description.as_str(), e.sort_key.as_str())).collect();
+            let mut v: Vec<(Aspect, &str, bool, [&str; 4])> = kept.map(|e| (e.aspect, e.identifier.as_str(), e.defined, [e.description.as_str(), e.supplement.as_str(), e.original.as_str(), e.sort_key.as_str()])).collect();
             v.sort();
             v
         }
@@ -230,6 +232,12 @@ impl Structures {
             if let Some(f) = from.segments.iter().find(|f| f.aspect == s.aspect && f.identifier == s.identifier && !taken.contains(&f.id)) {
                 s.id = f.id;
                 taken.insert(f.id);
+                // The text form does not hold it.
+                s.original = f.original.clone();
+                // Left out by a program that does not know it.
+                if s.defined && s.supplement.is_empty() {
+                    s.supplement = f.supplement.clone();
+                }
                 if s.sort_key.is_empty() {
                     s.sort_key = f.sort_key.clone();
                 }
@@ -237,7 +245,7 @@ impl Structures {
         }
         for f in &from.segments {
             if !self.segments.iter().any(|s| s.aspect == f.aspect && s.identifier == f.identifier) && taken.insert(f.id) {
-                self.segments.push(StructureSegment { defined: false, description: String::new(), ..f.clone() });
+                self.segments.push(f.clone().undefined());
             }
         }
         self.sort();
@@ -262,7 +270,7 @@ impl Structures {
         }
         for t in theirs.segments.iter().chain(&mine.segments) {
             if !self.segments.iter().any(|s| same(s, t)) {
-                self.segments.push(StructureSegment { defined: false, description: String::new(), ..t.clone() });
+                self.segments.push(t.clone().undefined());
             }
         }
         self.sort();

@@ -422,6 +422,8 @@ Bus system	Sistema de barramento
 Bus systems	Sistemas de barramento
 Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
+By description	Por descrição
+By identifier	Por identificador
 By macro	Por macro
 By page	Por página
 By placement: the end placed first	Por posicionamento: a extremidade posicionada primeiro
@@ -1279,6 +1281,7 @@ From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
 From the light the surfaces of the room reflect to the eyes	A partir da luz que as superfícies da sala refletem para os olhos
 From the part data	Dos dados da peça
+From the point clicked to where it goes, to the right and down	Do ponto clicado até onde ele vai, para a direita e para baixo
 From the standard {}: copy it to change it	Da norma {}: copie-a para alterá-la
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Do início até a saída, na planta baixa do edifício; na vista de iluminação eles são arrastados, um clique duplo na rota adiciona um
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
@@ -1356,6 +1359,7 @@ Half down	Meio abaixada
 Hand off as a job	Entregar como ordem
 Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
@@ -1494,6 +1498,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Na ord
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	No navegador, só funcionam serviços que aceitam solicitações de páginas web (a Anthropic aceita; para o Ollama, defina OLLAMA_ORIGINS).
 In the filtered rows	Nas linhas filtradas
 In the middle of the first wire	No meio do primeiro fio
+In the middle of the free space: between its neighbours, else on its rail or face	No meio do espaço livre: entre os vizinhos, senão no seu trilho ou face
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	No meio da água frontal ou direita, num telhado plano inclinado para a frente; mova-o para o seu lugar
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	No editor de páginas, no editor de símbolos, na planta baixa e na vista de campo; nunca é impressa nem exportada
 In the project	No projeto
@@ -2256,6 +2261,7 @@ Origin of the plant	Origem da instalação
 Origin x	Origem x
 Origin y	Origem y
 Origin z	Origem z
+Original designation	Designação original
 Other service (OpenAI compatible)	Outro serviço (compatível com OpenAI)
 Other values ({})	Outros valores ({})
 Otherwise from the plant layout, or next to the other line-ups	Caso contrário, a partir do layout da planta ou ao lado das outras fileiras
@@ -2418,6 +2424,7 @@ Place {} devices in a row	Posicionar {} aparelhos em fila
 Placed by hand	Posicionado manualmente
 Placed by hand; choosing a side places them anew.	Posicionados manualmente; escolher um lado os posiciona de novo.
 Placed here: {}	Posicionado aqui: {}
+Placed {} of {}: no room for more	{} de {} posicionados: sem espaço para mais
 Placed {}× in the project	Posicionado {}× no projeto
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Colocado, não está no esquema: nenhum dispositivo de proteção escolhido (selecione-o e use Colocar no esquema)
 Placed, not in the schematic: {}	Colocado, não está no esquema: {}
@@ -2427,6 +2434,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Os marcadores sã
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Espaços reservados como {MOTOR} em identificadores, textos e textos de função são preenchidos ao inserir.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Espaços reservados: {n} contador (contado por valor do restante), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Sem {n}, conexões com o mesmo texto compartilham o número.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Espaços reservados: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opções de posicionamento
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
@@ -2868,6 +2876,7 @@ Save page as template	Salvar página como modelo
 Save page as template…	Salvar página como modelo…
 Save programs…	Salvar programas…
 Save removal list…	Salvar lista de remoção…
+Save selected wires…	Salvar fios selecionados…
 Save selection as macro…	Salvar seleção como macro…
 Save shared projects to the project server automatically	Salvar automaticamente os projetos compartilhados no servidor de projetos
 Save the box content as the macro in the library	Salvar o conteúdo da caixa como a macro na biblioteca
@@ -3144,6 +3153,7 @@ Sort by designation	Classificar por designação
 Sort by number	Ordenar por número
 Sort order	Ordem de classificação
 Sort pages by designation	Ordenar páginas por designação
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordena uma vez os identificadores de cada nível; depois eles podem ser movidos à mão de novo
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordena as páginas dentro de suas seções por sua designação: os níveis da árvore de páginas e a ordem dos tipos de documento (gerenciamento de estruturas)
 Source and target	Origem e destino
 Source and target of connections	Origem e destino das conexões
@@ -3440,6 +3450,7 @@ The list changed since it was shown	A lista mudou desde que foi exibida
 The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
 The list changed since it was shown; nothing was changed.	A lista mudou desde que foi exibida; nada foi alterado.
 The list is not complete.	A lista não está completa.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	A lista dos fios selecionados na página exibida, exportados ou não; eles não são registrados como exportados
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
 The lock was refused	O bloqueio foi recusado
 The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustado a esta área mantendo a proporção
@@ -3842,6 +3853,7 @@ What it may do	O que ele pode fazer
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
 What the copy holds	O que a cópia contém
+What the identifier was called before it was renamed for the first time	Como o identificador se chamava antes de ser renomeado pela primeira vez
 What the program told since it was started: messages, warnings and errors with their time	O que o programa informou desde o início: mensagens, avisos e erros com a hora
 What waited for the files of the project was not done: another project or branch is shown there now	O que aguardava os arquivos do projeto não foi feito: outro projeto ou outra ramificação é exibido ali agora
 What waited for the files of the project was not done: the window closes	O que aguardava os arquivos do projeto não foi feito: a janela está sendo fechada

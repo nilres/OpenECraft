@@ -161,6 +161,7 @@ Approvals	Homologações
 Approved by	Liberado por
 Areas filled with a colour of their own are filled in the colour of their line.	Áreas preenchidas com uma cor própria são preenchidas com a cor da sua linha.
 Arms {} and {}	Braços {} e {}
+As drawn	Como desenhado
 Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
@@ -321,6 +322,7 @@ Changeover switch, cam operated	Comutador, acionado por came
 Changeover switch, cam profile operated	Comutador, acionado por came de perfil
 Changeover switch, manually operated	Comutador, acionado manualmente
 Changeover switch, roller operated	Comutador, acionado por rolete
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Conjunto de caracteres da lista: utf-8 (padrão), utf-8-bom (com marca de ordem de bytes) ou windows-1252; um caractere que falta nele é um erro
 Check schemes	Esquemas de verificação
 Check valve	Válvula de retenção
 Checked	Verificado
@@ -1423,6 +1425,7 @@ No symbol {} in the project	Nenhum símbolo {} no projeto
 No template of the user is named {}	Nenhum modelo do usuário se chama {}
 No terminal {}	Nenhum borne {}
 No window {}	Nenhuma janela {}
+No wire {} in the list	Nenhum fio {} na lista
 No wires at the pins of {}	Nenhum fio nos pinos de {}
 Nominal discharge current	Corrente nominal de descarga
 Non-return valve	Válvula de retenção
@@ -1495,6 +1498,8 @@ OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
 Observer {}	Observador {}
 Octagon	Octógono
+Of the free space	Do espaço livre
+Of the nearest rail or duct	Do trilho ou da canaleta mais próxima
 Office	Escritório
 Ohm	Ohm
 Ohmmeter	Ohmímetro
@@ -1513,6 +1518,7 @@ Only another enclosure can be bayed there	Só outro gabinete pode ser acoplado a
 Only devices are mounted on a rail	Somente dispositivos são montados em um trilho
 Only revisions that are not released can be submitted	Somente revisões não liberadas podem ser enviadas
 Only symbols of the symbol library can be scaled	Somente símbolos da biblioteca de símbolos podem ser dimensionados
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Somente estes fios, separados por ponto e vírgula, cada um por suas duas extremidades (-S1:13|-K1:A1), seu número ou seu ID; entre as mesmas extremidades, um número em seguida indica um fio (-S1:13|-K1:A1|12), #2 o segundo (padrão: todos os fios da fonte)
 Only {}	Somente {}
 Only {} of {} items were sent: {} cannot be written ({})	Somente {} de {} itens foram enviados: não é possível gravar {} ({})
 Open area	Área aberta
@@ -2100,6 +2106,7 @@ Sensor	Sensor
 Sensor and measurement	Sensores e medição
 Sensor, measuring transducer	Sensor, transdutor de medição
 Sensors	Sensores
+Separator of the fields: semicolon (default), comma or tab	Separador dos campos: semicolon (ponto e vírgula, padrão), comma (vírgula) ou tab (tabulação)
 Sequential (1, 2, 3 …)	Sequencial (1, 2, 3 …)
 Serial number	Número de série
 Service unit	Unidade de conservação
@@ -2268,7 +2275,6 @@ Suitable for drag chains	Adequado para esteiras porta-cabos
 Sum	Soma
 Sun {} h a year, {} h where it shines longest	Sol {} h por ano, {} h onde brilha por mais tempo
 Supplementary bonding	Equipotencialização suplementar
-Supplementary field	Campo complementar
 Supplementary fields	Campos complementares
 Suppliers	Fornecedores
 Supply and metering	Alimentação e medição
@@ -2727,10 +2733,10 @@ Unit of length of imported 3D models that name none	Unidade de comprimento dos m
 Unit of measurement	Unidade de medida
 Unit price	Preço unitário
 Unknown cable {}	Cabo desconhecido {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Conjunto de caracteres desconhecido {}, use utf-8, utf-8-bom ou windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Escopo de cópia {} desconhecido: informe full, without_reports, header ou interactive
 Unknown function {}	Função desconhecida {}
 Unknown function {} in the formula	Função desconhecida {} na fórmula
-Unknown handle: {}	Ponto de fixação desconhecido: {}
 Unknown job {}	Ordem desconhecida {}
 Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
@@ -2742,6 +2748,7 @@ Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arqu
 Unknown placeholder {} in the text of the bookmarks	Marcador {} desconhecido no texto dos marcadores do PDF
 Unknown revision	Revisão desconhecida
 Unknown scope {}, use all or new	Escopo desconhecido {}, use all ou new
+Unknown separator {}, use semicolon, comma or tab	Separador desconhecido {}, use semicolon, comma ou tab
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown source {}, use panel, harness or all	Origem desconhecida {}, use panel, harness ou all
 Unknown symbol '{}'	Símbolo desconhecido '{}'
@@ -2827,6 +2834,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Que
 Whole drawing	Desenho inteiro
 Width (mm)	Largura (mm)
 Winding connection	Ligação do enrolamento
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	O Windows-1252 não tem o caractere {} ({}): salve a lista em UTF-8 ou altere o texto
 Wire assigned to unknown cable {}	Fio atribuído a cabo desconhecido {}
 Wire colour GNYE is reserved for protective conductors ({})	A cor de fio GNYE é reservada para condutores de proteção ({})
 Wire colours and cross-sections	Cores e seções transversais dos fios

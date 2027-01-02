@@ -625,6 +625,8 @@ Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
+By description	Kuvauksen mukaan
+By identifier	Tunnuksen mukaan
 By macro	Makron mukaan
 By page	Sivun mukaan
 By placement: the end placed first	Sijoituksen mukaan: ensin sijoitettu pää
@@ -1880,6 +1882,7 @@ From the left end	Vasemmasta päästä
 From the light the surfaces of the room reflect to the eyes	Valosta, jonka tilan pinnat heijastavat silmiin
 From the lowest level up to the next one; move it to its place in the building's floor plan	Alimmasta kerroksesta seuraavaan; siirrä se paikalleen rakennuksen pohjapiirroksessa
 From the part data	Osan tiedoista
+From the point clicked to where it goes, to the right and down	Napsautetusta pisteestä sijoituspaikkaan, oikealle ja alas
 From the schematic: the devices behind each protective device, their connections and cables; the lengths of the 3D routes.	Kytkentäkaaviosta: kunkin suojalaitteen takana olevat laitteet, niiden kytkennät ja kaapelit sekä 3D-reittien pituudet.
 From the standard {}: copy it to change it	Standardista {}: kopioi muuttaaksesi
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Alusta uloskäynnille rakennuksen pohjapiirroksessa; valaistusnäkymässä niitä vedetään, kaksoisnapsautus reitillä lisää pisteen
@@ -1993,6 +1996,7 @@ Halfway up the front or right slope; move it to its place	Etu- tai oikean lappee
 Hand off as a job	Luovuta työnä
 Handed off as job {}	Luovutettu työnä {}
 Handle	Tartuntapiste
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Sijoitettavan tartuntapiste, siirtymä, keskitys, toisto ja pituus. Esikatselu näyttää, mitä napsautus tekee.
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
@@ -2169,6 +2173,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Rimaj�
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Selaimessa toimivat vain palvelut, jotka sallivat pyynnöt verkkosivuilta (Anthropic sallii; Ollamalle aseta OLLAMA_ORIGINS).
 In the filtered rows	Suodatetuissa riveissä
 In the middle of the first wire	Ensimmäisen johdon keskelle
+In the middle of the free space: between its neighbours, else on its rail or face	Vapaan tilan keskelle: naapurien väliin, muuten kiskolleen tai pinnalleen
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sivueditorissa, symbolieditorissa, pohjapiirroksessa ja kenttänäkymässä; ei koskaan tulosteta eikä viedä
 In the project	Projektissa
@@ -3206,6 +3211,7 @@ Origin of the plant	Laitoksen origo
 Origin x	Origo x
 Origin y	Origo y
 Origin z	Origo z
+Original designation	Alkuperäinen tunnus
 Other data of the project changed: {}	Muut projektin tiedot muuttuivat: {}
 Other files: {} of {} ticked	Muut tiedostot: {} / {} valittu
 Other folder…	Muu kansio…
@@ -3432,6 +3438,7 @@ Place {} devices in a row	Sijoita {} laitetta riviin
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
+Placed {} of {}: no room for more	Sijoitettu {} / {}: enemmälle ei ole tilaa
 Placed {}× in the project	Sijoitettu {}× projektissa
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Sijoitettu, ei kaaviossa: suojalaitetta ei ole valittu (valitse se ja käytä Lisää kaavioon)
 Placed, not in the schematic: {}	Sijoitettu, ei kaaviossa: {}
@@ -3441,6 +3448,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Paikkamerkit täy
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Paikkamerkit, kuten {MOTOR}, tunnuksissa, teksteissä ja toimintoteksteissä täytetään lisättäessä.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Paikkamerkit: {n} laskuri (lasketaan muun tekstin kunkin arvon mukaan), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Ilman merkkiä {n} saman tekstin yhteydet jakavat saman numeron.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Paikkamerkit: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Sijoitusasetukset
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
@@ -4072,6 +4080,7 @@ Save page as template…	Tallenna sivu mallina…
 Save programs…	Tallenna ohjelmat…
 Save removal list…	Tallenna poistoluettelo…
 Save scheme	Tallenna malli
+Save selected wires…	Tallenna valitut johdot…
 Save selection as macro…	Tallenna valinta makrona…
 Save shared projects to the project server automatically	Tallenna jaetut projektit projektipalvelimelle automaattisesti
 Save the box content as the macro in the library	Tallenna laatikon sisältö makrona kirjastoon
@@ -4469,6 +4478,7 @@ Sort by designation	Lajittele nimityksen mukaan
 Sort by number	Järjestä numeron mukaan
 Sort order	Lajittelujärjestys
 Sort pages by designation	Lajittele sivut tunnuksen mukaan
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Lajittelee kunkin tason tunnukset kerran; sen jälkeen niitä voi taas siirtää käsin
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Lajittelee sivut osioidensa sisällä tunnuksensa mukaan: sivupuun tasot ja dokumenttilajien järjestys (rakennetunnusten hallinta)
 Source (newer)	Lähde (uudempi)
 Source and target	Lähde ja kohde
@@ -4944,6 +4954,7 @@ The list changed since it was shown. Try again.	Luettelo on muuttunut näyttämi
 The list changed since it was shown; nothing was changed.	Luettelo on muuttunut näyttämisen jälkeen; mitään ei muutettu.
 The list is not complete.	Luettelo ei ole täydellinen.
 The list of known computers cannot be read: {}	Tunnettujen tietokoneiden luetteloa ei voi lukea: {}
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Luettelo näytetyllä sivulla valituista johdoista, viedyistä tai ei; niitä ei merkitä viedyiksi
 The list stays in the copy, as the project property \"Replaced values\".	Luettelo säilyy kopiossa projektin ominaisuutena \"Replaced values\".
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
 The lock was refused	Lukitus evättiin
@@ -5560,6 +5571,7 @@ What its devices are for (IEC 81346-2): gives them the letters of the project's 
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What stays as it is	Mikä jää ennalleen
 What the copy holds	Mitä kopio sisältää
+What the identifier was called before it was renamed for the first time	Mikä tunnus oli ennen kuin se nimettiin uudelleen ensimmäisen kerran
 What the merge would find cannot be told. Nothing was changed yet	Ei voida sanoa, mitä yhdistäminen löytäisi. Mitään ei ole vielä muutettu
 What the program told since it was started: messages, warnings and errors with their time	Mitä ohjelma on ilmoittanut käynnistyksestä lähtien: viestit, varoitukset ja virheet aikoineen
 What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa

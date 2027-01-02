@@ -160,6 +160,7 @@ Approvals	Engedélyek
 Approved by	Jóváhagyta
 Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
+As drawn	Ahogy rajzolva
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 Author of the last revision	Az utolsó revízió szerzője
@@ -319,6 +320,7 @@ Changeover switch, cam operated	Átkapcsoló, bütyökműködtetésű
 Changeover switch, cam profile operated	Átkapcsoló, vezérlőpálya-működtetésű
 Changeover switch, manually operated	Átkapcsoló, kézi működtetésű
 Changeover switch, roller operated	Átkapcsoló, görgőműködtetésű
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	A lista karakterkészlete: utf-8 (alapértelmezett), utf-8-bom (BOM jellel) vagy windows-1252; a belőle hiányzó karakter hiba
 Check schemes	Ellenőrzési sémák
 Check valve	Visszacsapószelep
 Checked	Ellenőrizve
@@ -1420,6 +1422,7 @@ No symbol {} in the project	Nincs {} szimbólum a projektben
 No template of the user is named {}	A felhasználónak nincs {} nevű sablonja
 No terminal {}	Nincs {} sorkapocs
 No window {}	Nincs ilyen ablak: {}
+No wire {} in the list	Nincs {} vezeték a listában
 No wires at the pins of {}	Nincs vezeték a(z) {} lábain
 Nominal discharge current	Névleges levezetési áram
 Non-return valve	Visszacsapó szelep
@@ -1491,6 +1494,8 @@ OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
 Observer {}	Megfigyelő {}
 Octagon	Nyolcszög
+Of the free space	A szabad hely szerint
+Of the nearest rail or duct	A legközelebbi sín vagy csatorna szerint
 Office	Iroda
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
@@ -1509,6 +1514,7 @@ Only another enclosure can be bayed there	Oda csak egy másik szekrény sorolhat
 Only devices are mounted on a rail	Sínre csak készülékek szerelhetők
 Only revisions that are not released can be submitted	Csak a ki nem adott revíziók küldhetők be
 Only symbols of the symbol library can be scaled	Csak a szimbólumtár szimbólumai méretezhetők
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Csak ezek a vezetékek, pontosvesszővel elválasztva, mindegyik a két végével (-S1:13|-K1:A1), a számával vagy az azonosítójával; azonos végek között a mögöttük álló szám egy vezetéket jelöl (-S1:13|-K1:A1|12), a #2 a másodikat (alapértelmezés: a forrás összes vezetéke)
 Only {}	Csak {}
 Only {} of {} items were sent: {} cannot be written ({})	Csak {} elem lett elküldve ennyiből: {}; {} nem írható ({})
 Open area	Nyílt terület
@@ -1662,7 +1668,6 @@ Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
-Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part {} has no position number in the bill of materials	A(z) {} alkatrésznek nincs pozíciószáma az anyagjegyzékben
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
@@ -2096,6 +2101,7 @@ Sensor	Érzékelő
 Sensor and measurement	Érzékelés és mérés
 Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
+Separator of the fields: semicolon (default), comma or tab	A mezők elválasztója: semicolon (pontosvessző, alapértelmezett), comma (vessző) vagy tab (tabulátor)
 Sequential (1, 2, 3 …)	Folyamatos (1, 2, 3 …)
 Serial number	Sorozatszám
 Service unit	Levegő-előkészítő egység
@@ -2264,7 +2270,6 @@ Suitable for drag chains	Energialáncba alkalmas
 Sum	Összeg
 Sun {} h a year, {} h where it shines longest	Nap {} óra évente, {} óra ott, ahol a legtovább süt
 Supplementary bonding	Kiegészítő védő-potenciálkiegyenlítés
-Supplementary field	Kiegészítő mező
 Supplementary fields	Kiegészítő mezők
 Suppliers	Szállítók
 Supply and metering	Betáplálás és mérés
@@ -2720,10 +2725,10 @@ Unit of length of imported 3D models that name none	Mértékegységet nem megad�
 Unit of measurement	Mértékegység
 Unit price	Egységár
 Unknown cable {}	Ismeretlen kábel: {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Ismeretlen karakterkészlet: {}, használja ezt: utf-8, utf-8-bom vagy windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Ismeretlen másolási terjedelem: {}; adja meg a full, without_reports, header vagy interactive értéket
 Unknown function {}	Ismeretlen függvény: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
-Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown job {}	Ismeretlen megbízás: {}
 Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
@@ -2735,6 +2740,7 @@ Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
 Unknown scope {}, use all or new	Ismeretlen terjedelem: {}, használja ezt: all vagy new
+Unknown separator {}, use semicolon, comma or tab	Ismeretlen elválasztó: {}, használja ezt: semicolon, comma vagy tab
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown source {}, use panel, harness or all	Ismeretlen forrás: {}, használja ezt: panel, harness vagy all
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
@@ -2820,6 +2826,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki 
 Whole drawing	Teljes rajz
 Width (mm)	Szélesség (mm)
 Winding connection	Tekercskapcsolás
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	A Windows-1252 nem tartalmazza ezt a karaktert: {} ({}): mentse a listát UTF-8-ban, vagy módosítsa a szöveget
 Wire assigned to unknown cable {}	A vezeték ismeretlen kábelhez van rendelve: {}
 Wire colour GNYE is reserved for protective conductors ({})	A GNYE érszín a védővezetők számára van fenntartva ({})
 Wire colours and cross-sections	Érszínek és keresztmetszetek

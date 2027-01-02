@@ -162,6 +162,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
+As drawn	Zoals getekend
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
@@ -322,6 +323,7 @@ Changeover switch, cam operated	Omschakelaar, nokbediend
 Changeover switch, cam profile operated	Omschakelaar, curvebediend
 Changeover switch, manually operated	Omschakelaar, handbediend
 Changeover switch, roller operated	Omschakelaar, rolbediend
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Tekenset van de lijst: utf-8 (standaard), utf-8-bom (met byte order mark) of windows-1252; een teken dat erin ontbreekt is een fout
 Check schemes	Controleschema's
 Check valve	Terugslagklep
 Checked	Gecontroleerd
@@ -1424,6 +1426,7 @@ No symbol {} in the project	Geen symbool {} in het project
 No template of the user is named {}	Geen sjabloon van de gebruiker heet {}
 No terminal {}	Geen klem {}
 No window {}	Geen raam {}
+No wire {} in the list	Geen draad {} in de lijst
 No wires at the pins of {}	Geen draden aan de pinnen van {}
 Nominal discharge current	Nominale ontladingsstroom
 Non-return valve	Terugslagventiel
@@ -1498,6 +1501,8 @@ OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Observer {}	Waarnemer {}
 Octagon	Achthoek
+Of the free space	Van de vrije ruimte
+Of the nearest rail or duct	Van de dichtstbijzijnde rail of goot
 Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1516,6 +1521,7 @@ Only another enclosure can be bayed there	Daar kan alleen een andere behuizing a
 Only devices are mounted on a rail	Alleen apparaten worden op een rail gemonteerd
 Only revisions that are not released can be submitted	Alleen revisies die niet zijn vrijgegeven, kunnen worden ingediend
 Only symbols of the symbol library can be scaled	Alleen symbolen uit de symboolbibliotheek kunnen worden geschaald
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Alleen deze draden, gescheiden door puntkomma's, elk met zijn twee uiteinden (-S1:13|-K1:A1), zijn nummer of zijn ID; tussen dezelfde uiteinden geeft een nummer erachter één draad aan (-S1:13|-K1:A1|12), #2 de tweede (standaard: alle draden van de bron)
 Only {}	Alleen {}
 Only {} of {} items were sent: {} cannot be written ({})	Slechts {} van {} items zijn verzonden: kan {} niet schrijven ({})
 Open area	Open ruimte
@@ -2103,6 +2109,7 @@ Sensor	Sensor
 Sensor and measurement	Sensoren en meting
 Sensor, measuring transducer	Sensor, meetomvormer
 Sensors	Sensoren
+Separator of the fields: semicolon (default), comma or tab	Scheidingsteken van de velden: semicolon (puntkomma, standaard), comma (komma) of tab
 Sequential (1, 2, 3 …)	Doorlopend (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Verzorgingseenheid
@@ -2271,7 +2278,6 @@ Suitable for drag chains	Geschikt voor sleepkettingen
 Sum	Som
 Sun {} h a year, {} h where it shines longest	Zon {} uur per jaar, {} uur waar die het langst schijnt
 Supplementary bonding	Aanvullende potentiaalvereffening
-Supplementary field	Aanvullend veld
 Supplementary fields	Aanvullende velden
 Suppliers	Leveranciers
 Supply and metering	Voeding en meting
@@ -2731,10 +2737,10 @@ Unit of length of imported 3D models that name none	Lengte-eenheid van geïmport
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Onbekende tekenset {}, gebruik utf-8, utf-8-bom of windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
-Unknown handle: {}	Onbekend grijppunt: {}
 Unknown job {}	Onbekende opdracht {}
 Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
@@ -2746,6 +2752,7 @@ Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestands
 Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
 Unknown scope {}, use all or new	Onbekend bereik {}, gebruik all of new
+Unknown separator {}, use semicolon, comma or tab	Onbekend scheidingsteken {}, gebruik semicolon, comma of tab
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown source {}, use panel, harness or all	Onbekende bron {}, gebruik panel, harness of all
 Unknown symbol '{}'	Onbekend symbool '{}'
@@ -2832,6 +2839,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie
 Whole drawing	Hele tekening
 Width (mm)	Breedte (mm)
 Winding connection	Wikkelingschakeling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 heeft het teken {} niet ({}): sla de lijst op in UTF-8 of wijzig de tekst
 Wire assigned to unknown cable {}	Draad toegewezen aan onbekende kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	De draadkleur GNYE is voorbehouden aan beschermingsleidingen ({})
 Wire colours and cross-sections	Draadkleuren en doorsneden

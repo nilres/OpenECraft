@@ -332,6 +332,7 @@ Approvers: {}	Genehmiger: {}	Approbateurs : {}	Aprobadores: {}
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Flächen mit einer eigenen Füllfarbe werden in der Farbe ihrer Linie gefüllt.	Les surfaces remplies d'une couleur propre sont remplies de la couleur de leur ligne.	Las áreas rellenas con un color propio se rellenan con el color de su línea.
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
+As drawn	Wie gezeichnet	Comme dessiné	Como se dibuja
 Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
@@ -559,6 +560,7 @@ Changeover switch, cam profile operated	Umschalter, kurvenbetätigt	Inverseur, �
 Changeover switch, manually operated	Umschalter, handbetätigt	Inverseur, à commande manuelle	Conmutador, accionado manualmente
 Changeover switch, roller operated	Umschalter, rollenbetätigt	Inverseur, à galet	Conmutador, accionado por rodillo
 Changes of released pages	Änderungen freigegebener Seiten	Modifications de pages libérées	Cambios de páginas liberadas
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Zeichensatz der Liste: utf-8 (Vorgabe), utf-8-bom (mit Byte Order Mark) oder windows-1252; ein Zeichen, das ihm fehlt, ist ein Fehler	Jeu de caractères de la liste : utf-8 (par défaut), utf-8-bom (avec indicateur d'ordre des octets) ou windows-1252 ; un caractère qui y manque est une erreur	Juego de caracteres de la lista: utf-8 (por defecto), utf-8-bom (con marca de orden de bytes) o windows-1252; un carácter que le falte es un error
 Charging point {}	Ladepunkt {}	Point de charge {}	Punto de carga {}
 Check scheme in use	Verwendetes Prüfschema	Schéma de vérification utilisé	Esquema de comprobación en uso
 Check scheme {} comes from standard {}, further down the list than {}	Das Prüfschema {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le schéma de vérification {} vient de la norme {}, plus bas dans la liste que {}	El esquema de comprobación {} viene de la norma {}, más abajo en la lista que {}
@@ -2016,6 +2018,7 @@ No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} a
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
 No wall {}	Keine Wand {}	Pas de mur {}	No hay pared {}
 No window {}	Kein Fenster {}	Aucune fenêtre {}	Ninguna ventana {}
+No wire {} in the list	Keine Leitung {} in der Liste	Aucun fil {} dans la liste	Ningún hilo {} en la lista
 No wires at the pins of {}	Keine Verbindungen an den Pins von {}	Aucun fil aux broches de {}	No hay cables en los pines de {}
 No working section named {}	Kein Arbeitsabschnitt namens {}	Aucune section de travail nommée {}	No hay ninguna sección de trabajo llamada {}
 No {} replacement table {}	Keine Ersetzungstabelle {1} auf Ebene {0}	Aucune table de remplacement {1} au niveau {0}	Ninguna tabla de sustitución {1} en el nivel {0}
@@ -2127,6 +2130,8 @@ Objects are copied onto a schematic, overview or graphics page only; page {} is 
 Objects of records	Objekte von Datensätzen	Objets des enregistrements	Objetos de registros
 Observer {}	Beobachter {}	Observateur {}	Observador {}
 Octagon	Achteck	Octogone	Octógono
+Of the free space	Des freien Raums	De l'espace libre	Del espacio libre
+Of the nearest rail or duct	Der nächsten Schiene oder des nächsten Kanals	Du rail ou de la goulotte la plus proche	Del carril o canal más cercano
 Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
@@ -2156,6 +2161,7 @@ Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothe
 Only the command {} changes what is protected	Nur der Befehl {} ändert, was geschützt ist	Seule la commande {} modifie ce qui est protégé	Solo el comando {} cambia lo que está protegido
 Only the last name of {} may have an index	Nur der letzte Name von {} darf einen Index haben	Seul le dernier nom de {} peut avoir un indice	Solo el último nombre de {} puede tener un índice
 Only the pages of this working section (list_working_sections): its pages, or those its devices or cables are drawn on	Nur die Seiten dieses Arbeitsabschnitts (list_working_sections): seine Seiten oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind	Seulement les pages de cette section de travail (list_working_sections) : ses pages, ou celles où ses appareils ou câbles sont dessinés	Solo las páginas de esta sección de trabajo (list_working_sections): sus páginas, o aquellas en las que están dibujados sus dispositivos o cables
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Nur diese Leitungen, durch Semikolon getrennt, jede mit ihren beiden Enden (-S1:13|-K1:A1), ihrer Nummer oder ihrer ID; zwischen denselben Enden benennt eine Nummer dahinter eine Leitung (-S1:13|-K1:A1|12), #2 die zweite (Vorgabe: alle Leitungen der Quelle)	Seulement ces fils, séparés par des points-virgules, chacun par ses deux extrémités (-S1:13|-K1:A1), son numéro ou son ID ; entre les mêmes extrémités, un numéro à la suite désigne un fil (-S1:13|-K1:A1|12), #2 le deuxième (par défaut : tous les fils de la source)	Solo estos hilos, separados por punto y coma, cada uno por sus dos extremos (-S1:13|-K1:A1), su número o su ID; entre los mismos extremos, un número a continuación designa un hilo (-S1:13|-K1:A1|12), #2 el segundo (por defecto: todos los hilos de la fuente)
 Only {}	Nur {}	Seulement {}	Solo {}
 Only {} of {} items were sent: {} cannot be written ({})	Nur {} von {} Elementen wurden gesendet: {} kann nicht geschrieben werden ({})	Seuls {} éléments sur {} ont été envoyés : impossible d'écrire {} ({})	Solo se enviaron {} de {} elementos: no se puede escribir {} ({})
 Open area	Antipanikbereich	Zone antipanique	Zona antipánico
@@ -2971,6 +2977,7 @@ Sensor	Sensor	Capteur	Sensor
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
 Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
+Separator of the fields: semicolon (default), comma or tab	Trennzeichen der Felder: semicolon (Semikolon, Vorgabe), comma (Komma) oder tab (Tabulator)	Séparateur des champs : semicolon (point-virgule, par défaut), comma (virgule) ou tab (tabulation)	Separador de los campos: semicolon (punto y coma, por defecto), comma (coma) o tab (tabulador)
 Separator {} of {} is the prefix of {}: {} would read as a level of {} or as {}	Das Trennzeichen {} von {} ist das Präfix von {}: {} wäre eine Ebene von {} oder {}	Le séparateur {} de {} est le préfixe de {} : {} se lirait comme un niveau de {} ou comme {}	El separador {} de {} es el prefijo de {}: {} se leería como un nivel de {} o como {}
 Separator {} of {} must not contain letters, digits, blanks, the signs & / : or reserved characters	Das Trennzeichen {} von {} darf keine Buchstaben, Ziffern, Leerzeichen, die Zeichen & / : oder reservierte Zeichen enthalten	Le séparateur {} de {} ne doit contenir ni lettres, ni chiffres, ni espaces, ni les signes & / :, ni caractères réservés	El separador {} de {} no debe contener letras, dígitos, espacios, los signos & / : ni caracteres reservados
 Sequential (1, 2, 3 …)	Fortlaufend (1, 2, 3 …)	Séquentiel (1, 2, 3 …)	Secuencial (1, 2, 3 …)
@@ -3184,7 +3191,6 @@ Suitable for drag chains	Schleppkettentauglich	Adapté aux chaînes porte-câble
 Sum	Summe	Somme	Suma
 Sun {} h a year, {} h where it shines longest	Sonne {} h im Jahr, {} h, wo sie am längsten scheint	Soleil {} h par an, {} h là où il brille le plus longtemps	Sol {} h al año, {} h donde da más tiempo
 Supplementary bonding	Zusätzlicher Schutzpotentialausgleich	Liaison équipotentielle supplémentaire	Conexión equipotencial suplementaria
-Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
 Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply and metering	Einspeisung und Messung	Alimentation et comptage	Alimentación y medida
@@ -4106,13 +4112,13 @@ Units {} to {} are outside the rack ({} U)	Die Einheiten {} bis {} liegen außer
 Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les unités {} à {} sont occupées par {}	Las unidades {} a {} están ocupadas por {}
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Unbekannter Zeichensatz {}, möglich sind utf-8, utf-8-bom oder windows-1252	Jeu de caractères inconnu {}, utiliser utf-8, utf-8-bom ou windows-1252	Juego de caracteres desconocido {}, usar utf-8, utf-8-bom o windows-1252
 Unknown connection point attribute: {}	Unbekanntes Attribut eines Anschlusspunkts: {}	Attribut de point de connexion inconnu : {}	Atributo de punto de conexión desconocido: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} dans le format	Campo desconocido {} en el formato
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
-Unknown handle: {}	Unbekannter Anfasspunkt: {}	Point d'accroche inconnu : {}	Punto de agarre desconocido: {}
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
 Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
@@ -4130,6 +4136,7 @@ Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriét�
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown scope {}, use all or new	Unbekannter Umfang {}, möglich sind all oder new	Étendue inconnue {}, utiliser all ou new	Alcance desconocido {}, usar all o new
+Unknown separator {}, use semicolon, comma or tab	Unbekanntes Trennzeichen {}, möglich sind semicolon, comma oder tab	Séparateur inconnu {}, utiliser semicolon, comma ou tab	Separador desconocido {}, usar semicolon, comma o tab
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}
 Unknown source {}, use panel, harness or all	Unbekannte Quelle {}, panel, harness oder all verwenden	Source inconnue {}, utilisez panel, harness ou all	Fuente desconocida {}, use panel, harness o all
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido
@@ -4241,6 +4248,7 @@ Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
 Window or door contact	Fenster- oder Türkontakt	Contact de fenêtre ou de porte	Contacto de ventana o puerta
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 hat das Zeichen {} nicht ({}): die Liste in UTF-8 speichern oder den Text ändern	Windows-1252 n'a pas le caractère {} ({}) : enregistrer la liste en UTF-8 ou modifier le texte	Windows-1252 no tiene el carácter {} ({}): guardar la lista en UTF-8 o cambiar el texto
 Wire assigned to unknown cable {}	Leitung einem unbekannten Kabel zugewiesen {}	Fil affecté à un câble inconnu {}	Hilo asignado a un cable desconocido {}
 Wire colour GNYE is reserved for protective conductors ({})	Die Aderfarbe GNYE ist Schutzleitern vorbehalten ({})	La couleur GNYE est réservée aux conducteurs de protection ({})	El color GNYE está reservado a los conductores de protección ({})
 Wire colours and cross-sections	Aderfarben und Querschnitte	Couleurs et sections des fils	Colores y secciones de los cables

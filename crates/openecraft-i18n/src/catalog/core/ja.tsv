@@ -148,6 +148,7 @@ Approvals	認証
 Approved by	承認者
 Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
+As drawn	描いたとおり
 Asset number	資産番号
 Assumed	推定
 Author of the last revision	最終リビジョンの作成者
@@ -297,6 +298,7 @@ Changeover switch, cam operated	切替スイッチ (カム操作)
 Changeover switch, cam profile operated	切替スイッチ (カムプロファイル操作)
 Changeover switch, manually operated	切替スイッチ (手動操作)
 Changeover switch, roller operated	切替スイッチ (ローラー操作)
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	リストの文字コード: utf-8 (既定)、utf-8-bom (BOM 付き) または windows-1252。含まれない文字はエラーになります
 Check schemes	チェックスキーム
 Check valve	逆止弁
 Checked	チェック済み
@@ -1364,6 +1366,7 @@ No symbol {} in the project	プロジェクトにシンボル {} がありませ
 No template of the user is named {}	{} という名前のユーザーテンプレートはありません
 No terminal {}	端子 {} はありません
 No window {}	窓 {} はありません
+No wire {} in the list	リストに電線 {} がありません
 No wires at the pins of {}	{} のピンに電線がありません
 Nominal discharge current	公称放電電流
 Non-return valve	逆止弁
@@ -1428,6 +1431,8 @@ OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
 Octagon	8角形
+Of the free space	空きスペースに合わせる
+Of the nearest rail or duct	最も近いレールまたはダクトに合わせる
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -1446,6 +1451,7 @@ Only another enclosure can be bayed there	そこに連結できるのは別の�
 Only devices are mounted on a rail	レールに取り付けられるのは機器だけです
 Only revisions that are not released can be submitted	提出できるのはリリースされていないリビジョンのみです
 Only symbols of the symbol library can be scaled	シンボルライブラリのシンボルだけを拡大縮小できます
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	これらの電線のみ。セミコロン区切りで、それぞれ両端 (-S1:13|-K1:A1)、番号または ID で指定します。両端が同じ場合は後ろの番号で 1 本を指定し (-S1:13|-K1:A1|12)、#2 は 2 番目です (既定: 対象のすべての電線)
 Only {}	{} のみ
 Only {} of {} items were sent: {} cannot be written ({})	{1} 件中 {0} 件の項目のみ送信されました: {2} に書き込めません ({3})
 Open area	開放領域
@@ -1595,7 +1601,6 @@ Part description	部品の説明
 Part differs	部品が異なります
 Part note	部品の備考
 Part numbers	部品番号
-Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part {} has no position number in the bill of materials	部品 {} には部品表の位置番号がありません
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
@@ -2025,6 +2030,7 @@ Sensor	センサー
 Sensor and measurement	センサーと計測
 Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
+Separator of the fields: semicolon (default), comma or tab	フィールドの区切り: semicolon (セミコロン、既定)、comma (コンマ) または tab (タブ)
 Sequential (1, 2, 3 …)	連番 (1、2、3 …)
 Serial number	シリアル番号
 Service unit	エアサービスユニット
@@ -2191,7 +2197,6 @@ Suitable for drag chains	ケーブルキャリア対応
 Sum	合計
 Sun {} h a year, {} h where it shines longest	日照 年間 {} 時間、最長で {} 時間
 Supplementary bonding	補助等電位ボンディング
-Supplementary field	補足フィールド
 Supplementary fields	補足フィールド
 Suppliers	仕入先
 Supply and metering	受電と計量
@@ -2616,10 +2621,10 @@ Unexpected {}	予期しない {}
 Unit of measurement	測定単位
 Unit price	単価
 Unknown cable {}	不明なケーブル {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	不明な文字コード: {}。utf-8、utf-8-bom または windows-1252 を使用してください
 Unknown copy scope {}: give full, without_reports, header or interactive	不明なコピー範囲 {}: full、without_reports、header、interactive のいずれかを指定してください
 Unknown function {}	不明な関数 {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
-Unknown handle: {}	不明な基準点: {}
 Unknown job {}	不明なジョブ {}
 Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
@@ -2631,6 +2636,7 @@ Unknown placeholder {} in the file name	ファイル名に不明なプレース�
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
+Unknown separator {}, use semicolon, comma or tab	不明な区切り: {}。semicolon、comma または tab を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください
 Unknown symbol '{}'	不明なシンボル '{}'
@@ -2716,6 +2722,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	最
 Whole drawing	図面全体
 Width (mm)	幅 (mm)
 Winding connection	巻線結線
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 に文字 {} はありません ({})。リストを UTF-8 で保存するか、テキストを変更してください
 Wire assigned to unknown cable {}	電線が不明なケーブル {} に割り当てられています
 Wire colour GNYE is reserved for protective conductors ({})	電線色 GNYE は保護導体用に予約されています ({})
 Wire colours and cross-sections	電線色と断面積
