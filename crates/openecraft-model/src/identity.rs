@@ -196,8 +196,8 @@ impl Project {
     /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
     /// import scheme, an export profile and a numbering scheme of the revision index by its name; a
     /// segment definition by its key, a stored script by its name, a numbering scheme by the kind it numbers, a comparison scheme, a macro
-    /// with parameters and an update scheme of macros by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 32] {
+    /// with parameters and an update scheme of macros, a workflow bundle and a numbering scheme of terminals and pins by their names.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 33] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -235,6 +235,7 @@ impl Project {
             ("component_class", names(&self.component_classes, |m| &m.name)),
             ("workflow_bundle", names(&self.scheme_bundles.bundles, |b| &b.name)),
             ("macro_update_scheme", names(&self.macro_update_schemes, |s| &s.name)),
+            ("member_numbering", names(&self.member_numberings, |s| &s.name)),
         ]
     }
 
@@ -465,7 +466,7 @@ impl Project {
         list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
             let held = &mut self.model_options;
-            held.switched_off_pages.iter_mut().chain(&mut held.lost).for_each(|p| item_refs(&mut p.item, names, &cables, &mut sym, &mut cable));
+            held.off_pages_mut().for_each(|p| item_refs(&mut p.item, names, &cables, &mut sym, &mut cable));
         }
     }
 

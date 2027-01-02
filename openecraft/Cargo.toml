@@ -51,6 +51,8 @@ openecraft-remote = { path = "../crates/openecraft-remote", features = ["test-su
 openecraft-panes = { path = "../crates/openecraft-panes", features = ["test-support"] }
 # The stand-in for gh, and the project of a commit.
 openecraft-git = { path = "../crates/openecraft-git", features = ["test-support"] }
+# The projects the tests build symbol by symbol (`testkit::Kit`).
+openecraft-core = { path = "../crates/openecraft-core", features = ["testkit"] }
 # The time limits of the tests of a PLC outside the simulation.
 openecraft-base = { path = "../crates/openecraft-base" }
 # The conventions test of the editor's steps reads the source as a syntax tree (`conventions/steps.rs`).

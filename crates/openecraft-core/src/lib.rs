@@ -8,6 +8,7 @@ pub use openecraft_base::{
     cancel, charset, child, error_kind, finite, format_lang, formula, fsys, geom, issue, item_number, keywords, limits, parallel, params, phases, qr, raster, sexpr, sort_key, table, text_height, ttf, units, uuid, wallscan, xlsx, xml, zip,
 };
 pub use openecraft_design::{
+    adoption,
     beyond,
     bill,
     cable_ends,
@@ -20,6 +21,7 @@ pub use openecraft_design::{
     conndef,
     core_rules,
     device_boxes,
+    drawn_jumpers,
     dxf_header,
     electrical,
     electrofluid,
@@ -39,6 +41,8 @@ pub use openecraft_design::{
     macro_class,
     macros,
     manufacturing,
+    member_numbers,
+    member_order,
     netlist,
     ops,
     panel,
@@ -56,7 +60,9 @@ pub use openecraft_design::{
     routing,
     routing3d,
     rules,
+    section_cut,
     shield_point,
+    shield_symbol,
     shortcircuit,
     shortest,
     sizing,
@@ -64,6 +70,7 @@ pub use openecraft_design::{
     structure_boxes,
     structure_edit,
     symbol_inputs,
+    terminal_join,
     tracking,
     wirenum,
 };

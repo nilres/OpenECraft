@@ -66,6 +66,17 @@ fn what_names_a_cable_follows_when_two_change_places() {
     assert_eq!([prj.pages[0].cable_defs[0].cable_ref.id(), prj.pages[0].cable_defs[1].cable_ref.id()], [Some(first), Some(second)], "bound to their rows");
 }
 
+#[test]
+fn a_tag_a_device_has_too_goes_to_no_other_cable() {
+    let with_device = |tags: &[&str], tag: &str| {
+        let mut prj = project(tags);
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj
+    };
+    assert_eq!(numbered(with_device(&["-W2", "-W1"], "-W1"), &Options::default()), ["-W2", "-W3"]);
+    assert_eq!(numbered(with_device(&["-W1", "-W5"], "-W1"), &Options::default()), ["-W1", "-W2"], "its own it may keep");
+}
+
 /// Every cable once more through the whole project took 15 s here.
 #[test]
 fn a_large_project_is_numbered_in_one_pass() {

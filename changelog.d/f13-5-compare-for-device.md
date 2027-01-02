@@ -1,0 +1,1 @@
+- **Compare parts for a device:** the part selection of a device has checkboxes in its tree; *Compare parts* sets up to ten checked parts side by side, and the one chosen there becomes the part of the device.
