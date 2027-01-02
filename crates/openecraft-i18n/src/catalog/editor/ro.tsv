@@ -540,7 +540,6 @@ Circuits of a generic manifold	Circuitele unui distribuitor generic
 Circuits of the schematic	Circuitele schemei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Clasa protecției contra trăsnetului: distanța dintre conductoarele de coborâre, ochiul acoperișurilor plate și unghiul de protecție
 Class {}	Clasa {}
-Classification	Clasificare
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor și alți agenți pot folosi proiectul deschis în editor prin Model Context Protocol. Doar programele de pe acest computer care au tokenul ajung la el.
 Clear	Golire
 Clear the search	Șterge căutarea
@@ -1701,8 +1700,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista pentru
 List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Listează textele tuturor funcțiilor de pe pagini ale dispozitivului selectat și preia unul la celelalte
 Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Listează textele tuturor funcțiilor de pe pagini ale dispozitivului selectat și preia unul la celelalte
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină

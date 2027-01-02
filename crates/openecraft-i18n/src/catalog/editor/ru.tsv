@@ -540,7 +540,6 @@ Circuits of a generic manifold	Контуры типового распреде�
 Circuits of the schematic	Цепи схемы
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Класс молниезащиты: расстояние между токоотводами, ячейка плоских крыш и защитный угол
 Class {}	Класс {}
-Classification	Классификация
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor и другие агенты могут работать с проектом, открытым в редакторе, через Model Context Protocol. Доступ есть только у программ на этом компьютере, у которых есть маркер.
 Clear	Очистить
 Clear the search	Очистить поиск
@@ -1700,8 +1699,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Список проектов
 Listening on {}	Прослушивание {}
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показывает тексты всех функций выбранного устройства на листах и переносит один на остальные
 Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показывает тексты всех функций выбранного устройства на листах и переносит один на остальные
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания

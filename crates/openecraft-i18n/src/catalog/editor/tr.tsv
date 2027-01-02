@@ -557,7 +557,6 @@ Circuits of a generic manifold	Genel bir kollektörün devreleri
 Circuits of the schematic	Şemanın devreleri
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Yıldırımdan korunma sisteminin sınıfı: iniş iletkenlerinin aralığı, düz çatıların gözü ve koruma açısı
 Class {}	Sınıf {}
-Classification	Sınıflandırma
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor ve diğer ajanlar, düzenleyicide açık olan projeyi Model Context Protocol üzerinden kullanabilir. Ona yalnızca bu bilgisayarda belirtece sahip programlar erişir.
 Clear	Temizle
 Clear the search	Aramayı temizle
@@ -1766,8 +1765,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Liste:
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Seçili cihazın sayfalardaki tüm fonksiyonlarının metinlerini listeler ve birini diğerlerine aktarır
 Lists and turns only the pages of a working section; the page open is always listed	Yalnızca bir çalışma bölümünün sayfalarını listeler ve gezer; açık sayfa her zaman listelenir
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Seçili cihazın sayfalardaki tüm fonksiyonlarının metinlerini listeler ve birini diğerlerine aktarır
 Live	Gerilim altında
 Load WASM plugin…	WASM eklentisi yükle…
 Load losses	Yük kayıpları

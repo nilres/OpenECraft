@@ -541,7 +541,6 @@ Circuits of a generic manifold	Circuiti di un collettore generico
 Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
 Class {}	Classe {}
-Classification	Classificazione
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
@@ -1702,8 +1701,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Elenco per
 List projects	Elenca progetti
 Listening on {}	In ascolto su {}
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Elenca i testi di tutte le funzioni del dispositivo selezionato sulle pagine e ne riporta uno sulle altre
 Lists and turns only the pages of a working section; the page open is always listed	Elenca e sfoglia solo le pagine di una sezione di lavoro; la pagina aperta è sempre in elenco
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Elenca i testi di tutte le funzioni del dispositivo selezionato sulle pagine e ne riporta uno sulle altre
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico

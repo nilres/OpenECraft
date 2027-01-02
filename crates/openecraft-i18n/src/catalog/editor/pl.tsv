@@ -541,7 +541,6 @@ Circuits of a generic manifold	Obiegi rozdzielacza ogólnego
 Circuits of the schematic	Obwody schematu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasa ochrony odgromowej: odstęp przewodów odprowadzających, oczko dachów płaskich i kąt ochronny
 Class {}	Klasa {}
-Classification	Klasyfikacja
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor i inni agenci mogą korzystać z projektu otwartego w edytorze przez Model Context Protocol. Dostęp mają tylko programy na tym komputerze, które mają token.
 Clear	Wyczyść
 Clear the search	Wyczyść wyszukiwanie
@@ -1703,8 +1702,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista dla
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Wyświetla teksty wszystkich funkcji wybranego urządzenia na stronach i przenosi jeden na pozostałe
 Lists and turns only the pages of a working section; the page open is always listed	Wyświetla i przegląda tylko strony sekcji roboczej; otwarta strona jest zawsze na liście
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Wyświetla teksty wszystkich funkcji wybranego urządzenia na stronach i przenosi jeden na pozostałe
 Live	Pod napięciem
 Load WASM plugin…	Wczytaj wtyczkę WASM…
 Load losses	Straty obciążeniowe

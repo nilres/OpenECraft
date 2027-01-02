@@ -541,7 +541,6 @@ Circuits of a generic manifold	Groepen van een generieke verdeler
 Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
 Class {}	Klasse {}
-Classification	Classificatie
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor en andere agents kunnen het in de editor geopende project gebruiken via het Model Context Protocol. Alleen programma's op deze computer met het token bereiken het.
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
@@ -1702,8 +1701,8 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Toont de functieteksten van alle functies van het geselecteerde apparaat op de pagina's en neemt er één over voor de andere
 Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Toont de functieteksten van alle functies van het geselecteerde apparaat op de pagina's en neemt er één over voor de andere
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
