@@ -161,6 +161,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
             optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
             optional("symbolic", Kind::Str, tr_const!("Symbolic address entered (empty: the one target tracking determines)")),
+            optional("udt_name", Kind::Str, tr_const!("Name of the user-defined data type the symbolic address is in, without a period (empty: none)")),
+            optional("udt_type", Kind::Str, tr_const!("User-defined data type of the PLC program, without a period")),
             optional("target_search", Kind::Bool, tr_const!("Determine the symbolic address by sensor / actuator search (false: without search)")),
             optional("active", Kind::Bool, tr_const!("The point is the active one of its safety channel pair")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
@@ -423,7 +425,7 @@ fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
         let pins=p.channel_index.and_then(|i|channels.get(i)).map(|c|c.pins.clone()).unwrap_or_default();
         json!({"symbol":p.id,"channel":p.channel_index,"card":p.card,"address":p.address,"input":p.direction,
                "kind":p.io_kind(),"designation":p.channel,"terminal":p.terminal,"pins":pins,"comment":p.function_text,
-               "symbolic":p.shown_symbolic(),"symbolic_entered":p.symbolic,"symbolic_determined":p.determined,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
+               "symbolic":p.shown_symbolic(),"symbolic_entered":p.symbolic,"symbolic_determined":p.determined,"symbolic_full":p.full_symbolic(),"udt_name":p.udt_name,"udt_type":p.udt_type,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
                "binding":p.channel_index.and_then(|index|prj.pages[p.page].symbols[p.sym].plc_bindings.get(&index)),
                "hardware_index":p.channel_index.and_then(|index|openecraft_core::model::plc_hw::bindings::index(prj,p.id,index))})
     }).chain(openecraft_core::plc::unplaced_points(prj).into_iter().map(|(card,p)| card_point_json(card,p))).collect::<Vec<_>>()))
@@ -757,6 +759,9 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let card = s.tag.clone();
         let subdevice = int_in(a, "subdevice", 0, plc_hw::MAX_SUBDEVICES.into())?;
+        if let Some(v) = ["udt_name", "udt_type"].iter().filter_map(|p| a.str(p)).find(|v| v.contains('.')) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("A user-defined data type has no period: {}", v)));
+        }
         if let Some(code) = a.str("group").map(str::trim) {
             let group = plc_hw::PointGroup::ALL.into_iter().find(|g| g.code() == code || code.is_empty() && *g == plc_hw::PointGroup::Io)
                 .ok_or_else(|| crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("Unknown function definition group: {}", code)))?;
@@ -771,7 +776,7 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(search) = a.value("target_search").and_then(Value::as_bool) {
             prj.put_function_value(id, "plc.no_target_search", if search { "" } else { "true" });
         }
-        for (param, key) in [("channel", "plc.channel_designation"), ("signal_range", "plc.signal_range"), ("data_type", "plc.data_type"), ("symbolic", "plc.symbolic")] {
+        for (param, key) in [("channel", "plc.channel_designation"), ("signal_range", "plc.signal_range"), ("data_type", "plc.data_type"), ("symbolic", "plc.symbolic"), ("udt_name", "plc.udt_name"), ("udt_type", "plc.udt_type")] {
             if let Some(v) = a.str(param) {
                 prj.put_function_value(id, key, v.trim());
             }

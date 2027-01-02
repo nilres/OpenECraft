@@ -22,6 +22,7 @@ A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga 
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A standard cannot hold {} yet: only {}	Egy szabvány még nem tartalmazhat {} elemet: csak {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Szabvány nem tartalmazhat ilyet: {}. Az ilyen fajtájú elemek a berendezéshez vagy ehhez a projekthez tartoznak, a szabványtól függetlenül. Szabványhoz csak ezek tartozhatnak: {}
+A target on the same page is named by its place alone: .4 (default false)	Az ugyanazon az oldalon lévő célt csak a helye nevezi meg: .4 (alapértelmezett: false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Nézetdefiníció JSON-ként a view helyett, ahogy a define_view fogadja; nem kerül mentésre
 A wire needs at least two points	Egy vezetékhez legalább két pont szükséges
 A year without a file, made up of clear, partly cloudy and overcast days	Egy évnyi fájl nélküli időjárás, derült, részben felhős és borult napokból
@@ -268,6 +269,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Kézzel 
 Cross reference placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: Y eltolás a beszúrási ponttól mm-ben
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	A megszakítási pontok kereszthivatkozásának szövege helyőrzőkkel: {ref} (alapértelmezett), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kereszthivatkozás: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
+Cross references in parentheses: (/3.4) (default false)	Kereszthivatkozások zárójelben: (/3.4) (alapértelmezett: false)
 Cross section, e.g. 0.75 mm²	Keresztmetszet, pl. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Keresztmetszet, pl. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Keresztmetszet, pl. 1.5 mm² (üres = a potenciáldefinícióból)
@@ -454,8 +456,11 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Hibák javítása
 Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Vesszővel elválasztott jelzők: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
+Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; alapértelmezés a projekt jelölésformátuma (device_tags), különben letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; pl. letter & pad_digits(page, 2) & \".\" & column & row eredménye -Q09.2B
@@ -464,6 +469,7 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Alapföldelő: mennyivel a külső falakon belül (alapértelmezés 100), kör: mennyivel kívül (alapértelmezés 1000), mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	Alapföldelő: legnagyobb hálója, mm (alapértelmezés 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Kiinduló keret új keret esetén (alapértelmezés: A3 landscape)
+Free space between two devices in mm (0 by default)	Szabad hely két készülék között mm-ben (alapértelmezés: 0)
 Free space in front of every device on the plate	Szabad hely a lapon lévő minden készülék előtt
 Freestanding PV arrays stand on posts (mounting ground)	A szabadföldi PV-mezők oszlopokon állnak (szerelés ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Szabadföldi: a modulok alsó élének magassága a talaj felett mm-ben (alapértelmezés 800)
@@ -933,6 +939,7 @@ Name of the segment	A szegmens neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)
 Name of the view definition	A nézetdefiníció neve
 Name of the work area	A munkaterület neve
+Name or id of the copper bar (default: the only one of the project)	A rézsín neve vagy azonosítója (alapértelmezett: a projekt egyetlen rézsínje)
 Name or id; the tag for places	Név vagy azonosító; elhelyezéseknél az azonosító
 Name placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett név: X eltolás a beszúrási ponttól mm-ben
 Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett név: Y eltolás a beszúrási ponttól mm-ben
@@ -970,7 +977,6 @@ No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
 No control point {}	Nincs támpont: {}
-No copper bar {}	Nincs ilyen rézsín: {}
 No device description {}	Nincs {} eszközleírás
 No device group {}	Nincs {} készülékcsoport
 No dimension {}	Nincs {} méretezés
@@ -1238,6 +1244,7 @@ Potential name, e.g. L1 or +24V	Potenciálnév, pl. L1 vagy +24V
 Potential {} already exists	A(z) {} potenciál már létezik
 Pre-planning (CSV)	Előtervezés (CSV)
 Pre-planning (Excel)	Előtervezés (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	A hivatkozások előtagja a céloldal osztálya szerint: {schematic, overview, graphic, report, panel}; null vagy hiányzik: a szokásos előtag
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Egy elhelyezett funkció csatlakozási pontját kapcsolatai forrásaként vagy céljaként állítja be; elsőbbséget élvez a projekt beállításával szemben
 Product (-) the region gives; empty = inherited	A tartomány által adott termék (-); üres = öröklött
 Product filter (-)	Termékszűrő (-)
@@ -1268,6 +1275,7 @@ Puts a piece of furniture into a room for the lighting calculation: a box that s
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Egy védőkészülékhez csatlakozóaljzatot, kapcsolót, lámpát, fűtőelemet, kötődobozt vagy készülékcsatlakozó dobozt helyez el egy helyiségben a létesítmény egy pontján (mennyezeti lámpát ott a mennyezetre, minden mást a legközelebbi falra a szerelési magasságában; a helyiségen kívül a legközelebbi fal külső oldalára) és a kapcsolási rajzon: új készülék az áramkör szerelési oldalán, kábellel az előző készüléktől vagy a megadott készüléktől; védőkészülék nélkül csak a helyiségben (adat- és antennaaljzatok, füstérzékelők)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Megfigyelőt tesz egy helyiségbe: valakit, akinek a lámpatestek okozta káprázását értékelik (UGR), egy helyen, szemmagassággal és látásiránnyal; a megfigyelő nélküli helyiséget a rácson lévő feltételezett üléseknél értékelik, amelyek a helyiség mindkét tengelye mentén néznek
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	A projektopciók oldal nélkül megőrzött tartalmát (a check_project_data nevezi meg) egy oldalra helyezi, a megőrzött oldalt pedig mögé; az inaktív opció tartalma ott is kikapcsolva marad
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	A kapcsolási rajz több készülékét egyszerre helyezi a szekrénybe a tags sorrendjében, mindegyiket az előző mellé: azon a sínen végig, amelyen az első van, különben a felületen. Ami útban van, azt átugorja, a már elhelyezett készülékek átkerülnek, amelyeknek nincs hely, azok változatlanok maradnak, és a left sorolja fel őket
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Egy alkatrész lámpatesteinek legkisebb szabályos mezőjét, amely eléri az előírt megvilágítást (lásd estimate_luminaires), egy helyiség mennyezetére teszi az ott lógó lámpatestek helyett; megadja a mezőt és az elhelyezett elemeket
 Quantity (default 1)	Mennyiség (alapértelmezés: 1)
 Quantity per end (default 1)	Mennyiség végenként (alapértelmezés: 1)
@@ -1279,6 +1287,7 @@ Rated current of the supply in A (0: not limited)	A betáplálás névleges ára
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	A betáplálást tápláló transzformátor névleges teljesítménye kVA-ban (0: nincs, a zárlati áramok meg vannak adva)
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
 Rear left corner of the line-up in mm, towards the front	A szekrénysor hátsó bal sarka mm-ben, előre
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	A feldolgozási lista vezetékeit a vezetékfeldolgozó gépnek átadottként rögzíti, hogy a következő scope=new lista csak az újat és a módosultat tartalmazza
 Redoes the last undone change	Újra végrehajtja az utoljára visszavont módosítást
 Reference drawing: its id, or its name if no other has it	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen
 Reflectance of its surfaces, 0 to 1	Felületeinek reflexiós tényezője, 0–1
@@ -1349,6 +1358,7 @@ Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatá
 Report the form belongs to	A kimutatás, amelyhez az űrlap tartozik
 Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Egymásra nem hivatkozó ábrázolástípusok: honnan>hova, vesszővel elválasztva (single_line>multi_line, overview>multi_line; üres: mind hivatkozik)
 Required illuminance on the task area in lx; 0: that of its use or of the room	A látási feladat területén előírt megvilágítás lx-ben; 0: a használatáé vagy a helyiségé
 Required illuminance on the working plane in lx; 0: that of the use	A munkasíkon előírt megvilágítás lx-ben; 0: a használatáé
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Előírt egyenletesség (legkisebb az átlagos megvilágításhoz), 0–1; 0: a használaté
@@ -1480,6 +1490,7 @@ Shows the rules of the field cable planning and changes those given	Megjeleníti
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Megjeleníti a projektellenőrzés beállításait: kikapcsolt ellenőrzések, módosított üzenetszintek és elfogadott üzenetek
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Megjeleníti a projekt szabványait sorrendjükben, az egyes fajták listáit, a rögzített elemeket és hogy az egyes szabványok hány elemet tartalmaznak
 Shows which standard a key of a library item resolves from and which standards have it	Megmutatja, melyik szabványból oldódik fel egy könyvtárelem kulcsa, és mely szabványokban van meg
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Megmutatja, mely vezetékeket kapták meg a vezetékfeldolgozó gépek: hány új vagy módosult azóta, és mely exportált vezetékeket töröltek vagy módosítottak
 Side of the plug the cable leaves: socket or pin (default: socket)	A csatlakozó oldala, ahol a kábel kilép: socket vagy pin (alapértelmezés: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	A rack oldala, ahonnan az alkatrészt szerelik: front (alapértelmezett) vagy rear (a hátsó profilokra)
 Side the connection comes from: left, right, up or down (default up)	Az oldal, ahonnan a kapcsolat érkezik: left, right, up vagy down (alapértelmezés up)
@@ -1579,6 +1590,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Leveszi a törölt és módosult vezetékeket az eltávolítási listáról, miután a műhely kiszerelte őket
 Takes the pin back: a sync offers newer copies of the item again	Feloldja a rögzítést: a szinkronizálás ismét felajánlja az elem újabb másolatait
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Átveszi egy olyan projekt szövegméreteit, amely azelőtt készült, hogy ezek a nagybetűk magasságai lettek volna (ISO 3098): a scale megtartja a nyomtatott magasságot, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat (a szövegek kb. 11 %-kal nagyobban nyomtatódnak)
 Target language code	Célnyelv kódja
@@ -1628,7 +1640,7 @@ The counters this computer kept for the project, by client number	A számítóg�
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
 The cross references (default: shown)	A kereszthivatkozások (alapértelmezés: megjelenítve)
 The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms között legyen
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definíció JSON-ként a nevével (snake_case) és címével: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout vagy {\"format\": \"…\"}), leaf (egy objektum címe formátumként), sorts (format, descending), columns (header, format, width) és inputs (name, label, of: a keresett formátumok)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definíció JSON-ként a nevével (snake_case) és címével: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout vagy {\"format\": \"…\"}), leaf (egy objektum címe formátumként), sorts (format, descending), columns (header, format, width) és inputs (name, label, of: a keresett formátumok)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	A definíció JSON-ként a nevével (snake_case) és címével: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a list_report_steps egyik lépése)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	A definíció JSON-ként: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	Az alkatrészek funkciósablonjaiban megadott megnevezések az őket kitöltő sorkapcsokhoz vagy érintkezőtűkhöz; a név nélküli változatlan marad. Megelőzi a számokat
@@ -1696,6 +1708,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	A(z) {} kimutatássémát ezek használják: {}. A módosítás után a projekt egyik szabványában sem lenne meg
 The report {} has no column with device tags	A(z) {} jelentésnek nincs készülékazonosítókat tartalmazó oszlopa
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
+The row before the column where both are shown: /3.B.4 (default false)	A sor az oszlop előtt, ahol mindkettő látszik: /3.B.4 (alapértelmezett: false)
 The rows, one identifier per line; without a second column a known description stays	A sorok, soronként egy azonosító; második oszlop nélkül az ismert leírás megmarad
 The rung numbers start with the page name (page 20: 2001)	A létrafokok száma az oldalnévvel kezdődik (20. oldal: 2001)
 The scanned or typed code	A beolvasott vagy beírt kód
@@ -1728,6 +1741,7 @@ The value; empty removes the project's value	Az érték; üresen a projekt ért�
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a missing_words felsorolja őket (csak szöveges tulajdonságok; elhagyva az újradefiniálás megtartja a jelölést)
 The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The walls of a room have doors and windows, no cutouts	A helyiség falain ajtók és ablakok vannak, nem kivágások
+The way the row goes: right (default), left, top or bottom	A sor iránya: right (alapértelmezett), left, top vagy bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	A teljes űrlap, ahogy a set_report_scheme veszi, rajzolthoz layout megadásával; nélküle a kimutatás visszakapja a beépített űrlapját
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
@@ -1896,6 +1910,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahová az összeköttetés vezet, <szimbólumazonosító>:<érintkezőindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahonnan az összeköttetés indul, <szimbólumazonosító>:<érintkezőindex>
 With pages for every group: one page without rows while no group has any (default false)	Csoportonkénti oldalakkal: egy oldal sorok nélkül, amíg egyik csoportnak sincs sora (alapértelmezés: false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure different esetén csak a céloldal eltérő aspektusai: +CAB2/3.4 (alapértelmezett: false)
 With the daylight factor of every point of the grid	A rács minden pontjának nappali fénytényezőjével
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	A kimutatások címében, nevében és keresőszavaiban (például VDE 0100-600 szabvány) keresendő szavak
 Working area in x, mm	Munkaterület x irányban, mm
@@ -1995,6 +2010,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is an enclosure already	A(z) {} már szekrény
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nem olyan könyvtárelem, amely eltér a törzskönyvtártól (a nevek <kind>:<key> alakúak, ahogy a próbafutás felsorolja)
+{} is no pair from>to of representation types	{} nem ábrázolástípusok honnan>hova párja
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
 {} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)
