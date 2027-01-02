@@ -88,6 +88,7 @@ impl StructureUi {
                 self.rename_alone = false;
             }
             Level::Page(k) => self.renaming_code = Some((k, id.to_string(), id.to_string())),
+            Level::Type => return,
         }
         self.show_rename = true;
     }
