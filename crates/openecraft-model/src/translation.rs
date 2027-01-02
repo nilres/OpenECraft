@@ -410,7 +410,7 @@ fn lines(text: &str) -> impl Iterator<Item = &str> {
 }
 
 /// The lines of the project texts that are translated (with letters), sorted.
-fn source_lines(prj: &Project) -> BTreeSet<String> {
+pub fn source_lines(prj: &Project) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     visit_extent(&mut prj.clone(), &mut |t, _| out.extend(lines(t).map(String::from)));
     out
