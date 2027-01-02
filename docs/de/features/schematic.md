@@ -567,8 +567,11 @@ Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objek
 (Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
 *Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
 gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
-Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
-mit `objects`.
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg.
+*Gleichen Typ im Rahmen auswählen*, an denselben Stellen, nimmt nur, was im kleinsten Rahmen
+um die Auswahl liegt: einem Strukturkasten, einer Region oder einer Gerätebox. Ein Symbol oder
+ein Text liegt mit seinem Einfügepunkt darin, alles andere als Ganzes. Befehl:
+`set_properties` mit `objects`.
 
 ## Texte
 

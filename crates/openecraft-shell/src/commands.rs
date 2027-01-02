@@ -92,6 +92,7 @@ pub enum Cmd {
     CommandLine,
     SelectAll,
     SelectSameType,
+    SelectSameTypeInFrame,
     SelectTool,
     // Insert
     SpecialText,
@@ -849,6 +850,7 @@ pub static ALL: &[Def] = &[
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
     d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …")),
+    d(C::SelectSameTypeInFrame, "select_same_type_in_frame", tr_const!("Select same type in frame"), I::SelectAll).tip(tr_const!("Adds to the selection everything of the same type in the smallest structure box, region or device box around it")),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)

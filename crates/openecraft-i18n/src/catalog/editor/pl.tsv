@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Dodaje do segmentu planowane urządzenia makra; oznaczenie, które segment już ma, jest pomijane
 Adds the project files and archives of a folder and its subfolders	Dodaje pliki projektów i archiwa z folderu i jego podfolderów
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Dodaje obszary robocze z pliku wyeksportowanego na tym lub innym komputerze; zajęta nazwa otrzymuje numer
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Dodaje do zaznaczenia wszystko tego samego typu w najmniejszej otaczającej je ramce struktury, obszarze lub skrzynce urządzenia
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Dodaje do zaznaczenia wszystko tego samego typu na stronie: te same symbole, przewody, teksty, kształty …
 Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
@@ -2960,6 +2961,7 @@ Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
 Select same type	Zaznacz ten sam typ
+Select same type in frame	Zaznacz ten sam typ w ramce
 Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie

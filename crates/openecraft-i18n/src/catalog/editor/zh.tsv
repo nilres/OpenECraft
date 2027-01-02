@@ -203,6 +203,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	将宏的计划设备添加到区段；区段已有的标识符将被省略
 Adds the project files and archives of a folder and its subfolders	添加文件夹及其子文件夹中的项目文件和归档
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	添加在本机或其他计算机上导出的文件中的工作区；已使用的名称会加上编号
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	将选择周围最小的结构框、区域或设备框内相同类型的所有内容添加到选择
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	将页面上相同类型的所有内容添加到选择：相同的符号、导线、文本、形状 …
 Adds up the prices per currency in the total row below the last row of the report	在报表最后一行下方的合计行中按币种汇总价格
 Adds user defined properties, function definitions and schemes of a property library file	添加属性库文件中的用户定义属性、功能定义和方案
@@ -2865,6 +2866,7 @@ Select none	全部不选
 Select objects on the page first	请先在页上选择对象
 Select on this page	在此页上选择
 Select same type	选择相同类型
+Select same type in frame	选择框内相同类型
 Select the devices to number on the page.	请在页上选择要编号的设备。
 Select wire	选择导线
 Select wires on this page	选择此页上的导线

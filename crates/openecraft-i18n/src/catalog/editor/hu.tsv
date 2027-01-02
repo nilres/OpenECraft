@@ -207,6 +207,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Hozzáadja a makró tervezett eszközeit a szegmenshez; a szegmensben már meglévő jelölés kimarad
 Adds the project files and archives of a folder and its subfolders	Hozzáadja egy mappa és almappái projektfájljait és archívumait
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Hozzáadja egy ezen vagy másik számítógépen exportált fájl munkaterületeit; a foglalt név számot kap
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Hozzáadja a kijelöléshez a körülötte lévő legkisebb struktúrakeret, tartomány vagy eszközdoboz minden azonos típusú elemét
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Hozzáadja a kijelöléshez az oldal minden azonos típusú elemét: azonos szimbólumok, vezetékek, szövegek, alakzatok …
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
@@ -2962,6 +2963,7 @@ Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
 Select same type	Azonos típus kijelölése
+Select same type in frame	Azonos típus kijelölése a keretben
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon

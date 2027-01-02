@@ -1099,3 +1099,30 @@ fn a_cross_section_entered_in_awg_shows_in_mm2_and_back() {
         assert_eq!(rows_in(&prj, &nl, &open, TableKind::Devices, &view("AWG")).into_iter().find(|r| r.key == "-K1").unwrap().cells[n], entered);
     }
 }
+
+#[test]
+fn cells_name_the_property_and_the_object_they_show() {
+    use crate::properties::Object;
+    let prj = with_power();
+    let (nl, open) = nets(&prj);
+    let mut columns = 0;
+    for kind in TableKind::ALL {
+        let cols = property_columns(&prj, kind, &ViewUnits::new());
+        let rows = rows_in(&prj, &nl, &open, kind, &ViewUnits::new());
+        for c in (0..kind.columns().len()).filter(|&c| column_property(&prj, kind, &cols, c).is_some()) {
+            columns += 1;
+            assert!(kind.columns()[c].editable, "{kind:?} {c}");
+            for object in rows.iter().filter_map(|r| cell_object(&prj, kind, r, c)) {
+                assert!(object.exists(&prj), "{kind:?} {c} {object:?}");
+            }
+        }
+    }
+    assert_eq!(columns, 19, "every key is one of the registry");
+    let kind = TableKind::Devices;
+    let cols = property_columns(&prj, kind, &ViewUnits::new());
+    let row = rows_in(&prj, &nl, &open, kind, &ViewUnits::new()).into_iter().find(|r| r.key == "-K1").unwrap();
+    let key = |c: usize| column_property(&prj, kind, &cols, c).map(|d| d.key.as_str());
+    assert_eq!([key(0), key(1), key(2), key(5), key(6)], [None, Some("function.function_text"), Some("device.description"), Some("user.drive_power"), None]);
+    assert_eq!(cell_object(&prj, kind, &row, 1), Some(Object::Function(row.target.unwrap().1)));
+    assert_eq!(cell_object(&prj, kind, &row, 5), Some(Object::Device("-K1".into())));
+}

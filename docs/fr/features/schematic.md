@@ -567,8 +567,11 @@ diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet
 numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
 Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
 tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
-les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
-avec `objects`.
+les éléments d'un calque masqué ou verrouillé sont laissés de côté.
+*Sélectionner le même type dans le cadre*, aux mêmes endroits, ne prend que ce qui se trouve
+dans le plus petit cadre autour de la sélection : un cadre de structure, une région ou une boîte
+d'appareil. Un symbole ou un texte y est par son point d'insertion, tout le reste en entier.
+Commande : `set_properties` avec `objects`.
 
 ## Textes
 

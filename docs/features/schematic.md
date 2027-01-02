@@ -504,7 +504,10 @@ empty field changes nothing where the values differ, and Esc drops what was type
 a single object (designation, terminal number and level, PLC address and channel, core) is not
 listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
 everything of the same type on the page: the same symbols, wires, texts, shapes of the same
-form; items on a hidden or locked layer are left out. Command: `set_properties` with `objects`.
+form; items on a hidden or locked layer are left out. *Select same type in frame*, in the same
+places, takes only those inside the smallest frame around the selection: a structure box, a
+region or a device box. A symbol or text is inside by its insertion point, anything else with
+all of it. Command: `set_properties` with `objects`.
 
 ## Texts
 

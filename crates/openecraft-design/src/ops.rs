@@ -3,6 +3,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{on_segment_interior, P, R, GRID};
 use crate::model::*;
+use crate::model::region;
 use crate::model::released::Refusal;
 use crate::model::structure::Aspect;
 use crate::sections;
@@ -516,6 +517,55 @@ pub fn same_type(prj: &Project, page: usize, sel: &BTreeSet<u64>) -> BTreeSet<u6
         .collect();
     let types: BTreeSet<&(&str, String)> = items.iter().filter(|(id, ..)| sel.contains(id)).map(|(_, kind, _)| kind).collect();
     items.iter().filter(|(_, kind, free)| *free && types.contains(kind)).map(|(id, ..)| *id).chain(sel.iter().copied()).collect()
+}
+
+/// [`same_type`] within the innermost frame around `sel` ([`frame_around`]) alone; `sel` as it is without one.
+pub fn same_type_in_frame(prj: &Project, page: usize, sel: &BTreeSet<u64>) -> BTreeSet<u64> {
+    let Some(pg) = prj.pages.get(page) else { return sel.clone() };
+    let Some((frame, outline)) = frame_around(prj, pg, sel) else { return sel.clone() };
+    let inside = places(prj, pg, &same_type(prj, page, sel)).into_iter().filter(|(id, at)| *id != frame && region::encloses(&outline, at));
+    inside.map(|(id, _)| id).collect()
+}
+
+/// The innermost frame of the page that holds all items `sel` and is none of them, with its outline: a structure box, a
+/// region or a device box.
+pub fn frame_around(prj: &Project, page: &Page, sel: &BTreeSet<u64>) -> Option<(u64, Vec<P>)> {
+    let devices = page.symbols.iter().filter(|s| crate::device_boxes::is_box(s) && !sel.contains(&s.id));
+    let mut frames: Vec<(u64, Vec<P>)> = page
+        .structure_boxes
+        .iter()
+        .map(|b| (b.id, b.outline().to_vec()))
+        .chain(page.regions.iter().map(|r| (r.id, r.polygon.clone())))
+        .filter(|(id, _)| !sel.contains(id))
+        .chain(devices.filter_map(|s| Some((s.id, crate::device_boxes::corners(prj, s)?))))
+        .collect();
+    if frames.is_empty() {
+        return None;
+    }
+    let placed = places(prj, page, sel);
+    frames.sort_by(|a, b| region::area(&a.1).total_cmp(&region::area(&b.1)));
+    frames.into_iter().find(|(_, outline)| !placed.is_empty() && placed.iter().all(|(_, at)| region::encloses(outline, at)))
+}
+
+/// The points by which the items `ids` of the page lie in a frame: the insertion point, as for the structure of a device,
+/// the ends of a line, the corners of what has an extent.
+fn places(prj: &Project, page: &Page, ids: &BTreeSet<u64>) -> Vec<(u64, Vec<P>)> {
+    let g = page.graphics();
+    let symbol = |s: &SymbolInst| Some(s).filter(|s| crate::device_boxes::is_box(s)).and_then(|s| crate::device_boxes::corners(prj, s)).unwrap_or_else(|| vec![s.pos]);
+    let corners = |r: R| r.corners().to_vec();
+    let mut out: Vec<(u64, Vec<P>)> = Vec::new();
+    out.extend(page.symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| (s.id, symbol(s))));
+    out.extend(page.wires.iter().filter(|w| ids.contains(&w.id)).map(|w| (w.id, w.drawn_points())));
+    out.extend(page.texts.iter().filter(|t| ids.contains(&t.id)).map(|t| (t.id, vec![t.pos])));
+    out.extend(g.shapes().iter().filter(|s| ids.contains(&s.id)).map(|s| (s.id, corners(crate::graphics::shape_bounds(s)))));
+    out.extend(g.dimensions().iter().filter(|d| ids.contains(&d.id)).map(|d| (d.id, corners(crate::graphics::dim_bounds(d)))));
+    out.extend(g.images().iter().filter(|i| ids.contains(&i.id)).map(|i| (i.id, corners(crate::graphics::image_bounds(i)))));
+    out.extend(page.conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| (c.id, vec![c.pos])));
+    out.extend(page.cable_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| (c.id, vec![c.a, c.b])));
+    out.extend(page.junctions.iter().filter(|j| ids.contains(&j.id)).map(|j| (j.id, vec![j.pos])));
+    out.extend(page.structure_boxes.iter().filter(|b| ids.contains(&b.id)).map(|b| (b.id, b.outline().to_vec())));
+    out.extend(page.regions.iter().filter(|r| ids.contains(&r.id)).map(|r| (r.id, r.polygon.clone())));
+    out
 }
 
 /// Whether the selection holds a drawn item (shape, dimension, image), so that edits of

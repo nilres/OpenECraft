@@ -389,7 +389,8 @@ La ordenación cambia la vista, no los datos del proyecto.
 color, sección, cable, conductor), bornes (regleta, número, texto de función) y el
 informe de inspección y ensayo (los resultados, una fila por circuito; sus datos y la
 inspección visual, una fila por valor) como
-filas; filtrar, editar las celdas en su sitio, rellenar una
+filas; filtrar, editar las celdas en su sitio (con los
+editores que los complementos tienen para la propiedad de una columna, véase [Editores de propiedades](../plugins.md#editores-de-propiedades)), rellenar una
 columna o buscar y reemplazar en las filas filtradas; exportación / importación CSV para
 cambios en una hoja de cálculo (filas por clave, solo se aplican las celdas cambiadas;
 las filas añadidas sin clave no se aplican y se nombran);

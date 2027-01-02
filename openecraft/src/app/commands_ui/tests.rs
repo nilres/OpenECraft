@@ -1128,3 +1128,25 @@ fn select_same_type_adds_the_same_symbols_of_the_page_and_changes_nothing() {
     assert_eq!(app.editor.selection, [11, 13].into());
     assert_eq!(app.session.history.rev, rev);
 }
+
+#[test]
+fn select_same_type_in_frame_needs_a_frame_around_the_selection() {
+    use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
+    use openecraft_core::structure::StructureBox;
+    let p = openecraft_core::geom::p;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
+    page.symbols = [(11, 20.0), (12, 40.0), (13, 200.0)].map(|(id, x)| SymbolInst { id, sym: "no".into(), pos: p(x, 20.0), ..Default::default() }).to_vec();
+    page.structure_boxes = vec![StructureBox { id: 20, a: p(0.0, 0.0), b: p(100.0, 100.0), ..Default::default() }];
+    app.replace_project(Project { pages: vec![page].into(), ..Default::default() }, None);
+    app.closed = false;
+    for (selected, enabled) in [(vec![], false), (vec![13], false), (vec![11, 13], false), (vec![11], true)] {
+        app.editor.selection = selected.iter().copied().collect();
+        assert_eq!(app.cmd_enabled(Cmd::SelectSameTypeInFrame), enabled, "{selected:?}");
+    }
+    let rev = app.session.history.rev;
+    app.run(&ctx, Cmd::SelectSameTypeInFrame);
+    assert_eq!(app.editor.selection, [11, 12].into());
+    assert_eq!(app.session.history.rev, rev);
+}
