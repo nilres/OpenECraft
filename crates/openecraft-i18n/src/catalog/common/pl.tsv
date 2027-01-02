@@ -167,6 +167,7 @@ Controller	Sterownik
 Cooling	Chłodzenie
 Copper	Miedź
 Copper bars	Szyny miedziane
+Copy	Kopiuj
 Core	Żyła
 Cores	Żyły
 Corner	Narożnik
@@ -322,6 +323,7 @@ Function definitions	Definicje funkcji
 Function template	Szablon funkcji
 Function test	Próba działania
 Function text	Tekst funkcji
+Function texts	Teksty funkcji
 Functional safety	Bezpieczeństwo funkcjonalne
 Functions	Funkcje
 Fuse	Bezpiecznik
@@ -701,11 +703,13 @@ Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Part {} exists already	Artykuł {} już istnieje
 Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
+Paste	Wklej
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon

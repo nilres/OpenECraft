@@ -694,6 +694,8 @@ pub(super) const ROWS: &[Row] = &[
     // What the tools of the connection symbols begin with, a setting of the user (F06.9).
     r("project.junctions_as_dots", tr_const!("New T-junctions, crossings and bridges are drawn as a dot"), Project, General, Bool, "").setting(),
     r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
+    // The pairs of connection points of a splice a conductor runs through uncut (F06.10).
+    r("function.continuous_points", tr_const!("Continuous connections"), Function, Electrical, Text, ""),
     // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
     r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
     r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),

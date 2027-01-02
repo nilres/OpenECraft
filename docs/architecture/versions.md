@@ -121,6 +121,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
+- The kinds of texts and the types of pages that are not translated (`Languages::skip_texts`, `skip_pages`, F22.4); 0.1.8 translates them.
 - The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 - The supplementary field of a code of a page aspect, such as a document kind (`Code::supplement`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
@@ -130,8 +131,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The tag a newly placed symbol gets (`DeviceTags::insertion`, F25.8), left out at its default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
+- Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
 
 **Parts**
 
@@ -182,7 +185,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
-- The alternative cross-section of a cable (built-in property 574, `cable.alternative_cross_section`, F09.1). Its short names (575 to 577, `cable.type_size`, `cable.size_length`, `cable.type_size_length`) are computed, never stored.
+- The alternative cross-section of a cable (built-in property 575, `cable.alternative_cross_section`, F09.1). Its short names (576 to 578, `cable.type_size`, `cable.size_length`, `cable.type_size_length`) are computed, never stored.
 - The unit the lengths of cables are shown in (`WireSettings::cable_length_unit`, F09.10).
 - Which cores of a cable are twisted with each other (built-in property 573, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).

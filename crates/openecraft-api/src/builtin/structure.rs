@@ -299,7 +299,7 @@ fn work_area_json(w: &WorkArea) -> Value {
 fn translations(prj: &Project, description: &str, supplement: &str) -> Value {
     let langs = &prj.languages;
     let in_language = |lang: &String| {
-        let texts = [("description", description), ("supplement", supplement)].into_iter().map(|(field, t)| (field, t, langs.translate(t, lang)));
+        let texts = [("description", description), ("supplement", supplement)].into_iter().filter(|(field, _)| !langs.skip_texts.contains_key(&format!("identifier.{field}"))).map(|(field, t)| (field, t, langs.translate(t, lang)));
         let made: serde_json::Map<String, Value> = texts.filter(|(_, t, made)| made != *t).map(|(field, _, made)| (field.to_string(), made.into())).collect();
         (!made.is_empty()).then(|| (lang.clone(), Value::Object(made)))
     };
