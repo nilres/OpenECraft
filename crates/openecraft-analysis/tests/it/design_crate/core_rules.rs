@@ -1,4 +1,5 @@
-use openecraft_core::core_rules::{apply, plan, Misfit, Place};
+use openecraft_core::cabledef;
+use openecraft_core::core_rules::{alongside, apply, apply_new, draw, free_cores, one, plan, plan_new, put, Misfit, Place};
 use openecraft_core::geom::p;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist};
@@ -125,4 +126,191 @@ fn all_cores_are_taken_in_the_order_of_the_drawing() {
     assert!(run(&mut prj, true).iter().all(|p| !p.moves()), "all fit");
     run(&mut prj, false);
     assert_eq!(cores(&prj), pairs([("PE", "GNYE"), ("U1", "1"), ("V1", "2"), ("W1", "3")]));
+}
+
+/// The wires of [`motor`] on no cable, with the standard cable `cores`.
+fn bare_motor(cores: &str) -> Project {
+    let mut prj = motor("1", "", [""; 4]);
+    prj.cables.clear();
+    prj.pages[0].wires.iter_mut().for_each(|w| w.set_cable(""));
+    let part = openecraft_core::parts::Part { number: "STD".into(), group: "Cables".into(), type_number: "T".into(), tech_data: format!("Cores: {cores}\nCross-section: 1.5 mm²"), ..Default::default() };
+    prj.parts.push(part);
+    prj.wire_settings.standard_cable = "STD".into();
+    prj
+}
+
+fn across() -> [openecraft_core::geom::P; 2] {
+    [p(0.0, 90.0), p(200.0, 90.0)]
+}
+
+/// F09.10: the protective conductor gets the protective core wherever it is, and cores left over are not taken.
+#[test]
+fn a_line_takes_the_fitting_cores_of_the_standard_cable() {
+    let mut prj = bare_motor("GNYE BN BK GY BU");
+    let id = draw(&mut prj, 0, across(), CABLE);
+    assert_eq!(prj.pages[0].cable_defs.iter().find(|d| d.id == id).unwrap().cable, CABLE);
+    assert_eq!(cores(&prj), pairs([("PE", "GNYE"), ("U1", "BN"), ("V1", "BK"), ("W1", "GY")]));
+    let c = prj.cable(CABLE).unwrap();
+    assert_eq!((c.core_list().join(" ").as_str(), c.cross_section.as_str(), c.part.as_str(), c.cable_type.as_str()), ("GNYE BN BK GY", "1.5 mm²", "", ""));
+    assert!(cabledef::problems(&prj).is_empty());
+}
+
+/// Without a protective core the protective conductor stays without a core, and the check names the line.
+#[test]
+fn a_connection_the_standard_cable_has_no_core_for_stays_open() {
+    let mut prj = bare_motor("BN BK GY BU");
+    draw(&mut prj, 0, across(), CABLE);
+    assert_eq!(cores(&prj).len(), 3);
+    assert_eq!(cabledef::problems(&prj).len(), 1);
+}
+
+/// A line over wires of a cable is one of that cable and gives its free cores to the others.
+#[test]
+fn a_line_over_a_cable_joins_it() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["1", "2", "3", "GNYE"]);
+    let parts = bare_motor("BN BK GY GNYE");
+    (prj.parts, prj.wire_settings) = (parts.parts.clone(), parts.wire_settings.clone());
+    let x = |prj: &Project, tag: &str| prj.pages[0].wires.iter().filter(|w| w.cable == tag).map(|w| w.id).max().unwrap();
+    let last = x(&prj, CABLE);
+    prj.pages[0].wires.iter_mut().filter(|w| w.id == last).for_each(|w| w.set_cable(""));
+    let key = drawn(&prj).iter().find(|c| c.wires.iter().any(|w| w.1 == last)).unwrap().key;
+    prj.cables[0].core_rows.iter_mut().filter(|r| r.connection == Some(key)).for_each(|r| r.connection = None);
+    assert_eq!(cores(&prj).len(), 3);
+    draw(&mut prj, 0, across(), "");
+    assert_eq!((prj.cables.len(), cores(&prj).len(), prj.pages[0].cable_defs[0].cable.as_str()), (1, 4, CABLE));
+}
+
+/// Without a standard cable, or one that is not in the project, the cores are numbered.
+#[test]
+fn without_a_standard_cable_the_cores_are_numbered() {
+    for set in ["", "GONE"] {
+        let mut prj = bare_motor("BN BK GY GNYE");
+        prj.wire_settings.standard_cable = set.into();
+        draw(&mut prj, 0, across(), CABLE);
+        assert_eq!(prj.cable(CABLE).unwrap().cores, "1 2 3 4");
+    }
+}
+
+/// Takes the wires of the points `points` of [`motor`] off the cable.
+fn loose(prj: &mut Project, points: &[&str]) {
+    for c in drawn(prj) {
+        let at = if prj.pages[0].symbols[c.a.sym].tag == "-M1" { c.a } else { c.b };
+        if points.contains(&prj.pages[0].symbols[at.sym].pins[at.pin].as_str()) {
+            for w in c.wires.iter() {
+                prj.pages[0].wires.iter_mut().find(|x| x.id == w.1).unwrap().set_cable("");
+            }
+            prj.cables[0].core_rows.iter_mut().filter(|r| r.connection == Some(c.key)).for_each(|r| r.connection = None);
+        }
+    }
+}
+
+fn collect(prj: &mut Project) -> Vec<Place> {
+    let conns = drawn(prj);
+    let keys = alongside(prj, &conns, CABLE);
+    let plan = plan_new(prj, &conns, CABLE, &keys);
+    apply_new(prj, &conns, CABLE, &plan);
+    plan
+}
+
+/// F09.3: the wires beside a cable become its cores, the protective one on the protective core.
+#[test]
+fn connections_between_the_devices_of_a_cable_are_collected() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["3", "", "", ""]);
+    loose(&mut prj, &["V1", "W1", "PE"]);
+    assert_eq!(cores(&prj), [("U1".to_string(), "3".to_string())]);
+    let done = collect(&mut prj);
+    assert!(done.len() == 3 && done.iter().all(|p| p.moves() && p.misfit.is_none()), "{done:?}");
+    assert_eq!(cores(&prj), pairs([("PE", "GNYE"), ("U1", "3"), ("V1", "1"), ("W1", "2")]));
+    assert!(collect(&mut prj).is_empty(), "a second run finds none");
+}
+
+/// What the cable has stays, even on a core that a new connection needs or that does not suit it.
+#[test]
+fn collecting_moves_no_connection_the_cable_has() {
+    let mut prj = motor("1 2 GNYE", "1.5 mm²", ["GNYE", "1", "", ""]);
+    loose(&mut prj, &["W1", "PE"]);
+    let done = collect(&mut prj);
+    assert_eq!(cores(&prj), pairs([("PE", ""), ("U1", "GNYE"), ("V1", "1"), ("W1", "2")]).into_iter().filter(|c| !c.1.is_empty()).collect::<Vec<_>>());
+    assert_eq!(done.iter().filter_map(|p| p.misfit).collect::<Vec<_>>(), [Misfit::NoneFree], "the protective conductor stays a single wire");
+}
+
+#[test]
+fn only_connections_on_no_cable_between_the_same_devices_are_found() {
+    let found = |prj: &Project| alongside(prj, &drawn(prj), CABLE).len();
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["1", "", "", ""]);
+    assert_eq!(found(&prj), 0, "all on the cable, with a core or without");
+    loose(&mut prj, &["V1", "W1", "PE"]);
+    assert_eq!(found(&prj), 3);
+    // Another cable, a harness and another device each take one away.
+    let conns = drawn(&prj);
+    let free: Vec<&Connection> = conns.iter().filter(|c| c.cable.is_empty()).collect();
+    let (first, second, third) = (free[0].wires[0].1, free[1].key, free[2].key);
+    prj.pages[0].wires.iter_mut().find(|w| w.id == first).unwrap().set_cable("-W2");
+    assert_eq!(found(&prj), 2);
+    prj.harnesses.push(harness::Harness { tag: "-WH1".into(), wires: vec![second], ..Default::default() });
+    assert_eq!(found(&prj), 1);
+    let at = conns.iter().find(|c| c.key == third).map(|c| if prj.pages[0].symbols[c.a.sym].tag == "-X1" { c.a } else { c.b }).unwrap();
+    prj.pages[0].symbols[at.sym].tag = "-X2".into();
+    assert_eq!(found(&prj), 0);
+}
+
+/// The first wire at the point `point` of the motor.
+fn wire_to(prj: &Project, point: &str) -> (usize, u64) {
+    let conns = drawn(prj);
+    let c = conns.iter().find(|c| [c.a, c.b].iter().any(|at| prj.pages[0].symbols[at.sym].pins[at.pin] == point)).unwrap();
+    c.wires[0]
+}
+
+fn place(prj: &mut Project, core: &str, point: &str, replace: bool) -> Result<(), String> {
+    let one = one(prj, &drawn(prj), CABLE, core, wire_to(prj, point), replace)?;
+    put(prj, CABLE, &one);
+    Ok(())
+}
+
+/// F09.3: the cores of a cable go on the connections one by one, whatever their order in the drawing.
+#[test]
+fn cores_are_placed_one_by_one() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    let id = prj.new_id();
+    prj.cables[0].core_row_mut("3", || id).unwrap().spare = true;
+    let free = |prj: &Project| free_cores(prj, &drawn(prj), CABLE);
+    assert_eq!(free(&prj), ["1", "2", "GNYE"], "a spare core is not offered");
+    place(&mut prj, "2", "U1", false).unwrap();
+    place(&mut prj, "GNYE", "PE", false).unwrap();
+    assert_eq!(cores(&prj), [("PE", "GNYE"), ("U1", "2")].map(|(a, b)| (a.to_string(), b.to_string())));
+    assert_eq!(free(&prj), ["1"]);
+    assert!(place(&mut prj, "2", "V1", false).unwrap_err().contains("not free"));
+    assert!(place(&mut prj, "3", "V1", false).unwrap_err().contains("not free"));
+}
+
+#[test]
+fn a_core_placed_by_hand_keeps_to_its_kind() {
+    let mut prj = motor("1 GNYE", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    assert!(place(&mut prj, "1", "PE", true).unwrap_err().contains("same kind"));
+    assert!(place(&mut prj, "GNYE", "U1", true).unwrap_err().contains("same kind"));
+    assert!(cores(&prj).is_empty());
+}
+
+/// A connection on another core or another cable is only taken off it when asked.
+#[test]
+fn a_connection_leaves_its_core_only_when_replaced() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["1", "2", "", ""]);
+    assert!(place(&mut prj, "3", "U1", false).unwrap_err().contains("core 1 of cable -W1"));
+    place(&mut prj, "3", "U1", true).unwrap();
+    assert!(free_cores(&prj, &drawn(&prj), CABLE).contains(&"1".to_string()));
+    // On a cable of its own, by the text of its wires and by a core row.
+    prj.cables.push(Cable { tag: "-W2".into(), cores: "7".into(), id: 9_000, ..Default::default() });
+    let (_, wire) = wire_to(&prj, "V1");
+    let key = drawn(&prj).iter().find(|c| c.wires.iter().any(|w| w.1 == wire)).unwrap().key;
+    prj.cables[0].core_rows.iter_mut().filter(|r| r.connection == Some(key)).for_each(|r| r.connection = None);
+    let id = prj.new_id();
+    prj.cables[1].core_row_mut("7", || id).unwrap().connection = Some(key);
+    prj.pages[0].wires.iter_mut().find(|w| w.id == wire).unwrap().set_cable("-W2");
+    assert!(place(&mut prj, "2", "V1", false).unwrap_err().contains("cable -W2"));
+    place(&mut prj, "2", "V1", true).unwrap();
+    let c = drawn(&prj).into_iter().find(|c| c.key == key).unwrap();
+    assert_eq!((c.cable.as_str(), c.core.as_str()), (CABLE, "2"));
+    assert!(prj.cables[1].core_row("7").unwrap().connection.is_none());
 }

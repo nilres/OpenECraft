@@ -451,7 +451,9 @@ Copper-bonded steel	Förkopprat stål
 Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
 Core {}	Ledare {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Ledare {} och denna förbindning är inte av samma slag (ledare, skyddsledare eller skärm)
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
+Core {} of cable {} is not free	Ledare {} i kabel {} är inte ledig
 Cores and cross-section	Ledare och area
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -2383,6 +2385,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Jämförelse
 The computer ID does not belong to project {}	Dator-ID:t hör inte till projektet {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Villkoren för alternativen {} och {} är båda uppfyllda, men bara ett alternativ i gruppen {} kan vara aktivt
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
+The connection is a wire of harness {}	Förbindningen är en tråd i kabelstammen {}
+The connection is on core {} of cable {} already	Förbindningen ligger redan på ledare {} i kabel {}
 The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
 The coordinates of the reference point must be numbers	Referenspunktens koordinater måste vara tal
@@ -3263,6 +3267,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står utanför tomtgränsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: dragningsväg {} är full ({} % av dess användbara tvärsnitt)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbelfelsströmmen {} A vid {} kopplar inte bort inom {} s (behöver {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: flera förbindningar går genom denna tråd; ta en bit tråd som bara en använder
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: skärm {} är ritad vid {} punkter, men dess ändar är inställda på: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsström {} kA vid samlingsskensystemet {} över dess märkkorttidsström {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: enlinjesymbolen '{}' matchar inte kretsschemat ('{}')
@@ -3333,6 +3338,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
+{}: this wire is part of no connection yet	{}: denna tråd ingår ännu inte i någon förbindning
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spänningsfallet kontrollerat med {} A, den högsta strömmen enligt märkströmmarna för {} och skyddsapparaten före
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spänningsfall från matningen till {} inte verifierat: {} % om lasterna drar sin högsta ström, över {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %

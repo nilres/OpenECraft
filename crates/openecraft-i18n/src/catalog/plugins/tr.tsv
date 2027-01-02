@@ -237,6 +237,7 @@ Connection point designation or number (1, 2, …)	Bağlantı noktası tanımı 
 Connection point designations separated by commas or blanks	Virgül veya boşlukla ayrılmış bağlantı noktası tanımları
 Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası tanımları, virgülle ayrılmış, ör. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
+Connection {} is on a cable or does not run between the devices of cable {}	{} bağlantısı bir kabloda veya {} kablosunun cihazları arasında değil
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	İki klemens dizisi arasındaki bir kablonun boş damarlarını bağlar: her biri iki dizide de henüz hiçbir sayfada olmayan yeni bir yedek klemens, koruma damarı ise koruyucu topraklama klemensi alır. Boş kalan ekran damarlarını belirtir
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
@@ -462,6 +463,7 @@ Files: dxf (default), dwg or csv	Dosyalar: dxf (varsayılan), dwg veya csv
 Filled shapes: with their outline (default true)	Dolu şekiller: dış çizgileriyle (varsayılan true)
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Tüm (filtrelenmiş) satırların bir sütunundaki metni bulur ve değiştirir; aranan metin yoksa sütun yeni değerle doldurulur
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Tüm projede metin arar: sayfalar, cihaz etiketleri, fonksiyon metinleri, serbest metinler, tel numaraları, klemensler, kablolar, parçalar, açıklamalar ve tanımlı özelliklerin değerleri
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Bir kablonun çizilmiş bağlantılarıyla aynı cihazlar arasında olan, kabloda olmayan bağlantıları bulur ve her birini reassign_cores kurallarına göre uygun boş bir damara koyar. Kablonun bağlantıları damarlarında kalır. Hiçbir boş damarın uymadığı bağlantıları belirtir; bunlar tek tel olarak kalır
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Sıra ve sütunlardan oluşan alanları hesaplayarak, bir odanın tavanında bir parçanın istenen aydınlık şiddetine ulaşan en küçük düzenli armatür alanını bulur: armatür sayısı, sütunlar, sıralar ve aralıkları (mm), odanın kat planındaki yerler (x, z mm cinsinden) ve odanın bunlarla elde ettiği: ortalama ve en karanlık noktadaki bakım değeri aydınlık şiddeti (lx), düzgünlük, aydınlık şiddetine ve düzgünlüğe ulaşılıp ulaşılmadığı, ışık akısının çalışma düzlemine düşen payı ve güç (W, W/m²). Duvarlardaki armatürler kalır ve hesaba katılır. Hiçbir şeyi değiştirmez
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Bir pano sisteminin yerleşimi alan en küçük standart boyutunu bulur ve uygular
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Atölyedeki bir etiket veya liste üzerindeki kodun neyi gösterdiğini bulur: döşenmiş telleri numara, bağlantı noktası, cihaz veya tel makinesi listelerindeki kimliğe göre, pano öğelerini cihaz etiketi veya parça numarasına göre
@@ -1097,6 +1099,7 @@ Only doors and windows open	Yalnızca kapılar ve pencereler açılır
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Yalnızca bu türdeki sayfalar için: schematic, cover, report, mounting, overview, graphic veya document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Yalnızca bu kütüphane öğesi türü için (ör. plot_frame): tek başına general ona yalnızca General verir, boş bir sıra onu projenin listesine geri döndürür
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
+Only list the connections and their cores, change nothing	Yalnızca bağlantıları ve damarlarını listele, hiçbir şeyi değiştirme
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only list the terminals, change nothing	Yalnızca klemensleri listele, hiçbir şeyi değiştirme
 Only list what would be sent (default true); false sends it	Yalnızca nelerin gönderileceğini listele (varsayılan true); false gönderir
@@ -1128,6 +1131,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Yalnızca bu türler, virgülle ayrılmış: page, function_text, text, description
 Only these objects (ids of page items)	Yalnızca bu nesneler (sayfa öğelerinin kimlikleri)
+Only these of the connections found, keys separated by spaces; without it all of them	Bulunan bağlantılardan yalnızca bunlar, boşlukla ayrılmış anahtarlar; belirtilmezse tümü
 Only these pages (names separated by commas)	Yalnızca bu sayfalar (adlar virgülle ayrılmış)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Yalnızca bu yön: assignment (==), function (=), installation (++), location (+), other (#) veya product (-); varsayılan: tümü
 Only this block	Yalnızca bu blok
@@ -1203,6 +1207,7 @@ Part of the rod (empty: the one of its material and diameter)	Çubuğun parças�
 Part {} has no function with a symbol	{} parçasının sembollü işlevi yok
 Part {} has no symbol variant {} that can be used	{} parçasının kullanılabilecek {} sembol varyantı yok
 Part {} is not a mounting rail, cable duct or busbar system	{} parçası montaj rayı, kablo kanalı veya bara sistemi değil
+Part {} states no cores	{} parçası damar belirtmiyor
 Parts phased out or discontinued	Üretimden kalkan veya üretimi durdurulan parçalar
 Pass ids or pages	Kimlikler veya sayfalar belirtin
 Path function text: function text of the functions in its column that have none	Yol fonksiyon metni: sütunundaki fonksiyon metni olmayan fonksiyonların fonksiyon metni
@@ -1301,6 +1306,7 @@ Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektir
 Put in front of the numbers, e.g. W	Numaraların önüne konur, ör. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Şemadaki bir cihazı bir pano içine yerleştirir (montaj plakasına, oradaki bir raya veya kapıya): boyutu parçasından alınır, sığdığı bir raya oturtulur; daha önce başka yere yerleştirilmişse taşınır
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	DXF metni olarak verilen başka bir disiplinin çizimini referans çizimi olarak bir sayfanın veya seviyenin altına koyar (add_reference_drawing aracı bunu bir DXF veya DWG dosyasından okur)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Bir kablonun boş damarını sayfanın bir noktasındaki telin bağlantısına koyar: ilk boş damarı veya belirtileni. Koruma damarı yalnızca koruma iletkenine, ekran ekrana gider. Hâlâ boş olan damarlarla yanıt verir
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Aydınlatma hesaplaması için bir odaya bir mobilya parçası yerleştirir: ışığı gölgeleyen ve yansıtan bir kutu (desk, shelf, partition, machine); başka bir boyut verilmezse türünün boyutunda; list_lighting bir odanın mobilyasını gösterir
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Bir koruma cihazı için bir prizi, anahtarı, armatürü, ısıtıcı elemanı, buatı veya cihaz bağlantı kutusunu tesisin bir noktasında bir odaya (tavan armatürü oradaki tavana, diğer her şey montaj yüksekliğinde en yakın duvara; odanın dışında en yakın duvarının dış yüzüne) ve şemaya yerleştirir: devrenin tesisat sayfasında önceki cihazdan veya belirtilen cihazdan gelen bir kabloyla yeni bir cihaz; koruma cihazı olmadan yalnızca odaya (veri ve anten prizleri, duman dedektörleri)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Bir odaya bir gözlemci yerleştirir: armatürlerden kamaşması değerlendirilen (UGR) biri; bir yerde, göz yüksekliği ve bakış yönüyle; gözlemcisi olmayan bir oda, odanın her iki ekseni boyunca bakan, ızgara üzerindeki varsayılan oturma yerlerinde değerlendirilir
@@ -1605,6 +1611,7 @@ Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir
 Take the blind away	Güneşliği kaldır
+Take the connection off the core it is on; otherwise it is refused then	Bağlantıyı bulunduğu damardan al; aksi halde reddedilir
 Take the cut lengths over as cable lengths	Kesim uzunluklarını kablo uzunlukları olarak devral
 Take the light distribution away	Işık dağılımını kaldır
 Take the year of weather away	Hava durumu yılını kaldır
@@ -2062,6 +2069,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} segments need {} bends	{} segment için {} büküm gerekli
 {} takes one of {}, not {}	{}, {} değerlerinden birini alır, {} değil
 {} would stand outside the room {}	{}, {} odasının dışında kalır
+{}: none of its connections is drawn yet, so its devices are not known	{}: bağlantılarından hiçbiri henüz çizilmedi, bu nedenle cihazları bilinmiyor
 {}: part {} is being phased out	{}: {} parçası üretimden kalkıyor
 {}: part {} is being phased out, successor {}	{}: {} parçası üretimden kalkıyor, halefi {}
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu

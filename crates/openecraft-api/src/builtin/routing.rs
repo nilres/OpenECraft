@@ -4,7 +4,7 @@
 //! installation zones).
 
 use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face};
-use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
+use crate::builtin::common::{editable, enclosure_index, num_in, NO_MAX, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -426,6 +426,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: assign_core,
     },
     CtxSpec {
+        name: "standard_cable",
+        help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
+        params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
+        run: standard_cable,
+    },
+    CtxSpec {
+        name: "place_cable_core",
+        help: tr_const!("Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free"),
+        params: &[
+            PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("core", Kind::Str, tr_const!("Core designation")),
+            optional("replace", Kind::Bool, tr_const!("Take the connection off the core it is on; otherwise it is refused then")),
+        ],
+        run: place_cable_core,
+    },
+    CtxSpec {
         name: "reassign_cores",
         help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
         params: &[
@@ -434,6 +453,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dry_run", Kind::Bool, tr_const!("Only list the cores, change nothing")),
         ],
         run: reassign_cores,
+    },
+    CtxSpec {
+        name: "collect_cable_connections",
+        help: tr_const!("Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("connections", Kind::Str, tr_const!("Only these of the connections found, keys separated by spaces; without it all of them")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the connections and their cores, change nothing")),
+        ],
+        run: collect_cable_connections,
     },
     CtxSpec {
         name: "connect_spare_cores",
@@ -1928,6 +1957,37 @@ fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn place_cable_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = prj.cables[cable_index(prj, &tag)?].id;
+    let page = editable(prj, a.req("page"))?;
+    let (x, y) = (num_in(a, "x", f32::MIN, NO_MAX)?.unwrap_or_default(), num_in(a, "y", f32::MIN, NO_MAX)?.unwrap_or_default());
+    let wire = openecraft_core::conndef::wire_at(&prj.pages[page], openecraft_core::geom::p(x, y)).map(|w| w.id);
+    let wire = wire.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", x, y)))?;
+    let conns = drawn(prj);
+    let mut free = core_rules::free_cores(prj, &conns, &tag);
+    let core = match a.str("core").map(str::trim).filter(|c| !c.is_empty()) {
+        Some(core) => core.to_string(),
+        None => free.first().cloned().ok_or_else(|| tr_fmt!("Cable {} has no free core", tag))?,
+    };
+    let one = core_rules::one(prj, &conns, &tag, &core, (page, wire), a.flag("replace"))?;
+    // The cable, and the one the connection leaves, on released pages.
+    let left = one.from.as_ref().and_then(|f| prj.cable(&f.0)).map(|c| c.id);
+    for id in [Some(cable), left].into_iter().flatten() {
+        let released = openecraft_core::ops::cable_released(prj, id);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+    }
+    free.retain(|c| *c != core);
+    let from = one.from.as_ref().map(|(cable, core)| json!({ "cable": cable, "core": core }));
+    ctx.edit(|prj| {
+        core_rules::put(prj, &tag, &one);
+        Ok(json!({ "cable": tag, "core": core, "connection": one.key.to_string(), "from": from, "free": free }))
+    })
+}
+
 fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let tag = a.req("cable").to_string();
@@ -1943,23 +2003,76 @@ fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(released.refuse());
         }
     }
-    let why = |m| match m {
-        core_rules::Misfit::Kind => "kind",
-        core_rules::Misfit::Color => "color",
-        core_rules::Misfit::CrossSection => "cross_section",
-        core_rules::Misfit::NoneFree => "none_free",
-    };
     let answer = json!({
         "cable": tag,
         "moved": plan.iter().filter(|p| p.moves()).map(|p| json!({ "connection": p.key.to_string(), "from": p.was, "core": p.core })).collect::<Vec<_>>(),
         "kept": plan.iter().filter(|p| !p.moves() && p.misfit.is_none()).count(),
-        "not_fitting": plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect::<Vec<_>>(),
+        "not_fitting": not_fitting(&plan),
     });
     if !moves || a.flag("dry_run") {
         return Ok(answer);
     }
     ctx.edit(|prj| {
         core_rules::apply(prj, &tag, &plan);
+        Ok(answer)
+    })
+}
+
+/// The connections of `plan` on no core that fits, with the reason.
+fn not_fitting(plan: &[core_rules::Place]) -> Vec<Value> {
+    let why = |m| match m {
+        core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Color => "color",
+        core_rules::Misfit::CrossSection => "cross_section",
+        core_rules::Misfit::NoneFree => "none_free",
+    };
+    plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect()
+}
+
+fn collect_cable_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = &prj.cables[cable_index(prj, &tag)?];
+    if cable.media.is_fluid() {
+        return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
+    }
+    let conns = drawn(prj);
+    if !conns.iter().any(|c| c.cable == tag) {
+        return Err(tr_fmt!("{}: none of its connections is drawn yet, so its devices are not known", tag));
+    }
+    let mut found = core_rules::alongside(prj, &conns, &tag);
+    if let Some(only) = a.str("connections").map(str::trim).filter(|t| !t.is_empty()) {
+        let mut keys = BTreeSet::new();
+        for text in only.split_whitespace() {
+            let key = drawn_key(&conns, text)?;
+            if !found.contains(&key) {
+                return Err(tr_fmt!("Connection {} is on a cable or does not run between the devices of cable {}", key, tag));
+            }
+            keys.insert(key);
+        }
+        found.retain(|k| keys.contains(k));
+    }
+    let plan = core_rules::plan_new(prj, &conns, &tag, &found);
+    let joining: Vec<&core_rules::Place> = plan.iter().filter(|p| p.moves()).collect();
+    let answer = json!({
+        "cable": tag,
+        "collected": joining.iter().map(|p| json!({ "connection": p.key.to_string(), "core": p.core })).collect::<Vec<_>>(),
+        "not_fitting": not_fitting(&plan),
+    });
+    if joining.is_empty() || a.flag("dry_run") {
+        return Ok(answer);
+    }
+    // Its pages, and those of the wires that become its cores.
+    let mut released = openecraft_core::ops::cable_released(prj, cable.id);
+    if released.is_empty() {
+        let pages = conns.iter().filter(|c| joining.iter().any(|p| p.key == c.key)).flat_map(|c| [c.a.page, c.b.page].into_iter().chain(c.wires.iter().map(|w| w.0)));
+        released = openecraft_core::model::released::Refusal::of(prj, pages.map(|i| prj.pages[i].id));
+    }
+    if !released.is_empty() {
+        return Err(released.refuse());
+    }
+    ctx.edit(|prj| {
+        core_rules::apply_new(prj, &conns, &tag, &plan);
         Ok(answer)
     })
 }
@@ -2193,6 +2306,23 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "cables": make_lines(&mut prj.clone(), &groups) }));
     }
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
+}
+
+fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.standard_cable.clone();
+    let number = a.value("part").and_then(Value::as_str).map_or(now.as_str(), str::trim).to_string();
+    if number != now {
+        ctx.edit(|prj| {
+            if !number.is_empty() && part_cores(&cable_part(prj, &number)?) == 0 {
+                return Err(tr_fmt!("Part {} states no cores", number));
+            }
+            prj.wire_settings.standard_cable = number.clone();
+            Ok(())
+        })?;
+    }
+    let found = core_rules::standard_cable(ctx.project());
+    let tech = |k: &str| found.as_ref().and_then(|p| p.tech_value(k)).unwrap_or_default();
+    Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
 }
 
 #[cfg(test)]

@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A box that shades the light and reflects it	光を遮り反射する箱
 A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
 A built-in machine is as it was again	組み込みの機械は元の状態に戻ります
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手で描いたケーブル定義線は、交差する接続にこのケーブルの適合する芯線を割り当てます。新しいケーブルは部品も型式も引き継ぎません。ケーブルの電線上に描くと、そのケーブルの続きになります。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
@@ -224,6 +225,7 @@ Alignment	整列
 All	すべて
 All aspects	すべてのアスペクト
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
+All cores of cable {} are placed	ケーブル {} の芯線はすべて配置されました
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	すべてのデバイスをこの高さの範囲内に配置 (11.2.1)。0 … 0 でチェックをオフ
 All devices fit	すべてのデバイスが適合しています
@@ -505,6 +507,7 @@ Choices	選択肢
 Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
+Choose a cable part…	ケーブル部品を 1 つ選択…
 Choose a fill first: a shape without a fill needs its outline	先にフィルを選択してください：フィルのない図形にはストロークが必要です
 Choose a model of the service	サービスのモデルを選択
 Choose a revision, a checkpoint or a project file to compare the project with.	プロジェクトの比較対象として、リビジョン、チェックポイント、またはプロジェクトファイルを選択してください。
@@ -541,10 +544,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	建物 {} の屋根をクリックしてください
 Click on a wall	壁をクリック
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
+Click on a wire to place the core	電線をクリックして芯線を配置してください
 Click on the 4 mm grid	4 mm グリッド上をクリックします
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	取付板、壁、天板または底板をクリック: その前に取付面を配置 · Esc: 終了 · ドラッグ: 回転 · ホイール: ズーム
 Click on the wall: the part goes there at its mounting height	壁をクリック: 部品はその取付高さに置かれます
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	芯線 {} (ケーブル {}) の電線をクリック · {} 次の芯線 · Shift で他の芯線から電線を外す · Esc または右クリックで終了
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	座標の基準となる基点をクリックまたは入力（入力した x y は現在の基点から、!x y はページ上の点） · Esc でキャンセル
 Click or window: add to the selection or take out of it	クリックまたは窓：選択に追加または選択から除外
 Click start and end point	始点と終点をクリックします
@@ -556,6 +561,7 @@ Click the corners of a machine or building, double-click to finish	機械また�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
+Click the wires one after the other: each takes the next free core of the cable	電線を順にクリックすると、それぞれにケーブルの次の空き芯線が付きます
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
@@ -607,6 +613,7 @@ Code step	コードステップ
 Codes of the classes	クラスのコード
 Codes of the structure management	構造管理のコード
 Collaboration	共同作業
+Collect connections	接続を集める
 Collect texts from the project	プロジェクトからテキストを収集
 Collision classes	干渉クラス
 Colour / cross-section	色 / 断面積
@@ -660,6 +667,7 @@ Connection points 1 and 2 are connected inside	接続ポイント 1 と 2 は内
 Connection:	接続:
 Connections ({})	接続 ({})
 Connections / harness	接続 / ハーネス
+Connections added to the cable: {}.	ケーブルに追加した接続: {}。
 Connections of four or more wires always have a dot.	4 本以上の配線の接続には常に点が付きます。
 Connections whose two ends are both on selected wires	両端が選択した電線上にある接続
 Connections without a defined potential	電位が定義されていない接続
@@ -1937,6 +1945,7 @@ No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
 No changes since revision {}.	リビジョン {} 以降の変更はありません。
+No connection fits a free core of the cable.	ケーブルの空き芯線に合う接続はありません。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
@@ -1989,6 +1998,7 @@ No segments yet: draw them in the plant layout.	区間はまだありません�
 No shortcut	ショートカットなし
 No signature	サインなし
 No single-line symbols and no power devices in the schematic.	単線シンボルも回路図の動力デバイスもありません。
+No standard cable	標準ケーブルなし
 No stations: add one or use the automatic configuration.	ステーションがありません: ステーションを追加するか、自動構成を使用してください。
 No string yet: the modules are not connected.	ストリングはまだありません。モジュールは接続されていません。
 No subprojects were taken out of this project.	このプロジェクトから切り出されたサブプロジェクトはありません。
@@ -2002,6 +2012,7 @@ None – draw it with the redline / greenline tools of the toolbar.	なし – �
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 None: it stays dark	なし: 消灯のまま
 None: no daylight comes into the room	なし: 部屋に昼光が入りません
+None: the cores are numbered	なし: 芯線に番号を付けます
 None: the room is calculated empty	なし: 部屋は空のまま計算されます
 Not a page template file: {}	ページテンプレートファイルではありません: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	点ではありません：x y、@dx dy、@長さ<角度 または !x y を入力
@@ -2017,6 +2028,7 @@ Not found: {}	見つかりません: {}
 Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
 Not imported, as the project has newer revisions of them: {}	プロジェクトに新しいリビジョンがあるため、インポートしませんでした: {}
 Not imported: {}	インポートされていません: {}
+Not in the project	プロジェクトにありません
 Not in the project parts – synchronize in parts management	プロジェクト部品にありません – 部品管理で同期してください
 Not known until the project is checked again	プロジェクトを再度チェックするまで不明
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
@@ -2321,6 +2333,7 @@ Place all	すべて配置
 Place an enclosure, device or machine location at this node	このノードにエンクロージャー、デバイス、または機械の取付場所を配置
 Place connection definition point	接続定義ポイントを配置
 Place connection points	接続ポイントを配置
+Place cores one by one	芯線を 1 本ずつ配置
 Place functions of this device	このデバイスの機能を配置
 Place in another representation	別の表現で配置
 Place in schematic	回路図に配置
@@ -3048,6 +3061,7 @@ Split project	分割プロジェクト
 Split right	右に分割
 Split the segment here	ここでセグメントを分割
 Stamp	印
+Standard cable	標準ケーブル
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ
 Standard symbols	標準シンボル
@@ -3500,6 +3514,7 @@ Their places, sizes and busbars are set in the Buildings pane.	位置、寸法�
 Theme	テーマ
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
+There is no other connection between the devices of the cable.	このケーブルの機器の間に他の接続はありません。
 These options came along without their configurator condition, which the target does not have or does not meet: {}	これらのオプションは構成条件なしでコピーされました。コピー先にその条件がないか、条件を満たしていません: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	プロジェクトの次の部品がこのシンボルを指定しています。削除すると、種類の組み込みシンボルが代わりに使われます:
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
@@ -3764,6 +3779,7 @@ Wires crossing without connection	接続なしで交差する配線
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	ここから4方向すべてに接続線が出ている必要があります。それまでは接続は回路図の順序でつながれます。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	クラスの電線は、電線または接続定義ポイントで設定されていない限り、その色、断面積、電線タイプを引き継ぎます。クラスが電線を接続することはありません。
 Wires of the connection	接続の電線
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	このケーブルと同じ機器の間にあるケーブルなしの電線に、合う空き芯線を割り当てます
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	電線も、板上の配線ダクトだけでなく、障害物を考慮した 3D ルートを使用します
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	独自の色または断面積を持たない電線は、接続の電位からその値を引き継ぎます。ケーブル心線はケーブルの値を保持します。
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	配線、開いた配線ダクト、手前の壁など レイアウト空間 › 表示 の設定をワンクリックで

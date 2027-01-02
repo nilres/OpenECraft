@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	En låda som skuggar ljuset och reflekterar det
 A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
 A built-in machine is as it was again	En inbyggd maskin blir åter som den var
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	En kabeldefinitionslinje som ritas för hand ger de korsade förbindelserna passande ledare i denna kabel. Den nya kabeln får varken dess artikel eller typ. Över ledningar i en kabel fortsätter linjen den kabeln.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
@@ -228,6 +229,7 @@ All	Alla
 All aspects	Alla aspekter
 All bodies	Alla kroppar
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
+All cores of cable {} are placed	Alla ledare i kabel {} är placerade
 All devices are numbered already.	Alla apparater är redan numrerade.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alla apparater mellan de här höjderna (11.2.1); 0 … 0 stänger av kontrollen
 All devices fit	Alla apparater passar
@@ -518,6 +520,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
+Choose a cable part…	Välj en kabelartikel…
 Choose a fill first: a shape without a fill needs its outline	Välj först en fyllning: en form utan fyllning behöver sin kontur
 Choose a model of the service	Välj en modell från tjänsten
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
@@ -555,10 +558,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Klicka på ett tak på byggnad {}
 Click on a wall	Klicka på en vägg
 Click on a wire to place the connection definition point	Klicka på en ledning för att placera förbindelsedefinitionspunkten
+Click on a wire to place the core	Klicka på en tråd för att placera ledaren
 Click on the 4 mm grid	Klicka på 4 mm-rutnätet
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klicka på monteringsplåten, en vägg, taket eller botten i skåpet
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klicka på monteringsplåten, en vägg, taket eller botten: placera monteringsplanet framför · Esc: avsluta · dra: rotera · hjul: zooma
 Click on the wall: the part goes there at its mounting height	Klicka på väggen: delen hamnar där på sin monteringshöjd
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klicka på tråden för ledare {} i kabel {} · {} nästa ledare · Skift tar tråden från en annan ledare · Esc eller högerklick avslutar
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klicka eller skriv in baspunkten som koordinaterna visas i förhållande till (inskrivna x y från aktuell baspunkt, !x y på sidan) · Esc avbryter
 Click or window: add to the selection or take out of it	Klick eller fönster: lägg till i markeringen eller ta bort ur den
 Click start and end point	Klicka på start- och slutpunkt
@@ -570,6 +575,7 @@ Click the corners of a machine or building, double-click to finish	Klicka på h�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klicka på tomtgränsens hörn · klicka på det första, dubbelklicka eller Enter: stäng · Backsteg: tillbaka · Esc: sluta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
+Click the wires one after the other: each takes the next free core of the cable	Klicka på trådarna en efter en: var och en får kabelns nästa lediga ledare
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
 Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
@@ -623,6 +629,7 @@ Code step	Kodsteg
 Codes of the classes	Klassernas koder
 Codes of the structure management	Strukturhanteringens koder
 Collaboration	Samarbete
+Collect connections	Samla förbindningar
 Collect texts from the project	Samla in texter från projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Färg / tvärsnitt
@@ -677,6 +684,7 @@ Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är inte
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
+Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
 Connections of four or more wires always have a dot.	Förbindelser mellan fyra eller fler ledningar har alltid en punkt.
 Connections whose two ends are both on selected wires	Förbindelser vars båda ändar ligger på markerade ledningar
 Connections without a defined potential	Förbindelser utan definierad potential
@@ -1989,6 +1997,7 @@ No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
 No changes since revision {}.	Inga ändringar sedan revision {}.
+No connection fits a free core of the cable.	Ingen förbindning passar en ledig ledare i kabeln.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
@@ -2043,6 +2052,7 @@ No segments yet: draw them in the plant layout.	Inga avsnitt ännu: rita dem i a
 No shortcut	Inget kortkommando
 No signature	Ingen signatur
 No single-line symbols and no power devices in the schematic.	Inga enlinjesymboler och inga kraftapparater i kretsschemat.
+No standard cable	Ingen standardkabel
 No stations: add one or use the automatic configuration.	Inga stationer: lägg till en eller använd den automatiska konfigurationen.
 No string yet: the modules are not connected.	Ingen sträng ännu: modulerna är inte anslutna.
 No subprojects were taken out of this project.	Inga delprojekt har lyfts ut ur det här projektet.
@@ -2058,6 +2068,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Inga – rit
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 None: it stays dark	Ingen: den förblir mörk
 None: no daylight comes into the room	Inget: inget dagsljus kommer in i rummet
+None: the cores are numbered	Ingen: ledarna numreras
 None: the room is calculated empty	Inga: rummet beräknas tomt
 Normal	Normal
 Not a page template file: {}	Inte en sidmallsfil: {}
@@ -2076,6 +2087,7 @@ Not imported, as a standard of the project has them: {}	Inte importerade, efters
 Not imported, as the project has newer revisions of them: {}	Inte importerade, eftersom projektet har nyare revisioner av dem: {}
 Not imported: {}	Inte importerat: {}
 Not imported: {} objects	Inte importerat: {} objekt
+Not in the project	Finns inte i projektet
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not known until the project is checked again	Okänt tills projektet kontrolleras igen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena
@@ -2387,6 +2399,7 @@ Place all	Placera alla
 Place an enclosure, device or machine location at this node	Placera en kapsling, apparat eller maskinplacering vid den här noden
 Place connection definition point	Placera förbindelsedefinitionspunkt
 Place connection points	Placera anslutningspunkter
+Place cores one by one	Placera ledare en i taget
 Place functions of this device	Placera funktioner för den här apparaten
 Place in another representation	Placera i en annan representation
 Place in schematic	Placera i schemat
@@ -3140,6 +3153,7 @@ Split project	Delat projekt
 Split right	Dela åt höger
 Split the segment here	Dela segmentet här
 Stamp	Stämpel
+Standard cable	Standardkabel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
 Standard symbols	Standardsymboler
@@ -3613,6 +3627,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deras platser, m�
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
+There is no other connection between the devices of the cable.	Det finns ingen annan förbindning mellan kabelns apparater.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
@@ -3880,6 +3895,7 @@ Wires crossing without connection	Ledningar som korsar utan förbindelse
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledare måste utgå härifrån i alla fyra riktningar. Till dess kedjas förbindelsen i schemats ordning.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledningar i en klass får dess färg, tvärsnitt och ledningstyp om de inte är satta på ledningen eller dess förbindelsedefinitionspunkt; klassen förbinder dem aldrig.
 Wires of the connection	Förbindelsens ledare
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Trådar utan kabel mellan samma apparater som denna kabel får dess lediga ledare, var och en en som passar
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Ledningar tar också de 3D-vägar som tar hänsyn till hinder, i stället för bara kabelkanalerna på plåten
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Ledningar utan egen färg eller eget tvärsnitt hämtar dem från potentialen för sin förbindelse; kabelledare behåller kabelns värden.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Ledare, öppna kabelkanaler, väggar framför och de andra inställningarna i Monteringsutrymme › Visa med ett klick

@@ -219,6 +219,7 @@ Connection point designation or number (1, 2, …)	连接点标识或编号 (1, 
 Connection point designations separated by commas or blanks	以逗号或空格分隔的连接点标识
 Connection point designations, comma separated, e.g. 13,14	连接点标识，以逗号分隔，例如 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
+Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	连接两个端子排之间电缆的空闲线芯：每根在两个端子排上各得到一个新的备用端子，尚未在任何页面上，保护线芯得到保护接地端子。列出保持空闲的屏蔽线芯
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
@@ -433,6 +434,7 @@ Files cannot be written here: leave out the path to get the content	此处无法
 Files: dxf (default), dwg or csv	文件：dxf（默认）、dwg 或 csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	在所有（已筛选）行的某一列中查找并替换文本；不指定查找内容时，用替换内容填充该列
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	在整个项目中查找文本：页、设备标识符、功能文本、自由文本、线号、端子、电缆、部件、描述以及已定义属性的值
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	查找与电缆已绘制连接位于相同设备之间且不属于电缆的连接，并按 reassign_cores 的规则将每个连接放到合适的空闲线芯上。电缆已有的连接保留在其线芯上。列出没有合适空闲线芯的连接，它们仍为单根导线
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	求出天花板上某部件所需的最小规则灯具阵列，使其达到所要求的照度，通过计算行列阵列：灯具数量、列数、行数及其间距 (mm)、房间平面图中的位置（x、z，单位 mm），以及房间由此得到的结果：平均和最暗点的维持照度 (lx)、均匀度、照度和均匀度是否达到、位于工作面上的光通量占比以及功率（W、W/m²）。墙上的灯具保留并计入。不做任何更改
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	查找可容纳布局的机柜系统最小标准尺寸并应用
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	查找车间标签或列表上的代码代表什么：按线号、连接点、设备或导线加工机列表中的 ID 查找已布导线，按设备标识或部件编号查找布局元件
@@ -1028,6 +1030,7 @@ Only doors and windows open	只有门和窗可以开启
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	仅用于此类型的页：schematic、cover、report、mounting、overview、graphic 或 document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	仅针对此类库项（如 plot_frame）：只写 general 则仅用 General，留空则恢复使用项目的列表
 Only lines without a translation into this language	仅限未翻译为此语言的行
+Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list the terminals, change nothing	仅列出端子，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
@@ -1057,6 +1060,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
+Only these of the connections found, keys separated by spaces; without it all of them	仅限找到的连接中的这些，键以空格分隔；不指定时为全部
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	仅此方面：assignment (==)、function (=)、installation (++)、location (+)、other (#) 或 product (-)；默认：全部
 Only this block	仅此块
@@ -1127,6 +1131,7 @@ Part of the key or name	键或名称的一部分
 Part of the rod (empty: the one of its material and diameter)	接闪杆的部件（空：按其材料和直径选择）
 Part {} has no function with a symbol	部件 {} 没有带符号的功能
 Part {} has no symbol variant {} that can be used	部件 {} 没有可用的符号变体 {}
+Part {} states no cores	部件 {} 未给出线芯
 Parts phased out or discontinued	即将停产或已停产的部件
 Pass ids or pages	请指定 ID 或页
 Path function text: function text of the functions in its column that have none	路径功能文本：其所在列中没有功能文本的功能所使用的功能文本
@@ -1222,6 +1227,7 @@ Property {} needs a text or a number	属性 {} 需要文本或数字
 Put in front of the numbers, e.g. W	放在编号前面，例如 W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	将原理图中的设备放入机柜（安装板上、其导轨上或柜门上）：尺寸取自其部件，卡装到合适的导轨上；若之前放在别处，则会被移动
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	将其他专业的图纸（以 DXF 文本给出）作为参考图纸放在页或楼层下方（工具 add_reference_drawing 从 DXF 或 DWG 文件读取）
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	为照明计算在房间中放置家具：一个遮挡并反射光线的长方体（办公桌、搁板、隔断、机器），除非另行给出，否则采用其类型的尺寸；list_lighting 显示房间的家具
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	为保护设备在设施某点的房间中放置插座、开关、灯具、加热元件、接线盒或设备接线盒（吸顶灯放在该处顶部，其他放在最近墙面的安装高度处；在房间外则放在最近墙面的外侧），并加入原理图：在回路的安装页上新增设备，电缆来自前一个设备或指定设备；不指定保护设备时只放入房间（数据和天线插座、烟雾报警器）
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	在房间中放置观察者：在某处、具有眼睛高度和视线方向、其灯具眩光被评级 (UGR) 的人；没有观察者的房间按网格上的假定座位评级，座位沿房间两轴方向看
@@ -1515,6 +1521,7 @@ Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
 Take the blind away	移除遮阳帘
+Take the connection off the core it is on; otherwise it is refused then	将连接从其所在线芯取下；否则会被拒绝
 Take the cut lengths over as cable lengths	将下料长度采用为电缆长度
 Take the light distribution away	移除配光
 Take the year of weather away	移除气象年
@@ -1945,6 +1952,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} segments need {} bends	{} 个段需要 {} 个折弯
 {} takes one of {}, not {}	{} 接受 {} 之一，而不是 {}
 {} would stand outside the room {}	{} 将位于房间 {} 之外
+{}: none of its connections is drawn yet, so its devices are not known	{}：其连接尚未绘制，因此其设备未知
 {}: part {} is being phased out	{}：部件 {} 即将停产
 {}: part {} is being phased out, successor {}	{}：部件 {} 即将停产，后续产品 {}
 {}: part {} is discontinued	{}：部件 {} 已停产

@@ -219,6 +219,7 @@ Connection point designation or number (1, 2, …)	接続ポイントの名称�
 Connection point designations separated by commas or blanks	接続ポイントの名称 (カンマまたはスペース区切り)
 Connection point designations, comma separated, e.g. 13,14	接続ポイントの名称 (カンマ区切り、例: 13,14)
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	接続点（例：-K1:13）または機器（例：-K1、そのすべての接続点）
+Connection {} is on a cable or does not run between the devices of cable {}	接続 {} はケーブル上にあるか、ケーブル {} の機器の間にありません
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	2 つの端子台の間のケーブルの空き芯線を接続します。それぞれ両方の端子台に、まだどのページにもない新しい予備端子が付き、保護芯線には保護接地端子が付きます。空きのままのシールド芯線を示します
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
@@ -433,6 +434,7 @@ Files cannot be written here: leave out the path to get the content	ここでは
 Files: dxf (default), dwg or csv	ファイル: dxf (既定)、dwg または csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	すべての (フィルター処理された) 行の列内のテキストを検索して置換します。検索テキストがない場合、列は置換テキストで埋められます
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明、定義済みプロパティの値
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	ケーブルの作図済みの接続と同じ機器の間にある、ケーブルなしの接続を見つけ、reassign_cores の規則に従って合う空き芯線に割り当てます。ケーブルの接続はその芯線のままです。合う空き芯線がない接続を示します。それらは単独の電線のままです
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	行と列のフィールドを計算して、求められた照度に達する、部屋の天井上の部品の最小の規則的な照明器具フィールドを求めます: 照明器具の数、列、行とその間隔(mm)、部屋の平面図での位置(x、z、mm)、そしてそれによる部屋の値: 維持照度の平均と最も暗い点(lx)、均斉度、照度と均斉度に達するか、作業面に届く光束の割合、電力(W、W/m²)。壁の照明器具はそのまま残り、含まれます。何も変更しません
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	作業場のラベルやリストのコードが示すものを検索します: 電線は番号、接続点、デバイス、電線加工機用リストの ID で、盤のアイテムはデバイスタグまたは部品番号で検索します
@@ -1028,6 +1030,7 @@ Only doors and windows open	開くのはドアと窓だけです
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	この種類のページのみ: schematic、cover、report、mounting、overview、graphic、document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	このライブラリ項目の種類のみ (例: plot_frame)。general だけなら General のみ、空の順序ならプロジェクトのリストに戻ります
 Only lines without a translation into this language	この言語への翻訳がない行のみ
+Only list the connections and their cores, change nothing	接続とその芯線を一覧表示するだけで、何も変更しない
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list the terminals, change nothing	端子を一覧表示するだけで、何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
@@ -1057,6 +1060,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description、property
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
 Only these objects (ids of page items)	これらのオブジェクトのみ (ページアイテムの ID)
+Only these of the connections found, keys separated by spaces; without it all of them	見つかった接続のうちこれらのみ、キーは空白区切り。指定なしはすべて
 Only these pages (names separated by commas)	これらのページのみ (名前をカンマ区切りで指定)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	このアスペクトのみ: assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-)。既定: すべて
 Only this block	このブロックのみ
@@ -1127,6 +1131,7 @@ Part of the key or name	キーまたは名前の一部
 Part of the rod (empty: the one of its material and diameter)	突針の部品 (空欄: 材料と直径に合うもの)
 Part {} has no function with a symbol	部品 {} にはシンボル付きの機能がありません
 Part {} has no symbol variant {} that can be used	部品 {} に使用できるシンボルバリアント {} がありません
+Part {} states no cores	部品 {} に芯線の記載がありません
 Parts phased out or discontinued	生産終了予定または生産終了の部品
 Pass ids or pages	ID またはページを指定してください
 Path function text: function text of the functions in its column that have none	パス機能テキスト: その列にある、機能テキストを持たない機能の機能テキスト
@@ -1222,6 +1227,7 @@ Property {} needs a text or a number	プロパティ {} にはテキストまた
 Put in front of the numbers, e.g. W	番号の前に付ける文字 (例: W)
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	回路図の機器を盤に入れます（取付板、その上のレール、または扉）：サイズは部品から取り、合うレールにはめ込みます。以前に別の場所に配置されていた場合は移動します
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	他の工種の図面を DXF テキストで渡し、ページまたはレベルの下に参照図面として置きます（ツール add_reference_drawing は DXF または DWG ファイルから読み込みます）
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	ページ上の点にある電線の接続に、ケーブルの空き芯線を割り当てます。最初の空き芯線または指定した芯線です。保護芯線は保護導体のみ、シールドはシールドのみに割り当てます。まだ空いている芯線を返します
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	照明計算のため部屋に家具を置きます: 光を遮り反射する箱(机、棚、間仕切り、機械)で、別の指定がなければその種類の大きさになります。list_lighting が部屋の家具を返します
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	保護機器用のコンセント、スイッチ、照明、ヒーター素子、ジャンクションボックスまたは機器接続ボックスを設備の一点で部屋に配置し（天井灯はその天井に、その他は取付高さで最も近い壁に。部屋の外では最も近い壁の外側に）、回路図にも追加します：回路の設備ページに新しい機器を作り、前の機器または指定した機器からケーブルを引きます。保護機器なしでは部屋にのみ配置します（情報・アンテナコンセント、煙感知器）
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	部屋に観測者を置きます: ある場所で、目の高さと視線の向きを持ち、照明器具のグレア(UGR)が評価される人。観測者のいない部屋は、部屋の両軸方向を向くグリッド上の想定した席で評価されます
@@ -1515,6 +1521,7 @@ Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
 Take the blind away	ブラインドを取り除く
+Take the connection off the core it is on; otherwise it is refused then	接続を現在の芯線から外す。指定しない場合は拒否されます
 Take the cut lengths over as cable lengths	切断長をケーブル長として反映
 Take the light distribution away	配光を取り除く
 Take the year of weather away	年間気象を取り除く
@@ -1945,6 +1952,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
 {} takes one of {}, not {}	{} は {} のいずれかを受け取ります。{} ではありません
 {} would stand outside the room {}	{} は部屋 {} の外に置かれてしまいます
+{}: none of its connections is drawn yet, so its devices are not known	{}: 接続がまだ 1 つも作図されていないため、機器が分かりません
 {}: part {} is being phased out	{}: 部品 {} は生産終了予定です
 {}: part {} is being phased out, successor {}	{}: 部品 {} は生産終了予定です。後継品 {}
 {}: part {} is discontinued	{}: 部品 {} は生産終了です

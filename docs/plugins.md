@@ -1017,10 +1017,14 @@ the part of a cable from a preselection list (`parts`, in order; without it the 
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
 core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
 of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
+crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. `connect_spare_cores` (`cable`, `dry_run`) gives every free
+`dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) puts a free core, the first or the one named, on the
+connection of the wire at a point and answers with the cores still `free`; `from` is the core the connection left.
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. `connect_spare_cores` (`cable`, `dry_run`) gives every free
 core of a cable between two terminal strips a new spare terminal on both, on no page yet; it lists them in `connected`
 and the free shield cores in `shields_left`, and `list_cable_cores` names the terminals in `spare_terminals`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.

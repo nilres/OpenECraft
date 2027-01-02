@@ -448,7 +448,9 @@ Copper-bonded steel	Обміднена сталь
 Copy ({}) of the archive of {}	Копія ({}) архіву від {}
 Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
 Core {}	Жила {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Жила {} і це з'єднання різного виду (провідник, захисний провідник або екран)
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
+Core {} of cable {} is not free	Жила {} кабелю {} не вільна
 Cores and cross-section	Жили та переріз
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
@@ -2377,6 +2379,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Схема �
 The computer ID does not belong to project {}	ID комп'ютера не належить до проєкту {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Умови опцій {} і {} виконано одночасно, але в групі {} може бути активна лише одна опція
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
+The connection is a wire of harness {}	З'єднання є проводом джгута {}
+The connection is on core {} of cable {} already	З'єднання вже на жилі {} кабелю {}
 The connection point at {} has no name.	Точка підключення в {} не має назви.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
@@ -3254,6 +3258,7 @@ yellow	жовтий
 {}: room {} stands outside the plot boundary	{}: приміщення {} розташоване за межею ділянки
 {}: routing path {} is full ({} % of its usable cross-section)	{}: трасу прокладання {} заповнено ({} % її корисного перерізу)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: струм подвійного замикання {} A на {} не відключає протягом {} с (потрібно {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: цим проводом проходить кілька з'єднань; виберіть відрізок, який використовує лише одне
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: екран {} намальовано в {} точках, але для його кінців задано: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: струм короткого замикання {} kA на системі збірних шин {} вище її номінального короткочасно витримуваного струму {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: однолінійний символ '{}' не відповідає схемі ('{}')
@@ -3324,6 +3329,7 @@ yellow	жовтий
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
 {}: there is no letter-code class {}	{}: класу літерного коду {} немає
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: це єдине розміщення головної функції; передайте роль за допомогою set_main_function або видаліть пристрій за допомогою delete_device
+{}: this wire is part of no connection yet	{}: цей провід ще не належить до жодного з'єднання
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: спад напруги перевірено за {} A, найбільшого струму за номінальними струмами {} і попереднього захисного апарата
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: спад напруги від вводу живлення до {} не перевірено: {} %, якщо навантаження споживають найбільший струм, понад {} %
 {}: voltage drop {} V ({} %) above {} %	{}: спад напруги {} V ({} %) понад {} %

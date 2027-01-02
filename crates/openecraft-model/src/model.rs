@@ -3996,6 +3996,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
 }
 
 /// How the source of a connection is chosen.

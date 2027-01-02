@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
 A built-in machine is as it was again	A beépített gép ismét olyan lesz, mint volt
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	A kézzel rajzolt kábeldefiníciós vonal a keresztezett összeköttetéseknek e kábel megfelelő ereit adja. Az új kábel nem veszi át sem a cikkét, sem a típusát. Egy kábel vezetékei fölött a vonal azt a kábelt folytatja.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
@@ -229,6 +230,7 @@ All	Összes
 All aspects	Minden aspektus
 All bodies	Minden test
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
+All cores of cable {} are placed	A(z) {} kábel minden ere el van helyezve
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
 All devices fit	Minden készülék illeszkedik
@@ -518,6 +520,7 @@ Choices	Választható értékek
 Choices (separated by commas)	Választható értékek (vesszővel elválasztva)
 Choose	Kiválasztás
 Choose a cabinet first: mounting planes divide its inside.	Előbb válasszon szekrényt: a szerelősíkok a belsejét osztják fel.
+Choose a cable part…	Kábelcikk választása…
 Choose a fill first: a shape without a fill needs its outline	Először válasszon kitöltést: a kitöltés nélküli alakzatnak szüksége van a körvonalára
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
@@ -555,10 +558,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Kattintson a(z) {} épület egyik tetejére
 Click on a wall	Kattintson egy falra
 Click on a wire to place the connection definition point	Kattintson egy vezetékre az összeköttetés-definíciós pont elhelyezéséhez
+Click on a wire to place the core	Kattintson egy vezetékre az ér elhelyezéséhez
 Click on the 4 mm grid	Kattintson a 4 mm-es rácsra
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kattintson a szerelőlapra, egy falra, a tetőre vagy a szekrény fenekére
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Kattintson a szerelőlapra, egy falra, a tetőre vagy a fenékre: a szerelősík elé kerül · Esc: befejezés · húzás: körbeforgatás · görgő: nagyítás
 Click on the wall: the part goes there at its mounting height	Kattintson a falra: az alkatrész ott a szerelési magasságába kerül
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kattintson a vezetékre a(z) {} érhez, kábel: {} · {} következő ér · Shift leveszi a vezetéket egy másik érről · Esc vagy jobb kattintás a befejezéshez
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Kattintson vagy írja be a bázispontot, amelyhez a koordináták viszonyulnak (beírt x y a jelenlegi bázisponttól, !x y a lapon) · Esc a megszakításhoz
 Click or window: add to the selection or take out of it	Kattintás vagy ablak: hozzáadás a kijelöléshez vagy kivétel belőle
 Click start and end point	Kattintson a kezdő- és a végpontra
@@ -570,6 +575,7 @@ Click the corners of a machine or building, double-click to finish	Kattintson eg
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
+Click the wires one after the other: each takes the next free core of the cable	Kattintson egymás után a vezetékekre: mindegyik a kábel következő szabad erét kapja
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
@@ -623,6 +629,7 @@ Code step	Kódlépés
 Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
+Collect connections	Kapcsolatok összegyűjtése
 Collect texts from the project	Szövegek gyűjtése a projektből
 Collision classes	Ütközési osztályok
 Colour / cross-section	Szín / keresztmetszet
@@ -677,6 +684,7 @@ Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont b
 Connection:	Összeköttetés:
 Connections ({})	Összeköttetések ({})
 Connections / harness	Összeköttetések / kábelköteg
+Connections added to the cable: {}.	A kábelhez hozzáadott kapcsolatok: {}.
 Connections of four or more wires always have a dot.	Négy vagy több vezeték csatlakozásának mindig van pontja.
 Connections whose two ends are both on selected wires	Összeköttetések, amelyeknek mindkét vége kijelölt vezetéken van
 Connections without a defined potential	Definiált potenciál nélküli összeköttetések
@@ -1991,6 +1999,7 @@ No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
+No connection fits a free core of the cable.	Egyik kapcsolat sem illik a kábel szabad eréhez.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
@@ -2045,6 +2054,7 @@ No segments yet: draw them in the plant layout.	Még nincsenek szakaszok: rajzol
 No shortcut	Nincs billentyűparancs
 No signature	Nincs aláírás
 No single-line symbols and no power devices in the schematic.	Nincsenek egyvonalas szimbólumok és erősáramú készülékek a kapcsolási rajzon.
+No standard cable	Nincs szabványos kábel
 No stations: add one or use the automatic configuration.	Nincsenek állomások: adjon hozzá egyet, vagy használja az automatikus konfigurációt.
 No string yet: the modules are not connected.	Még nincs string: a modulok nincsenek bekötve.
 No subprojects were taken out of this project.	Ebből a projektből nem emeltek ki alprojektet.
@@ -2060,6 +2070,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Nincs – ra
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 None: it stays dark	Nincs: sötét marad
 None: no daylight comes into the room	Nincs: nem jut nappali fény a helyiségbe
+None: the cores are numbered	Nincs: az erek számozódnak
 None: the room is calculated empty	Nincs: a helyiség üresen számítódik
 Normal	Normál
 Not a page template file: {}	Nem oldalsablonfájl: {}
@@ -2079,6 +2090,7 @@ Not imported, as the project has newer revisions of them: {}	Nincs importálva, 
 Not imported: {}	Nincs importálva: {}
 Not imported: {} objects	Nem importált objektumok: {}
 Not in the EPLAN master data: {}	Nincs az EPLAN-törzsadatokban: {}
+Not in the project	Nincs a projektben
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket
@@ -2390,6 +2402,7 @@ Place all	Összes elhelyezése
 Place an enclosure, device or machine location at this node	Szekrény, készülék vagy géphely elhelyezése ezen a csomóponton
 Place connection definition point	Összeköttetés-definíciós pont elhelyezése
 Place connection points	Csatlakozási pontok elhelyezése
+Place cores one by one	Erek elhelyezése egyenként
 Place functions of this device	A készülék funkcióinak elhelyezése
 Place in another representation	Elhelyezés más ábrázolásban
 Place in schematic	Elhelyezés a kapcsolási rajzon
@@ -3143,6 +3156,7 @@ Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Split the segment here	Szakasz felosztása itt
 Stamp	Bélyegző
+Standard cable	Szabványos kábel
 Standard form of the report	A kimutatás szabványos űrlapja
 Standard size	Szabványos méret
 Standard symbols	Szabványos szimbólumok
@@ -3613,6 +3627,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Helyük, méretei
 Theme	Téma
 There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
 There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
+There is no other connection between the devices of the cable.	A kábel készülékei között nincs más kapcsolat.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ezek a beállítások a konfigurátorfeltételük nélkül kerültek át, mert a cél nem rendelkezik vele, vagy nem teljesíti: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	A projekt következő alkatrészei hivatkoznak a szimbólumra. Nélküle a fajta beépített szimbóluma lép a helyére:
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
@@ -3880,6 +3895,7 @@ Wires crossing without connection	Csatlakozás nélkül keresztező vezetékek
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Innen mind a négy irányban vezetéknek kell indulnia. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Egy osztály vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján; az osztály soha nem köti össze őket.
 Wires of the connection	A kapcsolat vezetékei
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Az e kábellel azonos készülékek közötti, kábel nélküli vezetékek megkapják a szabad ereit, mindegyik a hozzá illőt
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	A vezetékek is az akadályokat figyelembe vevő 3D nyomvonalakat követik, nem csak a lapon lévő kábelcsatornákat
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	A saját szín vagy keresztmetszet nélküli vezetékek ezeket az összeköttetésük potenciáljától veszik át; a kábelerek megtartják a kábel értékeit.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Vezetékek, nyitott kábelcsatornák, elöl lévő falak és a Szerelési tér › Megjelenítés többi beállítása egy kattintással

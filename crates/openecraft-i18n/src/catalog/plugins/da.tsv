@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Tilslutningsbetegnelse eller 
 Connection point designations separated by commas or blanks	Tilslutningsbetegnelser adskilt af kommaer eller mellemrum
 Connection point designations, comma separated, e.g. 13,14	Tilslutningsbetegnelser, kommasepareret, f.eks. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Tilslutningspunkt, f.eks. -K1:13, eller en enhed, f.eks. -K1 (alle dens tilslutningspunkter)
+Connection {} is on a cable or does not run between the devices of cable {}	Forbindelsen {} er på et kabel eller går ikke mellem apparaterne for kabel {}
 Connector id (required unless removing)	Connector-id (påkrævet, undtagen ved fjernelse)
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Tilslutter de frie ledere i et kabel mellem to klemrækker: hver får en ny reserveklemme på begge, endnu ikke på nogen side, en beskyttelsesleder en jordklemme. Angiver de frie skærmledere, som forbliver frie
 Connects two connection points with wires routed around symbols and other wires	Forbinder to tilslutningspunkter med ledninger, der føres uden om symboler og andre ledninger
@@ -438,6 +439,7 @@ Files cannot be written here: leave out the path to get the content	Filer kan ik
 Files: dxf (default), dwg or csv	Filer: dxf (standard), dwg eller csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Søger og erstatter tekst i en kolonne i alle (filtrerede) rækker; uden søgetekst udfyldes kolonnen med erstatningen
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Finder tekst i hele projektet: sider, enhedsmærkninger, funktionstekster, frie tekster, ledningsnumre, klemmer, kabler, artikler, beskrivelser og værdierne af definerede egenskaber
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Finder forbindelser uden kabel, der går mellem de samme apparater som et kabels tegnede forbindelser, og lægger hver på en fri leder, der passer efter reglerne for reassign_cores. Kablets forbindelser bliver på deres ledere. Angiver de forbindelser, som ingen fri leder passer til; de forbliver enkelte ledninger
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Finder det mindste regelmæssige felt af armaturer af en artikel på et rums loft, der når den krævede belysningsstyrke, ved at beregne felter af rækker og kolonner: antallet af armaturer, kolonnerne, rækkerne og deres afstand (mm), placeringerne i rummets plantegning (x, z i mm) og det, rummet får med dem: den vedligeholdte belysningsstyrke i middel og i det mørkeste punkt (lx), jævnheden, om belysningsstyrke og jævnhed nås, den andel af lysstrømmen, der rammer arbejdsplanet, og effekten (W, W/m²). Armaturer på væggene bliver og tæller med. Ændrer intet
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Finder den mindste standardstørrelse i et kapslingssystem, der kan rumme layoutet, og anvender den
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Finder, hvad en kode på en etiket eller liste i værkstedet står for: trukne ledninger efter nummer, tilslutningspunkt, apparat eller ID fra listerne til ledningsmaskiner, og tavlens elementer efter apparatbetegnelse eller artikelnummer
@@ -1044,6 +1046,7 @@ Only doors and windows open	Kun døre og vinduer åbner
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Kun for sider af denne type: schematic, cover, report, mounting, overview, graphic eller document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Kun for denne type bibliotekselement (f.eks. plot_frame): general alene giver den kun General, en tom rækkefølge fører den tilbage til projektets liste
 Only lines without a translation into this language	Kun linjer uden oversættelse til dette sprog
+Only list the connections and their cores, change nothing	Vis kun forbindelserne og deres ledere, ændr intet
 Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
 Only list the terminals, change nothing	Vis kun klemmerne, ændr intet
 Only list what would be sent (default true); false sends it	Vis kun, hvad der ville blive sendt (standard true); false sender det
@@ -1073,6 +1076,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Kun disse typer, adskilt af kommaer: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Kun disse typer, adskilt af kommaer: page, function_text, text, description
 Only these objects (ids of page items)	Kun disse objekter (id'er for sideelementer)
+Only these of the connections found, keys separated by spaces; without it all of them	Kun disse af de fundne forbindelser, nøgler adskilt med mellemrum; uden angivelse alle
 Only these pages (names separated by commas)	Kun disse sider (navne adskilt af kommaer)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Kun dette aspekt: assignment (==), function (=), installation (++), location (+), other (#) eller product (-); standard: alle
 Only this block	Kun denne blok
@@ -1144,6 +1148,7 @@ Part of the key or name	Del af nøglen eller navnet
 Part of the rod (empty: the one of its material and diameter)	Del til stangen (tom: den til dens materiale og diameter)
 Part {} has no function with a symbol	Artiklen {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {}, der kan bruges
+Part {} states no cores	Artikel {} angiver ingen ledere
 Parts phased out or discontinued	Artikler, der udfases eller er udgået
 Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
@@ -1240,6 +1245,7 @@ Property {} needs a text or a number	Egenskaben {} kræver en tekst eller et tal
 Put in front of the numbers, e.g. W	Sættes foran numrene, f.eks. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sætter en enhed fra diagrammet i et skab (på monteringspladen, på en skinne der eller på døren): dens størrelse fra dens del, klikket på en skinne den passer på; placeret et andet sted før, flyttes den
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lægger en fri leder i et kabel på ledningens forbindelse i et punkt på en side: den første frie eller den angivne. En beskyttelsesleder går kun på en beskyttelsesforbindelse, en skærm på en skærm. Svarer med de ledere, der stadig er frie
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Placerer et møbel i et rum til belysningsberegningen: en kasse, der skygger for lyset og reflekterer det (desk, shelf, partition, machine), med størrelsen for dets type, medmindre en anden angives; list_lighting viser et rums møbler
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sætter en stikkontakt, en afbryder, en lampe, et varmelegeme, en samledåse eller en apparattilslutningsdåse til en beskyttelsesenhed i et rum ved et punkt i anlægget (en loftslampe i loftet der, alt andet på den nærmeste væg i dens monteringshøjde; uden for rummet på ydersiden af dens nærmeste væg) og i diagrammet: en ny enhed på gruppens installationsside med et kabel fra enheden før eller fra den angivne enhed; uden beskyttelsesenhed kun i rummet (data- og antennestik, røgalarmer)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Placerer en observatør i et rum: en person, hvis blænding fra armaturerne vurderes (UGR), på et sted, med øjenhøjde og synsretning; et rum uden observatører vurderes på antagne siddepladser i et gitter, der ser langs rummets to akser
@@ -1535,6 +1541,7 @@ Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
 Take the blind away	Fjern solafskærmningen
+Take the connection off the core it is on; otherwise it is refused then	Tag forbindelsen af den leder, den er på; ellers afvises den så
 Take the cut lengths over as cable lengths	Overtag afkortningslængderne som kabellængder
 Take the light distribution away	Fjern lysfordelingen
 Take the year of weather away	Fjern vejråret
@@ -1972,6 +1979,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} segments need {} bends	{} afsnit kræver {} bukninger
 {} takes one of {}, not {}	{} tager en af {}, ikke {}
 {} would stand outside the room {}	{} ville stå uden for rummet {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: ingen af dets forbindelser er tegnet endnu, så dets apparater er ikke kendt
 {}: part {} is being phased out	{}: artikel {} er ved at blive udfaset
 {}: part {} is being phased out, successor {}	{}: artikel {} er ved at blive udfaset, efterfølger {}
 {}: part {} is discontinued	{}: artikel {} er udgået

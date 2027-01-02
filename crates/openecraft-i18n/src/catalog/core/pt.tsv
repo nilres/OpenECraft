@@ -450,7 +450,9 @@ Copper-bonded steel	Aço cobreado
 Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {}	Veia {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	O condutor {} e esta conexão não são do mesmo tipo (condutor, condutor de proteção ou blindagem)
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
+Core {} of cable {} is not free	O condutor {} do cabo {} não está livre
 Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
@@ -2385,6 +2387,8 @@ The comparison scheme {} has no usable matching key for the kind {}	O esquema de
 The computer ID does not belong to project {}	O ID do computador não pertence ao projeto {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	As condições das opções {} e {} são ambas atendidas, mas só uma opção do grupo {} pode estar ativa
 The configuration is not a JSON object	A configuração não é um objeto JSON
+The connection is a wire of harness {}	A conexão é um fio do chicote {}
+The connection is on core {} of cable {} already	A conexão já está no condutor {} do cabo {}
 The connection point at {} has no name.	O ponto de conexão em {} não tem nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	O transportador após a primeira liberação: uma revisão liberada e bloqueada, alterações marcadas desde então, comentários de análise com marcações em vermelho, uma solicitação de alteração, a revisão B no fluxo de aprovação e uma linha de base para comparar.
 The coordinates of the reference point must be numbers	As coordenadas do ponto de referência devem ser números
@@ -3265,6 +3269,7 @@ yellow	amarelo
 {}: room {} stands outside the plot boundary	{}: a sala {} está fora do limite do terreno
 {}: routing path {} is full ({} % of its usable cross-section)	{}: o caminho de roteamento {} está cheio ({} % de sua seção transversal útil)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a corrente de segunda falta {} A em {} não desliga em {} s (precisa de {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: várias conexões passam por este fio; escolha um trecho usado por apenas uma
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: a blindagem {} está desenhada em {} pontos, mas suas extremidades estão definidas como: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: corrente de curto-circuito {} kA no sistema de barramento {} acima da sua corrente nominal de curta duração admissível {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: o símbolo unifilar '{}' não corresponde ao esquema elétrico ('{}')
@@ -3335,6 +3340,7 @@ yellow	amarelo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
+{}: this wire is part of no connection yet	{}: este fio ainda não faz parte de nenhuma conexão
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: queda de tensão da alimentação até {} não verificada: {} % se as cargas consumirem a corrente máxima, acima de {} %
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %

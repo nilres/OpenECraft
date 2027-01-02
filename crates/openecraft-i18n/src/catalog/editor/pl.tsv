@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Prostopadłościan, który rzuca cień i odbija światło
 A bug report takes along what the import knows about the file; the file itself is not sent.	Zgłoszenie błędu zawiera to, co import wie o pliku; sam plik nie jest wysyłany.
 A built-in machine is as it was again	Wbudowana maszyna jest znów taka jak wcześniej
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Ręcznie narysowana linia definicji kabla daje przecinanym połączeniom pasujące żyły tego kabla. Nowy kabel nie przejmuje ani jego artykułu, ani typu. Na przewodach istniejącego kabla linia kontynuuje ten kabel.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
@@ -228,6 +229,7 @@ All	Wszystkie
 All aspects	Wszystkie aspekty
 All bodies	Wszystkie bryły
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
+All cores of cable {} are placed	Wszystkie żyły kabla {} są umieszczone
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Wszystkie urządzenia między tymi wysokościami (11.2.1); 0 … 0 wyłącza kontrolę
 All devices fit	Wszystkie urządzenia pasują
@@ -518,6 +520,7 @@ Choices	Wartości do wyboru
 Choices (separated by commas)	Wartości do wyboru (oddzielone przecinkami)
 Choose	Wybierz
 Choose a cabinet first: mounting planes divide its inside.	Najpierw wybierz szafę: płaszczyzny montażowe dzielą jej wnętrze.
+Choose a cable part…	Wybierz artykuł kabla…
 Choose a fill first: a shape without a fill needs its outline	Najpierw wybierz wypełnienie: kształt bez wypełnienia potrzebuje konturu
 Choose a model of the service	Wybierz model usługi
 Choose a revision, a checkpoint or a project file to compare the project with.	Wybierz rewizję, punkt kontrolny lub plik projektu, z którym ma zostać porównany projekt.
@@ -555,10 +558,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Kliknij dach budynku {}
 Click on a wall	Kliknij ścianę
 Click on a wire to place the connection definition point	Kliknij przewód, aby umieścić punkt definicji połączenia
+Click on a wire to place the core	Kliknij przewód, aby umieścić żyłę
 Click on the 4 mm grid	Kliknij na siatce 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kliknij płytę montażową, ścianę, dach lub dno szafy
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Kliknij płytę montażową, ścianę, dach lub dno: umieść przed nimi płaszczyznę montażową · Esc: zakończ · przeciągnij: obrót · kółko: powiększenie
 Click on the wall: the part goes there at its mounting height	Kliknij na ścianę: element trafia tam na swoją wysokość montażu
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kliknij przewód dla żyły {} kabla {} · {} następna żyła · Shift zdejmuje przewód z innej żyły · Esc lub prawy przycisk kończy
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Kliknij lub wpisz punkt bazowy, względem którego pokazywane są współrzędne (wpisane x y od bieżącego punktu bazowego, !x y na stronie) · Esc anuluje
 Click or window: add to the selection or take out of it	Kliknięcie lub okno: dodanie do zaznaczenia lub usunięcie z niego
 Click start and end point	Kliknij punkt początkowy i końcowy
@@ -570,6 +575,7 @@ Click the corners of a machine or building, double-click to finish	Kliknij naro�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kliknij narożniki granicy działki · kliknij pierwszy, kliknij dwukrotnie lub Enter: zamknij · Backspace: cofnij · Esc: zakończ
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
+Click the wires one after the other: each takes the next free core of the cable	Klikaj przewody jeden po drugim: każdy otrzymuje następną wolną żyłę kabla
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
@@ -623,6 +629,7 @@ Code step	Krok kodu
 Codes of the classes	Kody klas
 Codes of the structure management	Kody zarządzania strukturą
 Collaboration	Współpraca
+Collect connections	Zbierz połączenia
 Collect texts from the project	Zbierz teksty z projektu
 Collision classes	Klasy kolizji
 Colour / cross-section	Kolor / przekrój
@@ -677,6 +684,7 @@ Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są poł
 Connection:	Połączenie:
 Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
+Connections added to the cable: {}.	Połączenia dodane do kabla: {}.
 Connections of four or more wires always have a dot.	Połączenia czterech lub więcej przewodów zawsze mają kropkę.
 Connections whose two ends are both on selected wires	Połączenia, których oba końce leżą na zaznaczonych przewodach
 Connections without a defined potential	Połączenia bez zdefiniowanego potencjału
@@ -1990,6 +1998,7 @@ No cables defined.	Nie zdefiniowano kabli.
 No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. Narysuj definicję kabla przez przewody lub dodaj kabel.
 No change requests yet.	Brak wniosków o zmianę.
 No changes since revision {}.	Brak zmian od rewizji {}.
+No connection fits a free core of the cable.	Żadne połączenie nie pasuje do wolnej żyły kabla.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Żadne urządzenie nie ma jeszcze danych montażowych: przypisz urządzeniom artykuły z wymiarami (Właściwości › Artykuły).
@@ -2044,6 +2053,7 @@ No segments yet: draw them in the plant layout.	Brak odcinków: narysuj je na pl
 No shortcut	Brak skrótu
 No signature	Brak podpisu
 No single-line symbols and no power devices in the schematic.	Brak symboli jednokreskowych i urządzeń mocy na schemacie elektrycznym.
+No standard cable	Brak kabla standardowego
 No stations: add one or use the automatic configuration.	Brak stacji: dodaj stację lub użyj konfiguracji automatycznej.
 No string yet: the modules are not connected.	Brak stringu: moduły nie są połączone.
 No subprojects were taken out of this project.	Z tego projektu nie wydzielono żadnych podprojektów.
@@ -2059,6 +2069,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Brak – nar
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 None: it stays dark	Brak: pozostaje ciemna
 None: no daylight comes into the room	Brak: do pomieszczenia nie dociera światło dzienne
+None: the cores are numbered	Brak: żyły są numerowane
 None: the room is calculated empty	Brak: pomieszczenie jest obliczane jako puste
 Normal	Normalna
 Not a page template file: {}	To nie jest plik szablonów stron: {}
@@ -2077,6 +2088,7 @@ Not imported, as a standard of the project has them: {}	Nie zaimportowano, ponie
 Not imported, as the project has newer revisions of them: {}	Nie zaimportowano, ponieważ projekt ma ich nowsze rewizje: {}
 Not imported: {}	Nie zaimportowano: {}
 Not imported: {} objects	Nie zaimportowano: {} obiektów
+Not in the project	Nie ma w projekcie
 Not in the project parts – synchronize in parts management	Brak wśród artykułów projektu – zsynchronizuj w zarządzaniu artykułami
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
@@ -2388,6 +2400,7 @@ Place all	Umieść wszystkie
 Place an enclosure, device or machine location at this node	Umieść obudowę, urządzenie lub lokalizację maszyny w tym węźle
 Place connection definition point	Umieść punkt definicji połączenia
 Place connection points	Umieść punkty przyłączeniowe
+Place cores one by one	Umieść żyły pojedynczo
 Place functions of this device	Umieść funkcje tego urządzenia
 Place in another representation	Umieść w innej reprezentacji
 Place in schematic	Umieść na schemacie
@@ -3141,6 +3154,7 @@ Split project	Projekt podzielony
 Split right	Podziel w prawo
 Split the segment here	Podziel odcinek tutaj
 Stamp	Stempel
+Standard cable	Kabel standardowy
 Standard form of the report	Formularz standardowy raportu
 Standard size	Rozmiar standardowy
 Standard symbols	Symbole standardowe
@@ -3614,6 +3628,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Ich miejsca, wymi
 Theme	Motyw
 There are several planned devices {} in the segment: change the tag of one of them	W segmencie jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
 There are several segments {}: rename one of them	Istnieje kilka segmentów {}: zmień nazwę jednego z nich
+There is no other connection between the devices of the cable.	Nie ma innego połączenia między urządzeniami kabla.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Te opcje zostały skopiowane bez warunku konfiguratora, którego cel nie ma lub nie spełnia: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Te artykuły projektu wskazują ten symbol. Bez niego zastąpi go wbudowany symbol danego rodzaju:
 These settings are edited in their panes:	Te ustawienia edytuje się w ich panelach:
@@ -3882,6 +3897,7 @@ Wires crossing without connection	Przewody krzyżujące się bez połączenia
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Stąd muszą wychodzić przewody we wszystkich czterech kierunkach. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Przewody klasy przejmują jej kolor, przekrój i typ przewodu, o ile nie są ustawione na przewodzie lub jego punkcie definicji połączenia; klasa nigdy ich nie łączy.
 Wires of the connection	Przewody połączenia
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Przewody bez kabla między tymi samymi urządzeniami co ten kabel otrzymują jego wolne żyły, każdy pasującą
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Przewody również korzystają z tras 3D omijających przeszkody zamiast tylko z kanałów kablowych na płycie
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Przewody bez własnego koloru lub przekroju przejmują je z potencjału swojego połączenia; żyły kabla zachowują wartości kabla.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Przewody, otwarte korytka kablowe, ściany z przodu i inne ustawienia Przestrzeń montażowa › Pokaż jednym kliknięciem

@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Kvádr, který stíní světlo a odráží je
 A bug report takes along what the import knows about the file; the file itself is not sent.	Hlášení chyby obsahuje to, co import o souboru ví; samotný soubor se neodesílá.
 A built-in machine is as it was again	Vestavěný stroj je zase jako předtím
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Ručně nakreslená čára definice kabelu dá křížovaným spojením vhodné žíly tohoto kabelu. Nový kabel nepřevezme ani jeho artikl, ani typ. Přes vodiče kabelu čára v tomto kabelu pokračuje.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
@@ -228,6 +229,7 @@ All	Vše
 All aspects	Všechny aspekty
 All bodies	Všechna tělesa
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
+All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
 All devices fit	Všechny přístroje odpovídají
@@ -517,6 +519,7 @@ Choices	Možnosti výběru
 Choices (separated by commas)	Možnosti výběru (oddělené čárkami)
 Choose	Vybrat
 Choose a cabinet first: mounting planes divide its inside.	Nejprve vyberte rozváděč: montážní roviny dělí jeho vnitřek.
+Choose a cable part…	Vybrat kabelový artikl…
 Choose a fill first: a shape without a fill needs its outline	Nejprve zvolte výplň: tvar bez výplně potřebuje svůj obrys
 Choose a model of the service	Vyberte model služby
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
@@ -554,10 +557,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Klikněte na střechu budovy {}
 Click on a wall	Klikněte na stěnu
 Click on a wire to place the connection definition point	Kliknutím na vodič umístíte bod definice spojení
+Click on a wire to place the core	Klikněte na vodič pro umístění žíly
 Click on the 4 mm grid	Klikněte na rastr 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klikněte na montážní desku, stěnu, střechu nebo dno: umístit před ně montážní rovinu · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on the wall: the part goes there at its mounting height	Klepněte na stěnu: díl se tam umístí ve své montážní výšce
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klikněte na vodič pro žílu {} kabelu {} · {} další žíla · Shift sejme vodič z jiné žíly · Esc nebo pravé tlačítko ukončí
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klikněte nebo zadejte základní bod, ke kterému se souřadnice vztahují (zadané x y od aktuálního základního bodu, !x y na stránce) · Esc zruší
 Click or window: add to the selection or take out of it	Klepnutí nebo okno: přidat do výběru nebo z něj odebrat
 Click start and end point	Klikněte na počáteční a koncový bod
@@ -569,6 +574,7 @@ Click the corners of a machine or building, double-click to finish	Klikněte na 
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klikněte na rohy hranice pozemku · klik na první, dvojklik nebo Enter: uzavřít · Backspace: zpět · Esc: ukončit
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
+Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
@@ -622,6 +628,7 @@ Code step	Krok kódu
 Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
+Collect connections	Shromáždit spojení
 Collect texts from the project	Shromáždit texty z projektu
 Collision classes	Třídy kolizí
 Colour / cross-section	Barva / průřez
@@ -676,6 +683,7 @@ Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnit�
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
+Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
 Connections of four or more wires always have a dot.	Spojení čtyř a více vodičů mají vždy tečku.
 Connections whose two ends are both on selected wires	Spojení, jejichž oba konce leží na vybraných vodičích
 Connections without a defined potential	Spojení bez definovaného potenciálu
@@ -1988,6 +1996,7 @@ No cables defined.	Nejsou definovány žádné kabely.
 No cables yet. Draw a cable definition across wires or add a cable.	Zatím žádné kabely. Nakreslete definici kabelu přes vodiče nebo přidejte kabel.
 No change requests yet.	Zatím žádné požadavky na změnu.
 No changes since revision {}.	Žádné změny od revize {}.
+No connection fits a free core of the cable.	Žádné spojení se nehodí na volnou žílu kabelu.
 No data of other systems imported yet.	Zatím nebyla importována žádná data jiných systémů.
 No device has its main function in the box.	Žádný přístroj nemá hlavní funkci v rámečku.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Zatím žádný přístroj nemá montážní data: přiřaďte přístrojům artikly s rozměry (Vlastnosti › Artikly).
@@ -2042,6 +2051,7 @@ No segments yet: draw them in the plant layout.	Zatím žádné úseky: nakresle
 No shortcut	Bez klávesové zkratky
 No signature	Bez podpisu
 No single-line symbols and no power devices in the schematic.	Žádné jednopólové symboly a žádné silové přístroje ve schématu zapojení.
+No standard cable	Žádný standardní kabel
 No stations: add one or use the automatic configuration.	Žádné stanice: přidejte stanici nebo použijte automatickou konfiguraci.
 No string yet: the modules are not connected.	Zatím žádný string: moduly nejsou zapojeny.
 No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčleněny žádné podprojekty.
@@ -2057,6 +2067,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Žádné –
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 None: it stays dark	Žádný: zůstává tmavé
 None: no daylight comes into the room	Žádné: do místnosti nepřichází žádné denní světlo
+None: the cores are numbered	Žádný: žíly se číslují
 None: the room is calculated empty	Žádný: místnost se počítá prázdná
 Normal	Normální
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
@@ -2075,6 +2086,7 @@ Not imported, as a standard of the project has them: {}	Neimportováno, protože
 Not imported, as the project has newer revisions of them: {}	Neimportováno, protože projekt má jejich novější revize: {}
 Not imported: {}	Neimportováno: {}
 Not imported: {} objects	Neimportováno: {} objektů
+Not in the project	Není v projektu
 Not in the project parts – synchronize in parts management	Není mezi artikly projektu – synchronizujte ve správě artiklů
 Not known until the project is checked again	Není známo, dokud nebude projekt znovu zkontrolován
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
@@ -2386,6 +2398,7 @@ Place all	Umístit vše
 Place an enclosure, device or machine location at this node	Umístit skříň, přístroj nebo umístění stroje do tohoto uzlu
 Place connection definition point	Umístit bod definice spojení
 Place connection points	Umístit připojovací body
+Place cores one by one	Umístit žíly po jedné
 Place functions of this device	Umístit funkce tohoto přístroje
 Place in another representation	Umístit v jiném zobrazení
 Place in schematic	Umístit ve schématu
@@ -3139,6 +3152,7 @@ Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
 Split the segment here	Rozdělit zde úsek
 Stamp	Razítko
+Standard cable	Standardní kabel
 Standard form of the report	Standardní formulář výkazu
 Standard size	Standardní velikost
 Standard symbols	Standardní symboly
@@ -3609,6 +3623,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Jejich místa, ro
 Theme	Motiv
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
 There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
+There is no other connection between the devices of the cable.	Mezi přístroji kabelu není žádné další spojení.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Tyto volby byly zkopírovány bez podmínky konfigurátoru, kterou cíl nemá nebo nesplňuje: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Tyto artikly projektu uvádějí tento symbol. Bez něj ho nahradí vestavěný symbol daného druhu:
 These settings are edited in their panes:	Tato nastavení se upravují v jejich panelech:
@@ -3876,6 +3891,7 @@ Wires crossing without connection	Vodiče křížící se bez spojení
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Odtud musí vycházet vodiče ve všech čtyřech směrech. Do té doby je spojení řetězeno v pořadí ve schématu.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Vodiče třídy převezmou její barvu, průřez a typ vodiče, pokud nejsou nastaveny na vodiči nebo jeho bodu definice spojení; třída je nikdy nespojí.
 Wires of the connection	Vodiče spojení
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Vodiče bez kabelu mezi stejnými přístroji jako tento kabel dostanou jeho volné žíly, každý vhodnou
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Vodiče také použijí 3D trasy respektující překážky, místo pouze kabelových kanálů na desce
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Vodiče bez vlastní barvy nebo průřezu je převezmou z potenciálu svého spojení; žíly kabelů si ponechají hodnoty kabelu.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Vodiče, otevřené kabelové kanály, stěny vpředu a další nastavení Montážní prostor › Zobrazit jedním kliknutím

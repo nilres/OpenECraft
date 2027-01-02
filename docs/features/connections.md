@@ -77,6 +77,24 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+**Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
+after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
+A protective core only goes on a protective conductor, a shield on a shield. A wire that is on a core already is
+left alone; with Shift held the click takes it off that core. Each click is one undo step, and the tool ends
+after the last core.
+
+**Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
+harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
+a free core that fits by the rules above; the connections the cable has stay on their cores. A connection
+that no free core fits stays a single wire and is named. It is one undo step, and one connection is taken
+off again by choosing *No connection* at its core.
+
+A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
+Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
+fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
+is one of that cable and gives its free cores to the other connections.
+
 **Connect free cores to spare terminals** in the same menu is for a cable between two terminal strips
 of which not every core is drawn. Each free core gets a new spare terminal at the end of both strips,
 numbered on from the highest number, and is connected between them; a protective core gets protective

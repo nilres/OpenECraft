@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Паралелепіпед, який затінює світло та відбиває його
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
 A built-in machine is as it was again	Вбудований верстат знову такий, яким був
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Накреслена вручну лінія визначення кабелю дає перетнутим з’єднанням відповідні жили цього кабелю. Новий кабель не отримує ні його виробу, ні типу. По проводах кабелю лінія продовжує цей кабель.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
@@ -228,6 +229,7 @@ All	Усі
 All aspects	Усі аспекти
 All bodies	Усі тіла
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
+All cores of cable {} are placed	Усі жили кабелю {} розміщено
 All devices are numbered already.	Усі пристрої вже пронумеровано.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Усі пристрої між цими висотами (11.2.1); 0 … 0 вимикає перевірку
 All devices fit	Усі пристрої відповідають
@@ -517,6 +519,7 @@ Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
+Choose a cable part…	Вибрати кабельний виріб…
 Choose a fill first: a shape without a fill needs its outline	Спочатку виберіть заповнення: фігурі без заповнення потрібен контур
 Choose a model of the service	Виберіть модель служби
 Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
@@ -554,10 +557,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Клацніть по даху будівлі {}
 Click on a wall	Клацніть по стіні
 Click on a wire to place the connection definition point	Клацніть провід, щоб розмістити точку визначення з’єднання
+Click on a wire to place the core	Клацніть провід, щоб розмістити жилу
 Click on the 4 mm grid	Клацніть на сітці 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Клацніть по монтажній панелі, стінці, даху або дну шафи
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Клацніть по монтажній панелі, стінці, даху або дну: розмістити перед нею монтажну площину · Esc: завершити · перетягування: обертання · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Клацніть на стіну: виріб стане там на свою висоту монтажу
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Клацніть провід для жили {} кабелю {} · {} наступна жила · Shift знімає провід з іншої жили · Esc або права кнопка завершує
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Клацніть або введіть базову точку, від якої відраховуються координати (введені x y від поточної базової точки, !x y на сторінці) · Esc для скасування
 Click or window: add to the selection or take out of it	Клацання або рамка: додати до вибору або прибрати з нього
 Click start and end point	Клацніть початкову й кінцеву точки
@@ -569,6 +574,7 @@ Click the corners of a machine or building, double-click to finish	Клацай�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Клацайте по кутах межі ділянки · по першому, подвійне клацання або Enter: замкнути · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
+Click the wires one after the other: each takes the next free core of the cable	Клацайте проводи один за одним: кожен отримує наступну вільну жилу кабелю
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
 Click to insert · Esc cancel	Клацніть, щоб вставити · Esc – скасувати
@@ -622,6 +628,7 @@ Code step	Крок коду
 Codes of the classes	Коди класів
 Codes of the structure management	Коди керування структурою
 Collaboration	Співпраця
+Collect connections	Зібрати з'єднання
 Collect texts from the project	Зібрати тексти з проєкту
 Collision classes	Класи колізій
 Colour / cross-section	Колір / переріз
@@ -675,6 +682,7 @@ Connection points 1 and 2 are connected inside	Точки підключення
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут
+Connections added to the cable: {}.	Додано з'єднань до кабелю: {}.
 Connections of four or more wires always have a dot.	З'єднання чотирьох і більше проводів завжди позначаються крапкою.
 Connections whose two ends are both on selected wires	З’єднання, обидва кінці яких лежать на вибраних проводах
 Connections without a defined potential	З’єднання без визначеного потенціалу
@@ -1987,6 +1995,7 @@ No cables defined.	Кабелі не визначено.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелів ще немає. Намалюйте визначення кабелю через проводи або додайте кабель.
 No change requests yet.	Запитів на зміни ще немає.
 No changes since revision {}.	Немає змін з ревізії {}.
+No connection fits a free core of the cable.	Жодне з'єднання не підходить до вільної жили кабелю.
 No data of other systems imported yet.	Дані інших систем ще не імпортовано.
 No device has its main function in the box.	Жоден пристрій не має головної функції в рамці.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Жоден пристрій ще не має даних монтажу: призначте пристроям вироби з розмірами (Властивості › Вироби).
@@ -2041,6 +2050,7 @@ No segments yet: draw them in the plant layout.	Ділянок ще немає: 
 No shortcut	Немає сполучення клавіш
 No signature	Без підпису
 No single-line symbols and no power devices in the schematic.	Немає однолінійних символів і силових пристроїв на схемі.
+No standard cable	Без стандартного кабелю
 No stations: add one or use the automatic configuration.	Немає станцій: додайте станцію або скористайтеся автоматичною конфігурацією.
 No string yet: the modules are not connected.	Стрингів ще немає: модулі не з'єднані.
 No subprojects were taken out of this project.	З цього проєкту не винесено жодного підпроєкту.
@@ -2056,6 +2066,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Немає �
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 None: it stays dark	Немає: залишається темним
 None: no daylight comes into the room	Немає: денне світло не потрапляє в приміщення
+None: the cores are numbered	Немає: жили нумеруються
 None: the room is calculated empty	Немає: приміщення розраховується порожнім
 Normal	Звичайне
 Not a page template file: {}	Не файл шаблонів сторінок: {}
@@ -2074,6 +2085,7 @@ Not imported, as a standard of the project has them: {}	Не імпортова�
 Not imported, as the project has newer revisions of them: {}	Не імпортовано, бо проєкт має їх новіші ревізії: {}
 Not imported: {}	Не імпортовано: {}
 Not imported: {} objects	Не імпортовано об'єктів: {}
+Not in the project	Немає в проєкті
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
 Not known until the project is checked again	Невідомо, доки проєкт не буде перевірено знову
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
@@ -2385,6 +2397,7 @@ Place all	Розмістити всі
 Place an enclosure, device or machine location at this node	Розмістити шафу, пристрій або місце на машині в цьому вузлі
 Place connection definition point	Розмістити точку визначення з’єднання
 Place connection points	Розмістити точки підключення
+Place cores one by one	Розміщувати жили по одній
 Place functions of this device	Розмістити функції цього пристрою
 Place in another representation	Розмістити в іншому поданні
 Place in schematic	Розмістити на схемі
@@ -3138,6 +3151,7 @@ Split project	Розділений проєкт
 Split right	Розділити праворуч
 Split the segment here	Розділити сегмент тут
 Stamp	Штамп
+Standard cable	Стандартний кабель
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
 Standard symbols	Стандартні символи
@@ -3608,6 +3622,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Їхні місц
 Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
+There is no other connection between the devices of the cable.	Інших з'єднань між пристроями кабелю немає.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ці опції скопійовано без умови конфігуратора, якої в цілі немає або яка там не виконується: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Ці вироби проєкту вказують цей символ. Без нього його замінить вбудований символ цього виду:
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:
@@ -3875,6 +3890,7 @@ Wires crossing without connection	Проводи, що перетинаютьс�
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Звідси мають виходити проводи в усіх чотирьох напрямках. До того з'єднання вибудовується в порядку схеми.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Проводи класу беруть його колір, переріз і тип проводу, якщо їх не задано на проводі чи його точці визначення з’єднання; клас ніколи їх не з’єднує.
 Wires of the connection	Проводи з'єднання
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Проводи без кабелю між тими самими пристроями, що й у цього кабелю, отримують його вільні жили, кожен відповідну
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Проводи також прокладаються 3D-трасами з урахуванням перешкод, а не лише кабельними каналами на панелі
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Проводи без власного кольору або перерізу беруть їх від потенціалу свого з’єднання; жили кабелю зберігають значення кабелю.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Проводи, відкриті кабельні канали, стіни попереду та інші налаштування Монтажний простір › Показати одним клацанням

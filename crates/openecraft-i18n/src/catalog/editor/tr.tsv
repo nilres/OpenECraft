@@ -69,6 +69,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Işığı gölgeleyen ve yansıtan bir kutu
 A bug report takes along what the import knows about the file; the file itself is not sent.	Hata bildirimi, içe aktarmanın dosya hakkında bildiklerini içerir; dosyanın kendisi gönderilmez.
 A built-in machine is as it was again	Yerleşik makine yeniden eski haline gelir
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Elle çizilen kablo tanım çizgisi, kestiği bağlantılara bu kablonun uygun damarlarını verir. Yeni kablo ne parçasını ne de tipini alır. Bir kablonun telleri üzerinde çizgi o kabloyu sürdürür.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Bir panodan çıkan ve onu alacak boş rakor bulamayan her kablo için bir kablo rakoru
 A cable of the bus type for every connection without cable	Kablosu olmayan her bağlantı için bus tipinde bir kablo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan kablo kendi boyutunda bir rakor alır: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
@@ -231,6 +232,7 @@ All	Tümü
 All aspects	Tüm yönler
 All bodies	Tüm gövdeler
 All connections take the values of their connection definition points	Tüm bağlantılar, bağlantı tanım noktalarının değerlerini alır
+All cores of cable {} are placed	{} kablosunun tüm damarları yerleştirildi
 All devices are numbered already.	Tüm cihazlar zaten numaralandırılmış.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tüm cihazlar bu yükseklikler arasında (11.2.1); 0 … 0 kontrolü kapatır
 All devices fit	Tüm cihazlar uyuyor
@@ -534,6 +536,7 @@ Choices	Seçenekler
 Choices (separated by commas)	Seçenekler (virgülle ayrılmış)
 Choose	Seç
 Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin: montaj düzlemleri onun içini böler.
+Choose a cable part…	Kablo parçası seç…
 Choose a fill first: a shape without a fill needs its outline	Önce bir dolgu seçin: dolgusuz bir şeklin konturu olmalıdır
 Choose a model of the service	Hizmetin bir modelini seçin
 Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
@@ -571,10 +574,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	{} binasının bir çatısına tıklayın
 Click on a wall	Bir duvara tıklayın
 Click on a wire to place the connection definition point	Bağlantı tanım noktasını yerleştirmek için bir tele tıklayın
+Click on a wire to place the core	Damarı yerleştirmek için bir tele tıklayın
 Click on the 4 mm grid	4 mm ızgarada tıklayın
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Montaj plakasına, bir duvara, üste veya panonun tabanına tıklayın
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Montaj plakasına, bir duvara, üste veya tabana tıklayın: montaj düzlemini önüne yerleştir · Esc: bitir · sürükle: yörünge · tekerlek: yakınlaştır
 Click on the wall: the part goes there at its mounting height	Duvara tıklayın: parça orada montaj yüksekliğine yerleşir
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	{} damarı ({} kablosu) için tele tıklayın · {} sonraki damar · Shift teli başka bir damardan alır · Bitirmek için Esc veya sağ tık
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Koordinatların göre gösterileceği temel noktayı tıklayın veya yazın (yazılan x y geçerli temel noktadan, sayfada !x y) · İptal için Esc
 Click or window: add to the selection or take out of it	Tıklama veya pencere: seçime ekle veya seçimden çıkar
 Click start and end point	Başlangıç ve bitiş noktasına tıklayın
@@ -586,6 +591,7 @@ Click the corners of a machine or building, double-click to finish	Bir makinenin
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
+Click the wires one after the other: each takes the next free core of the cable	Tellere art arda tıklayın: her biri kablonun sonraki boş damarını alır
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
@@ -639,6 +645,7 @@ Code step	Kod adımı
 Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
+Collect connections	Bağlantıları topla
 Collect texts from the project	Projeden metinleri topla
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
@@ -694,6 +701,7 @@ Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içe
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
+Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
 Connections of four or more wires always have a dot.	Dört veya daha fazla telin bağlantılarında her zaman nokta bulunur.
 Connections whose two ends are both on selected wires	İki ucu da seçili teller üzerinde olan bağlantılar
 Connections without a defined potential	Tanımlı potansiyeli olmayan bağlantılar
@@ -2057,6 +2065,7 @@ No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
 No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
+No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
 No device has its main function in the box.	Hiçbir cihazın ana fonksiyonu kutuda değil.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Henüz hiçbir cihazın montaj verisi yok: cihazlara boyutları olan parçalar atayın (Özellikler › Parçalar).
@@ -2111,6 +2120,7 @@ No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tes
 No shortcut	Kısayol yok
 No signature	İmza yok
 No single-line symbols and no power devices in the schematic.	Şemada tek hatlı sembol ve güç cihazı yok.
+No standard cable	Standart kablo yok
 No stations: add one or use the automatic configuration.	İstasyon yok: bir istasyon ekleyin veya otomatik yapılandırmayı kullanın.
 No string yet: the modules are not connected.	Henüz dizi yok: modüller bağlı değil.
 No subprojects were taken out of this project.	Bu projeden hiçbir alt proje dışarı alınmadı.
@@ -2129,6 +2139,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Yok – ara�
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 None: it stays dark	Yok: karanlık kalır
 None: no daylight comes into the room	Yok: odaya gün ışığı girmez
+None: the cores are numbered	Yok: damarlar numaralandırılır
 None: the room is calculated empty	Yok: oda boş olarak hesaplanır
 Normal	Normal
 Not a page template file: {}	Sayfa şablonu dosyası değil: {}
@@ -2146,6 +2157,7 @@ Not found: {}	Bulunamadı: {}
 Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not imported, as the project has newer revisions of them: {}	İçe aktarılmadı, çünkü projede daha yeni revizyonları var: {}
 Not imported: {} objects	İçe aktarılmadı: {} nesne
+Not in the project	Projede yok
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
 Not known until the project is checked again	Proje yeniden kontrol edilene kadar bilinmiyor
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
@@ -2462,6 +2474,7 @@ Place all	Tümünü yerleştir
 Place an enclosure, device or machine location at this node	Bu düğüme bir pano, cihaz veya makine konumu yerleştirin
 Place connection definition point	Bağlantı tanım noktası yerleştir
 Place connection points	Bağlantı noktalarını yerleştir
+Place cores one by one	Damarları tek tek yerleştir
 Place functions of this device	Bu cihazın fonksiyonlarını yerleştir
 Place in another representation	Başka bir gösterimde yerleştir
 Place in schematic	Şemaya yerleştir
@@ -3235,6 +3248,7 @@ Split project	Bölünmüş proje
 Split right	Sağa böl
 Split the segment here	Bölümü burada ayır
 Stamp	Damga
+Standard cable	Standart kablo
 Standard form of the report	Raporun standart formu
 Standard size	Standart boyut
 Standard symbols	Standart semboller
@@ -3734,6 +3748,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçül
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
+There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Projenin bu parçaları sembolü belirtiyor. Sembol olmadan türün yerleşik sembolü onun yerini alır:
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:
@@ -4008,6 +4023,7 @@ Wires crossing without connection	Bağlantısız kesişen teller
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Buradan dört yöne de tel çıkmalı. O zamana kadar bağlantı şema sırasında zincirlenir.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Bir sınıfın telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa sınıfın rengini, kesitini ve tel tipini alır; sınıf onları asla bağlamaz.
 Wires of the connection	Bağlantının telleri
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Teller de yalnızca plakadaki kablo kanalları yerine engelleri dikkate alan 3D güzergâhları kullanır
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Kendi rengi veya kesiti olmayan teller bunları bağlantılarının potansiyelinden alır; kablo damarları kablonun değerlerini korur.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Teller, açık kablo kanalları, öndeki duvarlar ve Montaj alanı › Göster altındaki diğer ayarlar tek tıklamayla

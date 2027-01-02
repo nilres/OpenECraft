@@ -457,7 +457,9 @@ Copper-bonded steel	Stal miedziowana
 Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {}	Żyła {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Żyła {} i to połączenie nie są tego samego rodzaju (przewód, przewód ochronny lub ekran)
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
+Core {} of cable {} is not free	Żyła {} kabla {} nie jest wolna
 Cores and cross-section	Żyły i przekrój
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
@@ -2399,6 +2401,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Schemat por�
 The computer ID does not belong to project {}	Identyfikator komputera nie należy do projektu {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Warunki opcji {} i {} są spełnione jednocześnie, ale aktywna może być tylko jedna opcja grupy {}
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
+The connection is a wire of harness {}	Połączenie jest przewodem wiązki {}
+The connection is on core {} of cable {} already	Połączenie jest już na żyle {} kabla {}
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
@@ -3285,6 +3289,7 @@ yellow	żółty
 {}: room {} stands outside the plot boundary	{}: pomieszczenie {} stoi poza granicą działki
 {}: routing path {} is full ({} % of its usable cross-section)	{}: ścieżka prowadzenia {} jest pełna ({} % jej użytecznego przekroju)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: prąd podwójnego zwarcia {} A w {} nie powoduje wyłączenia w ciągu {} s (wymaga {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tym przewodem biegnie kilka połączeń; wybierz odcinek używany tylko przez jedno
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: ekran {} jest narysowany w {} punktach, ale jego końce ustawiono na: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: prąd zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu krótkotrwałego wytrzymywanego {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: symbol jednokreskowy '{}' nie pasuje do schematu elektrycznego ('{}')
@@ -3357,6 +3362,7 @@ yellow	żółty
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: to jedyne umieszczenie funkcji głównej; przenieś rolę za pomocą set_main_function lub usuń urządzenie za pomocą delete_device
+{}: this wire is part of no connection yet	{}: ten przewód nie należy jeszcze do żadnego połączenia
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spadek napięcia sprawdzono dla {} A, największego prądu według prądów znamionowych {} i poprzedzającego zabezpieczenia
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spadek napięcia od zasilania do {} niezweryfikowany: {} %, gdy odbiorniki pobierają największy prąd, powyżej {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %

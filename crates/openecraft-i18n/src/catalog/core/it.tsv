@@ -451,7 +451,9 @@ Copper-bonded steel	Acciaio ramato
 Copy ({}) of the archive of {}	Copia ({}) dell'archivio del {}
 Copy ({}) of the archive of {}: {}	Copia ({}) dell'archivio del {}: {}
 Core {}	Anima {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Il conduttore {} e questo collegamento non sono dello stesso tipo (conduttore, conduttore di protezione o schermo)
 Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
+Core {} of cable {} is not free	Il conduttore {} del cavo {} non è libero
 Cores and cross-section	Anime e sezione
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
@@ -2387,6 +2389,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Lo schema di
 The computer ID does not belong to project {}	L'ID del computer non appartiene al progetto {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Le condizioni delle opzioni {} e {} sono entrambe soddisfatte, ma può essere attiva solo un'opzione del gruppo {}
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
+The connection is a wire of harness {}	Il collegamento è un filo del cablaggio {}
+The connection is on core {} of cable {} already	Il collegamento è già sul conduttore {} del cavo {}
 The connection point at {} has no name.	Il punto di connessione in {} non ha un nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
 The coordinates of the reference point must be numbers	Le coordinate del punto di riferimento devono essere numeri
@@ -3267,6 +3271,7 @@ yellow	giallo
 {}: room {} stands outside the plot boundary	{}: il locale {} si trova fuori dal confine del lotto
 {}: routing path {} is full ({} % of its usable cross-section)	{}: il percorso di instradamento {} è pieno ({} % della sua sezione utile)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: la corrente di secondo guasto {} A su {} non interrompe entro {} s (richiede {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: su questo filo passano più collegamenti; scegliere un tratto usato da uno solo
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: lo schermo {} è disegnato in {} punti, ma le sue estremità sono impostate su: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: corrente di cortocircuito {} kA sul sistema di sbarre {} sopra la sua corrente nominale di breve durata ammissibile {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: il simbolo unifilare '{}' non corrisponde allo schema ('{}')
@@ -3337,6 +3342,7 @@ yellow	giallo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: questo è l'unico posizionamento della funzione principale; trasferire il ruolo con set_main_function o eliminare il dispositivo con delete_device
+{}: this wire is part of no connection yet	{}: questo filo non fa ancora parte di alcun collegamento
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: caduta di tensione verificata con {} A, la corrente massima secondo le correnti nominali di {} e del dispositivo di protezione a monte
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: caduta di tensione dall'alimentazione a {} non verificata: {} % se i carichi assorbono la corrente massima, superiore al {} %
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %

@@ -427,6 +427,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connection point: its designation, or #id for its stable id	Liitäntäpiste: sen tunnus tai #id sen pysyvälle tunnisteelle
 Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards	Liitäntäpisteet muodossa nimi:x,y puolipistein erotettuina, mm vasemmasta yläkulmasta, y alaspäin
 Connection {} is already carried by core {} of cable {}	Yhteys {0} kulkee jo kaapelin {2} johtimessa {1}
+Connection {} is on a cable or does not run between the devices of cable {}	Liitäntä {} on kaapelissa tai ei kulje kaapelin {} laitteiden välillä
 Connections separated by semicolons, each by its two ends (-S1:13|-K1:A1) or by the key of list_connections	Kytkennät puolipisteellä erotettuina, kukin molemmilla päillään (-S1:13|-K1:A1) tai list_connections-avaimella
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
 Connects modules of a PV array as a string: modules in series, strings of this kind in parallel, on an MPP tracker of an inverter or charge controller; without series the modules no string takes yet, without inverter the first device with PV input data	Kytkee aurinkopaneelikentän moduulit paneeliketjuksi: moduulit sarjaan, tämän tyyppiset paneeliketjut rinnan, invertterin tai lataussäätimen MPP-seuraajaan; ilman series-arvoa moduulit joita mikään paneeliketju ei vielä käytä, ilman inverter-arvoa ensimmäinen laite jolla on PV-tulotiedot
@@ -791,6 +792,7 @@ Filled shapes: with their outline (default true)	Täytetyt muodot: ääriviivoin
 Fills lines of the project texts without a translation with the translations of a machine (an agent or a translation service), marked as machine-made until a person sets them	Täyttää projektin tekstien kääntämättömät rivit konekäännöksillä (agentin tai käännöspalvelun tekemillä) ja merkitsee ne konekäännetyiksi, kunnes ihminen asettaa ne
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Etsii ja korvaa tekstiä kaikkien (suodatettujen) rivien sarakkeessa; ilman hakutekstiä sarake täytetään korvaavalla tekstillä
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Etsii tekstiä koko projektista: sivut, laitetunnukset, toimintotekstit, vapaat tekstit, johtonumerot, riviliittimet, kaapelit, osat, kuvaukset ja määriteltyjen ominaisuuksien arvot
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Etsii kaapelittomat liitännät, jotka kulkevat samojen laitteiden välillä kuin kaapelin piirretyt liitännät, ja asettaa kunkin sopivaan vapaaseen johtimeen komennon reassign_cores sääntöjen mukaan. Kaapelin liitännät pysyvät johtimissaan. Nimeää liitännät, joihin mikään vapaa johdin ei sovi; ne jäävät yksittäisiksi johdoiksi
 Finds the objects whose property path has a value, or one that satisfies a comparison such as > 5 kW	Etsii kohteet, joiden ominaisuuspolulla on arvo tai joiden arvo toteuttaa vertailun, kuten > 5 kW
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Etsii osan pienimmän säännöllisen valaisinkentän tilan katolla, joka saavuttaa vaaditun valaistusvoimakkuuden laskemalla rivien ja sarakkeiden kenttiä: valaisimien määrän, sarakkeet, rivit ja niiden välin (mm), paikat tilan pohjapiirroksessa (x, z mm:nä) sekä sen, mitä tila niillä saa: ylläpidetyn valaistusvoimakkuuden keskimäärin ja tummimmassa pisteessä (lx), tasaisuuden, saavutetaanko valaistusvoimakkuus ja tasaisuus, työtasolle osuvan valovirran osuuden ja tehon (W, W/m²). Seinillä olevat valaisimet pysyvät ja ne lasketaan mukaan. Ei muuta mitään
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Etsii kotelojärjestelmän pienimmän vakiokoon, johon asennus mahtuu, ja käyttää sitä
@@ -1933,6 +1935,7 @@ Only lines with a machine-made translation into this language	Vain rivit, joilla
 Only lines without a translation into this language	Vain rivit, joilla ei ole käännöstä tälle kielelle
 Only lines, arcs, polylines and open splines take arrows	Vain viivat, kaaret, murtoviivat ja avoimet splinit tukevat nuolia
 Only list the cables it would make, change nothing	Luettelee vain luotavat kaapelit eikä muuta mitään
+Only list the connections and their cores, change nothing	Luettele vain liitännät ja niiden johtimet, älä muuta mitään
 Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muuta mitään
 Only list the terminals, change nothing	Luettele vain liittimet, älä muuta mitään
 Only list the translations, change nothing	Luettelee vain käännökset eikä muuta mitään
@@ -1997,6 +2000,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Vain nämä lajit pilkuilla erotettuina: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
 Only these objects (ids of page items)	Vain nämä kohteet (sivun kohteiden tunnukset)
+Only these of the connections found, keys separated by spaces; without it all of them	Vain nämä löydetyistä liitännöistä, avaimet välilyönnein erotettuina; ilman arvoa kaikki
 Only these pages (names separated by commas)	Vain nämä sivut (nimet pilkuilla erotettuina)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Vain tämä aspekti: assignment (==), function (=), installation (++), location (+), other (#) tai product (-); oletus: kaikki
 Only this block	Vain tämä lohko
@@ -2084,6 +2088,7 @@ Part for a device without one (default: the generic part of its kind)	Osa laitte
 Part lifecycle	Osan elinkaari
 Part number assigned now	Tällä hetkellä määritetty osanumero
 Part number of a cable part, which gives type, cores and cross-section	Kaapeliosan osanumero, joka määrittää tyypin, johtimet ja poikkipinta-alan
+Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered	Kaapelin tuotenumero, joka tuodaan projektiin; tyhjä: ei vakiokaapelia, johtimet numeroidaan
 Part number of a housing, added to the parts of the plug	Kotelon osanumero, joka lisätään pistokkeen osiin
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
 Part number of a mounting rail, cable duct or busbar system, e.g. GEN.RAIL-TS35-1M	Asennuskiskon, johtokourun tai virtakiskojärjestelmän osanumero, esim. GEN.RAIL-TS35-1M
@@ -2127,6 +2132,7 @@ Part {} is not a cable	Osa {} ei ole kaapeli
 Part {} is not a mounting rail, cable duct or busbar system	Osa {} ei ole asennuskisko, johtokouru eikä virtakiskojärjestelmä
 Part {} is not in the project	Osa {} ei ole projektissa
 Part {} is still used in the project or shown by one of its revisions	Osa {} on yhä käytössä projektissa tai näkyy jossakin sen revisiossa
+Part {} states no cores	Tuote {} ei ilmoita johtimia
 Parts nothing in the project names (default: true)	Osat, joihin mikään projektissa ei viittaa (oletus: true)
 Parts of the entries to show, separated by commas (default: all)	Näytettävät merkintöjen osat pilkuilla erotettuina (oletus: kaikki)
 Parts phased out or discontinued	Poistumassa olevat tai valikoimasta poistuneet osat
@@ -2289,6 +2295,7 @@ Put the designation back beside the point	Palauta tunnus pisteen viereen
 Put the device tag of the box around it before its own (-X1 in -A1 becomes -A1-X1), or take it away again	Lisää ympäröivän laatikon laitetunnuksen sen oman tunnuksen eteen (-X1 kohteessa -A1 muuttuu muotoon -A1-X1) tai poistaa sen jälleen
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sijoittaa kaavion laitteen koteloon (asennuslevylle, sen kiskolle tai oveen): koko sen osasta, napsautettuna kiskolle, johon se mahtuu; aiemmin muualle sijoitettu siirretään
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Sijoittaa toisen alan piirustuksen, annettuna DXF-tekstinä, sivun tai kerroksen alle viitepiirustuksena (työkalu add_reference_drawing lukee sen DXF- tai DWG-tiedostosta)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Asettaa kaapelin vapaan johtimen sivun pisteessä olevan johdon liitäntään: ensimmäisen vapaan tai nimetyn. Suojajohdin menee vain suojaliitäntään, suojavaippa suojavaippaan. Vastaa vielä vapailla johtimilla
 Puts a function into a drive or takes it out of one (drive names 1 to 64 of the function) and sets its device type	Liittää toiminnon käyttöön tai poistaa sen käytöstä (toiminnon käyttönimet 1–64) ja asettaa sen laitetyypin
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Sijoittaa tilaan kalusteen valaistuslaskentaa varten: laatikon, joka varjostaa valoa ja heijastaa sitä (työpöytä, hylly, väliseinä, kone), lajinsa kokoisena, ellei muuta anneta; list_lighting näyttää tilan kalusteet
 Puts a room on a level of a building at a place of the building's floor plan (rear left corner of the room's outline); without x and z next to the other rooms of the level; without building out of its building	Sijoittaa huoneen rakennuksen kerrokseen rakennuksen pohjapiirroksen kohtaan (huoneen ääriviivan takavasen kulma); ilman x- ja z-arvoja kerroksen muiden huoneiden viereen; ilman building-arvoa pois rakennuksesta
@@ -2671,6 +2678,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves, how lines are laid in rooms and the depth of slots and of lines in the floor	Näyttää 3D-reitityksen säännöt ja muuttaa annetut asetukset: ruudukko, välys, vapaa-ilmakerroin, erottelu, taivutussäteet, katkaisupituudet, varat, linjojen asennustapa huoneissa sekä seinäurien ja lattialinjojen syvyys
 Shows the rules of the field cable planning and changes those given	Näyttää kenttäkaapelisuunnittelun säännöt ja muuttaa annetut
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Näyttää projektin tarkistuksen asetukset: käytöstä poistetut tarkistukset, muutetut ilmoitustasot ja hyväksytyt ilmoitukset
+Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type	Näyttää projektin vakiokaapelin tai asettaa sen: käsin piirretyn kaapelimäärityksen viivan ylittämät yhteydet saavat sen johtimista ne, jotka sopivat niiden lajiin, väriin ja poikkipinta-alaan. Uusi kaapeli ei saa tuotetta eikä sen tyyppiä
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Näyttää projektin standardit järjestyksessään, yksittäisten lajien listat, kiinnitetyt kohteet ja kuinka monta kohdetta kukin standardi sisältää
 Shows the tag a new device of the identifying letters would get, placed at a point of a page (nothing changes)	Näyttää tunnuksen, jonka annettujen tunnuskirjainten uusi laite saisi sivun pisteeseen sijoitettuna (mitään ei muuteta)
 Shows which standard a key of a library item resolves from and which standards have it	Näyttää, mistä standardista kirjaston kohteen avain löytyy ja missä standardeissa se on
@@ -2806,6 +2814,7 @@ Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin
 Take the blind away	Poista kaihdin
+Take the connection off the core it is on; otherwise it is refused then	Ota liitäntä pois johtimelta, jolla se on; muuten se hylätään
 Take the cut lengths over as cable lengths	Ota katkaisupituudet käyttöön kaapelien pituuksina
 Take the light distribution away	Poista valonjako
 Take the point as it is, not on the control point grid	Ota piste sellaisenaan, älä ohjauspisteruudukolta
@@ -3666,6 +3675,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} takes one of {}, not {}	{} hyväksyy yhden arvoista {}, ei {}
 {} would be {} on page {}: place the function on a page of its structure	{} olisi {} sivulla {}: sijoita toiminto sen rakenteen mukaiselle sivulle
 {} would stand outside the room {}	{} jäisi tilan {} ulkopuolelle
+{}: none of its connections is drawn yet, so its devices are not known	{}: yhtään sen liitännöistä ei ole vielä piirretty, joten sen laitteita ei tunneta
 {}: part {} is being phased out	{}: osa {} on poistumassa
 {}: part {} is being phased out, successor {}	{}: osa {} on poistumassa, seuraaja {}
 {}: part {} is discontinued	{}: osa {} on poistunut valikoimasta

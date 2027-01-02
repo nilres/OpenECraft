@@ -112,6 +112,7 @@ A branch, a tag or a commit	Haara, tunniste tai commit
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A building with one level at ground level, beside what stands in the plant	Rakennus, jossa on yksi kerros maanpinnan tasolla laitoksen muiden rakennusten vieressä
 A built-in machine is as it was again	Sisäänrakennettu kone palautuu ennalleen
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Käsin piirretty kaapelimäärityksen viiva antaa ylittämilleen yhteyksille tämän kaapelin sopivat johtimet. Uusi kaapeli ei saa sen tuotetta eikä tyyppiä. Kaapelin johtojen yli piirrettynä viiva jatkaa kyseistä kaapelia.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -350,6 +351,7 @@ All bodies	Kaikki kappaleet
 All cables	Kaikki kaapelit
 All changes are saved on the project server	Kaikki muutokset on tallennettu projektipalvelimelle
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
+All cores of cable {} are placed	Kaikki kaapelin {} johtimet on sijoitettu
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
 All devices fit	Kaikki laitteet sopivat
@@ -769,6 +771,7 @@ Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a 19-inch rack first: 19-inch parts go on its rails.	Valitse ensin 19 tuuman laitekaappi: 19 tuuman osat sijoitetaan sen kiskoille.
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
+Choose a cable part…	Valitse kaapelituote…
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Valitse toisen järjestelmän tiedosto, esim. laiteluettelo, nähdäksesi mitä sen tuonti muuttaisi avoimessa projektissa.
 Choose a fill first: a shape without a fill needs its outline	Valitse ensin täyttö: täytötön muoto tarvitsee ääriviivansa
 Choose a model of the service	Valitse palvelun malli
@@ -837,6 +840,7 @@ Click on a wall or the ceiling: place the part · Esc: stop · drag: orbit · wh
 Click on a wall where the door goes; it swings into the room. Size and position in the properties.	Napsauta seinää kohdassa, johon ovi tulee; se aukeaa tilaan päin. Koko ja sijainti ominaisuuksissa.
 Click on a wall where the window goes. Size, position and sill height in the properties.	Napsauta seinää kohdassa, johon ikkuna tulee. Koko, sijainti ja ikkunapenkin korkeus ominaisuuksissa.
 Click on a wire to place the connection definition point	Napsauta johtoa sijoittaaksesi yhteyden määrityspisteen
+Click on a wire to place the core	Sijoita johdin napsauttamalla johtoa
 Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish	Napsauta johdinta: piste määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen · Esc tai oikea napsautus lopettaa
 Click on an outer wall where the building entry goes; cables and pipes from outside the building come in through it. Size and height in the properties.	Napsauta ulkoseinää kohdassa, johon rakennuksen sisäänvienti tulee; rakennuksen ulkopuolelta tulevat kaapelit ja putket kulkevat sen kautta. Koko ja korkeus ominaisuuksissa.
 Click on an outer wall where the wall penetration goes; cables, tubes and pipes pass through it into the room behind the wall. Size and height in the properties.	Napsauta ulkoseinää kohdassa, johon seinäläpivienti tulee; kaapelit, letkut ja putket kulkevat sen kautta seinän takana olevaan tilaan. Koko ja korkeus ominaisuuksissa.
@@ -846,6 +850,7 @@ Click on the mounting plate, a wall, the roof or the bottom: place the mounting 
 Click on the outline of a device box: the point belongs to its device, leads away from the edge and is numbered on · {} turns it off the outline · Esc or right click to finish	Napsauta laitelaatikon ääriviivaa: piste kuuluu sen laitteelle, suuntautuu reunasta poispäin ja numeroidaan eteenpäin · {} kääntää sen ääriviivan ulkopuolelle · Esc tai oikea napsautus lopettaa
 Click on the outline of the box: each point is a connection of its device, numbered on	Napsauta laatikon ääriviivaa: jokainen piste on sen laitteen liitäntä, numeroituna eteenpäin
 Click on the wall: the part goes there at its mounting height	Napsauta seinää: osa tulee siihen asennuskorkeudelleen
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Napsauta johtoa johtimelle {} kaapelissa {} · {} seuraava johdin · Vaihto ottaa johdon toiselta johtimelta · Esc tai oikea painike lopettaa
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Napsauta tai kirjoita peruspiste, josta koordinaatit näytetään (kirjoitetut x y nykyisestä peruspisteestä, !x y sivulla) · Esc peruuttaa
 Click or window: add to the selection or take out of it	Napsautus tai ikkuna: lisää valintaan tai poista siitä
 Click start and corner points · {} toggles corner direction · {} toggles routing around symbols · ends automatically on a connection · {} or double click ends the wire · Esc or right click to finish	Napsauta alku- ja kulmapisteitä · {} vaihtaa kulmasuunnan · {} vaihtaa reitityksen symbolien ympäri · päättyy automaattisesti liitäntään · {} tai kaksoisnapsautus päättää johtimen · Esc tai oikea napsautus lopettaa
@@ -873,6 +878,7 @@ Click the route it is laid beside: it goes along when that one changes	Napsauta 
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Napsauta kaksi mitattavaa pistettä ja sitten mittaviivan sijainti · Esc tai oikea napsautus lopettaa
 Click the wire, cable or tube it is to lie under	Napsauta johtoa, kaapelia tai putkea, jonka alle sen on määrä jäädä
 Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop	Napsauta johtoa, kaapelia tai putkea, jonka alle sen on määrä jäädä johtokourussa · Esc: lopeta
+Click the wires one after the other: each takes the next free core of the cable	Napsauta johtoja yksi toisensa jälkeen: kukin saa kaapelin seuraavan vapaan johtimen
 Click to add a node of the route network	Lisää reittiverkon solmu napsauttamalla
 Click to add to the selected text.	Napsauta lisätäksesi valittuun tekstiin.
 Click to insert · Esc cancel	Napsauta lisätäksesi · Esc peruuttaa
@@ -945,6 +951,7 @@ Code: {}	Koodi: {}
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
+Collect connections	Kerää liitännät
 Collect texts from the project	Kerää tekstit projektista
 Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
@@ -1037,6 +1044,7 @@ Connection to the project server restored. The last save failed: save again.	Yht
 Connection:	Yhteys:
 Connections ({})	Yhteydet ({})
 Connections / harness	Yhteydet / johtosarja
+Connections added to the cable: {}.	Kaapeliin lisätyt liitännät: {}.
 Connections of four or more wires always have a dot.	Neljän tai useamman johtimen liitoksissa on aina piste.
 Connections of the circuits	Virtapiirien kytkennät
 Connections whose two ends are both on selected wires	Yhteydet, joiden molemmat päät ovat valituissa johdoissa
@@ -2842,6 +2850,7 @@ No clear placement found. Change the side or clearance, or move the labels indiv
 No computer was met yet.	Yhtään tietokonetta ei ole vielä tunnistettu.
 No conflicts of the operation journal are waiting.	Toimintolokissa ei ole odottavia ristiriitoja.
 No connection	Ei yhteyttä
+No connection fits a free core of the cable.	Mikään liitäntä ei sovi kaapelin vapaaseen johtimeen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Millään laitteella ei vielä ole asennustietoja: liitä laitteisiin osat, joilla on mitat (Ominaisuudet › Osat).
@@ -2931,6 +2940,7 @@ No signature	Ei allekirjoitusta
 No single-line symbols and no power devices in the schematic.	Ei yksinapaisia symboleita eikä tehopiirin laitteita piirikaaviossa.
 No socket outlets, switches, lights or heating elements behind the protective devices of the schematic yet.	Kytkentäkaavion suojalaitteiden takana ei ole vielä pistorasioita, kytkimiä, valaisimia tai lämmityselementtejä.
 No stair yet: stairs lead from the floor of one level up to the floor of another.	Ei vielä portaita: portaat johtavat yhden kerroksen lattiasta toisen kerroksen lattiaan.
+No standard cable	Ei vakiokaapelia
 No station	Ei asemaa
 No stations: add one or use the automatic configuration.	Ei asemia: lisää asema tai käytä automaattista kokoonpanoa.
 No string yet: the modules are not connected.	Ei vielä ketjua: moduuleja ei ole kytketty.
@@ -2953,6 +2963,7 @@ None: it stays dark	Ei mitään: se pysyy pimeänä
 None: national rules only	Ei mitään: vain kansalliset säännöt
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: not into the schematic	Ei mitään: ei kytkentäkaavioon
+None: the cores are numbered	Ei mitään: johtimet numeroidaan
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
 Normal	Normaali
 Not a file of the project: it goes into the commit with a tick only	Ei ole projektin tiedosto: sisällytetään committiin vain valittuna
@@ -2974,6 +2985,7 @@ Not imported, as the project has newer revisions of them: {}	Ei tuotu, koska pro
 Not imported: {}	Ei tuotu: {}
 Not imported: {} objects	Ei tuotu: {} objektia
 Not in the EPLAN master data: {}	Ei EPLAN-perustiedoissa: {}
+Not in the project	Ei projektissa
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
 Not known until the project is checked again	Ei tiedossa, ennen kuin projekti tarkistetaan uudelleen
 Not led through its control points: see the messages	Ei kulje ohjauspisteidensä kautta: katso viestit
@@ -3400,6 +3412,7 @@ Place all: {}	Sijoita kaikki: {}
 Place an enclosure, device or machine location at this node	Sijoita kotelo, laite tai koneen sijainti tähän solmuun
 Place connection definition point	Sijoita yhteyden määrityspiste
 Place connection points	Sijoita liitäntäpisteet
+Place cores one by one	Sijoita johtimet yksitellen
 Place functions of this device	Sijoita tämän laitteen toiminnot
 Place in another representation	Sijoita toisessa esitystavassa
 Place in schematic	Sijoita piirikaavioon
@@ -4468,6 +4481,7 @@ Split right	Jaa oikealle
 Split the segment here	Jaa osuus tässä
 Stacked	Allekkain
 Stamp	Leima
+Standard cable	Vakiokaapeli
 Standard form of the report	Raportin vakiolomake
 Standard size	Vakiokoko
 Standard symbols	Vakiosymbolit
@@ -5244,6 +5258,7 @@ There are several projects in it. Open one:	Siinä on useita projekteja. Avaa yk
 There are several segments {}: rename one of them	Segmenttejä {} on useita: nimeä yksi niistä uudelleen
 There is already a working section named {}	Työosio nimeltä {} on jo olemassa
 There is no commit before this one	Ennen tätä committia ei ole aiempaa
+There is no other connection between the devices of the cable.	Kaapelin laitteiden välillä ei ole muita liitäntöjä.
 There is no project folder and no split project in it. The folder stays as it is	Siinä ei ole projektikansiota eikä jaettua projektia. Kansio pysyy ennallaan
 There is nothing to apply	Ei ole mitään käyttöönotettavaa
 There is nothing to import	Ei ole mitään tuotavaa
@@ -5610,6 +5625,7 @@ Wires crossing without connection	Ilman liitosta risteävät johtimet
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
 Wires of the connection	Liitoksen johtimet
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Kaapelittomat johdot samojen laitteiden välillä kuin tämä kaapeli saavat sen vapaat johtimet, kukin sopivan
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Myös johdot käyttävät esteet huomioivia 3D-reittejä pelkkien levyn johtokourujen sijaan
 Wires to the door run straight out of their connection points and in a loop round the hinge, with its real length; otherwise the loop counts as 150 mm. Wires led by hand always do	Oveen menevät johdot lähtevät suoraan liitäntäpisteistään ja kiertävät saranan lenkkinä sen todellisella pituudella; muuten lenkin pituudeksi lasketaan 150 mm. Käsin vedetyille johdoille tämä pätee aina
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Johdot, joilla ei ole omaa väriä tai poikkipinta-alaa, saavat ne yhteytensä potentiaalista; kaapelin johtimet säilyttävät kaapelin arvot.

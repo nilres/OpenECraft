@@ -1065,10 +1065,15 @@ Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
 eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
-(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `standard_cable` (`part`; leer: keines) zeigt und setzt das Kabel, dessen Adern `add_cable_definition` den gekreuzten
+Verbindungen gibt, ohne seinen Artikel und Typ.
+`generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. `connect_spare_cores` (`cable`, `dry_run`) gibt jeder
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) legt eine freie Ader, die erste oder die genannte, auf
+die Verbindung der Leitung an einem Punkt und antwortet mit den noch freien Adern (`free`); `from` ist die Ader, die die
+Verbindung verlassen hat.
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) legt die Verbindungen ohne Kabel, die zwischen denselben Geräten verlaufen wie die gezeichneten des Kabels, nach denselben Regeln auf seine freien Adern: `collected` mit der Ader jeder Verbindung, `not_fitting` wie oben. `connect_spare_cores` (`cable`, `dry_run`) gibt jeder
 freien Ader eines Kabels zwischen zwei Klemmenleisten auf beiden eine neue Reserveklemme, noch auf keiner Seite; der Befehl listet
 sie in `connected` und die freien Schirmadern in `shields_left`, und `list_cable_cores` nennt die Klemmen in `spare_terminals`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.

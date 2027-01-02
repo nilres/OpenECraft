@@ -1063,10 +1063,15 @@ ella los artículos de cable con al menos la sección del cable, primero la más
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
 artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
-sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
+conexiones cruzadas, sin su artículo ni su tipo.
+`generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
-`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. `connect_spare_cores` (`cable`, `dry_run`) da a cada conductor
+`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) pone un conductor libre, el primero o el indicado, en la
+conexión del hilo en un punto y responde con los conductores que siguen libres (`free`); `from` es el conductor que dejó
+la conexión.
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) pone las conexiones sin cable entre los mismos aparatos que las dibujadas del cable en sus conductores libres según las mismas reglas: `collected` con el conductor de cada una, `not_fitting` como arriba. `connect_spare_cores` (`cable`, `dry_run`) da a cada conductor
 libre de un cable entre dos regletas de bornes un nuevo borne de reserva en ambas, aún en ninguna página; los lista en `connected` y los
 conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra los bornes en `spare_terminals`. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los

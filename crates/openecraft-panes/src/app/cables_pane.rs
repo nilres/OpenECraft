@@ -68,6 +68,8 @@ pub struct CablesOut {
     pub jump: Option<(usize, u64)>,
     /// The cable whose definition is drawn next.
     pub draw: Option<String>,
+    /// The cable whose free cores are placed on the wires clicked next.
+    pub place_cores: Option<String>,
     /// The id of the cable to rename.
     pub rename: Option<u64>,
     /// A core moved: the cable, the index of the core and whether up.
@@ -246,6 +248,15 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
+                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Place cores one by one"))).on_hover_text(tr("Click the wires one after the other: each takes the next free core of the cable")).clicked() {
+                                out.place_cores = Some(c.tag.clone());
+                                ui.close();
+                            }
+                            let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
+                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
+                                out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
+                                ui.close();
+                            }
                             let hint = tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later");
                             if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Connect free cores to spare terminals"))).on_hover_text(hint).clicked() {
                                 out.command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
@@ -332,7 +343,23 @@ fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str,
 /// What `reassign_cores` answered, as the editor tells it.
 pub fn reassigned(prj: &Project, connections: &[Connection], answer: &Value) -> String {
     let moved = answer["moved"].as_array().map_or(0, Vec::len);
-    let mut text = if moved == 0 { tr("No connection moved.").to_string() } else { tr_fmt!("Connections moved to another core: {}.", moved) };
+    let text = if moved == 0 { tr("No connection moved.").to_string() } else { tr_fmt!("Connections moved to another core: {}.", moved) };
+    with_misfits(text, prj, connections, answer)
+}
+
+/// What `collect_cable_connections` answered, as the editor tells it.
+pub fn collected(prj: &Project, connections: &[Connection], answer: &Value) -> String {
+    let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+    let text = match (count("collected"), count("not_fitting")) {
+        (0, 0) => tr("There is no other connection between the devices of the cable.").to_string(),
+        (0, _) => tr("No connection fits a free core of the cable.").to_string(),
+        (n, _) => tr_fmt!("Connections added to the cable: {}.", n),
+    };
+    with_misfits(text, prj, connections, answer)
+}
+
+/// `text` with a line for each connection of `not_fitting`.
+fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], answer: &Value) -> String {
     let open: Vec<String> = answer["not_fitting"].as_array().into_iter().flatten().filter_map(|n| {
         let key: ConnectionKey = n["connection"].as_str()?.parse().ok()?;
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());

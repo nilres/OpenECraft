@@ -449,7 +449,9 @@ Copper-bonded steel	Oțel cuprat
 Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
 Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
 Core {}	Fir {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Conductorul {} și această conexiune nu sunt de același tip (conductor, conductor de protecție sau ecran)
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
+Core {} of cable {} is not free	Conductorul {} al cablului {} nu este liber
 Cores and cross-section	Fire și secțiune
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
@@ -2379,6 +2381,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Schema de co
 The computer ID does not belong to project {}	ID-ul calculatorului nu aparține proiectului {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Condițiile opțiunilor {} și {} sunt ambele îndeplinite, dar numai o opțiune a grupului {} poate fi activă
 The configuration is not a JSON object	Configurația nu este un obiect JSON
+The connection is a wire of harness {}	Conexiunea este un fir al cablajului {}
+The connection is on core {} of cable {} already	Conexiunea este deja pe conductorul {} al cablului {}
 The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
@@ -3256,6 +3260,7 @@ yellow	galben
 {}: room {} stands outside the plot boundary	{}: încăperea {} se află în afara limitei terenului
 {}: routing path {} is full ({} % of its usable cross-section)	{}: calea de pozare {} este plină ({} % din secțiunea utilă)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: curentul de dublu defect {} A la {} nu deconectează în {} s (necesită {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: prin acest fir trec mai multe conexiuni; alegeți o porțiune folosită de una singură
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: ecranul {} este desenat în {} puncte, dar capetele sale sunt setate la: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: curent de scurtcircuit {} kA la sistemul de bare {} peste curentul său nominal de scurtă durată admisibil {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: simbolul monofilar '{}' nu corespunde schemei ('{}')
@@ -3326,6 +3331,7 @@ yellow	galben
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
+{}: this wire is part of no connection yet	{}: acest fir nu face încă parte din nicio conexiune
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: căderea de tensiune verificată cu {} A, curentul maxim conform curenților nominali ai {} și ai dispozitivului de protecție din amonte
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: căderea de tensiune de la alimentare până la {} neverificată: {} % dacă sarcinile absorb curentul maxim, peste {} %
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %

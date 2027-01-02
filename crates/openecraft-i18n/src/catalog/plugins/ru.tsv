@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Обозначение точ
 Connection point designations separated by commas or blanks	Обозначения точек подключения через запятую или пробел
 Connection point designations, comma separated, e.g. 13,14	Обозначения точек подключения через запятую, например 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
+Connection {} is on a cable or does not run between the devices of cable {}	Соединение {} находится на кабеле или не связывает устройства кабеля {}
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Подключает свободные жилы кабеля между двумя клеммными колодками: каждая получает новую резервную клемму на обеих, пока ни на одной странице, защитная жила — клемму защитного заземления. Называет свободные жилы экрана, которые остаются свободными
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
@@ -437,6 +438,7 @@ Files cannot be written here: leave out the path to get the content	Здесь �
 Files: dxf (default), dwg or csv	Файлы: dxf (по умолчанию), dwg или csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Находит и заменяет текст в столбце всех (отфильтрованных) строк; без искомого текста столбец заполняется заменой
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Ищет текст во всём проекте: листы, обозначения устройств, тексты функций, свободные тексты, номера проводов, клеммы, кабели, изделия, описания и значения заданных свойств
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Находит соединения без кабеля между теми же устройствами, что и начерченные соединения кабеля, и помещает каждое на подходящую свободную жилу по правилам reassign_cores. Соединения кабеля остаются на своих жилах. Называет соединения, для которых нет подходящей свободной жилы; они остаются отдельными проводами
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Находит наименьшее правильное поле светильников изделия на потолке помещения, достигающее требуемой освещённости, расчётом полей из рядов и столбцов: число светильников, столбцы, ряды и их шаг (mm), места в плане помещения (x, z в mm) и что получает помещение с ними: поддерживаемую освещённость в среднем и в самой тёмной точке (lx), равномерность, достигаются ли освещённость и равномерность, долю светового потока, попадающую на рабочую плоскость, и мощность (W, W/m²). Светильники на стенах остаются и учитываются. Ничего не изменяет
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Находит наименьший стандартный размер системы корпусов, вмещающий компоновку, и применяет его
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Находит, что означает код на этикетке или в списке цеха: проложенные провода по номеру, точке подключения, устройству или ID из списков для станков обработки проводов и элементы шкафа по обозначению устройства или артикулу
@@ -1043,6 +1045,7 @@ Only doors and windows open	Открываются только двери и о
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Только для листов этого типа: schematic, cover, report, mounting, overview, graphic или document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
+Only list the connections and their cores, change nothing	Только вывести соединения и их жилы, ничего не менять
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only list the terminals, change nothing	Только вывести клеммы, ничего не менять
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
@@ -1072,6 +1075,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Только эти виды, через запятую: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Только эти виды, через запятую: page, function_text, text, description
 Only these objects (ids of page items)	Только эти объекты (идентификаторы элементов листов)
+Only these of the connections found, keys separated by spaces; without it all of them	Только эти из найденных соединений, ключи через пробел; без указания все
 Only these pages (names separated by commas)	Только эти листы (имена через запятую)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Только этот аспект: assignment (==), function (=), installation (++), location (+), other (#) или product (-); по умолчанию: все
 Only this block	Только этот блок
@@ -1143,6 +1147,7 @@ Part of the key or name	Часть ключа или имени
 Part of the rod (empty: the one of its material and diameter)	Изделие стержня (пусто: по его материалу и диаметру)
 Part {} has no function with a symbol	У изделия {} нет функции с символом
 Part {} has no symbol variant {} that can be used	У изделия {} нет варианта символа {}, который можно использовать
+Part {} states no cores	Изделие {} не указывает жил
 Parts phased out or discontinued	Изделия, снимаемые или снятые с производства
 Pass ids or pages	Укажите идентификаторы или листы
 Path function text: function text of the functions in its column that have none	Текст функции пути: текст функции для функций в его столбце, у которых нет собственного
@@ -1239,6 +1244,7 @@ Property {} needs a text or a number	Свойству {} нужен текст �
 Put in front of the numbers, e.g. W	Ставится перед номерами, например W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Помещает устройство схемы в шкаф (на монтажную панель, на рейку на ней или на дверь): его размер по изделию, защёлкнуто на подходящую рейку; размещённое ранее в другом месте перемещается
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Помещает чертёж другой специальности, заданный как текст DXF, под страницу или уровень как опорный чертёж (инструмент add_reference_drawing читает его из файла DXF или DWG)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Помещает свободную жилу кабеля на соединение провода в точке страницы: первую свободную или указанную. Защитная жила идёт только на защитный проводник, экран на экран. Отвечает жилами, которые ещё свободны
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Ставит в помещение предмет мебели для расчёта освещения: короб, который затеняет свет и отражает его (desk, shelf, partition, machine), с размером его вида, если не задан другой; list_lighting показывает мебель помещения
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Помещает розетку, выключатель, светильник, нагревательный элемент, распределительную коробку или коробку для подключения прибора для защитного устройства в помещение в точке установки (потолочный светильник там на потолок, всё остальное на ближайшую стену на его высоте монтажа; вне помещения на внешнюю сторону его ближайшей стены) и в схему: новое устройство на странице электроустановки цепи с кабелем от предыдущего устройства или от указанного устройства; без защитного устройства только в помещение (розетки передачи данных и антенные, дымовые извещатели)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Ставит в помещение наблюдателя: того, чья блескость от светильников оценивается (UGR), в месте, с высотой глаз и направлением взгляда; помещение без наблюдателей оценивается на предполагаемых местах на сетке, которые смотрят вдоль обеих осей помещения
@@ -1534,6 +1540,7 @@ Tag of the terminal strip, e.g. -X1	Обозначение клеммной ко
 Tags of the devices that move it back	Обозначения устройств, которые двигают его назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Обозначения устройств, которые двигают его вперёд, пока они включены или работают, через пробел; двигатель, вращающийся в обратном направлении, двигает его назад
 Take the blind away	Убрать жалюзи
+Take the connection off the core it is on; otherwise it is refused then	Снять соединение с жилы, на которой оно находится; иначе оно будет отклонено
 Take the cut lengths over as cable lengths	Принять длины отрезков как длины кабелей
 Take the light distribution away	Убрать светораспределение
 Take the year of weather away	Убрать год погоды
@@ -1971,6 +1978,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} segments need {} bends	Для участков ({}) требуется гибов: {}
 {} takes one of {}, not {}	{} принимает одно из значений {}, а не {}
 {} would stand outside the room {}	{} оказался бы за пределами помещения {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: ни одно из его соединений ещё не начерчено, поэтому его устройства неизвестны
 {}: part {} is being phased out	{}: изделие {} снимается с производства
 {}: part {} is being phased out, successor {}	{}: изделие {} снимается с производства, преемник {}
 {}: part {} is discontinued	{}: изделие {} снято с производства

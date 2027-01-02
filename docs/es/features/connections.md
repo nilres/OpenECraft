@@ -83,6 +83,24 @@ conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos lo
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
 
+**Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
+otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
+siguiente pasa al que viene después. Un conductor de protección solo va en una conexión de protección, una pantalla en
+una pantalla. Un hilo que ya está en un conductor se queda en él; con Mayús el clic lo quita de ese conductor. Cada clic
+es un paso de deshacer, y la herramienta termina tras el último conductor.
+
+**Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
+cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
+una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus
+conductores. Una conexión para la que no sirve ningún conductor libre sigue siendo un hilo suelto y se indica. Es
+un solo paso de deshacer, y *Sin conexión* en el conductor quita una de ellas.
+
+Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
+*Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
+que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
+conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
+nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
+
 **Conectar los conductores libres a bornes de reserva** en el mismo menú sirve para un cable entre dos regletas
 de bornes del que no todos los conductores están dibujados. Cada conductor libre recibe un nuevo borne de reserva
 al final de ambas regletas, numerado a partir del número más alto, y queda conectado entre ellos; un conductor de

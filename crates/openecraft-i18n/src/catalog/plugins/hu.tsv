@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Csatlakozásmegnevezés vagy 
 Connection point designations separated by commas or blanks	Csatlakozásmegnevezések vesszővel vagy szóközzel elválasztva
 Connection point designations, comma separated, e.g. 13,14	Csatlakozásmegnevezések vesszővel elválasztva, pl. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Csatlakozási pont, pl. -K1:13, vagy eszköz, pl. -K1 (minden csatlakozási pontja)
+Connection {} is on a cable or does not run between the devices of cable {}	A(z) {} kapcsolat kábelen van, vagy nem a(z) {} kábel készülékei között fut
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Beköti egy két sorkapocs közötti kábel szabad ereit: mindegyik új tartalék kapcsot kap mindkét sorkapcson, még egyetlen oldalon sem, a védővezető ér védőföldelő kapcsot. Megnevezi a szabad árnyékoló ereket, amelyek szabadon maradnak
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
@@ -437,6 +438,7 @@ Files cannot be written here: leave out the path to get the content	Itt nem lehe
 Files: dxf (default), dwg or csv	Fájlok: dxf (alapértelmezett), dwg vagy csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Szöveget keres és cserél az összes (szűrt) sor egy oszlopában; keresőszöveg nélkül az oszlop a cserével töltődik ki
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Szöveget keres a teljes projektben: oldalak, készülékazonosítók, funkciószövegek, szabad szövegek, vezetékszámok, sorkapcsok, kábelek, alkatrészek, leírások és a definiált tulajdonságok értékei
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Megkeresi a kábel nélküli kapcsolatokat, amelyek ugyanazon készülékek között futnak, mint egy kábel megrajzolt kapcsolatai, és mindegyiket megfelelő szabad érre teszi a reassign_cores szabályai szerint. A kábel kapcsolatai az ereiken maradnak. Megnevezi azokat, amelyekhez nincs megfelelő szabad ér; ezek önálló vezetékek maradnak
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Megkeresi egy alkatrész lámpatesteinek legkisebb szabályos mezőjét egy helyiség mennyezetén, amely eléri az előírt megvilágítást, sorokból és oszlopokból álló mezők számításával: a lámpatestek számát, az oszlopokat, a sorokat és a távolságukat (mm), a helyeket a helyiség alaprajzán (x, z mm-ben) és hogy mit kap velük a helyiség: a karbantartott megvilágítást átlagosan és a legsötétebb ponton (lx), az egyenletességet, elérődik-e a megvilágítás és az egyenletesség, a fényáram hányadát, amely a munkasíkra jut, és a teljesítményt (W, W/m²). A falakon lévő lámpatestek megmaradnak és beleszámítanak. Nem változtat semmin
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Megkeresi egy szekrényrendszer legkisebb szabványos méretét, amely befogadja az elrendezést, és alkalmazza
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Megkeresi, mit jelöl egy kód a műhely címkéjén vagy listáján: lefektetett vezetékeket szám, csatlakozási pont, készülék vagy a vezetékgépek listáinak azonosítója szerint, és a szekrény elemeit készülékjelölés vagy cikkszám szerint
@@ -1043,6 +1045,7 @@ Only doors and windows open	Csak ajtók és ablakok nyílnak
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Csak ilyen típusú oldalakhoz: schematic, cover, report, mounting, overview, graphic vagy document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Csak ehhez a könyvtárelem-fajtához (pl. plot_frame): egyedül a general csak a General-t adja neki, az üres sorrend visszaviszi a projekt listájához
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
+Only list the connections and their cores, change nothing	Csak a kapcsolatok és ereik felsorolása, semmi sem változik
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only list the terminals, change nothing	Csak a kapcsok felsorolása, semmi sem változik
 Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
@@ -1072,6 +1075,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Csak ezek a típusok, vesszővel elválasztva: page, function_text, text, description
 Only these objects (ids of page items)	Csak ezek az objektumok (oldalelemek azonosítói)
+Only these of the connections found, keys separated by spaces; without it all of them	Csak ezek a megtalált kapcsolatok közül, kulcsok szóközzel elválasztva; megadás nélkül mind
 Only these pages (names separated by commas)	Csak ezek az oldalak (nevek vesszővel elválasztva)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Csak ez az aspektus: assignment (==), function (=), installation (++), location (+), other (#) vagy product (-); alapértelmezés: mind
 Only this block	Csak ez a blokk
@@ -1143,6 +1147,7 @@ Part of the key or name	A kulcs vagy a név része
 Part of the rod (empty: the one of its material and diameter)	A rúd alkatrésze (üres: az anyagának és átmérőjének megfelelő)
 Part {} has no function with a symbol	A(z) {} alkatrésznek nincs szimbólummal rendelkező funkciója
 Part {} has no symbol variant {} that can be used	A(z) {} alkatrésznek nincs használható {} szimbólumváltozata
+Part {} states no cores	A(z) {} cikk nem ad meg ereket
 Parts phased out or discontinued	Kifutó vagy megszűnt alkatrészek
 Pass ids or pages	Adjon meg azonosítókat vagy oldalakat
 Path function text: function text of the functions in its column that have none	Áramút-funkciószöveg: az oszlopában lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege
@@ -1239,6 +1244,7 @@ Property {} needs a text or a number	A(z) {} tulajdonsághoz szöveg vagy szám 
 Put in front of the numbers, e.g. W	A számok elé kerül, pl. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	A kapcsolási rajz egy készülékét egy szekrénybe helyezi (a szerelőlapra, az ott lévő sínre vagy az ajtóra): mérete a cikkéből, egy illeszkedő sínre pattintva; ha korábban máshol volt, áthelyeződik
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Egy más szakág DXF-szövegként megadott rajzát referenciarajzként egy oldal vagy szint alá helyezi (az add_reference_drawing eszköz DXF- vagy DWG-fájlból olvassa be)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	A kábel egy szabad erét az oldal adott pontján lévő vezeték kapcsolatára teszi: az első szabadot vagy a megadottat. Védővezető ér csak védővezetőre, árnyékolás csak árnyékolásra kerül. A még szabad erekkel válaszol
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Bútort tesz egy helyiségbe a világításszámításhoz: egy dobozt, amely árnyékolja és visszaveri a fényt (desk, shelf, partition, machine), a fajtája méretével, ha nincs más megadva; a list_lighting megmutatja egy helyiség bútorait
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Egy védőkészülékhez csatlakozóaljzatot, kapcsolót, lámpát, fűtőelemet, kötődobozt vagy készülékcsatlakozó dobozt helyez el egy helyiségben a létesítmény egy pontján (mennyezeti lámpát ott a mennyezetre, minden mást a legközelebbi falra a szerelési magasságában; a helyiségen kívül a legközelebbi fal külső oldalára) és a kapcsolási rajzon: új készülék az áramkör szerelési oldalán, kábellel az előző készüléktől vagy a megadott készüléktől; védőkészülék nélkül csak a helyiségben (adat- és antennaaljzatok, füstérzékelők)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Megfigyelőt tesz egy helyiségbe: valakit, akinek a lámpatestek okozta káprázását értékelik (UGR), egy helyen, szemmagassággal és látásiránnyal; a megfigyelő nélküli helyiséget a rácson lévő feltételezett üléseknél értékelik, amelyek a helyiség mindkét tengelye mentén néznek
@@ -1534,6 +1540,7 @@ Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja
 Take the blind away	Az árnyékoló eltávolítása
+Take the connection off the core it is on; otherwise it is refused then	A kapcsolat levétele arról az érről, amelyen van; különben elutasításra kerül
 Take the cut lengths over as cable lengths	Vágási hosszak átvétele kábelhosszként
 Take the light distribution away	A fényeloszlás eltávolítása
 Take the year of weather away	Az időjárási év eltávolítása
@@ -1971,6 +1978,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} segments need {} bends	{} szakaszhoz {} hajlítás szükséges
 {} takes one of {}, not {}	{} a(z) {} egyikét fogadja el, nem {}
 {} would stand outside the room {}	A(z) {} a(z) {} helyiségen kívül állna
+{}: none of its connections is drawn yet, so its devices are not known	{}: egyik kapcsolata sincs még megrajzolva, ezért a készülékei nem ismertek
 {}: part {} is being phased out	{}: a(z) {} alkatrész kifutó
 {}: part {} is being phased out, successor {}	{}: a(z) {} alkatrész kifutó, utódja: {}
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
