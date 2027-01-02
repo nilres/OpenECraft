@@ -5,6 +5,7 @@
 use openecraft_core::dxf::DxfStyle;
 use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
+use openecraft_core::analysis::Analysis;
 use openecraft_core::exporters::{marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
 use openecraft_core::collected_files;
 use openecraft_core::model::Project;
