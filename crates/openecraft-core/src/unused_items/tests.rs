@@ -44,6 +44,7 @@ fn stocked() -> Project {
     prj.scripts.push(crate::model::scripts::Script { name: "own_script".into(), ..Default::default() });
     prj.comparison_schemes.push(crate::model::comparison::ComparisonScheme { name: "Own comparison".into(), ..Default::default() });
     prj.scheme_bundles.bundles.push(crate::model::workflow_bundle::WorkflowBundle { name: "Own bundle".into(), ..Default::default() });
+    prj.macro_update_schemes.push(crate::model::macro_box::MacroUpdateScheme { name: "Drives".into(), ..Default::default() });
     prj
 }
 

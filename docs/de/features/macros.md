@@ -64,6 +64,16 @@ Projekt, das ohne sie weitergegeben werden soll.
 ihrer Kästen. Die Schaltflächen unter dem Filter zeigen nur die eines Zustands: aktuell, in der Bibliothek geändert oder nicht in der
 Bibliothek. Text im Filter öffnet die Ebenen, die ihn haben.
 
+**Aktualisierungsschemata**: Ein Schema hält fest, welche Makrokästen eine Aktualisierung nimmt: die Namen von Makros und von Seiten, einer
+pro Zeile, mit `*` für beliebige Zeichen und `?` für eines (Groß- und Kleinschreibung sind gleich), und *Nur Makros mit anderer Version*,
+das die Kästen nimmt, deren Makro eine andere Version angibt als sie. Das in der Liste **Makrokästen (n)** gewählte Schema entscheidet,
+was die Aktualisierung der geänderten Makros nimmt, und *Alle Makrokästen* aktualisiert jeden geänderten; die Schaltfläche neben einem
+Kasten aktualisiert alle Kästen seines Makros, welches Schema auch gewählt ist. Was ein Schema auslässt, bleibt, wie es ist, und behält
+seinen Zustand, und Namen, die nichts im Projekt hat, stehen darunter. Das Projekt behält ein Makro mit Parametern je Namen: Ein Schema,
+das nur einige seiner Kästen nimmt, aktualisiert keinen davon und sagt es. *Neues Schema…* und *Schema bearbeiten…* öffnen den Bereich
+*Schemata*. Die Schemata gehören dem Projekt und können aus einer Norm kommen. Befehle: `list_macro_update_schemes`,
+`set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `remove`) und `scheme` von `update_macro` und `update_macro_boxes`.
+
 **Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Ein
 Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind; die Liste **Makrokästen (n)**
 zeigt die Version. Ein Kasten, dessen Makro eine andere Version hat, ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die
