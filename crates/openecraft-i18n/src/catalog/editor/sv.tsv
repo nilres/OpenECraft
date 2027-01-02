@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktivt
 Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
 Add a command	Lägg till ett kommando
+Add a fixing here	Lägg till ett fäste här
 Add a level	Lägg till nivå
+Add a protection	Lägg till ett skydd
 Add a spare terminal	Lägg till en reservplint
 Add a standard	Lägg till en standard
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
@@ -846,6 +848,7 @@ Delete template	Ta bort mall
 Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
 Delete the property and all its values	Ta bort egenskapen och alla dess värden
+Delete the segment	Ta bort segmentet
 Delete the symbol {}?	Ta bort symbolen {}?
 Delete this view	Ta bort den här vyn
 Delete this workspace	Ta bort den här arbetsytan
@@ -1214,6 +1217,7 @@ Fit page	Anpassa sida
 Fits {}	Passar till {}
 Fitted	Monterad
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Anpassas till rektangeln med bibehållet bildförhållande (PNG, JPEG)
+Fixing {} added	Fästet {} har lagts till
 Float	Lossa
 Floor	Golv
 Floor above ground	Golv över mark
@@ -1369,6 +1373,7 @@ Heights above floor (IEC 60204-1)	Höjder över golv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Hålls ned vid klick, flytt eller rullning. Ctrl är Cmd i macOS.
 Help	Hjälp
 Hide PV modules	Dölj solcellsmoduler
+Hide harnesses	Dölj kablage
 Hide pane to edge	Dölj panel mot kanten
 Hide the Discord button (shown again in Settings › Appearance)	Dölj Discord-knappen (visas igen under Inställningar › Utseende)
 Hide the details, the buttons and the note	Dölj detaljerna, knapparna och anteckningen
@@ -1545,6 +1550,7 @@ Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
 Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
 Join collinear wires	Slå ihop kolinjära ledningar
 Join identifiers that get the same text	Slå ihop beteckningar som får samma text
+Join the segments here	Foga ihop segmenten här
 Joins	Förbinder
 Joins the identifier that exists	Slås ihop med den befintliga beteckningen
 Joins wire pieces in a line where nothing else connects (current page)	Slår ihop ledningsdelar i en linje där inget annat ansluter (aktuell sida)
@@ -1553,6 +1559,7 @@ Jumps over the other:	Hoppar över den andra:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kopplingsdosor, anslutningsdosor för fast anslutna apparater och brandvarnare
 K, Q, MM …	K, Q, MM …
 Keep	Behåll
+Keep a wire out of it	Håll en ledare utanför det
 Keep connections	Behåll anslutningar
 Keep its content	Behåll innehållet
 Keep on this page	Behåll på den här sidan
@@ -1611,7 +1618,9 @@ Layout checks	Layoutkontroller
 Layout properties	Layoutegenskaper
 Layout space	Monteringsutrymme
 Layout spaces	Monteringsutrymmen
+Lead a wire through it	Led en ledare genom det
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Led dragningen genom en punkt här: dra den för att dra om ledningen, kabeln eller röret med dess böjradie och fritt från allt
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Utelämna de konstruerade kablagens buntar i 3D-vyn: deras segment, skydd och fästen
 Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rummens tak och yttertaken i 3D-vyn
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
@@ -1927,6 +1936,7 @@ New scenario	Nytt scenario
 New schematic page	Ny schemasida
 New scheme	Nytt schema
 New section	Nytt avsnitt
+New segment to	Nytt segment till
 New shaft	Nytt schakt
 New stair	Ny trappa
 New standard, e.g. acme	Ny standard, t.ex. acme
@@ -2034,6 +2044,7 @@ No terminal strips: place terminals in a schematic first.	Inga plintrader: place
 No user symbols yet. Create one or copy a built-in symbol.	Inga användarsymboler ännu. Skapa en eller kopiera en inbyggd symbol.
 No voltage: no source reaches this wire	Ingen spänning: ingen källa når den här ledningen
 Node	Nod
+Node {} and segment {} added	Noden {} och segmentet {} har lagts till
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 None: it stays dark	Ingen: den förblir mörk
@@ -2505,6 +2516,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskapsgrupper
 Property placement	Egenskapsplacering
 Property removed with {} values	Egenskapen med {} värden borttagen
+Protection {} added	Skyddet {} har lagts till
 Publish	Publicera
 Punch of the size, else contour	Stans i den storleken, annars kontur
 Punching code	Stanskod
@@ -2764,6 +2776,7 @@ Routing around symbols	Dragning runt symboler
 Routing path	Dragningsväg
 Routing path {} – double-click or Enter to finish	Dragningsväg {} – dubbelklicka eller tryck på Enter för att avsluta
 Routing paths	Dragningsvägar
+Routing rule set for the wire {}	Förläggningsregel satt för ledaren {}
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
 Row distance	Radavstånd
@@ -2892,8 +2905,11 @@ See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment table	Segmenttabell
 Segment {}	Segment {}
+Segment {} added	Segmentet {} har lagts till
+Segment {} deleted	Segmentet {} har tagits bort
 Segment {} shares its id with another segment and cannot be changed here	Segmentet {} har samma id som ett annat segment och kan inte ändras här
 Segments	Avsnitt
+Segments joined to {}	Segmenten ihopfogade till {}
 Segregation	Separation
 Segregation factor	Separationsfaktor
 Select / move (Esc)	Markera / flytta (Esc)
@@ -3110,6 +3126,7 @@ Spline	Spline
 Split down	Dela nedåt
 Split project	Delat projekt
 Split right	Dela åt höger
+Split the segment here	Dela segmentet här
 Stamp	Stämpel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
