@@ -882,7 +882,7 @@ fn an_item_that_is_not_machined_leaves_the_program_but_keeps_its_screws() {
     prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
     let made = |prj: &Project| {
         let e = &prj.layout.enclosures[0];
-        (holes(e, &prj).len(), openings(e, &prj, Face::Plate).len())
+        (holes(e, prj).len(), openings(e, prj, Face::Plate).len())
     };
     let screws = fastening_material(&prj);
     assert_eq!(made(&prj), (4, 1));
