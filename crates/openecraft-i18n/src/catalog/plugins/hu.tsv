@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Egy új oldaltípusho
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Egy számozási sémához szegmensek kellenek, mindegyik saját kulccsal és legalább 1 lépésközzel
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	A beállításokban megadott jelszó nem kezdődhet és nem végződhet szóközzel, és nem lehet vessző a végén vagy kettő egymás után
 A pipe run keeps its corners: remove it and add it anew	A csővezeték-nyomvonal megtartja sarkait: távolítsa el, és adja hozzá újra
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
 A round cutout, a hexagon and an octagon have one size: give a diameter	A kerek kivágásnak, a hatszögnek és a nyolcszögnek egy mérete van: adjon meg átmérőt
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	A nyomvonalvezetési szabályhoz kell egy kábelcsatorna, fektetési út vagy ajtóátvezetés, amelyen áthalad vagy amelyet elkerül
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Egy második program minden olyanhoz, amely tartóhidakat hagy: csak ezeket a hidakat vágja le, miután a darabokat kitörték
 A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga alá
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A standard cannot hold {} yet: only {}	Egy szabvány még nem tartalmazhat {} elemet: csak {}
@@ -136,6 +136,7 @@ Bus system {} exists already	A(z) {} buszrendszer már létezik
 Busbar machine program (CSV)	Sínmegmunkáló gép programja (CSV)
 CNC machine with its tools (JSON)	CNC-gép a szerszámaival (JSON)
 CNC operations	CNC-műveletek
+CNC programs (ZIP)	CNC-programok (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programok fúró-, maró- és lyukasztógépekhez, rézsínhajlítás, szekrénykonfigurátor, átadás a gyártásnak és gyártási visszajelzés
 Cable tag (default: the next free -W)	Kábeljel (alapértelmezett: a következő szabad -W)
 Cable tag, e.g. -W1	Kábelazonosító, pl. -W1
@@ -237,7 +238,6 @@ Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Szabad kivágás sarkai mm-ben egy tetszőleges ponttól, x jobbra és y lefelé, pl. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	A körvonal sarkai mm-ben, legalább 3, pl. 0,0 100,0 100,80
-Correction of the time estimate	Az időbecslés korrekciója
 Cost of free air against ducts and routing paths	A szabad vezetés költsége a csatornákhoz és fektetési utakhoz képest
 Counting step (default 1)	Számlálási lépésköz (alapértelmezés: 1)
 Covers fitted; false takes them off	Burkolatok felhelyezve; a false leveszi őket
@@ -277,7 +277,6 @@ Cut lengths of cables rounded up to this step in mm	A kábelek vágási hossza e
 Cut lengths of tubes rounded up to this step in mm	A csövek vágási hossza erre a lépésközre felfelé kerekítve, mm-ben
 Cut lengths of wires rounded up to this step in mm	A vezetékek vágási hossza erre a lépésközre felfelé kerekítve, mm-ben
 Cut lengths rounded up to this step in metres	A vágási hosszak felfelé kerekítése erre a lépésközre, méterben
-Cut threads on the machine	Menetvágás a gépen
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Nyílást vág egy szekrény felületébe: téglalap, kerek, hosszúkás furat, hatszög vagy nyolcszög
 Cutting allowance per tube end in mm	Vágási ráhagyás csővégenként mm-ben
 Cycle time in ms (default: 10)	Ciklusidő ms-ban (alapértelmezés: 10)
@@ -559,7 +558,6 @@ How far below the middle of the line the shield is drawn, in mm	Milyen messze a 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Milyen messze lóg a mennyezet alatt mm-ben (0: a mennyezeten)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Milyen messze van leengedve az ablak felső szélétől, 0 (fent) – 1 (teljesen lent)
 How far right of the middle of the line the shield is drawn, in mm	Milyen messze jobbra a vonal közepétől rajzolódik az árnyékolás, mm-ben
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	A programok neve kiterjesztés nélkül, ezekkel a helyőrzőkkel: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} és {number}; {number:4} négy számjegyű; üres: {enclosure}_{sheet}
 Hyperlink (URL)	Hivatkozás (URL)
 ID of the routing path	A fektetési út azonosítója
 IP address or bus address	IP-cím vagy buszcím
@@ -662,9 +660,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Fekvő (true) vagy álló (false)
 Language of the project texts and reports (a project language, default the source language)	A projektszövegek és kimutatások nyelve (egy projektnyelv, alapértelmezés: a forrásnyelv)
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
-Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
-Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
-Largest difference of the next tool from the hole, mm	A következő szerszám legnagyobb eltérése a furattól, mm
 Latitude in degrees, north positive; give it with the longitude	Szélesség fokban, észak pozitív; a hosszúsággal együtt adja meg
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	A fájl nélküli év szélessége fokban, észak pozitív; megadás nélkül: a teleké (a hosszúsággal)
 Layer name	Réteg neve
@@ -689,9 +684,6 @@ Left side bayed (no side panel)	Bal oldal sorolva (nincs oldalfal)
 Length added at each cable end in metres	Ráhagyás kábelvégenként, méterben
 Length added to each cable end in mm	Minden kábelvéghez hozzáadott hossz mm-ben
 Length from the node to the device in metres	Hossz a csomóponttól a készülékig, méterben
-Length from which an edge of a cutout gets one holding tab, mm	Az a hossz, amelytől a kivágás éle egy tartóhidat kap, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Az a hossz, amelytől a kivágás éle három tartóhidat kap, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Az a hossz, amelytől a kivágás éle két tartóhidat kap, mm
 Length in metres	Hossz méterben
 Length in metres (default from the node positions)	Hossz méterben (alapértelmezés: a csomópontok pozíciójából)
 Length in mm (action length)	Hossz mm-ben (length művelet)
@@ -810,8 +802,6 @@ Machine id (default: the machine of the sheets)	Gépazonosító (alapértelmezé
 Machine id (snake_case)	Gépazonosító (snake_case)
 Machine id {} is not snake_case	A(z) {} gépazonosító nem snake_case formátumú
 Machine of that face (empty: the sheet machine)	Az adott felület gépe (üres: a lemezmegmunkáló gép)
-Machine of the copper bars	A rézsínek gépe
-Machine of the sheet metal faces	A lemezfelületek gépe
 Machine {} is in use	A(z) {} gép használatban van
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	A könyvtár makrója (alapértelmezés: egyetlen makrója) vagy a projekté; a projekt szabványaiban ilyen néven szereplő makró az első
 Macro that generates its schematic	A kapcsolási rajzát generáló makró
@@ -833,7 +823,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	A PV-mező közepe az épület alaprajzán (szabadföldi: a létesítményben), z mm-ben
 Middle of the cutout from the left edge of the face in mm	A kivágás közepe a felület bal szélétől mm-ben
 Middle of the cutout from the top edge of the face in mm	A kivágás közepe a felület felső szélétől mm-ben
-Milling feed, mm/min	Marási előtolás, mm/min
 Mirror the symbol	Szimbólum tükrözése
 Modification time of the linked file, seconds since 1970	A kapcsolt fájl módosítási ideje, másodpercek 1970 óta
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Az időpont hónapja, amelyben a nappali fényt mutatják, 1–12; a nappal együtt adja meg
@@ -1070,7 +1059,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Csa
 Opaque background in the paper colour	Fedő háttér papírszínben
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
-Operations	Műveletek
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
 Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
@@ -1087,7 +1075,6 @@ Outer diameter in mm, 0 = estimated	Külső átmérő mm-ben, 0 = becsült
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Az egyenes szakaszok külső hossza, mm, pl. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Körvonalak egy oldalon, amelyek objektumai átveszik a struktúrajelölőket és a tulajdonságértékeket
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Egy év alatt a helyiség árnyékolói a beállítás szerint maradnak; megadás nélkül: így vannak leengedve azokban az órákban, amelyekben a nap a munkasíkra süt, a többiben felhúzva
-Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
 PCT loop {} already exists	A(z) {} PCT-kör már létezik
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardver: állomások, kártyák, buszrendszerek és portkapcsolatok
 PLC program of the simulation	A szimuláció PLC-programja
@@ -1239,7 +1226,6 @@ R/X ratio of the supply impedance	A betáplálás impedanciájának R/X aránya
 Rack number	Modultartó száma
 Rail id (action rail)	Sínazonosító (rail művelet)
 Rail id; the nearest rail on the face of the device by default	A sín azonosítója; alapértelmezés szerint a készülék felületén lévő legközelebbi sín
-Rapid traverse, mm/min	Gyorsjárat, mm/min
 Rated current of the supply in A (0: not limited)	A betáplálás névleges árama A-ben (0: korlátlan)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	A betáplálást tápláló transzformátor névleges teljesítménye kVA-ban (0: nincs, a zárlati áramok meg vannak adva)
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
@@ -1408,7 +1394,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Zárlati áramok, megszakítóképességek, lekapcsolási idők, a kábelek zárlati szilárdsága és a védőkészülékek szelektivitása
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	A transzformátor előtti hálózat zárlati teljesítménye MVA-ban (0: végtelen)
 Short-circuit voltage of the transformer in %	A transzformátor rövidzárási feszültsége %-ban
-Shortest path between the hits of a tool	Egy szerszám ütései közötti legrövidebb út
 Shortest rail, duct or busbar	Legrövidebb sín, csatorna vagy gyűjtősín
 Shortest straight length next to a bend	Legrövidebb egyenes hossz egy hajlítás mellett
 Show as \"Name: value\"	Megjelenítés \"Név: érték\" formában
@@ -1675,14 +1660,11 @@ The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy 
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
 There is another machine {} already: replace it, or give the new one another id	Már van egy másik {} gép: cserélje le, vagy adjon az újnak másik azonosítót
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	A szerelőlap termikus szimulációja: léghőmérsékletek, forró pont, hőforrások és a hőmérséklet minden készüléknél
-Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	A külső falak vastagsága mm-ben, 0–2000 (alapérték 300): az ablakok nyílásai ilyen mélyek
 This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Az időpont ideje a hely óráin, az éjféltől számított órákban (a 13.5 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Idő a hely óráin, az éjféltől számított órákban (a 13.5 13:30)
-Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
-Time per tool change, s	Idő szerszámcserénként, s
 Title block (list_title_blocks); empty = the project default	Szövegmező (list_title_blocks); üres = a projekt alapértelmezése
 Title block of the pages with this frame that do not choose one; empty: the project default	Az e kerettel rendelkező, saját szövegmezőt nem választó oldalak szövegmezője; üres: a projekt alapértelmezése
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
@@ -1816,7 +1798,6 @@ Which line the position is on: top (first), middle or bottom (last)	Melyik sor v
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
 Width in mm	Szélesség mm-ben
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	A mart kivágás darabját a lemezben tartó hidak szélessége, mm; 0: nincs
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	A betűk szélessége a szokásos szélességükhöz képest, 0,1 … 10 (0,8: keskeny írás; alapértelmezett 1)
 Width of the path in mm (default 50)	Az út szélessége mm-ben (alapértelmezés: 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Az útvonal szélessége mm-ben, 500–2000 (alapérték 1000)
