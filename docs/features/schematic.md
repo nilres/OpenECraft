@@ -540,6 +540,10 @@ boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its 
 be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen in a command go before it.
 Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
 
+Where tags carry a number in front of the letters (`-2K5`, `-1CR`), the same dialog can let copies with new tags count
+that number: `-2K5` becomes `-3K5` and `-2K6` beside it `-3K6`, instead of the next `-K` tag without it. Tags without
+such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal

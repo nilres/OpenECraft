@@ -608,6 +608,10 @@ du collage et en reçoit un à numéroter plus tard (`-K1?`) lors du placement. 
 repères choisis dans une commande passent avant. Commande : `device_tags` avec `not_numbered`
 (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
 
+Lorsque les repères ont un nombre devant les lettres (`-2K5`, `-1CR`), la même boîte de dialogue peut faire compter ce
+nombre aux copies avec de nouveaux repères : `-2K5` devient `-3K5` et `-2K6` à côté `-3K6`, au lieu du prochain repère
+`-K` sans lui. Les repères sans un tel nombre sont numérotés comme avant. Commande : `device_tags` avec `paste_prefix`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un

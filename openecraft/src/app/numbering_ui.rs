@@ -169,6 +169,9 @@ impl App {
                 ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::numbering_ui::paste_tags_name(tags));
             }
             ui.label(RichText::new(tr("The other paste commands go before this setting.")).weak());
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-2K5 becomes -3K5)"));
+            ui.label(RichText::new(tr("For copies with new tags. Tags without such a number are numbered as before.")).weak());
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(tr("Groups of devices numbered automatically"));

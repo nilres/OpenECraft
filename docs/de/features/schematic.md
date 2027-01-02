@@ -609,6 +609,11 @@ behält beim Einfügen sein Kennzeichen und bekommt beim Platzieren eines zum sp
 mit neuen Kennzeichen* und die in einem Befehl gewählten Kennzeichen gehen dem vor. Befehl:
 `device_tags` mit `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
 
+Wo Kennzeichen eine Zahl vor den Kennbuchstaben haben (`-2K5`, `-1CR`), kann derselbe Dialog Kopien mit neuen
+Kennzeichen diese Zahl hochzählen lassen: Aus `-2K5` wird `-3K5` und aus `-2K6` daneben `-3K6`, statt des nächsten
+Kennzeichens `-K` ohne sie. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert. Befehl: `device_tags` mit
+`paste_prefix`.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

@@ -602,6 +602,11 @@ su identificador al pegarlo y recibe uno para numerar después (`-K1?`) al coloc
 nuevos* y los identificadores elegidos en un comando tienen prioridad. Comando: `device_tags` con
 `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
 
+Cuando los identificadores llevan un número delante de las letras (`-2K5`, `-1CR`), el mismo cuadro de diálogo puede
+hacer que las copias con identificadores nuevos cuenten ese número: `-2K5` pasa a `-3K5` y `-2K6` a su lado a `-3K6`, en
+lugar del siguiente identificador `-K` sin él. Los identificadores sin ese número se numeran como antes. Comando:
+`device_tags` con `paste_prefix`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una

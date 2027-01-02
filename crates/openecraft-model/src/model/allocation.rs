@@ -444,6 +444,9 @@ pub struct DeviceTags {
     /// The tags of pasted devices when neither the user nor the command says it.
     #[serde(skip_serializing_if = "PasteTags::is_default")]
     pub paste: PasteTags,
+    /// A copy with a tag of its own counts the number before the letters when its tag has one (`-2K5` → `-3K5`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub paste_prefix: bool,
     /// The groups whose devices get no number when they are placed or pasted.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub not_numbered: BTreeSet<DeviceGroup>,
@@ -462,20 +465,21 @@ struct StoredTags {
     reuse: Reuse,
     insertion: Insertion,
     paste: PasteTags,
+    paste_prefix: bool,
     not_numbered: BTreeSet<DeviceGroup>,
 }
 
 impl Default for StoredTags {
     fn default() -> StoredTags {
         let d = DeviceTags::default();
-        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, paste: d.paste, not_numbered: d.not_numbered }
+        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, paste: d.paste, paste_prefix: d.paste_prefix, not_numbered: d.not_numbered }
     }
 }
 
 impl From<StoredTags> for DeviceTags {
     fn from(s: StoredTags) -> DeviceTags {
         let up = |f: String| upgrade(&f).unwrap_or(f);
-        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, paste: s.paste, not_numbered: s.not_numbered }
+        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, paste: s.paste, paste_prefix: s.paste_prefix, not_numbered: s.not_numbered }
     }
 }
 
@@ -487,7 +491,7 @@ pub const BY_PLACE: &str = "letter & page & \".\" & column & row";
 
 impl Default for DeviceTags {
     fn default() -> DeviceTags {
-        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, paste: PasteTags::New, not_numbered: BTreeSet::new() }
+        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, paste: PasteTags::New, paste_prefix: false, not_numbered: BTreeSet::new() }
     }
 }
 
