@@ -97,6 +97,7 @@ impl App {
             Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             // The text mode selects texts of symbols and wires, not items.
             Cmd::SelectSameType => has_sel && !self.editor.text_mode,
             // shortcut: asked in every frame, so a big selection is not looked at; without a frame around it the command keeps it as it is.
@@ -358,6 +359,7 @@ impl App {
             Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -1256,6 +1258,7 @@ impl App {
                 }
             }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.follow_connection(ctx, cmd),
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -2188,6 +2191,29 @@ impl App {
         }
     }
 
+    /// The first wire of the selection.
+    fn selected_wire(&self) -> Option<u64> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.wires.iter().map(|w| w.id).find(|id| self.editor.selection.contains(id))
+    }
+
+    /// Follows the connection of the selected wire over the pages, on every page pane, and says
+    /// where it runs; the same command again on it, or without a wire, ends it.
+    fn follow_connection(&mut self, ctx: &egui::Context, cmd: Cmd) {
+        let Some(extent) = tracked_extent(cmd) else { return };
+        let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
+        let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
+        if let Some(t) = &self.editor.tracking {
+            let pages: Vec<String> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| self.session.prj.page_full_name(pg)).collect();
+            let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
+            self.notify(ctx, text);
+        }
+        for slot in &mut self.views.slots {
+            slot.editor.tracking.clone_from(&self.editor.tracking);
+        }
+    }
+
     pub(super) fn close_page_tab(&mut self, id: u64) {
         if self.page_tabs.len() < 2 {
             return;
@@ -2202,6 +2228,17 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
+    }
+}
+
+/// How far a tracking command follows a connection.
+fn tracked_extent(cmd: Cmd) -> Option<openecraft_core::potentials::Extent> {
+    use openecraft_core::potentials::Extent;
+    match cmd {
+        Cmd::TrackNet => Some(Extent::Net),
+        Cmd::TrackSignal => Some(Extent::Signal),
+        Cmd::TrackPotential => Some(Extent::Potential),
+        _ => None,
     }
 }
 

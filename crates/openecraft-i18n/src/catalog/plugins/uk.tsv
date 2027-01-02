@@ -243,6 +243,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Карта розкрою мідних шин
 Core designation	Позначення жили
 Core designation to put it before; without it: at the end	Позначення жили, перед якою її поставити; без нього: в кінець
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Позначення жил, розділені пробілами, наприклад BN BK GY GNYE, або кількість жил з їхнім перерізом: 4x1.5, 4G1.5 (одна з них — захисний провідник GNYE), 2x2x0.5 (пари)
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Corner radius of a rectangular cutout in mm	Радіус кута прямокутного вирізу в мм
@@ -471,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Розгортка мідної шини (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Розгортки всіх мідних шин (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Пласкі дахи й наземні поля: напрямок, куди звернені модулі, у градусах, проти годинникової стрілки, якщо дивитися згори (0: до +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Простежує з’єднання проводу на всіх сторінках: його мережу до наступних точок підключення, його сигнал через клеми й захисні пристрої або його потенціал також через комутаційні пристрої
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символу: ключ символу з комплекту, замість якого він малюється, напр. coil; обидва повинні мати однакові точки підключення
 Forgets the whole record instead: every wire is new again	Натомість забуває весь запис: кожен провід знову новий
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -1852,6 +1854,7 @@ Unknown door hinge: {}	Невідома сторона петель: {}
 Unknown door leaves: {}	Невідомі стулки дверей: {}
 Unknown earth electrode: {}	Невідомий заземлювач: {}
 Unknown earthing system: {}	Невідомий тип системи заземлення: {}
+Unknown extent {}: net, signal or potential	Невідоме охоплення {}: net, signal або potential
 Unknown face {}	Невідома грань {}
 Unknown fastening: {}	Невідоме кріплення: {}
 Unknown field object: {}	Невідомий польовий об’єкт: {}
@@ -2017,6 +2020,7 @@ limit must be at least 1 and offset at least 0	limit має бути не мен
 main (default), supplementary or functional	main (за замовчуванням), supplementary або functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десяткові дюйми) або fraction (дюйми з дробами до 1/16)
 mounted, problem or open	mounted, problem або open
+net, signal or potential (default)	net, signal або potential (типово)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond або accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (типово), manufacturer, product_group, structure або location пристроїв, або ключ властивості виробу чи пристрою (part.supplier); кілька рівнів через кому, зовнішній першим (location,manufacturer)
 numbers or letters	numbers або letters

@@ -243,6 +243,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Lista rozkroju szyn miedzianych
 Core designation	Oznaczenie żyły
 Core designation to put it before; without it: at the end	Oznaczenie żyły, przed którą ją umieścić; bez niego: na końcu
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Oznaczenia żył oddzielone spacjami, np. BN BK GY GNYE, albo liczba żył z ich przekrojem: 4x1.5, 4G1.5 (jedna z nich to przewód ochronny GNYE), 2x2x0.5 (pary)
 Corner points in metres	Punkty narożne w metrach
 Corner points on the mounting plate in mm	Punkty narożne na płycie montażowej w mm
 Corner radius of a rectangular cutout in mm	Promień narożnika prostokątnego wycięcia w mm
@@ -472,6 +473,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Rozwinięcie szyny miedzianej (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Rozwinięcia wszystkich szyn miedzianych (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Dachy płaskie i pola naziemne: kierunek, w którym zwrócone są moduły, w stopniach, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: w stronę +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Śledzi połączenie przewodu na wszystkich stronach: jego sieć do następnych punktów przyłączeniowych, jego sygnał dalej przez zaciski i urządzenia zabezpieczające lub jego potencjał także przez łączniki
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Dla symbolu: klucz dostarczonego symbolu, zamiast którego jest rysowany, np. coil; oba muszą mieć te same punkty przyłączeniowe
 Forgets the whole record instead: every wire is new again	Zamiast tego zapomina cały zapis: każdy przewód jest znowu nowy
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -1856,6 +1858,7 @@ Unknown door hinge: {}	Nieznana strona zawiasów: {}
 Unknown door leaves: {}	Nieznane skrzydła drzwi: {}
 Unknown earth electrode: {}	Nieznany uziom: {}
 Unknown earthing system: {}	Nieznany układ sieci: {}
+Unknown extent {}: net, signal or potential	Nieznany zakres {}: net, signal lub potential
 Unknown face {}	Nieznana powierzchnia {}
 Unknown fastening: {}	Nieznane mocowanie: {}
 Unknown field object: {}	Nieznany obiekt obiektowy: {}
@@ -2021,6 +2024,7 @@ limit must be at least 1 and offset at least 0	limit musi wynosić co najmniej 1
 main (default), supplementary or functional	main (domyślnie), supplementary lub functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (cale dziesiętnie) lub fraction (cale z ułamkami do 1/16)
 mounted, problem or open	mounted, problem lub open
+net, signal or potential (default)	net, signal lub potential (domyślnie)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond lub accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (domyślnie), manufacturer, product_group, structure lub location urządzeń, albo klucz właściwości artykułu lub urządzenia (part.supplier); kilka poziomów oddzielonych przecinkami, zewnętrzny pierwszy (location,manufacturer)
 numbers or letters	numbers lub letters

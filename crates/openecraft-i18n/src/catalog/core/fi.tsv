@@ -4914,6 +4914,7 @@ yellow	keltainen
 {}: \"{}\" is not one of {}	{}: \"{}\" ei ole mikään arvoista {}
 {}: a TT system needs a residual current device	{}: TT-järjestelmä tarvitsee vikavirtasuojan
 {}: a busbar system has no part, the size of its bars is not known	{}: virtakiskojärjestelmällä ei ole osaa, sen kiskojen kokoa ei tiedetä
+{}: a cable has 1 to {} cores	{}: kaapelissa on 1–{} johdinta
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
@@ -4954,6 +4955,7 @@ yellow	keltainen
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tämän nimen merkit, jotka voisivat päättää kommentin tai rivin, kirjoitetaan ohjelmaan merkkinä _
 {}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
+{}: conductors of different cross-sections are entered as a list of cores	{}: eri poikkipintaiset johtimet annetaan johdinluettelona
 {}: connection point {} of terminal {} is drawn {} times	{0}: riviliittimen {2} liitäntäpiste {1} on piirretty {3} kertaa
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
 {}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
@@ -5033,6 +5035,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: poikkipinta puuttuu, esim. 4x1.5 tai 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ei poraustietoja, reiät tai aukot pinnalla {} ovat oletettuja: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa

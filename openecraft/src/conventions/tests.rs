@@ -692,6 +692,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "units", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
+    // shield_symbol: the shields drawn at cable definition lines (F09.2)
+    ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // core_rules: what a connection asks of its cable core (F09.4)
     ("core_rules", &["model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
@@ -758,7 +760,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),
-    ("epj", &["cabledef", "frame", "geom", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
+    ("epj", &["cabledef", "frame", "geom", "interchange", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("visio", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "structure", "symbols", "xml", "zip"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),

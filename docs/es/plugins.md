@@ -1057,7 +1057,8 @@ Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): 
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
 conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre,
 `external` o `none` para un cable sin pantalla) y `remove_shield` editan las pantallas, y
-`list_cable_cores` lista conductores y pantallas con sus ID y extremos. La pantalla sobre todos
+`list_cable_cores` lista conductores y pantallas con sus ID y extremos, y las líneas de definición del cable (`lines`). `show_shield` (`page`, `id` de una
+línea de definición, `name`) dibuja la pantalla de ese nombre en la línea, `shown` false la quita. La pantalla sobre todos
 los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
 conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
 cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `set_shield_point` (`id`, `cable`, `shield` opcional) vincula un símbolo `cable_shield` colocado a una pantalla, cuya conexión dibuja entonces. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
@@ -1822,7 +1823,7 @@ El comando compartido `list_cross_references` devuelve de cada función su `id`,
 `tag`, el `text` de varias líneas y las `references` (`text`, página de destino `page`, null para
 los destinos ausentes, e `id`, el símbolo al que lleva, null para un dispositivo de fluidos
 vinculado). Una función dibujada varias veces lista sus colocaciones adicionales después de las
-otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Los filtros opcionales `id` y `page` usan identificadores nativos
+otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Una línea de definición de cable tiene también una fila: su `id`, el `tag` de su cable y las líneas del cable en otras páginas. Los filtros opcionales `id` y `page` usan identificadores nativos
 de símbolo y nombres de página.
 La propiedad está disponible también mediante `get_properties` y los selectores de
 propiedades; `set_properties` rechaza los intentos de congelar su valor calculado.

@@ -670,7 +670,6 @@ Connect an AI service…	AI サービスを接続…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected to:	接続先:
 Connection classes	接続クラス一覧
-Connection definition point	接続定義ポイント
 Connection definition point: defines number, colour, cross-section and cable core of a connection	接続定義ポイント: 接続の番号、色、断面積、ケーブル心線を定義します
 Connection point designations	接続ポイントの名称
 Connection points 1 and 2 are connected inside	接続ポイント 1 と 2 は内部で接続されています
@@ -1382,6 +1381,9 @@ Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
 Highlight device	デバイスを強調表示
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	選択した電線のネットをすべてのページで、機器と端子の次の接続点まで強調表示します。もう一度実行するとオフになります
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	選択した電線の電位をすべてのページで、電位を渡すすべての機器を通して強調表示します。もう一度実行するとオフになります
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	選択した電線の信号をすべてのページで、端子と保護機器を通して開閉する接点と負荷まで強調表示します。もう一度実行するとオフになります
 Hinge	ヒンジ
 Hold the view	ビューを保持
 Holder distance	支持金具の間隔
@@ -2239,6 +2241,7 @@ Option	オプション
 Option {}	オプション {}
 Optional	任意
 Options	オプション
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	または心線数と断面積: 4x1.5、4G1.5 (保護導体を含む)、2x2x0.5 (対)
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Order	順序
@@ -3674,6 +3677,10 @@ Top right corner	右上の角
 Total row	合計行
 Total selectivity	完全選択遮断
 Touch screen	タッチスクリーン
+Track net	ネットを追跡
+Track potential	電位を追跡
+Track signal	信号を追跡
+Tracked over {} wires on pages {}	{} 本の電線を追跡しました (ページ {})
 Transfer project parts to database	プロジェクト部品をデータベースに転送
 Translate the project texts; documentation per language	プロジェクトテキストを翻訳します。言語ごとのドキュメント
 Translate the values	値を翻訳

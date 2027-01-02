@@ -41,7 +41,10 @@ longitud de un artículo vendido por piezas, si no de la regla de montaje *Longi
 stock*; las piezas se cortan de las barras de la más larga a la más corta, una pieza más
 larga que una barra ocupa barras enteras. Con la regla de montaje *Sistemas de pletinas
 en los totales de canaletas y carriles* (`panel_rules --busbars_in_totals true`) figuran
-también los sistemas de pletinas. Los formularios de informe los filtran por
+también los sistemas de pletinas. Debajo están las bandejas portacables, escaleras y tubos del plano de la
+instalación: 7,3 m de una bandeja con `Stock length: 3 m` en sus datos son tres piezas, que la lista de materiales
+también cuenta si el artículo se vende por piezas. Un soporte sin ese dato no tiene número de piezas, y la lista
+de materiales da sus metros. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 

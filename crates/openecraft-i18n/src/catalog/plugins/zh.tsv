@@ -239,6 +239,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	铜排下料清单
 Core designation	芯线标识
 Core designation to put it before; without it: at the end	要放在其前面的芯线标识；省略：放在末尾
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	以空格分隔的芯线标识，例如 BN BK GY GNYE，或芯线数和截面：4x1.5、4G1.5（其中一根为保护导线 GNYE）、2x2x0.5（线对）
 Corner points in metres	角点，单位为米
 Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Corner radius of a rectangular cutout in mm	矩形开孔的圆角半径 (mm)
@@ -467,6 +468,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	铜排的展开图 (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	所有铜排的展开图 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	在所有页上跟踪导线的连接：其网络直到下一个连接点，其信号穿过端子和保护设备，或其电位也穿过开关设备
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	用于符号：被其替代绘制的内置符号的键，例如 coil；两者需要相同的连接点
 Forgets the whole record instead: every wire is new again	改为清除整个记录：每根导线重新成为新导线
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -1827,6 +1829,7 @@ Unknown door hinge: {}	未知的铰链侧：{}
 Unknown door leaves: {}	未知的门扇：{}
 Unknown earth electrode: {}	未知接地极：{}
 Unknown earthing system: {}	未知接地系统：{}
+Unknown extent {}: net, signal or potential	未知范围 {}：net、signal 或 potential
 Unknown face {}	未知面 {}
 Unknown fastening: {}	未知紧固方式：{}
 Unknown field object: {}	未知现场对象：{}
@@ -1992,6 +1995,7 @@ limit must be at least 1 and offset at least 0	limit 必须至少为 1，offset 
 main (default), supplementary or functional	main（默认）, supplementary 或 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）
 mounted, problem or open	mounted, problem 或 open
+net, signal or potential (default)	net、signal 或 potential（默认）
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 或 accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none（默认）、manufacturer、product_group、设备的 structure 或 location，或部件或设备属性的键 (part.supplier)；多个层级用逗号分隔，最外层在前 (location,manufacturer)
 numbers or letters	numbers 或 letters

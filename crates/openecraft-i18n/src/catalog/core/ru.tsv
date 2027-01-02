@@ -3235,6 +3235,7 @@ yellow	жёлтый
 {}: PV arrays {} and {} lie over each other	{}: фотоэлектрические поля {} и {} перекрываются
 {}: \"{}\" is not one of {}	{}: «{}» не входит в {}
 {}: a TT system needs a residual current device	{}: для системы TT требуется устройство защитного отключения
+{}: a cable has 1 to {} cores	{}: в кабеле от 1 до {} жил
 {}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: экран нарисован, но для кабеля задано отсутствие экрана
@@ -3257,6 +3258,7 @@ yellow	жёлтый
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символы этого имени, которые могли бы завершить комментарий или строку, записаны в программе как _
 {}: column {} holds a formula without a value: {}	{}: столбец {} содержит формулу без значения: {}
 {}: compression method not supported	{}: метод сжатия не поддерживается
+{}: conductors of different cross-sections are entered as a list of cores	{}: проводники разных сечений вводятся списком жил
 {}: connection point {} of terminal {} is drawn {} times	{}: точка подключения {} клеммы {} начерчена несколько раз: {}
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки подключения {} символа подключены; парной перекрёстной ссылкой может быть только изображение без проводов
 {}: connection points {} used by {} functions (pages {})	{}: точки подключения {} используются {} функциями (страницы {})
@@ -3305,6 +3307,7 @@ yellow	жёлтый
 {}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: нет сечения, например 4x1.5 или 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: нет данных сверления, отверстия или вырезы на {} предположены: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света

@@ -687,7 +687,6 @@ Connect an AI service…	AI-dienst verbinden…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected to:	Verbonden met:
 Connection classes	Verbindingsklassen
-Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
@@ -1416,6 +1415,9 @@ Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
 Highlight device	Apparaat markeren
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Markeert het net van de geselecteerde draad op elke pagina, tot de volgende aansluitpunten van apparaten en klemmen; nogmaals schakelt het uit
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Markeert de potentiaal van de geselecteerde draad op elke pagina, verder door elk apparaat dat haar doorgeeft; nogmaals schakelt het uit
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Markeert het signaal van de geselecteerde draad op elke pagina, verder door klemmen en beveiligingsapparaten tot schakelende contacten en verbruikers; nogmaals schakelt het uit
 Hinge	Scharnier
 Hold the view	Weergave vasthouden
 Holder distance	Houderafstand
@@ -2302,6 +2304,7 @@ Option	Optie
 Option {}	Optie {}
 Optional	Optioneel
 Options	Opties
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Of aders en doorsnede: 4x1.5, 4G1.5 (met beschermingsleiding), 2x2x0.5 (paren)
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
 Order	Volgorde
@@ -3787,6 +3790,10 @@ Top right corner	Hoek rechtsboven
 Total row	Totaalrij
 Total selectivity	Volledige selectiviteit
 Touch screen	Touchscreen
+Track net	Net volgen
+Track potential	Potentiaal volgen
+Track signal	Signaal volgen
+Tracked over {} wires on pages {}	Gevolgd over {} draden op pagina's {}
 Transfer project parts to database	Projectartikelen overnemen in de database
 Translate the project texts; documentation per language	De projectteksten vertalen; documentatie per taal
 Translate the values	Waarden vertalen

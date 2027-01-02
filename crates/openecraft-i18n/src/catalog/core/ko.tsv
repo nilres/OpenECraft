@@ -3099,6 +3099,7 @@ yellow	노랑
 {}: PV arrays {} and {} lie over each other	{}: 태양광 어레이 {}와(과) {}이(가) 겹칩니다
 {}: \"{}\" is not one of {}	{}: \"{}\"은(는) {} 중 하나가 아닙니다
 {}: a TT system needs a residual current device	{}: TT 계통에는 누전 차단기가 필요합니다
+{}: a cable has 1 to {} cores	{}: 케이블의 심선은 1~{}개입니다
 {}: a layer name has at most {} characters	{}: 레이어 이름은 최대 {}자입니다
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: 레이어 이름에는 A~Z 문자, 숫자, 문자 _ - $ . 만 쓸 수 있습니다
 {}: a shield is drawn, but the cable is set to have none	{}: 실드가 그려져 있지만 케이블은 실드 없음으로 설정되어 있습니다
@@ -3121,6 +3122,7 @@ yellow	노랑
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: 이 이름에서 주석이나 행을 끝낼 수 있는 문자는 프로그램에서 _로 기록됩니다
 {}: column {} holds a formula without a value: {}	{}: 열 {}에 값이 없는 수식이 있습니다: {}
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
+{}: conductors of different cross-sections are entered as a list of cores	{}: 단면적이 다른 도체는 심선 목록으로 입력합니다
 {}: connection point {} of terminal {} is drawn {} times	{0}: 단자 {2}의 연결 지점 {1}이(가) {3}번 그려져 있습니다
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
 {}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})
@@ -3169,6 +3171,7 @@ yellow	노랑
 {}: mounting planes {} and {} run into each other	{}: 장착면 {}와(과) {}이(가) 서로 교차함
 {}: mounting problem {}: {}	{}: 장착 문제 {}: {}
 {}: no consumption data for {}	{0}: {1}의 소비 데이터 없음
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: 단면적이 없습니다. 예: 4x1.5 또는 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: 드릴링 데이터 없음, {}의 구멍 또는 컷아웃는 가정값: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)
 {}: no light	{}: 빛 없음

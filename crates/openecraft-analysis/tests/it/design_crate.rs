@@ -53,6 +53,7 @@ mod routing3d_queries;
 pub(crate) mod routing3d_room;
 pub(crate) mod shortcircuit;
 pub(crate) mod sizing;
+mod shield_symbol;
 mod strip_areas;
 pub(crate) mod strips;
 mod terminal_optimize;

@@ -3239,6 +3239,7 @@ yellow	žlutá
 {}: PV arrays {} and {} lie over each other	{}: FV pole {} a {} se překrývají
 {}: \"{}\" is not one of {}	{}: \"{}\" není jednou z hodnot {}
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
+{}: a cable has 1 to {} cores	{}: kabel má 1 až {} žil
 {}: a layer name has at most {} characters	{}: název vrstvy má nejvýše {} znaků
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: název vrstvy má jen písmena A až Z, číslice a znaky _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: stínění je nakresleno, ale kabel je nastaven bez stínění
@@ -3261,6 +3262,7 @@ yellow	žlutá
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
+{}: conductors of different cross-sections are entered as a list of cores	{}: vodiče různých průřezů se zadávají jako seznam žil
 {}: connection point {} of terminal {} is drawn {} times	{}: přípojný bod {} svorky {} je nakreslen {}krát
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
 {}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})
@@ -3309,6 +3311,7 @@ yellow	žlutá
 {}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: chybí průřez, např. 4x1.5 nebo 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: žádná data vrtání, otvory nebo výřezy na {} jsou předpokládané: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo

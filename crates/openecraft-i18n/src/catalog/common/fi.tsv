@@ -173,6 +173,7 @@ Connected to	Yhdistetty kohteeseen
 Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
+Connection definition point	Yhteyden määrityspiste
 Connection point	Liitäntäpiste
 Connection point index {} is out of range	Liitäntäpisteen indeksi {} on sallitun alueen ulkopuolella
 Connection point {}	Liitäntäpiste {}
@@ -589,6 +590,7 @@ Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
 Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
+Name of the shield	Suojan nimi
 Name of the template	Mallin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)
@@ -612,6 +614,7 @@ No PLC named {}	Logiikkaa (PLC) nimeltä {} ei löydy
 No Vault item matches a part of the project	Mikään Vault-nimike ei vastaa projektin osaa
 No accessory list {}	Lisävarusteluetteloa {} ei ole
 No building named {}	Rakennusta nimeltä {} ei löydy
+No cable definition {}	Kaapelimääritystä {} ei ole
 No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
@@ -700,6 +703,7 @@ Not a valid design specification: {}	Virheellinen suunnittelumäärittely: {}
 Not a valid part: {}	Ei kelvollinen osa: {}
 Not a valid rule set file: {}	Ei kelvollinen sääntökokoelmatiedosto: {}
 Not applicable	Ei sovellu
+Not imported	Ei tuotu
 Not in the file	Ei tiedostossa
 Not in the schematic	Ei piirikaaviossa
 Not passed	Hylätty

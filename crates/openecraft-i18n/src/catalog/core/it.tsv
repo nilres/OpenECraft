@@ -3249,6 +3249,7 @@ yellow	giallo
 {}: PV arrays {} and {} lie over each other	{}: i campi fotovoltaici {} e {} si sovrappongono
 {}: \"{}\" is not one of {}	{}: \"{}\" non è uno dei valori {}
 {}: a TT system needs a residual current device	{}: un sistema TT richiede un interruttore differenziale
+{}: a cable has 1 to {} cores	{}: un cavo ha da 1 a {} anime
 {}: a layer name has at most {} characters	{}: un nome di livello ha al massimo {} caratteri
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nome di livello ha solo lettere dalla A alla Z, cifre e i caratteri _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uno schermo è disegnato, ma il cavo è impostato senza schermo
@@ -3271,6 +3272,7 @@ yellow	giallo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: i caratteri di questo nome che potrebbero terminare un commento o una riga sono scritti come _ nel programma
 {}: column {} holds a formula without a value: {}	{}: la colonna {} contiene una formula senza valore: {}
 {}: compression method not supported	{}: metodo di compressione non supportato
+{}: conductors of different cross-sections are entered as a list of cores	{}: i conduttori di sezioni diverse si inseriscono come elenco di anime
 {}: connection point {} of terminal {} is drawn {} times	{}: il punto di connessione {} del morsetto {} è disegnato {} volte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: i punti di connessione {} del simbolo sono cablati; solo un disegno senza fili può essere un riferimento incrociato di coppia
 {}: connection points {} used by {} functions (pages {})	{}: punti di connessione {} usati da {} funzioni (pagine {})
@@ -3319,6 +3321,7 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: manca la sezione, ad es. 4x1.5 o 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nessun dato di foratura, fori o aperture su {} presunti: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce

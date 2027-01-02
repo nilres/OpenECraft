@@ -667,7 +667,6 @@ Connect an AI service…	连接 AI 服务…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	连接您选择的 AI 服务：Anthropic（Claude）、OpenAI、Google Gemini、Mistral、OpenRouter、此计算机上的模型（Ollama、LM Studio）或任何具有 OpenAI 接口的服务。
 Connected to:	连接到：
 Connection classes	连接类别列表
-Connection definition point	连接定义点
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
@@ -1379,6 +1378,9 @@ Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
 Highlight device	突出显示设备
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	在每一页上突出显示所选导线的网络，直到设备和端子的下一个连接点；再次执行则关闭
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	在每一页上突出显示所选导线的电位，并穿过每个传递该电位的设备；再次执行则关闭
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	在每一页上突出显示所选导线的信号，穿过端子和保护设备，直到开关触点和负载；再次执行则关闭
 Hinge	铰链
 Hold the view	保持视图
 Holder distance	支架间距
@@ -2234,6 +2236,7 @@ Option	选项
 Option {}	选项 {}
 Optional	可选
 Options	选项
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	或芯线数和截面：4x1.5、4G1.5（含保护导线）、2x2x0.5（线对）
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
 Order	顺序
@@ -3668,6 +3671,10 @@ Top right corner	右上角
 Total row	合计行
 Total selectivity	完全选择性
 Touch screen	触摸屏
+Track net	跟踪网络
+Track potential	跟踪电位
+Track signal	跟踪信号
+Tracked over {} wires on pages {}	已跟踪 {} 根导线，页：{}
 Transfer project parts to database	将项目部件传输到数据库
 Translate the project texts; documentation per language	翻译项目文本；按语言生成文档
 Translate the values	翻译这些值

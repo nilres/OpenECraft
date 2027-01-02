@@ -686,7 +686,6 @@ Connect an AI service…	Připojit službu AI…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected to:	Připojeno k:
 Connection classes	Třídy spojení
-Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
@@ -1415,6 +1414,9 @@ Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
 Highlight device	Zvýraznit přístroj
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Zvýrazní síť vybraného vodiče na každé stránce až k dalším přípojným bodům přístrojů a svorek; opakováním se vypne
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Zvýrazní potenciál vybraného vodiče na každé stránce, dále přes každý přístroj, který jej předává; opakováním se vypne
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Zvýrazní signál vybraného vodiče na každé stránce, dále přes svorky a ochranné přístroje až ke spínacím kontaktům a spotřebičům; opakováním se vypne
 Hinge	Závěs
 Hold the view	Podržet pohled
 Holder distance	Vzdálenost podpěr
@@ -2301,6 +2303,7 @@ Option	Volba
 Option {}	Volba {}
 Optional	Volitelný
 Options	Volby
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Nebo žíly a průřez: 4x1.5, 4G1.5 (s ochranným vodičem), 2x2x0.5 (páry)
 Orbit direction	Směr otáčení
 Orbit the 3D view	Otáčet 3D pohled
 Order	Pořadí
@@ -3783,6 +3786,10 @@ Top right corner	Pravý horní roh
 Total row	Řádek součtu
 Total selectivity	Úplná selektivita
 Touch screen	Dotyková obrazovka
+Track net	Sledovat síť
+Track potential	Sledovat potenciál
+Track signal	Sledovat signál
+Tracked over {} wires on pages {}	Sledováno přes {} vodičů na stránkách {}
 Transfer project parts to database	Převzít artikly projektu do databáze
 Translate the project texts; documentation per language	Překlad textů projektu; dokumentace pro každý jazyk
 Translate the values	Překládat hodnoty

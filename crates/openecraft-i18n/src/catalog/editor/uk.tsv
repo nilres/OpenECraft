@@ -685,7 +685,6 @@ Connect an AI service…	Підключити ШІ-службу…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Підключіть ШІ-службу на ваш вибір: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на цьому комп'ютері (Ollama, LM Studio) або будь-яку службу з інтерфейсом OpenAI.
 Connected to:	Підключено до:
 Connection classes	Класи з’єднань
-Connection definition point	Точка визначення з’єднання
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка визначення з’єднання: визначає номер, колір, переріз і жилу кабелю з’єднання
 Connection point designations	Позначення точок підключення
 Connection points 1 and 2 are connected inside	Точки підключення 1 і 2 з’єднані всередині
@@ -1414,6 +1413,9 @@ Highest phase unbalance	Найбільша несиметрія фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Найбільша напруга (холостого ходу за найнижчої температури), середня та найменша напруга (за максимальної потужності за середньої та найвищої температури), струм за максимальної потужності, пікова потужність
 Highest: the lowest voltage	Найвища: найменша напруга
 Highlight device	Виділити пристрій
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Виділяє мережу вибраного проводу на кожній сторінці до наступних точок підключення пристроїв і клем; повторно — вимикає
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Виділяє потенціал вибраного проводу на кожній сторінці, далі через кожен пристрій, який його передає; повторно — вимикає
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Виділяє сигнал вибраного проводу на кожній сторінці, далі через клеми й захисні пристрої до комутаційних контактів і навантажень; повторно — вимикає
 Hinge	Петля
 Hold the view	Утримувати вигляд
 Holder distance	Крок тримачів
@@ -2300,6 +2302,7 @@ Option	Параметр
 Option {}	Параметр {}
 Optional	Необов'язковий
 Options	Параметри
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Або жили та переріз: 4x1.5, 4G1.5 (із захисним провідником), 2x2x0.5 (пари)
 Orbit direction	Напрямок обертання
 Orbit the 3D view	Обертати 3D-вигляд
 Order	Порядок
@@ -3782,6 +3785,10 @@ Top right corner	Правий верхній кут
 Total row	Рядок підсумку
 Total selectivity	Повна селективність
 Touch screen	Сенсорний екран
+Track net	Простежити мережу
+Track potential	Простежити потенціал
+Track signal	Простежити сигнал
+Tracked over {} wires on pages {}	Простежено проводів: {}, сторінки: {}
 Transfer project parts to database	Передати вироби проєкту до бази даних
 Translate the project texts; documentation per language	Переклад текстів проєкту; документація для кожної мови
 Translate the values	Перекладати значення

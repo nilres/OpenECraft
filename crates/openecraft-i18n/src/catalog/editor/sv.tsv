@@ -687,7 +687,6 @@ Connect an AI service…	Anslut en AI-tjänst…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected to:	Ansluten till:
 Connection classes	Förbindelseklasser
-Connection definition point	Förbindelsedefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna
@@ -1416,6 +1415,9 @@ Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
 Highlight device	Markera apparat
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Markerar den valda ledningens nät på varje sida, fram till nästa anslutningspunkter på apparater och plintar; igen stänger av
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Markerar den valda ledningens potential på varje sida, vidare genom varje apparat som för den vidare; igen stänger av
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Markerar den valda ledningens signal på varje sida, vidare genom plintar och skyddsanordningar fram till kopplande kontakter och laster; igen stänger av
 Hinge	Gångjärn
 Hold the view	Håll kvar vyn
 Holder distance	Hållaravstånd
@@ -2302,6 +2304,7 @@ Option	Alternativ
 Option {}	Alternativ {}
 Optional	Valfri
 Options	Alternativ
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Eller ledare och area: 4x1.5, 4G1.5 (med skyddsledare), 2x2x0.5 (par)
 Orbit direction	Rotationsriktning
 Orbit the 3D view	Rotera 3D-vyn
 Order	Ordning
@@ -3787,6 +3790,10 @@ Top right corner	Övre högra hörnet
 Total row	Summarad
 Total selectivity	Total selektivitet
 Touch screen	Pekskärm
+Track net	Följ nät
+Track potential	Följ potential
+Track signal	Följ signal
+Tracked over {} wires on pages {}	Följt över {} ledningar på sidorna {}
 Transfer project parts to database	Överför projektartiklar till databasen
 Translate the project texts; documentation per language	Översätt projekttexterna; dokumentation per språk
 Translate the values	Översätt värdena

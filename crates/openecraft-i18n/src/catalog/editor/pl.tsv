@@ -687,7 +687,6 @@ Connect an AI service…	Połącz usługę AI…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
 Connection classes	Klasy połączeń
-Connection definition point	Punkt definicji połączenia
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punkt definicji połączenia: określa numer, kolor, przekrój i żyłę kabla połączenia
 Connection point designations	Oznaczenia punktów połączeń
 Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są połączone wewnętrznie
@@ -1417,6 +1416,9 @@ Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
 Highlight device	Wyróżnij urządzenie
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Wyróżnia sieć wybranego przewodu na każdej stronie, do następnych punktów przyłączeniowych urządzeń i zacisków; ponownie wyłącza
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Wyróżnia potencjał wybranego przewodu na każdej stronie, dalej przez każde urządzenie, które go przekazuje; ponownie wyłącza
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Wyróżnia sygnał wybranego przewodu na każdej stronie, dalej przez zaciski i urządzenia zabezpieczające do styków łączących i odbiorników; ponownie wyłącza
 Hinge	Zawias
 Hold the view	Zatrzymaj widok
 Holder distance	Odstęp uchwytów
@@ -2303,6 +2305,7 @@ Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Albo żyły i przekrój: 4x1.5, 4G1.5 (z przewodem ochronnym), 2x2x0.5 (pary)
 Orbit direction	Kierunek obrotu
 Orbit the 3D view	Obracanie widoku 3D
 Order	Kolejność
@@ -3789,6 +3792,10 @@ Top right corner	Prawy górny róg
 Total row	Wiersz sumy
 Total selectivity	Selektywność pełna
 Touch screen	Ekran dotykowy
+Track net	Śledź sieć
+Track potential	Śledź potencjał
+Track signal	Śledź sygnał
+Tracked over {} wires on pages {}	Prześledzono {} przewodów na stronach {}
 Transfer project parts to database	Przenieś artykuły projektu do bazy danych
 Translate the project texts; documentation per language	Tłumacz teksty projektu; dokumentacja w każdym języku
 Translate the values	Tłumacz wartości
