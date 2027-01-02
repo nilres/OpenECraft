@@ -38,6 +38,7 @@ mod released_ui;
 mod switched_off_ui;
 mod bug_report_ui;
 mod parts_import_ui;
+mod part_classes_ui;
 mod check_ui;
 mod command_search;
 mod commands_ui;
@@ -232,6 +233,9 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
+    /// The dialog that chooses the class of parts, and the classes of the last catalog or file opened.
+    part_classes: Option<part_classes_ui::ClassDialog>,
+    class_tree: Option<std::sync::Arc<openecraft_core::parts::classes::ClassTree>>,
     /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
     /// index, locked by an import for as long as it reads.
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
@@ -814,6 +818,8 @@ impl App {
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
+            part_classes: None,
+            class_tree: None,
             master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
             page_filter: page_filter_ui::PageFilter::new(shell.page_filter.clone()),

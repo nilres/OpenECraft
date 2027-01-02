@@ -107,6 +107,7 @@
 =A1+CAB1	=A1+CAB1	=A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = noch nicht im Schaltplan	? = pas encore dans le schéma	? = aún no está en el esquema
 A ? is the place of a number not given yet	Ein ? steht für eine noch nicht vergebene Nummer	Un ? tient la place d’un numéro pas encore attribué	Un ? ocupa el lugar de un número aún no asignado
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Ein BMEcat-Katalog, der sein Klassifikationssystem mitbringt, oder eine CSV-Liste mit den Spalten code, name und parent oder level	Un catalogue BMEcat qui apporte son système de classification, ou une liste CSV avec les colonnes code, name et parent ou level	Un catálogo BMEcat que trae su sistema de clasificación, o una lista CSV con las columnas code, name y parent o level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Eine DXF- oder DWG-Zeichnung als Grafik auf der offenen Seite, im gewählten Maßstab	Un dessin DXF ou DWG comme graphiques sur la page ouverte, à l'échelle choisie	Un dibujo DXF o DWG como gráficos en la página abierta, a la escala elegida
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Eine DXF oder DWG eines anderen Gewerks unter der Zeichnung: mit ihrer Datei verknüpft, als eingebettete Kopie gespeichert, an ihrem Ursprung platziert	Un DXF ou DWG d'un autre corps de métier sous le dessin : lié à son fichier, conservé en copie incorporée, placé par son origine	Un DXF o DWG de otro oficio bajo el dibujo: vinculado a su archivo, guardado como copia incrustada, colocado por su origen
 A PLC on its own clock runs in real time.	Eine SPS mit eigener Uhr läuft in Echtzeit.	Un automate sur sa propre horloge tourne en temps réel.	Un PLC con su propio reloj funciona en tiempo real.
@@ -534,6 +535,7 @@ Aspects of the pages	Aspekte der Seiten	Aspects des pages	Aspectos de las págin
 Aspects, identifiers and work areas as a file for other projects	Aspekte, Kennzeichen und Arbeitsbereiche als Datei für andere Projekte	Aspects, identificateurs et zones de travail dans un fichier pour d'autres projets	Aspectos, identificadores y áreas de trabajo como archivo para otros proyectos
 Assembly {}	Baugruppe {}	Ensemble {}	Conjunto {}
 Assembly: {}	Baugruppe: {}	Ensemble : {}	Conjunto: {}
+Assign	Zuordnen	Affecter	Asignar
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Verbindungen zuweisen: Wählen Sie im Schaltplan die Leitungen zwischen zwei Betriebsmitteln › Kabelbaum zuweisen.	Affecter des liaisons : sélectionnez dans le schéma les fils entre deux appareils › Affecter au faisceau.	Asignar conexiones: selecciona en el esquema los hilos entre dos dispositivos › Asignar al mazo.
 Assign crossed wires	Gekreuzte Verbindungen zuordnen	Affecter les fils croisés	Asignar los cables cruzados
 Assign numbers	Nummern vergeben	Attribuer les numéros	Asignar números
@@ -880,7 +882,10 @@ Circuit colours	Stromkreisfarben	Couleurs des circuits	Colores de los circuitos
 Circuits of a generic manifold	Heizkreise eines generischen Verteilers	Circuits d'un collecteur générique	Circuitos de un colector genérico
 Circuits of the schematic	Stromkreise des Schaltplans	Circuits du schéma	Circuitos del esquema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse des Blitzschutzsystems: Abstand der Ableitungen, Maschenweite auf Flachdächern und Schutzwinkel	Classe du système de protection contre la foudre : distance des conducteurs de descente, maille des toits plats et angle de protection	Clase del sistema de protección contra el rayo: la distancia de sus bajantes, la malla de los tejados planos y el ángulo de protección
+Class of the parts	Klasse der Artikel	Classe des articles	Clase de los artículos
 Class {}	Klasse {}	Classe {}	Clase {}
+Class {} assigned to {} parts	Klasse {} {} Artikeln zugeordnet	Classe {} affectée à {} articles	Clase {} asignada a {} artículos
+Classes (CSV, BMEcat)	Klassen (CSV, BMEcat)	Classes (CSV, BMEcat)	Clases (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor und andere Agenten können das im Editor geöffnete Projekt über das Model Context Protocol nutzen. Nur Programme auf diesem Computer mit dem Token erreichen es.	Claude Code, Claude Desktop, VS Code, Cursor et d'autres agents peuvent utiliser le projet ouvert dans l'éditeur par le Model Context Protocol. Seuls les programmes de cet ordinateur disposant du jeton y accèdent.	Claude Code, Claude Desktop, VS Code, Cursor y otros agentes pueden usar el proyecto abierto en el editor mediante el Model Context Protocol. Solo llegan a él los programas de este equipo que tengan el token.
 Claude subscription (Claude Code)	Claude-Abo (Claude Code)	Abonnement Claude (Claude Code)	Suscripción de Claude (Claude Code)
 Clear	Leeren	Effacer	Borrar
@@ -2126,6 +2131,7 @@ Give new ID	Neue ID vergeben	Donner un nouvel ID	Dar nuevo ID
 Give the distance of the two points above	Den Abstand der beiden Punkte oben angeben	Indiquez la distance des deux points ci-dessus	Indique la distancia entre los dos puntos de arriba
 Give these pages the next free numbers	Diesen Seiten die nächsten freien Nummern geben	Donner à ces pages les prochains numéros libres	Dar a estas páginas los siguientes números libres
 Give this working copy a new number	Dieser Arbeitskopie eine neue Nummer geben	Donner un nouveau numéro à cette copie de travail	Dar un número nuevo a esta copia de trabajo
+Gives all imported parts a class and, by the import scheme, its product group	Gibt allen importierten Artikeln eine Klasse und nach dem Importschema ihre Produktgruppe	Donne à tous les articles importés une classe et, selon le schéma d'importation, leur groupe de produits	Da a todos los artículos importados una clase y, según el esquema de importación, su grupo de productos
 Gives all of them the style shown here	Gibt allen den hier gezeigten Stil	Donne à toutes le style affiché ici	Da a todas el estilo que se muestra aquí
 Gives all of them the title, visibility, tags, gaps and overall dimensions shown here	Gibt allen den Titel, die Sichtbarkeit, Kennzeichen, Abstände und Gesamtmaße, die hier stehen	Donne à toutes le titre, la visibilité, les repères, les espaces et les cotes totales affichés ici	Da a todas el título, la visibilidad, los identificadores, los espacios y las cotas totales que se muestran aquí
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte von {}, dem zuerst ausgewählten Objekt	Donne à chaque objet sélectionné du même symbole les emplacements et réglages de tous les textes de {}, l'objet sélectionné en premier	Da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos de {}, el objeto seleccionado primero
@@ -3417,6 +3423,7 @@ Open as copy	Als Kopie öffnen	Ouvrir comme copie	Abrir como copia
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open at GitHub	Bei GitHub öffnen	Ouvrir chez GitHub	Abrir en GitHub
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
+Open classes…	Klassen öffnen…	Ouvrir des classes…	Abrir clases…
 Open demo project	Demoprojekt öffnen	Ouvrir le projet de démonstration	Abrir proyecto de demostración
 Open door	Tür öffnen	Ouvrir la porte	Abrir la puerta
 Open in a new page tab	In einer neuen Seitenregisterkarte öffnen	Ouvrir dans un nouvel onglet de page	Abrir en una nueva pestaña de página
@@ -3844,7 +3851,6 @@ Power loss at 80 %	Verlustleistung bei 80 %	Puissance dissipée à 80 %	Pérdida
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Verlustleistung, die die Artikel nicht abdecken (technische Daten Power loss: 7.5 W)	Puissance dissipée non couverte par les articles (données techniques Power loss: 7.5 W)	Potencia disipada no cubierta por los artículos (datos técnicos Power loss: 7.5 W)
 Power: {} W	Leistung: {} W	Puissance : {} W	Potencia: {} W
 Pre-planning (CSV, Excel)	Vorplanung (CSV, Excel)	Préplanification (CSV, Excel)	Preplanificación (CSV, Excel)
-Prefix	Präfix	Préfixe	Prefijo
 Prefix by the kind of the target page	Präfix nach der Art der Zielseite	Préfixe selon le type de la page cible	Prefijo según el tipo de la página de destino
 Preparing the macro library	Makrobibliothek wird vorbereitet	Préparation de la bibliothèque de macros	Preparando la biblioteca de macros
 Preserve junction target paths	Zielpfade des Verbindungsknotens beibehalten	Conserver les chemins de destination de la jonction	Conservar las rutas de destino de la unión
@@ -4012,9 +4018,11 @@ Rated short-time withstand current Icw	Bemessungskurzzeitstromfestigkeit Icw	Cou
 Read a file of the other system (CSV or JSON) and review the changes	Datei des anderen Systems (CSV oder JSON) lesen und die Änderungen prüfen	Lire un fichier de l'autre système (CSV ou JSON) et vérifier les modifications	Leer un archivo del otro sistema (CSV o JSON) y revisar los cambios
 Read only: only imports, scripts and plugins change the values; locked: nothing changes them	Nur lesen: nur Importe, Skripte und Plugins ändern die Werte; gesperrt: nichts ändert sie	Lecture seule : seuls les imports, scripts et plugins modifient les valeurs ; verrouillé : rien ne les modifie	Solo lectura: solo las importaciones, los scripts y los plugins cambian los valores; bloqueada: nada los cambia
 Read with	Lesen mit	Lire avec	Leer con
+Read with the import scheme {}	Mit dem Importschema {} gelesen	Lu avec le schéma d'importation {}	Leído con el esquema de importación {}
 Readdress card	Karte neu adressieren	Réadresser la carte	Redireccionar tarjeta
 Readers let in without asking	Leser, die ohne Rückfrage zugelassen werden	Lecteurs admis sans demande	Lectores admitidos sin preguntar
 Reading linked files	Verlinkte Dateien werden gelesen	Lecture des fichiers liés	Leyendo archivos enlazados
+Reading the classes	Klassen werden gelesen	Lecture des classes	Leyendo las clases
 Reading the folder…	Ordner wird gelesen…	Lecture du dossier…	Leyendo la carpeta…
 Reading the git repository	Das git-Repository wird gelesen	Lecture du dépôt git	Leyendo el repositorio git
 Reading the history	Der Verlauf wird gelesen	Lecture de l'historique	Leyendo el historial
@@ -5534,6 +5542,7 @@ The post; its accessories are the table beams, rails and clamps	Der Pfosten; sei
 The postcode suggests {}	Die Postleitzahl deutet auf {}	Le code postal suggère {}	El código postal sugiere {}
 The pre-planning plugin is switched off	Das Vorplanungs-Plugin ist ausgeschaltet	Le plugin de préplanification est désactivé	El plugin de preplanificación está desactivado
 The profile is not there any more	Das Profil ist nicht mehr vorhanden	Le profil n'existe plus	El perfil ya no existe
+The program brings no classes: open a file with those of your classification system.	Das Programm bringt keine Klassen mit: Öffnen Sie eine Datei mit denen Ihres Klassifikationssystems.	Le programme n'apporte pas de classes : ouvrez un fichier avec celles de votre système de classification.	El programa no trae clases: abra un archivo con las de su sistema de clasificación.
 The program changes the project no more until you let it in again	Das Programm ändert das Projekt nicht mehr, bis Sie es wieder zulassen	Le programme ne modifie plus le projet jusqu'à ce que vous l'admettiez de nouveau	El programa no cambia más el proyecto hasta que lo admita de nuevo
 The program ended without an answer.	Das Programm wurde ohne Antwort beendet.	Le programme s'est terminé sans réponse.	El programa terminó sin respuesta.
 The program goes on where it was paused	Das Programm läuft dort weiter, wo es pausiert wurde	Le programme reprend là où il a été mis en pause	El programa continúa donde se pausó
@@ -6517,7 +6526,6 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} cables written	{} Kabel geschrieben	{} câbles écrits	{} cables escritos
 {} cables, {} %	{} Kabel, {} %	{} câbles, {} %	{} cables, {} %
 {} cancelled	{} abgebrochen	{} annulé	{} cancelado
-{} cannot be read: {}	{} kann nicht gelesen werden: {}	{} ne peut pas être lu : {}	No se puede leer {}: {}
 {} cannot be repaired from its backup.	{} lässt sich aus seiner Sicherung nicht reparieren.	{} ne peut pas être réparé à partir de sa sauvegarde.	{} no se puede reparar a partir de su copia de seguridad.
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kann an seinem Ort nicht konvertiert werden, da das Original nicht daneben erhalten bleiben kann: {}.	{} ne peut pas être converti sur place, car son original ne peut pas être conservé à côté : {}.	{} no se puede convertir en su sitio, porque su original no se puede conservar al lado: {}.
 {} catalog parts added	{} Katalogartikel hinzugefügt	{} articles du catalogue ajoutés	{} artículos del catálogo añadidos
@@ -6676,6 +6684,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} mm, shortened to {} mm	{} mm, gekürzt auf {} mm	{} mm, raccourci à {} mm	{} mm, acortada a {} mm
 {} modules	{} Module	{} modules	{} módulos
 {} modules, {} kWp	{} Module, {} kWp	{} modules, {} kWc	{} módulos, {} kWp
+{} more: search for a code or a name	{} weitere: nach einem Code oder Namen suchen	{} de plus : cherchez un code ou un nom	{} más: busque un código o un nombre
 {} mounted in the rack	{} im Rack montiert	{} monté dans la baie	{} montado en el rack
 {} moved	{} verschoben	{} déplacé	{} movido
 {} names were taken there and were given new ones.	{} Namen waren dort schon vergeben und haben neue erhalten.	{} noms y étaient déjà pris et en ont reçu de nouveaux.	{} nombres ya estaban en uso allí y recibieron otros nuevos.

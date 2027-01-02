@@ -110,12 +110,15 @@ Check settings	Ellenőrzési beállítások
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checking the project	A projekt ellenőrzése folyamatban
 Checks	Ellenőrzések
+Choose class…	Osztály kiválasztása…
 Circuit	Áramkör
 Circuit breaker	Kismegszakító
 Circuits	Áramkörök
 Class	Osztály
+Class name	Osztálynév
 Classes	Osztályok
 Classification	Osztályozás
+Classification system	Osztályozási rendszer
 Clear filters	Szűrők törlése
 Clearance bottom	Szabad tér alul
 Clearance top	Szabad tér felül
@@ -125,6 +128,7 @@ Close	Bezárás
 Closed: nothing is routed along it	Lezárva: semmi sem halad rajta
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
+Code of the class	Az osztály kódja
 Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
@@ -361,6 +365,7 @@ Image	Kép
 Images (PNG, JPEG)	Képek (PNG, JPEG)
 Import	Importálás
 Import schemes	Importálási sémák
+Import schemes of parts	Cikkek importálási sémái
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Inch	Hüvelyk
 Incomplete	Hiányos
@@ -746,6 +751,7 @@ Power supply	Betáplálás
 Power supply unit	Tápegység
 Pre-planning	Előtervezés
 Preferred: the routing takes a longer way along it	Előnyben részesített: a nyomvonal hosszabb úton is ezen halad
+Prefix	Előtag
 Press	Prés
 Previous page	Előző oldal
 Price	Ár
@@ -962,6 +968,7 @@ Successor	Utód
 Summary	Összefoglalás
 Supplementary field	Kiegészítő mező
 Supplier	Szállító
+Suppliers	Szállítók
 Supply	Ellátás
 Supply system	Tápláló hálózat
 Swing frame	Lengőkeret
@@ -995,8 +1002,10 @@ Text height in mm	Szövegmagasság mm-ben
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
+The catalog cannot be read: {}	A katalógus nem olvasható: {}
 The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}
+The classes cannot be read: {}	Az osztályok nem olvashatók: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
@@ -1022,6 +1031,7 @@ The project changed: the simulation starts at rest again	A projekt megváltozott
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
 The project has no numbering scheme {}	A projektben nincs {} számozási séma
+The project has no parts import scheme {}	A projektnek nincs {} cikkimportálási sémája
 The project is in no commit yet	A projekt még egyetlen commitban sincs
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The project name is empty	A projekt neve üres
@@ -1035,6 +1045,7 @@ The short and long names of the manufacturers and suppliers	A gyártók és szá
 The sign-in was cancelled	A bejelentkezés megszakadt
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The template has no parameter {}	A sablonnak nincs {} paramétere
+The text is no BMEcat catalog	A szöveg nem BMEcat-katalógus
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 There is no room for the items side by side	Az elemek nem férnek el egymás mellett
 Thermal	Hőtechnika
@@ -1189,6 +1200,7 @@ yes	igen
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel
+{} cannot be read: {}	{} nem olvasható: {}
 {} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt

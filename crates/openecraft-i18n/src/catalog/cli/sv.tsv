@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Mapp som kopiorna hamnar i
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	För en BMEcat-katalog: namnet på importschemat för artiklar i det öppna projektet (standard: det för leverantören)
 Further parameters of the export as name=value, separated by commas	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Genererar en schemasida för varje planerad apparat som har ett makro och ännu inte finns i kretsschemat

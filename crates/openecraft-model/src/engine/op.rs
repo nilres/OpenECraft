@@ -247,6 +247,7 @@ project_fields!(
     comparison_schemes: Vec<crate::model::comparison::ComparisonScheme>,
     scheme_bundles: crate::model::workflow_bundle::SchemeBundles,
     member_numberings: Vec<crate::model::member_numbering::MemberNumbering>,
+    parts_import_schemes: Vec<crate::model::parts_import_scheme::PartsImportScheme>,
     collected_files: Vec<Document>,
     monitored_parts: Vec<crate::model::monitored::MonitoredPart>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,

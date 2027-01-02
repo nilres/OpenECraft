@@ -63,6 +63,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
 A ? is the place of a number not given yet	Un ? indica il posto di un numero non ancora assegnato
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Un catalogo BMEcat che porta il proprio sistema di classificazione, o un elenco CSV con le colonne code, name e parent o level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un disegno DXF o DWG come grafica nella pagina aperta, nella scala scelta
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Un plugin WASM funziona senza accesso ai file e alla rete. Viene caricato da un file ZIP con il suo plugin.json e il suo modulo e viene conservato per le prossime sessioni.
@@ -335,6 +336,7 @@ Aspects of the pages	Aspetti delle pagine
 Aspects, identifiers and work areas as a file for other projects	Aspetti, identificatori e aree di lavoro come file per altri progetti
 Assembly {}	Assieme {}
 Assembly: {}	Assieme: {}
+Assign	Assegna
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Assegna collegamenti: seleziona nello schema i conduttori tra due dispositivi › Assegna a cablaggio.
 Assign crossed wires	Assegna conduttori attraversati
 Assign numbers	Assegna numeri
@@ -558,7 +560,10 @@ Circle	Cerchio
 Circuits of a generic manifold	Circuiti di un collettore generico
 Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
+Class of the parts	Classe degli articoli
 Class {}	Classe {}
+Class {} assigned to {} parts	Classe {} assegnata a {} articoli
+Classes (CSV, BMEcat)	Classi (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
@@ -1369,6 +1374,7 @@ German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
 Give new ID	Assegna nuovo ID
 Give these pages the next free numbers	Assegna a queste pagine i prossimi numeri liberi
+Gives all imported parts a class and, by the import scheme, its product group	Dà a tutti gli articoli importati una classe e, secondo lo schema di importazione, il loro gruppo prodotti
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Assegna alla cartella di progetto un nuovo ID progetto, ad es. a una cartella copiata a mano che deve diventare un progetto a sé
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Assegna alle finestre del locale scelto una schermatura solare comune, ne abbassa o alza le schermature oppure le rimuove; la luce diurna in un momento è calcolata con esse
@@ -2285,6 +2291,7 @@ Open arrow	Freccia aperta
 Open as copy	Apri come copia
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
+Open classes…	Apri classi…
 Open demo project	Apri progetto demo
 Open door	Apri porta
 Open in a new page tab	Apri in una nuova scheda pagina
@@ -2602,7 +2609,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Potenza dissipata non coperta dagli articoli (dati tecnici Power loss: 7.5 W)
 Power: {} W	Potenza: {} W
 Pre-planning (CSV, Excel)	Preprogettazione (CSV, Excel)
-Prefix	Prefisso
 Prefix by the kind of the target page	Prefisso secondo il tipo della pagina di destinazione
 Press a key…	Premi un tasto…
 Pressure: {} bar	Pressione: {} bar
@@ -2697,7 +2703,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Guide, canaline e sba
 Raised	Alzata
 Rated current of the supply	Corrente nominale dell'alimentazione
 Read a file of the other system (CSV or JSON) and review the changes	Leggi un file dell'altro sistema (CSV o JSON) ed esamina le modifiche
+Read with the import scheme {}	Letto con lo schema di importazione {}
 Readdress card	Reindirizza scheda
+Reading the classes	Lettura delle classi
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
 Reading the project folder	Lettura della cartella del progetto
@@ -3676,6 +3684,7 @@ The point's coordinates in the coordinate reference system	Le coordinate del pun
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
 The pre-planning plugin is switched off	Il plugin di preprogettazione è disattivato
 The profile is not there any more	Il profilo non esiste più
+The program brings no classes: open a file with those of your classification system.	Il programma non porta classi: aprire un file con quelle del proprio sistema di classificazione.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Il programma che ha aperto il progetto non ha ancora ammesso questo computer: le modifiche sono solo in questa finestra e non sono state inviate. Tenerla aperta finché questo computer non viene ammesso, oppure salvare le modifiche altrove con Salva come.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Il progetto non può più essere conservato nel file system del browser; d'ora in poi viene conservato nel database del browser.
@@ -4437,6 +4446,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, rimosso
 {} modules	{} moduli
 {} modules, {} kWp	{} moduli, {} kWp
+{} more: search for a code or a name	Altre {}: cercare un codice o un nome
 {} moved	{} spostato
 {} names were taken there and were given new ones.	{} nomi erano già in uso lì e ne hanno ricevuti di nuovi.
 {} new texts in the dictionary	{} nuovi testi nel dizionario

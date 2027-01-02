@@ -63,6 +63,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = henüz şemada değil
 A ? is the place of a number not given yet	? henüz verilmemiş bir numaranın yeridir
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Sınıflandırma sistemini birlikte getiren bir BMEcat kataloğu veya code, name ve parent ya da level sütunlarını içeren bir CSV listesi
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Açık sayfada grafik olarak bir DXF veya DWG çizimi, seçilen ölçekte
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Bir WASM eklentisi dosyalara ve ağa erişmeden çalışır. plugin.json dosyasını ve modülünü içeren bir ZIP dosyasından yüklenir ve sonraki oturumlar için saklanır.
@@ -343,6 +344,7 @@ Aspects of the pages	Sayfaların yönleri
 Aspects, identifiers and work areas as a file for other projects	Diğer projeler için dosya olarak yönler, tanımlayıcılar ve çalışma alanları
 Assembly {}	Montaj grubu {}
 Assembly: {}	Montaj grubu: {}
+Assign	Ata
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Bağlantıları ata: şemada iki cihaz arasındaki telleri seçin › Kablo demetine ata.
 Assign crossed wires	Kesişen telleri ata
 Assign numbers	Numaraları ata
@@ -574,7 +576,10 @@ Circle	Daire
 Circuits of a generic manifold	Genel bir kollektörün devreleri
 Circuits of the schematic	Şemanın devreleri
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Yıldırımdan korunma sisteminin sınıfı: iniş iletkenlerinin aralığı, düz çatıların gözü ve koruma açısı
+Class of the parts	Parçaların sınıfı
 Class {}	Sınıf {}
+Class {} assigned to {} parts	{} sınıfı {} parçaya atandı
+Classes (CSV, BMEcat)	Sınıflar (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor ve diğer ajanlar, düzenleyicide açık olan projeyi Model Context Protocol üzerinden kullanabilir. Ona yalnızca bu bilgisayarda belirtece sahip programlar erişir.
 Clear	Temizle
 Clear the search	Aramayı temizle
@@ -1419,6 +1424,7 @@ German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
 Give new ID	Yeni kimlik ver
 Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
+Gives all imported parts a class and, by the import scheme, its product group	İçe aktarılan tüm parçalara bir sınıf ve içe aktarma şemasına göre ürün gruplarını verir
 Gives all of them the style shown here	Hepsine burada görünen stili verir
 Gives all of them the title, visibility, tags, gaps and overall dimensions shown here	Hepsine burada görünen başlığı, görünürlüğü, etiketleri, boşlukları ve toplam ölçüleri verir
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Harfleri uymayan cihazlara sınıflarının kodunu verir (tüm fonksiyonlarına); kullanılmış bir etiket bir sonraki numarayı alır
@@ -2356,6 +2362,7 @@ Open arrow	Açık ok
 Open as copy	Kopya olarak aç
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
+Open classes…	Sınıfları aç…
 Open demo project	Demo projeyi aç
 Open door	Kapıyı aç
 Open in a new page tab	Yeni bir sayfa sekmesinde aç
@@ -2679,7 +2686,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Parçaların karşılamadığı güç kaybı (Power loss teknik verisi: 7.5 W)
 Power: {} W	Güç: {} W
 Pre-planning (CSV, Excel)	Ön planlama (CSV, Excel)
-Prefix	Önek
 Prefix by the kind of the target page	Hedef sayfanın türüne göre önek
 Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
@@ -2777,7 +2783,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Bundan kısa raylar, 
 Raised	Kaldırılmış
 Rated current of the supply	Beslemenin anma akımı
 Read a file of the other system (CSV or JSON) and review the changes	Diğer sistemin bir dosyasını (CSV veya JSON) oku ve değişiklikleri incele
+Read with the import scheme {}	{} içe aktarma şemasıyla okundu
 Readdress card	Kartı yeniden adresle
+Reading the classes	Sınıflar okunuyor
 Reading the folder…	Klasör okunuyor…
 Reading the parts file	Parça dosyası okunuyor
 Reading the project folder	Proje klasörü okunuyor
@@ -3790,6 +3798,7 @@ The point's coordinates in the coordinate reference system	Noktanın koordinat r
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
 The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
 The profile is not there any more	Profil artık yok
+The program brings no classes: open a file with those of your classification system.	Program sınıf getirmez: kendi sınıflandırma sisteminizin sınıflarını içeren bir dosya açın.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Projeyi açık tutan program bu bilgisayarı henüz içeri almadı: değişiklikleriniz yalnızca bu pencerede ve gönderilmedi. Bu bilgisayar içeri alınana kadar pencereyi açık tutun veya değişiklikleri Farklı kaydet ile başka bir yere kaydedin.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proje artık tarayıcının dosya sisteminde tutulamıyor; bundan sonra tarayıcının veritabanında tutulacak.
@@ -4571,6 +4580,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, kaldırıldı
 {} modules	{} modül
 {} modules, {} kWp	{} modül, {} kWp
+{} more: search for a code or a name	{} tane daha: bir kod veya ad arayın
 {} moved	{} taşındı
 {} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin

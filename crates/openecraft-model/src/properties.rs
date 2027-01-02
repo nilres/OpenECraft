@@ -2664,6 +2664,8 @@ pub fn part_field(p: &Part, key: &str) -> String {
         "part.note" => p.note.clone(),
         "part.group" => p.group.clone(),
         "part.subgroup" => p.subgroup.clone(),
+        "part.class" => p.class.code.clone(),
+        "part.class_name" => p.class.name.clone(),
         "part.identifier" => p.identifier.clone(),
         "part.erp_number" => p.erp_number.clone(),
         "part.pdm_number" => p.pdm_number.clone(),

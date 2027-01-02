@@ -82,6 +82,11 @@ impl App {
                 self.bug_report_wanted = true;
             }
             Chosen::MasterData(choose) => self.choose_master_data(choose),
+            Chosen::Classes => {
+                let numbers = import.report.outcome.iter().flatten().map(|p| p.number.clone()).collect();
+                self.part_classes = Some(super::part_classes_ui::ClassDialog::new(numbers, true, true));
+                open = false;
+            }
             Chosen::Close => open = false,
             Chosen::Nothing => {}
         }

@@ -109,12 +109,15 @@ Check settings	Controle-instellingen
 Check {} failed: {}	Controle {} mislukt: {}
 Checking the project	Project wordt gecontroleerd
 Checks	Controles
+Choose class…	Klasse kiezen…
 Circuit	Stroomkring
 Circuit breaker	Installatieautomaat
 Circuits	Stroomkringen
 Class	Klasse
+Class name	Klassenaam
 Classes	Klassen
 Classification	Classificatie
+Classification system	Classificatiesysteem
 Clear filters	Filters wissen
 Clearance bottom	Afstand onder
 Clearance top	Afstand boven
@@ -124,6 +127,7 @@ Close	Sluiten
 Closed: nothing is routed along it	Afgesloten: er wordt niets langs gelegd
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
+Code of the class	Code van de klasse
 Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
 Collision class	Botsingsklasse
@@ -358,6 +362,7 @@ Image	Afbeelding
 Images (PNG, JPEG)	Afbeeldingen (PNG, JPEG)
 Import	Importeren
 Import schemes	Importschema's
+Import schemes of parts	Importschema's voor artikelen
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importeert een PLC-hardwareconfiguratie uit AutomationML (bijv. geëxporteerd uit TIA Portal): stations, modules, adressen, subnetten, poortverbindingen en variabelecommentaren
 Inch	Inch
 Incomplete	Onvolledig
@@ -743,6 +748,7 @@ Power supply	Voeding
 Power supply unit	Voeding
 Pre-planning	Voorplanning
 Preferred: the routing takes a longer way along it	Voorkeur: de routering neemt er een langere weg voor
+Prefix	Voorvoegsel
 Press	Pers
 Previous page	Vorige pagina
 Price	Prijs
@@ -958,6 +964,7 @@ Successor	Opvolger
 Summary	Samenvatting
 Supplementary field	Aanvullend veld
 Supplier	Leverancier
+Suppliers	Leveranciers
 Supply	Voorziening
 Supply system	Voedingsnet
 Swing frame	Zwenkframe
@@ -991,8 +998,10 @@ Text height in mm	Teksthoogte in mm
 Text to find	Te zoeken tekst
 Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
+The catalog cannot be read: {}	De catalogus kan niet worden gelezen: {}
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
+The classes cannot be read: {}	De klassen kunnen niet worden gelezen: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	De kopieën krijgen het volgende nummer na het hoogste van hun structuur of sectie
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
@@ -1018,6 +1027,7 @@ The project changed: the simulation starts at rest again	Het project is gewijzig
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The project has no collected file {}	Het project heeft geen verzameld bestand {}
 The project has no numbering scheme {}	Het project heeft geen nummeringsschema {}
+The project has no parts import scheme {}	Het project heeft geen importschema voor artikelen {}
 The project is in no commit yet	Het project zit nog in geen enkele commit
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
 The project name is empty	De projectnaam is leeg
@@ -1031,6 +1041,7 @@ The short and long names of the manufacturers and suppliers	De korte en lange na
 The sign-in was cancelled	De aanmelding is geannuleerd
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The template has no parameter {}	De sjabloon heeft geen parameter {}
+The text is no BMEcat catalog	De tekst is geen BMEcat-catalogus
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 There is no room for the items side by side	Er is geen ruimte voor de elementen naast elkaar
 Thermal	Thermisch
@@ -1184,6 +1195,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} heeft al een montagevlak {}
 {} cannot be operated by hand	{} kan niet handmatig worden bediend
+{} cannot be read: {}	{} kan niet worden gelezen: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd

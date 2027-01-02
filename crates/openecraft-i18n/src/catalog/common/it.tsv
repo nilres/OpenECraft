@@ -109,12 +109,15 @@ Check settings	Impostazioni della verifica
 Check {} failed: {}	Verifica {} non riuscita: {}
 Checking the project	Verifica del progetto in corso
 Checks	Verifiche
+Choose class…	Scegli classe…
 Circuit	Circuito
 Circuit breaker	Interruttore automatico
 Circuits	Circuiti
 Class	Classe
+Class name	Nome della classe
 Classes	Classi
 Classification	Classificazione
+Classification system	Sistema di classificazione
 Clear filters	Cancella filtri
 Clearance bottom	Distanza in basso
 Clearance top	Distanza in alto
@@ -124,6 +127,7 @@ Close	Chiudi
 Closed: nothing is routed along it	Bloccato: non vi passa nulla
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access richiede l'accesso: usa Accedi con Cloudflare Access
 Code	Codice
+Code of the class	Codice della classe
 Coding: {}	Codifica: {}
 Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
@@ -358,6 +362,7 @@ Image	Immagine
 Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Import	Importazione
 Import schemes	Schemi di importazione
+Import schemes of parts	Schemi di importazione articoli
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Inch	Pollice
 Incomplete	Incompleto
@@ -743,6 +748,7 @@ Power supply	Alimentazione
 Power supply unit	Alimentatore
 Pre-planning	Preprogettazione
 Preferred: the routing takes a longer way along it	Preferito: il percorso accetta un tragitto più lungo per passarvi
+Prefix	Prefisso
 Press	Pressa
 Previous page	Pagina precedente
 Price	Prezzo
@@ -958,6 +964,7 @@ Successor	Successore
 Summary	Riepilogo
 Supplementary field	Campo aggiuntivo
 Supplier	Fornitore
+Suppliers	Fornitori
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
@@ -991,8 +998,10 @@ Text height in mm	Altezza del testo in mm
 Text to find	Testo da trovare
 Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
+The catalog cannot be read: {}	Impossibile leggere il catalogo: {}
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The changes are listed as files only: {}	Le modifiche sono elencate solo come file: {}
+The classes cannot be read: {}	Impossibile leggere le classi: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	I comandi nel loro ordine: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Le copie ricevono il numero successivo al più alto della loro struttura o sezione
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
@@ -1018,6 +1027,7 @@ The project changed: the simulation starts at rest again	Il progetto è cambiato
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project has no collected file {}	Il progetto non ha alcun file raccolto {}
 The project has no numbering scheme {}	Il progetto non ha uno schema di numerazione {}
+The project has no parts import scheme {}	Il progetto non ha uno schema di importazione articoli {}
 The project is in no commit yet	Il progetto non è ancora in nessun commit
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
 The project name is empty	Il nome del progetto è vuoto
@@ -1031,6 +1041,7 @@ The short and long names of the manufacturers and suppliers	I nomi brevi ed este
 The sign-in was cancelled	L'accesso è stato annullato
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The template has no parameter {}	Il modello non ha il parametro {}
+The text is no BMEcat catalog	Il testo non è un catalogo BMEcat
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 There is no room for the items side by side	Non c'è spazio per gli elementi affiancati
 Thermal	Termica
@@ -1185,6 +1196,7 @@ yes	sì
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} cannot be operated by hand	{} non può essere azionato a mano
+{} cannot be read: {}	Impossibile leggere {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento

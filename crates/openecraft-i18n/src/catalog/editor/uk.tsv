@@ -63,6 +63,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ще немає на схемі
 A ? is the place of a number not given yet	Знак ? стоїть на місці ще не присвоєного номера
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Каталог BMEcat, який містить свою систему класифікації, або список CSV зі стовпцями code, name і parent або level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Креслення DXF або DWG як графіка на відкритій сторінці, у вибраному масштабі
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF або DWG іншого фаху під кресленням: пов’язаний зі своїм файлом, зберігається як вбудована копія, розміщується за своєю початковою точкою
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Плагін WASM працює без доступу до файлів і мережі. Він завантажується з ZIP-файлу зі своїм plugin.json і модулем та зберігається для наступних сеансів.
@@ -334,6 +335,7 @@ Aspects of the pages	Аспекти сторінок
 Aspects, identifiers and work areas as a file for other projects	Аспекти, позначення та робочі області як файл для інших проєктів
 Assembly {}	Збірка {}
 Assembly: {}	Збірка: {}
+Assign	Призначити
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Призначення з’єднань: виберіть на схемі проводи між двома пристроями › Призначити джгуту.
 Assign crossed wires	Призначити перетнуті проводи
 Assign numbers	Присвоїти номери
@@ -557,7 +559,10 @@ Circle	Коло
 Circuits of a generic manifold	Контури типового розподільника
 Circuits of the schematic	Кола схеми
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Клас блискавкозахисту: відстань між струмовідводами, комірка плоских дахів і захисний кут
+Class of the parts	Клас виробів
 Class {}	Клас {}
+Class {} assigned to {} parts	Клас {} призначено виробам: {}
+Classes (CSV, BMEcat)	Класи (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor та інші агенти можуть працювати з проєктом, відкритим у редакторі, через Model Context Protocol. Доступ мають лише програми на цьому комп'ютері, що мають токен.
 Clear	Очистити
 Clear the search	Очистити пошук
@@ -1367,6 +1372,7 @@ German zones (DIN 18015-3)	Німецькі зони (DIN 18015-3)
 Getting started	Початок роботи
 Give new ID	Призначити новий ID
 Give these pages the next free numbers	Надати цим сторінкам наступні вільні номери
+Gives all imported parts a class and, by the import scheme, its product group	Дає всім імпортованим виробам клас і за схемою імпорту їхню групу продуктів
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присвоює пристроям, літери яких не відповідають, код їхнього класу (усім їхнім функціям); зайняте позначення отримує наступний номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Призначає папці проєкту новий ID проєкту, наприклад папці, скопійованій вручну, яка має стати окремим проєктом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задає вікнам вибраного приміщення типовий сонцезахист, опускає або піднімає їхні сонцезахисти або вилучає їх; денне світло в момент часу розраховується з ними
@@ -2283,6 +2289,7 @@ Open arrow	Відкрита стрілка
 Open as copy	Відкрити як копію
 Open as project	Відкрити як проєкт
 Open cable ducts	Відкрити кабельні канали
+Open classes…	Відкрити класи…
 Open demo project	Відкрити демонстраційний проєкт
 Open door	Відкрити двері
 Open in a new page tab	Відкрити в новій вкладці сторінки
@@ -2600,7 +2607,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Втрати потужності, не враховані виробами (технічні дані Power loss: 7.5 W)
 Power: {} W	Потужність: {} W
 Pre-planning (CSV, Excel)	Попереднє планування (CSV, Excel)
-Prefix	Префікс
 Prefix by the kind of the target page	Префікс за видом цільової сторінки
 Press a key…	Натисніть клавішу…
 Pressure: {} bar	Тиск: {} bar
@@ -2695,7 +2701,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Рейки, кана�
 Raised	Піднято
 Rated current of the supply	Номінальний струм живлення
 Read a file of the other system (CSV or JSON) and review the changes	Прочитати файл іншої системи (CSV або JSON) і переглянути зміни
+Read with the import scheme {}	Прочитано зі схемою імпорту {}
 Readdress card	Переадресувати плату
+Reading the classes	Читання класів
 Reading the folder…	Читання папки…
 Reading the parts file	Читання файлу виробів
 Reading the project folder	Читання папки проєкту
@@ -3671,6 +3679,7 @@ The point's coordinates in the coordinate reference system	Координати 
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі
 The pre-planning plugin is switched off	Плагін попереднього планування вимкнено
 The profile is not there any more	Профілю більше немає
+The program brings no classes: open a file with those of your classification system.	У програмі немає класів: відкрийте файл із класами вашої системи класифікації.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Програма, у якій відкрито проєкт, ще не допустила цей комп'ютер: ваші зміни є лише в цьому вікні, їх не надіслано. Не закривайте його, доки цей комп'ютер не буде допущено, або збережіть зміни в іншому місці командою Зберегти як.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Програма, яку ПЛК виконує в симуляції (структурований текст), та його входи, виходи і змінні для спостереження й задавання вручну
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Проєкт більше не можна зберігати у файловій системі браузера; відтепер він зберігається в базі даних браузера.
@@ -4432,6 +4441,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} мм, вилучено
 {} modules	{} модулів
 {} modules, {} kWp	{} модулів, {} кВт пік
+{} more: search for a code or a name	Ще {}: шукайте за кодом або назвою
 {} moved	{} переміщено
 {} names were taken there and were given new ones.	Назви ({}) там уже були зайняті й отримали нові.
 {} new texts in the dictionary	Нових текстів у словнику: {}

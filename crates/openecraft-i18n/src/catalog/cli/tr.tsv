@@ -102,6 +102,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Kopyaların gideceği klasör
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Bir BMEcat kataloğu için: açık projenin parça içe aktarma şemasının adı (varsayılan: tedarikçisi için olan)
 Further parameters of the export as name=value, separated by commas	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış
 GSDML or ESI file	GSDML veya ESI dosyası
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası oluşturur

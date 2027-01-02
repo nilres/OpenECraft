@@ -37,6 +37,7 @@ A device or a cable has a tag with a question mark: it was pasted to be numbered
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
+A feature cannot go to the property {}	特性をプロパティ {} に入れることはできません
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	機能は検索方向にある隣から記号を引き継ぎますが、そこに隣がないか、隣の記号が変わっています。機能は以前の記号を保持します。対処: 機器の隣に移動するか、プロパティで記号を引き継ぐか、記号を入力して固有のものにしてください。
 A harness goes with the source harness, an enclosure with the source panel	ハーネスは harness、エンクロージャーは panel と組み合わせて指定します
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
@@ -2011,6 +2012,8 @@ Rule check {}	ルールチェック {}
 Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
 Rule sets	ルールセット
+Rule {} of the features needs a feature and a property	特性のルール {} には特性とプロパティが必要です
+Rule {} of the product groups needs a class and a product group	製品グループのルール {} にはクラスと製品グループが必要です
 Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: the macro {} does not hold a whole page	ルール {}: マクロ {} はページ全体を含みません
 Rule {}: {}	ルール {}: {}
@@ -2264,7 +2267,6 @@ Supplementary field of the page's document kind (structure management)	ページ
 Supplementary field of the page's function (structure management)	ページの機能の補足フィールド (構造管理)
 Supplementary field of the page's location (structure management)	ページの取付場所の補足フィールド (構造管理)
 Supplementary fields	補足フィールド
-Suppliers	仕入先
 Supply and metering	受電と計量
 Supply network	系統接地方式
 Supply voltage	供給電圧
@@ -2489,7 +2491,9 @@ The part is {} terminals, the area has {}	部品は端子 {} 個分ですが、�
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部品が名称 {} を複数回指定しているか、番号を付けない端子がすでに使用しています。番号を付ける行をマークしてください
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	部品のインポートスキーム {} は標準 {} のものです。プロジェクト自身のスキームを変更するには、標準から削除するか、標準をリストから外してください
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF のパスワードは英語キーボードの文字、数字、記号で 127 文字までです
+The pattern has an unknown placeholder {}	パターンに不明なプレースホルダー {} があります
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
@@ -2546,6 +2550,7 @@ The row has no quantity	行に数量がありません
 The row is for the part {}, the project has {} there	行は部品 {} のものですが、プロジェクトのその場所には {} があります
 The rows of the part have different position numbers: {}	部品の行の位置番号が異なります: {}
 The scale must be greater than 0	尺度は 0 より大きくしてください
+The scheme has too many rules or a text that is too long	スキームのルールが多すぎるか、テキストが長すぎます
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です

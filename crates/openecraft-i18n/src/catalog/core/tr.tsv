@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark: it was pasted to be numbered
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir kumaş ışığın 0 ila 1'ini geçirir ve açıklıkları en fazla o kadardır
+A feature cannot go to the property {}	Bir nitelik {} özelliğine gidemez
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Bir fonksiyon etiketini arama yönündeki komşusundan alır, ancak orada komşu yok veya komşunun etiketi artık farklı. Fonksiyon önceki etiketini korur. Çözüm: cihazının yanına taşıyın, özelliklerinden etiketi alın veya kendi etiketi olması için etiketi yazın.
 A harness goes with the source harness, an enclosure with the source panel	Kablo demeti harness kaynağıyla, pano panel kaynağıyla kullanılır
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
@@ -2092,6 +2093,8 @@ Rule check {}	Kural denetimi {}
 Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
 Rule sets	Kural kümeleri
+Rule {} of the features needs a feature and a property	Niteliklerin {}. kuralı bir nitelik ve bir özellik gerektirir
+Rule {} of the product groups needs a class and a product group	Ürün gruplarının {}. kuralı bir sınıf ve bir ürün grubu gerektirir
 Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: the macro {} does not hold a whole page	Kural {}: {} makrosu sayfanın tamamını içermiyor
 Rule {}: {}	Kural {}: {}
@@ -2352,7 +2355,6 @@ Supplementary field of the page's document kind (structure management)	Sayfanın
 Supplementary field of the page's function (structure management)	Sayfanın fonksiyonunun ek alanı (yapı yönetimi)
 Supplementary field of the page's location (structure management)	Sayfanın konumunun ek alanı (yapı yönetimi)
 Supplementary fields	Ek alanlar
-Suppliers	Tedarikçiler
 Supply and metering	Besleme ve ölçüm
 Supply network	Şebeke tipi
 Supply voltage	Besleme gerilimi
@@ -2601,7 +2603,9 @@ The part is {} terminals, the area has {}	Parça {} klemens, alanda {} tane var
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Parçalar {} tanımını birden fazla kez veriyor veya numaralandırılmayan bir klemens bu tanımı zaten taşıyor; numaralandırılacak satırları işaretleyin
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} parça içe aktarma şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Bir PDF'nin parolası İngilizce klavyenin en fazla 127 harf, rakam ve işaretinden oluşur
+The pattern has an unknown placeholder {}	Desende bilinmeyen bir yer tutucu var: {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Şema ekranı kablonun belirttiğinden farklı uçlarda çiziyor; bağlantı listesi şemayı izler. Çözüm: ekranın bağlandığı her uca bir kablo ekranı sembolü yerleştirin ya da kablo ekranının uçlarını değiştirin.
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
@@ -2662,6 +2666,7 @@ The row has no quantity	Satırda miktar yok
 The row is for the part {}, the project has {} there	Satır {} parçası için, projede orada {} var
 The rows of the part have different position numbers: {}	Parçanın satırlarında farklı pozisyon numaraları var: {}
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
+The scheme has too many rules or a text that is too long	Şemada çok fazla kural veya çok uzun bir metin var
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The section needs a name	Bölümün bir ada ihtiyacı var

@@ -63,6 +63,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = inte i schemat ännu
 A ? is the place of a number not given yet	Ett ? håller platsen för ett nummer som ännu inte är tilldelat
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	En BMEcat-katalog som har med sitt klassificeringssystem, eller en CSV-lista med kolumnerna code, name och parent eller level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-ritning som grafik på den öppna sidan, i vald skala
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ett WASM-plugin körs utan åtkomst till filer och nätverket. Det läses in från en ZIP-fil med sin plugin.json och sin modul och behålls till nästa sessioner.
@@ -335,6 +336,7 @@ Aspects of the pages	Sidornas aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, beteckningar och arbetsområden som en fil för andra projekt
 Assembly {}	Byggrupp {}
 Assembly: {}	Byggrupp: {}
+Assign	Tilldela
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tilldela förbindelser: välj ledningarna mellan två apparater i schemat › Tilldela kabelstam.
 Assign crossed wires	Tilldela korsade ledningar
 Assign numbers	Tilldela nummer
@@ -558,7 +560,10 @@ Circle	Cirkel
 Circuits of a generic manifold	Kretsar för en generisk fördelare
 Circuits of the schematic	Kretsar i schemat
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Åskskyddets klass: avståndet mellan nedledarna, maskan på platta tak och skyddsvinkeln
+Class of the parts	Artiklarnas klass
 Class {}	Klass {}
+Class {} assigned to {} parts	Klass {} tilldelad till {} artiklar
+Classes (CSV, BMEcat)	Klasser (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor och andra agenter kan använda projektet som är öppet i redigeraren via Model Context Protocol. Bara program på den här datorn som har token når det.
 Clear	Rensa
 Clear the search	Rensa sökningen
@@ -1369,6 +1374,7 @@ German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
 Give new ID	Ge nytt ID
 Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
+Gives all imported parts a class and, by the import scheme, its product group	Ger alla importerade artiklar en klass och enligt importschemat deras produktgrupp
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Ger projektmappen ett nytt projekt-ID, t.ex. en mapp som kopierats för hand och ska bli ett eget projekt
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Ger fönstren i det valda rummet ett vanligt solskydd, drar ner eller upp deras solskydd eller tar bort dem; dagsljuset vid en tidpunkt beräknas med dem
@@ -2285,6 +2291,7 @@ Open arrow	Öppen pil
 Open as copy	Öppna som kopia
 Open as project	Öppna som projekt
 Open cable ducts	Öppna kabelkanaler
+Open classes…	Öppna klasser…
 Open demo project	Öppna demoprojekt
 Open door	Öppna dörren
 Open in a new page tab	Öppna i en ny sidflik
@@ -2602,7 +2609,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effektförlust som inte täcks av artiklarna (tekniska data Power loss: 7.5 W)
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
-Prefix	Prefix
 Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
@@ -2697,7 +2703,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Skenor, kanaler och s
 Raised	Uppdragen
 Rated current of the supply	Matningens märkström
 Read a file of the other system (CSV or JSON) and review the changes	Läs en fil från det andra systemet (CSV eller JSON) och granska ändringarna
+Read with the import scheme {}	Läst med importschemat {}
 Readdress card	Adressera om kort
+Reading the classes	Läser klasserna
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
 Reading the project folder	Läser projektmappen
@@ -3676,6 +3684,7 @@ The point's coordinates in the coordinate reference system	Punktens koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dess tillbehör är bordsbalkar, skenor och klämmor
 The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The profile is not there any more	Profilen finns inte längre
+The program brings no classes: open a file with those of your classification system.	Programmet har inga klasser med sig: öppna en fil med dem i ditt klassificeringssystem.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet som har projektet öppet har inte släppt in den här datorn än: dina ändringar finns bara i det här fönstret och har inte skickats. Håll det öppet tills den här datorn släpps in, eller spara ändringarna på en annan plats med Spara som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan inte längre sparas i webbläsarens filsystem; från och med nu sparas det i webbläsarens databas.
@@ -4437,6 +4446,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, borttagen
 {} modules	{} moduler
 {} modules, {} kWp	{} moduler, {} kWp
+{} more: search for a code or a name	{} till: sök efter en kod eller ett namn
 {} moved	{} flyttad
 {} names were taken there and were given new ones.	{} namn var redan upptagna där och fick nya.
 {} new texts in the dictionary	{} nya texter i ordlistan

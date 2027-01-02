@@ -63,6 +63,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 尚未在原理图中
 A ? is the place of a number not given yet	? 表示尚未分配编号的位置
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	自带分类系统的 BMEcat 目录，或包含列 code、name 和 parent 或 level 的 CSV 列表
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	以图形形式放在打开页面上的 DXF 或 DWG 图纸，按所选比例
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
@@ -324,6 +325,7 @@ Aspects of the pages	页的方面
 Aspects, identifiers and work areas as a file for other projects	方面、标识符和工作区，作为文件供其他项目使用
 Assembly {}	组件 {}
 Assembly: {}	组件：{}
+Assign	分配
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	分配连接：在原理图中选择两个设备之间的导线 › 分配给线束。
 Assign crossed wires	分配穿过的导线
 Assign numbers	分配编号
@@ -542,7 +544,10 @@ Circle	圆
 Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	防雷系统的类别：引下线间距、平屋顶网格和保护角
+Class of the parts	部件的类别
 Class {}	类别 {}
+Class {} assigned to {} parts	类别 {} 已分配给 {} 个部件
+Classes (CSV, BMEcat)	类别 (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor 和其他智能体可通过 Model Context Protocol 使用编辑器中打开的项目。只有此计算机上持有令牌的程序才能访问。
 Clear	清除
 Clear the search	清除搜索
@@ -1332,6 +1337,7 @@ German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
 Give new ID	分配新 ID
 Give these pages the next free numbers	为这些页面分配下一个空闲页码
+Gives all imported parts a class and, by the import scheme, its product group	为所有导入的部件指定类别，并按导入方案指定其产品组
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	为项目文件夹分配新的项目 ID，例如手动复制、要作为独立项目的文件夹
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	为所选房间的窗添加常见遮阳帘、降下或升起其遮阳帘，或将其移除；某一时刻的日光计算含这些遮阳帘
@@ -2217,6 +2223,7 @@ Open archive…	打开归档…
 Open as copy	作为副本打开
 Open as project	作为项目打开
 Open cable ducts	打开线槽
+Open classes…	打开类别…
 Open demo project	打开演示项目
 Open door	打开柜门
 Open in a new page tab	在新的页选项卡中打开
@@ -2527,7 +2534,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	部件未涵盖的功率损耗（技术数据 Power loss: 7.5 W）
 Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
-Prefix	前缀
 Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
@@ -2618,7 +2624,9 @@ Rails, ducts and busbars shorter than this are hard to cut	短于此长度的导
 Raised	已升起
 Rated current of the supply	电源进线的额定电流
 Read a file of the other system (CSV or JSON) and review the changes	读取其他系统的文件（CSV 或 JSON）并审阅更改
+Read with the import scheme {}	已使用导入方案 {} 读取
 Readdress card	重新为卡件分配地址
+Reading the classes	正在读取类别
 Reading the folder…	正在读取文件夹…
 Reading the reference drawing failed: {}	读取参考图纸失败：{}
 Reading the reference drawings	正在读取参考图纸
@@ -3563,6 +3571,7 @@ The point's coordinates in the coordinate reference system	该点在坐标参考
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
 The pre-planning plugin is switched off	预规划插件已关闭
 The profile is not there any more	该配置文件已不存在
+The program brings no classes: open a file with those of your classification system.	程序不自带类别：请打开包含您的分类系统类别的文件。
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	打开该项目的程序尚未允许此计算机加入：您的更改仅在此窗口中，尚未发送。请保持窗口打开，直到此计算机获准加入，或使用“另存为”将更改保存到其他位置。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
@@ -4299,6 +4308,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm，已移除
 {} modules	{} 块组件
 {} modules, {} kWp	{} 块组件，{} kWp
+{} more: search for a code or a name	还有 {} 个：请搜索代码或名称
 {} moved	已移动 {}
 {} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本

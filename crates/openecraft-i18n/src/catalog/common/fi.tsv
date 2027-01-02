@@ -140,12 +140,15 @@ Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
 Checks	Tarkistukset
+Choose class…	Valitse luokka…
 Circuit	Virtapiiri
 Circuit breaker	Johdonsuojakatkaisija
 Circuits	Virtapiirit
 Class	Luokka
+Class name	Luokan nimi
 Classes	Luokat
 Classification	Luokitus
+Classification system	Luokitusjärjestelmä
 Clear filters	Tyhjennä suodattimet
 Clearance bottom	Etäisyys alhaalla
 Clearance top	Etäisyys ylhäällä
@@ -155,6 +158,7 @@ Close	Sulje
 Closed: nothing is routed along it	Suljettu: mitään ei reititetä sitä pitkin
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vaatii kirjautumisen: käytä Kirjaudu Cloudflare Access-palvelulla
 Code	Koodi
+Code of the class	Luokan koodi
 Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
@@ -422,6 +426,7 @@ Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
 Import scheme	Tuontimalli
 Import schemes	Tuontikaaviot
+Import schemes of parts	Osien tuontimallit
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
 Incomplete	Keskeneräinen
@@ -873,6 +878,7 @@ Power supply unit	Virtalähde
 Pre-planning	Esisuunnittelu
 Pre-planning segment path that takes the planned devices of the macro instead of a page, e.g. Plant/Area 1	Esisuunnittelusegmentin polku, joka ottaa makron suunnitellut laitteet sivun sijaan, esim. Laitos/Alue 1
 Preferred: the routing takes a longer way along it	Suosittu: reititys kulkee sitä pitkin, vaikka matka olisi pidempi
+Prefix	Etuliite
 Press	Puristin
 Previous page	Edellinen sivu
 Price	Hinta
@@ -1111,6 +1117,7 @@ Successor	Seuraaja
 Summary	Yhteenveto
 Supplementary field	Lisäkenttä
 Supplier	Toimittaja
+Suppliers	Toimittajat
 Supply	Syöttö
 Supply system	Syöttöverkko
 Surge arrester	Ylijännitesuoja
@@ -1149,9 +1156,11 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The branch has no commit yet: commit first, then push	Haarassa ei ole vielä yhtään committia: committaa ensin, sitten tee push
 The branch has no upstream branch yet: push it first	Haaralla ei ole vielä upstream-haaraa: tee sille ensin push
+The catalog cannot be read: {}	Luetteloa ei voi lukea: {}
 The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
 The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
+The classes cannot be read: {}	Luokkia ei voi lukea: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
@@ -1185,6 +1194,7 @@ The project has no circuits fed from the mains	Projektissa ei ole verkosta syöt
 The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
 The project has no finding {} now: check it again	Projektissa ei ole nyt havaintoa {}: tarkista se uudelleen
 The project has no numbering scheme {}	Projektissa ei ole numerointikaavaa {}
+The project has no parts import scheme {}	Projektissa ei ole osien tuontimallia {}
 The project holds no number that keeps it from being saved or opened	Projekti ei sisällä numeroita, jotka estäisivät sen tallentamisen tai avaamisen
 The project is in no commit yet	Projekti ei ole vielä missään commitissa
 The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti
@@ -1204,6 +1214,7 @@ The sign-in was cancelled	Kirjautuminen peruttiin
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin
 The symbol is placed in the project	Symbolia käytetään projektissa
 The template has no parameter {}	Mallissa ei ole parametria {}
+The text is no BMEcat catalog	Teksti ei ole BMEcat-luettelo
 The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)	Molemmilla puolilla ei ole yhteistä committia tässä tietovarastossa: nouda koko historia, jos se on matala (git fetch --unshallow)
 The upstream branch {} is gone	Upstream-haara {} on kadonnut
 The values of the operation journal could not be taken: {}	Toimintolokin arvoja ei voitu ottaa käyttöön: {}
@@ -1396,6 +1407,7 @@ yes	kyllä
 {} and {} more	{} ja {} muuta
 {} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä
 {} cannot be operated by hand	Laitetta {} ei voi käyttää käsin
+{} cannot be read: {}	Kohdetta {} ei voida lukea: {}
 {} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa

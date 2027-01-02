@@ -16,6 +16,7 @@ A page type key is lower case letters, digits and _: {}	Ключ типу сто
 A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
 A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Пароль у параметрах не може починатися або закінчуватися пробілом, мати кому в кінці або дві коми поспіль
 A pipe run keeps its corners: remove it and add it anew	Траса трубопроводу зберігає свої кути: видаліть її та додайте знову
+A property of the part such as part.width, or the name of a line of its technical data	Властивість виробу, наприклад part.width, або назва рядка його технічних даних
 A report definition named {} exists already	Визначення звіту з назвою {} уже існує
 A round cutout, a hexagon and an octagon have one size: give a diameter	Круглий виріз, шестикутник і восьмикутник мають один розмір: вкажіть діаметр
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Правилу прокладання потрібен кабельний канал, траса прокладання або дверний перехід, через який іти або який обминати
@@ -64,6 +65,7 @@ Adds or changes a labeling scheme of the project, removes it, or selects the sch
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
 Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Додає або змінює схему нумерації клем і контактів, елемент бібліотеки: правило, яке number_terminals і number_plug_pins беруть зі scheme. Що не задано, залишається як у схемі, у новій — як при нумерації від 1 до n; нічого не перенумеровується. З remove схема вилучається
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Додає або змінює тип сторінки проєкту на основі вбудованого; тип із ключем вбудованого займає його місце
+Adds or changes a parts import scheme, a library item; what is not given stays. The next catalog of a supplier it names is imported with it	Додає або змінює схему імпорту виробів, елемент бібліотеки; що не вказано, залишається. Наступний каталог постачальника, якого вона називає, імпортується з нею
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Додає або змінює схему оновлення макросів, елемент бібліотеки: макроси та сторінки, рамки макросів яких бере оновлення; що не вказано, залишається. У назвах * замінює будь-які символи, а ? один символ
 Adds the devices of a template to a segment	Додає пристрої шаблону до сегмента
 Adds the outline of a machine, building or area to the plant layout	Додає контур машини, будівлі або зони до плану установки
@@ -200,13 +202,14 @@ Checks the project and explains its errors and warnings	Перевіряє пр�
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Вибирає оконцювання проводів: зачищений кінець, наконечник-гільза або опресований наконечник; у точці підключення, в усіх точках підключення пристрою або лише для одного проводу
 Chosen value	Вибране значення
 Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	Коло різьбового отвору: both (отвір під різьбу як отвір, номінальний діаметр як різьба), core (лише отвір під різьбу) або nominal
-Class name	Назва класу
 Class name, e.g. Control 24 V	Назва класу, напр. Керування 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Клас блискавкозахисту, 1 … 4 (I … IV; типово III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Відстані, простір для обслуговування, висоти, класи колізій, теплове моделювання та технологічність компонування шафи
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Тепловий режим корпусів (IEC/TR 60890): втрати потужності, внутрішня температура, потрібний вентилятор або холодильний агрегат і обігрів; за бажанням змінює параметри одного корпусу
 Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Код аспекту сторінки: назва класифікації, напр. IEC 61355-1 (DCC)
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Код аспекту сторінки: поставити перед цим кодом (порядок кодів задає порядок сторінок); за замовчуванням: у кінець
+Code of the class every product gets, one of the classes of the catalog or of classes (default: the class of each product)	Код класу, який отримує кожен продукт, один із класів каталогу або з classes (за замовчуванням: клас кожного продукту)
+Code of the class whose classes are listed (default: those at the top)	Код класу, класи якого перелічуються (за замовчуванням: верхні)
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Клас колізій: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, власний клас або * для будь-якого
 Colour as #RRGGBB	Колір у вигляді #RRGGBB
 Colour code	Код кольору
@@ -418,6 +421,7 @@ Edge the door is hinged at, seen from the front: left or right	Край, на я
 Electrical device tags separated by commas or blanks (empty = remove the links)	Позначення електричних пристроїв, розділені комами або пробілами (порожньо = вилучити зв’язки)
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Елементи (Line, Rect, Text, Image) у мм від лівого верхнього кута області основного напису в масиві items
 Emergency lighting: escape routes, open areas and high-risk task areas	Аварійне освітлення: евакуаційні шляхи, антипанічні зони та зони зорової задачі підвищеної небезпеки
+Empty: the subgroup stays	Порожньо: підгрупа залишається
 Enclosure (location, e.g. +CAB1)	Корпус (розташування, напр. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Корпус (розташування, напр. +CAB1), параметри якого змінюються
 Enclosure (location, e.g. +CAB1; default: all)	Корпус (розташування, напр. +CAB1; типово: усі)
@@ -451,6 +455,8 @@ Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing
 Face with the points, the mounting plate by default	Поверхня з точками, типово монтажна панель
 Face: plate, door, left, right, rear, roof or bottom	Грань: plate, door, left, right, rear, roof або bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Поверхня: plate, door, left, right, rear, roof або bottom; door_left і door_right для стулок двостулкових дверей; plane1, plane2, ... для листів монтажних площин
+Feature	Ознака
+Features of a product	Ознаки продукту
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Польовий план: вузли, ділянки, контури, траси, вирівнювання потенціалів і аксесуари
 Figure	Показник
 File to write (xlsx)	Файл для запису (xlsx)
@@ -554,6 +560,7 @@ Gives a cabinet the mounting planes, the area of the mounting plate and the sett
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Надає сторінці тип на основі вбудованого типу її виду; графічний тип для сторінки з функціями відхиляється
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з тексту файлу EULUMDAT (.ldt) або IES (.ies) або забирає його; розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Задає вікну в стіні або вікну в даху – або кожному вікну приміщення – сонцезахист для денного світла в момент часу або змінює наявний: тканину з часткою світла, яку вона пропускає, і часткою, що є отворами, або ламелі з їхньою шириною, відстанню, нахилом і коефіцієнтом відбиття, і наскільки він опущений. Новий сонцезахист повністю опущений. Частина вікна, яку закриває його сонцезахист, пропускає сонце та небо лише так, як це робить сонцезахист, і розсіює в приміщення решту того, що пропускає сонцезахист; коефіцієнт денного світла розраховується без сонцезахисту
+Gives parts of the project a class of a classification system and, with a scheme, its product group; an empty class removes it	Дає виробам проєкту клас системи класифікації і зі схемою їхню групу продуктів; порожній клас видаляє його
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Надає області, що починається з клеми, виріб-клему, який враховується один раз і шаблони функцій якого займають клеми області в порядку колодки, але ніколи клема наступної області; клема стає головною. get_strip виводить області з ще вільними шаблонами та клеми без шаблону
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Задає номерам символів або визначень функцій проєкту схему нумерації проєкту, елемент бібліотеки, замість постаченої; з remove знову діє постачена. Номерів не змінює: у відповіді наведено елементи, номер яких не відповідає схемі
 Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Надає виробам специфікації номери позицій, які лишаються, коли вироби додають або вилучають; звіт показує їх як позицію. Без only_missing кожен виріб нумерується заново
@@ -777,6 +784,7 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Виводить приладдя, що підходить до виробу або виробів пристрою, і вироби, до яких підходить приладдя (вироби проєкту, вбудовані та постачені каталоги)
 Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Виводить специфікацію за групами: кожен виріб із кількістю, посилання на виріб у пристроїв (позначення з індексом для set_device_part_quantity та id для replace_device_part) і де ще він потрібен; places: корпуси, їхні елементи та кабелі з цим виробом, кожне з командою, що призначає інший виріб
 Lists the checks of the project check (built-in and of plugins) and whether they run	Перелічує перевірки, що входять до перевірки проєкту (вбудовані та з плагінів), і те, чи вони виконуються
+Lists the classes of a classification system: those at the top, those below one or those with a text in the code or name, at most 200. Nothing is stored	Перелічує класи системи класифікації: верхні, ті, що під одним класом, або ті, що містять текст у коді чи назві, не більше 200. Нічого не зберігається
 Lists the code steps of plugins a report definition can name (code): name and title	Виводить кроки коду плагінів, які може вказати визначення звіту (code): назва і заголовок
 Lists the connection classes with the number of wires that refer to each	Перелічує класи з’єднань із кількістю проводів, що посилаються на кожен
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Перелічує розгортки мідних шин: довжина, згини в порядку виконання, отвори, проблеми та розкрій зі складських довжин
@@ -823,6 +831,7 @@ Lists the report definitions stored in the project	Перелічує визна
 Lists the report schemes (named report forms) with their settings	Перелічує схеми звітів (іменовані форми звітів) з їхніми параметрами
 Lists the reports (built-in and of plugins): name for report and title	Перелічує звіти (вбудовані та з плагінів): назва для report і заголовок
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Перелічує прокладені проводи компонування шафи як контрольний список монтажу з обробкою кінців, станом і ходом виконання
+Lists the schemes BMEcat catalogs are imported with: the suppliers each is for, the part numbers, where the features of a product go and the product groups of the classes	Перелічує схеми, з якими імпортуються каталоги BMEcat: постачальників кожної, номери виробів, куди потрапляють ознаки продукту і групи продуктів класів
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Перелічує сегменти в порядку дерева зі структурою, запланованою потужністю та запланованими пристроями з їхнім станом на схемі
 Lists the settings with their value and the level it comes from	Перелічує налаштування з їхнім значенням і рівнем, з якого воно походить
 Lists the shipped library items of a kind with their item numbers, in number order	Перелічує постачені елементи бібліотеки одного виду з їхніми номерами елементів у порядку номерів
@@ -953,6 +962,8 @@ Name of the bar, e.g. L1 -Q1	Назва шини, напр. L1 -Q1
 Name of the block	Назва блоку
 Name of the check	Назва перевірки
 Name of the checkpoint	Назва контрольної точки
+Name of the class (default: that of the list)	Назва класу (за замовчуванням: зі списку)
+Name of the classification system (default: that of the list)	Назва системи класифікації (за замовчуванням: зі списку)
 Name of the customer rule set to remove	Назва набору правил замовника для вилучення
 Name of the editor, see list_property_editors	Назва редактора, див. list_property_editors
 Name of the file with its extension (.ldt or .ies)	Назва файлу з розширенням (.ldt або .ies)
@@ -964,6 +975,7 @@ Name of the motion	Назва руху
 Name of the mounting plane	Назва монтажної площини
 Name of the page	Назва сторінки
 Name of the page that takes the content	Назва сторінки, яка приймає вміст
+Name of the parts import scheme	Назва схеми імпорту виробів
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Назва заповнювача, наприклад POWER_KW для {POWER_KW}: літери, цифри та _
 Name of the prompt	Назва промпту
 Name of the region	Назва області
@@ -1118,6 +1130,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Лише для цього виду елементів бібліотеки (напр. plot_frame): лише general дає йому лише General, порожній порядок повертає його до списку проєкту
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
+Only list what the import would bring (default: false)	Лише перелічити, що дав би імпорт (за замовчуванням: false)
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
 Only list what would change	Лише перелічити, що змінилося б
 Only macros that state another version than the box	Лише макроси, які вказують іншу версію, ніж рамка
@@ -1128,6 +1141,7 @@ Only shows the package, no job is recorded	Лише показує пакет, �
 Only shows what would change	Лише показує, що буде змінено
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
 Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
+Only the classes with this text in the name or at the beginning of the code, of every level	Лише класи з цим текстом у назві або на початку коду, з усіх рівнів
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
 Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Лише отвори та вирізи цих елементів через кому: позначення пристроїв або ідентифікатори елементів (типово: усі)
@@ -1137,6 +1151,7 @@ Only the objects of this work area	Лише об'єкти цієї робочо�
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Лише сторінки цього вузла структури, наприклад =A1, +L1 або =A1+L1
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
 Only the parts with this text in number, type, description or manufacturer	Лише вироби з цим текстом у номері, типі, описі або виробнику
+Only the products with these part numbers (default: all)	Лише продукти з цими номерами виробів (за замовчуванням: усі)
 Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Лише символи цього пристрою або визначення кабелю цього кабелю (його позначення)
 Only the texts of this symbol, wire or cable definition line	Лише тексти цього символу, проводу або лінії визначення кабелю
@@ -1302,6 +1317,8 @@ Prefix of references by the class of the target page: {schematic, overview, grap
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Задає точку підключення розміщеної функції як джерело або ціль її з'єднань; має пріоритет над параметром проєкту
 Product (-) the region gives; empty = inherited	Виріб (-), який задає область; порожньо = успадковується
 Product filter (-)	Фільтр виробу (-)
+Product groups of classes and the classes below them: [{\"class\": code with * and ?, \"group\": product group, \"subgroup\": product subgroup}]	Групи продуктів класів і класів під ними: [{\"class\": код з * і ?, \"group\": група продуктів, \"subgroup\": підгрупа продуктів}]
+Product groups of the classes	Групи продуктів класів
 Production status	Стан виробництва
 Profile name, e.g. SAP	Назва профілю, напр. SAP
 Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат програми: iso, heidenhain, punch, csv або template (як указує шаблон верстата)
@@ -1341,6 +1358,7 @@ Rail id; the nearest rail on the face of the device by default	ID рейки; т
 Rated current of the supply in A (0: not limited)	Номінальний струм живлення в A (0: без обмеження)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номінальна потужність живильного трансформатора в kVA (0: немає, струми короткого замикання задано)
 Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Зчитує назад змінену таблицю експорту bill_quantities_csv: перелічує кількості та номери позицій, які вона змінює, і рядки, які не можна прийняти, з причиною; з dry_run false вносить зміни за один крок скасування. import_into читає сам файл, зокрема книгу Excel
+Reads the products of a BMEcat catalog into the parts of the project, with the import scheme given or else the one for its supplier. A part the project has takes the values of the catalog; with dry_run nothing changes	Читає продукти каталогу BMEcat у вироби проєкту з указаною схемою імпорту або зі схемою для його постачальника. Виріб, який є в проєкті, приймає значення каталогу; з dry_run нічого не змінюється
 Rear left corner of the line-up in mm, to the right	Задній лівий кут ряду в мм, праворуч
 Rear left corner of the line-up in mm, towards the front	Задній лівий кут ряду в мм, вперед
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Позначає проводи списку обробки як передані верстату обробки проводів, щоб наступний список зі scope=new містив лише нове та змінене
@@ -1363,6 +1381,7 @@ Remove the entry of upstream and downstream	Вилучити запис для u
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Remove the profile	Вилучити профіль
 Remove the scheme from the project	Вилучити схему з проєкту
+Remove the scheme instead	Натомість видалити схему
 Remove the type: its pages take the built-in type of their kind	Вилучити тип: його сторінки отримають вбудований тип свого виду
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Видаляє клас з’єднання; його проводи й точки визначення з’єднання втрачають клас і знову беруть значення від потенціалу або значення проєкту за замовчуванням
@@ -1688,16 +1707,23 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Тек
 The ID this computer has in the project, as its entry in the client table holds it	ID цього комп'ютера в проєкті, як його зберігає запис у таблиці клієнтів
 The archive has no {}	В архіві немає {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечі кута – один вертикальний і один горизонтальний напрямок, наприклад down left, а не {}
+The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Початок назви системи класифікації, з якої береться клас. Порожньо: ECLASS, інакше перша у продукту
 The boxes of the macro of this name	Рамки макросу з цією назвою
 The cabinet to take over from: its name, or its id from similar_enclosures	Шафа, з якої переймають: її назва або її id із similar_enclosures
 The cable definition line crosses no wire	Лінія визначення кабелю не перетинає жодного проводу
 The cable definition line has no length	Лінія визначення кабелю не має довжини
 The cable has an overall shield	Кабель має загальний екран
+The catalog has no part {}	У каталозі немає виробу {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляція кіл: кнопки, реле, лампи та двигуни з їхніми напругами і струмами, сценарії з очікуваннями
 The classes may overlap (no collision)	Класи можуть перекриватися (без колізії)
+The classes to choose from: the content of a BMEcat catalog that brings a classification system, or of a CSV list with the columns code, name and parent or level, and system if it has a name	Класи для вибору: вміст каталогу BMEcat із системою класифікації або списку CSV зі стовпцями code, name і parent або level, а також system, якщо вона має назву
 The clocks run in the time zone of the longitude of the plot again	Годинники знову йдуть за часовим поясом довготи ділянки
+The code of the class of the products without one	Код класу продуктів, які його не мають
+The code of the class, with * and ?; it holds for the classes below it too	Код класу, з * і ?; він діє і для класів під ним
+The code or the description of the feature in the catalog	Код або опис ознаки в каталозі
 The configuration (JSON)	Конфігурація (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки підключення символу {} ({}) не збігаються з точками жодної функції виробу {} ({})
+The content of the BMEcat catalog	Вміст каталогу BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Вміст файлу CSV зі стовпцями id, part_number, quantity і, щоб змінити також позиції, position
 The content of the file (JSON)	Вміст файлу (JSON)
 The copies would leave the page	Копії вийшли б за межі сторінки
@@ -1717,6 +1743,7 @@ The feedback (CSV with header or JSON)	Зворотний зв’язок (CSV �
 The fields of its dialog with their values	Поля його діалогу зі значеннями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, з якого прочитано нову ревізію, щоб зв’язати його замість попереднього (типово: пов’язаний файл залишається)
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
+The first part of the part numbers. Empty: made of the name of the manufacturer	Перша частина номерів виробів. Порожньо: утворюється з назви виробника
 The first terminal of a block is on its top level instead of the bottom	Перша клема блока розташована на верхньому ярусі, а не на нижньому
 The format xlsx needs a path	Для формату xlsx потрібен шлях
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
@@ -1749,6 +1776,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
 The pages do not use the aspect {}	Сторінки не використовують аспект {}
 The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
+The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	Шаблон номерів виробів, з {prefix}, {type}, {order} і {class}. Порожньо: префікс і номер типу з крапкою між ними
 The pieces would lie on one another: give dx or dy	Частини лежали б одна на одній: вкажіть dx або dy
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
@@ -1797,6 +1825,7 @@ The standard {} has no {} {}	Стандарт {} не має {} {}
 The standard {} is not in the list of {}: {}	Стандарту {} немає у списку {}: {}
 The standard; empty takes the pin back	Стандарт; порожньо знімає закріплення
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
+The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names	Постачальники, каталоги яких самі імпортуються з цією схемою, з * і ?. Порожньо: кожен каталог, який не називає інша схема
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} використовують сторінки {}: після цієї зміни його не мав би жоден стандарт проєкту
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарту {} постачається з програмою: скопіюйте його до проєкту (copy_symbol_to_project), змініть копію та скопіюйте її до стандарту з as = {}
 The text has no ladder rungs: give rungs	Текст не має щаблів драбинної схеми: задайте rungs
@@ -1820,7 +1849,9 @@ The width factor must be from 0.1 to 10	Коефіцієнт ширини має
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
+There are no classes	Класів немає
 There is another machine {} already: replace it, or give the new one another id	Уже є інший верстат {}: замініть його або дайте новому інший ідентифікатор
+There is no class {}	Класу {} немає
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
@@ -1945,6 +1976,7 @@ Vertical pitch of the pattern in mm	Вертикальний крок масив
 View name as shown by list_views	Назва подання, як її показує list_views
 Voltage, e.g. 400 V AC	Напруга, напр. 400 V AC
 What is done there: a key of list_lighting_uses (office, workshop_fine, …); empty: as the room	Що там роблять: ключ list_lighting_uses (office, workshop_fine, …); порожнє: як приміщення
+What is written, with {value}, {unit} and {feature}; empty: the value with its unit	Що записується, з {value}, {unit} і {feature}; порожньо: значення з одиницею
 What it is made of: fabric or slats	З чого він зроблений: fabric або slats
 What it is: motor, valve, sensor, …	Що це: двигун, клапан, датчик, …
 What the circuit is to do, e.g. a motor starter with overload relay	Що має робити коло, наприклад пускач двигуна з реле перевантаження
@@ -1953,10 +1985,12 @@ What the name of that second program ends with (default: _rework)	Чим зак�
 What the parts are sorted by before: part_number (default), type_number, manufacturer or description	За чим спершу сортуються вироби: part_number (типово), type_number, manufacturer або description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	На скільки годин ці годинники випереджають UTC, з урахуванням літнього часу (від -12 до 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Де відображаються контакти: symbol (під символом, за замовчуванням) або bottom (унизу сторінки)
+Where features go: [{\"feature\": code or description, \"property\": a property such as part.width or the name of a line of the technical data, \"pattern\": text with {value}, {unit} and {feature}}]	Куди потрапляють ознаки: [{\"feature\": код або опис, \"property\": властивість, наприклад part.width, або назва рядка технічних даних, \"pattern\": текст з {value}, {unit} і {feature}}]
 Where its middle goes in the floor plan of the room, mm along x (with z)	Куди переходить її середина на плані приміщення, mm уздовж x (разом із z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Куди переходить її середина на плані приміщення, mm уздовж z (разом із x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Де розташована початкова точка креслення: x у мм сторінки (будівлі під поверхом)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Де розташована початкова точка креслення: y у мм сторінки, вниз (z будівлі під поверхом)
+Where the features of a product go; those without a row are read as without a scheme	Куди потрапляють ознаки продукту; ті, що без рядка, читаються як без схеми
 Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Де номери починаються заново: never (типово), manufacturer або product_group; з only_missing так, як їх надано
 Where the observer is in the floor plan of the room, mm along x (with z)	Де спостерігач на плані приміщення, mm уздовж x (разом із z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Де спостерігач на плані приміщення, mm уздовж z (разом із x)
