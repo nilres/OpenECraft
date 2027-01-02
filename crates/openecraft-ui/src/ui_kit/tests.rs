@@ -268,3 +268,29 @@ fn a_line_type_button_shows_the_types_and_takes_one() {
     assert!(lines > 10 && changed, "{lines} {changed}");
     assert_eq!(chosen, 1);
 }
+
+#[test]
+fn tabs_that_do_not_fit_a_narrow_pane_begin_the_next_row() {
+    fn texts(shape: &egui::Shape, at: &mut Vec<(String, egui::Rect)>) {
+        match shape {
+            egui::Shape::Text(t) => at.push((t.galley.text().into(), t.galley.rect.translate(t.pos.to_vec2()))),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, at)),
+            _ => {}
+        }
+    }
+    let tabs = [(0, "To do"), (1, "Wired"), (2, "Changed"), (3, "Everything")];
+    for (width, one_row) in [(150.0, false), (600.0, true)] {
+        let (mut active, mut area) = (0u8, egui::Rect::NOTHING);
+        let mut out = egui::Context::default().run_ui(egui::RawInput::default(), |ui| {
+            let max = ui.max_rect();
+            area = max.with_max_x(max.left() + width);
+            ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| segmented_tabs(ui, "narrow_tabs", &tabs, &mut active));
+        });
+        out.textures_delta.clear();
+        let mut at = Vec::new();
+        out.shapes.iter().for_each(|c| texts(&c.shape, &mut at));
+        assert_eq!(at.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>(), tabs.map(|(_, t)| t), "{width}");
+        assert!(at.iter().all(|(_, r)| r.right() <= area.right() && r.height() < 20.0), "{width}: {at:?}");
+        assert_eq!(at[0].1.top() == at[3].1.top(), one_row, "{width}: {at:?}");
+    }
+}
