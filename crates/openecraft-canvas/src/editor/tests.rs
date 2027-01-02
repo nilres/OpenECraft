@@ -6081,3 +6081,39 @@ fn a_tracked_connection_ends_with_its_project() {
     ed.project_replaced();
     assert_eq!(ed.tracking, None);
 }
+
+/// A potential, a device or connections chosen to be placed with the next click are those of their project: nothing of them
+/// lands in the one that takes its place. A page locked meanwhile takes nothing either.
+#[test]
+fn what_waits_to_be_placed_goes_with_its_project() {
+    let ctx = egui::Context::default();
+    let potential = || (Tool::Place("pot"), Some(("1L1".to_string(), Vec::new())));
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(40.0, 40.0), b: p(120.0, 40.0), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(potential().0);
+    ed.place_once = potential().1;
+    prj.pages[0].locked = true;
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 80.0));
+    assert!(prj.pages[0].symbols.is_empty(), "the page was locked meanwhile");
+    prj.pages[0].locked = false;
+    ed.project_replaced();
+    assert_eq!((ed.tool.clone(), ed.place_once.clone()), (Tool::Select, None));
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 80.0));
+    assert!(prj.pages[0].symbols.is_empty());
+    ed.place_connections(vec![1]);
+    ed.project_replaced();
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
+    assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::Select);
+    // A symbol of the library is of no project: its tool stays.
+    ed.set_tool(Tool::Place("coil"));
+    ed.project_replaced();
+    assert_eq!(ed.tool, Tool::Place("coil"));
+    // The label alone is placed where nothing was replaced.
+    ed.set_tool(potential().0);
+    ed.place_once = potential().1;
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 80.0));
+    assert_eq!(prj.pages[0].symbols.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["1L1"]);
+}

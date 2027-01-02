@@ -1,0 +1,1 @@
+- **A placement that waits for its click ends with its project:** a potential symbol, a device or connections chosen to be placed with the next click no longer land in another project opened in the same window; the tool returns to Select.
