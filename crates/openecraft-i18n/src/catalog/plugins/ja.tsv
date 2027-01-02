@@ -206,11 +206,9 @@ Column to put it before; without it: at the end	その前に置く列。省略�
 Column {} is listed twice	列 {} が2回指定されています
 Columns of the pattern	パターンの列数
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	ページごとの列 (page)、プロジェクト全体で続く列 (project)、または同じ構造のページにわたって続く列 (アスペクトのキー: function、location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
 Comparison scheme	比較スキーム
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	完了した計画データ: 値を引き継いだデバイスに詳細化された計画デバイスと、他に何も含まないコンテナーとセグメント。計画した電力と電圧も削除されます (既定: false)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	共通の履歴がないプロジェクト用の比較スキーム: オブジェクトは ID ではなくその照合キーで対応付けられます (standard: 付属のスキーム)
 Conductive frame that needs equipotential bonding	等電位ボンディングが必要な導電性フレーム
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	エンクロージャーメーカーのコンフィギュレーター用のエンクロージャー構成: システム、サイズ、コンポーネント、付属品、加工
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	コンフィギュレーターの条件 (例: HEATER=yes) (空欄: 手動で切り替え)

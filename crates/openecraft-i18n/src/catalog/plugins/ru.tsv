@@ -210,11 +210,9 @@ Column to put it before; without it: at the end	Столбец, перед ко�
 Column {} is listed twice	Столбец {} указан дважды
 Columns of the pattern	Столбцы массива
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Столбцы по страницам (page), продолжаемые по проекту (project) или по страницам одной структуры (ключ аспекта: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Схема сравнения
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершённые данные планирования: запланированные устройства, уточнённые до устройства с их значениями, а также контейнеры и сегменты, в которых больше ничего нет; их запланированные мощность и напряжение также удаляются (по умолчанию: false)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема сравнения для проекта без общей истории: объекты сопоставляются по её ключам сопоставления, а не по ID (standard: поставляемая схема)
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфигурация корпуса для конфигуратора производителя корпусов: система, размер, компоненты, принадлежности и обработка
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Условие конфигуратора, например HEATER=yes (пусто: переключается вручную)
