@@ -1975,3 +1975,5 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Tilslutter de frie ledere i et kabel mellem to klemrækker: hver får en ny reserveklemme på begge, endnu ikke på nogen side, en beskyttelsesleder en jordklemme. Angiver de frie skærmledere, som forbliver frie
+Only list the terminals, change nothing	Vis kun klemmerne, ændr intet

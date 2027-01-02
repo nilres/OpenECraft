@@ -3384,3 +3384,6 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
+{}: both ends are on the strip {}	{}: обидва кінці на клемній колодці {}
+{}: its cores run between several pairs of terminal strips	{}: жили з'єднують кілька пар клемних колодок
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: жодна жила ще не з'єднує дві клемні колодки; спочатку накресліть одне з'єднання кабелю

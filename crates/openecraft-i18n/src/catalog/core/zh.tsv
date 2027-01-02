@@ -3228,3 +3228,6 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
+{}: both ends are on the strip {}	{}：两端都在端子排 {} 上
+{}: its cores run between several pairs of terminal strips	{}：其线芯连接了多对端子排
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}：还没有线芯连接两个端子排；请先绘制该电缆的一个连接

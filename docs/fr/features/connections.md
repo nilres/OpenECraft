@@ -82,6 +82,15 @@ conducteur sans section ne répond pas à une liaison qui en demande une. Les li
 restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
+**Raccorder les conducteurs libres à des bornes de réserve** dans le même menu sert à un câble entre deux
+borniers dont tous les conducteurs ne sont pas dessinés. Chaque conducteur libre reçoit une nouvelle borne de
+réserve à la fin des deux borniers, numérotée à la suite du numéro le plus élevé, et est raccordé entre elles ;
+un conducteur de protection reçoit des bornes de terre. Une liaison du câble doit être dessinée d'un bornier à
+l'autre : elle indique quels borniers et quel côté des bornes. Les nouvelles bornes ne sont encore sur aucune
+page. Les borniers et le schéma de câbles les montrent, et une borne placée plus tard garde son conducteur. Un
+conducteur de blindage libre reste libre et est nommé, car il n'y a pas de borne de blindage. Supprimer une de
+ces bornes libère son conducteur.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

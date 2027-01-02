@@ -3259,3 +3259,6 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
+{}: both ends are on the strip {}	{}: 両端が端子台 {} にあります
+{}: its cores run between several pairs of terminal strips	{}: 芯線が複数の端子台の組の間を通っています
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: 2 つの端子台を接続する芯線がまだありません。先にケーブルの接続を 1 つ作図してください

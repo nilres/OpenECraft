@@ -1066,7 +1066,9 @@ artículo toma una libre. `reassign_cores` pone las conexiones de un cable en co
 sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
-`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
+`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. `connect_spare_cores` (`cable`, `dry_run`) da a cada conductor
+libre de un cable entre dos regletas de bornes un nuevo borne de reserva en ambas, aún en ninguna página; los lista en `connected` y los
+conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra los bornes en `spare_terminals`. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

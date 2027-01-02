@@ -4503,3 +4503,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Connect free cores to spare terminals	Boş damarları yedek klemenslere bağla
+Cores connected: {}, new spare terminals: {}.	Bağlanan damarlar: {}, yeni yedek klemensler: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Her boş damar, kablonun iki klemens dizisinde de daha sonra yerleştirilecek yeni bir yedek klemens alır
+Shield cores left free: {}	Boş bırakılan ekran damarları: {}
+The cable has no free core to connect.	Kabloda bağlanacak boş damar yok.

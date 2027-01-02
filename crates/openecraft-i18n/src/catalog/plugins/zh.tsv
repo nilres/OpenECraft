@@ -1948,3 +1948,5 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	连接两个端子排之间电缆的空闲线芯：每根在两个端子排上各得到一个新的备用端子，尚未在任何页面上，保护线芯得到保护接地端子。列出保持空闲的屏蔽线芯
+Only list the terminals, change nothing	仅列出端子，不做任何更改

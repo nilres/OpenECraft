@@ -2065,3 +2065,5 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	İki klemens dizisi arasındaki bir kablonun boş damarlarını bağlar: her biri iki dizide de henüz hiçbir sayfada olmayan yeni bir yedek klemens, koruma damarı ise koruyucu topraklama klemensi alır. Boş kalan ekran damarlarını belirtir
+Only list the terminals, change nothing	Yalnızca klemensleri listele, hiçbir şeyi değiştirme

@@ -4368,3 +4368,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Connect free cores to spare terminals	Szabad erek bekötése tartalék kapcsokra
+Cores connected: {}, new spare terminals: {}.	Bekötött erek: {}, új tartalék kapcsok: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Minden szabad ér új tartalék kapcsot kap a kábel mindkét sorkapcsán, későbbi elhelyezésre
+Shield cores left free: {}	Szabadon maradt árnyékoló erek: {}
+The cable has no free core to connect.	A kábelnek nincs beköthető szabad ere.

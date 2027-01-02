@@ -77,6 +77,14 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+**Connect free cores to spare terminals** in the same menu is for a cable between two terminal strips
+of which not every core is drawn. Each free core gets a new spare terminal at the end of both strips,
+numbered on from the highest number, and is connected between them; a protective core gets protective
+earth terminals. One connection of the cable has to be drawn from strip to strip: it says which strips
+and which side of the terminals. The new terminals are on no page yet. The terminal strips and the cable
+diagram show them, and a terminal placed later keeps its core. A free shield core stays free and is
+named, as there is no shield terminal. Deleting one of the terminals frees its core.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

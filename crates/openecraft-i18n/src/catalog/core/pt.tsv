@@ -3395,3 +3395,6 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
+{}: both ends are on the strip {}	{}: ambas as extremidades estão na régua {}
+{}: its cores run between several pairs of terminal strips	{}: os condutores ligam vários pares de réguas de bornes
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nenhum condutor liga ainda duas réguas de bornes; desenhe primeiro uma conexão do cabo

@@ -6300,3 +6300,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Connect free cores to spare terminals	Kytke vapaat johtimet varaliittimiin
+Cores connected: {}, new spare terminals: {}.	Kytketyt johtimet: {}, uudet varaliittimet: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jokainen vapaa johdin saa uuden varaliittimen kaapelin molempiin riviliittimiin, sijoitetaan myöhemmin
+Shield cores left free: {}	Vapaiksi jätetyt suojavaipan johtimet: {}
+The cable has no free core to connect.	Kaapelissa ei ole kytkettävää vapaata johdinta.

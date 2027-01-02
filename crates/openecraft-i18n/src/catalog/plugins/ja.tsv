@@ -1948,3 +1948,5 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	2 つの端子台の間のケーブルの空き芯線を接続します。それぞれ両方の端子台に、まだどのページにもない新しい予備端子が付き、保護芯線には保護接地端子が付きます。空きのままのシールド芯線を示します
+Only list the terminals, change nothing	端子を一覧表示するだけで、何も変更しない

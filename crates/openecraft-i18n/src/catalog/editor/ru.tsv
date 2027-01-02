@@ -4362,3 +4362,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
+Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
+Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
+Shield cores left free: {}	Жилы экрана, оставшиеся свободными: {}
+The cable has no free core to connect.	У кабеля нет свободных жил для подключения.

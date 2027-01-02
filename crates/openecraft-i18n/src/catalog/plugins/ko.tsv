@@ -1948,3 +1948,5 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	두 단자대 사이 케이블의 빈 심선을 연결합니다. 각 심선은 양쪽 단자대에 아직 어느 페이지에도 없는 새 예비 단자를 받고, 보호 심선은 보호 접지 단자를 받습니다. 비어 있는 차폐 심선을 표시합니다
+Only list the terminals, change nothing	단자만 나열하고 아무것도 변경하지 않음

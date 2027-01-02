@@ -4362,3 +4362,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+Connect free cores to spare terminals	Conectează conductoarele libere la cleme de rezervă
+Cores connected: {}, new spare terminals: {}.	Conductoare conectate: {}, cleme de rezervă noi: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Fiecare conductor liber primește o nouă clemă de rezervă pe ambele șiruri de cleme ale cablului, de plasat mai târziu
+Shield cores left free: {}	Conductoare de ecran rămase libere: {}
+The cable has no free core to connect.	Cablul nu are niciun conductor liber de conectat.

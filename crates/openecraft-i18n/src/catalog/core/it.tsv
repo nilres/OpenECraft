@@ -3397,3 +3397,6 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
+{}: both ends are on the strip {}	{}: entrambe le estremità sono sulla morsettiera {}
+{}: its cores run between several pairs of terminal strips	{}: i conduttori collegano più coppie di morsettiere
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nessun conduttore collega ancora due morsettiere; disegnare prima un collegamento del cavo

@@ -4367,3 +4367,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+Connect free cores to spare terminals	Vrije aders op reserveklemmen aansluiten
+Cores connected: {}, new spare terminals: {}.	Aangesloten aders: {}, nieuwe reserveklemmen: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
+Shield cores left free: {}	Vrij gebleven schermaders: {}
+The cable has no free core to connect.	De kabel heeft geen vrije ader om aan te sluiten.

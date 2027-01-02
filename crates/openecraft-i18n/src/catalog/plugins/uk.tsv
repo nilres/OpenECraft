@@ -1974,3 +1974,5 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued	{}: виріб {} знято з виробництва
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Під'єднує вільні жили кабелю між двома клемними колодками: кожна отримує нову резервну клему на обох, поки на жодній сторінці, захисна жила — клему захисного заземлення. Називає вільні жили екрана, які лишаються вільними
+Only list the terminals, change nothing	Лише показати клеми, нічого не змінювати

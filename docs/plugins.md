@@ -1020,7 +1020,9 @@ of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fit
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`dry_run`. `connect_spare_cores` (`cable`, `dry_run`) gives every free
+core of a cable between two terminal strips a new spare terminal on both, on no page yet; it lists them in `connected`
+and the free shield cores in `shields_left`, and `list_cable_cores` names the terminals in `spare_terminals`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical

@@ -1974,3 +1974,5 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Conectează conductoarele libere ale unui cablu între două șiruri de cleme: fiecare primește o nouă clemă de rezervă pe ambele, încă pe nicio pagină, un conductor de protecție o clemă de protecție. Indică conductoarele de ecran libere, care rămân libere
+Only list the terminals, change nothing	Doar listează clemele, nu modifică nimic

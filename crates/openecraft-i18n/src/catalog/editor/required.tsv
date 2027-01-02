@@ -6569,3 +6569,8 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Connect free cores to spare terminals	Freie Adern an Reserveklemmen anschließen	Raccorder les conducteurs libres à des bornes de réserve	Conectar los conductores libres a bornes de reserva
+Cores connected: {}, new spare terminals: {}.	Angeschlossene Adern: {}, neue Reserveklemmen: {}.	Conducteurs raccordés : {}, nouvelles bornes de réserve : {}.	Conductores conectados: {}, nuevos bornes de reserva: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jede freie Ader erhält auf beiden Klemmenleisten des Kabels eine neue Reserveklemme, die später platziert wird	Chaque conducteur libre reçoit une nouvelle borne de réserve sur les deux borniers du câble, à placer plus tard	Cada conductor libre recibe un nuevo borne de reserva en las dos regletas de bornes del cable, que se coloca más tarde
+Shield cores left free: {}	Frei gebliebene Schirmadern: {}	Conducteurs de blindage laissés libres : {}	Conductores de pantalla que quedan libres: {}
+The cable has no free core to connect.	Das Kabel hat keine freie Ader zum Anschließen.	Le câble n'a aucun conducteur libre à raccorder.	El cable no tiene ningún conductor libre que conectar.

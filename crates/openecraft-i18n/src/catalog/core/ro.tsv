@@ -3386,3 +3386,6 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
+{}: both ends are on the strip {}	{}: ambele capete sunt pe șirul de cleme {}
+{}: its cores run between several pairs of terminal strips	{}: conductoarele leagă mai multe perechi de șiruri de cleme
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: niciun conductor nu leagă încă două șiruri de cleme; desenați mai întâi o conexiune a cablului

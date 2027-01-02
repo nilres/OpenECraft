@@ -4367,3 +4367,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+Connect free cores to spare terminals	Anslut lediga ledare till reservplintar
+Cores connected: {}, new spare terminals: {}.	Anslutna ledare: {}, nya reservplintar: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Varje ledig ledare får en ny reservplint på kabelns båda plintrader, att placera senare
+Shield cores left free: {}	Skärmledare som lämnats lediga: {}
+The cable has no free core to connect.	Kabeln har ingen ledig ledare att ansluta.

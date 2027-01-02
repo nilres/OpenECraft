@@ -9,7 +9,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::core_rules;
+use openecraft_core::{core_rules, spare_ends};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
@@ -434,6 +434,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dry_run", Kind::Bool, tr_const!("Only list the cores, change nothing")),
         ],
         run: reassign_cores,
+    },
+    CtxSpec {
+        name: "connect_spare_cores",
+        help: tr_const!("Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the terminals, change nothing")),
+        ],
+        run: connect_spare_cores,
     },
     CtxSpec {
         name: "set_core_spare",
@@ -1879,9 +1888,11 @@ fn no_core(core: &str, tag: &str) -> String {
 
 fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     let c = &prj.cables[cable_index(prj, a.req("cable"))?];
+    let unplaced = openecraft_core::line::unplaced(prj);
     let cores: Vec<Value> = c.core_list().iter().map(|name| {
         let row = c.core_row(name);
-        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare),
+        let ends = unplaced.iter().find(|u| u.cable == c.tag && u.core == *name).map(|u| &u.names);
+        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare_terminals": ends, "spare": row.is_some_and(|r| r.spare),
                 "color": row.map_or("", |r| r.color.as_str()), "cross_section": row.map_or("", |r| r.cross_section.as_str()) })
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
@@ -1949,6 +1960,30 @@ fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     ctx.edit(|prj| {
         core_rules::apply(prj, &tag, &plan);
+        Ok(answer)
+    })
+}
+
+fn connect_spare_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let id = prj.cables[cable_index(prj, &tag)?].id;
+    let plan = spare_ends::plan(prj, &drawn(prj), &tag)?;
+    let answer = json!({
+        "cable": tag,
+        "strips": plan.strips,
+        "connected": plan.cores.iter().map(|c| json!({ "core": c.core, "terminals": c.terminals, "pe": c.pe })).collect::<Vec<_>>(),
+        "shields_left": plan.shields,
+    });
+    if plan.cores.is_empty() || a.flag("dry_run") {
+        return Ok(answer);
+    }
+    let released = openecraft_core::ops::cable_released(prj, id);
+    if !released.is_empty() {
+        return Err(released.refuse());
+    }
+    ctx.edit(|prj| {
+        spare_ends::apply(prj, &tag, &plan)?;
         Ok(answer)
     })
 }

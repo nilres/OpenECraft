@@ -119,8 +119,25 @@ pub fn generate(prj: &mut Project, strip: &str, pattern: &Pattern) -> Result<Vec
     Ok(blocks)
 }
 
+/// Adds the terminals `new` (designation, protective earth) at the end of `strip`, on no page yet; gives their ids.
+pub(crate) fn append(prj: &mut Project, strip: &str, new: &[(String, bool)]) -> Result<Vec<u64>, String> {
+    let before = strips::all_terminals(prj, strip);
+    let mut made = Vec::new();
+    for (label, pe) in new {
+        made.push(add_symbol(prj, strip, label, if *pe { strips::PE_SYMBOL } else { "term" }, 1, 0)?);
+    }
+    let list = strips::all_terminals(prj, strip);
+    if !list[before.len()..].iter().map(|t| t.id).eq(made.iter().copied()) {
+        store_at_end(prj, &before, &made, &list);
+    }
+    Ok(made)
+}
+
 fn add(prj: &mut Project, strip: &str, label: &str, level: u8, base: u64) -> Result<u64, String> {
-    let sym = if label.contains("PE") { strips::PE_SYMBOL } else { "term" };
+    add_symbol(prj, strip, label, if label.contains("PE") { strips::PE_SYMBOL } else { "term" }, level, base)
+}
+
+fn add_symbol(prj: &mut Project, strip: &str, label: &str, sym: &str, level: u8, base: u64) -> Result<u64, String> {
     let def = prj.symbol(sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", sym))?;
     let id = prj.new_id();
     let mut s = SymbolInst { id, label: label.to_string(), level: (level > 1).then_some(level), block: base, ..ops::symbol_preview(prj, &def) };
@@ -141,6 +158,11 @@ fn keep_together(prj: &mut Project, strip: &str, before: &[Terminal], made: &[u6
     if together {
         return;
     }
+    store_at_end(prj, before, made, &list);
+}
+
+/// Puts the terminals `made` after those of `before`; `list`: all of the strip.
+fn store_at_end(prj: &mut Project, before: &[Terminal], made: &[u64], list: &[Terminal]) {
     let order: Vec<Terminal> = before.iter().chain(made.iter().filter_map(|id| list.iter().find(|t| t.id == *id))).cloned().collect();
     let moved: Vec<bool> = order.iter().map(|t| made.contains(&t.id)).collect();
     strips::store_order_of_all(prj, &order, &moved);

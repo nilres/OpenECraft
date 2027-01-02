@@ -1071,7 +1071,9 @@ couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquel
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
-`dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`dry_run`. `connect_spare_cores` (`cable`, `dry_run`) donne à chaque conducteur libre d'un câble entre deux borniers une nouvelle
+borne de réserve sur les deux, encore sur aucune page ; la commande les liste dans `connected` et les conducteurs de blindage libres dans
+`shields_left`, et `list_cable_cores` nomme les bornes dans `spare_terminals`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de

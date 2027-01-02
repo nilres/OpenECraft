@@ -4233,3 +4233,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Connect free cores to spare terminals	空き芯線を予備端子に接続
+Cores connected: {}, new spare terminals: {}.	接続した芯線: {}、新しい予備端子: {}。
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	空き芯線ごとに、ケーブルの両方の端子台に新しい予備端子が付きます。後で配置します
+Shield cores left free: {}	空きのままのシールド芯線: {}
+The cable has no free core to connect.	このケーブルには接続する空き芯線がありません。

@@ -4367,3 +4367,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
+Connect free cores to spare terminals	Tilslut frie ledere til reserveklemmer
+Cores connected: {}, new spare terminals: {}.	Tilsluttede ledere: {}, nye reserveklemmer: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
+Shield cores left free: {}	Skærmledere, der forbliver frie: {}
+The cable has no free core to connect.	Kablet har ingen fri leder at tilslutte.

@@ -4226,3 +4226,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
+Connect free cores to spare terminals	将空闲线芯连接到备用端子
+Cores connected: {}, new spare terminals: {}.	已连接的线芯：{}，新的备用端子：{}。
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	每根空闲线芯在电缆的两个端子排上各得到一个新的备用端子，稍后放置
+Shield cores left free: {}	仍然空闲的屏蔽线芯：{}
+The cable has no free core to connect.	该电缆没有可连接的空闲线芯。

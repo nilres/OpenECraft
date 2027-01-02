@@ -4372,3 +4372,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
+Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
+Shield cores left free: {}	Żyły ekranu pozostawione wolne: {}
+The cable has no free core to connect.	Kabel nie ma wolnej żyły do podłączenia.

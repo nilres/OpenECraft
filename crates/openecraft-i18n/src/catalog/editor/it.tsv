@@ -4367,3 +4367,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
+Connect free cores to spare terminals	Collega i conduttori liberi a morsetti di riserva
+Cores connected: {}, new spare terminals: {}.	Conduttori collegati: {}, nuovi morsetti di riserva: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Ogni conduttore libero riceve un nuovo morsetto di riserva su entrambe le morsettiere del cavo, da posizionare in seguito
+Shield cores left free: {}	Conduttori di schermo rimasti liberi: {}
+The cable has no free core to connect.	Il cavo non ha conduttori liberi da collegare.

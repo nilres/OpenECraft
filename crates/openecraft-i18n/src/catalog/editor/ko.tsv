@@ -4228,3 +4228,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Connect free cores to spare terminals	빈 심선을 예비 단자에 연결
+Cores connected: {}, new spare terminals: {}.	연결된 심선: {}, 새 예비 단자: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	빈 심선마다 케이블의 두 단자대에 새 예비 단자가 생기며 나중에 배치합니다
+Shield cores left free: {}	비어 있는 차폐 심선: {}
+The cable has no free core to connect.	케이블에 연결할 빈 심선이 없습니다.

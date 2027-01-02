@@ -1974,3 +1974,5 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Beköti egy két sorkapocs közötti kábel szabad ereit: mindegyik új tartalék kapcsot kap mindkét sorkapcson, még egyetlen oldalon sem, a védővezető ér védőföldelő kapcsot. Megnevezi a szabad árnyékoló ereket, amelyek szabadon maradnak
+Only list the terminals, change nothing	Csak a kapcsok felsorolása, semmi sem változik

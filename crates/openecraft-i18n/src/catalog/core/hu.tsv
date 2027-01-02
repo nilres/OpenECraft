@@ -3384,3 +3384,6 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
+{}: both ends are on the strip {}	{}: mindkét vége a(z) {} sorkapcson van
+{}: its cores run between several pairs of terminal strips	{}: az erek több sorkapocspár között futnak
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: még egyetlen ér sem köt össze két sorkapcsot; először rajzolja meg a kábel egyik kapcsolatát

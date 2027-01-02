@@ -1978,3 +1978,5 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Podłącza wolne żyły kabla między dwiema listwami zaciskowymi: każda otrzymuje na obu listwach nowy zacisk rezerwowy, jeszcze na żadnej stronie, a żyła ochronna zacisk ochronny. Podaje wolne żyły ekranu, które pozostają wolne
+Only list the terminals, change nothing	Tylko wyświetlić zaciski, nic nie zmieniać

@@ -4363,3 +4363,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Connect free cores to spare terminals	Připojit volné žíly na rezervní svorky
+Cores connected: {}, new spare terminals: {}.	Připojené žíly: {}, nové rezervní svorky: {}.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Každá volná žíla dostane na obou svorkovnicích kabelu novou rezervní svorku k pozdějšímu umístění
+Shield cores left free: {}	Stínicí žíly ponechané volné: {}
+The cable has no free core to connect.	Kabel nemá žádnou volnou žílu k připojení.
