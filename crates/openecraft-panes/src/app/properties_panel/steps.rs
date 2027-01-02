@@ -80,10 +80,14 @@ impl SymbolFields {
     /// Writes what differs from `before` to the symbol, the label and the text to its function.
     fn put(self, before: &SymbolFields, prj: &mut Project, pi: usize, si: usize) -> Result<(), String> {
         if self.label != before.label || self.function_text != before.function_text {
+            let renamed = self.label != before.label;
             let f = function_mut(prj, pi, si)?;
             let (id, label) = (f.id, std::mem::replace(&mut f.label, self.label));
             f.function_text = self.function_text;
             openecraft_core::model::plugs::relabelled(prj, id, &label);
+            if renamed {
+                openecraft_core::references::join_order(prj, &[id].into());
+            }
         }
         let s = &mut prj.pages[pi].symbols[si];
         s.pins = self.pins;

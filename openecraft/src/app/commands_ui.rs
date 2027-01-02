@@ -10,6 +10,7 @@ use openecraft_core::spatial::SnapKind;
 use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 use super::plugins_ui::run_named;
+use openecraft_panes::app::page_types_ui;
 use serde_json::json;
 use std::sync::Arc;
 
@@ -1822,6 +1823,97 @@ impl App {
         self.backstage = None;
     }
 
+    /// The New page menu: an entry or a menu per page type, the sub-page and the page templates by their type.
+    fn new_page_menu(&mut self, ctx: &egui::Context, ui: &mut egui::Ui) {
+        for (label, t) in page_types_ui::new_page_types(&self.session.prj) {
+            let key = if t.base.is_empty() { "" } else { t.key.as_str() };
+            let entry = (label, RichText::new(t.origin.title()).weak());
+            let r = match t.base_key() {
+                "report" => ui.menu_button(entry, |ui| {
+                    for (k, title) in super::windows::report_list(&self.session, "") {
+                        if ui.button(title).clicked() {
+                            self.add_page_of(PageKind::Report(k), key);
+                            ui.close();
+                        }
+                    }
+                }),
+                "mounting" => ui.menu_button(entry, |ui| self.new_enclosure_page_menu(ui, PageKind::Mounting, key)),
+                "drilling" => ui.menu_button(entry, |ui| self.new_enclosure_page_menu(ui, PageKind::Drilling, key)),
+                "model_view" => ui.menu_button(entry, |ui| self.new_enclosure_page_menu(ui, PageKind::Model, key)),
+                "installation_plan" => ui.menu_button(entry, |ui| self.new_plan_page_menu(ctx, ui, key)),
+                base => {
+                    let r = ui.button(entry).on_hover_text(t.hint());
+                    if r.clicked() {
+                        match base {
+                            // Asks for the file; a page of a type of the project gets it in its properties.
+                            "document" if key.is_empty() => self.run(ctx, Cmd::NewDocumentPage),
+                            "document" => self.add_page_of(PageKind::Document, key),
+                            "cover" => self.add_page_of(PageKind::Cover, key),
+                            "overview" => self.add_page_of(PageKind::Overview, key),
+                            "graphic" => self.add_page_of(PageKind::Graphic, key),
+                            _ => self.add_page_of(PageKind::Schematic, key),
+                        }
+                        ui.close();
+                    }
+                    continue;
+                }
+            };
+            r.response.on_hover_text(t.hint());
+        }
+        ui.separator();
+        self.cmd_button(ui, Cmd::NewSubPage);
+        ui.menu_button(tr("New page from template"), |ui| {
+            for (of, templates) in page_types_ui::templates_by_type(&self.session.prj) {
+                ui.weak(page_types_ui::marked(&of.title(), &of)).on_hover_text(of.hint());
+                for t in templates {
+                    let title = openecraft_canvas::with_standard(&self.session.prj, "page_template", &t.name, openecraft_core::page_templates::display_name(&t.name));
+                    if ui.button(title).on_hover_text(of.hint()).clicked() {
+                        self.insert_template(ctx, &t);
+                        ui.close();
+                    }
+                }
+            }
+        });
+    }
+
+    /// The enclosures a new page of `kind` and the page type `key` can show.
+    fn new_enclosure_page_menu(&mut self, ui: &mut egui::Ui, kind: fn(u64) -> PageKind, key: &str) {
+        let encs: Vec<(u64, String)> = self.session.prj.layout.enclosures.iter().map(|e| (e.id, e.name.clone())).collect();
+        for (id, name) in &encs {
+            if ui.button(name.as_str()).clicked() {
+                self.add_page_of(kind(*id), key);
+                ui.close();
+            }
+        }
+        if encs.is_empty() {
+            ui.weak(tr("Create an enclosure in the panel layout first."));
+        }
+    }
+
+    /// The levels a new installation plan page of the page type `key` can show: the floor plan is drawn from the
+    /// rooms of the level, and what is dragged on the page moves in the layout.
+    fn new_plan_page_menu(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, key: &str) {
+        let levels = openecraft_core::installation::plan_levels(&self.session.prj);
+        let mut buildings: Vec<String> = levels.iter().map(|l| l.building.clone()).collect();
+        buildings.dedup();
+        for building in &buildings {
+            let of: Vec<_> = levels.iter().filter(|l| &l.building == building).collect();
+            for l in &of {
+                if ui.button(format!("{} {}", l.building, l.level)).clicked() {
+                    self.add_page_of(PageKind::InstallationPlan(l.id), key);
+                    ui.close();
+                }
+            }
+            if key.is_empty() && of.len() > 1 && ui.button(tr_fmt!("All levels of {}", building)).on_hover_text(tr("A page for every level that has none yet")).clicked() {
+                self.add_plan_pages(ctx, building);
+                ui.close();
+            }
+        }
+        if levels.is_empty() {
+            ui.weak(tr("Create a building with rooms in the layout first."));
+        }
+    }
+
     /// The menu of a menu command (ribbon, context menus).
     #[allow(clippy::too_many_lines)]
     pub(super) fn cmd_menu(&mut self, ui: &mut egui::Ui, cmd: Cmd) {
@@ -1856,76 +1948,7 @@ impl App {
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::GoTo => self.go_to_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
-            Cmd::NewPage => {
-                for (label, kind) in [
-                    (tr("New schematic page"), PageKind::Schematic),
-                    (tr("New cover sheet"), PageKind::Cover),
-                    (tr("New overview page"), PageKind::Overview),
-                    (tr("New graphics page"), PageKind::Graphic),
-                ] {
-                    if ui.button(label).clicked() {
-                        self.add_page(kind);
-                        ui.close();
-                    }
-                }
-                for c in [Cmd::NewSubPage, Cmd::NewDocumentPage] {
-                    self.cmd_button(ui, c);
-                }
-                ui.menu_button(tr("New page from template"), |ui| {
-                    for t in openecraft_core::page_templates::all(&self.session.prj) {
-                        let title = openecraft_canvas::with_standard(&self.session.prj, "page_template", &t.name, openecraft_core::page_templates::display_name(&t.name));
-                        if ui.button(title).on_hover_text(t.kind.label()).clicked() {
-                            self.insert_template(ui.ctx(), &t);
-                            ui.close();
-                        }
-                    }
-                });
-                ui.menu_button(tr("New report page"), |ui| {
-                    for (k, title) in super::windows::report_list(&self.session, "") {
-                        if ui.button(title).clicked() {
-                            self.add_page(PageKind::Report(k));
-                            ui.close();
-                        }
-                    }
-                });
-                for (menu, kind) in [(tr("New mounting layout page"), PageKind::Mounting as fn(u64) -> PageKind), (tr("New drilling pattern page"), PageKind::Drilling), (tr("New model view page"), PageKind::Model)] {
-                    ui.menu_button(menu, |ui| {
-                        let encs: Vec<(u64, String)> = self.session.prj.layout.enclosures.iter().map(|e| (e.id, e.name.clone())).collect();
-                        for (id, name) in encs {
-                            if ui.button(name).clicked() {
-                                self.add_page(kind(id));
-                                ui.close();
-                            }
-                        }
-                        if self.session.prj.layout.enclosures.is_empty() {
-                            ui.weak(tr("Create an enclosure in the panel layout first."));
-                        }
-                    });
-                }
-                // The floor plan of a level of a building as a page: drawn from its rooms,
-                // and what is dragged on the page moves in the layout.
-                ui.menu_button(tr("New installation plan page"), |ui| {
-                    let levels = openecraft_core::installation::plan_levels(&self.session.prj);
-                    let mut buildings: Vec<String> = levels.iter().map(|l| l.building.clone()).collect();
-                    buildings.dedup();
-                    for building in &buildings {
-                        let of: Vec<_> = levels.iter().filter(|l| &l.building == building).collect();
-                        for l in &of {
-                            if ui.button(format!("{} {}", l.building, l.level)).clicked() {
-                                self.add_page(PageKind::InstallationPlan(l.id));
-                                ui.close();
-                            }
-                        }
-                        if of.len() > 1 && ui.button(tr_fmt!("All levels of {}", building)).on_hover_text(tr("A page for every level that has none yet")).clicked() {
-                            self.add_plan_pages(&ctx, building);
-                            ui.close();
-                        }
-                    }
-                    if levels.is_empty() {
-                        ui.weak(tr("Create a building with rooms in the layout first."));
-                    }
-                });
-            }
+            Cmd::NewPage => self.new_page_menu(&ctx, ui),
             Cmd::Align | Cmd::Distribute => {
                 if let Some(e) = super::arrange_ui::arrange_menu(&mut self.session, &self.plugins, &self.editor.selection, cmd, ui) {
                     self.notify_error(&ctx, e);

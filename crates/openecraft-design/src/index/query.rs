@@ -44,6 +44,7 @@ pub struct PageIndex {
     devices: BTreeMap<String, DeviceEntry>,
     interruptions: BTreeMap<String, Vec<Loc>>,
     star_sources: BTreeMap<String, Vec<Loc>>,
+    by_hand: BTreeMap<String, Vec<(Loc, String)>>,
     cable_lines: BTreeMap<String, Vec<Loc>>,
 }
 
@@ -70,6 +71,9 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
                 idx.interruptions.entry(s.interruption_key()).or_default().push(loc);
                 if crate::references::star_source(s) {
                     idx.star_sources.entry(s.interruption_key()).or_default().push(loc);
+                }
+                if !s.sort_key.is_empty() {
+                    idx.by_hand.entry(s.interruption_key()).or_default().push((loc, s.sort_key.clone()));
                 }
             }
         } else if let Some(role) = device_role(scope, &def, s) {
@@ -103,6 +107,9 @@ fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
         }
         for (name, locs) in &part.star_sources {
             idx.star_sources.entry(name.clone()).or_default().extend(locs.iter().map(at));
+        }
+        for (name, keyed) in &part.by_hand {
+            idx.by_hand.entry(name.clone()).or_default().extend(keyed.iter().map(|(l, key)| (at(l), key.clone())));
         }
         for (tag, locs) in &part.cable_lines {
             idx.cable_lines.entry(tag.clone()).or_default().extend(locs.iter().map(at));
@@ -154,6 +161,12 @@ fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mu
         if old.star_sources.get(name) != new.star_sources.get(name) {
             let locs = new.star_sources.get(name).into_iter().flatten().map(at).collect();
             patch_entry(&mut idx.star_sources, name, |l| l.page, pi, locs);
+        }
+    }
+    for name in &both(&old.by_hand, &new.by_hand) {
+        if old.by_hand.get(name) != new.by_hand.get(name) {
+            let keyed = new.by_hand.get(name).into_iter().flatten().map(|(l, key)| (at(l), key.clone())).collect();
+            patch_entry(&mut idx.by_hand, name, |(l, _)| l.page, pi, keyed);
         }
     }
     for tag in &both(&old.cable_lines, &new.cable_lines) {

@@ -103,9 +103,9 @@ Angle in degrees, counter-clockwise	角度（度），逆时针
 Another machine id (snake_case) than the one of the file, to have both	与文件中不同的机器 ID (snake_case)，以便两者都保留
 As list_designation_schemes shows it	与 list_designation_schemes 显示的形式相同
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	向属性编辑器查询一个对象：它提供的值、其对话框的字段，或所给字段的值。不做任何更改：由 set_properties 写入值
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	方面和 page_type，以逗号分隔，例如 page_type,function,location,document；留空：每个页标识一个层级
 Aspects separated by commas, e.g. function,location	方面，以逗号分隔，例如 function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	方面，以逗号分隔，例如 function,location,document（document：页标识中的文档类型 &；省略它会删除其代码）
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	方面，以逗号分隔，例如 function,location,document；留空：每个页标识一个层级
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	将功能定义分配给已放置的符号（采用标识和方案）
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	将部件分配给设备（来自项目、内置目录或部件服务器）
 Asynchronous motors add to the short-circuit current	异步电机会增大短路电流
@@ -564,6 +564,7 @@ Gives a building a lightning protection system or changes it: its class, the num
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	为机柜添加另一个机柜有而它没有的安装平面、安装板区域和元素设置（紧固、钻孔图、碰撞类别、关闭和优先的线槽）；不添加任何元素，需要手动完成的内容列在 open 中
 Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	以文件文本的形式给出导线和设备的编号方案，import_designation_scheme 和窗格 Schemes 可将其读入另一个项目
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	为项目的页模板指定基于其类型的内置类型的页类型，用于由它创建的页；含有功能的模板不接受图形类型
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
 Gives parts of the project a class of a classification system and, with a scheme, its product group; an empty class removes it	为项目的部件指定分类系统的类别，有方案时还指定其产品组；空类别将其删除
@@ -1218,8 +1219,6 @@ Page name (default: next number)	页名（默认：下一个编号）
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
 Page the copies go to (default: the same page)	副本放置到的页（默认：同一页）
 Page to move it to (default: its page)	要移到的页（默认：符号所在的页）
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
-Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is not among the pages to copy	页 {} 不在要复制的页中
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	页码在新结构中已被使用的页面获得那里的下一个空闲页码；否则拒绝移动（默认 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	带后缀的页 (3.a) 保持为前一页的子页（默认 true）

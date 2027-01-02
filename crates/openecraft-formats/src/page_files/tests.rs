@@ -97,3 +97,15 @@ fn a_file_is_named_after_the_columns_of_its_page() {
     assert_eq!(each.iter().collect::<HashSet<_>>().len(), 4, "{each:?}");
     assert_eq!(frame::with_column_offsets(&prj, named), each);
 }
+
+#[test]
+fn a_page_type_is_a_folder_with_its_name() {
+    let mut prj = project(&["page_type"], &PAGES);
+    for page in prj.pages.iter_mut() {
+        page.kind = openecraft_core::model::PageKind::Schematic;
+    }
+    // The type says nothing of the structure, which stays in the name.
+    assert_eq!(named(&prj, true)[0], "Schematic/=A1+CAB1_1.dxf");
+    prj.structures.page_tree = vec!["=".into(), "+".into(), "page_type".into()];
+    assert_eq!(named(&prj, true)[0], "=A1/+CAB1/Schematic/1.dxf");
+}

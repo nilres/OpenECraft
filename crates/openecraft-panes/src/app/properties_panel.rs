@@ -1039,7 +1039,18 @@ impl PropertiesState<'_> {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
                                 typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
-                                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
+                                ui.horizontal(|ui| {
+                                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
+                                    if intr {
+                                        ui.menu_button(tr("Names"), |ui| {
+                                            if let Some(name) = super::drawing_ui::interruption_names(ui, &self.session.prj, idx) {
+                                                edited.label = name;
+                                            }
+                                        })
+                                        .response
+                                        .on_hover_text(tr("The names of the interruption points of the project, those without a counterpart first"));
+                                    }
+                                });
                             }
                         });
                         ui.end_row();
@@ -1467,6 +1478,7 @@ impl PropertiesState<'_> {
                 }
                 if intr {
                     self.interruption_texts(ui, pi, &[si]);
+                    self.interruption_order(ui, idx, pi, s.id);
                 }
             });
         }
