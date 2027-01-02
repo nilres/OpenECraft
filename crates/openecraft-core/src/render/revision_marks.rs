@@ -500,6 +500,9 @@ impl Draw for Restyled<'_> {
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.inner.link_url(min, max, url);
     }
+    fn link_document(&mut self, min: P, max: P, name: &str) {
+        self.inner.link_document(min, max, name);
+    }
     fn image(&mut self, img: &ImageItem) {
         self.inner.image(img);
     }
