@@ -2,6 +2,7 @@
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
+- - closes a loop, not to scale	- - schließt eine Schleife, nicht maßstäblich	- - ferme une boucle, pas à l'échelle	- - cierra un bucle, no a escala
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas
@@ -4232,6 +4233,7 @@ Within a suite, wall mounted, roof covered	Innerhalb einer Reihe, Wandmontage, D
 Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}	Ohne Bitbreite ist das Startbit eines der Bits eines Bytes, 0 bis 7, nicht {}	Sans largeur de bits, le bit de départ est l'un des bits d'un octet, de 0 à 7, et non {}	Sin ancho de bits, el bit inicial es uno de los bits de un byte, de 0 a 7, no {}
 Without a branch a commit would belong to none and get lost: switch to a branch with git, then commit here	Ohne Zweig gehört ein Commit zu keinem und geht verloren: Wechseln Sie mit git auf einen Zweig, dann committen Sie hier	Sans branche, un commit n'appartiendrait à aucune et se perdrait : passez sur une branche avec git, puis faites le commit ici	Sin rama, un commit no pertenecería a ninguna y se perdería: cambie a una rama con git y después haga el commit aquí
 Without a branch there is no pull request: create a branch first	Ohne Zweig gibt es keinen Pull Request: Erzeugen Sie zuerst einen Zweig	Sans branche, il n'y a pas de pull request : créez d'abord une branche	Sin una rama no hay pull request: cree primero una rama
+Without a node: {}	Ohne Knoten: {}	Sans nœud : {}	Sin nodo: {}
 Without sensor / actuator search	Ohne Sensor-/Aktorsuche	Sans recherche de capteur / actionneur	Sin búsqueda de sensor / actuador
 Word document	Word-Dokument	Document Word	Documento de Word
 Working line	Arbeitsleitung	Conduite de travail	Línea de trabajo

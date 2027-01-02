@@ -2,6 +2,7 @@
 (any)	(libovolné)
 (missing main function)	(chybí hlavní funkce)
 (no part)	(bez artiklu)
+- - closes a loop, not to scale	- - uzavírá smyčku, není v měřítku
 // branch not to scale	// větev není v měřítku
 1 · First circuit: push buttons and lamps	1 · První obvod: tlačítka a kontrolky
 10 · Pump room	10 · Čerpací místnost
@@ -2788,6 +2789,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Uvnitř řady, volně stojící
 Within a suite, wall mounted	Uvnitř řady, montáž na stěnu
 Within a suite, wall mounted, roof covered	Uvnitř řady, montáž na stěnu, zakrytá střecha
+Without a node: {}	Bez uzlu: {}
 Word document	Dokument Word
 Working line	Pracovní vedení
 Workshop, fine work	Dílna, jemné práce
