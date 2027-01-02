@@ -73,6 +73,8 @@ pub enum Step {
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// The interruption points of a name in the order given, or with `true` in schematic order again.
+    InterruptionOrder(Vec<u64>, bool),
     /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
     Run(&'static str, serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
@@ -90,7 +92,7 @@ pub enum Step {
     /// The device renamed.
     RenameDevice(String, String),
     /// The device joined with the device of the second tag.
-    MergeDevice(String, String),
+    MergeDevice(String, String, Vec<String>),
     /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
     RegionValue { page: usize, id: u64, key: String, value: String },
     /// The own value of a property of the symbol of that id (key, value; empty removes it).
@@ -402,6 +404,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
             Ok(Done::Nothing)
         }
+        Step::InterruptionOrder(ids, schematic) => {
+            run_named(session, plugins, "sort_interruption_points", json!({ "ids": ids, "schematic": schematic }))?;
+            Ok(Done::Nothing)
+        }
         Step::Run(name, args) => {
             run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
@@ -451,8 +457,8 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;
             Ok(Done::Nothing)
         }
-        Step::MergeDevice(old, new) => {
-            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true }))?;
+        Step::MergeDevice(old, new, take) => {
+            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true, "take": take }))?;
             Ok(Done::Nothing)
         }
         Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),

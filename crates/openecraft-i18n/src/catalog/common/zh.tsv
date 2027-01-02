@@ -163,6 +163,7 @@ Controller	控制器
 Cooling	冷却
 Copper	铜
 Copper bars	铜排
+Copy	复制
 Core	芯线
 Cores	芯线
 Corner	角
@@ -231,6 +232,7 @@ Documentation	文档
 Documents	文档
 Done	完成
 Door	柜门
+Door (inside)	柜门（内侧）
 Door cutout	柜门开孔
 Download	下载
 Download the report as an Excel workbook	将报告下载为 Excel 工作簿
@@ -313,6 +315,7 @@ Function definitions	功能定义
 Function template	功能模板
 Function test	功能测试
 Function text	功能文本
+Function texts	功能文本
 Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
@@ -690,11 +693,13 @@ Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
+Part {} exists already	部件 {} 已存在
 Partition	隔板
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
+Paste	粘贴
 Phase sequence	相序
 Phases	相
 Phone	电话
