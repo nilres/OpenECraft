@@ -1456,7 +1456,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
             v.push((tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key), vec![t.id, list[b].id]));
         }
     }
-    v.extend(areas::findings(prj, strip).into_iter().map(|(text, _)| text));
+    v.extend(areas::findings(prj, strip));
     v
 }
 
