@@ -908,6 +908,7 @@ Description {}	Опис {}
 Descriptions	Описи
 Deselect	Скасувати вибір
 Designation side	Сторона позначення
+Designations from a list	Позначення зі списку
 Designations of the parts	Позначення з виробів
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Designations with letters	Позначення з літерами
@@ -2244,6 +2245,7 @@ On the roof, joined to the air-termination conductors; move it to its place	На
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Увімкнено: A1.1 стає A3.1, коли A1 стає A3. Вимкнено: A1.1 залишається
 One category a line, shown first in this order	Одна категорія на рядок, показуються першими в цьому порядку
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один лічильник для різних літерних кодів (-K1, -KT2, -KA3)
+One designation per line	Одне позначення в рядку
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
 One leaf	Одна стулка
 One length for the rails, ducts and busbars selected	Одна довжина для вибраних рейок, каналів і збірних шин
@@ -3545,6 +3547,7 @@ The file could not be imported as parts.	Не вдалося імпортува�
 The file has settings this version does not know, they are left out: {}	У файлі є налаштування, невідомі цій версії, їх пропущено: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не належить до жодного з форматів, з яких читаються вироби: CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP-пакет конфігуратора корпусів.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Перша головна функція та блок пристрою, а не список усіх; допоміжні контакти головної функції перелічуються завжди
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Перше отримує перший рядок, що нумерується; рядки після останнього залишаються як є
 The folder holds no project folder (.oecproj file).	У папці немає папки проєкту (файлу .oecproj).
 The folder holds several project folders: choose the folder of one of them.	У папці кілька папок проєктів: виберіть папку одного з них.
 The form comes from the standard {}: make a new scheme of it to change it	Форма походить зі стандарту {}: щоб змінити її, створіть з неї нову схему

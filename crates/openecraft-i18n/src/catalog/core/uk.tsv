@@ -2478,6 +2478,8 @@ The corner radius is at most half the short side: {} mm	Радіус кута н
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The designation {} is in the list twice	Позначення {} є у списку двічі
+The designation {} of the list is that of one that is not numbered	Позначення {} зі списку належить елементу, який не нумерується
 The device pages have the property {} twice	Сторінки пристроїв містять властивість {} двічі
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
@@ -2966,6 +2968,7 @@ Wrong number of values for {}	Неправильна кількість знач
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
 Zener diode	Стабілітрон
+\"{}\" cannot be a designation of the list: it is empty or has a @, ? or comma	\"{}\" не може бути позначенням списку: воно порожнє або містить @, ? чи кому
 \"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" не може бути кінцем назви програми: дозволено від 1 до {} літер від A до Z, цифр, - і _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не є винятком: потрібні діаметр та інструмент, напр. 4.1 T4
 \"{}\" is no setting	\"{}\" не є налаштуванням

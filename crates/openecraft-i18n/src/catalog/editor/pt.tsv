@@ -909,6 +909,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations from a list	Designações de uma lista
 Designations of the parts	Designações das peças
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Designations with letters	Designações com letras
@@ -2245,6 +2246,7 @@ On the roof, joined to the air-termination conductors; move it to its place	No t
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Ligado: A1.1 passa a A3.1 quando A1 passa a A3. Desligado: A1.1 fica
 One category a line, shown first in this order	Uma categoria por linha, mostradas primeiro nesta ordem
 One counter for different identifying letters (-K1, -KT2, -KA3)	Um só contador para letras de identificação diferentes (-K1, -KT2, -KA3)
+One designation per line	Uma designação por linha
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
 One leaf	Uma folha
 One length for the rails, ducts and busbars selected	Um só comprimento para os trilhos, canaletas e barramentos selecionados
@@ -3546,6 +3548,7 @@ The file could not be imported as parts.	O arquivo não pôde ser importado como
 The file has settings this version does not know, they are left out: {}	O arquivo tem configurações que esta versão não conhece; elas são omitidas: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	O arquivo não está em nenhum dos formatos dos quais as peças são lidas: CSV, JSON, BMEcat, XML do EPLAN, EDZ ou o pacote ZIP de um configurador de gabinetes.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	A primeira função principal e caixa de dispositivo, não uma lista de todas; os contatos auxiliares de uma função principal são sempre listados
+The first one goes to the first row that is numbered; rows after the last one stay as they are	A primeira vai para a primeira linha numerada; as linhas depois da última ficam como estão
 The folder holds no project folder (.oecproj file).	A pasta não contém nenhuma pasta de projeto (arquivo .oecproj).
 The folder holds several project folders: choose the folder of one of them.	A pasta contém várias pastas de projeto: escolha a pasta de uma delas.
 The form comes from the standard {}: make a new scheme of it to change it	O formulário vem da norma {}: crie um novo esquema a partir dele para alterá-lo

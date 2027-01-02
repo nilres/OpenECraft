@@ -910,6 +910,7 @@ Description {}	Leírás {}
 Descriptions	Leírások
 Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
+Designations from a list	Megnevezések listából
 Designations of the parts	Az alkatrészek megnevezései
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Designations with letters	Betűs megnevezések
@@ -2249,6 +2250,7 @@ On the roof, joined to the air-termination conductors; move it to its place	A te
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Be: A1.1-ből A3.1 lesz, ha A1-ből A3 lesz. Ki: A1.1 marad
 One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
 One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
+One designation per line	Soronként egy megnevezés
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
 One length for the rails, ducts and busbars selected	Egy hossz a kijelölt síneknek, csatornáknak és gyűjtősíneknek
@@ -3551,6 +3553,7 @@ The file could not be imported as parts.	A fájlt nem sikerült alkatrészként 
 The file has settings this version does not know, they are left out: {}	A fájlban olyan beállítások vannak, amelyeket ez a verzió nem ismer, ezek kimaradnak: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Az első főfunkció és eszközdoboz, nem az összes listája; a főfunkció segédérintkezői mindig szerepelnek
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Az elsőt az első számozott sor kapja; az utolsó utáni sorok változatlanok maradnak
 The folder holds no project folder (.oecproj file).	A mappa nem tartalmaz projektmappát (.oecproj fájlt).
 The folder holds several project folders: choose the folder of one of them.	A mappa több projektmappát tartalmaz: válassza ki az egyikük mappáját.
 The form comes from the standard {}: make a new scheme of it to change it	Az űrlap a(z) {} szabványból származik: a módosításához készítsen belőle új sémát

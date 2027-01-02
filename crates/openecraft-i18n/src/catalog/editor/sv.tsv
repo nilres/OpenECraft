@@ -910,6 +910,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations from a list	Beteckningar från en lista
 Designations of the parts	Artiklarnas beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Designations with letters	Beteckningar med bokstäver
@@ -2246,6 +2247,7 @@ On the roof, joined to the air-termination conductors; move it to its place	På 
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	På: A1.1 blir A3.1 när A1 blir A3. Av: A1.1 blir kvar
 One category a line, shown first in this order	En kategori per rad, visas först i denna ordning
 One counter for different identifying letters (-K1, -KT2, -KA3)	En räknare för olika kodbokstäver (-K1, -KT2, -KA3)
+One designation per line	En beteckning per rad
 One format per line: objects equal in all of them share a row	Ett format per rad: objekt som är lika i alla delar en rad
 One leaf	Ett blad
 One length for the rails, ducts and busbars selected	En längd för de markerade skenorna, kanalerna och samlingsskenorna
@@ -3550,6 +3552,7 @@ The file could not be imported as parts.	Filen kunde inte importeras som artikla
 The file has settings this version does not know, they are left out: {}	Filen har inställningar som den här versionen inte känner till; de utelämnas: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den första huvudfunktionen och apparatboxen, inte en lista över alla; huvudfunktionens hjälpkontakter listas alltid
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Den första går till den första raden som numreras; rader efter den sista förblir som de är
 The folder holds no project folder (.oecproj file).	Mappen innehåller ingen projektmapp (.oecproj-fil).
 The folder holds several project folders: choose the folder of one of them.	Mappen innehåller flera projektmappar: välj mappen för en av dem.
 The form comes from the standard {}: make a new scheme of it to change it	Formuläret kommer från standarden {}: gör ett nytt schema av det för att ändra det

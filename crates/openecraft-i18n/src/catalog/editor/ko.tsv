@@ -885,6 +885,7 @@ Description {}	설명 {}
 Descriptions	설명
 Deselect	선택 해제
 Designation side	명칭 쪽
+Designations from a list	목록의 명칭
 Designations of the parts	부품의 명칭
 Designations separated by blanks; empty: those of the symbol	공백으로 구분된 명칭, 비워 두면 심볼의 명칭
 Designations with letters	문자가 있는 명칭
@@ -2183,6 +2184,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	지붕 위에서 수뢰 도체에 연결됩니다. 제자리로 옮기세요
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	켜짐: A1이 A3이 되면 A1.1은 A3.1이 됩니다. 꺼짐: A1.1은 그대로입니다
 One counter for different identifying letters (-K1, -KT2, -KA3)	서로 다른 식별 문자에 하나의 카운터 (-K1, -KT2, -KA3)
+One designation per line	한 줄에 명칭 하나
 One format per line: objects equal in all of them share a row	한 줄에 형식 하나: 모두에서 같은 객체는 한 행을 공유
 One leaf	한 날개
 One length for the rails, ducts and busbars selected	선택한 레일, 덕트, 부스바에 같은 길이 적용
@@ -3444,6 +3446,7 @@ The file could not be imported as parts.	파일을 부품으로 가져올 수 �
 The file has settings this version does not know, they are left out: {}	파일에 이 버전이 알지 못하는 설정이 있어 제외합니다: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	모두의 목록이 아니라 첫 번째 주 기능과 장치 박스만; 주 기능의 보조 접점은 항상 나열
+The first one goes to the first row that is numbered; rows after the last one stay as they are	첫 번째 명칭은 번호를 지정하는 첫 번째 행에 사용합니다. 마지막 명칭 이후의 행은 그대로 둡니다
 The form comes from the standard {}: make a new scheme of it to change it	양식은 표준 {}에서 왔습니다. 변경하려면 새 스키마를 만드십시오
 The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
 The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.

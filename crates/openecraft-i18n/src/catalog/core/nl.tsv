@@ -2491,6 +2491,8 @@ The corner radius is at most half the short side: {} mm	De hoekradius is hoogste
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
+The designation {} is in the list twice	De benaming {} staat twee keer in de lijst
+The designation {} of the list is that of one that is not numbered	De benaming {} uit de lijst hoort bij een element dat niet wordt genummerd
 The device pages have the property {} twice	De pagina's van de apparaten hebben de eigenschap {} twee keer
 The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer dan één symbool (blok OEC_SYMBOL)
 The drawing has more than {} MB	De tekening is groter dan {} MB
@@ -2980,6 +2982,7 @@ Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
+\"{}\" cannot be a designation of the list: it is empty or has a @, ? or comma	\"{}\" kan geen benaming van de lijst zijn: ze is leeg of bevat @, ? of een komma
 \"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" kan niet het einde van een programmanaam zijn: toegestaan zijn 1 tot {} letters van A tot Z, cijfers, - en _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" is geen uitzondering: een diameter en een gereedschap, bijv. 4.1 T4
 \"{}\" is no setting	\"{}\" is geen instelling

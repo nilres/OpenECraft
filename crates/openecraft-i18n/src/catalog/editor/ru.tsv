@@ -908,6 +908,7 @@ Description {}	Описание {}
 Descriptions	Описания
 Deselect	Снять выбор
 Designation side	Сторона обозначения
+Designations from a list	Обозначения из списка
 Designations of the parts	Обозначения из изделий
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Designations with letters	Обозначения с буквами
@@ -2244,6 +2245,7 @@ On the roof, joined to the air-termination conductors; move it to its place	На
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Вкл.: A1.1 становится A3.1, когда A1 становится A3. Выкл.: A1.1 остаётся
 One category a line, shown first in this order	Одна категория на строку, показываются первыми в этом порядке
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один счётчик для разных буквенных кодов (-K1, -KT2, -KA3)
+One designation per line	Одно обозначение в строке
 One format per line: objects equal in all of them share a row	Один формат на строку: объекты, равные во всех, делят строку
 One leaf	Одна створка
 One length for the rails, ducts and busbars selected	Одна длина для выбранных реек, каналов и шин
@@ -3545,6 +3547,7 @@ The file could not be imported as parts.	Не удалось импортиро�
 The file has settings this version does not know, they are left out: {}	В файле есть настройки, неизвестные этой версии, они пропущены: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Первая главная функция и блок устройства, а не список всех; вспомогательные контакты главной функции перечисляются всегда
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Первое получает первая нумеруемая строка; строки после последнего остаются как есть
 The folder holds no project folder (.oecproj file).	В папке нет папки проекта (файла .oecproj).
 The folder holds several project folders: choose the folder of one of them.	В папке несколько папок проектов: выберите папку одного из них.
 The form comes from the standard {}: make a new scheme of it to change it	Форма взята из стандарта {}: чтобы изменить её, создайте из неё новую схему

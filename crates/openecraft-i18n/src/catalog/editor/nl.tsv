@@ -910,6 +910,7 @@ Description {}	Beschrijving {}
 Descriptions	Beschrijvingen
 Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
+Designations from a list	Benamingen uit een lijst
 Designations of the parts	Benamingen van de artikelen
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
 Designations with letters	Benamingen met letters
@@ -2246,6 +2247,7 @@ On the roof, joined to the air-termination conductors; move it to its place	Op h
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Aan: A1.1 wordt A3.1 als A1 A3 wordt. Uit: A1.1 blijft
 One category a line, shown first in this order	Eén categorie per regel, eerst getoond in deze volgorde
 One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
+One designation per line	Eén benaming per regel
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
 One leaf	Eén vleugel
 One length for the rails, ducts and busbars selected	Eén lengte voor de geselecteerde rails, goten en stroomrails
@@ -3550,6 +3552,7 @@ The file could not be imported as parts.	Het bestand kon niet als artikelen word
 The file has settings this version does not know, they are left out: {}	Het bestand heeft instellingen die deze versie niet kent; ze worden weggelaten: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	De eerste hoofdfunctie en apparaatbox, geen lijst van alle; de hulpcontacten van een hoofdfunctie worden altijd vermeld
+The first one goes to the first row that is numbered; rows after the last one stay as they are	De eerste gaat naar de eerste rij die wordt genummerd; rijen na de laatste blijven zoals ze zijn
 The folder holds no project folder (.oecproj file).	De map bevat geen projectmap (.oecproj-bestand).
 The folder holds several project folders: choose the folder of one of them.	De map bevat meerdere projectmappen: kies de map van een ervan.
 The form comes from the standard {}: make a new scheme of it to change it	Het formulier komt uit norm {}: maak er een nieuw schema van om het te wijzigen

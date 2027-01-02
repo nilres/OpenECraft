@@ -910,6 +910,7 @@ Description {}	Beskrivelse {}
 Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
+Designations from a list	Betegnelser fra en liste
 Designations of the parts	Artiklernes betegnelser
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Designations with letters	Betegnelser med bogstaver
@@ -2246,6 +2247,7 @@ On the roof, joined to the air-termination conductors; move it to its place	På 
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Til: A1.1 bliver til A3.1, når A1 bliver til A3. Fra: A1.1 bliver stående
 One category a line, shown first in this order	Én kategori pr. linje, vist først i denne rækkefølge
 One counter for different identifying letters (-K1, -KT2, -KA3)	Én tæller for forskellige kendebogstaver (-K1, -KT2, -KA3)
+One designation per line	Én betegnelse pr. linje
 One format per line: objects equal in all of them share a row	Ét format pr. linje: objekter, der er ens i alle, deler en række
 One leaf	Én fløj
 One length for the rails, ducts and busbars selected	Én længde til de markerede skinner, kanaler og samleskinner
@@ -3550,6 +3552,7 @@ The file could not be imported as parts.	Filen kunne ikke importeres som artikle
 The file has settings this version does not know, they are left out: {}	Filen har indstillinger, som denne version ikke kender; de udelades: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den første hovedfunktion og enhedsboks, ikke en liste over alle; en hovedfunktions hjælpekontakter vises altid
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Den første går til den første række, der nummereres; rækker efter den sidste forbliver, som de er
 The folder holds no project folder (.oecproj file).	Mappen indeholder ingen projektmappe (.oecproj-fil).
 The folder holds several project folders: choose the folder of one of them.	Mappen indeholder flere projektmapper: vælg mappen til en af dem.
 The form comes from the standard {}: make a new scheme of it to change it	Formularen kommer fra standarden {}: lav et nyt skema ud fra den for at ændre den
