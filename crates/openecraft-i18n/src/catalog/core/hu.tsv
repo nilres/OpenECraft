@@ -1667,7 +1667,6 @@ Part accessories	Cikktartozékok
 Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
-Part numbers	Cikkszámok
 Part {} has no position number in the bill of materials	A(z) {} alkatrésznek nincs pozíciószáma az anyagjegyzékben
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
@@ -2820,6 +2819,7 @@ Wattmeter and varmeter, recording	Hatásos és meddő teljesítményíró
 Wattmeter, recording	Teljesítményíró
 Wavemeter	Hullámhosszmérő
 Wearing part	Kopóalkatrész
+Weight (kg)	Tömeg (kg)
 Weld stud	Hegesztőcsap
 Weld studs	Hegesztőcsapok
 Wetted material	Közeggel érintkező anyag
