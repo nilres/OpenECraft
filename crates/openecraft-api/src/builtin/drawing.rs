@@ -1098,7 +1098,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
             optional("to_page", Kind::Str, tr_const!("Page the copies go to (default: the same page)")),
-            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)"), &ops::PasteTags::KEYS),
+            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| copy_items(p, a)),
     },
@@ -1418,6 +1418,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             VARIANT,
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_t_junction(p, a)),
     },
@@ -1430,6 +1431,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ARMS,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_corner(p, a)),
     },
@@ -1444,6 +1446,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("variant", Kind::Int, tr_const!("1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_crossing(p, a)),
     },
@@ -1457,6 +1460,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("direction", Kind::Str, tr_const!("Side the connection comes from: left, right, up or down (default up)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_bridge(p, a)),
     },
@@ -1496,6 +1500,7 @@ const POINT: Param = param("point", Kind::Str, tr_const!("Connection point: its 
 
 const ARMS: Param = optional("arms", Kind::Str, tr_const!("The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)"));
 
+const REPLACE: Param = optional("replace", Kind::Bool, tr_const!("Take the place of the connection symbol at this point, if there is one that differs and every wire there fits (default: refused)"));
 const AUTOCONNECT: Param = optional("autoconnect", Kind::Bool, tr_const!("Draw wires to the connection points facing its free arms"));
 
 const LINE: Param = optional("line", Kind::Str, tr_const!("The straight line of a crossing: vertical or horizontal (default vertical)"));
@@ -2121,7 +2126,7 @@ fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "tag": tag }))
 }
 
-fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let i = editable(prj, a.req("page"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
@@ -4772,12 +4777,15 @@ fn corner_arms(a: &Args) -> Result<Option<(TeeDir, TeeDir)>, String> {
 
 /// Adds a connection symbol and, when asked, the automatic connections to its arms.
 fn add_symbol(prj: &mut Project, a: &Args, page: usize, mut j: Junction) -> Result<Value, String> {
-    if prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
+    let replaced = if a.flag("replace") { routing::replace_junction(prj, page, &j).transpose()? } else { None };
+    if replaced.is_none() && prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
         return Err(tr("There is a connection symbol at this point already").to_string());
     }
-    j.id = prj.new_id();
+    j.id = replaced.unwrap_or_else(|| prj.new_id());
     let id = j.id;
-    prj.pages[page].junctions.push(j.clone());
+    if replaced.is_none() {
+        prj.pages[page].junctions.push(j.clone());
+    }
     let drawn = if a.flag("autoconnect") { routing::apply_autoconnect(prj, page, &BTreeSet::from([id])) } else { 0 };
     let mut v = tee_json(prj, page, &j);
     v["wires_drawn"] = json!(drawn);
@@ -4816,6 +4824,11 @@ fn add_t_junction(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, x, y)?;
     let dir = match tee_direction(a)? {
         Some(d) => d,
+        // On a corner the third wire is still to come.
+        None if a.flag("replace") && prj.pages[i].junctions.iter().any(|o| o.pos.same(pos)) => {
+            let tee = Junction { variant: tee_variant(a)?.unwrap_or(3), ..Junction::new(JunctionKind::Tee, pos) };
+            routing::orient_junction(&prj.symbol_table(), &prj.pages[i], tee, a.flag("autoconnect")).dir
+        }
         None => junctions::arms(&prj.pages[i], pos)
             .as_deref()
             .and_then(junctions::stem_of)

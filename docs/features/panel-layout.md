@@ -74,8 +74,10 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   its rail or face: a device along its rail, a row as a whole, a rail or duct along its length. What
   does not fit in between goes as without the option. *Count* (accessories, rails, ducts, busbars)
   repeats it in a direction with a gap, as often as there is room. *Length* (rails, ducts, busbars)
-  takes that of the free space, or that of the nearest rail or duct that runs the same way: both ends
-  of one beside it, the length of one in line with it. The options stay set until *Reset*. The
+  takes that of the free space, that of the whole face or mounting plate, or that of the nearest rail
+  or duct that runs the same way: both ends of one beside it, the length of one in line with it.
+  *Drilling pattern* (devices and accessories whose part has further ones) fits it with one of them,
+  in a row every device whose part has it. The options stay set until *Reset*. The
   commands `place_cabinet_device`, `place_devices_in_row`, `place_accessory` and `place_profile` take
   the same options.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
@@ -354,7 +356,8 @@ in the door, not in front of it on the plate.
 
 A device whose part has further drilling patterns (an EPLAN part's patterns for rear
 connection or turned by 90°) is fitted with one of them under *Drilling pattern* in its
-properties (`pattern` of `set_panel_item`; the item lists the `patterns` of its part):
+properties or when it is placed (`pattern` of `set_panel_item` and of the commands that
+place items; the item lists the `patterns` of its part). Placed again it keeps the pattern:
 its holes and cutouts replace the part's own in the face, with the part's hole size
 where the pattern has none; a device in the door keeps its door cutout when the pattern
 has no cutouts. A pattern its part does not have (anymore) is drilled with the part's

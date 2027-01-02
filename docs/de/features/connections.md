@@ -160,9 +160,14 @@ meldet einen Namen, zu dem das Kabel keinen Schirm hat, und eine gekreuzte Ader,
 `show_shield` mit demselben Namen fügt die Ader hinzu.
 Die Adern eines Kabels werden als Bezeichnungen mit Leerzeichen dazwischen eingegeben (`BN BK GY GNYE`)
 oder in Kurzform: `4x1.5` ergibt die Adern 1 bis 4 mit 1,5 mm², `4G1.5` drei Adern und den Schutzleiter
-GNYE, `2x2x0.5` zwei Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
+GNYE, `2x2x0.5` zwei verseilte Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
 auf den Adern an ihrer Stelle. Die Eingabetaste oder das Verlassen des Feldes übernimmt die Adern; eine
 Kurzform, die kein Kabel ergibt (`3x120+70`, `0x1.5`), wird mit dem Grund abgelehnt. `add_cable` und `set_cable` nehmen dasselbe in `cores`.
+
+**Aderpaare** im Kontextmenü eines Kabels im Kabel-Navigator legt fest, welche Adern miteinander verseilt sind: paarweise oder in Sternvierern, in der Reihenfolge
+der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auch, ebenso ein Kabelartikel, dessen Daten sie nennen
+(`Core pairs: 1 1 2 2`). Die Eigenschaft *Aderpaare* des Kabels nimmt jede andere Aufteilung an. Jede Ader zeigt ihr Paar im
+Navigator, und die Prüfung `cable_cores` meldet ein Paar mit nur einer Ader.
 
 *Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
 Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
@@ -209,6 +214,11 @@ passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur die
 noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
+
+*Länge bekannt* im Kontextmenü eines Kabels im Kabelnavigator (`set_cable --cable -W1 --length 12 --fixed_length true`) behält
+die eingetragene Länge, z. B. die eines fertig gekauften Kabels: *Schnittlängen übernehmen* der *Feldverdrahtung*
+(`field_plan --apply true`) und *Kabellängen schreiben* der Gebäudeinstallation lassen sie stehen. Die Prüfung *Feldverdrahtung* meldet eine
+bekannte Länge, die kürzer ist als der geplante Weg mit seinen Abgängen und Reserven, und ein so markiertes Kabel ohne Länge.
 
 ## Verbindungs- und Kabeldefinitionen
 
@@ -475,6 +485,15 @@ Symbol ist eine Liste von
 Verknüpfungen zwischen seinen Armen; wo eine Leitung ein anderes Symbol erreicht, gibt
 dieses Symbol die
 Betriebsmittel der Arme weiter, die mit dem verknüpft sind, an dem die Leitung ankommt.
+
+Ein Verbindungssymbol, das auf ein anderes platziert wird, **nimmt dessen Platz ein**: ein T-Stück auf einer Ecke behält die zwei Leitungen, dreht sich nach ihnen
+und wird mit *Autoverbinden* mit dem Anschluss verbunden, der seinem neuen Arm gegenüberliegt. Ein Symbol ohne Arm für eine der Leitungen dort wird
+abgelehnt, und ein Trennpunkt ersetzt nichts. Solange ein Symbolwerkzeug aktiv ist, zeichnet *Punkt* im Bereich Eigenschaften die nächsten Symbole als Punkt, für alle Werkzeuge, bis es
+ausgeschaltet wird; *Einstellungen › 2D- und 3D-Umgebung* sagt, womit die Werkzeuge beginnen. Befehle: `replace` von `add_t_junction`, `add_corner`, `add_crossing` und `add_bridge`.
+
+Eine **diagonale Verbindung** (*Einfügen › Verbindungen › Diagonale Verbindung*) läuft gerade zwischen den zwei angeklickten Punkten, auch schräg: zwei
+davon tauschen die Plätze zweier Phasen. Diagonalen, die sich kreuzen, verbinden sich nicht, und auf das Ende einer Diagonale gehört kein
+Verbindungssymbol. Befehl: `add_wire` mit den zwei Punkten.
 
 Ein **Trennpunkt** (*Einfügen › Verbindungen › Trennpunkt*) hält zwei einander zugewandte Anschlüsse
 getrennt: Automatische Verbindungen laufen nicht darüber. Auf eine Leitung gesetzt, entfernt er die Verbindung bis zum

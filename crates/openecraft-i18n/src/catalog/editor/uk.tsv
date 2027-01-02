@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Підсумовує ціни за валютами в рядку підсумку під останнім рядком звіту
 Adds user defined properties, function definitions and schemes of a property library file	Додає користувацькі властивості, визначення функцій і схеми з файлу бібліотеки властивостей
 Affected pages ({})	Сторінки, яких це стосується ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Після першого символу пристрою кожне клацання розміщує його наступну функцію (контакти, інші полюси); Esc завершує
 After the page (page 20: 2001)	За сторінкою (сторінка 20: 2001)
 Agent	Агент
 Agents set up with the old token lose access	Агенти, налаштовані зі старим токеном, втрачають доступ
@@ -474,6 +475,7 @@ Calling {}…	Виклик {}…
 Cancel / select tool / clear selection	Скасувати / вибрати інструмент / зняти виділення
 Cannot be recovered	Неможливо відновити
 Cards without station: {}	Плати без станції: {}
+Carries this function text over to all other functions of the device	Переносить цей текст функції на всі інші функції пристрою
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
 Centre on horizontal axis	Центрувати на горизонтальній осі
@@ -545,6 +547,7 @@ Choose a part…	Вибрати виріб…
 Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
 Choose a symbol in the Insert center: it gets the tag {}	Виберіть символ у Центрі вставлення: він отримає позначення {}
+Choose an open project or a project file to copy pages from.	Виберіть відкритий проєкт або файл проєкту, з якого копіювати сторінки.
 Choose another project	Вибрати інший проєкт
 Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
@@ -603,6 +606,7 @@ Click to insert · Esc cancel	Клацніть, щоб вставити · Esc �
 Click to place a comment	Клацніть, щоб розмістити коментар
 Click to place the markup text	Клацніть, щоб розмістити текст розмітки
 Click to place the text from the field below	Клацніть, щоб розмістити текст із поля нижче
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Клацніть, щоб розмістити {} з {}, потім ще {} · {} повернути · {} віддзеркалити · Esc або праве клацання для завершення
 Click to put new rooms on this level; drop rooms onto it to move them here	Клацніть, щоб нові приміщення створювалися на цьому поверсі; відпустіть тут приміщення, щоб перемістити їх сюди
 Click to show	Клацніть, щоб показати
 Click to show the building in the site plan; right-click for new levels	Клацніть, щоб показати будівлю на ситуаційному плані; правий клац — нові поверхи
@@ -745,6 +749,8 @@ Copy as a new machine	Копіювати як новий верстат
 Copy as new	Копіювати як новий
 Copy built-in…	Копіювати вбудований…
 Copy of	Копія проєкту
+Copy pages between projects	Копіювати сторінки між проєктами
+Copy pages between projects…	Копіювати сторінки між проєктами…
 Copy project	Копіювати проєкт
 Copy project…	Копіювати проєкт…
 Copy selected…	Копіювати вибрані…
@@ -1084,6 +1090,7 @@ Duct fill	Заповнення каналу
 Duct fill limit	Межа заповнення каналу
 Duplicate	Дублювати
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигуна й один для його гальма; інакше один кабель на пару пристроїв
+Each click into the page places the next one; Esc ends it	Кожне клацання на сторінці розміщує наступну; Esc завершує
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
@@ -1334,6 +1341,8 @@ Fullest stretch	Найбільш заповнена ділянка
 Function properties	Властивості функції
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функції для функцій у цьому стовпці, які не мають власного (перелік пристроїв, схеми клем, штекерів і ПЛК)
 Function texts	Тексти функцій
+Function texts of the device…	Тексти функцій пристрою…
+Function texts of {}	Тексти функцій: {}
 Function {}	Функція {}
 Functions of the parts	Функції виробів
 Functions of the project data not placed yet	Ще не розміщені функції даних проєкту
@@ -1716,6 +1725,7 @@ Left out when it is empty in every row	Пропускається, якщо по
 Legend plates (door devices)	Таблички з написами (пристрої на дверях)
 Length from the node to the device	Довжина від вузла до пристрою
 Length inside an enclosure	Довжина всередині шафи
+Length known	Довжина відома
 Length of a shield pigtail where there is no shield clamp	Довжина косички екрана там, де немає затискача екрана
 Length of the rod	Довжина заземлювача
 Length of wires that are not routed in the panel layout	Довжина проводів, не прокладених у компонуванні шафи
@@ -1762,6 +1772,8 @@ List only these pages	Показати у списку лише ці сторі�
 List projects	Показати проєкти
 Listening on {}	Прослуховування {}
 Lists and turns only the pages of a working section; the page open is always listed	Показує та гортає лише сторінки робочого розділу; відкрита сторінка завжди у списку
+Lists only the pages of a working section	Показує лише сторінки робочого розділу
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показує тексти всіх функцій вибраного пристрою на сторінках і переносить один на інші
 Live	Під напругою
 Load WASM plugin…	Завантажити плагін WASM…
 Load losses	Втрати короткого замикання
@@ -2489,6 +2501,7 @@ Paste and keep tags	Вставити й зберегти позначення
 Paste pages adapted	Вставити сторінки зі змінами
 Paste pages adapted…	Вставити сторінки зі змінами…
 Paste rows	Вставити рядки
+Paste to number later	Вставити для пізнішої нумерації
 Patches of sunlight	Плями сонячного світла
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Траса для кабелів, шлангів або проводів над панеллю: клацніть кути, подвійне клацання або Enter – завершити
 Path function text	Текст функції шляху
@@ -2519,6 +2532,9 @@ Pitch X / Y	Крок X / Y
 Place a comment on the page	Розмістити коментар на сторінці
 Place again at all symbols using it	Розмістити знову на всіх символах, що її використовують
 Place all	Розмістити всі
+Place all functions of a device	Розмістити всі функції пристрою
+Place all in sequence	Розмістити всі по черзі
+Place all open functions in sequence	Розмістити всі відкриті функції по черзі
 Place an enclosure, device or machine location at this node	Розмістити шафу, пристрій або місце на машині в цьому вузлі
 Place connection definition point	Розмістити точку визначення з’єднання
 Place connection points	Розмістити точки підключення
@@ -2856,6 +2872,7 @@ Report designer	Конструктор звітів
 Report name (page heading)	Назва звіту (заголовок сторінки)
 Report with all harness wires	Звіт з усіма проводами джгута
 Representation	Зображення
+Representation type	Вид подання
 Representation type {}	Тип подання {}
 Representation {} added to macro {}	Подання {} додано до макросу {}
 Representation {} of macro {} replaced	Подання {} макросу {} замінено
@@ -3149,6 +3166,7 @@ Settings scheme (JSON)	Схема параметрів (JSON)
 Settings taken over: {}	Параметри перенесено: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Налаштування, потім розділ рядків для кожного кроку програми. Імена у фігурних дужках замінюються; великими літерами записується і текст.
 Settings…	Параметри…
+Several are called {}: give each a name of its own first	Кілька мають назву {}: спочатку дайте кожному власну назву
 Several pages marked in the page list become one macro	Кілька сторінок, позначених у списку сторінок, стають одним макросом
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести об'єкти, і перетягніть їх знову.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести сторінку, і перетягніть сторінку знову.
@@ -3230,6 +3248,7 @@ Shows the observer in the lighting view	Показує спостерігача 
 Shows the page and the 3D view side by side in this workspace	Показує сторінку та 3D-вигляд поруч у цій робочій області
 Shows the page as a second page in a window of its own, to move to another monitor	Показує сторінку як другу сторінку в окремому вікні, яке можна перенести на інший монітор
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показує сторінку в окремому вікні зі стрічкою, яке можна перенести на інший монітор; зміни залишаються узгодженими з головним вікном
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Показує сторінки іншого відкритого проєкту або файлу проєкту поруч зі сторінками цього; вибрані сторінки копіюються зі структурою, назвами та позначеннями пристроїв, які ви їм надасте
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Показує останню вибрану клацанням панель (властивості, навігатор, інструмент, …) в окремому вікні, яке можна перенести на інший монітор; перетягування її вкладки за межі вікна робить те саме
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показує властивості, збережені на сервері проєктів; ви змінюєте їх тут, якщо маєте право і ніхто не заблокував дані проєкту
 Shows the room in the lighting view	Показує приміщення у вигляді освітлення
@@ -3413,7 +3432,6 @@ Symbols using it keep their placed properties	Символи, що її вико
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Символи, макроси, пристрої та нерозміщені функції: пошук, вибране, нещодавні
 Synchronize	Синхронізувати
 Synchronize function texts	Синхронізувати тексти функцій
-Synchronize project parts from database	Синхронізувати вироби проєкту з бази даних
 T-connections	T-з'єднання
 Tab	Табуляція
 Table import failed: {}	Помилка імпорту таблиці: {}
@@ -3495,6 +3513,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows, macOS) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
 The band of 500 mm around the task area, as far as it lies in the room	Смуга 500 mm навколо зони зорової задачі, наскільки вона лежить у приміщенні
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Основа {} випливає із системи та розміру: виберіть виріб виробника або змініть їх у компонуванні шафи
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Браузер більше не може зберегти проєкт, і спроби не повторюються: зміни є лише в пам'яті цієї сторінки. Не закривайте її та скористайтеся командою «Зберегти», яка завантажує проєкт як файл.
 The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
@@ -3518,6 +3537,7 @@ The connection runs from {} to {} now	З'єднання тепер іде від
 The connection was removed at the break point	З’єднання в точці розділення видалено
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	З’єднання малюються типом і товщиною лінії шару, а його кольором — там, де не показано колір проводу; приховування шару їх не приховує
 The coordinates start from the page origin again	Координати знову відраховуються від початку сторінки
+The copies are inserted after page {}	Копії вставляються після сторінки {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копія створюється зі стану, збереженого на сервері проєктів. Зміни, які інші користувачі ще не зберегли, до неї не входять. Сеанси, блокування та права доступу не копіюються; оригінал лишається як є.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Копія останнього сеансу може містити зміни, яких немає у виправленій папці: вона залишається відкритою, а виправлений проєкт відкриється в окремому вікні.
 The crossed wires get free cores of the cable in order	Перетнуті проводи по черзі отримують вільні жили кабелю
@@ -3561,6 +3581,7 @@ The folder holds several project folders: choose the folder of one of them.	У �
 The form comes from the standard {}: make a new scheme of it to change it	Форма походить зі стандарту {}: щоб змінити її, створіть з неї нову схему
 The format changed while this dialog was open. Reopen it to edit the format.	Формат змінився, поки це вікно було відкрите. Відкрийте його знову, щоб змінити формат.
 The format is empty: add its first part.	Формат порожній: додайте його першу частину.
+The function is on a released page and keeps its text	Функція розташована на затвердженій сторінці й зберігає свій текст
 The glare rating of the luminaires at the seat where they glare most	Оцінка засліплення від світильників на місці, де вони засліплюють найбільше
 The history could not be read: {}	Не вдалося прочитати історію: {}
 The horizontal wire	Горизонтальний провід
@@ -3583,6 +3604,7 @@ The key {} cannot be written in a format.	Ключ {} не можна запис
 The labeling scheme comes from the standard {}: copy it to change it	Схема маркування походить зі стандарту {}: скопіюйте її, щоб змінити
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Найбільший замкнений контур креслення DXF або DWG стає вирізом
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
+The length entered stays: planning the routes does not write over it	Введена довжина зберігається: планування трас її не перезаписує
 The level whose rooms the lighting view shows, or all levels beside each other	Рівень, приміщення якого показує вигляд освітлення, або всі рівні поряд
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
 The library in {} was read. It is shown once the open dialog is closed	Бібліотеку в {} прочитано. Її буде показано після закриття відкритого діалогового вікна
@@ -3649,7 +3671,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Не вдалося призначити виріб розміщеного символу.
 The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
+The parts of {} have no open function to place	Вироби {} не мають відкритої функції для розміщення
 The parts take the project symbols their functions name along, for projects that lack them	Вироби беруть із собою символи проєкту, вказані в їхніх функціях, для проєктів, де їх немає
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Вставлені пристрої отримують позначення зі знаком питання (-K1?); номери їм надасть нумерація пристроїв
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Вставлені функції зберігають позначення пристроїв: вони приєднуються до пристрою з тим самим позначенням, а не утворюють новий
 The plane C0 of its light distribution turns with it	Площина C0 його світлорозподілу повертається разом із ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
@@ -3824,6 +3848,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Ця сторінка
 This page contains schematic content which is not evaluated on non-schematic pages.	Ця сторінка містить вміст схеми, який не обробляється на сторінках, що не є схемами.
 This page in the simulated state (SVG)	Ця сторінка зі станом симуляції (SVG)
+This place is no longer in the project	Цього місця більше немає в проєкті
 This plugin is not started before you allow it. What it says about itself is not proven.	Цей плагін не запускається, доки ви не дозволите. Те, що він повідомляє про себе, не підтверджено.
 This project folder looks like a copy of {}. Give it a new project ID?	Ця папка проєкту схожа на копію {}. Призначити їй новий ID проєкту?
 This project has changed since the check	Цей проєкт змінився після перевірки
@@ -3924,7 +3949,6 @@ Update scheme	Схема оновлення
 Update {} changed macros	Оновити змінені макроси ({})
 Updates	Оновлення
 Updates are looked for at every start of this installation ({})	Оновлення перевіряються під час кожного запуску цієї інсталяції ({})
-Updates the project parts with the current database data	Оновлює вироби проєкту поточними даними бази даних
 Updating the 3D routing	Оновлення 3D-прокладання
 Upgrade	Перетворити
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.
@@ -3938,6 +3962,7 @@ Upper case	Великі літери
 Upstream part	Попередній виріб
 Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
+Use for all	Застосувати до всіх
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
 Use main terminals	Використовувати головні клеми

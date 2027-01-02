@@ -25,6 +25,7 @@ pub use openecraft_design::{
     electrofluid,
     flow,
     fluid,
+    function_texts,
     harness,
     index,
     installation,

@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	O coloană a unei viz
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare: a fost lipit pentru numerotare ulterioară. Remediu: executați numerotarea dispozitivelor sau numerotarea cablurilor pentru identificatorii cu semn de întrebare ori atribuiți manual un identificator.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
@@ -302,6 +303,8 @@ Cable {} has several shields: give the id of one	Cablul {} are mai multe ecrane:
 Cable {} is a {} cable on a {} connection	Cablul {} este un cablu {} pe o conexiune {}
 Cable {} is used for {} bus connections	Cablul {} este folosit pentru {} conexiuni de magistrală
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Cablul {} necesită o rază de curbură de {} mm, lanțul portcablu {} are {} mm
+Cable {}: its length is marked as known, but none is entered	Cablul {}: lungimea este marcată ca fiind cunoscută, dar nu este introdusă
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cablul {}: lungimea cunoscută de {} m este mai mică decât cei {} m ai traseului planificat
 Cables and wire numbers	Cabluri și numere de conductor
 Calculated with these opened terminals closed: {}	Calculat considerând închise aceste borne deschise: {}
 Cam profile switch NC	Comutator cu profil de camă NÎ
@@ -664,6 +667,7 @@ EPLAN symbol library (.esl, .epj)	Bibliotecă de simboluri EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Date de bază ale articolelor ERP și listă de materiale (CSV)
 ETIM class	Clasă ETIM
+Each one in the project counts once	Fiecare din proiect se numără o dată
 Earth electrode	Electrod de pământare
 Earth rod	Electrod vertical de pământ
 East-west on a flat roof	Est-vest pe acoperiș plat
@@ -821,6 +825,9 @@ Fluid power and process	Tehnică fluidică și de proces
 Fluid power settings	Setări acționări hidraulice și pneumatice
 Flush-mounted in the floor	Îngropat în pardoseală
 Flush-mounted in the wall	Îngropat în perete
+Follows from the length of the cable	Rezultă din lungimea cablului
+Follows from the length of the rail, duct or busbar in the panel layout	Rezultă din lungimea șinei, a canalului sau a barei în amplasarea din tablou
+Follows from the system, the size and the build of the enclosure	Rezultă din sistemul, mărimea și construcția carcasei
 Foot switch NC	Comutator de picior NÎ
 Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)
@@ -1534,6 +1541,7 @@ Observer {}	Observator {}
 Octagon	Octogon
 Of the free space	A spațiului liber
 Of the nearest rail or duct	A celei mai apropiate șine sau canal
+Of the whole face	A întregii fețe
 Office	Birou
 Ohm	Ohm
 Ohmmeter	Ohmmetru
@@ -2336,6 +2344,9 @@ Suitable for drag chains	Adecvat pentru lanțuri portcablu
 Sum	Sumă
 Sun {} h a year, {} h where it shines longest	Soare {} h pe an, {} h acolo unde strălucește cel mai mult
 Supplementary bonding	Legătură echipotențială suplimentară
+Supplementary field of the page's document kind (structure management)	Câmpul suplimentar al tipului de document al paginii (gestionarea structurii)
+Supplementary field of the page's function (structure management)	Câmpul suplimentar al funcției paginii (gestionare structură)
+Supplementary field of the page's location (structure management)	Câmpul suplimentar al locului de montare al paginii (gestionare structură)
 Supplementary fields	Câmpuri suplimentare
 Suppliers	Furnizori
 Supply and metering	Alimentare și contorizare
@@ -2384,6 +2395,7 @@ T fitting	Racord în T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
 Tabloid landscape	Tabloid vedere
 Tachometer	Tahometru
+Tags still to be numbered	Identificatori încă nenumerotați
 Tank	Rezervor
 Tanks	Rezervoare
 Tap	Tarod
@@ -3073,6 +3085,7 @@ rerouted (frozen route no longer possible)	repozat (traseul fixat nu mai este po
 resolved	rezolvat
 return	retur
 routed	pozat
+routed, known length of {} m stays	pozat, lungimea cunoscută de {} m rămâne
 section {}	secțiunea {}
 shield clamp ({} mm away)	clemă de ecran (la {} mm)
 silver	argintiu
@@ -3184,6 +3197,7 @@ yellow	galben
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no assignment of the form Set.Name=property	{} nu este o atribuire de forma Set.Nume=proprietate
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
+{} is no function of {}	{} nu este o funcție a lui {}
 {} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
@@ -3211,6 +3225,7 @@ yellow	galben
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} este selectiv față de {} doar până la {} A (curent de scurtcircuit {} A)
 {} is short-circuited	{} este scurtcircuitat
 {} is short-circuited through {}	{} este scurtcircuitat prin {}
+{} is still to be numbered	{} trebuie încă numerotat
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} este arhiva unui dosar de proiect și este doar citită: importați-o ca dosar de proiect pentru a modifica proiectul
 {} is used already	{} este deja folosit
 {} is used before it is defined	{} este folosit înainte de a fi definit

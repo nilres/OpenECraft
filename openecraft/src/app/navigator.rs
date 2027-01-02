@@ -133,7 +133,7 @@ impl App {
                 self.icon_cmd(ui, Cmd::MovePageUp);
                 self.icon_cmd(ui, Cmd::MovePageDown);
                 self.icon_cmd(ui, Cmd::RenumberPages);
-                if let Some(name) = page_filter_ui::filter_choice(ui, &self.session.prj, &self.page_filter) {
+                if let Some(name) = page_filter_ui::filter_choice(ui, &self.session.prj, &self.page_filter, tr("Lists and turns only the pages of a working section; the page open is always listed")) {
                     self.shell.page_filter.clone_from(&name);
                     self.page_filter = page_filter_ui::PageFilter::new(name);
                     ui.ctx().request_repaint();
@@ -165,6 +165,10 @@ impl App {
             PageAction::Table => self.open_table(openecraft_core::tables::TableKind::Pages, ""),
             PageAction::Section(a) => self.section_action(ctx, a),
             PageAction::Structure(i, to) => self.ask_page_move(ctx, i, &to),
+            PageAction::Rename(level, id) => {
+                self.structure_ui.entry(self.current).or_default().ask_rename(level, &id);
+                self.show_pane(Pane::Tool(ToolPane::Structure));
+            }
             PageAction::Run(i, cmd) => {
                 self.goto_page(i, 0);
                 self.run(ctx, cmd);
@@ -268,5 +272,6 @@ impl App {
         if let Some(id) = out.delete {
             self.named_step(ctx, "delete_unplaced_function", serde_json::json!({ "id": id }));
         }
+        self.editor.place_in_sequence(out.place_all);
     }
 }

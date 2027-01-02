@@ -1460,6 +1460,75 @@ fn the_corner_tool_wires_facing_pins_in_with_autoconnect() {
     assert_eq!(ed.tool, Tool::Junction(JunctionKind::Corner));
 }
 
+/// F06.9: two diagonal connections change the places of two wires; they cross without joining.
+#[test]
+fn diagonal_connections_run_straight_between_two_points() {
+    let mut prj = Project::default();
+    for (i, (x, y)) in [(100.0, 20.0), (120.0, 20.0), (100.0, 80.0), (120.0, 80.0)].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(x, y), b: p(x, y + 40.0), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Diagonal);
+    for q in [p(100.0, 60.0), p(120.0, 80.0), p(120.0, 60.0), p(100.0, 80.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    assert_eq!(prj.pages[0].wires.len(), 6);
+    assert_eq!(ed.tool, Tool::Diagonal, "the tool stays for the next one");
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    assert_eq!((open.wire_net[&1], open.wire_net[&2]), (open.wire_net[&4], open.wire_net[&3]));
+    assert_ne!(open.wire_net[&1], open.wire_net[&2]);
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    assert_eq!(prj.pages[0].wires.len(), 6, "no wire without length");
+}
+
+/// F06.9: the tools begin with the dot where the user's settings say so; what is chosen since counts for all of them.
+#[test]
+fn new_connection_symbols_are_dots_where_the_user_says_so() {
+    use openecraft_core::settings::{with_levels, Levels, JUNCTIONS_AS_DOTS};
+    let dot = |ed: &mut Editor, kind| {
+        ed.set_tool(Tool::Junction(kind));
+        ed.symbol_proto.dot
+    };
+    let mut ed = Editor::default();
+    assert!(!dot(&mut ed, JunctionKind::Tee));
+    let user = Levels { user: [(JUNCTIONS_AS_DOTS.to_string(), "true".to_string())].into(), ..Levels::default() };
+    with_levels(user, || {
+        assert!(dot(&mut ed, JunctionKind::Tee) && dot(&mut ed, JunctionKind::Bridge) && !dot(&mut ed, JunctionKind::Corner));
+        ed.dots = Some(false);
+        assert!(!dot(&mut ed, JunctionKind::Crossing));
+    });
+}
+
+/// F06.9: the T-junction tool on a corner replaces it, with the wire to the connection point its new arm faces.
+#[test]
+fn the_tee_tool_replaces_a_corner() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120.0, 80.0), rot: 1, ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Corner));
+    ed.symbol_proto = Junction::corner(P::default(), TeeDir::Up, TeeDir::Right);
+    ed.typed = Some(p(60.0, 80.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let corner = prj.pages[0].junctions[0].id;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(60.0, 120.0), ..Default::default() });
+    ed.set_tool(Tool::Junction(JunctionKind::Tee));
+    ed.typed = Some(p(60.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let js = &prj.pages[0].junctions;
+    assert_eq!((js.len(), js[0].id, js[0].kind, js[0].dir), (1, corner, JunctionKind::Tee, TeeDir::Right), "{:?}", out.message);
+    assert_eq!(prj.pages[0].wires.len(), 3);
+    assert!(junctions::fits(&prj, &prj.pages[0], &js[0]));
+}
+
 #[test]
 fn the_crossing_tool_connects_crossing_wires_and_turns_with_r() {
     let mut prj = Project::default();
@@ -5197,6 +5266,39 @@ fn the_corner_tool_draws_a_device_box_of_any_shape() {
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 100.0));
     drag(&mut ed, &ctx, &mut prj, 0, p(80.0, 80.0), p(60.0, 60.0));
     assert_eq!(openecraft_core::device_boxes::corners(&prj, &prj.pages[0].symbols[0]).unwrap()[3], p(60.0, 60.0));
+}
+
+#[test]
+fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| p.is_editable() && !p.symbols.is_empty()).unwrap();
+    let mut ed = Editor { autoconnect: false, ..Default::default() };
+    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect(), stored: 0 };
+    ed.place_in_sequence(vec![of("coil", "A1-A2"), of("no", "13-14"), of("nc", "21-22")]);
+    let mut placed = Vec::new();
+    for n in 0..3 {
+        let Tool::Place(key) = ed.tool.clone() else { panic!("{n} are placed, the tool ended") };
+        let mut out = CanvasOutput::default();
+        ed.place_at(&mut prj, page, key, &[p(40.0 + 20.0 * n as f32, 200.0)], &mut out);
+        placed.push(out.placed.unwrap());
+        if n == 0 {
+            // A symbol dropped in between is no part of the sequence.
+            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(40.0, 240.0), &mut CanvasOutput::default());
+            assert_eq!(ed.queued(), 1);
+        }
+    }
+    assert_eq!(ed.tool, Tool::Select);
+    let found: Vec<(String, String, String)> = placed.iter().map(|id| prj.pages[page].symbols.iter().find(|s| s.id == *id).unwrap()).map(|s| (s.tag.clone(), s.sym.clone(), s.pins.join("-"))).collect();
+    let want = [("-K77", "coil", "A1-A2"), ("-K77", "no", "13-14"), ("-K77", "nc", "21-22")].map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()));
+    assert_eq!(found, want);
+    // A function kept with its data is asked for, and the next one follows it.
+    ed.place_in_sequence(vec![PlacePayload { stored: 7, ..of("no", "33-34") }, of("nc", "41-42")]);
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, page, "no", &[p(120.0, 200.0)], &mut out);
+    assert_eq!((out.place_stored.map(|f| f.function), out.placed, ed.tool.clone()), (Some(7), None, Tool::Place("nc")));
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, page, "nc", &[p(140.0, 200.0)], &mut out);
+    assert!(out.place_stored.is_none() && out.placed.is_some());
 }
 
 #[test]
