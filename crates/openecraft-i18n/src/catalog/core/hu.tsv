@@ -155,6 +155,7 @@ An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 An outline has 3 to {} corners, not {}	Egy körvonalnak 3–{} sarka van, nem {}
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
+Analysed: its symbols and wires give devices, connections and reports	Kiértékelt: szimbólumai és vezetékei készülékeket, összeköttetéseket és kimutatásokat adnak
 Analysis	Analízis
 Another program changed library items of the master library during the send: the contents before that are in {}	Egy másik program a küldés közben megváltoztatta a törzskönyvtár elemeit: a korábbi tartalom itt van: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Egy másik programnak, amelyben a projekt meg van nyitva, vannak a műveletnaplóban olyan módosításai, amelyek még nincsenek a fájlokban: azokat rá hagyjuk
@@ -243,6 +244,7 @@ Bridge rectifier block	Hídegyenirányító (blokk)
 Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
+Brought forward	Áthozat
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
@@ -322,6 +324,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Carried forward	Átvitel
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
@@ -427,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	A(z)
 Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
 Connector pin-outs: mating faces and pin tables (SVG)	Csatlakozók lábkiosztása: csatlakozó felületek és lábtáblázatok (SVG)
+Connects automatically: the connections are made from the drawing	Automatikusan összeköt: az összeköttetések a rajzból jönnek létre
 Contact material	Érintkezőanyag
 Contactor (single-line)	Mágneskapcsoló (egyvonalas)
 Contactor at least (AC-3)	Mágneskapcsoló legalább (AC-3)
@@ -644,6 +648,7 @@ Downward shift of the connection point designations	A csatlakozásmegnevezések 
 Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
+Drawing only: takes no functions	Csak rajz: nem fogad funkciókat
 Drawn	Rajzolt
 Drill	Fúró
 Drilling	Fúrás
@@ -1234,6 +1239,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	{} makró: a frissítési séma csak néhány dobozát választja ki, a projekt pedig nevenként egy makrót őriz meg. Frissítse az összes dobozát
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
+Made from a report	Kimutatásból készül
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
@@ -1497,6 +1503,7 @@ Not a valid property library: {}	Nem érvényes tulajdonságkönyvtár: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (egy–hat betű, pl. LBU)
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
+Not analysed: its symbols and wires give no connections	Nem kiértékelt: szimbólumai és vezetékei nem adnak összeköttetéseket
 Not connected	Nincs bekötve
 Not found	Nem található
 Not grouped	Nincs csoportosítva
@@ -1685,7 +1692,9 @@ Page property of the property database (by key)	Oldal tulajdonsága a tulajdons�
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page types	Oldaltípusok
 Page {} already exists	A(z) {} oldal már létezik
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
+Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
@@ -2760,6 +2769,7 @@ Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
+Total {}	Összesen {}
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
 Trade	Szakág
@@ -2991,6 +3001,7 @@ auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
+automatic	automatikus
 back-up {}	tartalékvédelem: {}
 bayed (open)	sorolt (nyitott)
 below	lent
@@ -3034,6 +3045,7 @@ in {}	itt: {}
 in-line	átmenő
 incl.	beleértve
 instead of {}	{} helyett
+interactive	interaktív
 intolerable	elviselhetetlen
 ip (kA)	ip (kA)
 is	egyenlő
@@ -3243,6 +3255,7 @@ yellow	sárga
 {} lx, at most {} : 1	{} lx, legfeljebb {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, egyenletesség {}, UGR legfeljebb {}
 {} lx, uniformity {}, UGR {}	{} lx, egyenletesség {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nem ad készüléket: tartozék, vagy a termékcsoportja nem mond semmit a funkciójáról
 {} min {} s	{} perc {} mp
 {} mm above the floor	{} mm a padló felett
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik

@@ -39,6 +39,7 @@
 0: that of the use	0: как у назначения
 0: that of the use or of the room	0: как у назначения или помещения
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: ламели лежат плоско; 90: закрыты, наружным краем вниз; меньше 0: наружным краем вверх
+0: the voltage of the part, unlimited without one	0: напряжение изделия, без него не ограничено
 1 cable duct	1 кабельный канал
 1 connection drawn automatically	Автоматически нарисовано соединений: 1
 1 device	1 устройство
@@ -156,6 +157,7 @@ Across flats	Размер под ключ
 Active: a filter that is not active stays in the form and keeps every row	Активен: неактивный фильтр остаётся в форме и сохраняет все строки
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
+Add a cable part…	Добавить кабельное изделие…
 Add a command	Добавить команду
 Add a fixing here	Добавить крепление здесь
 Add a level	Добавить уровень
@@ -170,6 +172,7 @@ Add filter	Добавить фильтр
 Add folder…	Добавить папку…
 Add furniture	Добавить мебель
 Add group	Добавить группу
+Add heading	Добавить заголовок
 Add missing parts of the example catalog	Добавить недостающие изделия из примера каталога
 Add observer	Добавить наблюдателя
 Add pane	Добавить панель
@@ -476,6 +479,7 @@ Cancel / select tool / clear selection	Отмена / выбрать инстр�
 Cannot be recovered	Невозможно восстановить
 Cards without station: {}	Платы без станции: {}
 Carries this function text over to all other functions of the device	Переносит этот текст функции на все остальные функции устройства
+Carry the sums over to the next page	Переносить суммы на следующую страницу
 Cell temperatures of the strings	Температуры элементов цепочек
 Centre	По центру
 Centre on horizontal axis	Центрировать на горизонтальной оси
@@ -553,6 +557,7 @@ Choose file…	Выбрать файл…
 Choose image…	Выбрать изображение…
 Choose pages	Выбрать листы
 Choose the building.	Выберите здание.
+Choose the part by hand only	Выбирать изделие только вручную
 Choose the symbol to draw instead	Выберите символ, который будет нарисован вместо него
 Choose the symbol to replace	Выберите заменяемый символ
 Chooses the pages whose structure starts with this	Выбирает листы, структура которых начинается с этого
@@ -566,6 +571,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Очистить
 Clear the search	Очистить поиск
 Clearance	Зазор
+Clearances of the part	Зазоры изделия
 Click	Щелчок
 Click a text or a cross reference: follow its link	Щелчок по тексту или перекрёстной ссылке: перейти по его ссылке
 Click an element in the drawing to edit it.	Щёлкните элемент на чертеже, чтобы изменить его.
@@ -703,6 +709,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Обозначения точек подключения
 Connection points 1 and 2 are connected inside	Точки подключения 1 и 2 соединены внутри
 Connection points both have: {}	Точки подключения, имеющиеся у обоих: {}
+Connection preview	Предпросмотр соединений
 Connection:	Соединение:
 Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
@@ -762,6 +769,7 @@ Core designations separated by blanks	Обозначения жил через �
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
 Cores against the part: not verified, the part is unknown or states none	Жилы относительно изделия: не проверено, изделие неизвестно или не указывает жил
+Cores needed	Нужно жил
 Cores of the part the cable does not have: {}	Жилы изделия, которых нет у кабеля: {}
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
@@ -833,6 +841,7 @@ Dark grid	Тёмная сетка
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
 Data entered by hand was replaced in {} macro boxes	Введённые вручную данные заменены в рамках макросов: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Нет данных кабеля, его потенциалов или изделия, поэтому сравнение не выполнено
 Data of the project: {}	Данные проекта: {}
 Day	День
 Daylight	Дневной свет
@@ -935,6 +944,7 @@ Device selection	Выбор устройства
 Device tags ({} of {} change)	Обозначения устройств (изменяется {} из {})
 Device tags, separated by commas	Обозначения устройств через запятую
 Device {} exists: {} joins it with its functions, parts and places.	Устройство {} существует: {} объединяется с ним вместе с функциями, изделиями и местами.
+Device {} with part {} placed in {}	Устройство {} с изделием {} размещено в {}
 Device, terminal, wire and cable markers for marking software	Маркировка устройств, клемм, проводов и кабелей для программ маркировки
 Devices ({})	Устройства ({})
 Devices are not copied: a device is placed once.	Устройства не копируются: устройство размещается один раз.
@@ -1006,7 +1016,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Также выполненные
 Done.	Готово.
 Door (front)	Дверь (снаружи)
-Door (inside)	Дверь (изнутри)
 Door NC data (DWG)	Данные ЧПУ двери (DWG)
 Door NC data (DXF)	Данные ЧПУ двери (DXF)
 Door clearance	Свободное пространство двери
@@ -1087,12 +1096,14 @@ Drop between two buildings to move it there	Отпустите между дву
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Отпустите между двумя строками, чтобы переместить туда корпус; корпус в ряду перемещается внутри ряда или вместе с ним
 Drop between two rows to move the room there, onto a level to put it on that level	Отпустите между двумя строками, чтобы переместить туда помещение, на уровне — чтобы поставить его на этот уровень
 Drop {} here	Отпустите {} здесь
+Drop {} here as a new device	Отпустите {} здесь как новое устройство
 Drop {} onto one of the highlighted places	Отпустите {} на одно из выделенных мест
 Drop {} onto {} to add it to the device	Отпустите {} на {}, чтобы добавить к устройству
 Duct fill	Заполнение канала
 Duct fill limit	Предел заполнения канала
 Duplicate	Дублировать
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигателя и один для его тормоза; иначе один кабель на пару устройств
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Каждый кабель получает первое изделие списка, в котором хватает жил для соединений и резерва, но не тоньше и не на меньшее напряжение.
 Each click into the page places the next one; Esc ends it	Каждый щелчок по странице размещает следующую; Esc завершает
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
@@ -1169,6 +1180,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Каждое отверстие и каждый вырез изготавливаются по чертежу.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every library item that can be judged is used.	Все элементы библиотеки, которые можно оценить, используются.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Каждое новое значение столбца стоит в заголовке над своими строками, первый столбец внешний; строки сортируются по ним
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Каждое изделие проекта с количеством и устройствами, по изготовителю, группе изделий или структуре: изменение количества, замена изделий
 Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Каждый запуск начинается без проекта: последние проекты, демонстрационный проект и примеры и учебник
@@ -1314,6 +1326,7 @@ Frame of all pages that do not choose one	Рамка всех листов, дл
 Free air	Открытая прокладка
 Free air factor	Коэффициент открытой прокладки
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Свободное пространство перед каждым устройством на панели до двери; изделия добавляют своё (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Свободное место вокруг элемента, которое соблюдают проверки и то, что размещается рядом: по изделию или заданное вручную
 Freestanding	Наземное
 Freestanding PV array {}	Наземное фотоэлектрическое поле {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Наземное фотоэлектрическое поле {} размещено; щёлкните для следующего · Esc: стоп
@@ -1418,7 +1431,7 @@ Half down	Наполовину вниз
 Hand off as a job	Передать как задание
 Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захвата, смещение, центрирование, повтор и длина размещаемого. Предпросмотр показывает, что сделает щелчок.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захвата, смещение, зазоры, центрирование, повтор и длина размещаемого. Предпросмотр показывает, что сделает щелчок.
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
 Harness navigator	Навигатор жгутов
@@ -1427,6 +1440,7 @@ Harness {} has blanks around its tag: remove them	Вокруг обозначе�
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
 Header row	Строка заголовка
+Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
 Heating elements, heating circuit manifolds and control boxes	Нагревательные элементы, распределители отопления и регулирующие коробки
@@ -2030,6 +2044,7 @@ New page	Новый лист
 New page after the current one	Новый лист после текущего
 New page from template	Новый лист из шаблона
 New page in this section	Новый лист в этом разделе
+New page of type {}	Новый лист типа {}
 New pages for every group (strip, plug, cable, device …)	Новые листы для каждой группы (колодка, штекер, кабель, устройство …)
 New partition	Новая перегородка
 New plate on stand-offs	Новая панель на стойках
@@ -2094,6 +2109,7 @@ No blinds	Без жалюзи
 No bus systems.	Шинных систем нет.
 No busbar	Без шины
 No cable passage to {}: wires to it are not routed	Нет кабельного прохода к {}: провода туда не прокладываются
+No cable to choose a part for.	Нет кабеля, для которого нужно выбрать изделие.
 No cables defined.	Кабели не определены.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелей пока нет. Нарисуйте определение кабеля через провода или добавьте кабель.
 No change requests yet.	Запросов на изменение пока нет.
@@ -2133,6 +2149,7 @@ No other cabinet in the project	В проекте нет другого шкаф
 No other symbol fits these placements	Ни один другой символ не подходит для этих размещений
 No panel items: place the devices in the panel layout.	Нет элементов компоновки: разместите устройства в компоновке шкафа.
 No part matches.	Нет подходящих изделий.
+No part of the list fits	Ни одно изделие списка не подходит
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Пока нет изделий с отметкой напольного монтажа. Отметьте изделие в управлении изделиями: редактор изделий › Монтажные данные › Напольный монтаж.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Пока нет изделий с отметкой настенного монтажа. Отметьте изделие в управлении изделиями: редактор изделий › Монтажные данные › Настенный монтаж.
 No parts of the product group Cables in the parts database.	В базе данных изделий нет изделий группы продуктов «Кабели».
@@ -3128,6 +3145,9 @@ Select an item in the list or in the 3D view.	Выберите элемент в
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Выбирайте и перетаскивайте элементы; маркеры выбранного меняют его размер, круглый маркер поворачивает его; Del удаляет
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы и контуры, углы выбранного контура и его круглый маркер; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
 Select assembly	Выбрать сборку
+Select cable parts	Выбрать кабельные изделия
+Select cable parts leaves this cable alone	Команда «Выбрать кабельные изделия» не трогает этот кабель
+Select cable parts…	Выбрать кабельные изделия…
 Select device	Выбрать устройство
 Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
@@ -3291,6 +3311,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Один шаг
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолинейные символы для силовых устройств схемы, у которых их ещё нет, на новом обзорном листе
 Site plan, building {}	Ситуационный план, здание {}
+Size of the part	Размер изделия
 Size {} × {} mm	Размер {} × {} мм
 Sizes at the scale of the page, {}	Размеры в масштабе листа, {}
 Skip	Пропустить
@@ -3327,6 +3348,7 @@ Source project	Исходный проект
 Space	Пробел
 Space behind the door that devices must keep free (door-mounted devices, handles)	Пространство за дверью, которое устройства должны оставлять свободным (устройства на двери, ручки)
 Space kept free of routes, or for one class only: click two corners	Пространство, свободное от трасс или только для одного класса: щёлкните два угла
+Spare cores	Резервные жилы
 Spare terminal {} added to {}	Резервная клемма {} добавлена в {}
 Spare terminals	Резервные клеммы
 Special text	Специальный текст
@@ -3400,6 +3422,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Подпрое
 Subproject {} inserted: {} pages replaced by {}	Подпроект {0} вставлен: листы ({1}) заменены на {2}
 Subprojects	Подпроекты
 Subsystem {}	Подсистема {}
+Subtotals	Промежуточные суммы
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Например, =A1+CAB1 или =A*, вместе с нижними уровнями. Изделия, переводы, наборы свойств и коды страниц не имеют места в структуре и поэтому остаются.
 Suffix	Суффикс
 Suggested texts	Предлагаемые тексты
@@ -3626,6 +3649,7 @@ The linked file is not found; the embedded copy is drawn	Связанный фа
 The list changed since it was shown	Список изменился с момента показа
 The list changed since it was shown. Try again.	Список изменился с момента показа. Повторите попытку.
 The list changed since it was shown; nothing was changed.	Список изменился с момента показа; ничего не изменено.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Список пуст: подходит любое кабельное изделие, сначала ближайшее сечение, затем наименьшее число жил.
 The list is not complete.	Список неполный.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводов, выбранных на показанной странице, экспортированных или нет; они не отмечаются как экспортированные
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
@@ -3803,6 +3827,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
 The status bar counts the coordinates in steps of the grid instead of mm	Строка состояния считает координаты в шагах сетки вместо мм
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Шаг клавиш со стрелками, перемещающих выделение или клавиатурный курсор: шаг сетки или собственный шаг
+The sums of the total row below the rows of every heading	Суммы итоговой строки под строками каждого заголовка
+The sums so far below the last row of a page that continues and above the first row of the next one	Суммы к этому месту под последней строкой страницы с продолжением и над первой строкой следующей
 The sun does not rise or set on this day	Солнце в этот день не восходит и не заходит
 The sun is below the horizon	Солнце ниже горизонта
 The sun is seen from a seat	Солнце видно с места
@@ -3841,6 +3867,8 @@ The {} marked terminals of {}	Отмеченные клеммы ({}) колод�
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
 Then by…	Затем по…
+Then choose their parts from the preselection list	Затем выбрать их изделия из списка предварительного выбора
+Then number the generated cables	Затем пронумеровать созданные кабели
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Эти аспекты остаются у листа, и его устройства их наследуют, но полное имя листа, перекрёстные ссылки и номера листов их опускают
@@ -4029,6 +4057,7 @@ Visible	Видимый
 Voltage (line to line)	Напряжение (линейное)
 Voltage at maximum power	Напряжение при максимальной мощности
 Voltage drop: {} V ({} %)	Падение напряжения: {} V ({} %)
+Voltage up to	Напряжение до
 Voltage: {} V AC	Напряжение: {} V AC
 Voltage: {} V DC	Напряжение: {} V DC
 WASM plugin (ZIP)	Плагин WASM (ZIP)
@@ -4081,6 +4110,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Где используется {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Начинаются ли столбцы заново на каждой странице или продолжаются по страницам проекта или одной структуры
 Which representation types refer to each other	Какие типы представления ссылаются друг на друга
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	При перемещении или размещении устройства тонкие линии к устройствам в шкафу, с которыми оно соединено
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Пока инструмент ждёт точку: введите её в мм как x y от базовой точки, @dx dy или @длина<угол от последней точки либо !x y на странице; действует как щелчок
 Who created the project on the project server and when; not the drawing author below	Кто и когда создал проект на сервере проектов; это не автор чертежа ниже
 Who deleted an object is shown once the changes are saved	Кто удалил объект, показывается после сохранения изменений
@@ -4101,6 +4131,7 @@ Width × depth	Ширина × глубина
 Width × height	Ширина × высота
 Width × height (mm)	Ширина × высота (мм)
 Width × height × depth	Ширина × высота × глубина
+Width, height and depth of its part again	Снова ширина, высота и глубина изделия
 Window {}	Окно {}
 Windows	Окна
 Windows of the room	Окна помещения
@@ -4239,6 +4270,7 @@ empty	пусто
 from the definition point on page {}	из точки определения на странице {}
 from the parts	из изделий
 from the wire	из провода
+from this many cores in use	начиная с такого числа занятых жил
 given	задана
 horizontal	горизонтально
 if	если
@@ -4330,6 +4362,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
 {} (missing)	{} (отсутствует)
+{} (new)	{} (новое)
 {} (no such device)	{} (нет такого устройства)
 {} (not defined)	{} (не определён)
 {} (not placed in the layout)	{} (не размещено в компоновке)

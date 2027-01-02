@@ -270,9 +270,10 @@ fn new_terminals_are_main_terminals_where_the_project_says_so() {
     let place = |prj: &mut Project, tag: &str| {
         let def = prj.symbol("term").unwrap();
         let ctx = ops::PlaceCtx { last_strip: Some(tag.into()), ..Default::default() };
-        let s = ops::new_symbol(prj, 0, &ctx, &def, openecraft_core::geom::p(20.0, 20.0), 0, false);
+        let page = terminals(prj, "-X1")[0].page;
+        let s = ops::new_symbol(prj, page, &ctx, &def, openecraft_core::geom::p(20.0, 20.0), 0, false);
         let main = s.area_start;
-        prj.pages[0].symbols.push(s);
+        prj.pages[page].symbols.push(s);
         main
     };
     let (mut prj, _) = demo();

@@ -155,6 +155,7 @@ An option cannot hide all pages	Опция не может скрыть все �
 An outline has 3 to {} corners, not {}	У контура от 3 до {} углов, а не {}
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
+Analysed: its symbols and wires give devices, connections and reports	Анализируется: символы и провода листа дают устройства, соединения и отчёты
 Analysis	Анализ
 Another program changed library items of the master library during the send: the contents before that are in {}	Другая программа изменила элементы главной библиотеки во время отправки: прежнее содержимое находится в {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Другая программа, в которой открыт проект, имеет в журнале операций изменения, которых ещё нет в файлах: они оставлены ей
@@ -243,6 +244,7 @@ Bridge rectifier block	Мостовой выпрямитель (блок)
 Bridge rectifier, form B	Мостовой выпрямитель, форма B
 Bridge rectifier, form C	Мостовой выпрямитель, форма C
 Bridge rectifier, form D	Мостовой выпрямитель, форма D
+Brought forward	Перенос
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Построить планы помещений с листов как здание с уровнями и помещениями в монтажном пространстве, с их дверями и устройствами; такой лист становится страницей плана инсталляции своего уровня
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
@@ -322,6 +324,7 @@ Capacitive sensor, 2-wire	Ёмкостный датчик, 2-проводный
 Capacitive sensor, 3-wire	Ёмкостный датчик, 3-проводный
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярный
+Carried forward	К переносу
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
@@ -427,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Со
 Connections of the conductors	Соединения проводников
 Connector pin-outs and flat cables	Распиновки разъёмов и плоские кабели
 Connector pin-outs: mating faces and pin tables (SVG)	Распиновки разъёмов: стороны сочленения и таблицы контактов (SVG)
+Connects automatically: the connections are made from the drawing	Соединяет автоматически: соединения берутся из чертежа
 Contact material	Материал контактов
 Contactor (single-line)	Контактор (однолинейное изображение)
 Contactor at least (AC-3)	Контактор не менее (AC-3)
@@ -644,6 +648,7 @@ Downward shift of the connection point designations	Сдвиг обозначе�
 Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
+Drawing only: takes no functions	Только чертёж: не принимает функции
 Drawn	Чертёж
 Drill	Сверло
 Drilling	Сверление
@@ -1234,6 +1239,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема обновления берёт только некоторые его рамки, а проект хранит один макрос с каждым именем. Обновите все его рамки
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
+Made from a report	Создан из отчёта
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
 Main bonding	Основное уравнивание потенциалов
@@ -1497,6 +1503,7 @@ Not a valid property library: {}	Недопустимая библиотека �
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код цвета провода: {} (от одной до шести букв, например LBU)
 Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Не анализируется: символы и провода листа не дают соединений
 Not connected	Не подключён
 Not found	Не найдено
 Not grouped	Без группировки
@@ -1686,7 +1693,9 @@ Page property of the property database (by key)	Свойство листа из
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
 Page {} already exists	Страница {} уже существует
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
+Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
 Page {} is locked	Лист {} заблокирован
 Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
@@ -2761,6 +2770,7 @@ Tool {} has no usable size	У инструмента {} нет пригодно�
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
+Total {}	Итого {}
 Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
 Trade	Раздел
@@ -2992,6 +3002,7 @@ auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (connection class {})	авто: {} (класс соединения {})
 auto: {} (potential {})	авто: {} (потенциал {})
 auto: {} (project default)	авто: {} (по умолчанию для проекта)
+automatic	автоматический
 back-up {}	резервная защита {}
 bayed (open)	в ряду (открыто)
 below	снизу
@@ -3035,6 +3046,7 @@ in {}	в {}
 in-line	проходной
 incl.	вкл.
 instead of {}	вместо {}
+interactive	интерактивный
 intolerable	невыносимая
 ip (kA)	ip (kA)
 is	равно
@@ -3244,6 +3256,7 @@ yellow	жёлтый
 {} lx, at most {} : 1	{} lx, не более {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, равномерность {}, UGR не более {}
 {} lx, uniformity {}, UGR {}	{} lx, равномерность {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} не образует устройство: это принадлежность, или группа изделий ничего не говорит о его функции
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm над полом
 {} mounting marks belong to items that no longer exist	Отметок монтажа, относящихся к элементам, которых больше нет: {}
