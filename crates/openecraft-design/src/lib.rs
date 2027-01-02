@@ -57,5 +57,6 @@ pub mod strips;
 pub mod terminal_join;
 pub mod structure_boxes;
 pub mod symbol_inputs;
+pub mod tracking;
 pub mod terminal_optimize;
 pub mod wirenum;
