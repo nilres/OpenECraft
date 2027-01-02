@@ -41,6 +41,7 @@ Approve	承認
 Approvers	承認者
 Archive	アーカイブ
 Area	領域
+As drawn	描いたとおり
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -485,6 +486,7 @@ Mounting layout	取付図
 Mounting layout {}	取付図 {}
 Mounting plate	取付板
 Mounting rail	取付レール
+Multi-line	多線
 NC contact	b接点
 NO contact	a接点
 Name	名前
@@ -594,6 +596,7 @@ Number of cables	ケーブル数
 Number of down conductors (0: as many as the class needs for the walls)	引下げ導線の数 (0: クラスが壁に必要とする数)
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
+Numbers the slots of the cards of a rack in the order of its table	ラックの表の順に、カードのスロットに番号を付けます
 OK	OK
 Object	オブジェクト
 Off	オフ
@@ -672,7 +675,7 @@ Part picture	部品画像
 Part {}	部品 {}
 Partition	仕切り板
 Parts	部品
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、AASX、ZIP)
 Passed	合格
 Password	パスワード
 Phase sequence	相順
@@ -891,6 +894,7 @@ Signed in with Cloudflare Access	Cloudflare Access でサインインしまし�
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Simulation	シミュレーション
+Single-line	単線
 Single-line / multi-line	単線 / 複線
 Single-line diagram	単線結線図
 Site	敷地
@@ -967,9 +971,11 @@ The freestanding PV array {} stands outside the plot boundary	野立てPVアレ�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて
 The glare rating UGR {} is above its limit of {}	グレア評価 UGR {} が上限 {} を超えています
 The identifier must not be empty	識別子は空にできません
+The line crosses no wire	線は電線と交差していません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
+The numbering scheme needs a name	番号体系には名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
 The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
@@ -979,6 +985,7 @@ The price refers to this many units	価格はこの数量に対するもので�
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
+The project has no numbering scheme {}	プロジェクトに番号体系 {} はありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません
@@ -996,6 +1003,7 @@ Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
+Tightening torque	締付トルク
 Time	時間
 Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
 Time per tool change, s	工具交換 1 回あたりの時間 (s)

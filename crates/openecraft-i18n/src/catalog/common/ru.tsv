@@ -41,6 +41,7 @@ Approve	Утвердить
 Approvers	Утверждающие
 Archive	Архив
 Area	Область
+As drawn	Как начерчено
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
@@ -492,6 +493,7 @@ Mounting layout	Монтажный план
 Mounting layout {}	Монтажный план {}
 Mounting plate	Монтажная панель
 Mounting rail	Монтажная рейка
+Multi-line	Многолинейная
 NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
@@ -602,6 +604,7 @@ Number of cables	Число кабелей
 Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
+Numbers the slots of the cards of a rack in the order of its table	Нумерует слоты плат стойки в порядке её таблицы
 OK	OK
 Object	Объект
 Off	Откл.
@@ -680,7 +683,7 @@ Part picture	Изображение изделия
 Part {}	Изделие {}
 Partition	Разделительная пластина
 Parts	Изделия
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
 Phase sequence	Чередование фаз
@@ -901,6 +904,7 @@ Signed in with Cloudflare Access	Выполнен вход через Cloudflare
 Signed out	Выход выполнен
 Signing in…	Вход…
 Simulation	Симуляция
+Single-line	Однолинейный
 Single-line / multi-line	Однолинейная / многолинейная
 Single-line diagram	Однолинейная схема
 Site	Участок
@@ -974,14 +978,17 @@ The changes are listed as files only: {}	Изменения показаны т�
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команды по порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Копии получают следующий номер после наибольшего в своей структуре или разделе
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The drawing has more than {} objects	В чертеже более {} объектов
 The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
 The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}
 The identifier must not be empty	Идентификатор не может быть пустым
+The line crosses no wire	Линия не пересекает ни одного провода
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца
+The numbering scheme needs a name	Схеме нумерации нужно имя
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
 The part number must not be empty	Номер изделия не может быть пустым
 The plugin Project management is switched off	Плагин «Управление проектами» отключён
@@ -991,6 +998,7 @@ The price refers to this many units	Цена относится к этому к
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The project has no collected file {}	В проекте нет собранного файла {}
+The project has no numbering scheme {}	В проекте нет схемы нумерации {}
 The project is in no commit yet	Проекта ещё нет ни в одном коммите
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The project name is empty	Имя проекта пустое
@@ -1011,6 +1019,7 @@ Thickest sheet or bar, mm	Максимальная толщина листа и�
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
+Tightening torque	Момент затяжки
 Time	Время
 Time per drilling, punching or bending operation, s	Время на операцию сверления, пробивки или гибки, s
 Time per tool change, s	Время на смену инструмента, s

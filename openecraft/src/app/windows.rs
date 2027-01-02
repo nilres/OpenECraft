@@ -876,6 +876,7 @@ impl App {
             if let Some(c) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
                 let done = match (c.place, &c.terminals, &c.replace) {
                     (Some(at), ..) => openecraft_panes::app::bill_ui::replace_at(&mut self.session, &self.plugins, &self.parts_db, at, &c.number),
+                    _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
                     (None, Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
                         if let Some(note) = note {
                             self.notify_warning(ctx, note);

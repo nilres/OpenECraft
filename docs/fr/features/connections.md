@@ -47,6 +47,46 @@ de protection ne prend pas de couleur par défaut. Un projet plus ancien montre 
 potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
 `set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
 
+**Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
+point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
+de câble aussi. Une couleur saisie pour la liaison dans le volet Liaisons va à un autre de ses points, ou à un nouveau.
+
+**Ordre de câblage** : dans les propriétés d'un fil ou d'un point de définition de liaison sur un réseau de trois points de raccordement ou plus, *Ordre de
+câblage* les liste dans l'ordre où ils sont câblés. Les flèches en déplacent un, *L'un après l'autre* câble chacun au suivant, *Tous depuis le premier*
+câble chaque autre au premier. L'ordre est gardé à un point de définition de liaison sur le réseau et compte dans la liste des
+liaisons, les listes de câblage et l'implantation d'armoire ; *Tel que dessiné* l'enlève. Les cibles dessinées l'emportent : un réseau avec une pièce en T
+ou sur une page qui utilise ses cibles de fil dessinées est câblé comme il est dessiné. Les points de raccordement qui
+arrivent plus tard suivent à la fin. Il reste avec ses appareils quand ils sont renommés, déplacés ou copiés ; la vérification des points de définition
+contradictoires signale celui qui nomme un point de raccordement qui n'est plus sur le réseau. Commande : `set_wiring_order`.
+*Le plus court dans l'implantation* met les points de raccordement dans la chaîne aux fils les plus courts entre les appareils tels qu'ils sont placés, menés
+par les goulottes. `order_wiring` le fait pour chaque réseau (`dry_run` : liste seulement ce qu'il économiserait) ; un réseau avec un ordre de câblage fixé à la main
+reste tel quel sauf si un de ses fils est nommé, et un réseau avec des cibles dessinées, des ponts, des câbles ou des appareils non placés toujours. Un ordre
+qu'elle a déterminé, elle le détermine à nouveau.
+
+**Règles pour l'ordre de câblage** : *Ordre de câblage des réseaux* dans *Liaisons › Croisements de fils…* (`wiring_rules`) dit comment un réseau sans cibles
+dessinées est câblé. La première règle pour le type et le nom de son potentiel compte : *L'un après l'autre* avec les fils les plus courts, *Tous depuis le
+premier*, ou *Tel que dessiné*, qui laisse le réseau tel quel, par exemple un circuit de sécurité dont l'ordre fait partie de la conception. *Premier appareil*
+nomme l'appareil dont il part, comme la barre de terre de protection `-XPE*` (avec ou sans sa structure) ; *Par armoire* garde ensemble les appareils d'une armoire, pour que peu de fils
+en sortent. *Selon les règles* dans *Ordre de câblage* les applique à un réseau, `order_wiring` à tous. La vérification *Ordre de câblage des réseaux*
+signale un réseau dont l'ordre ne peut pas être déterminé, par exemple parce qu'un appareil n'est pas placé. Un ordre une fois déterminé reste quand des
+appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau ; sur une page validée il ne change pas.
+
+**Plusieurs points sur une liaison** se réunissent avec *Fusionner les points de la liaison* dans les propriétés de l'un d'eux, ou dans tout le projet avec
+`merge_definition_points` (`dry_run` : les liste seulement) : le point qui compte en premier prend les valeurs que seuls les autres donnent et leurs
+descriptions, et les autres disparaissent. La liaison garde ses valeurs. Un point avec un conducteur de câble de son propre fil reste, de même que les points
+des pages validées.
+
+**Validation** : une révision validée garde l'ordre de chaque réseau, aussi de ceux pour lesquels personne n'en a fixé. Tant que les pages d'un réseau sont
+validées, il est câblé dans cet ordre dans les rapports, les données de fabrication et l'implantation, même si un appareil passe dans une autre armoire ; dès
+qu'une de ses pages est modifiée dans la révision suivante, l'ordre vient de nouveau du point de définition, du dessin et de l'implantation. La vérification
+*Ordre de câblage des réseaux* nomme un réseau qui a d'autres points de raccordement qu'à sa validation.
+
+Un potentiel indique sa **fréquence** et ses **contre-potentiels** : ceux auxquels un consommateur sur lui peut aussi être raccordé (`N`, `L2` et
+`L3` pour `L1`). La vérification des définitions de potentiel signale un moteur, un chauffage, une bobine, une vanne, un frein, une lampe ou une
+prise entre deux potentiels dont l'un indique ses contre-potentiels et dont aucun ne nomme l'autre ; un conducteur de protection va avec tout
+potentiel. Elle ne connaît que les potentiels qui atteignent le consommateur par leur nom, à travers les fusibles ou les contacts principaux : une bobine
+derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-potentiels non plus. `set_potential` prend `frequency` et `counter_potentials`.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
@@ -87,6 +127,12 @@ fil sélectionné peuvent être glissés en place et gardent leur décalage à p
 câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
+
+Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
+ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
+conducteur de protection GNYE, `2x2x0.5` deux paires, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
+seuls. Les fils restent sur les conducteurs à leur place. Entrée ou la sortie du champ prend les
+conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est refusée avec la raison. `add_cable` et `set_cable` prennent la même chose dans `cores`.
 
 *Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
 cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
@@ -252,6 +298,12 @@ vérification signale les lignes de câbles inconnus ; la
 vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
 les points à côté des fils.
 
+Glisser l'outil *Point de définition de liaison* à travers plusieurs fils place un point sur
+chacun d'eux. Les points sont alors sélectionnés : la couleur, la section et la classe de liaison
+saisies dans les propriétés vont sur tous, et *Aligner* et *Répartir* font glisser les
+points le long de leurs fils. Les commandes `place_definition_points` (une ligne de deux
+`points`) et `update_definition_points` (`ids` et les valeurs) font de même.
+
 Un point de définition fixe aussi le **type de conducteur**, l'**article** (la référence du fil) et la **longueur** en
 mètres de sa liaison. Le type de conducteur va sur les fils comme la couleur ; l'article et la longueur sont lus sur
 le point. La longueur vaut pour une seule liaison : sur des fils que plusieurs liaisons partagent, elle n'est pas
@@ -406,6 +458,13 @@ Les **liaisons non placées** relient deux points de raccordement sans dessin : 
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
 la garde comme liaison non placée avec ses valeurs (`unplace_connection`) ; un conducteur de câble et une liaison de plus de deux
 points de raccordement sont refusés.
+*Placer sur un fil* dans le menu d'une liaison, ou sous les valeurs de celles choisies, met ses données sur un autre fil du dessin : cliquez sur le
+fil, ou glissez sur plusieurs pour placer les liaisons choisies dans l'ordre. Un point de définition de liaison y donne à la liaison du fil ce qui est
+fixé sur celle placée. Une liaison non placée est alors dessinée et n'est plus parmi les non placées ; une liaison dessinée garde son numéro et sa
+longueur pour elle (`place_connection`).
+Dans l'autre sens, *Données d'une liaison existante* dans les propriétés d'un fil ou d'un point de définition de liaison liste les liaisons dont les données
+peuvent être reprises : d'abord celles entre les mêmes points de raccordement, puis celles qui en ont un en commun, puis les autres non placées. Le point
+de définition qui s'y trouve les reprend.
 
 ## Numérotation
 

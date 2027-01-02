@@ -2,6 +2,7 @@
 (any)	(vilkårlig)
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
+(open)	(åben)
 - - closes a loop, not to scale	- - lukker en sløjfe, ikke i mål
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
@@ -49,6 +50,7 @@ A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A number for every level	Et nummer til hver etage
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
 A page of the PDF file has no size or is too large	En side i PDF-filen har ingen størrelse eller er for stor
@@ -75,6 +77,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
 A template writes programs of sheets, not of copper bars	En skabelon skriver programmer til plader, ikke til kobberskinner
+A terminal has at most {} levels	En klemme har højst {} etager
 A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
 A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
 A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
@@ -162,10 +165,10 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
-As drawn	Som tegnet
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
+At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
 Author of the last revision	Forfatter til den seneste revision
 Autotransformer 1-phase	Autotransformer 1-faset
 Autotransformer 1-phase, adjustable	Autotransformer 1-faset, justerbar
@@ -251,7 +254,11 @@ Busbar systems	Skinnesystemer
 Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tværsnit (tykkeste først)
+By designation	Efter betegnelse
 By device	Efter enhed
+By external cables	Efter eksterne kabler
+By jumpers	Efter broer
+By number	Efter nummer
 By position (top left first)	Efter position (øverst til venstre først)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -289,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kablet {} er et {}-kabel på en {}-for
 Cable {} is used for {} bus connections	Kablet {} bruges til {} busforbindelser
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} kræver en bøjningsradius på {} mm, slæbekæde {} har {} mm
 Cables and wire numbers	Kabler og ledningsnumre
+Calculated with these opened terminals closed: {}	Beregnet med disse åbnede klemmer sluttet: {}
 Cam profile switch NC	Kurveafbryder, bryde
 Cam profile switch NO	Kurveafbryder, slutte
 Cam switch NC	Kamafbryder, bryde
@@ -1008,6 +1016,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+In the order shown	I den viste rækkefølge
 Inches, decimal	Tommer, decimaler
 Inches, fractions	Tommer, brøker
 Incoming supply	Indgående forsyning
@@ -1097,6 +1106,7 @@ Junction box with terminals	Samledåse med klemmer
 Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
+Keep the letters, renew the number	Behold bogstaverne, forny nummeret
 Kelvin	Kelvin
 Key switch NC	Nøgleafbryder, bryde
 Key switch NC, latching	Nøgleafbryder, bryde, låsende
@@ -1137,6 +1147,9 @@ Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
 Least height of the texts on the pages	Laveste højde af teksterne på siderne
+Leave out	Udelad
+Leave these designations	Lad disse betegnelser være
+Leave, but count	Lad være, men tæl med
 Left door leaf	Venstre dørfløj
 Left door leaf (front view)	Venstre dørfløj (frontvisning)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Udeladt, da de er links til en mappe, til intet eller til en fil, der ikke hører til projektet: {}
@@ -1150,6 +1163,7 @@ Letter codes of the project	Projektets bogstavkoder
 Letter landscape	Letter liggende
 Letters (A, B, C)	Bogstaver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bogstaver før IEC 81346: -K1 relæ og kontaktor, -H1 signallampe, -V1 diode, -Y1 magnetventil
+Level by level	Etage for etage
 Level sensor	Niveausensor
 Level switch	Niveauafbryder
 Library items of the master library could not be put back: their former contents are in {}	Elementer i masterbiblioteket kunne ikke sættes tilbage: deres tidligere indhold er i {}
@@ -1240,6 +1254,8 @@ Manual switch NO	Manuel afbryder, slutte
 Manual switch NO, latching	Manuel afbryder, slutte, låsende
 Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
+Mark at least two terminals to join	Markér mindst to klemmer, der skal samles
+Mark at least {} terminals for {} levels	Markér mindst {} klemmer til {} etager
 Marker {}	Mærkat {}
 Marking (CSV)	Mærkater (CSV)
 Marking (Excel)	Mærkater (Excel)
@@ -1436,6 +1452,7 @@ No wire {} in the list	Ingen ledning {} på listen
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
+None of the marked terminals has several levels	Ingen af de markerede klemmer har flere etager
 Not a DWG file	Ikke en DWG-fil
 Not a DXF file	Ikke en DXF-fil
 Not a DXF file (binary DXF is not supported)	Ikke en DXF-fil (binær DXF understøttes ikke)
@@ -1480,6 +1497,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Intet blev sendt: {} kan ikke skrives ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Intet blev sendt: {} sender bibliotekselementer til dette hovedbibliotek lige nu ({}). Prøv igen om et øjeblik
 Nothing would be left in the macro box of {}: remove the box instead	Der ville ikke være noget tilbage i makroboksen for {}: fjern i stedet boksen
+Number like the others	Nummerér som de andre
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
 Number of auxiliary functions	Antal hjælpefunktioner
@@ -1498,6 +1516,7 @@ Number of sheets	Antal ark
 Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
 Number of undo steps	Antal fortryd-trin
+Numbering schemes of terminals and pins	Nummereringsskemaer for klemmer og ben
 Numbering schemes of the library items	Nummereringsskemaer for bibliotekselementerne
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
@@ -1511,7 +1530,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
 On another computer, not looked at	På en anden computer, ikke undersøgt
+One number per block	Ét nummer pr. blok
 One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
+One number per designation	Ét nummer pr. betegnelse
 One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Én diagramside med potentialerne +24V / 0V, trykknapper, en vælger, lamper og en sikring; artikler og styklisten.
 One schematic page, the potentials of IEC 60204-1	Én diagramside, potentialerne i IEC 60204-1
@@ -1633,6 +1654,7 @@ Pack to the left	Skub sammen mod venstre
 Pack to the right	Skub sammen mod højre
 Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
+Page by page	Side for side
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
 Page list	Sideliste
@@ -1939,6 +1961,7 @@ Released pages cannot be deleted	Frigivne sider kan ikke slettes
 Remote I/O	Decentral I/O
 Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
 Reopen the last project at start	Åbn det seneste projekt igen ved start
+Replace by the number	Erstat med nummeret
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
 Replacement table {} comes from standard {}, further down the list than {}	Erstatningstabellen {} kommer fra standarden {}, længere nede i listen end {}
@@ -2252,6 +2275,7 @@ Strip (mm)	Afisolering (mm)
 Strip element {}	Klemrækkeelement {}
 Strip elements	Klemrækkeelementer
 Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
+Strip {} does not use main terminals: its parts are those of the whole strip	Klemrækken {} bruger ikke hovedklemmer: dens artikler er hele klemrækkens
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
 Stroke	Slaglængde
@@ -2361,6 +2385,9 @@ Terminal strip overview	Klemrækkeoversigt
 Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
+Terminal {} is drawn with {} connection points, its template has {}	Klemme {} er tegnet med {} tilslutningspunkter, dens funktionsskabelon har {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} er åben: dens sider er adskilte net; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
@@ -2413,7 +2440,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
-The drawing has more than {} objects	Tegningen har mere end {} objekter
 The drawing has more than {} points	Tegningen har mere end {} punkter
 The drawing has no closed outline	Tegningen har intet lukket omrids
 The drawing of page {} cannot be read: {}	Tegningen på side {} kan ikke læses: {}
@@ -2495,6 +2521,7 @@ The number of the simulation step is too large: {}	Tallet i simuleringstrinnet e
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke skrives ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
 The option needs a name	Optionen skal have et navn
@@ -2511,8 +2538,11 @@ The page {} belongs in {}	Siden {} hører til i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De håndtegnede sider med deres enheder; ingen rapportsider, boremønstre eller modelvisninger
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
 The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
+The part is a PE terminal, the terminal is not	Artiklen er en PE-klemme, det er klemmen ikke
+The part is {} terminals, the area has {}	Artiklen er {} klemmer, området har {}
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklerne giver betegnelsen {} mere end én gang, eller en, der ikke nummereres, har den allerede; markér de rækker, der skal nummereres
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Adgangskoden til en PDF har op til 127 bogstaver, cifre og tegn fra det engelske tastatur
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Diagrammet tegner skærmen ved andre ender, end kablet angiver; forbindelseslisten følger diagrammet. Løsning: placer et kabelskærmsymbol ved hver ende, hvor skærmen er tilsluttet, eller ret enderne for kablets skærm.
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
@@ -2521,6 +2551,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The position numbers would go beyond {}: choose a smaller start or step	Positionsnumrene ville overskride {}: vælg en mindre start eller et mindre trin
+The prefix and the suffix cannot contain @, ? or a comma	Præfikset og suffikset må ikke indeholde @, ? eller komma
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnavnet {} er ikke et nummer som det første programs: angiv cifre som slutning (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
@@ -2581,6 +2612,7 @@ The separator of join stays its first argument	Separatoren for join forbliver de
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
+The start is 0 to {}, the step 1 to {}	Startværdien er 0 til {}, trinnet 1 til {}
 The subproject needs a name	Delprojektet skal have et navn
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolet tilslutter et kabels skærm, og intet kabel er valgt, eller skærmen er fjernet. Løsning: vælg kablet og dets skærm i symbolets egenskaber, eller slet symbolet.
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
@@ -2591,6 +2623,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Skabelonen har ingen sektion
 The template is longer than {} characters	Skabelonen er længere end {} tegn
 The template of {} has no section [{}]	Skabelonen for {} har ingen sektion [{}]
+The terminal is a PE terminal, the part is not	Klemmen er en PE-klemme, det er artiklen ikke
 The text to find must not be empty	Søgeteksten må ikke være tom
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
@@ -2642,7 +2675,6 @@ Through-beam sensor, 3-wire	Gennemstrålingssensor, 3-leder
 Through-beam sensor, 4-wire	Gennemstrålingssensor, 4-leder
 Through-beam transmitter	Gennemstrålingssender
 Thyristor	Thyristor
-Tightening torque	Tilspændingsmoment
 Tilted on a flat roof	Skråt på fladt tag
 Time a key point stays marked after the pointer left it	Tid, et nøglepunkt forbliver markeret, efter markøren har forladt det
 Time function	Tidsfunktion
@@ -3103,6 +3135,7 @@ yellow	gul
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} er ikke et navn på en indgang: små bogstaver, cifre og _, ikke et ord i formatsproget
 {} is no structure: enter it as =A1+CAB1	{} er ikke en struktur: angiv den som =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} er ikke en klemme: kun en klemme kan tegnes i dele
 {} is no valid library item of the kind {}: it was not applied	{} er ikke et gyldigt bibliotekselement af typen {}: det blev ikke anvendt
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
@@ -3111,6 +3144,7 @@ yellow	gul
 {} is not a connection point, e.g. -K1:13	{} er ikke et tilslutningspunkt, f.eks. -K1:13
 {} is not a name	{} er ikke et navn
 {} is not a property of {}	{} er ikke en egenskab for {}
+{} is not a terminal part	{} er ikke en klemmeartikel
 {} is not a time	{} er ikke en tid
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt
@@ -3204,6 +3238,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a cable has 1 to {} cores	{}: et kabel har 1 til {} ledere
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
@@ -3226,6 +3261,8 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledere med forskellige tværsnit indtastes som en liste af ledere
+{}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})
 {}: core {} is not a core of the cable ({})	{}: Lederen {} er ikke en leder i kablet ({})
@@ -3273,6 +3310,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: intet tværsnit, f.eks. 4x1.5 eller 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
@@ -3290,6 +3328,8 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: Antal koblinger pr. år kræves til B10d for {}
 {}: part {} is not in the project parts	{}: artikel {} er ikke blandt projektets artikler
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artiklen {} er ikke i projektets artikler (Artikelstyring › synkroniser)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikel {} for hovedklemme {} har ingen funktionsskabelon til klemmerne {}, de har ingen artikel
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikel {} for hovedklemme {} er ukendt, klemmerne {} har ingen artikel
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stødkortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkestødstrøm {} kA
 {}: pin {} is not a pin of the part {}	{}: ben {} er ikke et ben i artiklen {}
 {}: pin {} placed {} times	{}: Benet {} er placeret {} gange
@@ -3319,12 +3359,17 @@ yellow	gul
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: dens frie kant ville ramme skabets side
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: {} på dens bagside ville ramme skabets side
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} tegner ingen hovedfunktion; udskift symbolet først
+{}: symbol {} has not as many connection points as the terminal	{}: symbolet {} har ikke lige så mange tilslutningspunkter som klemmen
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} tilslutningspunkter, det tegnede symbol har {}
 {}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: klemme {} kan ikke åbnes, dens type er {}; skille-, afbryder- og sikringsklemmer kan
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
+{}: terminal {} shows connection points {}, which part {} does not have	{}: klemme {} viser tilslutningspunkterne {}, som artiklen {} ikke har
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: klemme {} står på samme blok som klemme {} foran den, kun den første klemme i en blok kan være hovedklemme
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: klemme {} står på blokken for klemme {}, men i et andet område
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen af {} er {} mm, kapslingen {} mm: den bruges ikke, 3D-visningen viser enkle vægge
@@ -3359,6 +3404,7 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parrene, som strømmen løber igennem, passer ikke til tilslutningspunkterne i dens funktionsdefinition, beregningerne stopper der
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artiklen for klemme {} angiver intet tilslutningspunkt, der ikke allerede er tegnet; angiv antallet af dele
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projektet gik tilbage til sin tilstand ({}), eller historikken viser ikke, at kildens er lavet ud fra den. Den erstattes kun, når du vælger elementet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkestrømmen \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkeeffekten \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens
@@ -3367,10 +3413,12 @@ yellow	gul
 {}: the station has no port {}	{}: Stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
 {}: the symbol is the function of further placements	{}: symbolet er funktionen for yderligere placeringer
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: selve klemmen er på side {}, som ikke evalueres; en del kræver, at den er på en diagramside
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) er større end arbejdsområdet for {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: to klemmer ville være {}; nummerér dem først, så hver betegnelse kun findes én gang
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spændingsfald fra forsyningen til {} ikke eftervist: {} %, hvis belastningerne trækker deres højeste strøm, over {} %
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
