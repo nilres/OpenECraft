@@ -4055,7 +4055,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	시험 단자가 있는 인하 도선 {}개, 도체 {} m
 {} entries in {}	{1}의 항목 {0}개
 {} errors	오류 {}개
-{} errors, {} warnings	오류 {}개, 경고 {}개
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	프로젝트 데이터: 오류 {}개, 경고 {}개, 참고 {}개, 엔지니어링 검사: 오류 {}개, 경고 {}개
 {} example catalog parts refreshed	예제 카탈로그 부품 {}개 새로 고침
 {} exported wires were deleted or changed	내보낸 전선 {}개가 삭제되거나 변경되었습니다

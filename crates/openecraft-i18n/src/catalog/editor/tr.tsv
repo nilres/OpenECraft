@@ -4321,7 +4321,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	Ölçü klemensli {} iniş iletkeni, {} m iletken
 {} entries in {}	{1} içinde {0} giriş
 {} errors	{} hata
-{} errors, {} warnings	{} hata, {} uyarı
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Proje verilerinde {} hata, {} uyarı, {} not; mühendislik kontrolü: {} hata, {} uyarı
 {} example catalog parts refreshed	{} örnek katalog parçası yenilendi
 {} exported wires were deleted or changed	{} dışa aktarılmış tel silindi veya değiştirildi

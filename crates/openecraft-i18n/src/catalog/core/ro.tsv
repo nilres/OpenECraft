@@ -1659,7 +1659,6 @@ Part description	Descriere articol
 Part differs	Articol diferit
 Part note	Notă articol
 Part numbers	Numere de articol
-Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})

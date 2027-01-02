@@ -4186,7 +4186,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} afleidingen met meetverbindingen, {} m geleiders
 {} entries in {}	{} items in {}
 {} errors	{} fouten
-{} errors, {} warnings	{} fouten, {} waarschuwingen
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fouten, {} waarschuwingen, {} opmerkingen in de projectgegevens; engineeringcontrole: {} fouten, {} waarschuwingen
 {} example catalog parts refreshed	{} artikelen van de voorbeeldcatalogus vernieuwd
 {} exported wires were deleted or changed	{} geëxporteerde draden zijn verwijderd of gewijzigd

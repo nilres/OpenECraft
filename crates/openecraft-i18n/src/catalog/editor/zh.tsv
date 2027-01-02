@@ -4052,7 +4052,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} 根带测试接头的引下线，{} m 导体
 {} entries in {}	{1} 中有 {0} 个条目
 {} errors	{} 个错误
-{} errors, {} warnings	{} 个错误，{} 个警告
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	项目数据中有 {} 个错误、{} 个警告、{} 个提示；工程检查：{} 个错误、{} 个警告
 {} example catalog parts refreshed	已刷新 {} 个示例目录部件
 {} exported wires were deleted or changed	{} 根已导出的导线被删除或更改

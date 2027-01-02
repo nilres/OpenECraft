@@ -366,6 +366,8 @@ often than allowed and notes what is still to be used. The list changes neither 
 project uses without being on the list can be dragged onto a page as well. *Import CSV / Excel* reads entries from a CSV file or an
 Excel workbook with the columns `Part`, `Allowed`, `Section` and `Description`, added to the list or in its place;
 the export writes them with the quantities used and remaining. A row that cannot be read refuses the file.
+*By product group* lists the parts, those used without being on the list too, by top group and product group in the order
+of their item numbers; without it they stand in the order they were entered.
 Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; of the command line
 `import_monitored_parts`; exports `monitored_parts_csv` and `monitored_parts_xlsx`.
 

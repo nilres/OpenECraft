@@ -4191,7 +4191,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} przewodów odprowadzających ze złączami kontrolnymi, {} m przewodów
 {} entries in {}	Wpisy w {1}: {0}
 {} errors	Błędy: {}
-{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Błędy: {}, ostrzeżenia: {}, uwagi: {} w danych projektu; kontrola projektowa: błędy: {}, ostrzeżenia: {}
 {} example catalog parts refreshed	Odświeżono artykuły katalogu przykładowego: {}
 {} exported wires were deleted or changed	Usunięte lub zmienione wyeksportowane przewody: {}

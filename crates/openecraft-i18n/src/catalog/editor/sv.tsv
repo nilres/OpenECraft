@@ -4186,7 +4186,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} nedledare med provklämmor, {} m ledare
 {} entries in {}	{} poster i {}
 {} errors	{} fel
-{} errors, {} warnings	{} fel, {} varningar
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fel, {} varningar, {} anmärkningar i projektdata; teknisk kontroll: {} fel, {} varningar
 {} example catalog parts refreshed	{} artiklar i exempelkatalogen uppdaterade
 {} exported wires were deleted or changed	{} exporterade ledningar har tagits bort eller ändrats

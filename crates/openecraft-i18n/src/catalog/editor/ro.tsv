@@ -4181,7 +4181,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} conductoare de coborâre cu piese de separație, {} m de conductoare
 {} entries in {}	{} intrări în {}
 {} errors	Erori: {}
-{} errors, {} warnings	{} erori, {} avertismente
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} erori, {} avertismente, {} note în datele proiectului; verificare de inginerie: {} erori, {} avertismente
 {} example catalog parts refreshed	S-au reîmprospătat {} articole din catalogul exemplu
 {} exported wires were deleted or changed	Conductoare exportate șterse sau modificate: {}

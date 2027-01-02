@@ -672,6 +672,7 @@ Part data is maintained in the parts management	Artikeldata vedligeholdes i arti
 Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
 Partition	Skillevæg
@@ -1145,6 +1146,7 @@ yes	ja
 {} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
+{} errors, {} warnings	{} fejl, {} advarsler
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is missing at this revision	{} mangler i denne revision
