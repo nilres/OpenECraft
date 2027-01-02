@@ -174,6 +174,7 @@ Add filter	Adicionar filtro
 Add folder…	Adicionar pasta…
 Add furniture	Adicionar mobília
 Add group	Adicionar grupo
+Add heading	Adicionar cabeçalho
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
 Add observer	Adicionar observador
 Add pane	Adicionar painel
@@ -480,6 +481,7 @@ Cancel / select tool / clear selection	Cancelar / selecionar ferramenta / limpar
 Cannot be recovered	Não pode ser recuperado
 Cards without station: {}	Cartões sem estação: {}
 Carries this function text over to all other functions of the device	Leva este texto de função para todas as outras funções do dispositivo
+Carry the sums over to the next page	Transportar as somas para a página seguinte
 Cell temperatures of the strings	Temperaturas de célula das strings
 Centre	Centro
 Centre on horizontal axis	Centralizar no eixo horizontal
@@ -571,6 +573,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Limpar
 Clear the search	Limpar a pesquisa
 Clearance	Folga
+Clearances of the part	Distâncias da peça
 Click	Clique
 Click a text or a cross reference: follow its link	Clique em um texto ou uma referência cruzada: seguir seu link
 Click an element in the drawing to edit it.	Clique em um elemento do desenho para editá-lo.
@@ -943,6 +946,7 @@ Device selection	Seleção de dispositivo
 Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
 Device tags, separated by commas	Identificadores de dispositivo, separados por vírgulas
 Device {} exists: {} joins it with its functions, parts and places.	O dispositivo {} existe: {} é unido a ele com suas funções, peças e posições.
+Device {} with part {} placed in {}	Dispositivo {} com a peça {} posicionado em {}
 Device, terminal, wire and cable markers for marking software	Marcadores de dispositivo, borne, fio e cabo para software de marcação
 Devices ({})	Dispositivos ({})
 Devices are not copied: a device is placed once.	Os dispositivos não são copiados: um dispositivo é posicionado uma única vez.
@@ -1094,6 +1098,7 @@ Drop between two buildings to move it there	Solte entre dois edifícios para mov
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Solte entre duas linhas para mover o gabinete para lá; um acoplado move-se dentro da sua fileira ou com ela
 Drop between two rows to move the room there, onto a level to put it on that level	Solte entre duas linhas para mover a sala para lá, sobre um pavimento para colocá-la nesse pavimento
 Drop {} here	Soltar {} aqui
+Drop {} here as a new device	Soltar {} aqui como novo dispositivo
 Drop {} onto one of the highlighted places	Solte {} em um dos locais destacados
 Drop {} onto {} to add it to the device	Solte {} sobre {} para adicioná-lo ao dispositivo
 Duct fill	Ocupação da canaleta
@@ -1177,6 +1182,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Cada furo e cada recorte é feito como desenhado.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every library item that can be judged is used.	Todos os itens de biblioteca que podem ser avaliados são usados.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Cada novo valor da coluna fica num cabeçalho acima das suas linhas, a primeira coluna como a exterior; as linhas são ordenadas por elas
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Cada peça do projeto com a quantidade e os dispositivos, por fabricante, grupo de produtos ou estrutura: alterar quantidades, substituir peças
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Cada início começa sem projeto: projetos recentes, os projetos de demonstração e de exemplo e o tutorial
@@ -1322,6 +1328,7 @@ Frame of all pages that do not choose one	Moldura de todas as páginas que não 
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Espaço livre à frente de cada dispositivo na placa até a porta; as peças acrescentam o seu (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Espaço livre ao redor do item, respeitado pelas verificações e pelo que é posicionado ao lado: o da peça ou informado à mão
 Freestanding	No solo
 Freestanding PV array {}	Arranjo FV no solo {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Arranjo FV no solo {} colocado; clique para o próximo · Esc: parar
@@ -1426,7 +1433,7 @@ Half down	Meio abaixada
 Hand off as a job	Entregar como ordem
 Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, distâncias, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
@@ -1436,6 +1443,7 @@ Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
 Heading in the file	Cabeçalho no ficheiro
+Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo
 Heating elements, heating circuit manifolds and control boxes	Elementos de aquecimento, coletores de aquecimento e caixas de regulação
@@ -3307,6 +3315,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Passo único
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}
+Size of the part	Tamanho da peça
 Size {} × {} mm	Tamanho {} × {} mm
 Sizes at the scale of the page, {}	Tamanhos na escala da página, {}
 Skip	Pular
@@ -3417,6 +3426,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Subprojeto sal
 Subproject {} inserted: {} pages replaced by {}	Subprojeto {} inserido: {} páginas substituídas por {}
 Subprojects	Subprojetos
 Subsystem {}	Subsistema {}
+Subtotals	Subtotais
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Por exemplo =A1+CAB1 ou =A*, com os níveis abaixo. Os artigos, traduções, disposições de propriedades e códigos de página não têm lugar na estrutura e então permanecem.
 Suffix	Sufixo
 Suggested texts	Textos sugeridos
@@ -3823,6 +3833,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The status bar counts the coordinates in steps of the grid instead of mm	A barra de status conta as coordenadas em passos da grade em vez de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	O passo das teclas de seta que movem a seleção ou o cursor do teclado: o tamanho da grade ou um passo próprio
+The sums of the total row below the rows of every heading	As somas da linha de total abaixo das linhas de cada cabeçalho
+The sums so far below the last row of a page that continues and above the first row of the next one	As somas até ali abaixo da última linha de uma página que continua e acima da primeira linha da seguinte
 The sun does not rise or set on this day	O sol não nasce nem se põe neste dia
 The sun is below the horizon	O sol está abaixo do horizonte
 The sun is seen from a seat	O sol é visto de um assento
@@ -4124,6 +4136,7 @@ Width × depth	Largura × profundidade
 Width × height	Largura × altura
 Width × height (mm)	Largura × altura (mm)
 Width × height × depth	Largura × altura × profundidade
+Width, height and depth of its part again	De novo a largura, a altura e a profundidade da peça
 Window {}	Janela {}
 Windows	Janelas
 Windows of the room	Janelas da sala

@@ -246,6 +246,7 @@ Bridge rectifier block	Retificador em ponte (bloco)
 Bridge rectifier, form B	Retificador em ponte, forma B
 Bridge rectifier, form C	Retificador em ponte, forma C
 Bridge rectifier, form D	Retificador em ponte, forma D
+Brought forward	Transporte
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Construir as plantas baixas das folhas como um edifício com níveis e salas no espaço de montagem, com suas portas e aparelhos; uma folha assim passa a ser a página de plano de instalação do seu nível
 Building (levels and rooms as locations)	Edifício (pavimentos e salas como localizações)
 Building 1	Edifício 1
@@ -325,6 +326,7 @@ Capacitive sensor, 2-wire	Sensor capacitivo, 2 fios
 Capacitive sensor, 3-wire	Sensor capacitivo, 3 fios
 Capacitor	Capacitor
 Capacitor, polarized	Capacitor, polarizado
+Carried forward	A transportar
 Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
@@ -2781,6 +2783,7 @@ Tool {} has no usable size	A ferramenta {} não tem um tamanho utilizável
 Total length (m)	Comprimento total (m)
 Total length (mm)	Comprimento total (mm)
 Total price	Preço total
+Total {}	Total {}
 Touch sensor, 2-wire	Sensor de toque, 2 fios
 Touch sensor, 3-wire	Sensor de toque, 3 fios
 Trade	Disciplina
@@ -3271,6 +3274,7 @@ yellow	amarelo
 {} lx, at most {} : 1	{} lx, no máximo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, uniformidade {}, UGR no máximo {}
 {} lx, uniformity {}, UGR {}	{} lx, uniformidade {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} não forma um dispositivo: é um acessório, ou seu grupo de produtos não diz nada sobre sua função
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm acima do piso
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais

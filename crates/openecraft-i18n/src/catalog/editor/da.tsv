@@ -174,6 +174,7 @@ Add filter	Tilføj filter
 Add folder…	Tilføj mappe…
 Add furniture	Tilføj møbel
 Add group	Tilføj gruppe
+Add heading	Tilføj overskrift
 Add missing parts of the example catalog	Tilføj manglende artikler fra eksempelkataloget
 Add observer	Tilføj observatør
 Add pane	Tilføj panel
@@ -481,6 +482,7 @@ Cancel / select tool / clear selection	Annuller / vælg værktøj / ryd markerin
 Cannot be recovered	Kan ikke gendannes
 Cards without station: {}	Kort uden station: {}
 Carries this function text over to all other functions of the device	Overfører denne funktionstekst til alle andre funktioner i enheden
+Carry the sums over to the next page	Overfør summerne til næste side
 Cell temperatures of the strings	Celletemperaturer for strengene
 Centre	Midte
 Centre on horizontal axis	Centrér på vandret akse
@@ -572,6 +574,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Ryd
 Clear the search	Ryd søgningen
 Clearance	Frigang
+Clearances of the part	Komponentens afstande
 Click	Klik
 Click a text or a cross reference: follow its link	Klik på en tekst eller en krydsreference: følg dens link
 Click an element in the drawing to edit it.	Klik på et element i tegningen for at redigere det.
@@ -944,6 +947,7 @@ Device selection	Valg af enhed
 Device tags ({} of {} change)	Apparatbetegnelser ({} af {} ændres)
 Device tags, separated by commas	Enhedsmærkninger, adskilt af kommaer
 Device {} exists: {} joins it with its functions, parts and places.	Enheden {} findes: {} lægges sammen med den med funktioner, varer og pladser.
+Device {} with part {} placed in {}	Enheden {} med komponenten {} placeret i {}
 Device, terminal, wire and cable markers for marking software	Enheds-, klem-, lednings- og kabelmærkater til mærkningssoftware
 Devices ({})	Enheder ({})
 Devices are not copied: a device is placed once.	Enheder kopieres ikke: En enhed placeres én gang.
@@ -1095,6 +1099,7 @@ Drop between two buildings to move it there	Slip mellem to bygninger for at flyt
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Slip mellem to rækker for at flytte kapslingen dertil; en sammenbygget flyttes inden for sin sammenbygning eller med den
 Drop between two rows to move the room there, onto a level to put it on that level	Slip mellem to rækker for at flytte rummet dertil, på en etage for at placere det på den etage
 Drop {} here	Slip {} her
+Drop {} here as a new device	Slip {} her som ny enhed
 Drop {} onto one of the highlighted places	Slip {} på et af de fremhævede steder
 Drop {} onto {} to add it to the device	Slip {} på {} for at tilføje den til enheden
 Duct fill	Kanalfyldning
@@ -1178,6 +1183,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Alle huller og udskæringer laves som tegnet.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
 Every library item that can be judged is used.	Alle bibliotekselementer, der kan vurderes, bruges.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Hver ny værdi i kolonnen står i en overskrift over sine rækker, den første kolonne yderst; rækkerne sorteres efter dem
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Hver artikel i projektet med antal og enheder, efter producent, produktgruppe eller struktur: ret antal, udskift artikler
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Hver start begynder uden projekt: seneste projekter, demo- og eksempelprojekterne og selvstudiet
@@ -1323,6 +1329,7 @@ Frame of all pages that do not choose one	Ramme for alle sider, der ikke vælger
 Free air	Fri luft
 Free air factor	Faktor for fri luft
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Fri plads foran hver enhed på pladen op til døren; artikler tilføjer deres egen (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Fri plads omkring elementet, som kontrollerne og det, der placeres ved siden af, overholder: komponentens eller angivet i hånden
 Freestanding	Jordmonteret
 Freestanding PV array {}	Jordmonteret solcellefelt {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Jordmonteret solcellefelt {} placeret; klik for det næste · Esc: stop
@@ -1427,7 +1434,7 @@ Half down	Halvt nede
 Hand off as a job	Overdrag som ordre
 Handed off as job {}	Overdraget som ordre {}
 Handle	Grebspunkt
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grebspunkt, forskydning, centrering, gentagelse og længde af det, der placeres. Forhåndsvisningen viser, hvad klikket gør.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Grebspunkt, forskydning, afstande, centrering, gentagelse og længde af det, der placeres. Forhåndsvisningen viser, hvad klikket gør.
 Handle: {} · {}: next handle	Grebspunkt: {} · {}: næste grebspunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
 Harness navigator	Ledningsnetnavigator
@@ -1437,6 +1444,7 @@ Head (CPU / coupler)	Hoved (CPU / kobler)
 Header	Overskrift
 Header row	Overskriftsrække
 Heading in the file	Overskrift i filen
+Headings	Overskrifter
 Heat map	Varmekort
 Heated to {} % of what trips it	Opvarmet til {} % af udløsegrænsen
 Heating elements, heating circuit manifolds and control boxes	Varmelegemer, gulvvarmefordelere og reguleringsbokse
@@ -3308,6 +3316,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Enkelttrin
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Enstregede symboler for diagrammets effektenheder, der endnu ikke har nogen, på en ny oversigtsside
 Site plan, building {}	Situationsplan, bygning {}
+Size of the part	Komponentens størrelse
 Size {} × {} mm	Størrelse {} × {} mm
 Sizes at the scale of the page, {}	Størrelser i sidens skala, {}
 Skip	Spring over
@@ -3420,6 +3429,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Delprojekt gem
 Subproject {} inserted: {} pages replaced by {}	Delprojekt {} indsat: {} sider erstattet af {}
 Subprojects	Delprojekter
 Subsystem {}	Delsystem {}
+Subtotals	Delsummer
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	For eksempel =A1+CAB1 eller =A*, med niveauerne under. Dele, oversættelser, egenskabsopstillinger og sidekoder har ingen plads i strukturen og bliver så stående.
 Suffix	Suffiks
 Suggested texts	Foreslåede tekster
@@ -3827,6 +3837,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen eller tastaturmarkøren: gitterstørrelsen eller et eget trin
+The sums of the total row below the rows of every heading	Summerne fra totalrækken under rækkerne for hver overskrift
+The sums so far below the last row of a page that continues and above the first row of the next one	Summerne indtil da under den sidste række på en side, der fortsætter, og over den første række på den næste
 The sun does not rise or set on this day	Solen står ikke op eller går ned denne dag
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen ses fra en siddeplads
@@ -4128,6 +4140,7 @@ Width × depth	Bredde × dybde
 Width × height	Bredde × højde
 Width × height (mm)	Bredde × højde (mm)
 Width × height × depth	Bredde × højde × dybde
+Width, height and depth of its part again	Komponentens bredde, højde og dybde igen
 Window {}	Vindue {}
 Windows	Vinduer
 Windows of the room	Rummets vinduer

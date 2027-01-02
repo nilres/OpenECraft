@@ -247,6 +247,7 @@ Bridge rectifier block	Bruggelijkrichter (blok)
 Bridge rectifier, form B	Bruggelijkrichter, vorm B
 Bridge rectifier, form C	Bruggelijkrichter, vorm C
 Bridge rectifier, form D	Bruggelijkrichter, vorm D
+Brought forward	Transport van vorige pagina
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	De plattegronden van de bladen opbouwen als gebouw met niveaus en ruimtes in de montageruimte, met hun deuren en apparaten; zo'n blad wordt de installatieplanpagina van zijn niveau
 Building (levels and rooms as locations)	Gebouw (verdiepingen en ruimten als locaties)
 Building 1	Gebouw 1
@@ -326,6 +327,7 @@ Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
+Carried forward	Transport
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
@@ -2785,6 +2787,7 @@ Tool {} has no usable size	Gereedschap {} heeft geen bruikbare maat
 Total length (m)	Totale lengte (m)
 Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
+Total {}	Totaal {}
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
 Trade	Vakgebied
@@ -3276,6 +3279,7 @@ yellow	geel
 {} lx, at most {} : 1	{} lx, hoogstens {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, gelijkmatigheid {}, UGR hoogstens {}
 {} lx, uniformity {}, UGR {}	{} lx, gelijkmatigheid {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} wordt geen apparaat: het is een accessoire, of zijn productgroep zegt niets over zijn functie
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm boven de vloer
 {} mounting marks belong to items that no longer exist	{} montagemarkeringen horen bij elementen die niet meer bestaan

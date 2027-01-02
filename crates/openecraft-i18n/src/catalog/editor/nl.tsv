@@ -174,6 +174,7 @@ Add filter	Filter toevoegen
 Add folder…	Map toevoegen…
 Add furniture	Meubilair toevoegen
 Add group	Groep toevoegen
+Add heading	Kop toevoegen
 Add missing parts of the example catalog	Ontbrekende artikelen van de voorbeeldcatalogus toevoegen
 Add observer	Waarnemer toevoegen
 Add pane	Paneel toevoegen
@@ -481,6 +482,7 @@ Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie
 Cannot be recovered	Kan niet worden hersteld
 Cards without station: {}	Kaarten zonder station: {}
 Carries this function text over to all other functions of the device	Neemt deze functietekst over voor alle andere functies van het apparaat
+Carry the sums over to the next page	Sommen naar de volgende pagina overbrengen
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
 Centre on horizontal axis	Centreren op horizontale as
@@ -572,6 +574,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
 Clearance	Vrije ruimte
+Clearances of the part	Afstanden van het artikel
 Click	Klik
 Click a text or a cross reference: follow its link	Klik op een tekst of een kruisverwijzing: de koppeling volgen
 Click an element in the drawing to edit it.	Klik op een element in de tekening om het te bewerken.
@@ -944,6 +947,7 @@ Device selection	Apparaatselectie
 Device tags ({} of {} change)	Componentcoderingen ({} van {} wijzigen)
 Device tags, separated by commas	Apparaataanduidingen, gescheiden door komma's
 Device {} exists: {} joins it with its functions, parts and places.	Apparaat {} bestaat: {} wordt ermee samengevoegd met functies, artikelen en plaatsen.
+Device {} with part {} placed in {}	Apparaat {} met artikel {} geplaatst in {}
 Device, terminal, wire and cable markers for marking software	Apparaat-, klem-, draad- en kabelmarkeringen voor markeringssoftware
 Devices ({})	Apparaten ({})
 Devices are not copied: a device is placed once.	Apparaten worden niet gekopieerd: een apparaat wordt één keer geplaatst.
@@ -1095,6 +1099,7 @@ Drop between two buildings to move it there	Neerzetten tussen twee gebouwen om h
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Neerzetten tussen twee rijen om de behuizing daarheen te verplaatsen; een gekoppelde verplaatst binnen haar koppeling of met de koppeling
 Drop between two rows to move the room there, onto a level to put it on that level	Neerzetten tussen twee rijen om de ruimte daarheen te verplaatsen, op een verdieping om haar op die verdieping te plaatsen
 Drop {} here	{} hier neerzetten
+Drop {} here as a new device	{} hier neerzetten als nieuw apparaat
 Drop {} onto one of the highlighted places	Zet {} neer op een van de gemarkeerde plaatsen
 Drop {} onto {} to add it to the device	Zet {} neer op {} om het aan het apparaat toe te voegen
 Duct fill	Gootvulling
@@ -1178,6 +1183,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Elk gat en elke uitsparing wordt gemaakt zoals getekend.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
 Every library item that can be judged is used.	Elk bibliotheekitem dat beoordeeld kan worden, wordt gebruikt.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Elke nieuwe waarde van de kolom staat in een kop boven de rijen, de eerste kolom als buitenste; de rijen worden daarop gesorteerd
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Elk artikel van het project met aantal en apparaten, per fabrikant, productgroep of structuur: aantallen wijzigen, artikelen vervangen
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
@@ -1323,6 +1329,7 @@ Frame of all pages that do not choose one	Kader van alle pagina's die er geen ki
 Free air	Vrij in de lucht
 Free air factor	Factor vrij in de lucht
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Vrije ruimte voor elk apparaat op de plaat tot aan de deur; artikelen voegen hun eigen ruimte toe (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Vrije ruimte rond het item, die de controles en wat ernaast wordt geplaatst aanhouden: die van het artikel of met de hand opgegeven
 Freestanding	Vrijstaand
 Freestanding PV array {}	Vrijstaand PV-veld {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Vrijstaand PV-veld {} geplaatst; klik voor het volgende · Esc: stoppen
@@ -1427,7 +1434,7 @@ Half down	Half omlaag
 Hand off as a job	Overdragen als opdracht
 Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grijppunt, verschuiving, centreren, herhalen en lengte van wat wordt geplaatst. Het voorbeeld toont wat de klik doet.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Grijppunt, verschuiving, afstanden, centreren, herhalen en lengte van wat wordt geplaatst. Het voorbeeld toont wat de klik doet.
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
 Harness navigator	Kabelboomnavigator
@@ -1437,6 +1444,7 @@ Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header	Kop
 Header row	Koprij
 Heading in the file	Kop in het bestand
+Headings	Koppen
 Heat map	Warmtekaart
 Heated to {} % of what trips it	Opgewarmd tot {} % van de uitschakelgrens
 Heating elements, heating circuit manifolds and control boxes	Verwarmingselementen, verdelers voor vloerverwarming en regelboxen
@@ -3308,6 +3316,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Enkele stap
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Eenlijnige symbolen voor de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina
 Site plan, building {}	Situatietekening, gebouw {}
+Size of the part	Grootte van het artikel
 Size {} × {} mm	Afmeting {} × {} mm
 Sizes at the scale of the page, {}	Afmetingen op de schaal van de pagina, {}
 Skip	Overslaan
@@ -3420,6 +3429,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Deelproject op
 Subproject {} inserted: {} pages replaced by {}	Deelproject {} ingevoegd: {} pagina's vervangen door {}
 Subprojects	Deelprojecten
 Subsystem {}	Subsysteem {}
+Subtotals	Subtotalen
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Bijvoorbeeld =A1+CAB1 of =A*, met de niveaus eronder. Artikelen, vertalingen, eigenschapsindelingen en paginacodes hebben geen plaats in de structuur en blijven dan staan.
 Suffix	Achtervoegsel
 Suggested texts	Voorgestelde teksten
@@ -3827,6 +3837,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The status bar counts the coordinates in steps of the grid instead of mm	De statusbalk telt de coördinaten in rasterstappen in plaats van mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	De stap van de pijltoetsen die de selectie of de toetsenbordcursor verplaatsen: de rastergrootte of een eigen stap
+The sums of the total row below the rows of every heading	De sommen van de totaalrij onder de rijen van elke kop
+The sums so far below the last row of a page that continues and above the first row of the next one	De sommen tot dan toe onder de laatste rij van een pagina die doorgaat en boven de eerste rij van de volgende
 The sun does not rise or set on this day	De zon komt op deze dag niet op of gaat niet onder
 The sun is below the horizon	De zon staat onder de horizon
 The sun is seen from a seat	De zon wordt gezien vanaf een zitplaats
@@ -4128,6 +4140,7 @@ Width × depth	Breedte × diepte
 Width × height	Breedte × hoogte
 Width × height (mm)	Breedte × hoogte (mm)
 Width × height × depth	Breedte × hoogte × diepte
+Width, height and depth of its part again	Weer de breedte, hoogte en diepte van het artikel
 Window {}	Venster {}
 Windows	Vensters
 Windows of the room	Ramen van de ruimte

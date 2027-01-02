@@ -2329,6 +2329,8 @@ impl PanelUi {
             let mut pair = None;
             // A panel of the field grid: its plastic cover can be taken off.
             let insert = prj.layout.enclosures[ei].item(id).is_some_and(|it| panel::fit::is_insert(prj, it));
+            let part_size = prj.layout.enclosures[ei].item(id).and_then(|it| panel::size_from_part(prj, it));
+            let of_part = prj.layout.enclosures[ei].item(id).map(|it| panel::item_clearances(prj, &PanelItem { clearances: Default::default(), ..it.clone() })).unwrap_or_default();
             let e = &mut prj.layout.enclosures[ei];
             let Some(idx) = e.items.iter().position(|i| i.id == id) else {
                 self.selection.clear();
@@ -2395,8 +2397,18 @@ impl PanelUi {
                     ui.horizontal(|ui| {
                         ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
+                        let by_hand = |size: &[f32; 3]| (0..3).any(|k| (size[k] - [it.w, it.h, it.d][k]).abs() > 0.05);
+                        if let Some(size) = part_size.filter(by_hand) {
+                            if ui.button(tr("Size of the part")).on_hover_text(tr("Width, height and depth of its part again")).clicked() {
+                                [it.w, it.h, it.d] = size;
+                                if it.seated_on_rail {
+                                    panel::snap_to_rail(e, &mut it);
+                                }
+                            }
+                        }
                     });
                     ui.end_row();
+                    place_row::clearance_row(ui, of_part, &mut it.clearances);
                     ui.label(tr("Mounted on"));
                     let before = it.face;
                     // Every face that takes items, with the sides of the mounting planes; an
