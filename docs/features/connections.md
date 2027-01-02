@@ -163,6 +163,12 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+**Conductor through a current transformer**: with *The conductor passes through* in the properties of a current transformer (`function.conductor_passes`) the
+conductor of its primary runs through it in one piece, as in a ring or bar transformer. The connection then goes from the device before it to the device
+behind it, with one number, one length and two wire ends; P1 and P2 only show where it passes. Potentials, the current and the protection pass as
+before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
+connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
+
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
 fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
