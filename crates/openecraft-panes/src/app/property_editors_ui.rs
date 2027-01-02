@@ -27,7 +27,8 @@ pub struct Field<'a> {
 /// The editor opened at a field of a list of properties.
 #[derive(Default)]
 pub struct EditorState {
-    opened: Option<Opened>,
+    // Boxed: it holds a whole project, and every list of properties has one of these.
+    opened: Option<Box<Opened>>,
 }
 
 struct Opened {
@@ -108,14 +109,14 @@ pub fn buttons(ui: &mut egui::Ui, st: &mut EditorState, field: &Field) -> Option
                 let button = icons::button(ui, Icon::ChevronDown, text(&editor.title));
                 egui::Popup::menu(&button).show(|ui| {
                     if !st.opened.as_ref().is_some_and(|o| o.is(editor, field)) {
-                        st.opened = Some(Opened::ask(ui.ctx(), editor, field));
+                        st.opened = Some(Box::new(Opened::ask(ui.ctx(), editor, field)));
                     }
                     choices(ui, st.opened.as_mut()?, field.value)
                 })?.inner
             }
             PropertyEditorKind::Dialog { .. } => {
                 if icons::button(ui, Icon::Dots, text(&editor.title)).clicked() {
-                    st.opened = Some(Opened::ask(ui.ctx(), editor, field));
+                    st.opened = Some(Box::new(Opened::ask(ui.ctx(), editor, field)));
                 }
                 let (taken, close) = dialog(ui.ctx(), st.opened.as_mut().filter(|o| o.is(editor, field))?);
                 if close {
