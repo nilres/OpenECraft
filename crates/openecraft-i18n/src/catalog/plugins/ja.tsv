@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	新しいページタ
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	番号体系にはセグメントが必要で、それぞれに固有のキーと 1 以上のステップが必要です
 A page type key is lower case letters, digits and _: {}	ページタイプのキーは小文字、数字、_ で構成されます：{}
 A page type that connects automatically must be analysed	自動接続するページタイプは解析対象である必要があります
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	オプション内のパスワードは、先頭や末尾に空白を置くことも、末尾にカンマを置くことも、カンマを2つ続けることもできません
 A pipe run keeps its corners: remove it and add it anew	配管ルートの角は変更できません: 削除して追加し直してください
 A report definition named {} exists already	{} という名前のレポート定義は既に存在します
 A round cutout, a hexagon and an octagon have one size: give a diameter	円形の切り欠き、6角形、8角形の寸法は1つです: 直径を指定してください
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	配線ルールには、通過または回避する配線ダクト、配線経路または扉の渡り部が必要です
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	保持タブを残す各プログラムの 2 つ目のプログラム。部品を取り外した後、このタブだけを切り取ります
 A segment cannot be moved below itself	セグメントをそれ自身の下に移動することはできません
 A segment needs two different nodes	区間には異なる 2 つのノードが必要です
 A standard cannot hold {} yet: only {}	規格にはまだ {} を含められません: {} のみ
@@ -59,6 +59,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	プロジェクトのラベリングスキームを追加、変更、または削除するか、マーキングのエクスポートに使用するスキームを選択します
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	プロジェクトの機械を追加または変更 (同じ ID の組み込み機械は置き換えられます)、または削除します
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	組み込みタイプに基づくプロジェクトのページタイプを追加または変更します。組み込みタイプのキーを持つタイプはそれに置き換わります
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	ライブラリ項目であるマクロの更新スキームを追加または変更します。更新の対象となるマクロボックスのマクロとページを指定します。指定しないものはそのままです。名前の中の * は任意の文字列、? は 1 文字を表します
 Adds the devices of a template to a segment	テンプレートのデバイスをセグメントに追加します
 Adds the outline of a machine, building or area to the plant layout	機械、建物、またはエリアの輪郭をプラントレイアウトに追加します
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
@@ -132,6 +133,7 @@ Bus system {} exists already	バスシステム {} は既に存在します
 Busbar machine program (CSV)	ブスバー加工機プログラム (CSV)
 CNC machine with its tools (JSON)	CNC 機械とその工具 (JSON)
 CNC operations	CNC 工程
+CNC programs (ZIP)	CNC プログラム (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	ドリル・フライス・パンチングマシン用 CNC プログラム、銅バーの曲げ加工、エンクロージャーコンフィギュレーター、製造への引き渡し、製造フィードバック
 Cable tag (default: the next free -W)	ケーブル記号（既定：次の空いている -W）
 Cable tag, e.g. -W1	ケーブルタグ (例: -W1)
@@ -233,7 +235,6 @@ Corner points on the mounting plate in mm	取付板上のコーナー点 (mm)
 Corner radius of a rectangular cutout in mm	四角形の切り欠きの角の半径 (mm)
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	自由な切り欠きの角 (mm)。任意の点から x は右、y は下。例: 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	輪郭の角 (mm)、少なくとも 3 つ。例: 0,0 100,0 100,80
-Correction of the time estimate	時間見積もりの補正
 Cost of free air against ducts and routing paths	ダクトと配線経路に対する空中のコスト
 Counting step (default 1)	カウンターの増分 (既定 1)
 Covers fitted; false takes them off	カバー取付済み。false で取り外します
@@ -273,7 +274,6 @@ Cut lengths of cables rounded up to this step in mm	ケーブルの切断長を�
 Cut lengths of tubes rounded up to this step in mm	チューブの切断長をこの刻み (mm) に切り上げ
 Cut lengths of wires rounded up to this step in mm	電線の切断長をこの刻み (mm) に切り上げ
 Cut lengths rounded up to this step in metres	切断長をこの刻み (m) で切り上げ
-Cut threads on the machine	ねじ加工を機械で行う
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	エンクロージャーの面に開口を切ります: 四角形、円形、長穴、6角形、8角形
 Cutting allowance per tube end in mm	チューブ端部ごとの切断余長 (mm)
 Cycle time in ms (default: 10)	サイクルタイム (ms) (既定: 10)
@@ -557,7 +557,6 @@ How far below the middle of the line the shield is drawn, in mm	シールドを�
 How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれだけ下がるか(mm)(0: 天井に付く)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
 How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	プログラムの名前 (拡張子なし)。プレースホルダー: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} と {number}。{number:4} は 4 桁。空の場合: {enclosure}_{sheet}
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス
@@ -656,9 +655,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
 Language of the project texts and reports (a project language, default the source language)	プロジェクトテキストとレポートの言語 (プロジェクト言語のいずれか、既定はソース言語)
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
-Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
-Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
-Largest difference of the next tool from the hole, mm	次の工具と穴の最大差 (mm)
 Latitude in degrees, north positive; give it with the longitude	緯度(度)、北が正。経度とともに指定
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	ファイルなしの年の緯度(度)、北が正。省略時: 敷地の値(経度とともに)
 Layer name	レイヤー名
@@ -683,9 +679,6 @@ Left side bayed (no side panel)	左側を連結 (側板なし)
 Length added at each cable end in metres	各ケーブル端に加算する長さ (m)
 Length added to each cable end in mm	各ケーブル端に加算する長さ (mm)
 Length from the node to the device in metres	ノードからデバイスまでの長さ (m)
-Length from which an edge of a cutout gets one holding tab, mm	切り欠きの辺に保持タブを 1 つ付ける長さ (mm)
-Length from which an edge of a cutout gets three holding tabs, mm	切り欠きの辺に保持タブを 3 つ付ける長さ (mm)
-Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
 Length in mm (action length)	長さ (mm)（アクション length）
@@ -771,6 +764,7 @@ Lists the terminations chosen for wire ends and the kinds there are	電線端末
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	ページのシンボル、電線、ケーブル定義線のテキストをテキストモードの表示どおりに一覧表示します。空のものも含みます: フィールド名、テキスト、mm 単位の領域、設定
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	表題欄（組み込みとプロジェクト独自）を要素、プロジェクトの既定、プレースホルダーとともに一覧表示します
 Lists the translation dictionary of the project texts (source line and translations)	プロジェクトテキストの翻訳辞書 (ソース行と翻訳) を一覧表示します
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	マクロの更新スキームを一覧表示します。update_macro と update_macro_boxes がスキームで対象とするマクロボックス、名前に一致するボックスの数、プロジェクトに存在しない名前、およびスキームの元の規格 (general: プロジェクト自身のもの)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	照明計算で部屋が持てる用途を、それぞれが求める照度(lx)、均斉度、グレア評価の上限(UGR)とともに一覧にします
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	ビュー (組み込み、プラグイン、プロジェクトのナビゲーターとオブジェクトの一覧) を一覧表示します: run_view の名前、タイトル、入力
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
@@ -805,8 +799,6 @@ Machine id (default: the machine of the sheets)	機械 ID (既定: 板の機械)
 Machine id (snake_case)	機械 ID (snake_case)
 Machine id {} is not snake_case	機械 ID {} は snake_case ではありません
 Machine of that face (empty: the sheet machine)	その面の機械 (空欄: 板金用の機械)
-Machine of the copper bars	銅バーの機械
-Machine of the sheet metal faces	板金面の機械
 Machine {} is in use	機械 {} は使用中です
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ) またはプロジェクトのマクロ。プロジェクトの規格にこの名前のマクロがあれば、それが優先されます
 Macro that generates its schematic	回路図を生成するマクロ
@@ -828,7 +820,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	建物の平面図におけるPVアレイの中心 (野立て：施設内)、z (mm)
 Middle of the cutout from the left edge of the face in mm	面の左端から切り欠きの中心まで (mm)
 Middle of the cutout from the top edge of the face in mm	面の上端から切り欠きの中心まで (mm)
-Milling feed, mm/min	フライス送り速度 (mm/min)
 Mirror the symbol	シンボルを反転
 Modification time of the linked file, seconds since 1970	リンクされたファイルの更新日時、1970 年からの秒数
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	昼光を表示する時刻の月、1～12。日とともに指定
@@ -911,6 +902,8 @@ Name, e.g. light blue	名前、例: 水色
 Name, e.g. the location +M1	名前 (例: 取付場所 +M1)
 Name, parameters, formulas and page conditions of a project template	プロジェクトテンプレートの名前、パラメーター、数式、ページ条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名前: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	マクロの名前、例: [\"Drive*\"] (空: すべてのマクロ)
+Names of the pages, with their structure or without (empty: every page)	ページの名前、構造付きまたは構造なし (空: すべてのページ)
 Native macro JSON, or a macro library (JSON) with the macro given by name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)。省略時はプロジェクトにあるその名前のマクロ
 Navigators and lists of objects as definitions	定義としてのナビゲーターとオブジェクトの一覧
@@ -1018,6 +1011,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	文字ごとではなく、異なる識別文字のデバイスに共通のカウンター (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	接続の一方の端、例：-K1:13
 One end, e.g. -K1:A1	一方の端 (例: -K1:A1)
+One name per line; * stands for any characters, ? for one. Empty: all	1 行に 1 つの名前。* は任意の文字列、? は 1 文字を表します。空: すべて
 One row per printed label instead of a count	数量の代わりに印刷するラベルごとに 1 行
 Only a cable duct can be closed or preferred	閉止または優先に設定できるのは配線ダクトだけです
 Only a cutout has a shape, a diameter, a turn and a corner radius	形状、直径、回転、角の半径があるのは切り欠きだけです
@@ -1030,6 +1024,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
+Only macros that state another version than the box	ボックスと異なるバージョンを持つマクロのみ
+Only macros with another version	別のバージョンのマクロのみ
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	接続ポイントのペアを指定できるのは計測器、汎用機能、電位を引き継ぐ機能のみです
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
@@ -1062,7 +1058,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	こ
 Opaque background in the paper colour	用紙色の不透明な背景
 Openings: auto (punch of the size, else contour) or contour	開口部: auto (サイズに合うパンチ、なければ輪郭) または contour
 Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar、0 = ホースの定格をチェックしない)
-Operations	工程
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
 Option {} needs the form name=value	オプション {} は 名前=値 の形式で指定する必要があります
@@ -1079,7 +1074,6 @@ Outer diameter in mm, 0 = estimated	外径 (mm、0 = 推定)
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直線区間の外寸 (mm) (例: 200, 150, 300)
 Outlines on a page whose objects take their structure identifiers and property values	ページ上の輪郭で、その中のオブジェクトが構造識別子とプロパティ値を受け取ります
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	年間、部屋のブラインドは設定どおりのままです。省略時: 太陽が作業面に当たる時間は下ろされ、それ以外は上げられます
-Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
 PCT loop {} already exists	計装ループ {} は既に存在します
 PLC hardware: stations, cards, bus systems and port connections	PLC ハードウェア: ステーション、カード、バスシステム、ポート接続
 PLC program of the simulation	シミュレーションの PLC プログラム
@@ -1229,7 +1223,6 @@ R/X ratio of the supply impedance	電源インピーダンスの R/X 比
 Rack number	ラック番号
 Rail id (action rail)	レール ID (アクション rail)
 Rail id; the nearest rail on the face of the device by default	レールの ID。既定では機器の面で最も近いレール
-Rapid traverse, mm/min	早送り (mm/min)
 Rated current of the supply in A (0: not limited)	電源供給の定格電流 (A、0: 制限なし)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	電源を供給する変圧器の定格容量 (kVA) (0: なし、短絡電流を指定)
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
@@ -1398,7 +1391,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	短絡電流、遮断容量、遮断時間、ケーブルの短絡耐量、保護機器の選択遮断
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	変圧器の上位系統の短絡容量 (MVA) (0: 無限大)
 Short-circuit voltage of the transformer in %	変圧器の短絡インピーダンス電圧 (%)
-Shortest path between the hits of a tool	工具のヒット間の最短経路
 Shortest rail, duct or busbar	最短のレール、ダクト、またはブスバー
 Shortest straight length next to a bend	曲げ部に隣接する最短直線長
 Show as \"Name: value\"	「名前: 値」として表示
@@ -1661,14 +1653,11 @@ The wire that jumps: vertical or horizontal	ジャンプする配線: vertical �
 The wrap width must not be negative	折り返し幅に負の値は指定できません
 There is another machine {} already: replace it, or give the new one another id	別の機械 {} が既にあります。置き換えるか、新しい機械に別の ID を付けてください
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	取付板の熱シミュレーション: 空気温度、ホットスポット、熱源、各デバイスの温度
-Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外壁の厚さ(mm)、0～2000(初期値 300): 窓の開口部も同じ深さです
 This format needs an output file (path)	この形式には出力ファイル (path) が必要です
 Tilt of the modules on a flat roof or of freestanding tables in degrees	陸屋根上のモジュールまたは野立て架台の傾斜角 (度)
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	その時刻の、その場所の時計の時刻、真夜中からの時間(13.5 は 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	その場所の時計の時刻、真夜中からの時間(13.5 は 13:30)
-Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
-Time per tool change, s	工具交換 1 回あたりの時間 (s)
 Title block (list_title_blocks); empty = the project default	表題欄（list_title_blocks）。空 = プロジェクトの既定
 Title block of the pages with this frame that do not choose one; empty: the project default	この図枠で表題欄を選んでいないページの表題欄。空 = プロジェクトの既定
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
@@ -1804,7 +1793,6 @@ Which line the position is on: top (first), middle or bottom (last)	位置に合
 Who accepted it	承認者
 Whole words only	単語単位のみ
 Width in mm	幅 (mm)
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	フライス加工した切り欠きの部品を板に保持するタブの幅 (mm)、0: なし
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	通常の幅に対する文字の幅、0.1 … 10（0.8：細い文字。既定 1）
 Width of the path in mm (default 50)	経路の幅 (mm、既定値 50)
 Width of the route in mm, 500 to 2000 (default 1000)	経路の幅(mm)、500～2000(初期値 1000)
@@ -1932,6 +1920,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
 {} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください
+{} needs a list of names	{} には名前のリストが必要です
 {} of job {} changed since the hand-off	ジョブ {1} の {0} は引き渡し後に変更されました
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
 {} takes one of {}, not {}	{} は {} のいずれかを受け取ります。{} ではありません

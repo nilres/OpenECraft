@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Новому типу
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Схемі нумерації потрібні сегменти, кожен зі своїм ключем і кроком не менше 1
 A page type key is lower case letters, digits and _: {}	Ключ типу сторінки складається з малих літер, цифр і _: {}
 A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Пароль у параметрах не може починатися або закінчуватися пробілом, мати кому в кінці або дві коми поспіль
 A pipe run keeps its corners: remove it and add it anew	Траса трубопроводу зберігає свої кути: видаліть її та додайте знову
 A report definition named {} exists already	Визначення звіту з назвою {} уже існує
 A round cutout, a hexagon and an octagon have one size: give a diameter	Круглий виріз, шестикутник і восьмикутник мають один розмір: вкажіть діаметр
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Правилу прокладання потрібен кабельний канал, траса прокладання або дверний перехід, через який іти або який обминати
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Друга програма до кожної, яка залишає утримувальні перемички: вона зрізає лише ці перемички, коли деталі виламано
 A segment cannot be moved below itself	Сегмент не можна перемістити під самого себе
 A segment needs two different nodes	Ділянці потрібні два різні вузли
 A standard cannot hold {} yet: only {}	Стандарт поки не може містити {}: лише {}
@@ -61,6 +61,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Додає або змінює схему маркування проєкту, вилучає її або вибирає схему для експорту маркування
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Додає або змінює тип сторінки проєкту на основі вбудованого; тип із ключем вбудованого займає його місце
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Додає або змінює схему оновлення макросів, елемент бібліотеки: макроси та сторінки, рамки макросів яких бере оновлення; що не вказано, залишається. У назвах * замінює будь-які символи, а ? один символ
 Adds the devices of a template to a segment	Додає пристрої шаблону до сегмента
 Adds the outline of a machine, building or area to the plant layout	Додає контур машини, будівлі або зони до плану установки
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Додає символи бібліотеки символів KiCad до символів проєкту; раніше зчитані символи замінюються
@@ -136,6 +137,7 @@ Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
 CNC machine with its tools (JSON)	Верстат з ЧПК з його інструментами (JSON)
 CNC operations	Операції ЧПК
+CNC programs (ZIP)	Програми ЧПК (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
 Cable tag (default: the next free -W)	Позначення кабелю (за замовчуванням: наступне вільне -W)
 Cable tag, e.g. -W1	Позначення кабелю, напр. -W1
@@ -237,7 +239,6 @@ Corner points on the mounting plate in mm	Кутові точки на монт�
 Corner radius of a rectangular cutout in mm	Радіус кута прямокутного вирізу в мм
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Кути вільного вирізу в мм від будь-якої точки, x праворуч і y вниз, напр. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Кути контуру в мм, щонайменше 3, наприклад 0,0 100,0 100,80
-Correction of the time estimate	Корекція оцінки часу
 Cost of free air against ducts and routing paths	Вартість вільного прокладання порівняно з каналами та трасами прокладання
 Counting step (default 1)	Крок лічби (за замовчуванням 1)
 Covers fitted; false takes them off	Кришки встановлено; false знімає їх
@@ -277,7 +278,6 @@ Cut lengths of cables rounded up to this step in mm	Довжини відріз�
 Cut lengths of tubes rounded up to this step in mm	Довжини відрізання шлангів округлюються вгору до цього кроку в мм
 Cut lengths of wires rounded up to this step in mm	Довжини відрізання проводів округлюються вгору до цього кроку в мм
 Cut lengths rounded up to this step in metres	Довжини відрізання округлюються вгору до цього кроку в метрах
-Cut threads on the machine	Нарізати різьбу на верстаті
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Вирізає отвір у грані корпусу: прямокутник, круг, довгастий отвір, шестикутник або восьмикутник
 Cutting allowance per tube end in mm	Припуск на відрізання на кінець трубки в мм
 Cycle time in ms (default: 10)	Час циклу в ms (за замовчуванням: 10)
@@ -562,7 +562,6 @@ How far below the middle of the line the shield is drawn, in mm	На скіль�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Наскільки вона звисає під стелею в mm (0: на стелі)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Наскільки він опущений від верхнього краю вікна, від 0 (угорі) до 1 (повністю опущено)
 How far right of the middle of the line the shield is drawn, in mm	На скільки мм праворуч від середини лінії малюється екран
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Як називаються програми, без розширення, з підстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} і {number}; {number:4} — чотири цифри; порожньо: {enclosure}_{sheet}
 Hyperlink (URL)	Гіперпосилання (URL)
 ID of the routing path	ID траси прокладання
 IP address or bus address	IP-адреса або адреса на шині
@@ -666,9 +665,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Альбомна (true) або книжкова (false)
 Language of the project texts and reports (a project language, default the source language)	Мова текстів проєкту та звітів (одна з мов проєкту, за замовчуванням вихідна мова)
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
-Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
-Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
-Largest difference of the next tool from the hole, mm	Найбільша різниця між найближчим інструментом та отвором, мм
 Latitude in degrees, north positive; give it with the longitude	Широта в градусах, північ додатна; вказувати разом із довготою
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Широта року без файлу в градусах, північ додатна; без: широта ділянки (з довготою)
 Layer name	Назва шару
@@ -693,9 +689,6 @@ Left side bayed (no side panel)	Ліва сторона приєднана (бе
 Length added at each cable end in metres	Запас на кожному кінці кабелю в метрах
 Length added to each cable end in mm	Довжина, що додається до кожного кінця кабелю, у мм
 Length from the node to the device in metres	Довжина від вузла до пристрою в метрах
-Length from which an edge of a cutout gets one holding tab, mm	Довжина, починаючи з якої кромка вирізу отримує одну утримувальну перемичку, мм
-Length from which an edge of a cutout gets three holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує три утримувальні перемички, мм
-Length from which an edge of a cutout gets two holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує дві утримувальні перемички, мм
 Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
 Length in mm (action length)	Довжина в мм (дія length)
@@ -782,6 +775,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Перелі
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Перелічує тексти символів, проводів і ліній визначення кабелю сторінки, як їх показує режим тексту, також порожні: назву поля, його текст, область у мм і налаштування
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Перелічує основні написи (вбудовані та власні проєкту) з їхніми елементами, типовий напис і заповнювачі
 Lists the translation dictionary of the project texts (source line and translations)	Перелічує словник перекладів текстів проєкту (рядок оригіналу та переклади)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Перелічує схеми оновлення макросів: які рамки макросів беруть update_macro і update_macro_boxes зі схемою, скільком рамкам відповідають її назви, назви, яких у проєкті ніщо не має, і стандарт, з якого вона походить (general: власна схема проєкту)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перелічує призначення, які може мати приміщення для розрахунку освітлення, з освітленістю (lx), рівномірністю та межею оцінки засліплення (UGR), які вимагає кожне
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Виводить подання (навігатори та списки об'єктів, вбудовані, з плагінів і з проєкту): назва для run_view, заголовок і поля введення
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Перелічує те, що схема переміщує в симуляції: рухи проєкту та створені для циліндрів гідропневматичної схеми, з пристроями, які їх рухають, та їхніми кінцевими вимикачами
@@ -816,8 +810,6 @@ Machine id (default: the machine of the sheets)	Ідентифікатор ве�
 Machine id (snake_case)	Ідентифікатор верстата (snake_case)
 Machine id {} is not snake_case	Ідентифікатор верстата {} не у форматі snake_case
 Machine of that face (empty: the sheet machine)	Верстат для цієї грані (порожньо: верстат для листа)
-Machine of the copper bars	Верстат для мідних шин
-Machine of the sheet metal faces	Верстат для граней з листового металу
 Machine {} is in use	Верстат {} використовується
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Макрос бібліотеки (за замовчуванням: її єдиний макрос) або проєкту; макрос із цією назвою зі стандартів проєкту має перевагу
 Macro that generates its schematic	Макрос, що генерує його схему
@@ -839,7 +831,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Середина фотоелектричного поля на плані будівлі (наземне поле: в установці), z в мм
 Middle of the cutout from the left edge of the face in mm	Центр вирізу від лівого краю грані в мм
 Middle of the cutout from the top edge of the face in mm	Центр вирізу від верхнього краю грані в мм
-Milling feed, mm/min	Подача фрезерування, мм/хв
 Mirror the symbol	Віддзеркалити символ
 Modification time of the linked file, seconds since 1970	Час зміни пов’язаного файлу, секунди від 1970 року
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Місяць моменту, для якого показується денне світло, від 1 до 12; вказувати разом із днем
@@ -924,6 +915,8 @@ Name, e.g. light blue	Назва, напр. блакитний
 Name, e.g. the location +M1	Назва, напр. розташування +M1
 Name, parameters, formulas and page conditions of a project template	Назва, параметри, формули та умови сторінок шаблону проєкту
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ім'я: поворот у градусах проти годинникової стрілки (90 читається знизу вгору); без зсувів 90 або 270 біля вертикальної точки розміщує текст уздовж провідника, інший кут повертає його навколо якоря
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Назви макросів, напр. [\"Drive*\"] (порожньо: кожен макрос)
+Names of the pages, with their structure or without (empty: every page)	Назви сторінок, зі структурою або без неї (порожньо: кожна сторінка)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативний макрос у JSON або бібліотека макросів (JSON) із макросом, указаним за назвою
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Нативний макрос у JSON або бібліотека макросів (JSON) із макросом, указаним за назвою; без нього — макрос проєкту з цією назвою
 Navigators and lists of objects as definitions	Навігатори та списки об'єктів у вигляді визначень
@@ -1033,6 +1026,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Один лічильник для пристроїв із різними літерними кодами (-K1, -KT2, -KA3) замість окремого для кожного коду
 One end of the connection, e.g. -K1:13	Один кінець з'єднання, напр. -K1:13
 One end, e.g. -K1:A1	Один кінець, напр. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Одна назва в рядку; * замінює будь-які символи, ? один символ. Порожньо: усі
 One row per printed label instead of a count	Один рядок на кожну надруковану мітку замість кількості
 Only a cable duct can be closed or preferred	Закрити або зробити пріоритетним можна лише кабельний канал
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форму, діаметр, поворот і радіус кута має лише виріз
@@ -1045,6 +1039,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
+Only macros that state another version than the box	Лише макроси, які вказують іншу версію, ніж рамка
+Only macros with another version	Лише макроси з іншою версією
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Лише вимірювальні прилади, загальні функції та функції, що передають потенціал, задають пари точок підключення
 Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
@@ -1077,7 +1073,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Л�
 Opaque background in the paper colour	Непрозорий фон кольору паперу
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
-Operations	Операції
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
 Option {} needs the form name=value	Для опції {} потрібна форма назва=значення
@@ -1094,7 +1089,6 @@ Outer diameter in mm, 0 = estimated	Зовнішній діаметр у мм, 0
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Зовнішні довжини прямих ділянок, мм, напр. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Контури на сторінці, об'єкти всередині яких отримують позначення структури та значення властивостей
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Протягом року сонцезахист приміщення залишається як задано; без: він опущений так у години, коли сонце світить на робочу площину, а в інші години піднятий
-Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
 PCT loop {} already exists	Контур КВПіА {} вже існує
 PLC hardware: stations, cards, bus systems and port connections	Апаратне забезпечення ПЛК: станції, плати, шинні системи та з’єднання портів
 PLC program of the simulation	Програма ПЛК для симуляції
@@ -1246,7 +1240,6 @@ R/X ratio of the supply impedance	Співвідношення R/X опору м
 Rack number	Номер монтажного каркаса
 Rail id (action rail)	Ідентифікатор рейки (дія rail)
 Rail id; the nearest rail on the face of the device by default	ID рейки; типово найближча рейка на поверхні пристрою
-Rapid traverse, mm/min	Прискорене переміщення, мм/хв
 Rated current of the supply in A (0: not limited)	Номінальний струм живлення в A (0: без обмеження)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номінальна потужність живильного трансформатора в kVA (0: немає, струми короткого замикання задано)
 Rear left corner of the line-up in mm, to the right	Задній лівий кут ряду в мм, праворуч
@@ -1417,7 +1410,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Струми короткого замикання, відключна здатність, час вимкнення, стійкість кабелів до короткого замикання та селективність захисних пристроїв
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Потужність короткого замикання мережі перед трансформатором у MVA (0: нескінченна)
 Short-circuit voltage of the transformer in %	Напруга короткого замикання трансформатора в %
-Shortest path between the hits of a tool	Найкоротший шлях між ударами інструмента
 Shortest rail, duct or busbar	Найкоротша рейка, канал або збірна шина
 Shortest straight length next to a bend	Найкоротша пряма довжина біля згину
 Show as \"Name: value\"	Показувати як «Назва: значення»
@@ -1686,14 +1678,11 @@ The wire that jumps: vertical or horizontal	Провід, що перескак�
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
 There is another machine {} already: replace it, or give the new one another id	Уже є інший верстат {}: замініть його або дайте новому інший ідентифікатор
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
-Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Нахил модулів на плоскому даху або столів наземного поля в градусах
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Час цього моменту за годинниками місця, години від опівночі (13.5 — це 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Час за годинниками місця, години від опівночі (13.5 — це 13:30)
-Time per drilling, punching or bending operation, s	Час на одну операцію свердління, пробивання чи згинання, с
-Time per tool change, s	Час на зміну інструмента, с
 Title block (list_title_blocks); empty = the project default	Основний напис (list_title_blocks); порожньо = типовий напис проєкту
 Title block of the pages with this frame that do not choose one; empty: the project default	Основний напис сторінок із цією рамкою, які не вибирають власний; порожньо: типовий напис проєкту
 Title block of the project (list_title_blocks)	Основний напис проєкту (list_title_blocks)
@@ -1829,7 +1818,6 @@ Which line the position is on: top (first), middle or bottom (last)	На яко�
 Who accepted it	Хто його прийняв
 Whole words only	Лише цілі слова
 Width in mm	Ширина в мм
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Ширина утримувальних перемичок, які тримають деталь фрезерованого вирізу в листі, мм; 0: немає
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина літер відносно їхньої звичайної ширини, 0,1 … 10 (0,8: вузький шрифт; за замовчуванням 1)
 Width of the path in mm (default 50)	Ширина траси в мм (за замовчуванням 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина шляху в mm, від 500 до 2000 (типово 1000)
@@ -1958,6 +1946,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} must be at least {}	{} має бути щонайменше {}
 {} must be between {} and {}	{} має бути від {} до {}
 {} names several reference drawings; give its id	{} позначає кілька опорних креслень; вкажіть id
+{} needs a list of names	{}: потрібен список назв
 {} of job {} changed since the hand-off	{} завдання {} змінено після передачі
 {} segments need {} bends	Для {} ділянок потрібно {} згинів
 {} takes one of {}, not {}	{} приймає одне зі значень {}, а не {}

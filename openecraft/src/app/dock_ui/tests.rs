@@ -683,7 +683,9 @@ fn has_menu(app: &mut App, ctx: &egui::Context, pane: Pane) -> bool {
     // Threads make the rows, of the analysis and its checks or of the library: a click before they are there finds no menu.
     let waits = |app: &App| {
         let s = &app.session;
-        !s.analysis_current() || s.checking() || s.analysis.routes_pending || (pane == Pane::Tool(ToolPane::LibraryItems) && app.library_items.listing().is_none()) || (pane == Pane::Tool(ToolPane::BillOfMaterials) && !app.bill_ui.ready(app.current))
+        !s.analysis_current() || s.checking() || s.analysis.routes_pending || (pane == Pane::Tool(ToolPane::LibraryItems) && app.library_items.listing().is_none())
+            || (pane == Pane::Tool(ToolPane::Machining) && app.machining_ui.sheets.is_none())
+            || (pane == Pane::Tool(ToolPane::BillOfMaterials) && !app.bill_ui.ready(app.current))
     };
     let start = std::time::Instant::now();
     while waits(app) {

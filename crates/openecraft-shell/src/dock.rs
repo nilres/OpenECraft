@@ -91,6 +91,8 @@ pub enum ToolPane {
     Harnesses,
     FieldWiring,
     Buildings,
+    /// The machining of the enclosures: machines, operations, times and programs.
+    Machining,
     Revisions,
     /// The audit of the history of the project folder: who changed what, per object, page and
     /// revision (roadmap 4.12).
@@ -178,6 +180,7 @@ impl ToolPane {
         ToolPane::Harnesses,
         ToolPane::FieldWiring,
         ToolPane::Buildings,
+        ToolPane::Machining,
         ToolPane::Revisions,
         ToolPane::History,
         ToolPane::Compare,
@@ -261,7 +264,7 @@ impl ToolPane {
     pub fn window_size(self) -> [f32; 2] {
         use ToolPane as T;
         match self {
-            T::Reports | T::Tables | T::BillOfMaterials | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal => [960.0, 640.0],
+            T::Reports | T::Tables | T::BillOfMaterials | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Machining | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal => [960.0, 640.0],
             T::Help | T::Potentials | T::ConnectionClasses | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
             T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
@@ -690,7 +693,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
     vec![
         (tr_const!("Navigators"), LeftTab::ALL.map(Pane::Navigator).to_vec()),
         (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::PageProperties), Pane::Tool(T::Find)]),
-        (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings)]),
+        (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings), Pane::Tool(T::Machining)]),
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
         (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults), Pane::Tool(T::LightingYear)]),
         (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::WorkingSections, T::Preplanning, T::SingleLine])),

@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Ett numreringsschema behöver segment, vart och ett med en egen nyckel och ett steg på 1 eller mer
 A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består av gemener, siffror och _: {}
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Ett lösenord i alternativen får inte börja eller sluta med ett mellanslag och inte ha ett kommatecken sist eller två i rad
 A pipe run keeps its corners: remove it and add it anew	En rörgata behåller sina hörn: ta bort den och lägg till den på nytt
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Ett runt urtag, en sexkant och en åttkant har ett mått: ange en diameter
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	En dragningsregel behöver en kabelkanal, dragningsväg eller dörrövergång att gå genom eller undvika
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Ett andra program för varje program som lämnar hållflikar: det skär bara dessa flikar, när bitarna är utbrutna
 A segment cannot be moved below itself	Ett segment kan inte flyttas under sig självt
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
 A standard cannot hold {} yet: only {}	En standard kan inte innehålla {} ännu: bara {}
@@ -61,6 +61,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lägger till eller ändrar ett märkningsschema i projektet, tar bort det eller väljer det schema som används för märkningsexporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lägger till eller ändrar en maskin i projektet (en inbyggd maskin med samma ID ersätts) eller tar bort den
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Lägger till eller ändrar en sidtyp i projektet baserad på en inbyggd; en typ med nyckeln för en inbyggd tar dess plats
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Lägger till eller ändrar ett uppdateringsschema för makron, ett biblioteksobjekt: de makron och de sidor vars makrorutor en uppdatering tar; det som inte anges blir kvar. I namnen står * för valfria tecken och ? för ett
 Adds the devices of a template to a segment	Lägger till apparaterna från en mall i ett segment
 Adds the outline of a machine, building or area to the plant layout	Lägger till konturen av en maskin, en byggnad eller ett område i anläggningslayouten
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Lägger till symbolerna i ett KiCad-symbolbibliotek bland projektets symboler; tidigare inlästa symboler ersätts
@@ -136,6 +137,7 @@ Bus system {} exists already	Bussystemet {} finns redan
 Busbar machine program (CSV)	Program för skenbearbetningsmaskin (CSV)
 CNC machine with its tools (JSON)	CNC-maskin med sina verktyg (JSON)
 CNC operations	CNC-operationer
+CNC programs (ZIP)	CNC-program (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-program för borr-, fräs- och stansmaskiner, bockning av kopparskenor, kapslingskonfigurator, överlämning till produktionen och återkoppling från produktionen
 Cable tag (default: the next free -W)	Kabelbeteckning (standard: nästa lediga -W)
 Cable tag, e.g. -W1	Kabelbeteckning, t.ex. -W1
@@ -237,7 +239,6 @@ Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i m
 Corner radius of a rectangular cutout in mm	Hörnradie för ett rektangulärt urtag i mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hörn för ett fritt urtag i mm från en valfri punkt, x åt höger och y nedåt, t.ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Konturens hörn i mm, minst 3, t.ex. 0,0 100,0 100,80
-Correction of the time estimate	Korrigering av tidsuppskattningen
 Cost of free air against ducts and routing paths	Kostnad för fri förläggning jämfört med kanaler och dragningsvägar
 Counting step (default 1)	Räknarsteg (standard 1)
 Covers fitted; false takes them off	Kåpor monterade; false tar av dem
@@ -277,7 +278,6 @@ Cut lengths of cables rounded up to this step in mm	Kaplängder för kablar avru
 Cut lengths of tubes rounded up to this step in mm	Kaplängder för slangar avrundas uppåt till det här steget i mm
 Cut lengths of wires rounded up to this step in mm	Kaplängder för ledningar avrundas uppåt till det här steget i mm
 Cut lengths rounded up to this step in metres	Kaplängder avrundade uppåt till det här steget i meter
-Cut threads on the machine	Skär gängor i maskinen
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Skär en öppning i en yta på en kapsling: rektangel, rund, avlångt hål, sexkant eller åttkant
 Cutting allowance per tube end in mm	Kaptillägg per rörände i mm
 Cycle time in ms (default: 10)	Cykeltid i ms (standard: 10)
@@ -563,7 +563,6 @@ How far below the middle of the line the shield is drawn, in mm	Hur långt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hur långt den hänger under taket i mm (0: i taket)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hur långt det är neddraget från fönstrets överkant, 0 (uppe) till 1 (helt nere)
 How far right of the middle of the line the shield is drawn, in mm	Hur långt till höger om linjens mitt skärmen ritas, i mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hur programmen heter, utan filändelse, med platshållarna {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} och {number}; {number:4} har fyra siffror; tomt: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlänk (URL)
 ID of the routing path	Dragningsvägens ID
 IP address or bus address	IP-adress eller bussadress
@@ -667,9 +666,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Liggande (true) eller stående (false)
 Language of the project texts and reports (a project language, default the source language)	Språk för projekttexterna och rapporterna (ett projektspråk, standard är källspråket)
 Language the project texts are written in, e.g. en	Språk som projekttexterna är skrivna på, t.ex. en
-Larger round holes are milled, mm	Större runda hål fräses, mm
-Largest difference between hole and tool, mm	Största skillnad mellan hål och verktyg, mm
-Largest difference of the next tool from the hole, mm	Största skillnad mellan nästa verktyg och hålet, mm
 Latitude in degrees, north positive; give it with the longitude	Latitud i grader, norr positivt; ange den tillsammans med longituden
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitud för året utan fil i grader, norr positivt; utan: tomtens (med longituden)
 Layer name	Lagrets namn
@@ -694,9 +690,6 @@ Left side bayed (no side panel)	Vänster sida sammanbyggd (ingen sidovägg)
 Length added at each cable end in metres	Tillägg vid varje kabelände i meter
 Length added to each cable end in mm	Längd som läggs till varje kabelände i mm
 Length from the node to the device in metres	Längd från noden till apparaten i meter
-Length from which an edge of a cutout gets one holding tab, mm	Längd från vilken en kant på ett urtag får en hållflik, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Längd från vilken en kant på ett urtag får tre hållflikar, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Längd från vilken en kant på ett urtag får två hållflikar, mm
 Length in metres	Längd i meter
 Length in metres (default from the node positions)	Längd i meter (standard från nodpositionerna)
 Length in mm (action length)	Längd i mm (åtgärd length)
@@ -783,6 +776,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Listar valda
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Listar texterna för symbolerna, ledningarna och kabeldefinitionslinjerna på en sida så som textläget visar dem, även tomma: fältnamnet, dess text, dess yta i mm och dess inställningar
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Listar namnrutorna (inbyggda och projektets egna) med deras element, projektets standard och platshållarna
 Lists the translation dictionary of the project texts (source line and translations)	Listar översättningsordlistan för projekttexterna (källrad och översättningar)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Listar uppdateringsscheman för makron: vilka makrorutor update_macro och update_macro_boxes tar med ett schema, hur många rutor dess namn passar på, de namn som inget i projektet har och den standard det kommer från (general: projektets eget)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Listar de användningar ett rum kan ha för belysningsberäkningen, med den belysningsstyrka (lx), jämnhet och det gränsvärde för bländningsvärderingen (UGR) som var och en kräver
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Listar vyerna (navigatorer och listor över objekt, inbyggda, från plugin och i projektet): namn för run_view, titel och inmatningar
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listar vad kretsen flyttar i simuleringen: projektets rörelser och de som skapats för fluidschemats cylindrar, med apparaterna som flyttar dem och deras lägesbrytare
@@ -817,8 +811,6 @@ Machine id (default: the machine of the sheets)	Maskin-id (standard: maskinen f�
 Machine id (snake_case)	Maskin-ID (snake_case)
 Machine id {} is not snake_case	Maskin-ID {} är inte snake_case
 Machine of that face (empty: the sheet machine)	Maskin för den ytan (tomt: plåtmaskinen)
-Machine of the copper bars	Maskin för kopparskenorna
-Machine of the sheet metal faces	Maskin för plåtytorna
 Machine {} is in use	Maskinen {} används
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Bibliotekets makro (standard: dess enda makro) eller projektets; ett makro som projektets standarder har under detta namn går först
 Macro that generates its schematic	Makro som genererar dess kretsschema
@@ -840,7 +832,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mitten av solcellsfältet i byggnadens planritning (markmonterat: i anläggningen), z i mm
 Middle of the cutout from the left edge of the face in mm	Urtagets mitt från ytans vänsterkant i mm
 Middle of the cutout from the top edge of the face in mm	Urtagets mitt från ytans överkant i mm
-Milling feed, mm/min	Fräsmatning, mm/min
 Mirror the symbol	Spegelvänd symbolen
 Modification time of the linked file, seconds since 1970	Ändringstid för den länkade filen, sekunder sedan 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Månad för den tidpunkt då dagsljuset visas, 1 till 12; ange den tillsammans med dagen
@@ -925,6 +916,8 @@ Name, e.g. light blue	Namn, t.ex. ljusblå
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Namn på makrona, t.ex. [\"Drive*\"] (tomt: alla makron)
+Names of the pages, with their structure or without (empty: every page)	Namn på sidorna, med sin struktur eller utan (tomt: alla sidor)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Nativt makro i JSON, eller ett makrobibliotek (JSON) med makrot angivet med namn; utan det makrot som projektet har under det namnet
 Navigators and lists of objects as definitions	Navigatorer och listor över objekt som definitioner
@@ -1034,6 +1027,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	En räknare för apparater med olika kodbokstäver (-K1, -KT2, -KA3) i stället för en per bokstav
 One end of the connection, e.g. -K1:13	Ena änden av förbindelsen, t.ex. -K1:13
 One end, e.g. -K1:A1	En ände, t.ex. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Ett namn per rad; * står för valfria tecken, ? för ett. Tomt: alla
 One row per printed label instead of a count	En rad per utskriven etikett i stället för ett antal
 Only a cable duct can be closed or preferred	Endast en kabelkanal kan spärras eller föredras
 Only a cutout has a shape, a diameter, a turn and a corner radius	Bara ett urtag har en form, en diameter, en vridning och en hörnradie
@@ -1046,6 +1040,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Endast rader utan översättning till det här språket
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
+Only macros that state another version than the box	Endast makron som anger en annan version än rutan
+Only macros with another version	Endast makron med en annan version
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Endast mätare, generiska funktioner och funktioner som för potentialen vidare anger par av anslutningspunkter
 Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-, översikts- och grafiksidor behåller en rutnätsstorlek
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
@@ -1078,7 +1074,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	End
 Opaque background in the paper colour	Täckande bakgrund i pappersfärgen
 Openings: auto (punch of the size, else contour) or contour	Öppningar: auto (stans i den storleken, annars kontur) eller contour
 Operating pressure in bar (0 = hose ratings are not checked)	Drifttryck i bar (0 = slangarnas tryckklassning kontrolleras inte)
-Operations	Operationer
 Option name	Alternativnamn
 Option name, e.g. STARTER	Alternativnamn, t.ex. STARTER
 Option {} needs the form name=value	Alternativet {} kräver formen namn=värde
@@ -1095,7 +1090,6 @@ Outer diameter in mm, 0 = estimated	Ytterdiameter i mm, 0 = uppskattad
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Yttermått för de raka avsnitten, mm, t.ex. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Konturer på en sida vars objekt får sina strukturbeteckningar och egenskapsvärden
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Över ett år förblir rummets solskydd som de är inställda; utan: de är så neddragna under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga
-Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
 PCT loop {} already exists	Instrumentslinga {} finns redan
 PLC hardware: stations, cards, bus systems and port connections	PLC-hårdvara: stationer, kort, bussystem och portförbindelser
 PLC program of the simulation	Simuleringens PLC-program
@@ -1247,7 +1241,6 @@ R/X ratio of the supply impedance	R/X-förhållande för nätimpedansen
 Rack number	Racknummer
 Rail id (action rail)	Sken-ID (åtgärd rail)
 Rail id; the nearest rail on the face of the device by default	Skenans id; som standard närmaste skena på apparatens yta
-Rapid traverse, mm/min	Snabbtransport, mm/min
 Rated current of the supply in A (0: not limited)	Matningens märkström i A (0: obegränsad)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Märkeffekt för transformatorn som matar nätet i kVA (0: ingen, kortslutningsströmmarna är angivna)
 Rear left corner of the line-up in mm, to the right	Skåpsradens bakre vänstra hörn i mm, åt höger
@@ -1418,7 +1411,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Kortslutningsströmmar, brytförmågor, frånkopplingstider, kablarnas kortslutningshållfasthet och skyddsdonens selektivitet
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Kortslutningseffekt för nätet före transformatorn i MVA (0: oändlig)
 Short-circuit voltage of the transformer in %	Transformatorns kortslutningsspänning i %
-Shortest path between the hits of a tool	Kortaste väg mellan ett verktygs slag
 Shortest rail, duct or busbar	Kortaste skena, kanal eller samlingsskena
 Shortest straight length next to a bend	Kortaste raka längd intill en bockning
 Show as \"Name: value\"	Visa som \"Namn: värde\"
@@ -1687,14 +1679,11 @@ The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller
 The wrap width must not be negative	Radbrytningsbredden får inte vara negativ
 There is another machine {} already: replace it, or give the new one another id	Det finns redan en annan maskin {}: ersätt den eller ge den nya ett annat id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering av monteringsplåten: lufttemperaturer, varm punkt, värmekällor och temperaturen vid varje apparat
-Thickest sheet or bar, mm	Tjockaste plåt eller skena, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ytterväggarnas tjocklek i mm, 0 till 2000 (standard 300): fönstrens öppningar är lika djupa
 This format needs an output file (path)	Det här formatet kräver en utdatafil (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Lutning för modulerna på ett platt tak eller för markmonterade bord i grader
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Tid för den tidpunkten enligt platsens klockor, timmar från midnatt (13.5 är 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Tid enligt platsens klockor, timmar från midnatt (13.5 är 13:30)
-Time per drilling, punching or bending operation, s	Tid per borrning, stansning eller bockning, s
-Time per tool change, s	Tid per verktygsbyte, s
 Title block (list_title_blocks); empty = the project default	Namnruta (list_title_blocks); tom = projektets standard
 Title block of the pages with this frame that do not choose one; empty: the project default	Namnruta för sidor med denna ram som inte väljer någon; tom: projektets standard
 Title block of the project (list_title_blocks)	Namnruta i projektet (list_title_blocks)
@@ -1830,7 +1819,6 @@ Which line the position is on: top (first), middle or bottom (last)	Vilken rad p
 Who accepted it	Vem som godkände det
 Whole words only	Endast hela ord
 Width in mm	Bredd i mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredd på hållflikarna som håller biten i ett fräst urtag kvar i plåten, mm; 0: inga
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bokstävernas bredd i förhållande till deras vanliga bredd, 0,1 … 10 (0,8: smal text; standard 1)
 Width of the path in mm (default 50)	Vägens bredd i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vägens bredd i mm, 500 till 2000 (standard 1000)
@@ -1959,6 +1947,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} must be at least {}	{} måste vara minst {}
 {} must be between {} and {}	{} måste ligga mellan {} och {}
 {} names several reference drawings; give its id	{} anger flera referensritningar; ange dess id
+{} needs a list of names	{} behöver en lista med namn
 {} of job {} changed since the hand-off	{} i order {} har ändrats sedan överlämningen
 {} segments need {} bends	{} avsnitt kräver {} bockningar
 {} takes one of {}, not {}	{} tar ett av {}, inte {}
