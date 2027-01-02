@@ -185,7 +185,6 @@ Smallest conductor the clamp takes (0: not known)	Наименьший пров�
 Stands on the floor of a room	Стоит на полу помещения
 Stands on the floor of a room, like pumps, tanks and compressors	Стоит на полу помещения, как насосы, баки и компрессоры
 Steps to reproduce (optional)	Шаги для воспроизведения (необязательно)
-Stripping length	Длина зачистки
 Successor {}	Преемник {}
 Symbol variants	Варианты символа
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Уже размещённые символы остаются как есть; повторный импорт изделия не возвращает вариант

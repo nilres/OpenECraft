@@ -185,7 +185,6 @@ Smallest conductor the clamp takes (0: not known)	A kapocs által befogadott leg
 Stands on the floor of a room	Egy helyiség padlóján áll
 Stands on the floor of a room, like pumps, tanks and compressors	Egy helyiség padlóján áll, mint a szivattyúk, tartályok és kompresszorok
 Steps to reproduce (optional)	Az előidézés lépései (nem kötelező)
-Stripping length	Csupaszítási hossz
 Successor {}	Utód: {}
 Symbol variants	Szimbólumváltozatok
 Symbols already placed stay as they are; another import of the part does not bring the variant back	A már elhelyezett szimbólumok változatlanok maradnak; az alkatrész újbóli importálása nem hozza vissza a változatot

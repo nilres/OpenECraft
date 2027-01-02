@@ -190,7 +190,6 @@ Smallest conductor the clamp takes (0: not known)	Klemensin aldığı en küçü
 Stands on the floor of a room	Bir odanın zemininde durur
 Stands on the floor of a room, like pumps, tanks and compressors	Pompalar, tanklar ve kompresörler gibi bir odanın zemininde durur
 Steps to reproduce (optional)	Yeniden oluşturma adımları (isteğe bağlı)
-Stripping length	Soyma uzunluğu
 Successor {}	Halef {}
 Symbol variants	Sembol varyantları
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Yerleştirilmiş semboller olduğu gibi kalır; parçanın yeniden içe aktarılması varyantı geri getirmez
