@@ -41,6 +41,7 @@ Approve	Godkänn
 Approvers	Godkännare
 Archive	Arkiv
 Area	Område
+As drawn	Som ritad
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
 At rest	I vila
@@ -109,6 +110,7 @@ Circuit breaker	Dvärgbrytare
 Circuits	Kretsar
 Class	Klass
 Classes	Klasser
+Classification	Klassificering
 Clear filters	Rensa filter
 Clearance bottom	Avstånd nedåt
 Clearance top	Avstånd uppåt
@@ -602,6 +604,7 @@ Number of cables	Antal kablar
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
+Numbers the slots of the cards of a rack in the order of its table	Numrerar kortplatserna för korten i ett rack i den ordning de står i dess tabell
 OK	OK
 Object	Objekt
 Off	Av
@@ -674,6 +677,7 @@ Part data is maintained in the parts management	Artikeldata underhålls i artike
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
@@ -978,9 +982,11 @@ The freestanding PV array {} stands outside the plot boundary	Det markmonterade 
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Bländningen värderas vid antagna sittplatser: i ett rutnät, sittande, med blicken längs rummets båda axlar
 The glare rating UGR {} is above its limit of {}	Bländningsvärderingen UGR {} ligger över sitt gränsvärde på {}
 The identifier must not be empty	Beteckningen får inte vara tom
+The line crosses no wire	Linjen korsar ingen ledning
 The long side of the modules along the rows	Modulernas långsida längs raderna
 The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
+The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
 The pages of a group take the function and location of its device tag instead of those of the block	Sidorna i en grupp får funktion och plats från gruppens beteckning i stället för blockets
 The part number must not be empty	Artikelnumret får inte vara tomt
@@ -991,6 +997,7 @@ The price refers to this many units	Priset avser så här många enheter
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The project has no collected file {}	Projektet har ingen insamlad fil {}
+The project has no numbering scheme {}	Projektet har inget numreringsschema {}
 The project is in no commit yet	Projektet finns inte i någon commit än
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
 The project name is empty	Projektnamnet är tomt

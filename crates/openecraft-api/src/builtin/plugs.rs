@@ -1,9 +1,13 @@
 //! Plug commands: plugs with their pins, both sides of each pin and unused pins, counterpart
 //! plugs, the definition of a plug with its pins and contacts, the pin-out on the mating face and flat cables on IDC connectors.
 
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::builtin::common::edit_unreleased;
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
+use super::terminals::{numbered, numbering, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::analysis::Analysis;
+use openecraft_core::member_numbers;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::PinSide;
@@ -82,6 +86,37 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
                 require_plug(prj, a.req("plug"))?;
                 plugs::sort(prj, a.req("plug"));
                 get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "number_plug_pins",
+        help: tr_const!("Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            optional("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to number (see get_plug); without them all")),
+            NUMBER_SCHEME,
+            NUMBER_START,
+            NUMBER_STEP,
+            NUMBER_PREFIX,
+            NUMBER_SUFFIX,
+            optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)"), &["order", "page", "cable"]),
+            NUMBER_LETTERS,
+            NUMBER_N,
+            NUMBER_PE,
+            NUMBER_OPEN,
+            NUMBER_GAPS,
+            NUMBER_SORT,
+        ],
+        run: |c, a| {
+            let rule = numbering(c.project(), a)?;
+            edit_unreleased(c, |prj| {
+                require_plug(prj, a.req("plug"))?;
+                let an = Analysis::build(prj);
+                let changes = member_numbers::number_pins(prj, &an.netlist, &an.connections, a.req("plug"), &a.ids("ids"), &rule)?;
+                let mut out = get_plug(prj, a)?;
+                out["numbered"] = numbered(&changes);
+                Ok(out)
             })
         },
     },

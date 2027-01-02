@@ -41,6 +41,7 @@ Approve	批准
 Approvers	审批人
 Archive	归档
 Area	区域
+As drawn	按绘制长度
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
 At rest	初始状态
@@ -105,6 +106,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -593,6 +595,7 @@ Number of cables	电缆数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
+Numbers the slots of the cards of a rack in the order of its table	按机架表格中的顺序为其卡件的插槽编号
 OK	OK
 Object	对象
 Off	关
@@ -665,6 +668,7 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
@@ -965,9 +969,11 @@ The freestanding PV array {} stands outside the plot boundary	地面光伏阵列
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看
 The glare rating UGR {} is above its limit of {}	眩光评级 UGR {} 超出其限值 {}
 The identifier must not be empty	标识符不能为空
+The line crosses no wire	该线未穿过任何导线
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
+The numbering scheme needs a name	编号方案需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
 The pages of a group take the function and location of its device tag instead of those of the block	组的页面采用其设备标识符的功能和位置，而不是块的
 The part number must not be empty	部件编号不能为空
@@ -978,6 +984,7 @@ The price refers to this many units	价格对应的单位数量
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The project has no collected file {}	项目中没有已收集的文件 {}
+The project has no numbering scheme {}	项目中没有编号方案 {}
 The project name is empty	项目名称为空
 The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置

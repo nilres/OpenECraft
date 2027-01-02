@@ -41,6 +41,7 @@ Approve	承認
 Approvers	承認者
 Archive	アーカイブ
 Area	領域
+As drawn	描いたとおり
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -106,6 +107,7 @@ Circuit breaker	遮断器
 Circuits	回路
 Class	クラス
 Classes	クラス
+Classification	分類
 Clear filters	フィルターをクリア
 Clearance bottom	下のクリアランス
 Clearance top	上のクリアランス
@@ -594,6 +596,7 @@ Number of cables	ケーブル数
 Number of down conductors (0: as many as the class needs for the walls)	引下げ導線の数 (0: クラスが壁に必要とする数)
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
+Numbers the slots of the cards of a rack in the order of its table	ラックの表の順に、カードのスロットに番号を付けます
 OK	OK
 Object	オブジェクト
 Off	オフ
@@ -666,6 +669,7 @@ Part data is maintained in the parts management	部品データは部品管理�
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part number of the luminaire	照明器具の部品番号
+Part numbers	部品番号
 Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
@@ -966,9 +970,11 @@ The freestanding PV array {} stands outside the plot boundary	野立てPVアレ�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて
 The glare rating UGR {} is above its limit of {}	グレア評価 UGR {} が上限 {} を超えています
 The identifier must not be empty	識別子は空にできません
+The line crosses no wire	線は電線と交差していません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
+The numbering scheme needs a name	番号体系には名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
 The pages of a group take the function and location of its device tag instead of those of the block	グループのページは、ブロックではなくその機器タグの機能と場所を使用します
 The part number must not be empty	部品番号は空にできません
@@ -979,6 +985,7 @@ The price refers to this many units	価格はこの数量に対するもので�
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
+The project has no numbering scheme {}	プロジェクトに番号体系 {} はありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません

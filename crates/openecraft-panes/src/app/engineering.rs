@@ -6,6 +6,7 @@ use openecraft_ui::table::{Column as TableColumn, Table as UiTable, wrapped_cell
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
+use super::member_numbers_ui::CardOut;
 use super::remote_ui::kept;
 use super::replace_symbol::Outside;
 use openecraft_api::Plugins;
@@ -50,6 +51,8 @@ pub struct EngineeringUi {
     pub show_strips: bool,
     pub show_potentials: bool,
     pub strip: String,
+    /// The marked terminals and the numbering of the strip.
+    pub numbering: super::member_numbers_ui::NumberingUi,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
     pub show_plc: bool,
@@ -934,6 +937,30 @@ pub struct StripsOut {
     pub jump: Option<(usize, u64)>,
 }
 
+/// The menu of the reports that show `strip`. `can`: whether the commands are there, else why not.
+fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &str), steps: &mut Vec<Step>) {
+    let menu = ui.add_enabled_ui(can.0, |ui| {
+        let shown = StripReport::ALL.len() - data.left_out.len();
+        ui.menu_button(tr_fmt!("Reports: {} of {}", shown, StripReport::ALL.len()), |ui| {
+            for report in StripReport::ALL {
+                let mut on = !data.left_out.contains(&report);
+                if ui.checkbox(&mut on, report.report().title()).changed() {
+                    let mut reports = data.left_out.clone();
+                    if on {
+                        reports.remove(&report);
+                    } else {
+                        reports.insert(report);
+                    }
+                    steps.push(Step::LeftOut { strip: strip.to_string(), reports });
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("The reports that show this strip"));
+    });
+    menu.response.on_disabled_hover_text(can.1);
+}
+
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
 #[derive(Default)]
 struct StripKept {
@@ -988,6 +1015,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
     let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
     let scope = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Items(rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| (t.page, t.id)).collect()), ..Default::default() };
     let mut check = false;
+    let ids: Vec<u64> = rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| t.id).collect();
+    st.numbering.keep(&ids);
     let layout = strips::strip_layout(&session.prj, &strip);
     let jumpers = strips::strip_jumpers(&session.prj, &strip);
     let level_problems = strips::level_problems(&session.prj, &strip);
@@ -1024,6 +1053,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 if ui.add_enabled(commands && shut.renumber.is_none(), egui::Button::new(tr("Renumber 1 … n"))).on_hover_text(tr("In strip order; PE and other non-numeric terminals keep their designation")).on_disabled_hover_text(why(&shut.renumber)).clicked() {
                     out.steps.push(Step::Renumber(strip.clone()));
                 }
+                ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, levels, N and PE"));
                 if ui.add_enabled(commands && shut.sort.is_none(), egui::Button::new(tr("Sort by designation"))).on_disabled_hover_text(why(&shut.sort)).clicked() {
                     out.steps.push(Step::Sort(strip.clone()));
                 }
@@ -1064,8 +1094,23 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 {
                     out.steps.push(Step::ExternalBelow { strip: strip.clone(), on: below });
                 }
+                strip_reports(ui, &strip, &data, (settings, &why(&shut.data)), &mut out.steps);
             });
         });
+        if st.numbering.open {
+            let plan = |ids: &[u64], rule: &openecraft_core::member_numbers::Numbering| {
+                if let Some(why) = shut.sort.as_deref().or_else(|| shut.moves.iter().find_map(Option::as_deref)).filter(|_| rule.sort) {
+                    return Err(why.to_string());
+                }
+                let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, &strip, ids, rule)?;
+                super::member_numbers_ui::open_changes(&session.prj, changes, sections)
+            };
+            match super::member_numbers_ui::numbering_card(ui, &session.prj, &mut st.numbering, true, (!commands).then_some(off.as_str()), plan) {
+                Some(CardOut::Assign) => out.steps.push(Step::Number { strip: strip.clone(), args: super::member_numbers_ui::args("strip", &strip, &st.numbering.ids(), &st.numbering.rule) }),
+                Some(CardOut::Scheme(args)) => out.steps.push(Step::NumberingScheme(args)),
+                None => {}
+            }
+        }
         openecraft_ui::ui_kit::card(ui, |ui| {
             egui::CollapsingHeader::new(RichText::new(tr("Strip on the rail")).strong()).id_salt("strip_layout").default_open(true).show(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
@@ -1152,7 +1197,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         });
         ui.add_space(4.0);
         let cols = [
-            TableColumn::new("move", "").fixed(52.0),
+            TableColumn::new("move", "").fixed(76.0),
             TableColumn::new("terminal", tr("Terminal")),
             TableColumn::new("level", tr("Level")),
             TableColumn::new("jumper", tr("Jumper")),
@@ -1257,6 +1302,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             row.col(|ui| {
                 let mut moved = None;
                 ui.horizontal(|ui| {
+                    st.numbering.mark(ui, &ids, t.id);
                     if let Some(why) = shut.moves.get(i).and_then(Option::as_ref) {
                         ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
                         return;

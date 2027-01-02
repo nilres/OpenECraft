@@ -68,12 +68,18 @@ pub enum Step {
     SameNumber { strip: String, on: bool },
     /// The external side of the terminals is the lower one, or the upper one.
     ExternalBelow { strip: String, on: bool },
+    /// The reports that do not show the strip.
+    LeftOut { strip: String, reports: std::collections::BTreeSet<StripReport> },
     JumperKind { strip: String, jumper: u32, kind: JumperKind },
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
     Move { strip: String, terminal: String, before: Option<String> },
     /// The terminals in the order of their designations.
     Sort(String),
+    /// The terminals numbered by a rule: the parameters of the command `number_terminals`.
+    Number { strip: String, args: Value },
+    /// A numbering scheme saved or removed: the parameters of the command `set_member_numbering`.
+    NumberingScheme(Value),
     /// The terminals numbered 1 … n.
     Renumber(String),
     /// The level of the terminal as the strip shows it.
@@ -103,7 +109,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "move_terminal", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "move_terminal", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -290,6 +296,11 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "same_number": on })).map(|_| None)
         }
+        Step::LeftOut { strip, reports } => {
+            terminals(plugins)?;
+            let names: Vec<&str> = reports.iter().map(|r| r.report().name()).collect();
+            run_named(session, plugins, "set_strip", json!({ "strip": strip, "left_out_of": names.join(",") })).map(|_| None)
+        }
         Step::ExternalBelow { strip, on } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "external_side": if on { "bottom" } else { "top" } })).map(|_| None)
@@ -312,6 +323,15 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::Sort(strip) => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "order": "" })).map(|_| None)
+        }
+        Step::Number { strip, args } => {
+            terminals(plugins)?;
+            let out = run_named(session, plugins, "number_terminals", args)?;
+            Ok(Some(tr_fmt!("{}: {} terminals renumbered", strip, out["numbered"].as_array().map_or(0, Vec::len))))
+        }
+        Step::NumberingScheme(args) => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_member_numbering", args).map(|_| None)
         }
         Step::Renumber(strip) => {
             terminals(plugins)?;
