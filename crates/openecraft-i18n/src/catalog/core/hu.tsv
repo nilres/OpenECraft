@@ -2492,8 +2492,8 @@ The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
-The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
+The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet

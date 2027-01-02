@@ -2513,8 +2513,8 @@ The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
-The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no device of this tag	Projekt nie ma urządzenia o tym oznaczeniu
+The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną

@@ -2492,8 +2492,8 @@ The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
-The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no device of this tag	У проєкті немає пристрою з цим позначенням
+The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no panel layout	Проєкт не має компонування шафи
 The project has no report blocks	У проєкті немає блоків звітів
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один
