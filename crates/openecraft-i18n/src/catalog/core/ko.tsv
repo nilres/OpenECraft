@@ -31,6 +31,7 @@ A column of a view has only a header, a format and a width	보기의 열에는 �
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
 A harness goes with the source harness, an enclosure with the source panel	하네스는 harness, 외함은 panel과 함께 지정합니다
@@ -299,6 +300,7 @@ Changeover switch, cam operated	전환 스위치, 캠 작동
 Changeover switch, cam profile operated	전환 스위치, 캠 프로파일 작동
 Changeover switch, manually operated	전환 스위치, 수동 작동
 Changeover switch, roller operated	전환 스위치, 롤러 작동
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	목록의 문자 집합: utf-8 (기본값), utf-8-bom (BOM 포함) 또는 windows-1252. 없는 문자는 오류입니다
 Check schemes	검사 구성표
 Check valve	체크 밸브
 Checked	검사됨
@@ -529,6 +531,7 @@ Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}
 Device tag {} must not contain the reserved character {}	장치 태그 {}에는 예약 문자 {}를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} does not exist	장치 {}이(가) 없습니다
+Device {} is not on the pages to copy	장치 {}은(는) 복사할 페이지에 없습니다
 Devices and connection points	장치 및 연결점
 Devices by structure	구조별 장치
 Devices by type	유형별 장치
@@ -592,6 +595,7 @@ Drawing number	도면 번호
 Drill	드릴
 Drilling	드릴링
 Drilling and milling centre	드릴링 및 밀링 센터
+Drilling data	드릴링 데이터
 Drive type	구동 방식
 Driven by	구동 장치
 Driven machine	피구동 기계
@@ -1337,6 +1341,7 @@ No luminaires	조명기구 없음
 No option content is kept without a page under the id {}	id {}에 페이지 없이 보관된 옵션 내용이 없습니다
 No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
+No part of a device has this ID: it was removed since the export, or the file is of another project	이 ID를 가진 장치 부품이 없습니다: 내보낸 후 제거되었거나 파일이 다른 프로젝트의 것입니다
 No pin {} on plug {}	플러그 {1}에 핀 {0}이(가) 없습니다
 No plugs	플러그 없음
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	파일의 어떤 속성도 프로젝트 속성의 이름과 같지 않습니다. 같은 이름의 속성을 정의하거나 map으로 할당하십시오
@@ -1355,6 +1360,7 @@ No symbol {} in the project	프로젝트에 심볼 {}이(가) 없습니다
 No template of the user is named {}	이름이 {}인 사용자 템플릿이 없습니다
 No terminal {}	단자 {} 없음
 No window {}	창문 {} 없음
+No wire {} in the list	목록에 전선 {}이(가) 없습니다
 No wires at the pins of {}	{}의 핀에 전선이 없습니다
 Nominal discharge current	공칭 방전 전류
 Non-return valve	논리턴 밸브
@@ -1414,12 +1420,15 @@ Number of sheets	시트 수
 Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
 Number of undo steps	실행 취소 단계 수
+Numbering schemes of terminals and pins	단자와 핀의 번호 체계
 Numbering schemes of the library items	라이브러리 항목의 번호 체계
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
 Octagon	8각형
+Of the free space	빈 공간에 맞춤
+Of the nearest rail or duct	가장 가까운 레일 또는 덕트에 맞춤
 Office	사무실
 Ohm	옴
 Ohmmeter	저항계
@@ -1440,6 +1449,7 @@ Only another enclosure can be bayed there	그곳에는 다른 외함만 연결�
 Only devices are mounted on a rail	레일에는 기기만 장착됩니다
 Only revisions that are not released can be submitted	릴리스되지 않은 개정만 제출할 수 있습니다
 Only symbols of the symbol library can be scaled	기호 라이브러리의 기호만 배율을 바꿀 수 있습니다
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	이 전선만, 세미콜론으로 구분하며 각각 양 끝 (-S1:13|-K1:A1), 번호 또는 ID로 지정합니다. 양 끝이 같으면 뒤의 번호가 한 전선을 지정하고 (-S1:13|-K1:A1|12), #2는 두 번째입니다 (기본값: 모든 전선)
 Only {}	{}만
 Only {} of {} items were sent: {} cannot be written ({})	{1}개 항목 중 {0}개만 전송되었습니다: {2}을(를) 쓸 수 없음 ({3})
 Open area	개방 영역
@@ -1548,7 +1558,7 @@ Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page by page	페이지별로
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
-Page name	페이지 이름
+Page list	페이지 목록
 Page number	페이지 번호
 Page numbers used more than once	두 번 이상 사용된 페이지 번호
 Page order	페이지 순서
@@ -1589,8 +1599,6 @@ Part accessories	부품 액세서리
 Part description	부품 설명
 Part differs	부품이 다름
 Part note	부품 메모
-Part numbers	부품 번호
-Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
@@ -2019,6 +2027,7 @@ Sensor	센서
 Sensor and measurement	센서 및 측정
 Sensor, measuring transducer	센서, 측정 변환기
 Sensors	센서
+Separator of the fields: semicolon (default), comma or tab	필드 구분 기호: semicolon (세미콜론, 기본값), comma (쉼표) 또는 tab (탭)
 Sequential (1, 2, 3 …)	순차(1, 2, 3 …)
 Serial number	일련 번호
 Service unit	서비스 유닛
@@ -2183,7 +2192,6 @@ Suitable for drag chains	케이블 체인 적합
 Sum	합계
 Sun {} h a year, {} h where it shines longest	연간 햇빛 {} h, 가장 오래 비치는 곳 {} h
 Supplementary bonding	보조 등전위 본딩
-Supplementary field	추가 필드
 Supplementary fields	추가 필드
 Suppliers	공급업체
 Supply and metering	수전 및 계량
@@ -2288,6 +2296,7 @@ The archive was written by a newer version (archive version {})	이 아카이브
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	조립품 제조업체를 명시해야 합니다(IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	방 안의 외함 열: L자형 평면도, 내벽, 문과 창문, 제자리에 놓인 외함 열, 벽의 콘센트가 있는 레일, 벽에 설치된 비상등 및 천장 아래의 케이블 트레이.
 The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 심선이 필요합니다
+The cell holds a formula without a value: {}	셀에 값이 없는 수식이 있습니다: {}
 The change would change what {} stands for in another element	이 변경은 다른 요소에서 {}의 의미를 바꿉니다
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 검사 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
@@ -2313,6 +2322,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	내보내기에 연결된 파일 {}이(가) 없습니다. 프로젝트에 수집되지 않았습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
+The file has this ID more than once; the first row counts	파일에 이 ID가 두 번 이상 있습니다. 첫 번째 행이 적용됩니다
 The file holds no symbols: export the symbol library itself in EPLAN	파일에 심볼이 없습니다. EPLAN에서 심볼 라이브러리 자체를 내보내십시오
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
@@ -2375,6 +2385,7 @@ The number of the simulation step is too large: {}	시뮬레이션 단계의 숫
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	종류 {}의 번호 체계는 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	번호 체계 {}은(는) 표준 {}에서 온 것입니다. 프로젝트 고유의 체계를 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
@@ -2431,7 +2442,7 @@ The pump station built into two bayed floor-standing enclosures: busbar system, 
 The record of the key {} has the ID {}	키 {}의 레코드 ID는 {}입니다
 The record {} belongs in {}	레코드 {}은(는) {}에 있어야 합니다
 The reference drawing has no scale	참조 도면에 배율이 없습니다
-The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴링 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
 The replacement table {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	대체 표 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	보고서 정의가 이 버전의 OpenECraft에서 알 수 없는 {}을(를) 사용합니다: 최신 버전이 필요할 수 있습니다
 The report definition {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	보고서 정의 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
@@ -2445,6 +2456,10 @@ The revision is not approved	개정이 승인되지 않았습니다
 The revision is not in review	개정이 검토 중이 아닙니다
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 개정 스타일이 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
+The row has no ID	행에 ID가 없습니다
+The row has no quantity	행에 수량이 없습니다
+The row is for the part {}, the project has {} there	행은 부품 {}에 대한 것이지만 프로젝트의 그 위치에는 {}이(가) 있습니다
+The rows of the part have different position numbers: {}	부품의 행마다 위치 번호가 다릅니다: {}
 The scale must be greater than 0	축척은 0보다 커야 합니다
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	구역 [mill_lift]은(는) {x} 및 {y} 앞의 행에서 공구를 올리고 뒤의 행에서 내려야 합니다
 The section [{}] needs the placeholders {}	구역 [{}]에는 자리 표시자 {}이(가) 필요합니다
@@ -2501,6 +2516,7 @@ This is no file of a CNC machine	CNC 기계의 파일이 아닙니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	이 프로그램은 고정 탭을 절단합니다. 아직 판에 있는 조각은 떨어집니다. 먼저 조각을 제거하거나 고정하십시오
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
+This quantity is counted by the program: change what it counts	이 수량은 프로그램이 계산합니다: 계산 대상을 변경하세요
 Thousand circular mils	1000 원형 밀
 Threads	나사산
 Through hole	관통 구멍
@@ -2592,6 +2608,7 @@ Two connection symbols on page {} lie on the same point	페이지 {}의 두 연�
 Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	나란히 있는 두 번호는 구분할 수 없습니다. {number:3}처럼 하나에 너비를 지정하십시오
 Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
+Two pages would have the same full name: {}. Rename or renumber them first	두 페이지의 전체 이름이 같아집니다: {}. 먼저 이름이나 번호를 변경하세요
 Two points of an escape route lie on each other	피난 경로의 두 점이 겹칩니다
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	두 프로그램이 같은 이름을 갖게 됩니다. {enclosure} 또는 {enclosure_number}, 그리고 {sheet} 또는 {number}이(가) 필요합니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
@@ -2610,20 +2627,22 @@ Unexpected {}	예기치 않은 {}
 Unit of measurement	측정 단위
 Unit price	단가
 Unknown cable {}	알 수 없는 케이블 {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	알 수 없는 문자 집합: {}, utf-8, utf-8-bom 또는 windows-1252를 사용하세요
 Unknown copy scope {}: give full, without_reports, header or interactive	알 수 없는 복사 범위 {}: full, without_reports, header 또는 interactive를 지정하세요
 Unknown function {}	알 수 없는 함수 {}
 Unknown function {} in the formula	수식에 알 수 없는 함수 {}이(가) 있습니다
-Unknown handle: {}	알 수 없는 기준점: {}
 Unknown job {}	알 수 없는 작업 {}
 Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown mounting point: {}	알 수 없는 장착점: {}
 Unknown object: {}	알 수 없는 개체: {}
 Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
+Unknown page aspect: {}	알 수 없는 페이지 측면: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요
+Unknown separator {}, use semicolon, comma or tab	알 수 없는 구분 기호: {}, semicolon, comma 또는 tab을 사용하세요
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown source {}, use panel, harness or all	알 수 없는 source: {}, panel, harness 또는 all을 사용하세요
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
@@ -2695,6 +2714,7 @@ Wattmeter and varmeter, recording	유효 및 무효 전력계, 기록식
 Wattmeter, recording	전력계, 기록식
 Wavemeter	파장계
 Wearing part	소모품
+Weight (kg)	무게 (kg)
 Weld stud	용접 스터드
 Weld studs	용접 스터드
 Wetted material	접액부 재질
@@ -2709,6 +2729,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	마
 Whole drawing	전체 도면
 Width (mm)	너비(mm)
 Winding connection	권선 결선
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252에 문자 {}이(가) 없습니다 ({}): 목록을 UTF-8로 저장하거나 텍스트를 변경하세요
 Wire assigned to unknown cable {}	알 수 없는 케이블 {}에 지정된 전선
 Wire colour GNYE is reserved for protective conductors ({})	전선 색상 GNYE는 보호 도체 전용입니다({})
 Wire colours and cross-sections	전선 색상 및 단면적
@@ -2886,6 +2907,7 @@ yellow	노랑
 {} (the files as they were: {})	{} (원래 파일: {})
 {} (unused)	{}(사용 안 함)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
+{} and {}	{} 및 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 및 {}은(는) 모두 단자대, 플러그 또는 PLC 카드이므로 결합할 수 없습니다
 {} and {} are not selective	{}와(과) {}이(가) 선택 차단되지 않습니다
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 및 {}은(는) 모두 검사 및 시험 보고서에 결과가 있습니다. 먼저 하나의 결과를 삭제하십시오
@@ -3120,6 +3142,7 @@ yellow	노랑
 {}: mounting planes {} and {} run into each other	{}: 장착면 {}와(과) {}이(가) 서로 교차함
 {}: mounting problem {}: {}	{}: 장착 문제 {}: {}
 {}: no consumption data for {}	{0}: {1}의 소비 데이터 없음
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: 드릴링 데이터 없음, {}의 구멍 또는 컷아웃는 가정값: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)
 {}: no light	{}: 빛 없음
 {}: no part assigned	{}: 지정된 부품 없음

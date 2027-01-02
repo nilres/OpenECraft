@@ -5,7 +5,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::Offered;
 use openecraft_i18n::{tr, tr_fmt, Lang};
-use super::member_numbers_ui::{self, NumberingUi};
+use super::member_numbers_ui::{self, CardOut, NumberingUi};
 use super::pane_views::{self, PaneViews};
 use super::plc_pane::PlacesOut;
 use super::plug_sides_ui::{can_store, columns_menu, columns_of, Lines};
@@ -461,9 +461,9 @@ fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Show
     (sort, diagram, mate)
 }
 
-/// The card that numbers the pins by rule; whether it is to be done. `orders`: why the pins may not be sorted, and why each
+/// The card that numbers the pins by rule; what is to be done. `orders`: why the pins may not be sorted, and why each
 /// may not be moved.
-fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut NumberingUi, plug: &str, orders: &[Option<String>], sections: &[Arc<ReadOnly>]) -> bool {
+fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut NumberingUi, plug: &str, orders: &[Option<String>], sections: &[Arc<ReadOnly>]) -> Option<CardOut> {
     let plan = |ids: &[u64], rule: &openecraft_core::member_numbers::Numbering| {
         if let Some(why) = orders.iter().find_map(Option::as_deref).filter(|_| rule.sort) {
             return Err(why.to_string());
@@ -472,7 +472,7 @@ fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut
         member_numbers_ui::open_changes(&session.prj, changes, sections)
     };
     let off = plugins.command("number_plug_pins").is_none().then(|| tr_fmt!("The plugin {} is switched off", tr("Plugs")));
-    member_numbers_ui::numbering_card(ui, st, false, off.as_deref(), plan)
+    member_numbers_ui::numbering_card(ui, &session.prj, st, false, off.as_deref(), plan)
 }
 
 /// `views`: the view chosen for the sides of the plugs, whose columns the pins are listed with; its filter and sorting are for
@@ -491,7 +491,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
     st.numbering.keep(&shown.ids);
     let shut = kept(sections, |l| l.device(&shown.plug).or_else(|| l.symbols(&shown.plug)));
     let highlight = st.hover.as_ref().and_then(|l| shown.po.pins.iter().position(|p| &p.label == l));
-    let (mut sort, mut number, mut diagram, mut chosen) = (false, false, false, None);
+    let (mut sort, mut number, mut diagram, mut chosen) = (false, None, false, None);
     let (mut lines, mut edit) = (LinesOut::default(), None);
     ui.scope(|ui| {
         edit = new_plug(ui, st);
@@ -539,8 +539,11 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
         Some(edit)
     } else if sort {
         Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
-    } else if number {
-        Some(("number_plug_pins", member_numbers_ui::args("plug", plug, &st.numbering.ids(), &st.numbering.rule)))
+    } else if let Some(number) = number {
+        Some(match number {
+            CardOut::Assign => ("number_plug_pins", member_numbers_ui::args("plug", plug, &st.numbering.ids(), &st.numbering.rule)),
+            CardOut::Scheme(args) => ("set_member_numbering", args),
+        })
     } else {
         lines
             .moved

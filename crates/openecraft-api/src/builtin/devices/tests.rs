@@ -1218,6 +1218,28 @@ fn a_part_is_saved_in_the_project() {
     assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
 }
 
+#[test]
+fn a_part_of_the_project_is_copied_with_its_variants() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    use openecraft_core::parts::Part;
+    let (p, mut prj) = setup();
+    let variant = |id: &str| Part { number: format!("T.A-{id}"), variant_of: "T.A".into(), variant: id.into(), ..Default::default() };
+    prj.parts.extend([Part { number: "T.A".into(), voltage: "24 V".into(), erp_number: "100".into(), ..Default::default() }, variant("V1"), variant("V2")]);
+    let numbers = |prj: &openecraft_core::model::Project| prj.parts.iter().filter(|p| p.number.starts_with("T.B") || p.number.ends_with("_COPY")).map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>();
+    let pair = |n: &str, of: &str| (n.to_string(), of.to_string());
+    let alone = step(&p, &prj, "copy_project_part", json!({ "part": "T.A" }), true, &[]);
+    assert_eq!(numbers(&alone), [pair("T.A_COPY", "")]);
+    let one = step(&p, &prj, "copy_project_part", json!({ "part": "T.A", "to": "T.B", "variants": ["T.A-V2"] }), true, &[]);
+    assert_eq!(numbers(&one), [pair("T.B", ""), pair("T.B-V2", "T.B")]);
+    let copy = one.parts.iter().find(|p| p.number == "T.B").unwrap();
+    assert_eq!((copy.voltage.as_str(), copy.erp_number.as_str()), ("24 V", ""));
+    let all = step(&p, &prj, "copy_project_part", json!({ "part": "T.A", "to": "T.B", "all_variants": true }), true, &[]);
+    assert_eq!(numbers(&all).len(), 3);
+    for args in [json!({ "part": "T.NONE" }), json!({ "part": "T.A", "to": "T.A-V1" }), json!({ "part": "T.A", "variants": ["T.A"] })] {
+        refused(&p, &prj, "copy_project_part", args);
+    }
+}
+
 /// Saved under a new number a part keeps the error of a value a rescue copy lost.
 #[test]
 fn a_part_saved_under_a_new_number_keeps_what_is_unknown_of_it() {
@@ -1445,6 +1467,39 @@ fn devices_are_numbered_by_scope_in_a_group_and_with_tags_of_their_own() {
     }
 }
 
+/// F04.4: a moved function adopts the tag of its new neighbour in the step of the move.
+#[test]
+fn a_moved_function_adopts_its_tag_again_by_every_command_that_moves_it() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    for (tag, y) in [("-X1", 40.0), ("-X2", 120.0)] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: "1".into(), pos: openecraft_core::geom::p(40.0, y), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let prj = step(&p, &prj, "set_setting", json!({ "key": "search_direction", "value": "Left" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "term", "x": 80, "y": 40 }), true, &[page]);
+    let id = prj.pages[0].symbols.last().unwrap().id;
+    let of = |prj: &Project| prj.pages[0].symbols.iter().find(|s| s.id == id).map(|s| (s.tag.clone(), s.adopted)).unwrap();
+    assert_eq!(of(&prj), ("-X1".into(), true));
+    for (command, args) in [
+        ("move_items", json!({ "page": "1", "ids": [id], "dx": 0, "dy": 80 })),
+        ("update_symbol", json!({ "page": "1", "id": id, "y": 120 })),
+        ("move_placement", json!({ "id": id, "page": "1", "x": 80, "y": 120 })),
+    ] {
+        assert_eq!(of(&step(&p, &prj, command, args, true, &[page])), ("-X2".into(), true), "{command}");
+    }
+    let typed = step(&p, &prj, "update_symbol", json!({ "page": "1", "id": id, "tag": "-X1" }), true, &[page]);
+    assert_eq!(of(&typed), ("-X1".into(), false), "typed, the same tag is its own");
+    let moved = step(&p, &typed, "move_items", json!({ "page": "1", "ids": [id], "dx": 0, "dy": 80 }), true, &[page]);
+    assert_eq!(of(&moved), ("-X1".into(), false));
+    let adopted = step(&p, &moved, "adopt_device_tag", json!({ "id": id }), true, &[page]);
+    assert_eq!(of(&adopted), ("-X2".into(), true));
+    refused(&p, &prj, "adopt_device_tag", json!({ "id": prj.pages[0].symbols[0].id }));
+}
+
 #[test]
 fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     let mut s = demo_session();
@@ -1456,7 +1511,21 @@ fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     let now = run(&mut s, "list_bill_of_materials", json!({ "part": line["part"], "group_by": "manufacturer" })).unwrap();
     let found = now.as_array().unwrap().iter().flat_map(|g| g["parts"].as_array().unwrap()).find(|l| l["part"] == line["part"]).unwrap();
     assert_eq!(found["quantity"].as_f64().unwrap(), line["quantity"].as_f64().unwrap() + 2.0);
-    assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).is_err());
+    assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).unwrap_err().contains("colour"));
+}
+
+#[test]
+fn the_bill_of_materials_is_listed_in_several_levels_and_by_a_property() {
+    let mut s = demo_session();
+    let total = |listed: &Value| listed.as_array().unwrap().iter().flat_map(|g| g["parts"].as_array().unwrap()).map(|l| l["quantity"].as_f64().unwrap()).sum::<f64>();
+    let all = run(&mut s, "list_bill_of_materials", json!({ "group_by": "none" })).unwrap();
+    assert!(all[0]["group"] == "" && all[0]["path"].is_null(), "as before");
+    let one = run(&mut s, "list_bill_of_materials", json!({ "group_by": "part.manufacturer" })).unwrap();
+    assert_eq!(one, run(&mut s, "list_bill_of_materials", json!({ "group_by": "manufacturer" })).unwrap());
+    let two = run(&mut s, "list_bill_of_materials", json!({ "group_by": "location,device.tag" })).unwrap();
+    assert!(two.as_array().unwrap().iter().all(|g| g["path"].as_array().unwrap().len() == 2 && g["path"][1] == g["group"]));
+    assert!(two.as_array().unwrap().iter().any(|g| g["group"] == "-K1"), "{two}");
+    assert!((total(&two) - total(&all)).abs() < 0.05);
 }
 
 #[test]
@@ -1515,6 +1584,49 @@ fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
 }
 
 #[test]
+fn areas_of_a_part_are_pasted_into_many_as_one_step() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    use openecraft_core::parts::Part;
+    let (p, mut prj) = setup();
+    prj.parts.extend([
+        Part { number: "T.A".into(), voltage: "400 V".into(), width: 45.0, price: 5.0, ..Default::default() },
+        Part { number: "T.B".into(), order_number: "2".into(), power: "4 kW".into(), ..Default::default() },
+        Part { number: "T.C".into(), variant_of: "T.B".into(), ..Default::default() },
+        Part { number: "T.L".into(), accessory_list: openecraft_core::parts::AccessoryList::Complete, ..Default::default() },
+    ]);
+    let args = |parts: Value, areas: Value| json!({ "from": "T.A", "parts": parts, "areas": areas });
+    let done = step(&p, &prj, "paste_part_data", args(json!(["T.B", "T.C"]), json!(["technical", "mounting"])), true, &[]);
+    for number in ["T.B", "T.C"] {
+        // T.C takes what it has from T.B.
+        let part = openecraft_core::parts::project_part(&done, number).unwrap();
+        assert_eq!((part.voltage.as_str(), part.power.as_str(), part.width, part.price, part.order_number.as_str()), ("400 V", "", 45.0, 0.0, "2"), "{number}");
+    }
+    assert!(refused(&p, &prj, "paste_part_data", args(json!(["T.B"]), json!(["wishes"]))).contains("purchasing"), "names the areas there are");
+    for (parts, areas) in [(json!(["T.B", "T.NONE"]), json!(["texts"])), (json!(["T.A"]), json!(["texts"])), (json!(["T.L"]), json!(["texts"])), (json!([]), json!(["texts"])), (json!(["T.B"]), json!([])), (json!([7]), json!(["texts"]))] {
+        refused(&p, &prj, "paste_part_data", args(parts, areas));
+    }
+}
+
+#[test]
+fn parts_are_compared_by_command() {
+    use openecraft_core::parts::Part;
+    let mut s = new_session();
+    s.project_mut().unwrap().parts.extend([
+        Part { number: "T.A".into(), tech_data: "Poles: 3\nCoil voltage: 24 V DC".into(), ..Default::default() },
+        Part { number: "T.B".into(), tech_data: "Poles: 3\nCoil voltage: 230 V AC".into(), ..Default::default() },
+    ]);
+    let all = run(&mut s, "compare_parts", json!({ "parts": ["T.A", "T.B"] })).unwrap();
+    let rows = |v: &Value| v["rows"].as_array().unwrap().clone();
+    assert!(rows(&all).iter().any(|r| r["key"] == "Poles" && r["differs"] == false));
+    let some = run(&mut s, "compare_parts", json!({ "parts": ["T.A", "T.B"], "differences": true })).unwrap();
+    assert!(rows(&some).iter().all(|r| r["differs"] == true));
+    assert!(rows(&some).contains(&json!({ "field": "tech_data", "area": "technical", "key": "Coil voltage", "values": ["24 V DC", "230 V AC"], "differs": true })));
+    for parts in [json!(["T.A"]), json!(["T.A", "T.A"]), json!(["T.A", "T.NONE"])] {
+        assert!(run(&mut s, "compare_parts", json!({ "parts": parts })).is_err());
+    }
+}
+
+#[test]
 fn parts_are_monitored_changed_and_taken_off_the_list() {
     let mut s = demo_session();
     let part = s.project().unwrap().devices["-K1"].parts[0].number.clone();
@@ -1535,4 +1647,35 @@ fn parts_are_monitored_changed_and_taken_off_the_list() {
     assert_eq!(s.project().unwrap().to_json(), before);
     run(&mut s, "remove_monitored_part", json!({ "index": 1 })).unwrap();
     assert_eq!(list(&mut s)["entries"].as_array().unwrap().len(), 1);
+}
+
+/// The table of the export bill_quantities_csv with another quantity of one device that shares its part with a second.
+#[test]
+fn an_edited_quantity_of_the_exported_bill_comes_back_as_one_step() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::DeviceData;
+    use openecraft_core::parts::{Part, PartRef};
+    let (p, mut prj) = setup();
+    prj.parts.push(Part { number: "ZZ-1".into(), ..Default::default() });
+    for (tag, count) in [("-Z81", 2), ("-Z82", 3)] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: "ZZ-1".into(), count, total: true, ..Default::default() }], ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let export = p.exporter("bill_quantities_csv").unwrap();
+    let Export::Text(csv) = (export.run)(&prj, &openecraft_analysis::builtin_analysis(&prj), &Args(&Default::default())).unwrap().content else { panic!("a text") };
+    let row = csv.lines().find(|l| l.contains("-Z82")).unwrap();
+    assert!(row.ends_with(";3;3;yes"), "{row}");
+    let edited = csv.replace(row, &row.replace(";3;3;yes", ";8;3;yes"));
+    let after = step(&p, &prj, "import_bill_quantities", json!({ "text": edited, "dry_run": false }), true, &[]);
+    assert_eq!((after.devices["-Z81"].parts[0].count, after.devices["-Z82"].parts[0].count), (2, 8));
+
+    let mut s = with_project(prj);
+    let before = s.project().unwrap().clone();
+    let dry = run(&mut s, "import_bill_quantities", json!({ "text": edited })).unwrap();
+    assert_eq!((&dry["applied"], &dry["changed"], &dry["ambiguous"]), (&json!(false), &json!(1), &json!(0)));
+    let change = dry["rows"].as_array().unwrap().iter().find(|r| r["key"] == "-Z82 ZZ-1").unwrap();
+    assert_eq!((&change["changes"][0]["old"], &change["changes"][0]["new"]), (&json!("3"), &json!("8")));
+    let same = run(&mut s, "import_bill_quantities", json!({ "text": csv, "dry_run": false })).unwrap();
+    assert_eq!((&same["applied"], &same["changed"]), (&json!(false), &json!(0)));
+    assert!(*s.project().unwrap() == before);
 }

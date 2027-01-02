@@ -6,6 +6,7 @@ use openecraft_ui::table::{Column as TableColumn, Table as UiTable, wrapped_cell
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
+use super::member_numbers_ui::CardOut;
 use super::remote_ui::kept;
 use super::replace_symbol::Outside;
 use openecraft_api::Plugins;
@@ -193,13 +194,13 @@ fn box_levels<'a>(prj: &Project, boxes: &'a [Placed], by_page: bool, state: Opti
     let mut levels: BTreeMap<(usize, &str), Vec<&Placed>> = BTreeMap::new();
     for b in boxes {
         let (page, _, name, now) = b;
-        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.pages[*page].full_name())) {
+        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.page_full_name(&prj.pages[*page]))) {
             levels.entry(if by_page { (*page, "") } else { (0, name.as_str()) }).or_default().push(b);
         }
     }
     let level = |((page, name), boxes): ((usize, &str), _)| {
         let pg = &prj.pages[page];
-        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", pg.full_name())) } else { (0, name.to_string()) };
+        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", prj.page_full_name(pg))) } else { (0, name.to_string()) };
         BoxLevel { page, name, boxes }
     };
     let mut levels: Vec<BoxLevel> = levels.into_iter().map(level).collect();
@@ -936,6 +937,30 @@ pub struct StripsOut {
     pub jump: Option<(usize, u64)>,
 }
 
+/// The menu of the reports that show `strip`. `can`: whether the commands are there, else why not.
+fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &str), steps: &mut Vec<Step>) {
+    let menu = ui.add_enabled_ui(can.0, |ui| {
+        let shown = StripReport::ALL.len() - data.left_out.len();
+        ui.menu_button(tr_fmt!("Reports: {} of {}", shown, StripReport::ALL.len()), |ui| {
+            for report in StripReport::ALL {
+                let mut on = !data.left_out.contains(&report);
+                if ui.checkbox(&mut on, report.report().title()).changed() {
+                    let mut reports = data.left_out.clone();
+                    if on {
+                        reports.remove(&report);
+                    } else {
+                        reports.insert(report);
+                    }
+                    steps.push(Step::LeftOut { strip: strip.to_string(), reports });
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("The reports that show this strip"));
+    });
+    menu.response.on_disabled_hover_text(can.1);
+}
+
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
 #[derive(Default)]
 struct StripKept {
@@ -1121,6 +1146,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 {
                     out.steps.push(Step::ExternalBelow { strip: strip.clone(), on: below });
                 }
+                strip_reports(ui, &strip, &data, (settings, &why(&shut.data)), &mut out.steps);
             });
         });
         if st.numbering.open {
@@ -1131,8 +1157,10 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, &strip, ids, rule)?;
                 super::member_numbers_ui::open_changes(&session.prj, changes, sections)
             };
-            if super::member_numbers_ui::numbering_card(ui, &mut st.numbering, true, (!commands).then_some(off.as_str()), plan) {
-                out.steps.push(Step::Number { strip: strip.clone(), args: super::member_numbers_ui::args("strip", &strip, &st.numbering.ids(), &st.numbering.rule) });
+            match super::member_numbers_ui::numbering_card(ui, &session.prj, &mut st.numbering, true, (!commands).then_some(off.as_str()), plan) {
+                Some(CardOut::Assign) => out.steps.push(Step::Number { strip: strip.clone(), args: super::member_numbers_ui::args("strip", &strip, &st.numbering.ids(), &st.numbering.rule) }),
+                Some(CardOut::Scheme(args)) => out.steps.push(Step::NumberingScheme(args)),
+                None => {}
             }
         }
         openecraft_ui::ui_kit::card(ui, |ui| {

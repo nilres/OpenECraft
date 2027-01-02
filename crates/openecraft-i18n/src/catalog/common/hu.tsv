@@ -12,6 +12,7 @@
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
 A connection class needs a name	Az összeköttetési osztálynak név kell
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	A másolat a helyén lecseréli az azonos nevű oldalt; az azon az oldalon rajzolt készülékek megtartják jelölésüket
 A cutout needs a width and a height	A kivágáshoz szélesség és magasság kell
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	A lámpatest csak a fényáramából számítódik: adjon fényeloszlást az alkatrészének
 A motion named {} already exists	Már létezik {} nevű mozgás
@@ -41,6 +42,7 @@ Approve	Jóváhagyás
 Approvers	Jóváhagyók
 Archive	Archívum
 Area	Terület
+As drawn	Ahogy rajzolva
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
@@ -109,6 +111,7 @@ Circuit breaker	Kismegszakító
 Circuits	Áramkörök
 Class	Osztály
 Classes	Osztályok
+Classification	Osztályozás
 Clear filters	Szűrők törlése
 Clearance bottom	Szabad tér alul
 Clearance top	Szabad tér felül
@@ -650,6 +653,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
+Page name	Oldalnév
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
 Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
@@ -675,6 +679,8 @@ Part data is maintained in the parts management	Az alkatrészadatok karbantartá
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
+Part numbers	Cikkszámok
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
@@ -709,6 +715,7 @@ Poles	Pólusok
 Ports	Portok
 Pos	Poz.
 Position	Pozíció
+Position number	Pozíciószám
 Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
 Position switches	Helyzetkapcsolók
 Potential	Potenciál
@@ -933,6 +940,7 @@ Subproject name	Alprojekt neve
 Subsystem	Alrendszer
 Successor	Utód
 Summary	Összefoglalás
+Supplementary field	Kiegészítő mező
 Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
@@ -970,15 +978,18 @@ The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
 The glare rating UGR {} is above its limit of {}	A káprázási érték UGR {} a határa, {} fölött van
 The identifier must not be empty	Az azonosító nem lehet üres
+The line crosses no wire	A vonal egyetlen vezetéket sem keresztez
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
+The numbering scheme needs a name	A számozási sémának név kell
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
 The part number must not be empty	A cikkszám nem lehet üres
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
@@ -988,6 +999,7 @@ The price refers to this many units	Az ár ennyi egységre vonatkozik
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
+The project has no numbering scheme {}	A projektben nincs {} számozási séma
 The project is in no commit yet	A projekt még egyetlen commitban sincs
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The project name is empty	A projekt neve üres
@@ -1039,6 +1051,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
@@ -1150,6 +1163,7 @@ yes	igen
 {} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
+{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból
