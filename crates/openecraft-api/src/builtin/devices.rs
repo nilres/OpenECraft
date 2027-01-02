@@ -60,10 +60,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "list_bill_of_materials",
         help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it"),
         params: &[
-            optional_values("group_by", tr_const!("none (default), manufacturer, product_group, structure or location of the devices"), &openecraft_analysis::bill::GroupBy::KEYS),
+            optional("group_by", Kind::Str, tr_const!("none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)")),
             optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
         ],
-        run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
+        run: |c, a| list_bill_of_materials(c.project(), a),
     },
     CtxSpec {
         name: "list_parts_without_device",
@@ -215,6 +215,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("new_tag", Kind::Str, tr_const!("New device tag")),
         ],
         run: rename_symbol_device,
+    },
+    CtxSpec {
+        name: "adopt_device_tag",
+        help: tr_const!("Lets a placed terminal, contact, plug pin or other function without a device of its own adopt the tag of its neighbour in the search direction, in place of its own tag. It adopts again when it is moved, until a tag is typed"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id"))],
+        run: adopt_device_tag,
     },
     CtxSpec {
         name: "add_accessory",
@@ -634,9 +640,9 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
+fn list_bill_of_materials(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_analysis::bill;
-    let by = a.str("group_by").and_then(bill::GroupBy::from_key).unwrap_or_default();
+    let by = bill::levels(prj, a.str("group_by").unwrap_or_default()).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
     let text = a.str("part").unwrap_or_default();
     let used = |u: &bill::Use| json!({ "tag": u.tag, "id": Some(u.id).filter(|id| *id > 0), "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count });
     let line = |l: &bill::Line| {
@@ -647,12 +653,21 @@ fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
             "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
         })
     };
-    bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), by)
+    let groups = bill::nested(prj, &openecraft_core::analysis::Analysis::build(prj), &by);
+    let listed = groups
         .iter()
         .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
         .filter(|(_, lines)| !lines.is_empty())
-        .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
-        .collect()
+        .map(|(g, lines)| {
+            let mut group = json!({ "group": g.title(), "parts": lines });
+            // The groups around it too.
+            if g.path.len() > 1 {
+                group["path"] = json!(g.path);
+            }
+            group
+        })
+        .collect();
+    Ok(listed)
 }
 
 fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
@@ -1590,6 +1605,18 @@ fn rename_symbol_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id=a.int("id").unwrap_or_default() as u64;let new=a.req("new_tag").trim();
     let changed=ops::rename_symbol_device(prj,id,new)?;
     Ok(json!({"id":id,"new_tag":new,"changed":changed}))
+    })
+}
+
+fn adopt_device_tag(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = a.int("id").unwrap_or_default() as u64;
+        let changed = openecraft_core::adoption::adopt_tag(prj, id)?;
+        let symbols = prj.symbol_table();
+        let s = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+        let mut out = super::common::symbol_json(prj, &symbols, s);
+        out["changed"] = changed.into();
+        Ok(out)
     })
 }
 
