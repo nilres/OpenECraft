@@ -33,6 +33,7 @@ A corner of the region lies more than {} mm from the origin	領域の角が原�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
+A harness goes with the source harness, an enclosure with the source panel	ハーネスは harness、エンクロージャーは panel と組み合わせて指定します
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
@@ -117,6 +118,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	リンクされたファイルがプロジェクトに取り込まれていない場合も、それらを除いて出力します（既定: エクスポートしません）
 American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
@@ -591,6 +593,7 @@ Door leaf {} (front view)	扉 {} (正面図)
 Double socket outlet with PE	接地極付き 2 口コンセント
 Downstream	下位
 Downward shift of the connection point designations	接続ポイントの名称の下への移動
+Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
 Drill	ドリル
@@ -656,6 +659,7 @@ Enclosure body	エンクロージャー本体
 Enclosure climate	エンクロージャーの温度管理
 Enclosure light	盤内照明
 Enclosure not found - choose another one in the page properties	エンクロージャーが見つかりません - ページプロパティで別のエンクロージャーを選択してください
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	単線を一覧にするエンクロージャー、例: +CAB1 (既定: すべて)
 Enclosures and panel items bound to the device of their tag	エンクロージャーと盤アイテムをタグのデバイスに結び付けました
 Encoder	エンコーダー
 End bracket	エンドクランプ
@@ -692,9 +696,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	推定
 Every page and all data of the project	プロジェクトのすべてのページとすべてのデータ
 Every page but the report pages; the report blocks stay to generate them again	レポートページ以外のすべてのページ。レポートブロックは再生成できるように残ります
+Every wire of the list was exported already and has not changed since	一覧の電線はすべて出力済みで、その後変更されていません
 Excel workbook	Excel ブック
 Exhaust {} open to the atmosphere (no silencer)	排気 {} が大気に開放されています (サイレンサーなし)
 Explosion protection marking	防爆表示
+Exported wires that were deleted or changed (CSV)	削除または変更された出力済みの電線 (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	部品表を品目マスターデータとともにエクスポートし、ERP 番号、価格、在庫、リードタイムをインポートします
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	プリント基板設計用にデバイスとポイントツーポイント接続をエクスポートし、コンポーネントの部品割り当てと説明をインポートします
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	設計部品表 (取付場所、デバイス、部品) をエクスポートし、アイテム ID、リビジョン、ライフサイクル状態をインポートします
@@ -1107,6 +1113,7 @@ Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	プロジェクトに取り込まれていないリンク先ファイル: {}。先に取り込むか、それらを除いてエクスポートしてください (skip_missing)
 List of values	値のリスト
 Lists of devices outside the pages bound to the device of their tag	ページ外のデバイス一覧をタグのデバイスに結び付けました
 Literal braces	波かっこ (リテラル)
@@ -1359,6 +1366,7 @@ No revision style with the ID {}	ID が {} のリビジョンスタイルはあ�
 No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
+No single wire is routed in the panel layout: place the devices and check the open wires	盤レイアウトに配線された単線がありません: 機器を配置し、未配線の電線を確認してください
 No subproject {}	サブプロジェクト {} がありません
 No such page or level	そのようなページまたはレベルはありません
 No such reference drawing on the page	ページにそのような参照図面はありません
@@ -1518,6 +1526,7 @@ PCT loop {}: devices not in the schematic yet: {}	計装ループ {}: まだ回�
 PCT loops	計装ループ
 PDF document	PDF ドキュメント
 PDF document (bookmarks, linked cross references)	PDF ドキュメント (ブックマーク、リンク付き相互参照)
+PDF document with its linked documents (ZIP)	PDF 文書とリンクされた文書 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM ドキュメントとメタデータ (JSON)
 PE	PE
@@ -2043,6 +2052,7 @@ Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
 Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
 Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
+Several copper bars are named {}: use the id	{} という名前の銅バーが複数あります: ID を使用してください
 Several pages would have the same full name: {}. Rename or renumber them first	複数のページの完全な名前が同じになります: {}。先にページの名前または番号を変更してください
 Sheath colour	シースの色
 Sheath material	シースの材質
@@ -2327,6 +2337,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} の例外にはドリル (パンチングマシンでは丸パンチ) が必要です。T{} は該当しません
+The export lacks the linked file {}: it is not collected in the project	エクスポートにリンク先ファイル {} がありません。プロジェクトに取り込まれていません
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
 The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
@@ -2428,9 +2439,13 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
+The project has no ID yet, by which its wires are recognised: save it first	プロジェクトに電線を識別する ID がまだありません: 先に保存してください
+The project has no copper bars	プロジェクトに銅バーがありません
 The project has no device of this tag	プロジェクトにこの記号の機器はありません
+The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
+The project has several copper bars: name one	プロジェクトに複数の銅バーがあります: 1 つを指定してください
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
@@ -2547,6 +2562,8 @@ Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title block {} comes from standard {}, further down the list than {}	表題欄 {} は規格 {} からのもので、リストで {} より下にあります
 Title blocks and report forms	表題欄とレポートフォーム
 To order	発注数
+To the left	左へ
+To the right	右へ
 Tonne	トン
 Tool number {} is used twice	工具番号 {} が 2 回使われています
 Tool {} has no usable size	工具 {} に使用できる寸法がありません
@@ -2635,7 +2652,9 @@ Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
+Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
+Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください
 Unknown symbol '{}'	不明なシンボル '{}'
 Unknown tool {}	不明な工具 {}
 Unknown type {}	不明な型 {}
@@ -2645,6 +2664,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	不明なズーム {}: keep、
 Unused connection points	未使用の接続ポイント
 Upper limit of the setting range	設定範囲の上限
 Upstream	上位
+Upwards	上へ
 User defined	ユーザー定義
 User symbols	ユーザーシンボル
 Utilisation (%)	使用率 (%)
@@ -2713,6 +2733,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	ファイルのどのプロパティをプロジェクトのどのプロパティに入れるか: Set.Name=プロパティのキー、セミコロン区切り（既定: プロジェクトで定義された同じ名前のプロパティ）
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	対象の電線: all (すべて、既定) または new (まだどの機械にも渡していない、または異なる内容で渡した電線、mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
 Whole drawing	図面全体
 Width (mm)	幅 (mm)
@@ -2732,6 +2753,7 @@ Wire refers to unknown connection class {}	接続が不明な接続クラス {} 
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wire {} – {} changed after one end of it was connected	電線 {} – {} は片方の端の接続後に変更されました
 Wires at connection points	接続ポイントの電線
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	一覧の電線: harness、panel (盤レイアウトの単線)、all (既定: harness、ハーネスのないプロジェクトでは panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続、フィールドケーブルをタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
@@ -2925,6 +2947,7 @@ yellow	黄
 {} has an unknown placeholder. Known are: {}	{} に不明なプレースホルダーがあります。使えるもの: {}
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
+{} has no copper bars	{} には銅バーがありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません

@@ -139,3 +139,14 @@ fn the_field_commands_make_typed_steps_that_undo() {
     step(&p, &prj, "field_remove", json!({ "what": "outline", "id": "+M1" }), true, &[]);
     step(&p, &prj, "field_plan", json!({ "apply": true }), true, &[]);
 }
+
+#[test]
+fn the_extra_length_of_a_device_is_part_of_the_plan() {
+    let mut s = plant();
+    let plan = |s: &mut Session| run(s, "field_plan", json!({})).unwrap()["cables"][0].clone();
+    let before = plan(&mut s);
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.field_cable_extra_length": "1.5 m" } })).unwrap();
+    let after = plan(&mut s);
+    assert_eq!(after["extra_m"].as_array().unwrap().iter().filter_map(|v| v.as_f64()).sum::<f64>(), 1.5);
+    assert!((after["length_m"].as_f64().unwrap() - before["length_m"].as_f64().unwrap() - 1.5).abs() < 0.11);
+}
