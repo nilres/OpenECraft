@@ -660,6 +660,7 @@ Busbar systems in the duct and rail totals	Sammelschienensysteme in den Summen d
 By macro	Nach Makro	Par macro	Por macro
 By page	Nach Seite	Par page	Por página
 By placement: the end placed first	Nach Platzierung: das zuerst platzierte Ende	Par placement : l'extrémité placée en premier	Por colocación: el extremo colocado primero
+By product group	Nach Produktgruppe	Par groupe de produits	Por grupo de productos
 By tag order: the end whose device tag comes first	Nach BMK-Reihenfolge: das Ende, dessen BMK zuerst kommt	Par ordre des repères : l'extrémité dont le repère vient en premier	Por orden de identificación: el extremo cuya identificación va primero
 By the size (NFPA 70, 110.14(C))	Nach der Leitergröße (NFPA 70, 110.14(C))	Selon la section (NFPA 70, 110.14(C))	Según el tamaño (NFPA 70, 110.14(C))
 By the standard of the project	Nach der Norm des Projekts	Selon la norme du projet	Según la norma del proyecto
@@ -2551,6 +2552,7 @@ List for	Liste für	Liste pour	Lista para
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listet die Dateien, die Links von Texten, Eigenschaften und Artikeln mit einem Pfad nennen. Ins Projekt übernommen sind sie in seinen Archiven, Sicherungen und Kopien enthalten; die Originale bleiben.	Liste les fichiers que des liens de textes, de propriétés et d'articles nomment par un chemin. Repris dans le projet, ils sont dans ses archives, sauvegardes et copies ; les originaux restent.	Lista los archivos que enlaces de textos, propiedades y artículos nombran por una ruta. Incorporados al proyecto, están en sus archivos comprimidos, copias de seguridad y copias; los originales se quedan.
+Lists the parts by product group instead of in the order they were entered	Listet die Artikel nach Produktgruppe statt in der Reihenfolge ihrer Eingabe	Liste les articles par groupe de produits au lieu de l'ordre de saisie	Muestra los artículos por grupo de productos en lugar del orden de entrada
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listet die Symbole, Schriftfelder, Planrahmen, Ebenen, Schemata und anderen Bibliothekselemente des Projekts auf, auf die nichts darin verweist	Liste les symboles, cartouches, cadres, calques, schémas et autres éléments de bibliothèque du projet auxquels rien n'y fait référence	Lista los símbolos, cajetines, marcos, capas, esquemas y otros elementos de biblioteca del proyecto a los que nada en él hace referencia
 Lists what Generate would do; nothing is changed	Listet auf, was Erzeugen tun würde; nichts wird geändert	Liste ce que ferait Générer ; rien n'est modifié	Lista lo que haría Generar; no se cambia nada
 Live	Spannungsführend	Sous tension	Con tensión
@@ -3483,6 +3485,7 @@ Parts of {}	Artikel von {}	Articles de {}	Artículos de {}
 Parts store	Artikelstamm	Base d'articles	Base de artículos
 Parts with functions: the device gets the part, its first function is placed.	Artikel mit Funktionen: das Betriebsmittel erhält den Artikel, seine erste Funktion wird platziert.	Articles avec fonctions : l'appareil reçoit l'article, sa première fonction est placée.	Artículos con funciones: el dispositivo recibe el artículo y se coloca su primera función.
 Parts without a device ({})	Artikel ohne Betriebsmittel ({})	Articles sans appareil ({})	Artículos sin dispositivo ({})
+Parts without data	Artikel ohne Daten	Articles sans données	Artículos sin datos
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
@@ -5870,6 +5873,7 @@ With the levels below	Mit den Ebenen darunter	Avec les niveaux en dessous	Con lo
 With the wires and cables nothing is set for	Zu den Leitungen und Kabeln, für die nichts eingestellt ist	Avec les fils et câbles pour lesquels rien n'est défini	Con los hilos y cables para los que no se ha fijado nada
 With values only	Nur mit Werten	Uniquement avec valeurs	Solo con valores
 Withdraw	Zurückziehen	Retirer	Retirar
+Without a product group	Ohne Produktgruppe	Sans groupe de produits	Sin grupo de productos
 Without a reference point the plant is measured from its origin, north towards the rear.	Ohne Bezugspunkt wird die Anlage von ihrem Ursprung aus gemessen, Norden nach hinten.	Sans point de référence, l'installation est mesurée depuis son origine, le nord vers l'arrière.	Sin punto de referencia, la instalación se mide desde su origen, con el norte hacia atrás.
 Without approvers a new revision is released directly.	Ohne Genehmiger wird eine neue Revision direkt freigegeben.	Sans approbateurs, une nouvelle révision est diffusée directement.	Sin aprobadores, una nueva revisión se libera directamente.
 Without bus system	Ohne Bussystem	Sans système de bus	Sin sistema de bus

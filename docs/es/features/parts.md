@@ -418,6 +418,8 @@ con él. Un artículo usado que no está en la lista también se puede arrastrar
 entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
 lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
 rechazar el archivo.
+*Por grupo de productos* muestra los artículos, también los usados que no están en la lista, por grupo principal y grupo de
+productos en el orden de sus números; sin ello están en el orden de entrada.
 Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
 `import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
 
