@@ -260,7 +260,6 @@ News	Новости
 No messages. The project passes the check.	Сообщений нет. Проект проходит проверку.
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Никаких скриншотов: это редактор страниц OpenECraft. Выделяйте и перемещайте символы, рисуйте провода, вставьте контакт и смотрите, как за этим следуют перекрёстные ссылки, проверки и отчёты.
 No. There is one OpenECraft, and everything this site describes is in it.	Нет. OpenECraft один, и в нём есть всё, что описано на этом сайте.
-Not imported	Не импортировано
 Not public	Закрытый
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Пока нет. Проекты EPLAN Electric P8 и AutoCAD Electrical импортировать нельзя. Изделия из файлов EDZ и XML изделий EPLAN импортируются с данными, символами и 3D-моделями, а чертежи DXF и DWG – как графика.
 Number the connections with Connections › Wire numbering.	Пронумеруйте соединения через Соединения › Нумерация проводов.
@@ -519,7 +518,6 @@ Why people look at OpenECraft	Почему обращают внимание н�
 Width × height × depth (mm)	Ширина × высота × глубина (мм)
 Windows, Linux and macOS	Windows, Linux и macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS и веб-браузер
-Wire list	Список проводов
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Списки проводов с длинами прокладки, длинами зачистки и наконечниками по DIN 46228-4, провода, отсортированные для автоматов обработки проводов, схемы сверления и данные ЧПУ монтажных панелей.
 Wires, cables, potentials	Провода, кабели, потенциалы
 Wiring and harnesses	Монтаж и жгуты

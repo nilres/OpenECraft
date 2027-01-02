@@ -85,7 +85,7 @@ pub fn pair_cross_reference() -> &'static RepresentationType {
 /// [`pair_cross_reference`].
 pub fn placed_type(prj: &Project, page: usize, s: &SymbolInst) -> &'static RepresentationType {
     match symbol_type(prj, page, &s.sym) {
-        ty if ty.key == "multi_line" && s.is_placement() => pair_cross_reference(),
+        ty if ty.key == "multi_line" && s.is_placement() && !s.is_piece() => pair_cross_reference(),
         ty => ty,
     }
 }
@@ -106,6 +106,17 @@ pub fn can_be_pair(prj: &Project, page: usize, s: &SymbolInst, at: usize, f: &Sy
     let multi_line = |i: usize, x: &SymbolInst| prj.analysed(&prj.pages[i]) && symbol_type(prj, i, &x.sym).key == "multi_line";
     let func = |x: &SymbolInst| prj.symbol(&x.sym).map(|d| d.func);
     multi_line(page, s) && multi_line(at, f) && func(s).is_some() && func(s) == func(f) && s.pins == f.pins
+}
+
+/// The representation types between which the project chooses the cross references ([`crate::model::CrossRefs::unreferred`]).
+/// No symbol is drawn in `functional` yet ([`symbol_type`]), so there is nothing to choose for it.
+pub fn referring_types() -> impl Iterator<Item = &'static RepresentationType> {
+    TYPES.iter().filter(|t| t.counts_for_cross_reference && t.key != "functional")
+}
+
+/// Does a function drawn in `from` show its cross references to placements in `to`?
+pub fn refers(prj: &Project, from: &RepresentationType, to: &RepresentationType) -> bool {
+    !prj.xref.unreferred.iter().any(|(a, b)| a == from.key && b == to.key)
 }
 
 /// Whether the project uses the representation type.
@@ -138,7 +149,7 @@ pub fn check_place(prj: &Project, function: u64, page: usize, sym: &str, except:
     if !is_active(prj, ty) {
         return Err(tr_fmt!("The representation type {} is not active in this project", ty.key));
     }
-    let shown = || prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.id == function || s.function == function);
+    let shown = || prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| (s.id == function || s.function == function) && !s.is_piece());
     let tag = || shown().next().map(|(_, s)| s.tag.clone()).unwrap_or_default();
     // Nothing evaluates such a symbol on an overview page (unless its type is analysed): the function would be lost.
     let func = prj.symbol(sym).map(|d| d.func);

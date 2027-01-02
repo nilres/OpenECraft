@@ -12,7 +12,15 @@ Greek or Cyrillic are written with an embedded subset of the Ubuntu font, search
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
 project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
 (`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice
-(`bookmark_text`, e.g. `{sheet} {page.description}`), on request read-only (`read_only`: readers refuse changes
+(`bookmark_text`, e.g. `{sheet} {page.description}`),
+in several languages of the project in one file
+(`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
+for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
+main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`;
+`device_areas` chooses its sections and their order, `device_properties` and `part_properties` the properties in them, each
+under a name of its own on request, e.g. `device.description=Purpose; device.width`),
+on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes
 and comments, a rule and no lock) or with a password to open it (`password`: encrypted with AES-256; a saved export profile
 never keeps it) or for fast web view (`fast_web_view`: a viewer shows the pages of a file on a web server before it has
 loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
@@ -68,6 +76,12 @@ models of the parts.
 (*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
 the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
 when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
@@ -280,6 +294,43 @@ draws beside its rooms (legends, notes) is not imported. A door or a wall drawn 
 millimetre beside the wall it belongs to is put onto it. The dialog of the import says
 how many sheets are floor plans and how many rooms, doors and devices each holds.
 
+## Projects of other CAD programs
+
+Projects of these programs are opened as projects of their own: *File › Import › Import
+project of another program…*, *File › Open*, or `import_project` on the command line. The
+file is read directly; the other program is not needed.
+
+| Program | Files |
+| --- | --- |
+| EPLAN Electric P8 | project backup (`.zw1`), export archive (`.epdz`), AutomationML export (`.aml`), project export with its symbol libraries (`.epj` and the `.sdb` folders in a ZIP file) |
+| WSCAD | project backup (`.wsPRAX`), project folder (ZIP file), a single page as a drawing (`.wsELD`, `.wsCBD` and others) |
+| AutoCAD Electrical | the project file with its drawings (`.wdp` and `.dwg` in a ZIP file) |
+| SEE Electrical | project (`.sep`) |
+| sPlan 8 | drawing (`.spl8`) |
+| QElectroTech | project (`.qet`, `.qetz`), element (`.elmt`), several elements (ZIP file) |
+| KiCad | schematic (`.kicad_sch`), the project folder with all its sheets (ZIP file) |
+| FluidSIM | circuit (`.circ`), several circuits of one plant (ZIP file) |
+| TIA Portal | tables of PLC tags (`.xlsx`, `.xml`) and blocks in LAD and FBD (`.xml`), one file or a ZIP file |
+
+The pages come with their symbols, wires, potentials, interruption points, terminals,
+cables, PLC addresses and parts, as far as the file holds them. Symbols the program does
+not have become symbols of the project with the drawing of the source.
+
+**What is connected.** A connection comes from what the file says: its list of
+connections if it has one, else the drawing by the rules of the program it is from. Where
+these leave it open, nothing is joined, and the message after the import says so: a
+missing wire is seen, a wrong one is not. The message names everything the project does
+not hold as the source has it, with the places: what is missing, what is a drawing only,
+what was not clear. `openecraft-cli import_project` writes the same list.
+
+**TIA Portal.** The tags and blocks become the PLC program of the project. Networks the
+program cannot hold are named in the message.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Projects of an EPLAN export
 
 A project export of EPLAN (`.epj`, the PXF format, root type `Project`) is opened as a
@@ -308,6 +359,13 @@ the wires and wire numbers of the export are not read. The import says what it l
 the pages of each kind and those it could not read (one broken page does not stop the import), the
 placements whose symbol it cannot draw, connection markers, placeholders and transfers,
 and the records it did not understand. Potentials are not imported yet.
+
+The report *Import report* (*Reports*, `report --kind import_report` on the command line) lists all of it
+one by one, and stays in the project: every page left out, each symbol, device, cable and connection or
+potential point with its page and its ID in the file, each property the import does not read (by
+its number, with how often it occurs and its first value, so a lost function text shows) and the records
+beside the pages by their name. A row jumps to its object or its page. The attributes of the records
+themselves are not listed.
 
 The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
 texts, and the export holds no link from them to the texts, so the structure of the pages

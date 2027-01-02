@@ -15,6 +15,13 @@ un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibl
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
 avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
 pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_text`, p. ex. `{sheet} {page.description}`),
+en plusieurs langues du projet dans un fichier (`languages`, p. ex. `de, en` :
+toutes les pages une fois par langue, chaque langue avec ses propres signets), sur demande avec une page par appareil
+après les dessins (`device_pages` : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné ; sa
+fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
+`*-K*, =A1*` ; `device_areas` choisit ses sections et leur ordre, `device_properties` et `part_properties` les propriétés
+qu'elles contiennent, chacune sous un nom de votre choix si demandé, p. ex. `device.description=Usage; device.width`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
+gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
 verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
 ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir
@@ -82,6 +89,12 @@ sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichi
 *Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
 Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
 pages. Un mot de passe n'est jamais conservé.
+
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille
@@ -315,6 +328,44 @@ porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé 
 boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
 salles, de portes et d'appareils chacune contient.
 
+## Projets d'autres logiciels de CAO
+
+Les projets de ces logiciels s'ouvrent comme des projets à part entière : *Fichier ›
+Importer › Importer un projet d'un autre logiciel…*, *Fichier › Ouvrir*, ou
+`import_project` en ligne de commande. Le fichier est lu directement ; l'autre logiciel
+n'est pas nécessaire.
+
+| Logiciel | Fichiers |
+| --- | --- |
+| EPLAN Electric P8 | sauvegarde de projet (`.zw1`), archive d'export (`.epdz`), export AutomationML (`.aml`), export de projet avec ses bibliothèques de symboles (`.epj` et les dossiers `.sdb` dans un fichier ZIP) |
+| WSCAD | sauvegarde de projet (`.wsPRAX`), dossier de projet (fichier ZIP), une seule page comme dessin (`.wsELD`, `.wsCBD` et autres) |
+| AutoCAD Electrical | le fichier de projet avec ses dessins (`.wdp` et `.dwg` dans un fichier ZIP) |
+| SEE Electrical | projet (`.sep`) |
+| sPlan 8 | dessin (`.spl8`) |
+| QElectroTech | projet (`.qet`, `.qetz`), élément (`.elmt`), plusieurs éléments (fichier ZIP) |
+| KiCad | schéma (`.kicad_sch`), le dossier du projet avec toutes ses feuilles (fichier ZIP) |
+| FluidSIM | circuit (`.circ`), plusieurs circuits d'une installation (fichier ZIP) |
+| TIA Portal | tables de variables API (`.xlsx`, `.xml`) et blocs en CONT et LOG (`.xml`), un fichier ou un fichier ZIP |
+
+Les pages arrivent avec leurs symboles, fils, potentiels, points d'interruption, bornes,
+câbles, adresses API et articles, dans la mesure où le fichier les contient. Les symboles
+que le programme n'a pas deviennent des symboles du projet avec le dessin de la source.
+
+**Ce qui est relié.** Une connexion vient de ce que dit le fichier : de sa liste de
+connexions s'il en a une, sinon du dessin selon les règles du logiciel d'origine. Si cela
+ne suffit pas, rien n'est relié, et le message après l'import le dit : un fil manquant se
+voit, un fil faux ne se voit pas. Le message cite tout ce que le projet ne contient pas
+comme la source, avec les endroits : ce qui manque, ce qui n'est que dessin, ce qui n'était
+pas clair. `openecraft-cli import_project` écrit la même liste.
+
+**TIA Portal.** Les variables et les blocs deviennent le programme API du projet. Le
+message cite les réseaux que le programme ne peut pas reprendre.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Projets d'un export EPLAN
 
 Un export de projet d'EPLAN (`.epj`, le format PXF, racine de type `Project`) s'ouvre comme
@@ -345,6 +396,13 @@ qu'il a omis : les pages de chaque sorte et celles qu'il n'a pas pu lire (une pa
 n'arrête pas l'import), les placements dont il ne peut pas dessiner le symbole, les repères de
 connexion, espaces réservés et reports et les enregistrements qu'il n'a pas compris. Les
 potentiels ne sont pas encore importés.
+
+Le rapport *Rapport d'importation* (*Rapports*, `report --kind import_report` en ligne de commande)
+énumère le tout un par un et reste dans le projet : chaque page omise, chaque symbole, appareil, câble et
+point de connexion ou de potentiel avec sa page et son ID dans le fichier, chaque propriété que l'import
+ne lit pas (par son numéro, avec sa fréquence et sa première valeur, si bien qu'un texte de fonction
+perdu se remarque) et les enregistrements hors des pages par leur nom. Une ligne mène à son objet ou à
+sa page. Les attributs des enregistrements eux-mêmes ne sont pas listés.
 
 Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
 structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas

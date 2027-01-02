@@ -682,6 +682,18 @@ pub(super) const ROWS: &[Row] = &[
     // F10.9 (E-10-092): what target tracking takes as a target, and the address scheme of new stations.
     r("project.plc_targets_alike", tr_const!("Target tracking treats sensors and actuators alike"), Project, General, Bool, "").setting(),
     r("project.plc_scheme", tr_const!("Address scheme of new PLC stations"), Project, General, Choice, "").of(PLC_SCHEMES).setting(),
+    // What a device adds to the field cables at their end at it (F09.13, `field::extra_length`).
+    r("device.field_cable_extra_length", tr_const!("Extra length of field cables"), Device, General, Real, "m"),
+    // F10.6 (E-10-039): the user-defined data type a symbolic address is in.
+    r("plc.udt_name", tr_const!("Name of the user-defined data type"), PlcPoint, Plc, Text, ""),
+    r("plc.udt_type", tr_const!("User-defined data type"), PlcPoint, Plc, Text, ""),
+    // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
+    r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
+    // A current transformer the conductor of its primary runs through in one piece (F06.10).
+    r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
+    // The report scheme the pages of this device or cable take in a block with pages per group (F14.4).
+    r("device.report_scheme", tr_const!("Report scheme"), Device, General, Text, ""),
+    r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
     // The syntax rules of device tags (F04.6, `tag_syntax`).
     r("project.tag_identifier_characters", tr_const!("Identifier characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
     r("project.tag_letter_characters", tr_const!("Letter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),

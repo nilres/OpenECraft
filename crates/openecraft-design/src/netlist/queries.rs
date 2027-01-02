@@ -50,7 +50,8 @@
 //! - `page_conns(page)`: [`net_connections`] of these nets, by their place; reads the pages they run over, the
 //!   places of their connection points and the queries above only, so that an edit computes again the pages
 //!   owning a net it reached and no other. The pages are read undrawn with `page_ends`, and as drawn only for the nets
-//!   whose connections need that ([`page_ends::chain`]). A net that needs more ([`Nets::whole`]) reads the whole project.
+//!   whose connections need that ([`page_ends::chain`]), those on a page with a device a conductor runs through
+//!   ([`feedthroughs`]) among them. A net that needs more ([`Nets::whole`]) reads the whole project.
 //! - `connections`: those of every page in the order of the nets with the made up names, then the pre-planned ones ([`planned`]);
 //!   the cable and core of each from the core row that carries it ([`by_core_rows`]), as [`connections`] does.
 //!
@@ -98,6 +99,7 @@ const OWNER_PLACES: Query<u64, HashMap<(usize, usize), Place>> = Query { name: "
 const PATHS: Query<(), paths::Paths> = Query { name: "scan_paths", run: scan_paths };
 const ASSIGNED: Query<(), HashMap<ConnectionKey, String>> = Query { name: "assigned", run: assigned };
 const JOINTS: Query<(), crate::strips::Joints> = Query { name: "joints", run: joints };
+const RELEASED: Query<(), order::Released> = Query { name: "released_wiring", run: released };
 const OWNERS: Query<(), BTreeMap<u64, Vec<usize>>> = Query { name: "net_owners", run: net_owners };
 const CONN_REST: Query<(), Project> = Query { name: "conn_rest", run: conn_rest };
 const PAGE_NETS: Query<u64, Nets> = Query { name: "page_nets", run: page_nets };
@@ -122,13 +124,17 @@ pub fn rest(prj: &Project) -> Project {
     r.numbering_schemes.clear();
     r.comparison_schemes.clear();
     r.scheme_bundles = Default::default();
+    r.member_numberings.clear();
     r.component_classes.clear();
     r.macro_update_schemes.clear();
     r.bill_numbers = Default::default();
     r.collected_files.clear();
+    r.monitored_parts.clear();
     r.forms = Default::default();
     r.report_blocks.clear();
-    r.revisions.clear();
+    // Of the releases only the wiring order the nets on released pages keep.
+    let wiring = prj.revisions.iter().rev().find(|r| r.state == crate::model::revision::State::Released && !r.wiring.is_empty()).map(|r| r.wiring.clone());
+    r.revisions = wiring.map(|wiring| crate::model::revision::Revision { wiring, ..Default::default() }).into_iter().collect();
     r.review = Default::default();
     r.workflow = Default::default();
     r.template = Default::default();
@@ -175,7 +181,7 @@ fn page_scan(db: &Db, (key, bridge): (u64, u64)) -> Result<PageScan, Error> {
     let host = db.get(&HOST, ())?;
     // Only a page with terminals on the block of another reads their bottom terminals.
     let bases: Arc<BlockBases> = if page.symbols.iter().any(on_block) { db.input("block_bases", &key)? } else { Arc::default() };
-    Ok(PageScan::new(&host.0, &page, bridge == 1, &bases))
+    Ok(PageScan::new(&host.0, &page, if bridge == 1 { Sides::Joined } else { Sides::Apart }, &bases))
 }
 
 /// The scans of the schematic pages (page index, scan), equal while a netlist joins them alike: one kept for an equal one
@@ -260,7 +266,8 @@ fn page_connections(db: &Db, (key, schematic): (u64, u64)) -> Result<Page, Error
         let (nl, open) = (db.get(&NETLIST, 1)?, db.get(&NETLIST, 0)?);
         let (scan, scan_open) = (db.get(&SCAN, (key, 1))?, db.get(&SCAN, (key, 0))?);
         let (bridged, apart) = (inert(&scan, &nl, pi), inert(&scan_open, &open, pi));
-        for s in page.symbols.iter_mut().filter(|s| bridged.contains(&s.id) && apart.contains(&s.id)) {
+        // Where a conductor runs through a device is read by the wires it runs over ([`feedthroughs`]).
+        for s in page.symbols.iter_mut().filter(|s| bridged.contains(&s.id) && apart.contains(&s.id) && !s.conductor_passes()) {
             (s.pos, s.rot, s.mirror, s.size) = (crate::geom::p(0.0, 0.0), 0, false, None);
             s.outline.clear();
         }
@@ -409,8 +416,24 @@ fn place_host(db: &Db, (): ()) -> Result<PlaceHost, Error> {
 fn page_places(db: &Db, key: u64) -> Result<Vec<Place>, Error> {
     let (page, host) = (page(db, key)?, db.get(&PLACE_HOST, ())?);
     let prj = &host.prj;
+    // A piece stands where its terminal does, which can be on any page.
+    let mut terminals: HashMap<u64, SymbolInst> = HashMap::new();
+    let pieces: HashSet<u64> = page.symbols.iter().filter(|s| s.is_piece()).map(|s| s.function).collect();
+    if !pieces.is_empty() {
+        for &(key, _) in db.input::<(), Pages>("pages", &())?.iter() {
+            for s in crate::netlist::queries::page(db, key)?.symbols.iter().filter(|s| pieces.contains(&s.id)) {
+                terminals.entry(s.id).or_insert_with(|| s.clone());
+            }
+        }
+    }
     let tagged = |s: &SymbolInst| !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag());
-    Ok(page.symbols.iter().map(|s| if tagged(s) { place_of(prj, &host.pos, host.items.locate(prj, s)) } else { (usize::MAX, None) }).collect())
+    let at = |s: &SymbolInst| place_of(prj, &host.pos, host.items.locate(prj, s));
+    let place = |s: &SymbolInst| match terminals.get(&s.function).filter(|f| s.is_piece() && !f.is_placement() && f.tag == s.tag) {
+        Some(terminal) => at(terminal),
+        None if s.is_piece() || tagged(s) => at(s),
+        None => (usize::MAX, None),
+    };
+    Ok(page.symbols.iter().map(place).collect())
 }
 
 /// The indexes of the pages a net runs over, each as often as it has something there.
@@ -467,6 +490,11 @@ fn assigned(db: &Db, (): ()) -> Result<HashMap<ConnectionKey, String>, Error> {
 
 fn joints(db: &Db, (): ()) -> Result<crate::strips::Joints, Error> {
     Ok(crate::strips::Joints::new(&*db.get(&UNDRAWN_PROJECT, ())?))
+}
+
+/// Read once for all pages: a release has the nets of the whole project.
+fn released(db: &Db, (): ()) -> Result<order::Released, Error> {
+    Ok(order::Released::new(&*db.input::<(), Project>("rest", &())?))
 }
 
 /// The index of the page that owns a net: the first page it runs over; none for a net over none, which has no connection.
@@ -536,7 +564,7 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
     let mut bridged: HashMap<usize, usize> = HashMap::new();
     for (at, &ni) in owned.iter().enumerate() {
         let net = &open.nets[ni];
-        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)));
+        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)) || symbol(p).is_piece());
         let repeated = net.wires.iter().any(|(_, id)| open.wire_net.get(id) != Some(&ni)) || net.pins.iter().any(|p| open.pin_net.get(&(symbol(p).id, p.pin)) != Some(&ni));
         if far || repeated || net.wires.iter().any(|(pi, _)| pages[pi].values.cable_per_connection()) {
             return Ok(Nets { whole: true, ..Nets::default() });
@@ -618,6 +646,7 @@ fn conn_rest(db: &Db, (): ()) -> Result<Project, Error> {
     rest.cables.clear();
     rest.strips = ByDevice::new();
     rest.layout.enclosures.clear();
+    rest.revisions.clear();
     Ok(rest)
 }
 
@@ -628,12 +657,12 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     let places = db.get(&OWNER_PLACES, owner)?;
     let (nets, routed, joints) = (db.get(&PAGE_NETS, owner)?, db.get(&PAGE_PATHS, owner)?, db.get(&PAGE_JOINTS, owner)?);
     let (paths, cables) = (&routed.paths, &routed.cables);
-    let (rest, assigned) = (db.get(&CONN_REST, ())?, db.get(&ASSIGNED, ())?);
+    let (rest, assigned, released) = (db.get(&CONN_REST, ())?, db.get(&ASSIGNED, ())?, db.get(&RELEASED, ())?);
     db.get(&PAGE_ENDS, owner)?;
     if nets.whole {
         let owners = db.get(&OWNERS, ())?;
         let (prj, nl, open) = (db.get(&CONN_PROJECT, ())?, db.get(&NETLIST, 1)?, db.get(&NETLIST, 0)?);
-        return Ok(connections_on(&prj, &nl, &open, &owners[&owner], &[], &assigned, &*db.get(&PATHS, ())?, &*db.get(&JOINTS, ())?, HashMap::new(), &places));
+        return Ok(connections_on(&prj, &nl, &open, &owners[&owner], &[], &assigned, &*db.get(&PATHS, ())?, &*db.get(&JOINTS, ())?, &released, HashMap::new(), &places));
     }
     if nets.open.nets.is_empty() {
         return Ok(Vec::new());
@@ -646,9 +675,11 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     let ends = nets.pages.iter().map(|&pi| Ok((pi, db.get(&PAGE_ENDS, list[pi].0)?))).collect::<Result<BTreeMap<usize, Arc<PageEnds>>, Error>>()?;
     // The nets whose connections need no more of the drawing than the order of their connection points, with it, and the others.
     let per_wire = rest.wire_numbering.per == crate::model::NumberPer::Wire;
+    // The pages with a device a conductor runs through: which wires run through it, and its tag.
+    let through: HashSet<usize> = nets.pages.iter().copied().filter(|&pi| prj.pages[pi].symbols.iter().any(SymbolInst::conductor_passes)).collect();
     let (mut plain, mut chains, mut drawn) = (Vec::new(), Vec::new(), Vec::new());
     for (at, net) in nets.open.nets.iter().enumerate() {
-        match page_ends::chain(&prj, net, &ends).filter(|_| !per_wire && !paths.traced(at)) {
+        match page_ends::chain(&prj, net, &ends).filter(|_| !per_wire && !paths.traced(at) && !net.wires.iter().any(|w| through.contains(&w.0))) {
             Some(chain) => {
                 plain.push(at);
                 chains.push(chain);
@@ -657,7 +688,7 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
         }
     }
     let on = |prj: &Project, of: &[usize], chains: &[Vec<PinRef>]| -> Vec<(usize, Vec<Connection>)> {
-        let conns = connections_on(prj, &nets.nl, &nets.open, of, chains, &assigned, paths, &joints, nets.passed.clone(), &places);
+        let conns = connections_on(prj, &nets.nl, &nets.open, of, chains, &assigned, paths, &joints, &released, nets.passed.clone(), &places);
         conns.into_iter().map(|(at, c)| (of[at], c)).collect()
     };
     let mut out = on(&prj, &plain, &chains);
@@ -673,11 +704,12 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
 /// [`net_connections`] of the nets `nets` of `open`, by their place in `nets`; `chains`: their [`chained_pins`] in the
 /// same order, none where they are to be found on the pages of `prj`.
 #[allow(clippy::too_many_arguments)]
-fn connections_on(prj: &Project, nl: &Netlist, open: &Netlist, nets: &[usize], chains: &[Vec<PinRef>], assigned: &HashMap<ConnectionKey, String>, paths: &paths::Paths, joints: &crate::strips::Joints, mut passed: HashMap<usize, Option<String>>, places: &HashMap<(usize, usize), Place>) -> Vec<(usize, Vec<Connection>)> {
+fn connections_on(prj: &Project, nl: &Netlist, open: &Netlist, nets: &[usize], chains: &[Vec<PinRef>], assigned: &HashMap<ConnectionKey, String>, paths: &paths::Paths, joints: &crate::strips::Joints, released: &order::Released, mut passed: HashMap<usize, Option<String>>, places: &HashMap<(usize, usize), Place>) -> Vec<(usize, Vec<Connection>)> {
     let runs: BTreeSet<usize> = nets.iter().flat_map(|&ni| open.nets[ni].wires.iter().map(|w| w.0)).collect();
     let (tees, points) = (junctions::Tees::of_pages(prj, &runs), crate::model::connection::Index::new(prj, runs.iter().copied()));
     let place = |p: PinRef| places[&(p.page, p.sym)];
-    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, place: &place, rows: &paths.rows };
+    let orders = runs.iter().any(|&pi| prj.pages[pi].conn_defs.iter().any(|c| !c.order.is_empty()));
+    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, orders, released, place: &place, rows: &paths.rows, passed: &passed_on(prj, runs.iter().copied()) };
     let mut out = Vec::new();
     for (at, &ni) in nets.iter().enumerate() {
         let mut conns = Vec::new();
@@ -794,8 +826,11 @@ impl NetQueries {
         if changes.is_none_or(ChangeSet::beyond_devices) {
             let mut rest = rest(prj);
             // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
-            // and which side of a terminal is external is a matter of the reports.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
+            // and which side of a terminal is external and which reports show the strip are matters of the reports.
+            rest.strips.values_mut().for_each(|d| {
+                (d.spares, d.manual_accessories, d.external_below, d.no_main_terminals) = (0, false, false, false);
+                d.left_out.clear();
+            });
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
             let members: Vec<Harness> = prj.harnesses.iter().map(|h| Harness { tag: h.tag.clone(), lines: h.lines.clone(), wires: h.wires.clone(), ..Harness::default() }).collect();

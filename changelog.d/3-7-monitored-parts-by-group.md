@@ -1,0 +1,1 @@
+- **Monitored parts by product group:** the pane *Monitored parts* lists the parts by product group, and with *By product group* unticked in the order they were entered. For scripts: `groups` of `list_monitored_parts`.
