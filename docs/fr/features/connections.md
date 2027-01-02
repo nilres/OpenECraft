@@ -78,6 +78,14 @@ Le champ de filtre du navigateur des câbles garde les câbles dont le repère, 
 description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
 *Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
 
+**Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
+liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
+protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
+section, ou dont le fil indique une couleur, seulement sur un conducteur qui l'indique aussi. Un
+conducteur sans section ne répond pas à une liaison qui en demande une. Les liaisons qui conviennent
+restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
+convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de
