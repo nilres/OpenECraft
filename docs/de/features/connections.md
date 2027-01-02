@@ -58,6 +58,17 @@ Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Poten
 auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
 und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
 
+**Verdrahtungsreihenfolge**: In den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts auf einem Netz mit drei oder mehr Anschlüssen listet
+*Verdrahtungsreihenfolge* diese in der Reihenfolge, in der sie verdrahtet werden. Die Pfeile verschieben einen, *Einer nach dem anderen* verdrahtet jeden mit
+dem nächsten, *Alle vom ersten* jeden anderen mit dem ersten. Die Reihenfolge steht an einem Verbindungsdefinitionspunkt auf dem Netz und zählt in der
+Verbindungsliste, den Verdrahtungslisten und im Schaltschrankaufbau; *Wie gezeichnet* nimmt sie weg. Gezeichnete Ziele gehen vor: Ein Netz mit einem
+T-Stück oder auf einer Seite, die ihre gezeichneten Leitungsziele verwendet, wird verdrahtet, wie es gezeichnet ist. Anschlüsse, die später dazukommen, folgen am Ende. Sie bleibt bei ihren Betriebsmitteln, wenn diese umbenannt, verschoben oder kopiert
+werden; die Prüfung widersprüchlicher Definitionspunkte meldet eine, die einen Anschluss nennt, der nicht mehr auf dem Netz liegt. Befehl:
+`set_wiring_order`.
+*Kürzeste im Schaltschrankaufbau* bringt die Anschlüsse in die eine Kette mit den kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind,
+geführt durch die Kabelkanäle. `order_wiring` tut es für jedes Netz (`dry_run`: listet nur, was es spart); ein Netz mit einer Verdrahtungsreihenfolge
+bleibt, wenn nicht eine seiner Leitungen genannt ist, und eines mit gezeichneten Zielen, Brücken, Kabeln oder nicht platzierten Betriebsmitteln immer.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

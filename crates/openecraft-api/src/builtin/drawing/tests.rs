@@ -4691,3 +4691,68 @@ fn the_data_of_an_existing_connection_goes_onto_the_point_there() {
     assert_eq!(prj.pages[0].conn_defs.iter().filter(|c| c.line == one).map(|c| (c.id, c.color.as_str(), c.part.as_str())).collect::<Vec<_>>(), [(point, "VT", "P-9")]);
     assert_eq!(offered(&s).len(), 2);
 }
+
+/// F06.13: a net is wired in the order given, one after the other or all from the first, but for a T-junction, which wins;
+/// it stays when a device is renamed or goes, and one that left the net is reported.
+#[test]
+fn a_net_is_wired_in_the_order_given() {
+    let mut s = new_session();
+    let ids: Vec<u64> = [60, 80, 100, 120].iter().enumerate().map(|(i, x)| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 80, "tag": format!("-K{}", i + 1) })).unwrap()["id"].as_u64().unwrap()).collect();
+    let rail = run(&mut s, "add_wire", json!({ "page": "1", "points": [[60, 76], [60, 60], [120, 60], [120, 76]] })).unwrap()["ids"][0].as_u64().unwrap();
+    for x in [80, 100] {
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 60], [x, 76]] })).unwrap();
+    }
+    let pairs = |v: &Value| v["wires"].as_array().unwrap().iter().map(|w| format!("{}>{}", w["from"].as_str().unwrap(), w["to"].as_str().unwrap()).replace(":A1", "")).collect::<Vec<_>>();
+    let listed = |s: &mut Session| {
+        let an = Analysis::build(s.project().unwrap());
+        let prj = s.project().unwrap();
+        let name = |p| openecraft_core::netlist::pin_designation(prj, p).replace(":A1", "");
+        an.connections.iter().map(|c| format!("{}>{}", name(c.a), name(c.b))).collect::<Vec<_>>()
+    };
+    assert_eq!(listed(&mut s), ["-K1>-K2", "-K2>-K3", "-K3>-K4"]);
+    let set = |s: &mut Session, args: Value| {
+        let mut a = json!({ "wire": rail });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "set_wiring_order", a)
+    };
+    let chain = set(&mut s, json!({ "points": ["-K3:A1", "-K1:A1"] })).unwrap();
+    assert_eq!(pairs(&chain), ["-K3>-K1", "-K1>-K2", "-K2>-K4"], "those left out follow");
+    assert_eq!(listed(&mut s), pairs(&chain));
+    let point = chain["id"].as_u64().unwrap();
+    let star = set(&mut s, json!({ "points": [format!("{}:0", ids[1])], "star": true })).unwrap();
+    assert_eq!((pairs(&star), star["id"].as_u64()), (vec!["-K2>-K1".to_string(), "-K2>-K3".into(), "-K2>-K4".into()], Some(point)), "at the same point");
+    // Drawn targets win, and the order counts again without them.
+    let tee = run(&mut s, "add_t_junction", json!({ "page": "1", "x": 80, "y": 60, "variant": 1 })).unwrap()["id"].as_u64().unwrap();
+    assert_ne!(listed(&mut s), pairs(&star));
+    assert!(issues(&mut s).iter().any(|m| m.contains("its targets are drawn")), "{:?}", issues(&mut s));
+    assert!(set(&mut s, json!({ "points": ["-K1:A1"] })).unwrap_err().contains("are drawn"));
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [tee] })).unwrap();
+    assert_eq!(listed(&mut s), pairs(&star));
+    for bad in [json!({ "points": ["-K9:A1"] }), json!({ "points": ["-K1:A1", "-K1:A1"] })] {
+        assert!(set(&mut s, bad.clone()).is_err(), "{bad}");
+    }
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [ids[1]] })).unwrap();
+    assert_eq!(listed(&mut s), ["-K1>-K3", "-K1>-K4"]);
+    assert!(issues(&mut s).iter().any(|m| m.contains("no longer on it")), "{:?}", issues(&mut s));
+    assert_eq!(set(&mut s, json!({})).unwrap()["id"], Value::Null);
+    assert!(s.project().unwrap().pages[0].conn_defs.iter().all(|c| c.order.is_empty()));
+}
+
+/// F06.13: a copied page has the wiring order of its own devices.
+#[test]
+fn the_wiring_order_goes_with_a_copy_of_its_devices() {
+    let mut s = new_session();
+    let mut ids: Vec<u64> = [60, 80, 100].iter().enumerate().map(|(i, x)| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 80, "tag": format!("-K{}", i + 1) })).unwrap()["id"].as_u64().unwrap()).collect();
+    for points in [json!([[60, 76], [60, 60], [100, 60], [100, 76]]), json!([[80, 60], [80, 76]])] {
+        ids.extend(run(&mut s, "add_wire", json!({ "page": "1", "points": points })).unwrap()["ids"].as_array().unwrap().iter().map(|i| i.as_u64().unwrap()));
+    }
+    ids.push(run(&mut s, "set_wiring_order", json!({ "wire": ids[3], "points": ["-K2:A1", "-K3:A1"] })).unwrap()["id"].as_u64().unwrap());
+    let wires: Vec<u64> = s.project().unwrap().pages[0].wires.iter().map(|w| w.id).collect();
+    ids.extend(wires);
+    let prj = s.project_mut().unwrap();
+    let clip = openecraft_core::ops::copy(&prj.pages[0], &ids.iter().copied().collect());
+    openecraft_core::ops::paste(prj, 0, &clip, p(0.0, 100.0));
+    let orders: Vec<Vec<u64>> = prj.pages[0].conn_defs.iter().map(|c| c.order.iter().map(|k| k.0).collect()).collect();
+    assert_eq!((orders.len(), orders[0].len(), orders[1].len()), (2, 2, 2));
+    assert!(orders[1].iter().all(|id| !orders[0].contains(id) && prj.pages[0].symbols.iter().any(|s| s.id == *id)), "{orders:?}");
+}

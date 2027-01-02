@@ -330,7 +330,6 @@ Approvers: {}	Hyväksyjät: {}
 Arc fault detection device	Valokaarisuoja (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Omalla värillään täytetyt alueet täytetään viivansa värillä.
 Arms {} and {}	Haarat {} ja {}
-As drawn	Kuten piirretty
 Assemblies that contain themselves	Kokoonpanot, jotka sisältävät itsensä
 Assembly	Kojeisto
 Asset number	Omaisuusnumero
@@ -4025,7 +4024,7 @@ Two bayed Hager univers cabinets: two aluminium supplies on busbar terminals for
 Two combinations allow the same values: {}	Kaksi yhdistelmää sallii samat arvot: {}
 Two connection points are named {}.	Kahden liitäntäpisteen nimi on {}.
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
-Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.	Kaksi määrityspistettä samassa yhteydessä antaa sille eri arvot, tai piste suunnittelee yhteyden, joka on jo piirretty, joten sen arvoja ei lueta. Korjaus: poista toinen pisteistä tai anna molemmille samat arvot.
+Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read, or the wiring order of a net names a connection point that left it. Fix: delete one of the points, give both the same values, or set the wiring order again.	Kaksi määrityspistettä samassa yhteydessä antaa sille eri arvot, tai piste suunnittelee yhteyden, joka on jo piirretty, joten sen arvoja ei lueta, tai verkon johdotusjärjestys nimeää liitäntäpisteen, joka on poistunut siitä. Korjaus: poista toinen pisteistä, anna molemmille samat arvot tai aseta johdotusjärjestys uudelleen.
 Two definitions of one potential can give its wires different values. Fix: delete one of the definitions in the Potentials pane, or give it another name.	Kaksi saman potentiaalin määritystä voi antaa sen johdoille eri arvot. Korjaus: poista toinen määrityksistä Potentiaalit-paneelissa tai anna sille toinen nimi.
 Two devices of this run would get the tag {}	Kaksi tämän numeroinnin laitetta saisi tunnuksen {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Kahta vierekkäistä numeroa ei voi erottaa: anna toiselle leveys, kuten {number:3}

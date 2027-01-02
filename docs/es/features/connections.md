@@ -58,6 +58,17 @@ La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenc
 también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
 *Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
 
+**Orden de cableado**: en las propiedades de un hilo o de un punto de definición de conexión en una red de tres o más puntos de conexión, *Orden de cableado*
+los lista en el orden en que se cablean. Las flechas mueven uno, *Uno tras otro* cablea cada uno con el siguiente, *Todos desde el primero* cablea cada
+otro con el primero. El orden se guarda en un punto de definición de conexión de la red y cuenta en la lista de
+conexiones, las listas de cableado y la disposición del armario; *Como está dibujada* lo quita. Los destinos dibujados prevalecen: una red con una pieza en T
+o en una página que usa sus destinos de hilo dibujados se cablea como está dibujada. Los puntos de conexión que
+llegan más tarde siguen al final. Se queda con sus aparatos cuando se renombran, mueven o copian; la comprobación de los puntos de definición
+contradictorios notifica el que nombra un punto de conexión que ya no está en la red. Comando: `set_wiring_order`.
+*El más corto en la disposición del armario* pone los puntos de conexión en la cadena con los cables más cortos entre los aparatos tal como están colocados,
+llevados por las canaletas. `order_wiring` lo hace para cada red (`dry_run`: solo lista lo que ahorraría); una red con un orden de cableado se deja
+como está salvo que se nombre uno de sus hilos, y una con destinos dibujados, puentes, cables o aparatos sin colocar siempre.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que
