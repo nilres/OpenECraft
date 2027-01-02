@@ -705,8 +705,8 @@ Connection classes	Forbindelsesklasser
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Forbindelsesdefinitionspunkt: definerer nummer, farve, tværsnit og kabelleder for en forbindelse
 Connection point designations	Tilslutningsbetegnelser
 Connection points 1 and 2 are connected inside	Tilslutningspunkt 1 og 2 er forbundet internt
-Connection preview	Forhåndsvisning af forbindelser
 Connection points both have: {}	Tilslutningspunkter, som begge har: {}
+Connection preview	Forhåndsvisning af forbindelser
 Connection:	Forbindelse:
 Connections ({})	Forbindelser ({})
 Connections / harness	Forbindelser / ledningsnet

@@ -703,8 +703,8 @@ Connection classes	Класи з’єднань
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка визначення з’єднання: визначає номер, колір, переріз і жилу кабелю з’єднання
 Connection point designations	Позначення точок підключення
 Connection points 1 and 2 are connected inside	Точки підключення 1 і 2 з’єднані всередині
-Connection preview	Попередній перегляд з’єднань
 Connection points both have: {}	Точки підключення, які мають обидва: {}
+Connection preview	Попередній перегляд з’єднань
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут

@@ -705,8 +705,8 @@ Connection classes	Összeköttetési osztályok
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
 Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont belül össze van kötve
-Connection preview	Összeköttetések előnézete
 Connection points both have: {}	Mindkettőben meglévő csatlakozási pontok: {}
+Connection preview	Összeköttetések előnézete
 Connection:	Összeköttetés:
 Connections ({})	Összeköttetések ({})
 Connections / harness	Összeköttetések / kábelköteg

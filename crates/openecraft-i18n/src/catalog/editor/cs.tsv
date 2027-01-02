@@ -704,8 +704,8 @@ Connection classes	Třídy spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
-Connection preview	Náhled spojení
 Connection points both have: {}	Připojovací body, které mají oba: {}
+Connection preview	Náhled spojení
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
