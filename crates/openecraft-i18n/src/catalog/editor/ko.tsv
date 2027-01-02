@@ -221,8 +221,8 @@ Align	맞춤
 Aligned	정렬
 Alignment	정렬
 All	모두
-All cables are numbered already.	모든 케이블에 이미 번호가 있습니다.
 All aspects	모든 측면
+All cables are numbered already.	모든 케이블에 이미 번호가 있습니다.
 All connections of the selected devices	선택한 장치의 모든 연결
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
@@ -2045,9 +2045,9 @@ Nothing to send: the target has every library item of the project as it is.	보�
 Nothing to show	표시할 항목 없음
 Nothing to show.	표시할 내용이 없습니다.
 Nothing to show: the other sections are hidden.	표시할 항목이 없습니다. 다른 영역은 숨겨져 있습니다.
+Nothing was taken over	적용된 것이 없음
 Number cables	케이블 번호 매기기
 Number cables…	케이블 번호 매기기…
-Nothing was taken over	적용된 것이 없음
 Number contacts automatically (13/14, 21/22 …)	접점 자동 번호 지정(13/14, 21/22 …)
 Number cores	심선 번호 지정
 Number devices	장치 번호 지정

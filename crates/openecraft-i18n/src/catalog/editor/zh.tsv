@@ -221,8 +221,8 @@ Align	对齐
 Aligned	对齐
 Alignment	对齐
 All	全部
-All cables are numbered already.	所有电缆均已编号。
 All aspects	所有方面
+All cables are numbered already.	所有电缆均已编号。
 All connections of the selected devices	所选设备的所有连接
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
@@ -2043,9 +2043,9 @@ Nothing to send: the target has every library item of the project as it is.	没�
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
+Nothing was taken over	没有接受任何内容
 Number cables	电缆编号
 Number cables…	电缆编号…
-Nothing was taken over	没有接受任何内容
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号

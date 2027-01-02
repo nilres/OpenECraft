@@ -221,8 +221,8 @@ Align	整列
 Aligned	平行
 Alignment	整列
 All	すべて
-All cables are numbered already.	すべてのケーブルは番号付け済みです。
 All aspects	すべてのアスペクト
+All cables are numbered already.	すべてのケーブルは番号付け済みです。
 All connections of the selected devices	選択した機器のすべての接続
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
@@ -2047,9 +2047,9 @@ Nothing to send: the target has every library item of the project as it is.	送�
 Nothing to show	表示する項目がありません
 Nothing to show.	表示する内容がありません。
 Nothing to show: the other sections are hidden.	表示するものがありません。他のセクションは非表示です。
+Nothing was taken over	何も適用されませんでした
 Number cables	ケーブルに番号付け
 Number cables…	ケーブルに番号付け…
-Nothing was taken over	何も適用されませんでした
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
 Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
