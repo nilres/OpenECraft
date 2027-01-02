@@ -2021,6 +2021,7 @@ Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
 Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
 Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
+Several copper bars are named {}: use the id	{} という名前の銅バーが複数あります: ID を使用してください
 Several pages would have the same full name: {}. Rename or renumber them first	複数のページの完全な名前が同じになります: {}。先にページの名前または番号を変更してください
 Sheath colour	シースの色
 Sheath material	シースの材質
@@ -2401,9 +2402,11 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
+The project has no copper bars	プロジェクトに銅バーがありません
 The project has no device of this tag	プロジェクトにこの記号の機器はありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
+The project has several copper bars: name one	プロジェクトに複数の銅バーがあります: 1 つを指定してください
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
@@ -2897,6 +2900,7 @@ yellow	黄
 {} has an unknown placeholder. Known are: {}	{} に不明なプレースホルダーがあります。使えるもの: {}
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
+{} has no copper bars	{} には銅バーがありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
