@@ -903,6 +903,8 @@ Devices in the box: {}	Enheder i boksen: {}
 Devices of a channel	Enheder i en kanal
 Devices of {}	Enheder for {}
 Devices placed on the page get its structure; their tags are shown without it.	Enheder, der placeres på siden, får dens struktur; deres mærkninger vises uden den.
+Devices placed: {}	Placerede apparater: {}
+Devices placed: {}, no room here for {}	Placerede apparater: {}, ingen plads her til {}
 Devices to place	Enheder, der skal placeres
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Enheder, hvis hovedfunktion ligger i boksen, får de betegnelser, der angives her; tomme aspekter arves fra siden eller en omgivende boks.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Enheder, forbindelser og klemmer: filtrer, udfyld, søg og erstat, CSV
@@ -2154,6 +2156,7 @@ Only tags with a question mark (pasted to number later)	Kun betegnelser med spø
 Only the devices of a structure	Kun enhederne i en struktur
 Only the largest body	Kun det største legeme
 Only the selected devices ({})	Kun de valgte enheder ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Kun de ledninger, der er nye eller ændret siden den sidste liste, fra alle ledningsnet og kapslinger; når de er gemt, registreres de som eksporteret
 Only when filled	Kun hvis udfyldt
 Only while the messages are of an earlier state and the project as it is now is analysed	Kun mens meddelelserne hører til en tidligere tilstand, og projektet, som det er nu, er analyseret
 Only within the structure	Kun inden for strukturen
@@ -2392,6 +2395,7 @@ Place the georeferenced point everything is measured from	Placér det georeferer
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placér anlæggets georefererede punkt i situationsplanen; dets koordinater indtastes i ruden Bygninger, hvert punkt måles derefter fra det
 Place the imported symbol	Placer det importerede symbol
 Place with the mouse	Placér med musen
+Place {} devices in a row	Placer {} apparater på række
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
 Placed here: {}	Placeret her: {}
@@ -2407,8 +2411,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerer alle apparater på listen på én gang, hvert ved siden af det forrige. Ctrl+klik eller Shift+klik på listen vælger nogle af dem.
 Placing symbols	Placering af symboler
 Placing {}	Placerer {}
+Placing {} devices in a row	Placerer {} apparater på række
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planlæg enheder i enstregsdiagrammet, generer diagrammet, og hold begge synkroniseret
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet. Enhederne bliver; den planlagte effekt og spænding forsvinder også.
 Plant layout	Anlægslayout
@@ -2831,11 +2837,13 @@ Save locally	Gem lokalt
 Save locally to {}	Gem lokalt i {}
 Save locally; {} on the project server stays unchanged	Gem lokalt; {} på projektserveren forbliver uændret
 Save machine…	Gem maskine…
+Save new wires…	Gem nye ledninger…
 Save or cancel the changes to edit another property.	Gem eller annuller ændringerne for at redigere en anden egenskab.
 Save page as macro…	Gem side som makro…
 Save page as template	Gem side som skabelon
 Save page as template…	Gem side som skabelon…
 Save programs…	Gem programmer…
+Save removal list…	Gem liste til fjernelse…
 Save selection as macro…	Gem markering som makro…
 Save shared projects to the project server automatically	Gem delte projekter automatisk på projektserveren
 Save the box content as the macro in the library	Gem boksens indhold som makroen i biblioteket
@@ -3261,6 +3269,7 @@ Take the room out of the building; it stays where it stands	Tag rummet ud af byg
 Take the selection into the macro box; an update of the box replaces it	Tag markeringen med i makroboksen; en opdatering af boksen erstatter den
 Take the selection out of the macro box; its items stay on the page	Tag markeringen ud af makroboksen; dens elementer bliver på siden
 Taken into the drawing: drawn faded	Overtaget i tegningen: tegnes nedtonet
+Taken out	Taget ud
 Taken over: {} mounting plates and planes, {} items changed	Overtaget: {} monteringsplader og -planer, {} elementer ændret
 Takes over the layers of a settings scheme, e.g. exported from another project	Overtager lagene fra et indstillingsskema, f.eks. eksporteret fra et andet projekt
 Takes the comments as function texts (matched by address)	Overtager kommentarerne som funktionstekster (tilknyttet via adressen)
@@ -3594,6 +3603,7 @@ The wire tool routes around symbols and other wires	Ledningsværktøjet fører u
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningerne efter dens poler (1 til 2, 3 til 4, N til N') får potentialet før dem, med dets farve og tværsnit: ledningen efter en automatsikring er stadig L1
 The wires get the free cores of the cable in order (left to right)	Ledningerne får kablets ledige ledere i rækkefølge (fra venstre mod højre)
 The wires of the connection take these values again	Forbindelsens ledninger overtager disse værdier igen
+The workshop has taken these wires out: they leave the removal list	Værkstedet har taget disse ledninger ud: de forlader listen til fjernelse
 The workspace file holds no workspace	Filen med arbejdsområder indeholder intet arbejdsområde
 The workspace of the command line could not be opened: {}	Arbejdsområdet fra kommandolinjen kunne ikke åbnes: {}
 The year of the room is calculated sky patch by sky patch	Rummets år beregnes himmelfelt for himmelfelt
@@ -3866,6 +3876,7 @@ Wire {} – {}  {} mm	Ledning {} – {}  {} mm
 Wires and potentials	Ledninger og potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledninger mellem portene på fluidtekniske symboler og P&ID-symboler er slanger / rør: egne net, nummereret med ledningsnummereringen, opført i slangelisten.
 Wires crossing without connection	Ledninger, der krydser uden forbindelse
+Wires for wire machines	Ledninger til ledningsmaskiner
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledere skal udgå herfra i alle fire retninger. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledninger i en klasse overtager dens farve, tværsnit og ledningstype, medmindre de er sat på ledningen eller dens forbindelsesdefinitionspunkt; klassen forbinder dem aldrig.
 Wires of the connection	Forbindelsens ledere
@@ -4149,6 +4160,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} fejl, {} advarsler
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fejl, {} advarsler, {} bemærkninger i projektdataene; teknisk kontrol: {} fejl, {} advarsler
 {} example catalog parts refreshed	{} artikler fra eksempelkataloget opdateret
+{} exported wires were deleted or changed	{} eksporterede ledninger er slettet eller ændret
 {} favorites added	{} favoritter tilføjet
 {} field wiring problems (see Check)	{} problemer med feltledningsføringen (se Kontrol)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} filer i projektet er ændret siden det sidst blev gemt her (en fletning?), og kontrollen af projektdata fandt {} fejl: verificer projektet for at se og reparere dem
@@ -4215,6 +4227,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} flyttet
 {} names were taken there and were given new ones.	{} navne var allerede brugt der og fik nye.
 {} new texts in the dictionary	{} nye tekster i ordbogen
+{} new, {} changed, {} exported and unchanged	{} nye, {} ændret, {} eksporteret og uændret
 {} notes	{} bemærkninger
 {} objects	{} objekter
 {} objects copied to {}	{} objekter kopieret til {}
@@ -4306,6 +4319,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} ledningsstykker sammenføjet
 {} wires changed	{} ledninger ændret
 {} wires numbered	{} ledninger nummereret
+{} wires recorded as exported	{} ledninger registreret som eksporteret
 {} wires, {} cables and {} tubes routed	{} ledninger, {} kabler og {} slanger ført
 {} wires, {} – {} mm	{} ledninger, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} føres gennem sine støttepunkter: {} mm

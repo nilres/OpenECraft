@@ -814,11 +814,14 @@ Fixed height in mm (0: as high as the text)	Kiinteä korkeus millimetreinä (0: 
 Fixed width in mm (0: as wide as the text)	Kiinteä leveys millimetreinä (0: tekstin levyinen)
 Fixes the errors of the project check one after the other	Korjaa projektin tarkistuksen virheet yksi kerrallaan
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Pilkuilla erotetut liput: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Kuparikiskon levityskuva (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Kaikkien kuparikiskojen levityskuvat (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
 Font: default or mono	Fontti: default tai mono
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Symbolille: sen ohjelman mukana tulevan symbolin avain, jonka tilalle se piirretään, esim. coil; molemmilla on oltava samat liitäntäpisteet
 For all terminals of the strip, in place of terminals or ids	Kaikille riman riviliittimille parametrien terminals tai ids sijaan
 Forgets the manual order of the pins of a plug: they follow their designations	Unohtaa pistoliittimen nastojen käsin annetun järjestyksen: ne seuraavat nimityksiään
+Forgets the whole record instead: every wire is new again	Unohtaa sen sijaan koko kirjanpidon: jokainen johto on taas uusi
 Form of internal separation (IEC 61439-2): 1, 2a, 2b, 3a, 3b, 4a or 4b; empty: not declared	Sisäisen osastoinnin muoto (IEC 61439-2): 1, 2a, 2b, 3a, 3b, 4a tai 4b; tyhjä: ei ilmoitettu
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Laitteen nimen muoto, muotokielen lauseke: letter, n (laskuri, yksin tai muodossa pad(n, width)), page, column ja row yhdistettynä merkillä &; oletuksena projektin tunnusmuoto (device_tags), muuten letter & n
@@ -834,6 +837,7 @@ Foundation earth electrode: its largest mesh, mm (default 20000)	Perustusmaadoit
 Frame around the text	Kehys tekstin ympärillä
 Frame drawing primitives in paper millimetres in an items array	Piirustuskehyksen piirtoselementit paperimillimetreinä items-taulukossa
 Frame to start from when the frame is new (default: A3 landscape)	Kehys, josta aloitetaan, kun kehys on uusi (oletus: A3 landscape)
+Free space between two devices in mm (0 by default)	Vapaa tila kahden laitteen välillä, mm (oletus 0)
 Free space in front of every device on the plate	Vapaa tila jokaisen levyllä olevan laitteen edessä
 Freely drawn device boxes with individually placed device connection points	Vapaasti piirretyt laitelaatikot yksitellen sijoitettuine laitteen liitäntäpisteineen
 Freestanding PV arrays stand on posts (mounting ground)	Maa-asennetut aurinkopaneelikentät seisovat paaluilla (asennus ground)
@@ -1681,6 +1685,7 @@ Name or ID of the check scheme	Tarkistuskaavion nimi tai ID
 Name or ID of the scheme	Kaavion nimi tai ID
 Name or id of a configuration, in place of macro, name and values	Kokoonpanon nimi tai tunniste arvojen macro, name ja values sijasta
 Name or id of the configuration	Kokoonpanon nimi tai tunniste
+Name or id of the copper bar (default: the only one of the project)	Kuparikiskon nimi tai ID (oletus: projektin ainoa)
 Name or id; the tag for places	Nimi tai ID; sijoituksille tunnus
 Name placed by hand: X offset from the insertion point in mm	Käsin sijoitettu nimi: X-siirtymä lisäyspisteestä mm
 Name placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu nimi: Y-siirtymä lisäyspisteestä mm
@@ -1746,7 +1751,6 @@ No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {
 No connection symbol with id {}	Ei liitossymbolia tunnuksella {}
 No constraint {}	Ei rajoitetta {}
 No control point {}	Ei ohjauspistettä {}
-No copper bar {}	Kuparikiskoa {} ei ole
 No device box with id {}	Laitelaatikkoa ID:llä {} ei ole
 No device connection point with id {}	Laitteen liitäntäpistettä ID:llä {} ei ole
 No device description {}	Ei laitekuvausta {}
@@ -2291,6 +2295,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts connections into a harness, or takes them out of theirs. A connection a line carries takes its whole line along	Liittää kytkennät johtosarjaan tai poistaa ne johtosarjastaan. Linjan kuljettama kytkentä ottaa koko linjansa mukaan
 Puts contacts on pins of the definition of a plug, in the place of those there: parts of the plug counted once per pin	Asettaa kontaktit pistokkeen määrittelyn nastoihin entisten tilalle: pistokkeen osat lasketaan kerran nastaa kohti
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Sijoittaa projektivaihtoehtojen sisällön, joka on säilytetty ilman sivua (check_project_data nimeää sen), sivulle ja säilytetyn sivun sen jälkeen; ei-aktiivisen vaihtoehdon sisältö pysyy siellä poiskytkettynä
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Sijoittaa useita kaavion laitteita koteloon kerralla tags-järjestyksessä, kunkin edellisen viereen: pitkin kiskoa, jolla ensimmäinen on, muuten pinnalle. Tiellä olevat ohitetaan, aiemmin sijoitetut laitteet siirtyvät, ja ne, joille ei ole tilaa, jäävät ennalleen ja luetellaan kohdassa left
 Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)	Lisää kansilehden sisäänrakennetun asettelun sivulle teksteinä ja kehyksenä, joita voi muokata, siirtää ja poistaa kuten muitakin (niiden arvot projektia seuraavina erikoisteksteinä), ja kytkee sisäänrakennetun asettelun pois päältä (sivun ominaisuus page.cover_layout)
 Puts the display languages of a text on one line with this text between them, e.g. \" / \"; empty: one below the other	Asettaa tekstin näyttökielet samalle riville tämä teksti välissään, esim. \" / \"; tyhjä: allekkain
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
@@ -2321,6 +2326,7 @@ Rear left corner of the line-up in mm, to the right	Kaappirivin vasen takakulma 
 Rear left corner of the line-up in mm, towards the front	Kaappirivin vasen takakulma mm, eteenpäin
 Rebuild channel addresses from the card configuration	Luo kanavaosoitteet uudelleen kortin kokoonpanosta
 Record {} is of the kind {}	Tietue {} on tyyppiä {}
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Merkitsee käsittelyluettelon johdot johdinkoneelle annetuiksi, jotta seuraava luettelo, jossa on scope=new, sisältää vain uudet ja muuttuneet
 Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise	Suorakulmiot ja ellipsit: kääntö keskipisteensä ympäri asteina vastapäivään
 Redoes the last undone change	Tekee uudelleen viimeksi kumotun muutoksen
 Reference drawing: its id, or its name if no other has it	Viitepiirustus: sen id tai sen nimi, jos millään toisella ei ole sitä
@@ -2668,6 +2674,7 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Näyttää projektin standardit järjestyksessään, yksittäisten lajien listat, kiinnitetyt kohteet ja kuinka monta kohdetta kukin standardi sisältää
 Shows the tag a new device of the identifying letters would get, placed at a point of a page (nothing changes)	Näyttää tunnuksen, jonka annettujen tunnuskirjainten uusi laite saisi sivun pisteeseen sijoitettuna (mitään ei muuteta)
 Shows which standard a key of a library item resolves from and which standards have it	Näyttää, mistä standardista kirjaston kohteen avain löytyy ja missä standardeissa se on
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Näyttää, mitkä johdot johdinkoneet saivat: montako on sen jälkeen uusia tai muuttuneita, ja viedyt johdot, jotka on poistettu tai joita on muutettu
 Shrink the text to fit the fixed width and height	Pienennä teksti mahtumaan kiinteään leveyteen ja korkeuteen
 Side of that text: above, below, left or right	Tämän tekstin puoli: above, below, left tai right
 Side of the plug the cable leaves: socket or pin (default: socket)	Liittimen puoli, josta kaapeli lähtee: socket tai pin (oletus: socket)
@@ -2821,6 +2828,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
 Takes pages, or symbols, texts and descriptions on them, out of what a configuration generates: they are yours from then on, and no run lists, changes or draws them again. The component of a page is pinned as detached	Irrottaa sivut tai niiden symbolit, tekstit ja kuvaukset konfiguraation luonnista: ne ovat siitä lähtien omiasi, eikä mikään ajo listaa, muuta tai piirrä niitä uudelleen. Sivun komponentti kiinnitetään tilaan detached
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Ottaa poistetut ja muutetut johdot pois poistoluettelosta, kun verstas on ottanut ne pois
 Takes the pin back: a sync offers newer copies of the item again	Poistaa kiinnityksen: synkronointi tarjoaa taas kohteen uudempia kopioita
 Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)	Ottaa symbolissa olevan ominaisuuden tekstin uudelleen sen sijoituskaaviosta ja kumoaa symbolissa tehdyt muutokset (teksti, jota kaavio ei sijoita, poistetaan)
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
@@ -3133,6 +3141,7 @@ The values are texts in the source language: the dictionary translates them and 
 The values to set by the name of the field; null removes a value, the others stay	Asetettavat arvot kentän nimen mukaan; null poistaa arvon, muut säilyvät
 The view {} has no group {}	Näkymässä {} ei ole ryhmää {}
 The walls of a room have doors and windows, no cutouts	Huoneen seinissä on ovia ja ikkunoita, ei aukkoja
+The way the row goes: right (default), left, top or bottom	Rivin suunta: right (oletus), left, top tai bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Koko lomake muodossa, jonka set_report_scheme ottaa, piirretylle layout; ilman sitä raportti saa taas sisäisen lomakkeensa
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
