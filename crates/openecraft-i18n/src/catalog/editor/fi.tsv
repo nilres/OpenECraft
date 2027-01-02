@@ -2480,6 +2480,7 @@ Machined faces	Koneistettavat pinnat
 Machines and tools	Koneet ja työkalut
 Machining	Koneistus
 Machining strategy	Koneistusstrategia
+Machining switched off: {}	Koneistus pois päältä: {}
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})
@@ -6234,6 +6235,7 @@ x {}, z {}	x {}, z {}
 {}: external	{}: ulkoinen
 {}: holding tabs	{}: pitokannakset
 {}: made with a tool of another size: {}	{}: tehty erikokoisella työkalulla: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: ei poraustietoja, reiät tai aukot ovat oletettuja: {}
 {}: no field differs	{}: yksikään kenttä ei poikkea
 {}: no program: {}	{}: ei ohjelmaa: {}
 {}: none	{}: ei mitään

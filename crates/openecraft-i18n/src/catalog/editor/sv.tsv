@@ -1716,6 +1716,7 @@ Machined faces	Bearbetade ytor
 Machines and tools	Maskiner och verktyg
 Machining	Bearbetning
 Machining strategy	Bearbetningsstrategi
+Machining switched off: {}	Bearbetning avstängd: {}
 Macro boxes	Makrorutor
 Macro boxes ({})	Makrorutor ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makrot sparat endast i projektet: det är fäst vid General, och makrobiblioteket har ett annat med detta namn
@@ -4315,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: dra för att flytta, R: vrid 90°
 {}: holding tabs	{}: hållflikar
 {}: made with a tool of another size: {}	{}: gjort med ett verktyg av annan storlek: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: inga borrdata, hål eller urtag är antagna: {}
 {}: no program: {}	{}: inget program: {}
 {}: nothing to change	{}: inget att ändra
 {}: pin {}	{}: stift {}

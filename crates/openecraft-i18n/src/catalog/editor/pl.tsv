@@ -1717,6 +1717,7 @@ Machined faces	Obrabiane powierzchnie
 Machines and tools	Maszyny i narzędzia
 Machining	Obróbka
 Machining strategy	Strategia obróbki
+Machining switched off: {}	Obróbka wyłączona: {}
 Macro boxes	Ramki makr
 Macro boxes ({})	Ramki makr ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro zapisano tylko w projekcie: jest przypięte do General, a biblioteka makr ma inne o tej nazwie
@@ -4320,6 +4321,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: przeciągnij, aby przesunąć, R: obróć o 90°
 {}: holding tabs	{}: mostki podtrzymujące
 {}: made with a tool of another size: {}	{}: wykonane narzędziem o innym rozmiarze: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: brak danych wiercenia, otwory lub wycięcia są założone: {}
 {}: no program: {}	{}: brak programu: {}
 {}: nothing to change	{}: nic do zmiany
 {}: pin {}	{}: pin {}

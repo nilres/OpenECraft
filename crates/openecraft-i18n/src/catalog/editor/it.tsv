@@ -1716,6 +1716,7 @@ Machined faces	Facce lavorate
 Machines and tools	Macchine e utensili
 Machining	Lavorazione
 Machining strategy	Strategia di lavorazione
+Machining switched off: {}	Lavorazione disattivata: {}
 Macro boxes	Riquadri macro
 Macro boxes ({})	Riquadri macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvata solo nel progetto: è fissata a General e la libreria macro ne ha un'altra con questo nome
@@ -4315,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: trascinare per spostare, R: ruotare di 90°
 {}: holding tabs	{}: ponticelli di tenuta
 {}: made with a tool of another size: {}	{}: fatto con un utensile di un'altra dimensione: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: nessun dato di foratura, fori o aperture presunti: {}
 {}: no program: {}	{}: nessun programma: {}
 {}: nothing to change	{}: niente da modificare
 {}: pin {}	{}: pin {}

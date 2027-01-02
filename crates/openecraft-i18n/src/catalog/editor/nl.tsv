@@ -1716,6 +1716,7 @@ Machined faces	Bewerkte vlakken
 Machines and tools	Machines en gereedschappen
 Machining	Bewerking
 Machining strategy	Bewerkingsstrategie
+Machining switched off: {}	Bewerking uitgeschakeld: {}
 Macro boxes	Macrokaders
 Macro boxes ({})	Macrokaders ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro alleen in het project opgeslagen: hij is vastgezet op General en de macrobibliotheek heeft een andere met deze naam
@@ -4315,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: slepen om te verplaatsen, R: 90° draaien
 {}: holding tabs	{}: bevestigingsbruggen
 {}: made with a tool of another size: {}	{}: gemaakt met een gereedschap van een andere maat: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen zijn aangenomen: {}
 {}: no program: {}	{}: geen programma: {}
 {}: nothing to change	{}: niets te wijzigen
 {}: pin {}	{}: pin {}

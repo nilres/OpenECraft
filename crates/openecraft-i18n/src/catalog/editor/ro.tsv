@@ -1715,6 +1715,7 @@ Machined faces	Fețe prelucrate
 Machines and tools	Mașini și scule
 Machining	Prelucrare
 Machining strategy	Strategie de prelucrare
+Machining switched off: {}	Prelucrare dezactivată: {}
 Macro boxes	Casete macro
 Macro boxes ({})	Casete macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvat doar în proiect: este fixat la General, iar biblioteca de macro-uri are altul cu acest nume
@@ -4310,6 +4311,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: trageți pentru a muta, R: rotire cu 90°
 {}: holding tabs	{}: punți de fixare
 {}: made with a tool of another size: {}	{}: făcut cu o sculă de altă mărime: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: fără date de găurire, găurile sau decupajele sunt presupuse: {}
 {}: no program: {}	{}: niciun program: {}
 {}: nothing to change	{}: nimic de modificat
 {}: pin {}	{}: pin {}

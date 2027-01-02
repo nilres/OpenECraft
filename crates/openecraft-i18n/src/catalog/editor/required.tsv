@@ -2592,6 +2592,7 @@ Machined faces	Bearbeitete Flächen	Faces usinées	Caras mecanizadas
 Machines and tools	Maschinen und Werkzeuge	Machines et outils	Máquinas y herramientas
 Machining	Bearbeitung	Usinage	Mecanizado
 Machining strategy	Bearbeitungsstrategie	Stratégie d'usinage	Estrategia de mecanizado
+Machining switched off: {}	Bearbeitung ausgeschaltet: {}	Usinage désactivé : {}	Mecanizado desactivado: {}
 Macro box	Makrokasten	Boîte de macro	Caja de macro
 Macro boxes	Makrokästen	Boîtes de macro	Cajas de macro
 Macro boxes ({})	Makrokästen ({})	Boîtes de macro ({})	Cajas de macro ({})
@@ -6497,6 +6498,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: made with a tool of another size: {}	{}: mit einem Werkzeug anderer Größe gefertigt: {}	{} : fait avec un outil d'une autre taille : {}	{}: hecho con una herramienta de otro tamaño: {}
 {}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
 {}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
+{}: no drilling data, holes or cutouts are assumed: {}	{}: keine Bohrdaten, Bohrungen oder Ausschnitte sind angenommen: {}	{} : pas de données de perçage, trous ou découpes supposés : {}	{}: sin datos de taladrado, taladros o recortes supuestos: {}
 {}: no field differs	{}: Kein Feld unterscheidet sich	{} : aucun champ ne diffère	{}: ningún campo difiere
 {}: no program: {}	{}: kein Programm: {}	{} : pas de programme : {}	{}: sin programa: {}
 {}: none	{}: keiner	{} : aucun	{}: ninguno

@@ -1715,6 +1715,7 @@ Machined faces	Obráběné plochy
 Machines and tools	Stroje a nástroje
 Machining	Obrábění
 Machining strategy	Strategie obrábění
+Machining switched off: {}	Obrábění vypnuto: {}
 Macro boxes	Rámečky maker
 Macro boxes ({})	Rámečky maker ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro uloženo jen do projektu: je připnuto ke General a knihovna maker má jiné makro tohoto názvu
@@ -4311,6 +4312,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: přetáhnout pro přesun, R: otočit o 90°
 {}: holding tabs	{}: přídržné můstky
 {}: made with a tool of another size: {}	{}: vyrobeno nástrojem jiné velikosti: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: žádná data vrtání, otvory nebo výřezy jsou předpokládané: {}
 {}: no program: {}	{}: žádný program: {}
 {}: nothing to change	{}: není co měnit
 {}: pin {}	{}: pin {}

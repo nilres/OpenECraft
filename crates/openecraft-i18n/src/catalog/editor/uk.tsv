@@ -1714,6 +1714,7 @@ Machined faces	Оброблювані грані
 Machines and tools	Верстати та інструменти
 Machining	Обробка
 Machining strategy	Стратегія обробки
+Machining switched off: {}	Обробку вимкнено: {}
 Macro boxes	Рамки макросів
 Macro boxes ({})	Рамки макросів ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос збережено лише в проєкті: його закріплено за General, а в бібліотеці макросів є інший із цією назвою
@@ -4310,6 +4311,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: перетягнути для переміщення, R: повернути на 90°
 {}: holding tabs	{}: утримувальні перемички
 {}: made with a tool of another size: {}	{}: виготовлено інструментом іншого розміру: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: немає даних свердління, отвори або вирізи припущені: {}
 {}: no program: {}	{}: немає програми: {}
 {}: nothing to change	{}: нічого змінювати
 {}: pin {}	{}: контакт {}

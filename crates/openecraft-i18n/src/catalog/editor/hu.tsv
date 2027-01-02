@@ -1717,6 +1717,7 @@ Machined faces	Megmunkált felületek
 Machines and tools	Gépek és szerszámok
 Machining	Megmunkálás
 Machining strategy	Megmunkálási stratégia
+Machining switched off: {}	Megmunkálás kikapcsolva: {}
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
@@ -4316,6 +4317,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: húzás az áthelyezéshez, R: forgatás 90°-kal
 {}: holding tabs	{}: tartóhidak
 {}: made with a tool of another size: {}	{}: más méretű szerszámmal készül: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások feltételezettek: {}
 {}: no program: {}	{}: nincs program: {}
 {}: nothing to change	{}: nincs mit módosítani
 {}: pin {}	{}: láb {}

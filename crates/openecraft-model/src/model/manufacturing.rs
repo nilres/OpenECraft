@@ -317,6 +317,8 @@ pub struct Program {
     pub problems: Vec<String>,
     /// Holes made with a tool of another size.
     pub other_size: Vec<String>,
+    /// Items without drilling data: what is made for them is assumed.
+    pub assumed: Vec<String>,
     pub content: String,
 }
 
