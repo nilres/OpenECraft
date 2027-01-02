@@ -752,3 +752,12 @@ fn the_manufacturers_of_the_database_name_the_imported_parts_and_are_exported_by
     // The built-in table is as it was.
     assert_eq!(from_eplan_xml(&xml("SE")).unwrap()[0].manufacturer, "Schneider Electric");
 }
+
+/// A template of the terminal category is a terminal with its designation; its connection points have no plug.
+#[test]
+fn a_terminal_template_keeps_the_designation_of_the_terminal() {
+    let xml = r#"<r><part P_ARTICLE_PARTNR="ACME.TB-3"><variant><functiontemplate connectionDesignation="1&#10;2" functiondefcategory="100" functiondefgroup="1" functiondefid="1" terminalNr="U1"/><functiontemplate connectionDesignation="1&#10;2" functiondefcategory="100" functiondefgroup="1" functiondefid="1"/></variant></part></r>"#;
+    let part = from_eplan_xml(xml).unwrap().remove(0);
+    let read: Vec<_> = part.functions.iter().map(|f| (f.kind, f.pins.as_str(), f.designation.as_str())).collect();
+    assert_eq!(read, [(FnKind::Terminal, "1 2", "U1"), (FnKind::Terminal, "1 2", "")]);
+}
