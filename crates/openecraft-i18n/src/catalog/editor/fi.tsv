@@ -233,6 +233,7 @@ Accepted messages that are no longer found disappear; the other messages stay as
 Acquiring locks for the cable rename…	Haetaan lukituksia kaapelin uudelleennimeämistä varten…
 Across flats	Avainväli
 Active	Aktiivinen
+Active: a filter that is not active stays in the form and keeps every row	Aktiivinen: suodatin, joka ei ole aktiivinen, jää lomakkeeseen ja säilyttää kaikki rivit
 Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
 Add New	Lisää uusi
@@ -2232,6 +2233,7 @@ Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are.	Säilyttää kansion kopion sen rinnalla, kirjoittaa jokaisen tiedoston uudelleen nykyisessä rakenteessa, poistaa projektista poistuneiden sivujen ja tietueiden tiedostot sekä tarkistaa tiedot. Itse projekti ja kumoamisaskeleet pysyvät ennallaan.
 Keeps the files' values	Säilyttää tiedostojen arvot
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
+Keeps the rows that do not match the filter	Säilyttää rivit, jotka eivät vastaa suodatinta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
@@ -2632,6 +2634,7 @@ Names as its author	Ilmoittaa tekijäkseen
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nimet: letter (tunnuskirjaimet), n (laskuri), page, column ja row (mihin laite sijoitetaan), yhdistettynä merkillä &; pad_digits(page, 2) kirjoittaa sivun 9 muodossa 09. Ilman n:ää toinen laite samassa paikassa saa .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nimet: letter (tunnuskirjaimet), n (laskuri), page, column ja row (missä päätoiminto on), yhdistettynä merkillä &
 Navigators	Navigaattorit
+Negated	Käänteinen
 Nested in {}	Sisäkkäin laitteessa {}
 Network system	Jakelujärjestelmä
 Neutral exchange file…	Neutraali siirtotiedosto…
@@ -4132,7 +4135,6 @@ Share of the working plane that has it	Sen työtason osuus, jolla se on
 Shared project {} – revision {}, user {}	Jaettu projekti {} – revisio {}, käyttäjä {}
 Sheath up to the device	Vaippa laitteeseen asti
 Sheet	Piirustuslehti
-Shield	Suojavaippa
 Shield pigtail	Suojavaipan punos
 Shielded	Suojavaipallinen
 Shielded analogue cables	Suojavaipalliset analogiakaapelit
