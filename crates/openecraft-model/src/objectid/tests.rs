@@ -22,7 +22,7 @@ fn a_guid_keeps_the_object_id_for_its_project_only() {
     assert_eq!(guid(project, 5), guid(project, 5), "derived, not random");
     assert_ne!(guid(project, 5), guid("", 5));
     assert_eq!(object_of_guid("", &guid("", 5)), None, "the GUIDs of projects without an ID are alike: none is taken for its own");
-    for other in ["", "abc", "0190c5d2-1111-7000-8000-00000000000g", "{0190c5d2-1111-7000-8000-000000000001}"] {
+    for other in ["", "abc", "0190c5d2-1111-7000-8000-00000000000g", "{0190c5d2-1111-7000-8000-000000000001}", "0190c5d2-1111-700é-000-000000000001"] {
         assert_eq!(object_of_guid(project, other), None, "{other}");
     }
 }

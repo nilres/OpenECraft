@@ -1018,7 +1018,6 @@ Timer, on-delay	Aikarele, vetohidastettu
 Tip: delete a wire and see the check react. Undo brings it back.	Vinkki: poista johto ja katso tarkistuksen reaktio. Kumoa palauttaa sen.
 To bring a drawing in, import a DXF or DWG file: it becomes the graphics of a new schematic page.	Piirustuksen tuomiseksi tuo DXF- tai DWG-tiedosto: siitä tulee uuden piirikaaviosivun grafiikka.
 To show an example faster the next time, your browser keeps the wiring it calculated for it in its cache. Nothing else is stored; clearing the site data of the browser removes it.	Jotta esimerkki näkyisi seuraavalla kerralla nopeammin, selain säilyttää sille laskemansa johdotuksen välimuistissaan. Mitään muuta ei tallenneta; sivuston tietojen tyhjentäminen selaimessa poistaa sen.
-Tool	Työkalu
 Trademarks	Tavaramerkit
 Transformers and motors with a high inrush current	Muuntajat ja moottorit, joilla on suuri kytkentävirtapiikki
 Transformers, frequency converters, rectifiers, amplifiers	Muuntajat, taajuusmuuttajat, tasasuuntaajat, vahvistimet
@@ -1047,7 +1046,6 @@ Typical use	Tyypillinen käyttö
 Unit group	Yksikköryhmä
 Unknown enclosure: {}	Tuntematon kotelo: {}
 Unknown example: {}	Tuntematon esimerkki: {}
-Unknown export: {}	Tuntematon vienti: {}
 Unknown tool: {}	Tuntematon työkalu: {}
 Use the tools	Käytä työkaluja
 Used for	Käyttötarkoitus
@@ -1127,7 +1125,6 @@ Windows, Linux, macOS and the web browser	Windows, Linux, macOS ja verkkoselain
 Wire colours in control cabinets	Johdinvärit keskuskaapeissa
 Wire colours in control cabinets (IEC 60204-1) – OpenECraft	Johdinvärit keskuskaapeissa (IEC 60204-1) – OpenECraft
 Wire colours in control cabinets after IEC 60204-1 and the colours of conductors after IEC 60445: black, red, blue, orange and green-and-yellow.	Johdinvärit keskuskaapeissa IEC 60204-1:n mukaan ja johtimien värit IEC 60445:n mukaan: musta, punainen, sininen, oranssi ja keltavihreä.
-Wire list	Johtoluettelo
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Johtoluettelot reititettyine pituuksineen, kuorintapituuksineen ja DIN 46228-4:n mukaisine pääteholkkeineen, johdot lajiteltuina johdinkäsittelykoneille, porauskuviot ja asennuslevyjen NC-tiedot.
 Wires and cables	Johtimet ja kaapelit
 Wires and devices from North America give their size in AWG, the American Wire Gauge. The table gives the diameter and the cross-section of each gauge and the next larger metric cross-section.	Pohjois-Amerikasta tulevat johtimet ja laitteet ilmoittavat kokonsa AWG-järjestelmässä (American Wire Gauge). Taulukko kertoo kunkin koon halkaisijan, poikkipinta-alan sekä seuraavan suuremman metrisen poikkipinta-alan.

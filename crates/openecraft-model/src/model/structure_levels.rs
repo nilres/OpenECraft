@@ -9,7 +9,7 @@
 
 use super::structure::{cmp_place, split_level, Aspect, Dt, Structures};
 use super::{Page, Project};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 /// What a visited text holds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -100,28 +100,48 @@ impl Structures {
     /// identifier that exists already takes the renamed row's place: it stays (defined,
     /// when either was) and the renamed row goes. Returns the rows that went: their id and the id of the row they joined.
     pub fn rename_rows(&mut self, aspect: Aspect, old: &str, new: &str) -> Vec<(u64, u64)> {
-        let moved: Vec<usize> = (0..self.segments.len()).filter(|&i| self.segments[i].aspect == aspect && renamed(aspect, &self.segments[i].identifier, old, new).is_some()).collect();
+        self.rename_rows_by(aspect, &|id| renamed(aspect, id, old, new))
+    }
+
+    /// [`Structures::rename_rows`] for any number of identifiers at once: `to` gives the new text of an identifier of
+    /// `aspect` (None: it stays). Rows that get the same text join too.
+    pub fn rename_rows_by(&mut self, aspect: Aspect, to: &dyn Fn(&str) -> Option<String>) -> Vec<(u64, u64)> {
+        let targets: Vec<Option<String>> = self.segments.iter().map(|s| (s.aspect == aspect).then(|| to(&s.identifier)).flatten().filter(|new| *new != s.identifier)).collect();
+        // The row that holds each text in the end, as far as it is known.
+        let mut holders: HashMap<String, usize> = HashMap::new();
+        for (i, s) in self.segments.iter().enumerate().filter(|(i, s)| s.aspect == aspect && targets[*i].is_none()) {
+            holders.entry(s.identifier.clone()).or_insert(i);
+        }
         let mut gone = BTreeSet::new();
         let mut joined = Vec::new();
-        for &i in &moved {
-            let Some(to) = renamed(aspect, &self.segments[i].identifier, old, new) else { continue };
-            let kept = (0..self.segments.len()).find(|j| !moved.contains(j) && self.segments[*j].aspect == aspect && self.segments[*j].identifier == to);
-            match kept {
+        for (i, new) in targets.into_iter().enumerate() {
+            let Some(new) = new else { continue };
+            match holders.get(&new).copied() {
                 Some(j) => {
-                    let (defined, description) = (self.segments[i].defined, std::mem::take(&mut self.segments[i].description));
-                    if defined && !self.segments[j].defined {
-                        self.segments[j].defined = true;
-                        self.segments[j].description = description;
+                    if self.segments[i].defined && !self.segments[j].defined {
+                        let row = self.segments[i].clone();
+                        self.segments[j].define_as(row);
                     }
                     gone.insert(i);
                     joined.push((self.segments[i].id, self.segments[j].id));
                 }
                 None => {
                     // A key is a place among the identifiers of one level: one moved to another level loses it.
-                    if self.segments[i].identifier == old && parent(aspect, old) != parent(aspect, new) {
+                    let above = parent(aspect, &self.segments[i].identifier).map(|up| to(up).unwrap_or_else(|| up.to_string()));
+                    if above.as_deref() != parent(aspect, &new) {
                         self.segments[i].sort_key.clear();
                     }
-                    self.segments[i].identifier = to;
+                    holders.insert(new.clone(), i);
+                    let row = &mut self.segments[i];
+                    if !follows(aspect, &row.identifier, &new, to) {
+                        // Back to what it was called first: as if it was never renamed.
+                        if row.original == new {
+                            row.original.clear();
+                        } else if row.original.is_empty() {
+                            row.original = row.identifier.clone();
+                        }
+                    }
+                    row.identifier = new;
                 }
             }
         }
@@ -147,6 +167,11 @@ fn parent(aspect: Aspect, id: &str) -> Option<&str> {
     split_level(aspect, id).map(|(up, _, _)| up)
 }
 
+/// Whether the row `old` gets its text `new` only from a level above it that `to` renames.
+fn follows(aspect: Aspect, old: &str, new: &str, to: &dyn Fn(&str) -> Option<String>) -> bool {
+    split_level(aspect, old).is_some_and(|(up, join, text)| to(up).is_some_and(|up| format!("{up}{join}{text}") == new))
+}
+
 /// Why a level cannot be renamed by an operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RenameError {
@@ -155,7 +180,8 @@ pub enum RenameError {
     /// The row does not hold the identifier the operation expects.
     Stale,
     /// The rename would join the level with another one (a merge), would move a level with a
-    /// manual place to another level, or the rows are not in order.
+    /// manual place to another level or one away from its original designation that it has again,
+    /// or the rows are not in order.
     Invalid,
 }
 
@@ -178,6 +204,11 @@ impl Project {
         // The key of a row moved to another level is dropped, which this op could not undo.
         let keyed = self.structures.segments.iter().any(|s| s.id == id && !s.sort_key.is_empty());
         if keyed && parent(aspect, before) != parent(aspect, after) {
+            return Err(RenameError::Invalid);
+        }
+        // Renames of the levels above gave the row its original text again: the rename back would
+        // clear what the row keeps now.
+        if self.structures.segments.iter().any(|s| s.id == id && s.original == before) {
             return Err(RenameError::Invalid);
         }
         if before == after || !self.structures.rows_sorted() || !clear_texts || !self.structures.segments.iter().all(|s| s.aspect != aspect || clear(&s.identifier)) {

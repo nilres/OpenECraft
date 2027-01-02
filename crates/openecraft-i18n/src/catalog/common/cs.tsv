@@ -11,11 +11,13 @@
 3D routing	3D vedení
 3D view	3D pohled
 A connection class needs a name	Třída spojení potřebuje název
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopie nahradí stránku stejného názvu na jejím místě; přístroje nakreslené na této stránce si ponechají označení
 A cutout needs a width and a height	Výřez potřebuje šířku a výšku
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Svítidlo se počítá pouze z jeho světelného toku: zadejte jeho artiklu rozložení svítivosti
 A motion named {} already exists	Pohyb s názvem {} již existuje
 A routing path needs {} points at least	Trasa vedení potřebuje alespoň {} bodů
 A scenario named {} already exists	Scénář s názvem {} již existuje
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Druhý program ke každému, který nechává přídržné můstky: řeže jen tyto můstky, když jsou kusy vylomené
 A section cannot be moved into itself	Oddíl nelze přesunout sám do sebe
 Above	Nad
 Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
@@ -107,6 +109,7 @@ Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
 Classes	Třídy
+Classification	Klasifikace
 Clear filters	Vymazat filtry
 Clearance bottom	Odstup dole
 Clearance top	Odstup nahoře
@@ -160,6 +163,7 @@ Core	Žíla
 Cores	Žíly
 Corner	Roh
 Corner radius	Poloměr rohu
+Correction of the time estimate	Korekce odhadu času
 Cost of running closer than the segregation distance	Cena za vedení blíže, než je vzdálenost oddělení
 Count	Počet
 Counterpart	Protikus
@@ -173,6 +177,7 @@ Currency	Měna
 Current	Proud
 Current (A)	Proud (A)
 Custom	Vlastní
+Cut threads on the machine	Řezat závity na stroji
 Cutout	Výřez
 Cutouts	Výřezy
 DCavg (%)	DCavg (%)
@@ -316,6 +321,7 @@ Glare rating	Hodnocení oslnění
 Graphics	Grafika
 Grid	Rastr
 Group	Skupina
+Group by	Seskupit podle
 Group the pages by structure	Seskupit stránky podle struktury
 Groups	Skupiny
 Harness	Kabelový svazek
@@ -332,6 +338,7 @@ Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak světle se kreslí, v procentech směrem k papíru (0: ve svých vlastních barvách)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak se programy jmenují, bez přípony, se zástupnými symboly {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} a {number}; {number:4} má čtyři číslice; prázdné: {enclosure}_{sheet}
 IT system	Soustava IT
 Identifier	Identifikátor
 Identifying letter	Kódové písmeno
@@ -383,6 +390,9 @@ Label	Popisek
 Labeling scheme	Schéma popisování
 Language	Jazyk
 Languages	Jazyky
+Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
+Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
+Largest difference of the next tool from the hole, mm	Největší rozdíl nejbližšího nástroje od otvoru, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
 Largest illuminance	Největší osvětlenost
 Last change	Poslední změna
@@ -398,6 +408,9 @@ Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
 Length counted for what runs along it, in mm (0: as drawn)	Délka v mm počítaná pro vše, co po ní vede (0: jak je nakresleno)
+Length from which an edge of a cutout gets one holding tab, mm	Délka, od které hrana výřezu dostane jeden přídržný můstek, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Délka, od které hrana výřezu dostane tři přídržné můstky, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Délka, od které hrana výřezu dostane dva přídržné můstky, mm
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
@@ -432,6 +445,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Světelný tok
 MTTFd (years)	MTTFd (roky)
 Machine	Stroj
+Machine of the copper bars	Stroj pro měděné přípojnice
+Machine of the sheet metal faces	Stroj pro plechové plochy
 Macro	Makro
 Macro name	Název makra
 Macro of the library (default: its only macro)	Makro knihovny (výchozí: její jediné makro)
@@ -458,6 +473,7 @@ Messages	Zprávy
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
 Metre	Metr
 Millimetre	Milimetr
+Milling feed, mm/min	Posuv frézování, mm/min
 Minimum digits of the counter (leading zeros)	Minimální počet číslic čítače (úvodní nuly)
 Missing parameter: {}	Chybí parametr: {}
 Missing value for --{}	Chybí hodnota pro --{}
@@ -490,6 +506,7 @@ Never	Nikdy
 New	Nový
 New accessory list	Nový seznam příslušenství
 New group	Nová skupina
+New identifier	Nový identifikátor
 New installation	Nová instalace
 New name	Nový název
 New part number	Nové číslo artiklu
@@ -503,8 +520,10 @@ No circuit {}	Žádný obvod {}
 No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
 No connection {}	Žádné spojení {}
+No copper bar {}	Žádná měděná přípojnice {}
 No core {} on cable {}	Žádná žíla {} na kabelu {}
 No device {}	Přístroj {} neexistuje
+No enclosure in the panel layout yet.	V panelovém uspořádání zatím není žádná skříň.
 No enclosure named {}	Žádná skříň s názvem {}
 No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
@@ -553,6 +572,7 @@ No terminal strip {}	Žádná svorkovnice {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
+No update scheme {}	Žádné schéma aktualizace {}
 No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 No wire with id {}	Žádný vodič s ID {}
 No workspace named {}	Žádný pracovní prostor s názvem {}
@@ -588,6 +608,7 @@ Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only the boxes this update scheme takes	Pouze rámečky, které bere toto schéma aktualizace
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Only {} connected	Připojeno jen {}
 Open	Otevřené
@@ -597,6 +618,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
 Opening	Otvor
 Operating pressure	Provozní tlak
+Operations	Operace
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
@@ -608,6 +630,7 @@ Outline	Obrys
 Output	Výstup
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
+Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
 Overview	Přehled
 Own item of the visual inspection	Vlastní bod prohlídky
 PCT loop	Smyčka MaR
@@ -625,6 +648,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
+Page name	Název stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
@@ -650,6 +674,8 @@ Part data is maintained in the parts management	Data artiklů se spravují ve sp
 Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
+Part numbers	Čísla artiklů
+Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
 Partition	Přepážka
@@ -682,7 +708,9 @@ Plugs	Konektory
 Polarity	Polarita
 Poles	Póly
 Ports	Porty
+Pos	Poz.
 Position	Poloha
+Position number	Číslo pozice
 Position switch, proximity sensor	Polohový spínač, přibližovací snímač
 Position switches	Polohové spínače
 Potential	Potenciál
@@ -739,6 +767,7 @@ RCD trip time at 5 × IΔn (ms)	Vybavovací doba chrániče při 5 × IΔn (ms)
 Rack	Nosný rám
 Rail	Lišta
 Range	Rozsah
+Rapid traverse, mm/min	Rychloposuv, mm/min
 Rated current	Jmenovitý proud
 Rated diversity factor	Jmenovitý součinitel soudobosti
 Rated power	Jmenovitý výkon
@@ -849,6 +878,7 @@ Sheets	Listy
 Shield	Stínění
 Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
+Shortest path between the hits of a tool	Nejkratší dráha mezi zdvihy nástroje
 Show history	Zobrazit historii
 Show the logos of the catalogs	Zobrazit loga katalogů
 Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
@@ -904,6 +934,7 @@ Subproject name	Název podprojektu
 Subsystem	Subsystém
 Successor	Nástupce
 Summary	Shrnutí
+Supplementary field	Doplňkové pole
 Supplier	Dodavatel
 Supply	Zásobování
 Supply system	Napájecí síť
@@ -941,6 +972,7 @@ The PLC plugin is switched off	Plugin PLC je vypnutý
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
@@ -975,10 +1007,13 @@ The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 There is no room for the items side by side	Prvky se vedle sebe nevejdou
 Thermal	Tepelné poměry
+Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Závity nebo vnější průměry přípojů fluidního dílu, např. G1/4 nebo 8 mm: jeden pro všechny přípojné body, nebo pro každý jeden v jejich pořadí, oddělené středníky
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
+Time per drilling, punching or bending operation, s	Čas na jednu operaci vrtání, děrování nebo ohybu, s
+Time per tool change, s	Čas na jednu výměnu nástroje, s
 Title block	Rohové razítko
 Title blocks	Rohová razítka
 To	Do
@@ -1007,6 +1042,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
@@ -1031,6 +1067,7 @@ Unknown symbol: {}	Neznámý symbol: {}
 Unknown view: {}	Neznámý pohled: {}
 Unplaced	Neumístěné
 Update	Aktualizovat
+Update schemes of macros	Schémata aktualizace maker
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
 Use	Využití
@@ -1061,10 +1098,12 @@ White	Bílá
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Šířka přídržných můstků, které drží kus frézovaného výřezu v plechu, mm; 0: žádné
 Window	Okno
 Wire	Vodič
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
 Wire colours	Barvy vodičů
+Wire list	Seznam vodičů
 Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů
 Wired	Zapojeno
@@ -1115,6 +1154,7 @@ yes	ano
 {} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
+{} errors, {} warnings	Chyby: {}, upozornění: {}
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
 {} is missing at this revision	{} v této revizi chybí
@@ -1130,6 +1170,7 @@ yes	ano
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} users	Uživatelé: {}
+{} wires have no length yet: they are not in the list of new wires	Vodiče, které ještě nemají délku: {}; nejsou v seznamu nových vodičů
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, společně s vodičem do {}
 {}: {}	{}: {}

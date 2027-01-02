@@ -35,8 +35,12 @@ impl App {
         // Whether the pane is open is not one of the project.
         std::mem::swap(&mut self.compare_ui.open, &mut p.compare_ui.open);
         std::mem::swap(&mut self.languages_ui, &mut p.languages_ui);
+        std::mem::swap(&mut self.page_filter, &mut p.page_filter);
+        std::mem::swap(&mut self.page_list, &mut p.page_list);
         // A pane asked for opens whichever project is in front.
         self.languages_ui.open |= std::mem::take(&mut p.languages_ui.open);
+        std::mem::swap(&mut self.machining_ui, &mut p.machining_ui);
+        self.machining_ui.open |= std::mem::take(&mut p.machining_ui.open);
         p.project = std::mem::replace(&mut self.current, project);
         self.lighting.follow_project();
         // Keys and gestures are settings of the user, not of a project: they go along.
@@ -166,6 +170,8 @@ impl App {
                 self.assistant.programs.forget_project(n);
                 self.report_designer_ui.forget_project(n);
                 self.working_sections_ui.forget_project(n);
+                self.structure_ui.remove(&n);
+                self.bill_ui.forget_project(n);
                 self.forget_library_sync(n);
                 self.projects.close(n);
             }
@@ -184,7 +190,7 @@ impl App {
         editor.gestures = self.editor.gestures.clone();
         editor.share_graphics_card(&self.editor);
         let n = self.projects.add();
-        self.parked.push(Parked { project: n, session, editor, review_ui: Default::default(), compare_ui: Default::default(), languages_ui: Default::default() });
+        self.parked.push(Parked { project: n, session, editor, review_ui: Default::default(), compare_ui: Default::default(), languages_ui: Default::default(), page_filter: page_filter_ui::PageFilter::new(self.shell.page_filter.clone()), page_list: Default::default(), machining_ui: Default::default() });
         if let Some(id) = self.shell.windows.open(&mut self.dock, Pane::Project(n)) {
             self.raise_window = Some(id);
         }

@@ -43,6 +43,32 @@ fn symbolic_addresses_used_twice_are_reported() {
     assert!(msgs.iter().any(|m| m == "Symbolic address Start used by 2 points: I0.0, I0.2"), "{msgs:#?}");
 }
 
+/// E-10-039: a symbolic address in a user-defined data type is unique with the name of the type before it.
+#[test]
+fn a_user_defined_data_type_holds_symbolic_addresses() {
+    let mut prj = demo_project();
+    let ids: Vec<u64> = ["I0.0", "I0.2"].iter().map(|a| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.label == *a).unwrap().id).collect();
+    for (id, udt) in ids.iter().zip(["Motor1", "Motor2"]) {
+        prj.put_function_value(*id, "plc.symbolic", "Start");
+        prj.put_function_value(*id, "plc.udt_name", udt);
+        prj.put_function_value(*id, "plc.udt_type", "MotorData");
+    }
+    let all = points(&prj, &nl(&prj));
+    let full: Vec<String> = ids.iter().map(|id| all.iter().find(|p| p.id == *id).unwrap().full_symbolic()).collect();
+    assert_eq!(full, ["Motor1.Start", "Motor2.Start"]);
+    assert!(duplicate_symbols(&prj, &nl(&prj)).is_empty());
+    let names: Vec<String> = openecraft_core::plc::tags(&prj, &nl(&prj)).into_iter().filter(|(_, p)| ids.contains(&p.id)).map(|(n, _)| n).collect();
+    assert_eq!(names, ["Motor1_Start", "Motor2_Start"]);
+
+    prj.put_function_value(ids[1], "plc.udt_name", "motor1");
+    let twice = duplicate_symbols(&prj, &nl(&prj));
+    assert_eq!((twice.len(), twice[0].0.as_str()), (1, "Motor1.Start"));
+
+    // The name of the type alone is no symbolic address.
+    prj.put_function_value(ids[0], "plc.symbolic", "");
+    assert_eq!(points(&prj, &nl(&prj)).iter().find(|p| p.id == ids[0]).unwrap().full_symbolic(), "");
+}
+
 /// F10.6 (E-10-036 to E-10-038): the symbolic address determined by target tracking, through a terminal to the
 /// device, the last terminal without one, the address as fallback, and the one entered before both.
 #[test]
@@ -96,6 +122,47 @@ fn symbolic_addresses_are_determined_by_target_tracking() {
     prj.put_function_value(id(&prj, "I0.0"), "plc.function_group", openecraft_core::model::plc_hw::PointGroup::PowerSupply.value());
     let supply = points(&prj, &nl(&prj)).into_iter().find(|p| p.direction.is_none()).unwrap();
     assert_eq!(supply.determined, "");
+}
+
+/// F10.9 (E-10-092): an input passes by the actuators on its net and an output by the sensors, unless the setting
+/// treats them alike.
+#[test]
+fn target_tracking_tells_sensors_from_actuators() {
+    use openecraft_core::settings;
+    let mut prj = demo_project();
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_AUTOMATIC, "true").unwrap();
+    let determined = |prj: &Project, address: &str| points(prj, &nl(prj)).into_iter().find(|p| p.address == address).unwrap().determined;
+    let (sensor, valve) = (determined(&prj, "I0.0"), determined(&prj, "Q0.0"));
+    assert!(sensor.ends_with("-B1") && valve.ends_with("-Y1"), "{sensor} {valve}");
+    // The sensor counts as a valve and the valve as a sensor: neither point finds its target.
+    prj.devices.entry(sensor.clone()).or_default().values.insert("device.letter_class".into(), "valve".into());
+    prj.devices.entry(valve.clone()).or_default().values.insert("device.letter_class".into(), "sensor".into());
+    assert_eq!((determined(&prj, "I0.0"), determined(&prj, "Q0.0")), (String::new(), String::new()));
+    // A class that is neither is a target of both.
+    prj.devices.entry(sensor.clone()).or_default().values.insert("device.letter_class".into(), "frequency_converter".into());
+    assert_eq!(determined(&prj, "I0.0"), sensor);
+    settings::set(&mut prj, settings::PLC_TARGETS_ALIKE, "true").unwrap();
+    assert_eq!(determined(&prj, "Q0.0"), valve);
+}
+
+/// The channels of a complete module symbol have their direction themselves, not the symbol.
+#[test]
+fn target_tracking_of_a_module_takes_the_direction_of_the_channel() {
+    use openecraft_core::{settings, symbols, symlib};
+    let mut prj = demo_project();
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_AUTOMATIC, "true").unwrap();
+    let point = points(&prj, &nl(&prj)).into_iter().find(|p| p.address == "I0.0").unwrap();
+    let (id, sensor) = (point.id, point.determined);
+    let sym = prj.pages[point.page].symbols[point.sym].sym.clone();
+    let def = prj.symbol(&sym).unwrap();
+    let pins: Vec<symlib::UserPin> = def.pins.iter().map(|p| symlib::UserPin { pos: p.pos, label: p.label.to_string(), internal: false, ..Default::default() }).collect();
+    let channel = symbols::PlcChannelDef { key: "di0".into(), input: Some(true), pins: vec![0], signal_pin: Some(0), ..Default::default() };
+    prj.symbols.push(symlib::UserSymbol { key: "user:di".into(), func: symbols::Func::Plc, plc_channels: vec![channel], pins, ..Default::default() });
+    prj.pages[point.page].symbols[point.sym].sym = "user:di".into();
+    let determined = |prj: &Project| points(prj, &nl(prj)).into_iter().find(|p| p.id == id).unwrap().determined;
+    assert_eq!(determined(&prj), sensor);
+    prj.devices.entry(sensor.clone()).or_default().values.insert("device.letter_class".into(), "valve".into());
+    assert_eq!(determined(&prj), "", "an input passes by a valve");
 }
 
 /// F10.2 PR 2 (E-10-020): the fail-safe points of a card that share a channel designation are a pair, one of

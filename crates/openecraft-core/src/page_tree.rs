@@ -8,7 +8,7 @@
 
 use crate::model::{natural_cmp, Page, Project};
 use crate::sections;
-use crate::structure::{page_aspect, page_designation, Aspect, Dt, IdentifierOrder, PageAspectKind, Rank, Structures, PAGE_ASPECTS};
+use crate::structure::{page_aspect, Aspect, Dt, IdentifierOrder, PageAspectKind, Rank, Structures, PAGE_ASPECTS};
 use openecraft_i18n::{tr, tr_const};
 use std::cmp::Ordering;
 
@@ -142,7 +142,7 @@ pub fn tree(prj: &Project, shown: &[usize]) -> Vec<Group> {
     if levels.is_empty() {
         let mut groups: Vec<Group> = Vec::new();
         for &i in shown {
-            let d = page_designation(&prj.pages[i]);
+            let d = prj.page_designation(&prj.pages[i]);
             match groups.iter_mut().find(|g| g.id == d) {
                 Some(g) => g.pages.push(i),
                 None => groups.push(Group { level: None, designation: d.clone(), id: d, pages: vec![i], children: Vec::new() }),

@@ -3,6 +3,7 @@ use openecraft_core::macro_boxes::*;
 // uses of the module
 use openecraft_core::geom::p;
 use openecraft_core::macros::{Macro, MacroData, MacroExt, MacroLibrary};
+use openecraft_core::model::macro_box::MacroUpdateScheme;
 use openecraft_core::model::Project;
 use openecraft_core::ops::{self, Clip};
 
@@ -525,4 +526,123 @@ fn a_box_saved_back_gives_its_macro_what_was_entered_alone() {
     let mut other = MacroLibrary::default();
     save_to_library(&mut prj, pi, id, &mut other).unwrap();
     assert_eq!((&other.get("Unit").unwrap().data, other.get("Unit").unwrap().description.as_str()), (&data("2.1"), "Contactor, new"));
+}
+
+fn update_scheme(macros: &[&str], pages: &[&str], new_version: bool) -> MacroUpdateScheme {
+    let names = |list: &[&str]| list.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+    MacroUpdateScheme { name: "S".into(), macros: names(macros), pages: names(pages), new_version }
+}
+
+/// Which of the boxes of the project are current, in the order of the pages.
+fn current(prj: &Project, lib: &MacroLibrary) -> Vec<bool> {
+    all(prj).into_iter().map(|(_, b)| state(prj, lib, b) == State::Current).collect()
+}
+
+/// The project of [`setup`] with a page more.
+fn two_pages() -> (Project, MacroLibrary) {
+    let (mut prj, lib) = setup();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "100", "Second", openecraft_core::model::PageKind::Schematic));
+    (prj, lib)
+}
+
+#[test]
+fn an_update_by_a_scheme_takes_only_the_chosen_boxes() {
+    let (mut start, mut lib) = two_pages();
+    let n = start.pages.len();
+    let unit = lib.get("Unit").unwrap().clone();
+    let drive = Macro { name: "Drive 5".into(), ..unit.clone() };
+    lib.upsert(drive.clone());
+    for (page, m) in [(n - 2, &unit), (n - 1, &unit), (n - 1, &drive)] {
+        place(&mut start, page, m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    }
+    for m in &mut lib.macros {
+        m.clip.symbols[0].function_text = "New".into();
+    }
+    lib.macros.iter_mut().find(|m| m.name == "Drive 5").unwrap().data.version = "2".into();
+    assert_eq!(current(&start, &lib), [false, false, false]);
+    let full = start.pages[n - 1].full_name();
+    let cases = [
+        (update_scheme(&[], &[], false), [true, true, true]),
+        // Upper and lower case are the same.
+        (update_scheme(&["drive*"], &[], false), [false, false, true]),
+        (update_scheme(&["Unit"], &["100"], false), [false, true, false]),
+        (update_scheme(&["Unit"], &[&full], false), [false, true, false]),
+        (update_scheme(&[], &["9?"], false), [true, false, false]),
+        // The other one changed without a version.
+        (update_scheme(&[], &[], true), [false, false, true]),
+        (update_scheme(&["Unit"], &[], true), [false, false, false]),
+        // A macro and a page that are gone.
+        (update_scheme(&["Gone"], &[], false), [false, false, false]),
+        (update_scheme(&[], &["Gone"], false), [false, false, false]),
+    ];
+    for (scheme, updated) in cases {
+        let mut prj = start.clone();
+        let done = update_except(&mut prj, &lib, Choice { name: None, scheme: Some(&scheme) }, &BTreeSet::new());
+        assert_eq!(current(&prj, &lib), updated, "{scheme:?}");
+        assert_eq!((done.updated, done.held, done.refused.len()), (updated.iter().filter(|u| **u).count(), 0, 0));
+        assert!(start.pages.iter().zip(&prj.pages).all(|(a, b)| a == b || done.pages.contains(&a.name)), "{scheme:?}");
+    }
+    // A macro and a scheme together.
+    let mut prj = start.clone();
+    update_except(&mut prj, &lib, Choice { name: Some("Unit"), scheme: Some(&update_scheme(&[], &["100"], false)) }, &BTreeSet::new());
+    assert_eq!(current(&prj, &lib), [false, true, false]);
+    let gone = update_scheme(&["Unit", "Pump*"], &["100", "7777"], false);
+    assert_eq!(schemes::unmatched(&start, &gone), ["Pump*", "7777"]);
+}
+
+/// F03.1: a page is found by the name the project shows, and by the one with every aspect.
+#[test]
+fn a_scheme_finds_a_page_by_the_name_without_describing_aspects() {
+    let mut prj = demo_project();
+    let page = &mut prj.pages[0];
+    (page.name, page.function, page.location) = ("777".into(), "F9".into(), "MC".into());
+    page.designation.clear();
+    prj.structures.describing = vec!["location".into()];
+    assert_eq!(prj.page_full_name(&prj.pages[0]), "=F9/777");
+    for (name, gone) in [("=F9/777", 0), ("=F9+MC/777", 0), ("+MC/777", 1)] {
+        assert_eq!(schemes::unmatched(&prj, &update_scheme(&[], &[name], false)).len(), gone, "{name}");
+    }
+}
+
+/// The project keeps one macro with parameters of a name, which says what was changed by hand on its boxes: a scheme that
+/// would leave a box without it updates none of them.
+#[test]
+fn a_scheme_does_not_part_the_boxes_of_a_macro_the_project_keeps() {
+    let (mut start, mut lib) = two_pages();
+    let n = start.pages.len();
+    let mut m = lib.get("Unit").unwrap().clone();
+    m.parameters = serde_json::from_value(serde_json::json!([{ "name": "size", "default": "1" }])).unwrap();
+    for page in [n - 2, n - 1] {
+        place(&mut start, page, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    }
+    m.clip.symbols[0].function_text = "New".into();
+    lib.upsert(m);
+    let update = |prj: &mut Project, scheme: MacroUpdateScheme| update_except(prj, &lib, Choice { name: None, scheme: Some(&scheme) }, &BTreeSet::new());
+    let mut prj = start.clone();
+    let done = update(&mut prj, update_scheme(&[], &["100"], false));
+    assert_eq!((done.updated, done.refused.len()), (0, 1), "{:?}", done.refused);
+    assert!(prj.pages == start.pages && prj.component_classes == start.component_classes);
+    assert!(all(&prj).iter().all(|(_, b)| origin(&prj, b).is_some()));
+    // All of them together are updated, and the project keeps the new macro.
+    let done = update(&mut prj, update_scheme(&["unit"], &[], false));
+    assert_eq!((done.updated, done.refused.len()), (2, 0));
+    assert_eq!(current(&prj, &lib), [true, true]);
+    assert!(all(&prj).iter().all(|(_, b)| origin(&prj, b).is_some()));
+    // No update asks for the box of a released page.
+    let mut prj = start.clone();
+    prj.pages[n - 2].locked = true;
+    assert_eq!(update(&mut prj, update_scheme(&[], &["100"], false)).updated, 1);
+}
+
+#[test]
+fn a_scheme_for_some_pages_leaves_the_macros_the_project_keeps() {
+    let (kept, new) = (Macro { name: "Drive".into(), ..Default::default() }, Macro { name: "Drive".into(), data: data("2"), ..Default::default() });
+    let takes = |scheme: MacroUpdateScheme| Choice { name: None, scheme: Some(&scheme) }.takes_macro(&kept, &new);
+    assert!(takes(update_scheme(&[], &[], false)));
+    assert!(takes(update_scheme(&[], &[], true)));
+    assert!(!takes(update_scheme(&["Pump"], &[], false)));
+    assert!(!takes(update_scheme(&[], &["1"], false)));
+    // A macro without a version states no other one.
+    assert!(!Choice { name: None, scheme: Some(&update_scheme(&[], &[], true)) }.takes_macro(&new, &kept));
 }

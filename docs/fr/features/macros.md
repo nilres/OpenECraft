@@ -62,6 +62,16 @@ qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre 
 le nombre de ses boîtes. Les boutons sous le filtre ne montrent que celles d'un état : à jour, modifiée dans la bibliothèque ou absente
 de la bibliothèque. Un texte dans le filtre ouvre les niveaux qui le contiennent.
 
+**Schémas de mise à jour** : un schéma retient quelles boîtes de macro une mise à jour prend : les noms de macros et de pages, un par ligne,
+avec `*` pour des caractères quelconques et `?` pour un seul (majuscules et minuscules sont équivalentes), et *Seulement les macros d'une
+autre version*, qui prend les boîtes dont la macro indique une autre version que la leur. Le schéma choisi dans la liste **Boîtes de macro
+(n)** décide de ce que la mise à jour des macros modifiées prend, et *Toutes les boîtes de macro* met à jour chaque boîte modifiée ; le
+bouton à côté d'une boîte met à jour toutes les boîtes de sa macro, quel que soit le schéma choisi. Ce qu'un schéma laisse de côté reste
+tel quel et garde son état, et les noms que rien n'a dans le projet sont indiqués dessous. Le projet garde une seule macro à paramètres
+par nom : un schéma qui ne prend que certaines de ses boîtes n'en met aucune à jour et le dit. *Nouveau schéma…* et *Modifier le schéma…*
+ouvrent le volet *Schémas*. Les schémas appartiennent au projet et peuvent venir d'une norme. Commandes : `list_macro_update_schemes`,
+`set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `remove`) et `scheme` de `update_macro` et `update_macro_boxes`.
+
 **Données d'une macro** : la carte d'une macro a sa **Version**, son **Projet source** et sa **Source** (un numéro de plan, une fiche technique).
 Une boîte de macro les contient avec la description de sa macro, de sorte qu'elles sont connues aussi sans la bibliothèque ; la liste
 **Boîtes de macro (n)** montre la version. Une boîte dont la macro a une autre version est *modifiée dans la bibliothèque* : la mise à
@@ -384,12 +394,14 @@ sont dessinés. Le tri modifie la vue, pas les données du projet.
 (repère, texte de fonction, description, article), liaisons (numéro de fil, couleur,
 section, câble, conducteur), bornes (bornier, numéro, texte de fonction) et le rapport de
 vérification (les résultats, une ligne par circuit ; ses données et l'examen visuel, une
-ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place,
+ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place
+(avec les éditeurs que des plugins ont pour la propriété d'une colonne, voir [Éditeurs de propriétés](../plugins.md#éditeurs-de-propriétés)),
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import
 CSV pour les modifications dans un tableur (lignes par clé, seules les cellules modifiées
 sont appliquées ;
 les lignes ajoutées sans clé ne sont pas reprises et sont nommées) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
+Les articles du projet sont un tableau à part : textes, numéros, prix, valeurs électriques, dimensions et poids.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
 écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son
