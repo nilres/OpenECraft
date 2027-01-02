@@ -70,6 +70,7 @@ A device has an accessory that its parts do not list as fitting. It may belong t
 A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.	Laite on piirretty sellaisen esitystyypin symbolilla, joka ei ole käytössä tässä projektissa. Korjaus: ota esitystyyppi käyttöön projektiasetuksissa tai korvaa symboli käytössä olevan esitystyypin symbolilla.
 A device name names row {}, which the file lacks	Laitteen nimi viittaa riviin {}, joka puuttuu tiedostosta
 A device needs a tag with a name, such as -K1, to appear in the reports and cross references. Fix: enter the tag in the properties of the symbol.	Laite tarvitsee tunnuksen nimellä, kuten -K1, näkyäkseen raporteissa ja ristiviittauksissa. Korjaus: syötä tunnus symbolin ominaisuuksiin.
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Laite tai lisävaruste on ruuvattu levyyn, mutta sen osa ei ilmoita kiinnitysreikiä, tai laite on ovessa eikä sen osa ilmoita aukkoa. Porauskuvio ja koneiden ohjelmat olettavat silloin kaksi reikää vastakkaisiin kulmiin tai ääriviivan mukaisen aukon (Ø 22.5 mm ohjaus- ja merkinantolaitteille), mikä ei välttämättä sovi. Korjaus: syötä osan kiinnitysreiät tai aukko valmistajan piirustuksesta tai poista kohteen Koneistus käytöstä ja tee ne käsin.
 A device sits on a busbar system it is not made for (another centre distance of the bars, or it does not reach all bars), or the bars join more conductors than they are and make a short circuit. Fix: choose a part or an adapter for the system, move the device, or correct the connections to the bars.	Laite on virtakiskojärjestelmässä, johon sitä ei ole tehty (eri kiskojen keskiväli tai se ei yllä kaikkiin kiskoihin), tai kiskot yhdistävät useampia johtimia kuin kiskoja on ja aiheuttavat oikosulun. Korjaus: valitse järjestelmään sopiva osa tai sovitin, siirrä laitetta tai korjaa kytkennät kiskoihin.
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A device takes its structure from the box or region around it, and here two of them claim the same place. Fix: move or resize one so that it lies inside the other or beside it.	Laite saa rakenteensa ympärillään olevasta kehyksestä tai alueesta, ja tässä kaksi niistä vaatii samaa paikkaa. Korjaus: siirrä toista tai muuta sen kokoa niin, että se on toisen sisällä tai vieressä.
@@ -948,6 +949,7 @@ Drawing number	Piirustusnumero
 Drill	Pora
 Drilling	Poraus
 Drilling and milling centre	Pora- ja jyrsinkeskus
+Drilling data	Poraustiedot
 Drive type	Käytön tyyppi
 Driven by	Käyttävä laite
 Driven machine	Käytettävä kone
@@ -966,7 +968,6 @@ EMC environment	EMC-ympäristö
 EPLAN project export (.epj)	EPLAN-projektivienti (.epj)
 EPLAN symbol library (.esl, .epj)	EPLAN-symbolikirjasto (.esl, .epj)
 ERP	ERP
-ERP and PDM numbers of several parts	Useiden osien ERP- ja PDM-numerot
 ERP item master and bill of materials (CSV)	ERP-nimikerekisteri ja osaluettelo (CSV)
 ETIM class	ETIM-luokka
 Each connection point of a device by its designation, with everything it is wired to	Laitteen jokainen liitäntäpiste merkintänsä mukaan ja kaikki, mihin se on johdotettu
@@ -2351,8 +2352,6 @@ Part description	Osan kuvaus
 Part differs	Osa poikkeaa
 Part note	Osan huomautus
 Part numbers	Osanumerot
-Part numbers given twice	Kahdesti annetut osanumerot
-Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part variants that are their own base	Osamuunnelmat, jotka ovat oma kantansa
 Part {} contains itself: {}	Osa {} sisältää itsensä: {}
 Part {} has no position number in the bill of materials	Osalla {} ei ole positionumeroa osaluettelossa
@@ -4974,6 +4973,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ei poraustietoja, reiät tai aukot pinnalla {} ovat oletettuja: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
 {}: no part assigned	{}: osaa ei ole määritetty

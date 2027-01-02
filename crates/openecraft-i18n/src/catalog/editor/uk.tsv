@@ -1398,6 +1398,7 @@ Holders on the walls	Тримачі на стінах
 Holding tabs	Утримувальні перемички
 Holds the time of the simulation; devices can still be operated	Зупиняє час симуляції; пристрої й далі можна приводити в дію
 Hole to sheet edge	Від отвору до краю листа
+Holes and cutouts by machine	Отвори та вирізи верстатом
 Holes without a tool of their size	Отвори без інструмента їхнього розміру
 Home	Основне
 Hook distance	Крок гаків
@@ -1734,6 +1735,7 @@ Machined faces	Оброблювані грані
 Machines and tools	Верстати та інструменти
 Machining	Обробка
 Machining strategy	Стратегія обробки
+Machining switched off: {}	Обробку вимкнено: {}
 Macro boxes	Рамки макросів
 Macro boxes ({})	Рамки макросів ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос збережено лише в проєкті: його закріплено за General, а в бібліотеці макросів є інший із цією назвою
@@ -2123,6 +2125,7 @@ Observer	Спостерігач
 Of an identifier only the text of its own level is searched	У позначенні пошук іде лише в тексті його власного рівня
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Від зовнішнього діаметра; труби згинаються відводами у півтора діаметра
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Вимк.: отвори та вирізи не входять до схеми свердління та програм верстатів, зроблені вручну або вже є
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Вимк.: протягом року погоди сонцезахист у години, коли сонце світить на робочу площину, залишається як задано, а в інші години піднятий. Увімк.: він залишається як задано протягом усього року
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Вимк.: годинники йдуть за часовим поясом, у якому лежить довгота ділянки. Увімк.: вводиться, на скільки вони випереджають UTC, з урахуванням літнього часу
 Offer it again	Пропонувати знову
@@ -4178,7 +4181,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} струмовідводів з контрольними з'єднаннями, {} м провідників
 {} entries in {}	Записів у {1}: {0}
 {} errors	Помилок: {}
-{} errors, {} warnings	Помилок: {}, попереджень: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Помилок: {}, попереджень: {}, приміток: {} у даних проєкту; інженерна перевірка: помилок: {}, попереджень: {}
 {} example catalog parts refreshed	Оновлено виробів прикладу каталогу: {}
 {} exported wires were deleted or changed	Видалені або змінені експортовані проводи: {}
@@ -4369,6 +4371,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: перетягнути для переміщення, R: повернути на 90°
 {}: holding tabs	{}: утримувальні перемички
 {}: made with a tool of another size: {}	{}: виготовлено інструментом іншого розміру: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: немає даних свердління, отвори або вирізи припущені: {}
 {}: no program: {}	{}: немає програми: {}
 {}: nothing to change	{}: нічого змінювати
 {}: pin {}	{}: контакт {}

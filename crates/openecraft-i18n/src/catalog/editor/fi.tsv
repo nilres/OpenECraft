@@ -2050,6 +2050,7 @@ Holding tabs	Pitokannakset
 Holds the program at its next step until you resume it	Pysäyttää ohjelman seuraavaan vaiheeseen, kunnes jatkat sitä
 Holds the time of the simulation; devices can still be operated	Pysäyttää simulaation ajan; laitteita voi edelleen käyttää
 Hole to sheet edge	Reiän etäisyys levyn reunasta
+Holes and cutouts by machine	Reiät ja aukot koneella
 Holes without a tool of their size	Reiät, joiden koolle ei ole työkalua
 Home	Aloitus
 Hook distance	Koukkujen väli
@@ -2499,6 +2500,7 @@ Machined faces	Koneistettavat pinnat
 Machines and tools	Koneet ja työkalut
 Machining	Koneistus
 Machining strategy	Koneistusstrategia
+Machining switched off: {}	Koneistus pois päältä: {}
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})
@@ -3045,6 +3047,7 @@ Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ulkohalkaisijasta; putket taivutetaan puolentoista halkaisijan käyrillä
 Off: a message stays accepted while its check finds it about the same objects, also after a rename	Pois: viesti pysyy hyväksyttynä niin kauan kuin tarkistus löytää sen samoista objekteista, myös uudelleennimeämisen jälkeen
 Off: identifying letters and a counter per structure (-K1, -K2).	Pois: tunnuskirjaimet ja laskuri rakennetta kohden (-K1, -K2).
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Pois: sen reiät ja aukot jätetään pois porauskuviosta ja koneiden ohjelmista, ne tehdään käsin tai ovat jo olemassa
 Off: no triangle with the revision index, also where the revision style puts one	Pois: ei revisioindeksin kolmiota silloinkaan, kun revisiotyyli asettaa sellaisen
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Pois: säävuoden aikana kaihtimet ovat asetetulla tavalla tunteina, jolloin aurinko paistaa työtasolle, ja nostettuina muina aikoina. Päällä: ne pysyvät asetettuina koko vuoden
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Pois: kellot käyvät aikavyöhykkeellä, jolla tontin pituusaste sijaitsee. Päällä: kirjoitetaan, kuinka paljon ne ovat UTC:n edellä, kesäaika mukaan lukien
@@ -6020,7 +6023,6 @@ x {}, z {}	x {}, z {}
 {} entries in {}	{} merkintää kohteessa {}
 {} errors	Virheitä: {}
 {} errors, 1 warning	{} virhettä, 1 varoitus
-{} errors, {} warnings	{} virhettä, {} varoitusta
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} virhettä, {} varoitusta, {} huomautusta projektitiedoissa; suunnittelutarkistus: {} virhettä, {} varoitusta
 {} example catalog parts refreshed	{} esimerkkiluettelon osaa päivitetty
 {} exported wires were deleted or changed	{} vietyä johtoa on poistettu tai muutettu
@@ -6292,6 +6294,7 @@ x {}, z {}	x {}, z {}
 {}: external	{}: ulkoinen
 {}: holding tabs	{}: pitokannakset
 {}: made with a tool of another size: {}	{}: tehty erikokoisella työkalulla: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: ei poraustietoja, reiät tai aukot ovat oletettuja: {}
 {}: no field differs	{}: yksikään kenttä ei poikkea
 {}: no program: {}	{}: ei ohjelmaa: {}
 {}: none	{}: ei mitään

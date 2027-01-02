@@ -1398,6 +1398,7 @@ Holders on the walls	Держатели на стенах
 Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
+Holes and cutouts by machine	Отверстия и вырезы на станке
 Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
@@ -1734,6 +1735,7 @@ Machined faces	Обрабатываемые поверхности
 Machines and tools	Станки и инструменты
 Machining	Обработка
 Machining strategy	Стратегия обработки
+Machining switched off: {}	Обработка отключена: {}
 Macro boxes	Рамки макросов
 Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
@@ -2123,6 +2125,7 @@ Observer	Наблюдатель
 Of an identifier only the text of its own level is searched	В идентификаторе поиск идёт только по тексту его собственного уровня
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
 Offer it again	Предлагать снова
@@ -4178,7 +4181,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} токоотводов с контрольными соединениями, {} м проводников
 {} entries in {}	Записей в {1}: {0}
 {} errors	Ошибок: {}
-{} errors, {} warnings	Ошибок: {}, предупреждений: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Данные проекта: ошибок: {}, предупреждений: {}, примечаний: {}; инженерная проверка: ошибок: {}, предупреждений: {}
 {} example catalog parts refreshed	Обновлено изделий примера каталога: {}
 {} exported wires were deleted or changed	Удалённые или изменённые экспортированные провода: {}
@@ -4369,6 +4371,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: перетащить для перемещения, R: повернуть на 90°
 {}: holding tabs	{}: удерживающие перемычки
 {}: made with a tool of another size: {}	{}: изготовлено инструментом другого размера: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: нет данных сверления, отверстия или вырезы предположены: {}
 {}: no program: {}	{}: нет программы: {}
 {}: nothing to change	{}: нечего изменять
 {}: pin {}	{}: контакт {}

@@ -1364,6 +1364,7 @@ Holders on the walls	벽의 지지대
 Holding tabs	고정 탭
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
+Holes and cutouts by machine	구멍과 컷아웃를 기계로
 Holes without a tool of their size	크기에 맞는 공구가 없는 구멍
 Home	홈
 Hook distance	후크 간격
@@ -1687,6 +1688,7 @@ Machined faces	가공하는 면
 Machines and tools	기계와 공구
 Machining	가공
 Machining strategy	가공 방식
+Machining switched off: {}	가공 꺼짐: {}
 Macro boxes	매크로 박스
 Macro boxes ({})	매크로 박스({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	매크로를 프로젝트에만 저장했습니다. General에 고정되어 있고 매크로 라이브러리에 같은 이름의 다른 매크로가 있습니다
@@ -2063,6 +2065,7 @@ Observer	관찰자
 Of an identifier only the text of its own level is searched	식별자에서는 자기 레벨의 텍스트만 검색합니다
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	끔: 구멍과 컷아웃이 드릴 패턴과 기계 프로그램에서 제외됩니다. 수동으로 만들거나 이미 있습니다
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
 Offer it again	다시 제안
@@ -4052,7 +4055,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	시험 단자가 있는 인하 도선 {}개, 도체 {} m
 {} entries in {}	{1}의 항목 {0}개
 {} errors	오류 {}개
-{} errors, {} warnings	오류 {}개, 경고 {}개
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	프로젝트 데이터: 오류 {}개, 경고 {}개, 참고 {}개, 엔지니어링 검사: 오류 {}개, 경고 {}개
 {} example catalog parts refreshed	예제 카탈로그 부품 {}개 새로 고침
 {} exported wires were deleted or changed	내보낸 전선 {}개가 삭제되거나 변경되었습니다
@@ -4235,6 +4237,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: 드래그하여 이동, R: 90° 회전
 {}: holding tabs	{}: 고정 탭
 {}: made with a tool of another size: {}	{}: 다른 크기의 공구로 가공: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: 드릴링 데이터 없음, 구멍 또는 컷아웃은 가정값: {}
 {}: no program: {}	{}: 프로그램 없음: {}
 {}: nothing to change	{}: 변경할 항목 없음
 {}: pin {}	{}: 핀 {}

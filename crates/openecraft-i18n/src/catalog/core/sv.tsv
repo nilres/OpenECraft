@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	En kolumn i en vy har
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
 A harness goes with the source harness, an enclosure with the source panel	En kabelstam hör till källan harness, en kapsling till källan panel
@@ -626,6 +627,7 @@ Drawing number	Ritningsnummer
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
+Drilling data	Borrdata
 Drive type	Drivtyp
 Driven by	Drivs av
 Driven machine	Driven maskin
@@ -1664,7 +1666,6 @@ Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
 Part numbers	Artikelnummer
-Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
@@ -3252,6 +3253,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: inga borrdata, hål eller urtag på {} är antagna: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad

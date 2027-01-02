@@ -1400,6 +1400,7 @@ Holders on the walls	Holdere på væggene
 Holding tabs	Holdetapper
 Holds the time of the simulation; devices can still be operated	Standser simuleringens tid; enhederne kan stadig betjenes
 Hole to sheet edge	Hul til pladekant
+Holes and cutouts by machine	Huller og udskæringer med maskine
 Holes without a tool of their size	Huller uden værktøj i deres størrelse
 Home	Hjem
 Hook distance	Krogafstand
@@ -1736,6 +1737,7 @@ Machined faces	Bearbejdede flader
 Machines and tools	Maskiner og værktøjer
 Machining	Bearbejdning
 Machining strategy	Bearbejdningsstrategi
+Machining switched off: {}	Bearbejdning slået fra: {}
 Macro boxes	Makrobokse
 Macro boxes ({})	Makrobokse ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makroen er kun gemt i projektet: den er fastgjort til General, og makrobiblioteket har en anden med dette navn
@@ -2125,6 +2127,7 @@ Observer	Observatør
 Of an identifier only the text of its own level is searched	I en betegnelse søges kun i teksten på dens eget niveau
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af den ydre diameter; rør bøjes med bøjninger på halvanden diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Fra: dets huller og udskæringer udelades af boremønsteret og maskinernes programmer, laves i hånden eller findes allerede
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Fra: over et vejrår er solafskærmningen som indstillet i de timer, hvor solen skinner på arbejdsplanet, og hævet i de øvrige. Til: den forbliver som indstillet hele året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Fra: urene går i den tidszone, grundens længdegrad ligger i. Til: det, de er foran UTC, indtastes, sommertid medregnet
 Offer it again	Tilbyd igen
@@ -4183,7 +4186,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} nedledere med målesamlinger, {} m ledere
 {} entries in {}	{} poster i {}
 {} errors	{} fejl
-{} errors, {} warnings	{} fejl, {} advarsler
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fejl, {} advarsler, {} bemærkninger i projektdataene; teknisk kontrol: {} fejl, {} advarsler
 {} example catalog parts refreshed	{} artikler fra eksempelkataloget opdateret
 {} exported wires were deleted or changed	{} eksporterede ledninger er slettet eller ændret
@@ -4374,6 +4376,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: træk for at flytte, R: drej 90°
 {}: holding tabs	{}: holdetapper
 {}: made with a tool of another size: {}	{}: lavet med et værktøj i en anden størrelse: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: ingen boredata, huller eller udskæringer er antaget: {}
 {}: no program: {}	{}: intet program: {}
 {}: nothing to change	{}: intet at ændre
 {}: pin {}	{}: ben {}

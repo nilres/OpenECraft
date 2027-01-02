@@ -1401,6 +1401,7 @@ Holders on the walls	Uchwyty na ścianach
 Holding tabs	Mostki podtrzymujące
 Holds the time of the simulation; devices can still be operated	Zatrzymuje czas symulacji; urządzenia można nadal przełączać
 Hole to sheet edge	Otwór od krawędzi blachy
+Holes and cutouts by machine	Otwory i wycięcia maszynowo
 Holes without a tool of their size	Otwory bez narzędzia o ich rozmiarze
 Home	Narzędzia główne
 Hook distance	Odstęp haków
@@ -1737,6 +1738,7 @@ Machined faces	Obrabiane powierzchnie
 Machines and tools	Maszyny i narzędzia
 Machining	Obróbka
 Machining strategy	Strategia obróbki
+Machining switched off: {}	Obróbka wyłączona: {}
 Macro boxes	Ramki makr
 Macro boxes ({})	Ramki makr ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro zapisano tylko w projekcie: jest przypięte do General, a biblioteka makr ma inne o tej nazwie
@@ -2126,6 +2128,7 @@ Observer	Obserwator
 Of an identifier only the text of its own level is searched	W identyfikatorze przeszukiwany jest tylko tekst jego własnego poziomu
 Of the outer diameter, as laid fixed	Średnicy zewnętrznej, ułożone na stałe
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Średnicy zewnętrznej; rury są gięte kolanami o promieniu półtorej średnicy
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Wyłączone: otwory i wycięcia są pominięte we wzorze wierceń i programach maszyn, wykonane ręcznie lub już istnieją
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Wył.: zegary chodzą w strefie czasowej, w której leży długość geograficzna działki. Wł.: wpisuje się, o ile wyprzedzają UTC, wliczając czas letni
 Offer it again	Proponuj ponownie
@@ -4188,7 +4191,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} przewodów odprowadzających ze złączami kontrolnymi, {} m przewodów
 {} entries in {}	Wpisy w {1}: {0}
 {} errors	Błędy: {}
-{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Błędy: {}, ostrzeżenia: {}, uwagi: {} w danych projektu; kontrola projektowa: błędy: {}, ostrzeżenia: {}
 {} example catalog parts refreshed	Odświeżono artykuły katalogu przykładowego: {}
 {} exported wires were deleted or changed	Usunięte lub zmienione wyeksportowane przewody: {}
@@ -4379,6 +4381,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: przeciągnij, aby przesunąć, R: obróć o 90°
 {}: holding tabs	{}: mostki podtrzymujące
 {}: made with a tool of another size: {}	{}: wykonane narzędziem o innym rozmiarze: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: brak danych wiercenia, otwory lub wycięcia są założone: {}
 {}: no program: {}	{}: brak programu: {}
 {}: nothing to change	{}: nic do zmiany
 {}: pin {}	{}: pin {}
