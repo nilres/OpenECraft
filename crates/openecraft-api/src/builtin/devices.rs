@@ -2,9 +2,10 @@
 
 use crate::builtin::common::{int_in, num_in, page_index};
 use crate::params::{optional, optional_values, param, Args, Kind};
-use crate::{Ctx, Info, Plugin, Registry};
+use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_analysis::bill::numbers;
+use openecraft_analysis::monitored;
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
@@ -27,6 +28,11 @@ impl Plugin for Devices {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let sheet = |prj: &Project, an: &openecraft_core::analysis::Analysis| monitored::sheet(prj, &monitored::compare(prj, &an.index, an, &an.ends));
+        reg.exporter_with("monitored_parts_csv", tr_const!("Monitored parts (CSV)"), "csv", false, vec![], move |prj, an, _| Ok(Export::Text(openecraft_core::tables::csv(&sheet(prj, an)))))
+            .exporter_with("monitored_parts_xlsx", tr_const!("Monitored parts (Excel)"), "xlsx", true, vec![], move |prj, an, _| {
+                Ok(Export::Binary(openecraft_core::xlsx::write(&[("Monitored parts".into(), sheet(prj, an))])))
+            });
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -118,6 +124,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
             optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
         run:add_device_part,
+    },
+    CtxSpec {
+        name: "list_monitored_parts",
+        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, and the parts used that are not on the list"),
+        params: &[],
+        run: |c, _| list_monitored_parts(c.project()),
+    },
+    CtxSpec {
+        name: "set_monitored_part",
+        help: tr_const!("Adds a part to the list of monitored parts, or changes the entry index; a part can have several entries, whose numbers are added up. What is left out stays as it is"),
+        params: &[
+            optional("index", Kind::Int, tr_const!("Entry of the list, from 1; left out a new one is added")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+            optional("allowed", Kind::Int, tr_const!("How many the project may use (a new entry: 1)")),
+            optional("section", Kind::Str, tr_const!("Part of the plant it is meant for")),
+            optional("description", Kind::Str, tr_const!("What it does there")),
+        ],
+        run: set_monitored_part,
+    },
+    CtxSpec {
+        name: "remove_monitored_part",
+        help: tr_const!("Removes an entry from the list of monitored parts; the devices with the part stay"),
+        params: &[param("index", Kind::Int, tr_const!("Entry of the list, from 1"))],
+        run: remove_monitored_part,
     },
     CtxSpec {
         name:"set_device_part_quantity",
@@ -477,6 +507,54 @@ fn next_device_tag(prj: &Project, a: &Args) -> Result<Value, String> {
 /// catalogs shipped with OpenECraft.
 pub(super) fn accessory_db() -> PartsDb {
     PartsDb::new(parts::bundled::default_parts())
+}
+
+fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
+    let an = openecraft_core::analysis::Analysis::build(prj);
+    let found = monitored::compare(prj, &an.index, &an, &an.ends);
+    let entry = |(i, e): (usize, &openecraft_core::model::monitored::MonitoredPart)| {
+        let sum = found.of(&e.part);
+        json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
+    };
+    let unlisted: Vec<Value> = found.unlisted.iter().map(|(part, used)| json!({ "part": part, "used": used })).collect();
+    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted }))
+}
+
+/// The place in the list the parameter `index` names, from 1.
+fn monitored_index(prj: &Project, a: &Args) -> Result<Option<usize>, String> {
+    let Some(i) = a.int("index") else { return Ok(None) };
+    usize::try_from(i).ok().and_then(|i| i.checked_sub(1)).filter(|i| *i < prj.monitored_parts.len()).map(Some).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The list of monitored parts has no entry {}", i)))
+}
+
+fn set_monitored_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let at = monitored_index(ctx.project(), a)?;
+    let allowed = int_in(a, "allowed", 0, monitored::MAX_ALLOWED.into())?.map(|n| n as u32);
+    let part = a.str("part").map(str::trim);
+    if part.map_or(at.is_none(), str::is_empty) {
+        return Err(tr("A monitored part needs a part number").to_string());
+    }
+    ctx.edit(|prj| {
+        let i = at.unwrap_or_else(|| {
+            prj.monitored_parts.push(openecraft_core::model::monitored::MonitoredPart { allowed: 1, ..Default::default() });
+            prj.monitored_parts.len() - 1
+        });
+        let e = &mut prj.monitored_parts[i];
+        for (field, value) in [(&mut e.part, part), (&mut e.section, a.str("section").map(str::trim)), (&mut e.description, a.str("description").map(str::trim))] {
+            if let Some(v) = value {
+                *field = v.to_string();
+            }
+        }
+        e.allowed = allowed.unwrap_or(e.allowed);
+        Ok(json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description }))
+    })
+}
+
+fn remove_monitored_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = monitored_index(ctx.project(), a)?.unwrap_or_default();
+    ctx.edit(|prj| {
+        let e = prj.monitored_parts.remove(i);
+        Ok(json!({ "removed": i + 1, "part": e.part }))
+    })
 }
 
 fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
