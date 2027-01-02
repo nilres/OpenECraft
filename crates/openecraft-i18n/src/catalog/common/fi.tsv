@@ -199,6 +199,7 @@ Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
 Copper bars	Kuparikiskot
+Copy	Kopioi
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
@@ -373,6 +374,7 @@ Function definitions	Toimintomäärittelyt
 Function template	Toimintomalli
 Function test	Toimintakoe
 Function text	Toimintoteksti
+Function texts	Toimintotekstit
 Functional safety	Toiminnallinen turvallisuus
 Functions	Toiminnot
 Fuse	Sulake
@@ -823,12 +825,14 @@ Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkool
 Part picture	Osan kuva
 Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
+Part {} exists already	Osa {} on jo olemassa
 Partition	Väliseinä
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
+Paste	Liitä
 Perpendicular	Kohtisuora
 Phase sequence	Vaihejärjestys
 Phases	Vaiheet

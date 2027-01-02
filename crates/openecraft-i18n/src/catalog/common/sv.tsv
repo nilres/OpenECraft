@@ -167,6 +167,7 @@ Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
 Copper bars	Kopparskenor
+Copy	Kopiera
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
@@ -318,6 +319,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsmall
 Function test	Funktionsprov
 Function text	Funktionstext
+Function texts	Funktionstexter
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
 Fuse	Säkring
@@ -697,11 +699,13 @@ Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
+Part {} exists already	Artikeln {} finns redan
 Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
+Paste	Klistra in
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon

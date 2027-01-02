@@ -167,6 +167,7 @@ Controller	Kontrolör
 Cooling	Soğutma
 Copper	Bakır
 Copper bars	Bakır baralar
+Copy	Kopyala
 Core	Damar
 Cores	Damarlar
 Corner	Köşe
@@ -319,6 +320,7 @@ Function definitions	Fonksiyon tanımları
 Function template	Fonksiyon şablonu
 Function test	Fonksiyon testi
 Function text	Fonksiyon metni
+Function texts	Fonksiyon metinleri
 Functional safety	Fonksiyonel güvenlik
 Functions	Fonksiyonlar
 Fuse	Sigorta
@@ -698,11 +700,13 @@ Part numbers	Parça numaraları
 Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
+Part {} exists already	{} parçası zaten var
 Partition	Ayırma plakası
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Geçti
 Password	Parola
+Paste	Yapıştır
 Phase sequence	Faz sırası
 Phases	Fazlar
 Phone	Telefon

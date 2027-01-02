@@ -556,6 +556,10 @@ rotated selection; DXF / DWG import keeps text rotation, alignment and width fac
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
 
+*Rename device…* onto a tag that is taken offers to merge the two devices and lists what does not go together: values
+that differ, with a choice of the one that stays, two main parts or main functions and connection points both have.
+Command line / MCP: `list_merge_conflicts`, `rename_device` with `merge` and `take`.
+
 *Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device on the
 pages with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
 enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:
@@ -912,6 +916,12 @@ are not translated* of the same window (or right-click a line of the dictionary 
 *Do not translate*); `OEC-%0` stands for every number of a series. A listed text is left
 unchanged in every language, even if the dictionary has a translation for it, is not
 reported as missing and is not sent to a machine translation.
+
+*What is translated* in the same window switches whole kinds of texts on and off, such as the
+function texts, the free texts or a property that is translated, and the texts on pages of a
+type, such as the graphics pages. What is not checked stays in the source language on the pages
+and in output of every language, and is not reported as missing. Its translations stay in the
+dictionary.
 
 A part of the project is translated by its pages (or a working section) in the same window:
 *Preview translation* looks the open texts up in the system dictionary, asks the translator of

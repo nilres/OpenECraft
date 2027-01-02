@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Тип
 A connection needs two different connection points	З'єднанню потрібні дві різні точки підключення
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Залежність задає, як два елементи шафи розташовані один відносно одного. Елементи можна зсунути: самі вони за нею не рухаються. Рішення: поверніть елементи на місце, змініть значення залежності або видаліть її.
 A copper bar needs at least one segment	Мідній шині потрібна щонайменше одна ділянка
+A device cannot join itself	Пристрій не можна об'єднати із самим собою
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
@@ -80,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Д�
 Allowed values separated by commas (empty: any value)	Допустимі значення через кому (порожньо: будь-яке значення)
 Also create a bus cable for every connection without cable	Також створити шинний кабель для кожного з’єднання без кабелю
 Also give the daylight autonomy and the hours of sun at every point of the grid	Також вивести автономність за денним світлом і години сонця в кожній точці сітки
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Надати позначення й пристроям, які його не мають (їхнім головним функціям на сторінках схем), також з only_open
 Also give the illuminance at every point of the grid	Також вивести освітленість у кожній точці сітки
 Also properties without a value	Також властивості без значення
 Also remove entries the project no longer uses	Також вилучити записи, які проєкт більше не використовує
@@ -846,6 +848,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Перелічує схеми оновлення макросів: які рамки макросів беруть update_macro і update_macro_boxes зі схемою, скільком рамкам відповідають її назви, назви, яких у проєкті ніщо не має, і стандарт, з якого вона походить (general: власна схема проєкту)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перелічує призначення, які може мати приміщення для розрахунку освітлення, з освітленістю (lx), рівномірністю та межею оцінки засліплення (UGR), які вимагає кожне
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Виводить подання (навігатори та списки об'єктів, вбудовані, з плагінів і з проєкту): назва для run_view, заголовок і поля введення
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Показує, що не поєднується, коли пристрій приєднується до іншого (rename_device з merge): різні значення властивості, два головні вироби або дві головні функції, позначення точок підключення, які мають обидва. Нічого не змінює
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Перелічує те, що схема переміщує в симуляції: рухи проєкту та створені для циліндрів гідропневматичної схеми, з пристроями, які їх рухають, та їхніми кінцевими вимикачами
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перелічує, що розрахунок освітлення знає про приміщення: призначення, потрібну освітленість (lx), рівномірність, робочу площину, коефіцієнти відбиття та світильники з їхнім місцем на плані приміщення (x, z у mm), висотою над підлогою, світловим потоком (lm), потужністю (W) і походженням їхнього світлорозподілу (file, flux: відомий лише світловий потік, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показує, де трапляється пристрій: його символи на сторінках і його елементи в компонуванні шафи, кожен із типом подання (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1649,6 +1652,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-подібний вузол: напрямок ніжки; міст: бік, з якого надходить з'єднання (left, right, up або down)
 Tag new devices by the format (default off: letter & n)	Позначати нові пристрої за форматом (за замовчуванням вимкнено: letter & n)
+Tag of the device it joins	Позначення пристрою, до якого приєднується
+Tag of the device that joins	Позначення пристрою, що приєднується
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Позначення першого пристрою; його останній номер лічиться далі (типово: наступне вільне позначення з літерами виробу)
 Tag of the other device	Позначення іншого пристрою
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
@@ -1822,6 +1827,7 @@ The standard; empty takes the pin back	Стандарт; порожньо зні
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} використовують сторінки {}: після цієї зміни його не мав би жоден стандарт проєкту
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарту {} постачається з програмою: скопіюйте його до проєкту (copy_symbol_to_project), змініть копію та скопіюйте її до стандарту з as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Позначення символу, розміщеного без зазначення позначення: number (наступне, типово), later (-K1?, для пізнішої нумерації) або empty (без позначення; клеми, штекери, плати ПЛК, блоки пристроїв і розміщені вироби однаково нумеруються)
 The text has no ladder rungs: give rungs	Текст не має щаблів драбинної схеми: задайте rungs
 The text height must be at least 0.5 mm	Висота тексту має бути щонайменше 0,5 мм
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Текст, введений у кожне поле введення подання, за назвою поля, наприклад {\"text\": \"K1\"}
@@ -1948,6 +1954,7 @@ Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
 Unknown usage {}: use used, unused or deprecated	Невідоме використання {}: вкажіть used, unused або deprecated
+Unknown value for insertion: {} (number, later or empty)	Невідоме значення insertion: {} (number, later або empty)
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}
@@ -2009,6 +2016,7 @@ Wires crossing without connection: none, arc, bridge or gap	Проводи, що
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Проводи, затонкі для свого захисного пристрою, і спад напруги кабелів (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	За line 0: точка підключення, до якої веде з'єднання, <id символу>:<індекс виводу>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	За line 0: точка підключення, від якої йде з'єднання, <id символу>:<індекс виводу>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	З merge: ключі властивостей (list_merge_conflicts), значення яких беруться з пристрою, що приєднується, замість значень наявного
 With pages for every group: one page without rows while no group has any (default false)	Зі сторінками для кожної групи: одна сторінка без рядків, поки в жодній групі їх немає (за замовчуванням false)
 With sort_connected also the PE terminals (default: they stay where they are)	Із sort_connected також клеми PE (типово: вони залишаються на своїх місцях)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	За structure different лише відмінні аспекти цільової сторінки: +CAB2/3.4 (типово false)
@@ -2087,6 +2095,8 @@ scale, scale_round or keep	scale, scale_round або keep
 sequential, page_column, potential or format	sequential, page_column, potential або format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium або plastic
 source, target or none	source (джерело), target (ціль) або none (немає)
+take is a list of property keys	take — це список ключів властивостей
+take needs merge	для take потрібен merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link або quantity (за замовчуванням text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt або it
 too long	задовга

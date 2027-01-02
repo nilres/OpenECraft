@@ -344,11 +344,11 @@ pub const TYPED: &[&str] = &[
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "list_text_fields", "move_text", "format_text", "reset_text", "copy_text_settings", "preview_cable_definition", "apply_cable_definition", "add_cable_definition", "update_cable_definition",
     "add_connection_definition", "place_definition_point", "place_definition_points", "update_definition_points", "merge_definition_points", "update_connections", "add_unplaced_connection", "delete_unplaced_connection", "place_connection", "unplace_connection", "set_wiring_order", "order_wiring", "wiring_rules", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
-    "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_do_not_translate", "suggest_translations", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_potential_places", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
+    "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_do_not_translate", "translation_extent", "suggest_translations", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_potential_places", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
     "connect_flat_cable", "move_plug_pin", "move_plug_pins", "number_plug_pins", "sort_plug_pins", "couple_plugs", "uncouple_plugs", "define_plug", "add_plug_pins", "remove_plug_pins", "rename_plug_pin", "set_plug_contacts",
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
-    "set_project_languages", "set_translation", "fill_translations", "machine_translate", "run_translation", "remove_project_language", "collect_texts", "add_do_not_translate", "remove_do_not_translate",
+    "set_project_languages", "set_translation", "fill_translations", "machine_translate", "run_translation", "remove_project_language", "collect_texts", "add_do_not_translate", "remove_do_not_translate", "set_translation_extent",
     "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter", "generate_from_specification",
     "set_check", "set_message_level", "set_agent_check_policy", "suggest_check_change", "decide_check_suggestion", "set_message_type", "accept_message", "list_check_schemes", "define_check_scheme", "use_check_scheme", "set_check_scheme_trades", "delete_check_scheme",
     "list_settings", "get_setting", "set_setting", "reset_setting",
@@ -399,6 +399,7 @@ pub const TYPED: &[&str] = &[
     "set_option", "delete_option", "add_rule", "delete_rule", "convert_configurator", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "generate_configuration", "detach_generated", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "exchange_device_tags",
     "create_devices", "rename_device", "delete_device", "rename_symbol_device", "adopt_device_tag", "list_monitored_parts", "set_monitored_part", "remove_monitored_part", "renumber_devices", "device_tags", "next_device_tag",
+    "list_merge_conflicts",
     "open_templates", "unpaired_functions", "place_open_template", "unplace_function", "place_unplaced_function", "create_unplaced_function", "delete_unplaced_function",
     "place_open_functions",
     // electrical, field, grid, installation
