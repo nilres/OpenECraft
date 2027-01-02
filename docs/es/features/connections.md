@@ -80,6 +80,14 @@ marcado *no está en el artículo* no existe en el artículo, y una línea debaj
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
 `list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
 
+**Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
+conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
+pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
+un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
+conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
+toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+conductores de reserva quedan libres.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

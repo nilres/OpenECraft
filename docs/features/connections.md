@@ -75,6 +75,13 @@ is one the part does not have, and a line below the cores names those of the par
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
 each core and `missing`.
 
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
