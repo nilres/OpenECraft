@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Uma mesclagem, rebase ou cherry-pick está em andamento: cancele primeiro (git merge --abort, git rebase --abort ou git cherry-pick --abort) e depois execute resolve_client_clash
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
+A new row needs a value in the column {}	Uma nova linha precisa de um valor na coluna {}
 A page named {} already exists	Já existe uma página chamada {}
 A page needs a name	Uma página precisa de um nome
 A page of the PDF file has no size or is too large	Uma página do arquivo PDF não tem tamanho ou é grande demais
@@ -1637,6 +1638,7 @@ Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
 Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page types	Tipos de página
+Page {} already exists	A página {} já existe
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
 Page {} is no schematic, overview or graphics page: it takes no objects	A página {} não é uma página de esquema elétrico, de visão geral ou de gráficos: não aceita objetos
@@ -3062,6 +3064,7 @@ yellow	amarelo
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has no part {}	{} não tem a peça {}
+{} has no symbol for a function text	{} não tem símbolo para um texto de função
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} está com o projeto aberto no OpenECraft {} (versão de conexão {}), este programa é o OpenECraft {} (versão de conexão {}): todos os que compartilham a pasta precisam usar a mesma versão
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
@@ -3203,6 +3206,7 @@ yellow	amarelo
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
 {}: a layer name has at most {} characters	{}: um nome de camada tem no máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: um nome de camada tem somente letras de A a Z, dígitos e os caracteres _ - $ .
+{}: a new row cannot make a page of the type {}	{}: uma nova linha não pode criar uma página do tipo {}
 {}: a shield is drawn, but the cable is set to have none	{}: uma blindagem está desenhada, mas o cabo está definido sem blindagem
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: um número de borne com nível é definido por set_terminal, pela tabela de bornes ou pelas propriedades do editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: um fio de {} mm² é mais grosso do que o ponto de conexão aceita (no máximo {} mm²)

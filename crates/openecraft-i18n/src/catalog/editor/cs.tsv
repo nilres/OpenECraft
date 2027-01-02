@@ -4163,6 +4163,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nelze převést na místě, protože jeho originál nelze zachovat vedle: {}.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
+{} cells changed, new: {}	Změněné buňky: {}, nové: {}
+{} cells changed, new: {}, {} problems: {}	Změněné buňky: {}, nové: {}, problémy ({}): {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
 {} change requests added, {} updated	Požadavky na změnu: přidáno {}, aktualizováno {}
 {} changed since mounted · {} problems	Změněno od montáže: {} · problémy: {}

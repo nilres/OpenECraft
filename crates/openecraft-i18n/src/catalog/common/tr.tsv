@@ -679,6 +679,7 @@ Part numbers	Parça numaraları
 Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
+Part {} exists already	{} parçası zaten var
 Partition	Ayırma plakası
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

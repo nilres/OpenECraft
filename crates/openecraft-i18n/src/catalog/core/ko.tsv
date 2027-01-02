@@ -45,6 +45,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	조명기구는 90° 단위로 회전합니다
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
+A new row needs a value in the column {}	새 행에는 {} 열의 값이 필요합니다
 A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
 A page needs a name	페이지에는 이름이 필요합니다
 A page of the PDF file has no size or is too large	PDF 파일의 페이지에 크기가 없거나 너무 큽니다
@@ -1553,6 +1554,7 @@ Page order	페이지 순서
 Page property of the property database (by key)	속성 데이터베이스의 페이지 속성(키 기준)
 Page structure (=A1+CAB1)	페이지 구조(=A1+CAB1)
 Page types	페이지 유형
+Page {} already exists	페이지 {}이(가) 이미 있습니다
 Page {} has no single-line symbols	{} 페이지에 단선 심볼이 없습니다
 Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} is no schematic, overview or graphics page: it takes no objects	페이지 {}은(는) 회로도, 개요 또는 그래픽 페이지가 아니므로 개체를 배치할 수 없습니다
@@ -2926,6 +2928,7 @@ yellow	노랑
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다
+{} has no symbol for a function text	{}에 기능 텍스트를 위한 심볼이 없습니다
 {} has nothing to manufacture	{}에는 제작할 항목이 없습니다
 {} has three phases: it needs a three-phase protective device	{}은(는) 3상입니다: 3상 보호 장치가 필요합니다
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{}에 병합 충돌의 양쪽 버전이 모두 들어 있습니다. git에서 충돌을 해결한 다음 프로젝트를 다시 여십시오
@@ -3056,6 +3059,7 @@ yellow	노랑
 {}: a TT system needs a residual current device	{}: TT 계통에는 누전 차단기가 필요합니다
 {}: a layer name has at most {} characters	{}: 레이어 이름은 최대 {}자입니다
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: 레이어 이름에는 A~Z 문자, 숫자, 문자 _ - $ . 만 쓸 수 있습니다
+{}: a new row cannot make a page of the type {}	{}: 새 행으로 {} 유형의 페이지를 만들 수 없습니다
 {}: a shield is drawn, but the cable is set to have none	{}: 실드가 그려져 있지만 케이블은 실드 없음으로 설정되어 있습니다
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 단이 있는 단자 번호는 set_terminal, 단자 표 또는 편집기 속성에서 설정합니다
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm² 전선이 연결 지점이 받는 것보다 굵습니다 (최대 {} mm²)

@@ -678,6 +678,7 @@ Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part picture	Imagem da peça
 Part {}	Peça {}
+Part {} exists already	A peça {} já existe
 Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

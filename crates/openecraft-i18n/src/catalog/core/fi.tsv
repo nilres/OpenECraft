@@ -111,6 +111,7 @@ A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, 
 A mounting layout page shows an enclosure that was deleted or renamed, or a device of the schematic is not placed in the panel layout yet. Fix: give the page an existing enclosure or delete it; place the device in the panel layout if it belongs there.	Asennuskuvasivu näyttää kotelon, joka on poistettu tai nimetty uudelleen, tai kytkentäkaavion laitetta ei ole vielä sijoitettu kaappiasennukseen. Korjaus: anna sivulle olemassa oleva kotelo tai poista se; sijoita laite kaappiasennukseen, jos se kuuluu sinne.
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
+A new row needs a value in the column {}	Uusi rivi tarvitsee arvon sarakkeeseen {}
 A numbering scheme of the revision index needs exactly one counter	Revisioindeksin numerointikaavassa on oltava täsmälleen yksi laskuri
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page named {} already exists: {}	Sivu nimeltä {} on jo olemassa: {}
@@ -2300,6 +2301,7 @@ Page order	Sivujärjestys
 Page property of the property database (by key)	Ominaisuustietokannan sivuominaisuus (avaimen perusteella)
 Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page types	Sivutyypit
+Page {} already exists	Sivu {} on jo olemassa
 Page {} does not name its rule: generate the pages first, or make it your own in its properties	Sivu {} ei nimeä sääntöään: luo sivut ensin tai ota se omaksi sen ominaisuuksissa
 Page {} has fixed content	Sivulla {} on kiinteä sisältö
 Page {} has no generated symbol or text {}	Sivulla {} ei ole luotua symbolia tai tekstiä {}
@@ -4567,6 +4569,7 @@ yellow	keltainen
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	Valmistajalla {} ei ole tähän suunnitelmaan sopivaa kentällistä mittarikeskusta: käytetään yleistä keskuskaappijärjestelmää
 {} has no part {}	Kohteella {} ei ole osaa {}
+{} has no symbol for a function text	Laitteella {} ei ole symbolia toimintotekstille
 {} has no unit	Kohteella {} ei ole yksikköä
 {} has no value to freeze	Kohteella {} ei ole jäädytettävää arvoa
 {} has no {} free rack units	Kohteessa {} ei ole {} vapaata räkkikorkeusyksikköä
@@ -4876,6 +4879,7 @@ yellow	keltainen
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
 {}: a layer name has at most {} characters	{}: tason nimessä on enintään {} merkkiä
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: tason nimessä on vain kirjaimia A–Z, numeroita ja merkkejä _ - $ .
+{}: a new row cannot make a page of the type {}	{}: uusi rivi ei voi luoda sivua, jonka tyyppi on {}
 {}: a roof window of roof {} lies across a ridge, a hip or the edge of the roof	{}: katon {} kattoikkuna ylittää harjan, taitteen tai katon reunan
 {}: a roof window of roof {} lies outside the roof	{}: katon {} kattoikkuna sijaitsee katon ulkopuolella
 {}: a shield is drawn, but the cable is set to have none	{}: suoja on piirretty, mutta kaapeli on asetettu suojaamattomaksi

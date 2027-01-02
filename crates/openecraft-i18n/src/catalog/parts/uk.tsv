@@ -363,7 +363,6 @@ PV rail connector	З'єднувач рейок для ФЕМ
 Part (source)	Виріб (джерело)
 Part (target)	Виріб (ціль)
 Part files (documents, images, models, macros)	Файли виробу (документи, зображення, моделі, макроси)
-Part {} exists already	Виріб {} вже існує
 Part {} not found	Артикул {} не знайдено
 Parts import failed: {}	Помилка імпорту виробів: {}
 Parts per catalog	Вироби за каталогами

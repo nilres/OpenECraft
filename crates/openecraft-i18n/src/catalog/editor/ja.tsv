@@ -4041,6 +4041,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	元のファイルを横に保持できないため、{} をその場所で変換できません: {}。
 {} catalog parts added	{} 個のカタログ部品を追加しました
 {} cells changed	{} 個のセルを変更しました
+{} cells changed, new: {}	{} 個のセルを変更、新規: {}
+{} cells changed, new: {}, {} problems: {}	{} 個のセルを変更、新規: {}、{} 件の問題: {}
 {} cells changed, {} problems: {}	{} 個のセルを変更しました。{} 件の問題: {}
 {} change requests added, {} updated	{} 件の変更依頼を追加、{} 件を更新しました
 {} changed since mounted · {} problems	取付後に変更 {} 件 · 問題 {} 件

@@ -4037,6 +4037,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	원본을 옆에 유지할 수 없으므로 {}을(를) 그 자리에서 변환할 수 없습니다: {}.
 {} catalog parts added	카탈로그 부품 {}개 추가됨
 {} cells changed	셀 {}개 변경됨
+{} cells changed, new: {}	셀 {}개 변경, 신규: {}
+{} cells changed, new: {}, {} problems: {}	셀 {}개 변경, 신규: {}, 문제 {}개: {}
 {} cells changed, {} problems: {}	셀 {}개 변경됨, 문제 {}개: {}
 {} change requests added, {} updated	변경 요청 {}개 추가됨, {}개 업데이트됨
 {} changed since mounted · {} problems	장착 후 {}개 변경됨 · 문제 {}개

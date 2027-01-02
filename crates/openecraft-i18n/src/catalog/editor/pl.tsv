@@ -4172,6 +4172,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Nie można przekonwertować {} w jego miejscu, ponieważ nie można zachować obok oryginału: {}.
 {} catalog parts added	Dodano artykuły katalogowe: {}
 {} cells changed	Zmienione komórki: {}
+{} cells changed, new: {}	Zmienione komórki: {}, nowe: {}
+{} cells changed, new: {}, {} problems: {}	Zmienione komórki: {}, nowe: {}, problemy ({}): {}
 {} cells changed, {} problems: {}	Zmienione komórki: {}, problemy: {}: {}
 {} change requests added, {} updated	Dodane wnioski o zmianę: {}, zaktualizowane: {}
 {} changed since mounted · {} problems	Zmienione od montażu: {} · problemy: {}

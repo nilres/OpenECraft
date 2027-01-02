@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A new row needs a value in the column {}	En ny række kræver en værdi i kolonnen {}
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
 A page of the PDF file has no size or is too large	En side i PDF-filen har ingen størrelse eller er for stor
@@ -1638,6 +1639,7 @@ Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
 Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page types	Sidetyper
+Page {} already exists	Siden {} findes allerede
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} is locked	Side {} er låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Side {} er ikke en diagram-, oversigts- eller grafikside: den kan ikke modtage objekter
@@ -3061,6 +3063,7 @@ yellow	gul
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}
 {} has no part {}	{} har ingen artikel {}
+{} has no symbol for a function text	{} har intet symbol til en funktionstekst
 {} has nothing to manufacture	{} har intet at producere
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet åbent med OpenECraft {} (forbindelsesversion {}), dette program er OpenECraft {} (forbindelsesversion {}): alle, der deler mappen, skal bruge samme version
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
@@ -3202,6 +3205,7 @@ yellow	gul
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
+{}: a new row cannot make a page of the type {}	{}: en ny række kan ikke oprette en side af typen {}
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: et klemnummer med etage sættes med set_terminal, klemtabellen eller editorens egenskaber
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² er tykkere, end tilslutningspunktet tager (højst {} mm²)

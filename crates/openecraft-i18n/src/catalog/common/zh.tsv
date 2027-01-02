@@ -669,6 +669,7 @@ Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
+Part {} exists already	部件 {} 已存在
 Partition	隔板
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)

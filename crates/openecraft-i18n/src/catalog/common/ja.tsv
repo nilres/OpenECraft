@@ -670,6 +670,7 @@ Part numbers	部品番号
 Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
+Part {} exists already	部品 {} は既に存在します
 Partition	仕切り板
 Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)

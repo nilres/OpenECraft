@@ -4167,6 +4167,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan niet ter plaatse worden geconverteerd, omdat het origineel er niet naast kan worden bewaard: {}.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
+{} cells changed, new: {}	{} cellen gewijzigd, nieuw: {}
+{} cells changed, new: {}, {} problems: {}	{} cellen gewijzigd, nieuw: {}, {} problemen: {}
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
 {} change requests added, {} updated	{} wijzigingsverzoeken toegevoegd, {} bijgewerkt
 {} changed since mounted · {} problems	{} gewijzigd sinds montage · {} problemen

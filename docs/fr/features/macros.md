@@ -399,12 +399,18 @@ ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur plac
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import
 CSV pour les modifications dans un tableur (lignes par clé, seules les cellules modifiées
 sont appliquées ;
-les lignes ajoutées sans clé ne sont pas reprises et sont nommées) ; les lignes sur des pages validées restent inchangées. Renommer un
+les lignes ajoutées sans clé créent de nouveaux objets, voir plus bas ; un tableau qui ne
+peut pas en créer les nomme et ne les reprend pas) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
 Les articles du projet sont un tableau à part : textes, numéros, prix, valeurs électriques, dimensions et poids.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
 écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son
-contenu) ; les tableaux de rapport s'exportent comme classeurs Excel depuis la
+contenu). Une **nouvelle ligne** crée un nouvel objet : une ligne sans clé, ou une ligne copiée
+avec un nouveau repère, nom ou numéro, devient un appareil sans symbole (il reste dans le
+tableau et peut être placé plus tard), un câble, une page après la page de la ligne
+précédente ou un article, avec les valeurs de ses cellules ; une ligne dont l'objet a été
+supprimé entre-temps est signalée et non appliquée. Le tout est une seule étape d'annulation.
+Les tableaux de rapport s'exportent comme classeurs Excel depuis la
 fenêtre Rapports et avec `report --format xlsx --path …` (ligne d'en-tête en gras et
 figée avec filtre, nombres comme nombres, codes tels que `007` conservés comme texte).

@@ -4167,6 +4167,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan ikke konverteres på stedet, da originalen ikke kan bevares ved siden af: {}.
 {} catalog parts added	{} katalogartikler tilføjet
 {} cells changed	{} celler ændret
+{} cells changed, new: {}	{} celler ændret, nye: {}
+{} cells changed, new: {}, {} problems: {}	{} celler ændret, nye: {}, {} problemer: {}
 {} cells changed, {} problems: {}	{} celler ændret, {} problemer: {}
 {} change requests added, {} updated	{} ændringsanmodninger tilføjet, {} opdateret
 {} changed since mounted · {} problems	{} ændret siden montering · {} problemer

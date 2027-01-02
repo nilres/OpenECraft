@@ -4162,6 +4162,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nu poate fi convertit pe loc, deoarece originalul nu poate fi păstrat alături: {}.
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
+{} cells changed, new: {}	{} celule modificate, noi: {}
+{} cells changed, new: {}, {} problems: {}	{} celule modificate, noi: {}, {} probleme: {}
 {} cells changed, {} problems: {}	{} celule modificate, {} probleme: {}
 {} change requests added, {} updated	{} cereri de modificare adăugate, {} actualizate
 {} changed since mounted · {} problems	{} modificate de la montare · {} probleme

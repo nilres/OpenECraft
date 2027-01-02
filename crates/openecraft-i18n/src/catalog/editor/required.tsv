@@ -6298,6 +6298,8 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} catalog parts added	{} Katalogartikel hinzugefügt	{} articles du catalogue ajoutés	{} artículos del catálogo añadidos
 {} cells are read only and stay as they are: {}	{} Zellen sind schreibgeschützt und bleiben unverändert: {}	{} cellules sont en lecture seule et restent inchangées : {}	{} celdas son de solo lectura y se quedan como están: {}
 {} cells changed	{} Zellen geändert	{} cellules modifiées	{} celdas cambiadas
+{} cells changed, new: {}	{} Zellen geändert, neu: {}	{} cellules modifiées, nouveaux : {}	{} celdas cambiadas, nuevos: {}
+{} cells changed, new: {}, {} problems: {}	{} Zellen geändert, neu: {}, {} Probleme: {}	{} cellules modifiées, nouveaux : {}, {} problèmes : {}	{} celdas cambiadas, nuevos: {}, {} problemas: {}
 {} cells changed, {} problems: {}	{} Zellen geändert, {} Probleme: {}	{} cellules modifiées, {} problèmes : {}	{} celdas cambiadas, {} problemas: {}
 {} change requests added, {} updated	{} Änderungsanträge hinzugefügt, {} aktualisiert	{} demandes de modification ajoutées, {} mises à jour	{} solicitudes de cambio añadidas, {} actualizadas
 {} changed since mounted · {} problems	{} seit Montage geändert · {} Probleme	{} modifiés depuis le montage · {} problèmes	{} modificados desde el montaje · {} problemas

@@ -805,6 +805,7 @@ Part numbers that differ only in case	Artikelnummern, die sich nur in der Groß-
 Part picture	Artikelbild	Image de l'article	Imagen del artículo
 Part quantity exceeds the supported range	Die Bauteilmenge überschreitet den unterstützten Bereich	La quantité d’articles dépasse la plage prise en charge	La cantidad de artículos supera el rango admitido
 Part {}	Artikel {}	Article {}	Artículo {}
+Part {} exists already	Artikel {} existiert bereits	L'article {} existe déjà	El artículo {} ya existe
 Partition	Trennwand	Séparation	Pared de separación
 Parts	Artikel	Articles	Artículos
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)

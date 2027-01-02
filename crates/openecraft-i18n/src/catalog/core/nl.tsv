@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Er is een merge, rebase of cherry-pick bezig: breek die eerst af (git merge --abort, git rebase --abort of git cherry-pick --abort) en voer dan resolve_client_clash uit
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A new row needs a value in the column {}	Een nieuwe rij heeft een waarde in de kolom {} nodig
 A page named {} already exists	Er bestaat al een pagina met de naam {}
 A page needs a name	Een pagina heeft een naam nodig
 A page of the PDF file has no size or is too large	Een pagina van het PDF-bestand heeft geen afmetingen of is te groot
@@ -1640,6 +1641,7 @@ Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page types	Paginatypen
+Page {} already exists	Pagina {} bestaat al
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} is geen schema-, overzichts- of grafische pagina: er kunnen geen objecten op
@@ -3067,6 +3069,7 @@ yellow	geel
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
 {} has no part {}	{} heeft geen artikel {}
+{} has no symbol for a function text	{} heeft geen symbool voor een functietekst
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} heeft het project geopend met OpenECraft {} (verbindingsversie {}), dit programma is OpenECraft {} (verbindingsversie {}): iedereen die de map deelt, moet dezelfde versie gebruiken
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
@@ -3208,6 +3211,7 @@ yellow	geel
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
+{}: a new row cannot make a page of the type {}	{}: een nieuwe rij kan geen pagina van het type {} maken
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: een klemnummer met etage zet je met set_terminal, de klemmentabel of de eigenschappen van de editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: een draad van {} mm² is dikker dan het aansluitpunt opneemt (hoogstens {} mm²)

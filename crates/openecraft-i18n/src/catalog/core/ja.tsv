@@ -45,6 +45,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A new row needs a value in the column {}	新しい行には列 {} の値が必要です
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
 A page of the PDF file has no size or is too large	PDF ファイルのページにサイズがないか、大きすぎます
@@ -1567,6 +1568,7 @@ Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
+Page {} already exists	ページ {} は既に存在します
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
 Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
@@ -2945,6 +2947,7 @@ yellow	黄
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
+{} has no symbol for a function text	{} には機能テキスト用のシンボルがありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
@@ -3075,6 +3078,7 @@ yellow	黄
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
 {}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
+{}: a new row cannot make a page of the type {}	{}: 新しい行ではタイプ {} のページを作成できません
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）

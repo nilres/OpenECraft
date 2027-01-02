@@ -362,13 +362,17 @@ results, one row per circuit; its data and visual inspection, one row per value)
 rows; filter, edit cells in place (with the
 editors plugins have for the property of a column, see [Property editors](../plugins.md#property-editors)), fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
-spreadsheet (rows by key, only changed cells are applied; rows added without a key are not taken
-and are named); rows on released pages
+spreadsheet (rows by key, only changed cells are applied; rows added without a key make
+new objects, see below; a table that can make none names them and does not take them); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
 The project parts are a table of their own: texts, numbers, price, electrical values, size and weight.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);
+A **new row** makes a new object: a row without a key, or a copied row with a new tag, name
+or number, becomes a device without a symbol (it stays in the table and can be placed
+later), a cable, a page after the page of the row before it, or a part, with the values of
+its cells; a row whose object was deleted meanwhile is reported and not applied. All of it is one undo step.
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

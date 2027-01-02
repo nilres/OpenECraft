@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Probíhá sloučení, rebase nebo cherry-pick: nejprve jej přerušte (git merge --abort, git rebase --abort nebo git cherry-pick --abort), pak spusťte resolve_client_clash
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A new row needs a value in the column {}	Nový řádek potřebuje hodnotu ve sloupci {}
 A page named {} already exists	Stránka s názvem {} již existuje
 A page needs a name	Stránka musí mít název
 A page of the PDF file has no size or is too large	Stránka souboru PDF nemá žádnou velikost nebo je příliš velká
@@ -1635,6 +1636,7 @@ Page order	Pořadí stránek
 Page property of the property database (by key)	Vlastnost stránky z databáze vlastností (podle klíče)
 Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page types	Typy stránek
+Page {} already exists	Stránka {} již existuje
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
 Page {} is locked	Stránka {} je uzamčena
 Page {} is no schematic, overview or graphics page: it takes no objects	Stránka {} není stránkou schématu, přehledu ani grafiky: nepřijímá žádné objekty
@@ -3057,6 +3059,7 @@ yellow	žlutá
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
 {} has no part {}	{} nemá artikl {}
+{} has no symbol for a function text	{} nemá symbol pro text funkce
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} má projekt otevřený v OpenECraft {} (verze připojení {}), tento program je OpenECraft {} (verze připojení {}): všichni, kdo složku sdílejí, musí používat stejnou verzi
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
@@ -3197,6 +3200,7 @@ yellow	žlutá
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
 {}: a layer name has at most {} characters	{}: název vrstvy má nejvýše {} znaků
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: název vrstvy má jen písmena A až Z, číslice a znaky _ - $ .
+{}: a new row cannot make a page of the type {}	{}: nový řádek nemůže vytvořit stránku typu {}
 {}: a shield is drawn, but the cable is set to have none	{}: stínění je nakresleno, ale kabel je nastaven bez stínění
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: číslo svorky s patrem nastaví set_terminal, tabulka svorek nebo vlastnosti editoru
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: vodič {} mm² je silnější, než přípojný bod pojme (nejvýše {} mm²)

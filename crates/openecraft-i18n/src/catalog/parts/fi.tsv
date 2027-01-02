@@ -382,7 +382,6 @@ Part (source)	Osa (lähde)
 Part (target)	Osa (kohde)
 Part files (documents, images, models, macros)	Osan tiedostot (asiakirjat, kuvat, mallit, makrot)
 Part {} added	Osa {} lisätty
-Part {} exists already	Osa {} on jo olemassa
 Part {} not found	Nimikettä {} ei löytynyt
 Part {} removed	Osa {} poistettu
 Parts folder (ZIP)	Osakansio (ZIP)
