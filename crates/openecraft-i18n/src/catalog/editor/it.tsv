@@ -412,6 +412,7 @@ Bottom right	In basso a destra
 Bottom right corner	Angolo inferiore destro
 Boundary	Confine
 Boxes	Scatole
+Break point: automatic connections do not run across it; a connection drawn there is removed	Punto di taglio: i collegamenti automatici non lo attraversano; un collegamento disegnato lì viene rimosso
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Potere di interruzione rispetto alla corrente di cortocircuito di ogni dispositivo di protezione della rete, interruzione alla corrente di guasto minima alla fine del suo circuito, tenuta al cortocircuito dei cavi e selettività con il dispositivo a monte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quattro conduttori; il collegamento entra da un lato e va agli altri tre, prima al lato opposto
 Bring forward	Porta avanti
@@ -558,6 +559,7 @@ Clearance	Distanza minima
 Click	Clic
 Click a text or a cross reference: follow its link	Clic su un testo o un riferimento incrociato: seguire il suo link
 Click an element in the drawing to edit it.	Fai clic su un elemento del disegno per modificarlo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Fai clic tra due punti di connessione: nessun collegamento automatico attraversa il punto di taglio, quello disegnato lì viene rimosso · Esc o clic destro per terminare
 Click both ends of the diameter, then the side of the semicircle	Fare clic sulle due estremità del diametro, poi sul lato del semicerchio
 Click centre, then a point on the circle	Fai clic sul centro, poi su un punto del cerchio
 Click in a room to place {}	Fare clic in un locale per posizionare {}
@@ -956,6 +958,7 @@ Dissolve	Sciogli
 Distance	Distanza
 Distance between rungs (mm)	Distanza tra i pioli (mm)
 Distance from devices, rails and busbars	Distanza da dispositivi, guide e sbarre
+Distance from the last page before the block; 1: the next number	Distanza dall'ultima pagina prima del blocco; 1: il numero successivo
 Distance in mm	Distanza in mm
 Distance of signals and fluids from power	Distanza di segnali e fluidi dalla potenza
 Distance of the line	Distanza della linea
@@ -977,6 +980,7 @@ Do the gesture…	Eseguire il gesto…
 Dock	Aggancia
 Dock pane	Aggancia riquadro
 Document {} embedded ({})	Documento {} incorporato ({})
+Does not apply to this project	Non vale per questo progetto
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Non installa l'aggiornamento scaricato quando chiudi OpenECraft questa volta; viene riproposto al prossimo avvio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Non propone più questa versione di OpenECraft; una più recente viene proposta come prima
 Done ones too	Anche quelli completati
@@ -1120,6 +1124,7 @@ Enclosures, devices to place and placed devices	Armadi, dispositivi da posiziona
 End	Fine
 End angle	Angolo finale
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Supporti terminali e coperchi terminali dai dati tecnici degli articoli morsetto (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Fine di uno spostamento: le sigle riprese dei dispositivi restano come sono
 End of the arc	Fine dell'arco
 End point	Punto finale
 Enter a user name: other users see it on your locks.	Immetti un nome utente: gli altri utenti lo vedono sui tuoi blocchi.
@@ -1322,6 +1327,7 @@ Furniture	Arredo
 Furniture and task areas	Arredi e aree del compito visivo
 Furniture, task areas and observers	Arredi, aree del compito visivo e osservatori
 Further devices	Altri dispositivi
+Further pages of a group as subpages (20.1, 20.2)	Altre pagine di un gruppo come sottopagine (20.1, 20.2)
 Further placement of the function on page {}	Ulteriore posizionamento della funzione a pagina {}
 Further project settings	Altre impostazioni del progetto
 Gap	Distanza
@@ -1575,6 +1581,7 @@ Invert the direction of panning by scrolling	Inverti la direzione dello spostame
 Invert vertically	Inverti verticalmente
 Inverter or charge controller (devices with PV input data)	Inverter o regolatore di carica (dispositivi con dati di ingresso FV)
 Isolines	Isolinee
+It lies on a wire: the connection is not interrupted.	Si trova su un conduttore: il collegamento non è interrotto.
 It stands through the working plane: the points in it are no part of the plane	Attraversa il piano di lavoro: i punti al suo interno non fanno parte del piano
 It takes the place of the bundled template of this name.	Sostituisce il modello incluso con questo nome.
 Items copied: {}	Elementi copiati: {}
@@ -2017,6 +2024,7 @@ Next bigger tool	Utensile più grande successivo
 Next free contact numbers on this device	Prossimi numeri di contatto liberi su questo dispositivo
 Next handle of the layout item being moved or placed	Punto di presa successivo dell'elemento del layout spostato o posizionato
 Next item	Elemento successivo
+Next multiple of	Multiplo successivo di
 Next open pane	Riquadro aperto successivo
 Next page tab	Scheda pagina successiva
 Next pane	Riquadro successivo
@@ -2064,6 +2072,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Nessun riquadro macro corrisponde al filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ancora nessuna macro. Seleziona elementi in uno schema e salvali come macro.
 No modules: plug in PLC cards of the schematic.	Nessun modulo: inserisci le schede PLC dello schema.
+No neighbour to adopt the tag from; it keeps the one it had	Nessun vicino da cui riprendere la sigla; resta quella precedente
 No numbers for	Nessun numero per
 No option fits the filter.	Nessuna opzione corrisponde al filtro.
 No other cabinet in the project	Nessun altro armadio nel progetto
@@ -2166,6 +2175,7 @@ Number of rungs	Numero di pioli
 Number pins	Numera pin
 Number prefix	Prefisso numero
 Number terminals	Numera morsetti
+Number the pages with every generation	Numerare le pagine a ogni generazione
 Number the parts	Numera gli articoli
 Number wires	Numera conduttori
 Number within the section if the target is in the same section	Numero nella sezione se la destinazione è nella stessa sezione
@@ -2180,6 +2190,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Disattivato: nell'arco di un anno meteorologico le schermature solari sono come impostate nelle ore in cui il sole illumina il piano di lavoro e alzate nelle altre. Attivato: restano come impostate tutto l'anno
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Disattivato: gli orologi seguono il fuso orario in cui si trova la longitudine del lotto. Attivato: viene digitato di quanto anticipano rispetto a UTC, ora legale inclusa
 Offer it again	Proponi di nuovo
+Offset for every group	Scostamento per ogni gruppo
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Spostamento da una riga alla successiva: verso il basso per gli elenchi, lateralmente per righe affiancate
 Older version: {}	Versione precedente: {}
 Ollama (on this computer)	Ollama (su questo computer)
@@ -2349,6 +2360,7 @@ PV array {} of building {}: {} modules	Campo FV {} dell'edificio {}: {} moduli
 PV array {} of building {}: {} modules, {} kWp	Campo FV {} dell'edificio {}: {} moduli, {} kWp
 PV arrays	Campi fotovoltaici
 Pack	Accosta
+Page 12 and an offset of 5 give 20 for 10; 0: any number	La pagina 12 e uno scostamento di 5 danno 20 per 10; 0: qualsiasi numero
 Page back to main window	Pagina nella finestra principale
 Page beside the 3D view	Pagina accanto alla vista 3D
 Page conditions	Condizioni di pagina
@@ -2358,6 +2370,7 @@ Page heading	Intestazione pagina
 Page in new window	Pagina in una nuova finestra
 Page list, devices, parts, panel layout and settings	Elenco pagine, dispositivi, articoli, layout quadro e impostazioni
 Page name / number	Nome / numero pagina
+Page numbers	Numeri di pagina
 Page numbers count	Numerazione delle pagine
 Page of the target	Pagina della destinazione
 Page properties…	Proprietà pagina…
@@ -2373,6 +2386,7 @@ Page {} is locked by {}: nothing can be copied onto it.	La pagina {} è bloccata
 Page {} is now page {}	La pagina {} è ora la pagina {}
 Page {} locked	Pagina {} bloccata
 Pages and templates using the frame follow	Le pagine e i modelli che usano la cornice si adeguano
+Pages in the structure of their group	Pagine nella struttura del loro gruppo
 Pages of revision {}	Pagine della revisione {}
 Pages of the panel layout and of buildings stay in their project	Le pagine del layout del quadro e degli edifici restano nel loro progetto
 Pages of the selected block	Pagine del blocco selezionato
@@ -3440,6 +3454,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Il commento o la marcatura non è più nel progetto
 The comparison scheme {} is not there any more	Lo schema di confronto {} non esiste più
 The connection runs from {} to {} now	Ora la connessione va da {} a {}
+The connection was removed at the break point	Il collegamento nel punto di taglio è stato rimosso
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	I collegamenti sono disegnati con il tipo e lo spessore di linea del livello, e con il suo colore dove non mostrano un colore del conduttore; nascondere il livello non li nasconde
 The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	La copia dell'ultima sessione può contenere modifiche che mancano nella cartella riparata: resta aperta e il progetto riparato si apre in una finestra propria.
@@ -4020,6 +4036,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Senza approvatori una nuova revisione viene rilasciata direttamente.
 Without bus system	Senza sistema bus
 Without it, a report with no rows has no page. A block without groups always has one.	Senza, un report senza righe non ha pagina. Un blocco senza gruppi ne ha sempre una.
+Without it, pages keep the names they have	Senza, le pagine mantengono i loro nomi
 Without picture	Senza immagine
 Without power loss data: {}	Senza dati di potenza dissipata: {}
 Without the page on the same page	Senza la pagina sulla stessa pagina
@@ -4070,6 +4087,7 @@ always	sempre
 always last	sempre ultima
 and {} more	e altri {}
 any	qualsiasi
+automatic, or e.g. {report} {from} – {to}	automatico, o ad es. {report} {from} – {to}
 both ends	entrambe le estremità
 built-in	integrato
 by hand	manualmente

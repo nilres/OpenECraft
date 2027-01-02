@@ -400,6 +400,7 @@ Bottom right	右下
 Bottom right corner	右下角
 Boundary	边界
 Boxes	接线盒
+Break point: automatic connections do not run across it; a connection drawn there is removed	断开点：自动连接不会穿过它；在此处绘制的连接将被删除
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	电网中每个保护设备的分断能力与短路电流的对比、其电路末端最小故障电流时的切断、电缆的短路耐受能力以及与上级设备的选择性。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	桥接：四条连接线；连接从一侧进入并通往另外三侧，先到对侧
 Bring forward	上移一层
@@ -542,6 +543,7 @@ Clearance	间距
 Click	单击
 Click a text or a cross reference: follow its link	单击文本或交叉引用：打开其链接
 Click an element in the drawing to edit it.	单击图形中的元素以对其进行编辑。
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	在两个连接点之间单击：自动连接不会穿过断开点，在此处绘制的连接将被删除 · 按 Esc 或右键单击结束
 Click both ends of the diameter, then the side of the semicircle	点击直径的两端，然后点击半圆所在的一侧
 Click centre, then a point on the circle	单击圆心，然后单击圆上的一点
 Click in a room to place {}	点击房间以放置 {}
@@ -928,6 +930,7 @@ Dissolve	解散
 Distance	距离
 Distance between rungs (mm)	梯级间距 (mm)
 Distance from devices, rails and busbars	与设备、导轨和母线的距离
+Distance from the last page before the block; 1: the next number	与块之前最后一页的距离；1：下一个编号
 Distance in mm	距离 (mm)
 Distance of signals and fluids from power	信号和流体与动力线路的距离
 Distance of the line	线的距离
@@ -949,6 +952,7 @@ Do the gesture…	请做出动作…
 Dock	停靠
 Dock pane	停靠窗格
 Document {} embedded ({})	已嵌入文档 {}（{}）
+Does not apply to this project	不适用于此项目
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	这次关闭 OpenECraft 时不安装已下载的更新；下次启动时会再次提供
 Does not offer this release of OpenECraft again; a newer one is offered as before	不再提供此 OpenECraft 版本；更新的版本仍会照常提供
 Done ones too	包括已完成的
@@ -1090,6 +1094,7 @@ Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
 End	结束
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	来自端子部件技术数据（End bracket、End plate）的终端固定件和终端盖板
+End of a move: adopted device tags stay as they are	移动结束：获取的设备标识符保持不变
 Enter a user name: other users see it on your locks.	输入用户名：其他用户会在你的锁定上看到该用户名。
 Enter coordinates	输入坐标
 Enter coordinates…	输入坐标…
@@ -1285,6 +1290,7 @@ Furniture	家具
 Furniture and task areas	家具和任务区
 Furniture, task areas and observers	家具、任务区和观察者
 Further devices	其他设备
+Further pages of a group as subpages (20.1, 20.2)	组的其他页面作为子页 (20.1, 20.2)
 Further placement of the function on page {}	第 {} 页上功能的附加放置
 Further project settings	其他项目设置
 Gap	间隙
@@ -1533,6 +1539,7 @@ Invert the direction of panning by scrolling	反转滚动平移的方向
 Invert vertically	垂直反转
 Inverter or charge controller (devices with PV input data)	逆变器或充电控制器（带光伏输入数据的设备）
 Isolines	等值线
+It lies on a wire: the connection is not interrupted.	它位于导线上：连接未断开。
 It stands through the working plane: the points in it are no part of the plane	它穿过工作面：其中的点不属于该平面
 It takes the place of the bundled template of this name.	它将取代同名的内置模板。
 Items copied: {}	已复制的元素：{}
@@ -1962,6 +1969,7 @@ Next bigger tool	下一个较大的刀具
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next handle of the layout item being moved or placed	正在移动或放置的布局元件的下一个固定点
 Next item	下一个元件
+Next multiple of	下一个倍数
 Next open pane	下一个打开的窗格
 Next page tab	下一个页选项卡
 Next pane	下一个窗格
@@ -2008,6 +2016,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
+No neighbour to adopt the tag from; it keeps the one it had	没有可获取标识符的相邻功能；保留原有标识符
 No numbers for	不编号
 No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
@@ -2103,6 +2112,7 @@ Number of rungs	梯级数
 Number pins	引脚编号
 Number prefix	编号前缀
 Number terminals	端子编号
+Number the pages with every generation	每次生成时对页面编号
 Number the parts	为部件编号
 Number wires	为导线编号
 Numbering	编号
@@ -2116,6 +2126,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	关：时钟按场地经度所在的时区运行。开：输入其相对 UTC 提前的小时数，含夏令时
 Offer it again	重新提供
+Offset for every group	每组偏移
 Offset from one row to the next: downwards for lists, sideways for rows side by side	从一行到下一行的偏移：列表向下，并排的行向侧面
 Older version: {}	较旧版本：{}
 Ollama (on this computer)	Ollama（在此计算机上）
@@ -2281,6 +2292,7 @@ PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} �
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
 Pack	靠紧
+Page 12 and an offset of 5 give 20 for 10; 0: any number	第 12 页、偏移 5、倍数 10 时得到 20；0：任意编号
 Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件
@@ -2290,6 +2302,7 @@ Page heading	页标题
 Page in new window	在新窗口中显示页面
 Page list, devices, parts, panel layout and settings	页列表、设备、部件、安装板布局和设置
 Page name / number	页名 / 页码
+Page numbers	页码
 Page numbers count	页码计数
 Page properties…	页属性…
 Page template {} saved	已保存页模板 {}
@@ -2304,6 +2317,7 @@ Page {} is locked by {}: nothing can be copied onto it.	页 {} 已被 {} 锁定�
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
+Pages in the structure of their group	页面位于其组的结构中
 Pages of revision {}	修订 {} 的页
 Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
 Pages of the selected block	所选块的页
@@ -3332,6 +3346,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	批注或标记已不在项目中
 The comparison scheme {} is not there any more	比较方案 {} 已不存在
 The connection runs from {} to {} now	连接现在从 {} 到 {}
+The connection was removed at the break point	断开点处的连接已删除
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	连接以图层的线型和线宽绘制，在不显示导线颜色的地方以图层的颜色绘制；隐藏图层不会隐藏这些连接
 The coordinates start from the page origin again	坐标重新从页面原点开始
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	副本根据项目服务器上保存的状态创建。其他用户尚未保存的更改不包含在内。会话、锁定和访问权限不会被复制；原项目保持不变。
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	上次会话的副本可能包含修复后的文件夹所缺少的更改:它会保持打开,修复后的项目将在单独的窗口中打开。
@@ -3897,6 +3913,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	没有审批人时，新修订将直接发布。
 Without bus system	无总线系统
 Without it, a report with no rows has no page. A block without groups always has one.	不选时，没有行的报表没有页。不分组的块始终有一页。
+Without it, pages keep the names they have	否则页面保留其名称
 Without picture	无图片时
 Without power loss data: {}	无功率损耗数据：{}
 Without the page on the same page	同一页上不显示页
@@ -3943,6 +3960,7 @@ always	始终
 always last	始终在最后
 and {} more	以及另外 {} 项
 any	任意
+automatic, or e.g. {report} {from} – {to}	自动，或例如 {report} {from} – {to}
 both ends	两端
 built-in	内置
 by hand	手动

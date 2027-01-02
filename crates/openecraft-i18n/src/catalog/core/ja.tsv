@@ -36,6 +36,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	機能は検索方向にある隣から記号を引き継ぎますが、そこに隣がないか、隣の記号が変わっています。機能は以前の記号を保持します。対処: 機器の隣に移動するか、プロパティで記号を引き継ぐか、記号を入力して固有のものにしてください。
 A harness goes with the source harness, an enclosure with the source panel	ハーネスは harness、エンクロージャーは panel と組み合わせて指定します
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
@@ -98,6 +99,7 @@ Accessory {} refers to the unknown cable {}	付属品 {} が不明なケーブ�
 Accumulator	アキュムレーター
 Accuracy	精度
 Accuracy class	精度等級
+Across	横切る方向
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
 Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
 Active representation types	有効な表現タイプ
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	アドレス {} が {} と {} で使用されて
 Adhesive	接着
 Adjustable output voltage	調整可能な出力電圧
 Administer the server	サーバーの管理
+Adopted tags	引き継いだ記号
 Alarm limit H	警報限界 H
 Alarm limit HH	警報限界 HH
 Alarm limit L	警報限界 L
@@ -158,6 +161,7 @@ Asset number	資産番号
 Assumed	推定
 At most {} pieces can be drawn at once	一度に描画できる部分は最大 {} 個です
 Author of the last revision	最終リビジョンの作成者
+Automatic connections do not run across it	自動接続はここを通りません
 Autotransformer 1-phase	単相単巻変圧器
 Autotransformer 1-phase, adjustable	単相単巻変圧器 (可変)
 Autotransformer 3-phase	三相単巻変圧器
@@ -207,12 +211,14 @@ Bonding {}	等電位ボンディング {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	しおりをページツリー順（structure、既定）またはページタイプごとのグループ（page_type）で並べる
 Both ends	両端
 Bounce time	バウンス時間
+Boxes only	機器ボックスのみ
 Brake (electromagnetic)	ブレーキ (電磁)
 Brake torque	ブレーキトルク
 Brake voltage	ブレーキ電圧
 Braking chopper	ブレーキチョッパー
 Braking resistor	ブレーキ抵抗器
 Branches	分岐
+Break point on page {} lies on a wire: the connection is not interrupted	ページ {} の切断点が電線上にあります: 接続は切断されていません
 Breaking capacity (kA)	遮断容量 (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} のブリッジがその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
 Bridge rectifier	ブリッジ整流器
@@ -2019,6 +2025,7 @@ Scenario step	シナリオのステップ
 Schematic (multi-line)	回路図 (複線)
 Schematic A4 portrait	回路図 A4 縦
 Screen fabric, 5 % open	スクリーン生地、開口率 5 %
+Search direction of tag adoption	記号の引き継ぎの検索方向
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
@@ -2342,6 +2349,7 @@ The codes set class by class for this project; a project template passes them on
 The comment does not end	コメントが閉じられていません
 The comparison scheme {} has more than one rule for the kind {}	比較スキーム {} には種類 {} の規則が複数あります
 The comparison scheme {} has no usable matching key for the kind {}	比較スキーム {} には種類 {} に使える照合キーがありません
+The condition of the report block {} fails: {}	レポートブロック {} の条件でエラー: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	オプション {} と {} の条件がどちらも成立していますが、グループ {} で有効にできるオプションは 1 つだけです
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The connection point at {} has no name.	{} の接続ポイントに名前がありません。
@@ -3128,6 +3136,8 @@ yellow	黄
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}：{} mm² の電線は細すぎます（接続ポイントは最小 {} mm²）
 {}: accessory {} fits none of the device's parts	{}: アクセサリ {} は機器のどの部品にも適合しません
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 操作部 {} は床面から {} mm です (推奨 {} … {} mm)
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: 記号を引き継ぎますが、検索方向に機能がありません。以前の記号を保持します
+{}: adopts its tag, but the function in its search direction is {} now	{}: 記号を引き継ぎますが、検索方向にある機能は現在 {} です
 {}: air-termination rod {} stands off the roofs	{}：突針 {} は屋根の外にあります
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
 {}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません

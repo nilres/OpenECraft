@@ -412,6 +412,7 @@ Bottom right	Nedre höger
 Bottom right corner	Nedre högra hörnet
 Boundary	Gräns
 Boxes	Dosor
+Break point: automatic connections do not run across it; a connection drawn there is removed	Brytpunkt: automatiska förbindelser går inte över den; en förbindelse ritad där tas bort
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brytförmåga mot kortslutningsströmmen vid varje skyddsdon i nätet, frånkoppling vid den lägsta felströmmen i slutet av dess krets, kablarnas kortslutningshållfasthet och selektivitet mot skyddsdonet före.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brygga: fyra ledare; förbindelsen kommer in på en sida och går till de tre andra, den motsatta sidan först
 Bring forward	Flytta framåt
@@ -558,6 +559,7 @@ Clearance	Frigång
 Click	Klick
 Click a text or a cross reference: follow its link	Klick på en text eller en korsreferens: följ dess länk
 Click an element in the drawing to edit it.	Klicka på ett element i ritningen för att redigera det.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Klicka mellan två anslutningspunkter: ingen automatisk förbindelse går över brytpunkten, en ritad där tas bort · Esc eller högerklick avslutar
 Click both ends of the diameter, then the side of the semicircle	Klicka på diameterns båda ändar och sedan på halvcirkelns sida
 Click centre, then a point on the circle	Klicka på mittpunkten och sedan på en punkt på cirkeln
 Click in a room to place {}	Klicka i ett rum för att placera {}
@@ -956,6 +958,7 @@ Dissolve	Lös upp
 Distance	Avstånd
 Distance between rungs (mm)	Avstånd mellan stegpinnar (mm)
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
+Distance from the last page before the block; 1: the next number	Avstånd från sista sidan före blocket; 1: nästa nummer
 Distance in mm	Avstånd i mm
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
 Distance of the line	Linjens avstånd
@@ -977,6 +980,7 @@ Do the gesture…	Gör gesten…
 Dock	Docka
 Dock pane	Docka panel
 Document {} embedded ({})	Dokument {} inbäddat ({})
+Does not apply to this project	Gäller inte för det här projektet
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installerar inte den nedladdade uppdateringen när du stänger OpenECraft den här gången; den erbjuds igen vid nästa start
 Does not offer this release of OpenECraft again; a newer one is offered as before	Erbjuder inte den här versionen av OpenECraft igen; en nyare erbjuds som tidigare
 Done ones too	Även klara
@@ -1120,6 +1124,7 @@ Enclosures, devices to place and placed devices	Skåp, apparater att placera och
 End	Slut
 End angle	Slutvinkel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Ändstopp och gavelplattor från plintartiklarnas tekniska data (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Slutet av en flytt: övertagna apparatbeteckningar förblir som de är
 End of the arc	Bågens slut
 End point	Slutpunkt
 Enter a user name: other users see it on your locks.	Ange ett användarnamn: andra användare ser det på dina lås.
@@ -1322,6 +1327,7 @@ Furniture	Möbler
 Furniture and task areas	Möbler och synuppgiftsområden
 Furniture, task areas and observers	Möbler, synuppgiftsområden och observatörer
 Further devices	Ytterligare apparater
+Further pages of a group as subpages (20.1, 20.2)	Ytterligare sidor i en grupp som undersidor (20.1, 20.2)
 Further placement of the function on page {}	Ytterligare placering av funktionen på sida {}
 Further project settings	Övriga projektinställningar
 Gap	Mellanrum
@@ -1575,6 +1581,7 @@ Invert the direction of panning by scrolling	Vänd riktningen för panorering me
 Invert vertically	Invertera lodrätt
 Inverter or charge controller (devices with PV input data)	Växelriktare eller laddregulator (enheter med PV-ingångsdata)
 Isolines	Isolinjer
+It lies on a wire: the connection is not interrupted.	Den ligger på en ledning: förbindelsen är inte bruten.
 It stands through the working plane: the points in it are no part of the plane	Den står genom arbetsplanet: punkterna i den ingår inte i planet
 It takes the place of the bundled template of this name.	Den ersätter den medföljande mallen med detta namn.
 Items copied: {}	Kopierade element: {}
@@ -2017,6 +2024,7 @@ Next bigger tool	Närmast större verktyg
 Next free contact numbers on this device	Nästa lediga kontaktnummer på den här apparaten
 Next handle of the layout item being moved or placed	Nästa greppunkt för layoutelementet som flyttas eller placeras
 Next item	Nästa objekt
+Next multiple of	Nästa multipel av
 Next open pane	Nästa öppna panel
 Next page tab	Nästa sidflik
 Next pane	Nästa panel
@@ -2064,6 +2072,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Ingen makroruta passar filtret.
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
+No neighbour to adopt the tag from; it keeps the one it had	Ingen granne att överta beteckningen från; den tidigare behålls
 No numbers for	Inga nummer för
 No option fits the filter.	Inget alternativ matchar filtret.
 No other cabinet in the project	Inget annat skåp i projektet
@@ -2166,6 +2175,7 @@ Number of rungs	Antal stegpinnar
 Number pins	Numrera stift
 Number prefix	Nummerprefix
 Number terminals	Numrera plintar
+Number the pages with every generation	Numrera sidorna vid varje generering
 Number the parts	Numrera artiklarna
 Number wires	Numrera ledningar
 Number within the section if the target is in the same section	Nummer inom avsnittet om målet ligger i samma avsnitt
@@ -2180,6 +2190,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Av: över ett väderår är solskydden som inställda under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga. På: de förblir som inställda hela året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Av: klockorna går i den tidszon där tomtens longitud ligger. På: hur mycket de går före UTC anges, sommartid inräknad
 Offer it again	Erbjud igen
+Offset for every group	Förskjutning för varje grupp
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Förskjutning från en rad till nästa: nedåt för listor, åt sidan för rader bredvid varandra
 Older version: {}	Äldre version: {}
 Ollama (on this computer)	Ollama (på den här datorn)
@@ -2349,6 +2360,7 @@ PV array {} of building {}: {} modules	Solcellsfält {} i byggnad {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellsfält {} i byggnad {}: {} moduler, {} kWp
 PV arrays	Solcellsfält
 Pack	Skjut ihop
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Sida 12 och en förskjutning på 5 ger 20 för 10; 0: valfritt nummer
 Page back to main window	Sidan tillbaka till huvudfönstret
 Page beside the 3D view	Sidan bredvid 3D-vyn
 Page conditions	Sidvillkor
@@ -2358,6 +2370,7 @@ Page heading	Sidrubrik
 Page in new window	Sida i nytt fönster
 Page list, devices, parts, panel layout and settings	Sidlista, apparater, artiklar, skåplayout och inställningar
 Page name / number	Sidnamn / -nummer
+Page numbers	Sidnummer
 Page numbers count	Sidnumrering
 Page of the target	Målets sida
 Page properties…	Sidegenskaper…
@@ -2373,6 +2386,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}:
 Page {} is now page {}	Sida {} är nu sida {}
 Page {} locked	Sida {} låst
 Pages and templates using the frame follow	Sidor och mallar som använder ramen följer med
+Pages in the structure of their group	Sidor i gruppens struktur
 Pages of revision {}	Sidor i revision {}
 Pages of the panel layout and of buildings stay in their project	Sidor för skåplayout och byggnader stannar i sitt projekt
 Pages of the selected block	Sidor i det markerade blocket
@@ -3440,6 +3454,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Kommentaren eller markeringen finns inte längre i projektet
 The comparison scheme {} is not there any more	Jämförelseschemat {} finns inte längre
 The connection runs from {} to {} now	Förbindelsen går nu från {} till {}
+The connection was removed at the break point	Förbindelsen vid brytpunkten togs bort
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Förbindelserna ritas med lagrets linjetyp och linjetjocklek och med dess färg där de inte visar någon ledarfärg; att dölja lagret döljer dem inte
 The coordinates start from the page origin again	Koordinaterna utgår åter från sidans origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopian skapas från det läge som är sparat på projektservern. Ändringar som andra användare ännu inte har sparat ingår inte. Sessioner, lås och åtkomsträttigheter kopieras inte; originalet förblir som det är.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopian från den senaste sessionen kan innehålla ändringar som saknas i den reparerade mappen: den förblir öppen, och det reparerade projektet öppnas i ett eget fönster.
@@ -4020,6 +4036,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Utan godkännare frisläpps en ny revision direkt.
 Without bus system	Utan bussystem
 Without it, a report with no rows has no page. A block without groups always has one.	Utan den har en rapport utan rader ingen sida. Ett block utan grupper har alltid en.
+Without it, pages keep the names they have	Utan detta behåller sidorna sina namn
 Without picture	Utan bild
 Without power loss data: {}	Utan data om effektförlust: {}
 Without the page on the same page	Utan sidan på samma sida
@@ -4070,6 +4087,7 @@ always	alltid
 always last	alltid sist
 and {} more	och {} till
 any	valfritt
+automatic, or e.g. {report} {from} – {to}	automatiskt eller t.ex. {report} {from} – {to}
 both ends	båda ändarna
 built-in	inbyggd
 by hand	manuellt

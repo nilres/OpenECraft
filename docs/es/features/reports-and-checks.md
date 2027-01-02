@@ -149,6 +149,27 @@ actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyect
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
 
+**Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
+cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
+la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 12 con 5 y
+10 da 20), para la primera página o, con *Desplazamiento para cada grupo*, para cada
+regleta, conector o cable; las demás páginas de un grupo toman los números siguientes o se
+convierten en subpáginas (`20.1`). Sin ello, las páginas conservan sus nombres. La
+*Descripción de la página* admite los marcadores `{report}`, `{group}`, `{from}` y `{to}` (el
+grupo de la primera y la última fila de la página), `{page}`, `{pages}` y las columnas del
+informe por su encabezado, como en la primera fila: `{report} {from} – {to}`. *Páginas en la
+estructura de su grupo* coloca el esquema de bornes de `=A1+CAB1-X1` en `=A1+CAB1`; un
+identificador sin estructura se queda en la del bloque. El comando es `set_report_block` con
+`description`, `own_structure` y `numbering`.
+
+**Bloques que valen para algunos proyectos**: la *Condición* de un bloque de informe es un
+formato del proyecto (`project.name = "Line 1"`, cualquier propiedad del proyecto). Un bloque
+cuya condición no es verdadera no tiene páginas; así un proyecto plantilla puede contener dos
+portadas o listas de materiales y cada proyecto genera la de su cliente o su norma. Una
+condición que falla detiene la generación con su motivo y deja las páginas como están.
+`generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
+informe.
+
 **Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
 que un bloque de informes da a sus páginas lo sitúan en la estructura.
 `list_report_tree` lista los bloques como árbol por estos niveles (primero los niveles

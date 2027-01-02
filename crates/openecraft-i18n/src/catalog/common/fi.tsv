@@ -79,6 +79,7 @@ Bottom	Pohja
 Bottom with removable gland plate	Pohja irrotettavalla läpivientilevyllä
 Brake	Jarru
 Branches need a project folder	Haarat vaativat projektikansion
+Break point	Katkaisupiste
 Breaking capacity	Katkaisukyky
 Breaking capacity of {} below the fault current at the origin	Kohteen {} katkaisukyky alle liittymiskohdan vikavirran
 Bridge	Silta
@@ -238,6 +239,7 @@ Depth	Syvyys
 Descending	Laskeva
 Description	Kuvaus
 Description (for a whole page: default the page description)	Kuvaus (koko sivulle: oletuksena sivun kuvaus)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Luotujen sivujen kuvaus; {report}, {group}, {from}, {to}, {page}, {pages} ja aaltosulkeissa olevat sarakkeiden nimet korvataan; tyhjä: raportin otsikko ja ryhmä
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
@@ -351,6 +353,7 @@ Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Fluid power	Fluiditekniikka
 Format	Muoto
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektin muoto, joka kertoo koskeeko lohko projektia, esim. project.name = \"Line 1\"; lohkolla, joka ei koske, ei ole sivuja; tyhjä: koskee
 Forms and frames	Lomakkeet ja kehykset
 Frame	Kehys
 Frequency	Taajuus
@@ -1160,6 +1163,7 @@ The mounting layout shows no enclosure	Asennuskuva ei näytä yhtään koteloa
 The numbering scheme needs a name	Numerointikaava tarvitsee nimen
 The operation journal cannot be read: {}	Toimintolokia ei voida lukea: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
+The pages of a group take the function and location of its device tag instead of those of the block	Ryhmän sivut saavat toiminnon ja sijainnin ryhmän laitetunnuksesta eivätkä lohkosta
 The parameter {} is there twice	Parametri {} esiintyy kahdesti
 The part number must not be empty	Osanumero ei saa olla tyhjä
 The plugin Project management is switched off	Lisäosa Projektinhallinta on poistettu käytöstä

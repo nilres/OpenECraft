@@ -650,6 +650,7 @@ Branch {}	Zweig {}	Branche {}	Rama {}
 Branch {} of the project folder	Zweig {} des Projektordners	Branche {} du dossier de projet	Rama {} de la carpeta del proyecto
 Branches of the project folder: changes kept apart, reviewed and merged	Zweige des Projektordners: Änderungen getrennt gehalten, geprüft und zusammengeführt	Branches du dossier de projet : modifications gardées à part, revues et fusionnées	Ramas de la carpeta de proyecto: cambios mantenidos aparte, revisados y fusionados
 Branches of the repository	Zweige des Repositorys	Branches du dépôt	Ramas del repositorio
+Break point: automatic connections do not run across it; a connection drawn there is removed	Trennpunkt: automatische Verbindungen laufen nicht darüber; eine dort gezeichnete Verbindung wird entfernt	Point de coupure : les liaisons automatiques ne le traversent pas ; une liaison dessinée là est retirée	Punto de corte: las conexiones automáticas no lo atraviesan; una conexión dibujada allí se elimina
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Ausschaltvermögen gegen den Kurzschlussstrom an jedem Schutzorgan des Netzes, Abschaltung beim kleinsten Fehlerstrom am Ende seines Stromkreises, Kurzschlussfestigkeit der Leitungen und Selektivität zum vorgeschalteten Schutzorgan.	Pouvoir de coupure face au courant de court-circuit à chaque appareil de protection du réseau, coupure au courant de défaut minimal en bout de circuit, tenue au court-circuit des câbles et sélectivité avec l'appareil amont.	Poder de corte frente a la corriente de cortocircuito en cada dispositivo de protección de la red, desconexión con la corriente de defecto mínima al final de su circuito, resistencia al cortocircuito de los cables y selectividad con el dispositivo aguas arriba.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brücke: vier Verbindungslinien; die Verbindung kommt an einer Seite an und geht zu den drei anderen, zuerst zur gegenüberliegenden	Pont : quatre fils ; la liaison arrive d'un côté et va vers les trois autres, le côté opposé d'abord	Puente: cuatro cables; la conexión entra por un lado y va a los otros tres, primero al lado opuesto
 Bring forward	Eine Ebene nach vorn	Avancer	Traer adelante
@@ -884,6 +885,7 @@ Click a cable duct or routing path on the mounting plate (Esc: cancel)	Einen Kab
 Click a text or a cross reference: follow its link	Klick auf einen Text oder Querverweis: seinem Link folgen	Clic sur un texte ou un renvoi : suivre son lien	Clic en un texto o una referencia cruzada: seguir su enlace
 Click a wire, cable or tube	Verbindung anklicken	Cliquer sur un fil, câble ou tube	Clic en un hilo, cable o tubo
 Click an element in the drawing to edit it.	Klicken Sie auf ein Element in der Zeichnung, um es zu bearbeiten.	Cliquez sur un élément du dessin pour le modifier.	Haz clic en un elemento del dibujo para editarlo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Zwischen zwei Anschlüsse klicken: über den Trennpunkt läuft keine automatische Verbindung, eine dort gezeichnete wird entfernt · Esc oder Rechtsklick beendet	Cliquer entre deux points de raccordement : aucune liaison automatique ne traverse le point de coupure, celle dessinée là est retirée · Échap ou clic droit pour terminer	Haga clic entre dos puntos de conexión: ninguna conexión automática atraviesa el punto de corte, la dibujada allí se elimina · Esc o clic derecho para terminar
 Click both ends of the diameter, then the side of the semicircle	Beide Enden des Durchmessers anklicken, dann die Seite des Halbkreises	Cliquez sur les deux extrémités du diamètre, puis du côté du demi-cercle	Haz clic en los dos extremos del diámetro y después en el lado del semicírculo
 Click centre, then a point on the circle	Klicken Sie auf den Mittelpunkt, dann auf einen Punkt des Kreises	Cliquez sur le centre, puis sur un point du cercle	Haz clic en el centro y luego en un punto del círculo
 Click in a room	In einen Raum klicken	Cliquez dans une pièce	Haga clic en una sala
@@ -1517,6 +1519,7 @@ Dissolve	Auflösen	Dissoudre	Disolver
 Distance	Abstand	Distance	Distancia
 Distance between rungs (mm)	Abstand der Sprossen (mm)	Distance entre les barreaux (mm)	Distancia entre peldaños (mm)
 Distance from devices, rails and busbars	Abstand zu Geräten, Schienen und Sammelschienen	Distance aux appareils, rails et jeux de barres	Distancia a aparatos, carriles y barras colectoras
+Distance from the last page before the block; 1: the next number	Abstand zur letzten Seite vor dem Block; 1: die nächste Nummer	Distance depuis la dernière page avant le bloc ; 1 : le numéro suivant	Distancia desde la última página antes del bloque; 1: el número siguiente
 Distance in mm	Abstand in mm	Distance en mm	Distancia en mm
 Distance of signals and fluids from power	Abstand von Signalen und Fluiden zur Energie	Distance des signaux et fluides à la puissance	Distancia de señales y fluidos a la potencia
 Distance of the dimension line on the page	Abstand der Maßlinie auf der Seite	Distance de la ligne de cote sur la page	Distancia de la línea de cota en la página
@@ -1546,6 +1549,7 @@ Dock	Andocken	Ancrer	Acoplar
 Dock pane	Fenster andocken	Ancrer le panneau	Acoplar panel
 Docked to	Angedockt an	Ancré à	Acoplado a
 Document {} embedded ({})	Dokument {} eingebettet ({})	Document {} intégré ({})	Documento {} incrustado ({})
+Does not apply to this project	Gilt nicht für dieses Projekt	Ne s'applique pas à ce projet	No se aplica a este proyecto
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installiert das heruntergeladene Update nicht, wenn Sie OpenECraft diesmal schließen; es wird beim nächsten Start wieder angeboten	N'installe pas la mise à jour téléchargée quand vous fermez OpenECraft cette fois ; elle est proposée de nouveau au prochain démarrage	No instala la actualización descargada al cerrar OpenECraft esta vez; se ofrece de nuevo en el próximo inicio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Bietet diese Version von OpenECraft nicht mehr an; eine neuere wird wie bisher angeboten	Ne propose plus cette version d'OpenECraft ; une version plus récente est proposée comme avant	No vuelve a ofrecer esta versión de OpenECraft; una más reciente se ofrece como antes
 Done ones too	Auch erledigte	Aussi les terminés	También los terminados
@@ -1744,6 +1748,7 @@ End	Ende	Fin	Fin
 End angle	Endwinkel	Angle d'arrivée	Ángulo final
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endhalter und Abschlussdeckel aus den technischen Daten der Klemmenartikel (End bracket, End plate)	Butées d'arrêt et flasques d'extrémité d'après les données techniques des articles de bornes (End bracket, End plate)	Soportes finales y tapas finales según los datos técnicos de los artículos de bornas (End bracket, End plate)
 End editing	Bearbeiten beenden	Terminer l'édition	Terminar la edición
+End of a move: adopted device tags stay as they are	Ende einer Verschiebung: übernommene Kennzeichen bleiben, wie sie sind	Fin d'un déplacement : les repères repris restent tels quels	Final de un movimiento: los identificadores adoptados se quedan como están
 End of the arc	Bogenende	Fin de l'arc	Fin del arco
 End point	Endpunkt	Point d'arrivée	Punto final
 End the section	Schnitt beenden	Terminer la coupe	Terminar el corte
@@ -2050,6 +2055,7 @@ Furniture	Möbel	Mobilier	Mobiliario
 Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de travail	Mobiliario y áreas de tarea
 Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobachter	Mobilier, zones de travail et observateurs	Mobiliario, áreas de tarea y observadores
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
+Further pages of a group as subpages (20.1, 20.2)	Weitere Seiten einer Gruppe als Unterseiten (20.1, 20.2)	Autres pages d'un groupe comme sous-pages (20.1, 20.2)	Demás páginas de un grupo como subpáginas (20.1, 20.2)
 Further placement of the function on page {}	Weitere Platzierung der Funktion auf Seite {}	Placement supplémentaire de la fonction à la page {}	Colocación adicional de la función en la página {}
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
 Gallery	Galerie	Galerie	Galería
@@ -2403,6 +2409,7 @@ It is no longer generated: no run lists, changes or draws it again	Es wird nicht
 It is the part of the strip now: these terminals without a part of their own take it too: {}	Er ist jetzt der Artikel der Leiste: Diese Klemmen ohne eigenen Artikel erhalten ihn auch: {}	C'est maintenant l'article du bornier : ces bornes sans article propre le prennent aussi : {}	Ahora es el artículo de la regleta: estos bornes sin artículo propio también lo toman: {}
 It keeps its way as control points of its own	Sie behält ihren Weg als eigene Stützpunkte	Il garde son chemin sous forme de points de passage propres	Conserva su camino como puntos de paso propios
 It leaves this route here; the automatic routing lays the way on	Sie verlässt diese Verbindung hier; weiter verlegt die Automatik	Il quitte ce parcours ici ; le routage automatique pose la suite	Aquí deja este recorrido; el enrutado automático sigue
+It lies on a wire: the connection is not interrupted.	Er liegt auf einer Leitung: die Verbindung ist nicht unterbrochen.	Il est sur un fil : la liaison n'est pas interrompue.	Está sobre un hilo: la conexión no se interrumpe.
 It only reads the project.	Es liest das Projekt nur.	Il ne fait que lire le projet.	Solo lee el proyecto.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Es läuft mit Ihren Rechten und kann Maschinen im Netzwerk erreichen. Starten Sie es nur, wenn Sie seinem Plugin vertrauen.	Il s'exécute avec vos droits et peut atteindre des machines du réseau. Ne le lancez que si vous faites confiance à son plugin.	Se ejecuta con sus permisos y puede llegar a máquinas de la red. Inícielo solo si confía en su plugin.
 It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
@@ -3018,6 +3025,7 @@ Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem
 Next free number: the last digits counted on; for an empty field the first free one of the wire numbering	Nächste freie Nummer: die letzten Ziffern weitergezählt; bei leerem Feld die erste freie der Leitungsnummerierung	Prochain numéro libre : les derniers chiffres comptés plus loin ; pour un champ vide, le premier libre de la numérotation des fils	Siguiente número libre: las últimas cifras contadas en adelante; con el campo vacío, el primero libre de la numeración de hilos
 Next handle of the layout item being moved or placed	Nächster Anfasspunkt des Layout-Elements, das verschoben oder platziert wird	Point d'accroche suivant de l'élément d'implantation déplacé ou placé	Siguiente punto de agarre del elemento de disposición que se mueve o coloca
 Next item	Nächstes Teil	Élément suivant	Elemento siguiente
+Next multiple of	Nächstes Vielfaches von	Multiple suivant de	Siguiente múltiplo de
 Next open pane	Nächstes offenes Fenster	Panneau ouvert suivant	Siguiente panel abierto
 Next page tab	Nächste Seitenregisterkarte	Onglet de page suivant	Pestaña de página siguiente
 Next pane	Nächstes Fenster	Panneau suivant	Panel siguiente
@@ -3099,6 +3107,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Kein Makrokasten passt zum Filter.	Aucune boîte de macro ne correspond au filtre.	Ninguna caja de macro coincide con el filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
+No neighbour to adopt the tag from; it keeps the one it had	Kein Nachbar, von dem das Kennzeichen übernommen werden kann; das bisherige bleibt	Aucun voisin dont reprendre le repère ; il garde celui qu'il avait	No hay vecino del que adoptar el identificador; conserva el que tenía
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
 No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
 No option fits the filter.	Keine Option passt zum Filter.	Aucune option ne correspond au filtre.	Ninguna opción coincide con el filtro.
@@ -3256,6 +3265,7 @@ Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Núme
 Number pins	Pins nummerieren	Numéroter les broches	Numerar pines
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number terminals	Klemmen nummerieren	Numéroter les bornes	Numerar bornes
+Number the pages with every generation	Seiten bei jedem Erzeugen nummerieren	Numéroter les pages à chaque génération	Numerar las páginas en cada generación
 Number the parts	Artikel nummerieren	Numéroter les articles	Numerar los artículos
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number the slots	Steckplätze nummerieren	Numéroter les emplacements	Numerar las ranuras
@@ -3282,6 +3292,7 @@ Off: the clocks run in the time zone the longitude of the plot lies in. On: what
 Off: the colour of the revision style's mark, else the highlight colour	Aus: die Farbe der Markierung des Revisionsstils, sonst die Hervorhebungsfarbe	Désactivé : la couleur de la marque du style de révision, sinon la couleur de surbrillance	Desactivado: el color de la marca del estilo de revisión; si no, el color de resaltado
 Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
+Offset for every group	Versatz für jede Gruppe	Décalage pour chaque groupe	Desplazamiento para cada grupo
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Versatz von einer Zeile zur nächsten: nach unten für Listen, seitlich für nebeneinanderliegende Zeilen	Décalage d'une ligne à la suivante : vers le bas pour les listes, sur le côté pour des lignes côte à côte	Desplazamiento de una fila a la siguiente: hacia abajo para listas, hacia el lado para filas una junto a otra
 Older	Älter	Plus anciens	Más antiguos
 Older in the source	Älter in der Quelle	Plus ancien dans la source	Más antiguo en el origen
@@ -3508,6 +3519,7 @@ PV array {} of building {}: {} modules	PV-Anlage {} von Gebäude {}: {} Module	C
 PV array {} of building {}: {} modules, {} kWp	PV-Anlage {} von Gebäude {}: {} Module, {} kWp	Champ photovoltaïque {} du bâtiment {} : {} modules, {} kWc	Campo fotovoltaico {} del edificio {}: {} módulos, {} kWp
 PV arrays	PV-Anlagen	Champs photovoltaïques	Campos fotovoltaicos
 Pack	Zusammenschieben	Serrer	Juntar
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Seite 12 und ein Versatz von 5 ergeben bei 10 die 20; 0: jede Nummer	La page 12 et un décalage de 5 donnent 20 pour 10 ; 0 : n'importe quel numéro	La página 12 y un desplazamiento de 5 dan 20 para 10; 0: cualquier número
 Page back to main window	Seite zurück ins Hauptfenster	Remettre la page dans la fenêtre principale	Devolver la página a la ventana principal
 Page beside the 3D view	Seite neben der 3D-Ansicht	Page à côté de la vue 3D	Página junto a la vista 3D
 Page conditions	Seitenbedingungen	Conditions de page	Condiciones de página
@@ -3518,6 +3530,7 @@ Page heading	Seitenüberschrift	Titre de la page	Encabezado de la página
 Page in new window	Seite in neuem Programmfenster	Page dans une nouvelle fenêtre	Página en una ventana nueva
 Page list, devices, parts, panel layout and settings	Seitenliste, Geräte, Artikel, Schaltschrankaufbau und Einstellungen	Liste des pages, appareils, articles, implantation d'armoire et paramètres	Lista de páginas, dispositivos, artículos, montaje del armario y ajustes
 Page name / number	Seitenname / -nummer	Nom / numéro de page	Nombre / número de página
+Page numbers	Seitennummern	Numéros de page	Números de página
 Page numbers count	Seitennummern zählen	Les numéros de page comptent	Los números de página cuentan
 Page of the report block {}	Seite des Berichtsblocks {}	Page du bloc de rapports {}	Página del bloque de informes {}
 Page of the target	Seite des Ziels	Page de la cible	Página del destino
@@ -3540,6 +3553,7 @@ Page, Insert center and properties	Seite, Einfügezentrum und Eigenschaften	Page
 Pages and structure	Seiten und Struktur	Pages et structure	Páginas y estructura
 Pages and templates using the frame follow	Seiten und Vorlagen mit diesem Rahmen ziehen mit	Les pages et modèles utilisant ce cadre suivent	Las páginas y plantillas que usan el marco lo siguen
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Für Zeilen, die nicht passen, werden nach dieser Seite Seiten angefügt und wieder entfernt, wenn es weniger Zeilen werden	Des pages sont ajoutées après celle-ci pour les lignes qui ne tiennent pas, et retirées quand les lignes diminuent	Se añaden páginas tras esta para las filas que no caben y se quitan de nuevo cuando hay menos filas
+Pages in the structure of their group	Seiten in der Struktur ihrer Gruppe	Pages dans la structure de leur groupe	Páginas en la estructura de su grupo
 Pages of revision {}	Seiten der Revision {}	Pages de la révision {}	Páginas de la revisión {}
 Pages of the panel layout and of buildings stay in their project	Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Les pages d'implantation et des bâtiments restent dans leur projet	Las páginas de montaje y de edificios permanecen en su proyecto
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
@@ -5163,6 +5177,8 @@ The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a é
 The comparison, numbering, import and export schemes of the project: new, copy, edit, delete, import and export	Die Vergleichs-, Nummerierungs-, Import- und Exportschemata des Projekts: neu, kopieren, bearbeiten, löschen, importieren und exportieren	Les schémas de comparaison, de numérotation, d'importation et d'exportation du projet : créer, copier, modifier, supprimer, importer et exporter	Los esquemas de comparación, numeración, importación y exportación del proyecto: crear, copiar, editar, eliminar, importar y exportar
 The conductor that connects touchable metal parts with earth so that a fault is switched off. It is green and yellow in IEC countries.	Der Leiter, der berührbare Metallteile mit Erde verbindet, damit ein Fehler abgeschaltet wird. In IEC-Ländern ist er grün-gelb.	Le conducteur qui relie les parties métalliques accessibles à la terre pour qu'un défaut soit coupé. Il est vert et jaune dans les pays IEC.	El conductor que une las partes metálicas accesibles con tierra para que se desconecte un fallo. Es verde y amarillo en los países IEC.
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
+The connection was removed at the break point	Die Verbindung am Trennpunkt wurde entfernt	La liaison a été retirée au point de coupure	La conexión se eliminó en el punto de corte
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Die Verbindungen werden mit Linienart und Linienstärke der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen; das Ausblenden der Ebene blendet sie nicht aus	Les liaisons sont dessinées avec le type et l'épaisseur de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil ; masquer le calque ne les masque pas	Las conexiones se dibujan con el tipo y el grosor de línea de la capa, y con su color donde no muestran un color de cable; ocultar la capa no las oculta
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Auf diesen Linien rasten die Stützpunkte aller Leitungen, Kabel und Schläuche ein, auf allen Flächen eines Gehäuses auf denselben; 0: keins	Les points de passage de tous les fils, câbles et tubes s'accrochent à ces lignes, les mêmes sur toutes les faces d'une enveloppe ; 0 : aucune	Los puntos de paso de todos los hilos, cables y tubos se ajustan a estas líneas, las mismas en todas las caras de una envolvente; 0: ninguna
 The conversion cannot be applied, the column is not imported: {}	Die Umrechnung lässt sich nicht anwenden, die Spalte wird nicht importiert: {}	La conversion ne peut pas être appliquée, la colonne n'est pas importée : {}	No se puede aplicar la conversión, la columna no se importa: {}
 The coordinates start from the page origin again	Die Koordinaten beginnen wieder am Ursprung der Seite	Les coordonnées repartent de l'origine de la page	Las coordenadas vuelven a partir del origen de la página
@@ -6083,6 +6099,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Ohne Genehmiger wird eine neue Revision direkt freigegeben.	Sans approbateurs, une nouvelle révision est diffusée directement.	Sin aprobadores, una nueva revisión se libera directamente.
 Without bus system	Ohne Bussystem	Sans système de bus	Sin sistema de bus
 Without it, a report with no rows has no page. A block without groups always has one.	Ohne sie hat ein Bericht ohne Zeilen keine Seite. Ein Block ohne Gruppen hat immer eine.	Sans elle, un rapport sans lignes n'a pas de page. Un bloc sans groupes en a toujours une.	Sin ella, un informe sin filas no tiene página. Un bloque sin grupos siempre tiene una.
+Without it, pages keep the names they have	Ohne sie behalten die Seiten ihre Namen	Sans cela, les pages gardent leur nom	Sin ello, las páginas conservan sus nombres
 Without line weights	Ohne Linienstärken	Sans épaisseurs de ligne	Sin grosores de línea
 Without picture	Ohne Bild	Sans image	Sin imagen
 Without power loss data: {}	Ohne Angabe der Verlustleistung: {}	Sans puissance dissipée : {}	Sin datos de potencia disipada: {}
@@ -6163,6 +6180,7 @@ and {} more	und {} weitere	et {} de plus	y {} más
 and {} more objects	und {} weitere Objekte	et {} autres objets	y {} objetos más
 any	beliebig	quelconque	cualquiera
 automatic cut-out; MCB; breaker	Leitungsschutzschalter; LS-Schalter; Automat	coupe-circuit automatique; disjoncteur modulaire; MCB	magnetotérmico; cortacircuito automático; MCB
+automatic, or e.g. {report} {from} – {to}	automatisch oder z. B. {report} {from} – {to}	automatique, ou p. ex. {report} {from} – {to}	automático, o p. ej. {report} {from} – {to}
 back panel; sub-panel; back plate	Rückwand; Einbauplatte; Montageblech	platine; fond d'armoire; tôle de montage	panel trasero; placa posterior; chapa de montaje
 both ends	beide Enden	les deux extrémités	ambos extremos
 built-in	eingebaut	intégrée	integrada

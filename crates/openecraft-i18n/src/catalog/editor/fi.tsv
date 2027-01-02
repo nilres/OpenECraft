@@ -607,6 +607,7 @@ Branch {}	Haara {}
 Branch {} of the project folder	Projektikansion haara {}
 Branches of the project folder: changes kept apart, reviewed and merged	Projektikansion haarat: muutokset pidetään erillään, tarkastetaan ja yhdistetään
 Branches of the repository	Tietovaraston haarat
+Break point: automatic connections do not run across it; a connection drawn there is removed	Katkaisupiste: automaattiset yhteydet eivät kulje sen yli; siihen piirretty yhteys poistetaan
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Katkaisukyky oikosulkuvirtaa vastaan verkon jokaisessa suojalaitteessa, poiskytkentä pienimmällä vikavirralla piirin lopussa, kaapelien oikosulkukestoisuus ja selektiivisyys edeltävään laitteeseen.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Silta: neljä johdinta; liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle
 Bring forward	Siirrä eteenpäin
@@ -830,6 +831,7 @@ Click a cable duct or routing path on the mounting plate (Esc: cancel)	Napsauta 
 Click a text or a cross reference: follow its link	Tekstin tai ristiviittauksen napsautus: seuraa sen linkkiä
 Click a wire, cable or tube	Napsauta johtoa, kaapelia tai putkea
 Click an element in the drawing to edit it.	Napsauta piirustuksen elementtiä muokataksesi sitä.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Napsauta kahden liitäntäpisteen väliä: mikään automaattinen yhteys ei kulje katkaisupisteen yli, siihen piirretty poistetaan · Esc tai oikea napsautus lopettaa
 Click both ends of the diameter, then the side of the semicircle	Napsauta halkaisijan molempia päitä ja sitten puoliympyrän puolta
 Click centre, then a point on the circle	Napsauta keskipistettä ja sitten ympyrän pistettä
 Click in a room	Napsauta tilaan
@@ -1420,6 +1422,7 @@ Dissolve	Pura
 Distance	Etäisyys
 Distance between rungs (mm)	Askelmien väli (mm)
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance from the last page before the block; 1: the next number	Etäisyys lohkoa edeltävästä sivusta; 1: seuraava numero
 Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the line	Viivan etäisyys
@@ -1448,6 +1451,7 @@ Dock	Telakoi
 Dock pane	Telakoi ruutu
 Docked to	Telakoitu kohteeseen
 Document {} embedded ({})	Dokumentti {} upotettu ({})
+Does not apply to this project	Ei koske tätä projektia
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Ei asenna ladattua päivitystä, kun suljet OpenECraftin tällä kertaa; se tarjotaan uudelleen seuraavalla käynnistyskerralla
 Does not offer this release of OpenECraft again; a newer one is offered as before	Ei tarjoa tätä OpenECraftin versiota uudelleen; uudempi tarjotaan kuten ennenkin
 Done ones too	Myös valmiit
@@ -1636,6 +1640,7 @@ End	Loppu
 End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
 End editing	Lopeta muokkaus
+End of a move: adopted device tags stay as they are	Siirron loppu: periytyneet laitetunnukset pysyvät ennallaan
 End of the arc	Kaaren loppu
 End point	Loppupiste
 End treatment of the connectors	Liittimien päänkäsittely
@@ -1925,6 +1930,7 @@ Furniture	Kalusteet
 Furniture and task areas	Kalusteet ja tehtäväalueet
 Furniture, task areas and observers	Kalusteet, tehtäväalueet ja tarkkailijat
 Further devices	Muut laitteet
+Further pages of a group as subpages (20.1, 20.2)	Ryhmän muut sivut alasivuina (20.1, 20.2)
 Further placement of the function on page {}	Sivulla {} olevan toiminnon lisäsijoitus
 Further project settings	Muut projektin asetukset
 Gallery	Galleria
@@ -2263,6 +2269,7 @@ It is no longer generated: no run lists, changes or draws it again	Sitä ei enä
 It is the part of the strip now: these terminals without a part of their own take it too: {}	Se on nyt riman osa: myös nämä riviliittimet, joilla ei ole omaa osaa, ottavat sen käyttöön: {}
 It keeps its way as control points of its own	Se säilyttää reittinsä omina ohjauspisteinään
 It leaves this route here; the automatic routing lays the way on	Se eroaa tässä tästä reitistä; automaattinen reititys jatkaa siitä eteenpäin
+It lies on a wire: the connection is not interrupted.	Se on johtimen päällä: yhteys ei ole katkaistu.
 It only reads the project.	Se vain lukee projektia.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Se toimii sinun oikeuksillasi ja voi tavoittaa verkon koneita. Käynnistä se vain, jos luotat sen laajennukseen.
 It stands through the working plane: the points in it are no part of the plane	Se seisoo työtason läpi: sen pisteet eivät kuulu tasoon
@@ -2849,6 +2856,7 @@ Next bigger tool	Seuraavaksi suurempi työkalu
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
+Next multiple of	Seuraava monikerta luvulle
 Next open pane	Seuraava avoin ruutu
 Next page tab	Seuraava sivuvälilehti
 Next pane	Seuraava ruutu
@@ -2928,6 +2936,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
+No neighbour to adopt the tag from; it keeps the one it had	Ei naapuria, jolta tunnuksen voisi periä; entinen säilyy
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
 No option fits the filter.	Mikään vaihtoehto ei vastaa suodatinta.
@@ -3077,6 +3086,7 @@ Number of rungs	Askelmien määrä
 Number pins	Numeroi nastat
 Number prefix	Numeron etuliite
 Number terminals	Numeroi riviliittimet
+Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
 Number the slots	Numeroi paikat
@@ -3101,6 +3111,7 @@ Off: the clocks run in the time zone the longitude of the plot lies in. On: what
 Off: the colour of the revision style's mark, else the highlight colour	Pois: revisiotyylin merkinnän väri, muuten korostusväri
 Offer it again	Tarjoa uudelleen
 Offset	Siirtymä
+Offset for every group	Siirtymä jokaiselle ryhmälle
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Siirtymä rivistä seuraavaan: alaspäin luetteloille, sivuttain vierekkäisille riveille
 Older	Vanhempi
 Older in the source	Vanhempi lähteessä
@@ -3316,6 +3327,7 @@ PV array {} of building {}: {} modules	Aurinkopaneelikenttä {}, rakennus {}: {}
 PV array {} of building {}: {} modules, {} kWp	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia, {} kWp
 PV arrays	Aurinkopaneelikentät
 Pack	Siirrä yhteen
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Sivu 12 ja siirtymä 5 antavat luvulla 10 sivun 20; 0: mikä tahansa numero
 Page back to main window	Sivu takaisin pääikkunaan
 Page beside the 3D view	Sivu 3D-näkymän vieressä
 Page conditions	Sivuehdot
@@ -3325,6 +3337,7 @@ Page heading	Sivun otsikko
 Page in new window	Sivu uudessa ikkunassa
 Page list, devices, parts, panel layout and settings	Sivuluettelo, laitteet, osat, kaappiasennus ja asetukset
 Page name / number	Sivun nimi / numero
+Page numbers	Sivunumerot
 Page numbers count	Sivunumerointi
 Page of the report block {}	Raporttilohkon {} sivu
 Page of the target	Kohteen sivu
@@ -3347,6 +3360,7 @@ Page, Insert center and properties	Sivu, Lisäyskeskus ja ominaisuudet
 Pages and structure	Sivut ja rakenne
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Tämän sivun perään lisätään sivuja riveille, jotka eivät mahdu, ja niitä poistetaan jälleen rivimäärän pienentyessä
+Pages in the structure of their group	Sivut ryhmänsä rakenteessa
 Pages of revision {}	Revision {} sivut
 Pages of the panel layout and of buildings stay in their project	Kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Pages of the selected block	Valitun lohkon sivut
@@ -4892,6 +4906,8 @@ The comparison failed: {}	Vertailu epäonnistui: {}
 The comparison scheme {} is not there any more	Vertailukaaviota {} ei enää ole
 The comparison was stopped.	Vertailu pysäytettiin.
 The connection runs from {} to {} now	Liitäntä kulkee nyt kohteesta {} kohteeseen {}
+The connection was removed at the break point	Yhteys poistettiin katkaisupisteestä
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Yhteydet piirretään tason viivatyypillä ja viivanpaksuudella ja sen värillä siellä, missä ne eivät näytä johtoväriä; tason piilottaminen ei piilota niitä
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Kaikkien johtojen, kaapeleiden ja putkien ohjauspisteet tarttuvat näihin viivoihin samalla tavoin kotelon kaikilla pinnoilla; 0: ei käytössä
 The conversion cannot be applied, the column is not imported: {}	Muunnosta ei voi käyttää, saraketta ei tuoda: {}
 The coordinates start from the page origin again	Koordinaatit alkavat taas sivun origosta
@@ -5752,6 +5768,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää
 Without it, a report with no rows has no page. A block without groups always has one.	Ilman sitä raportilla, jossa ei ole rivejä, ei ole sivua. Lohkolla ilman ryhmiä on aina sivu.
+Without it, pages keep the names they have	Ilman tätä sivut säilyttävät nimensä
 Without line weights	Ilman viivanpaksuuksia
 Without picture	Ilman kuvaa
 Without power loss data: {}	Ilman häviötehotietoja: {}
@@ -5827,6 +5844,7 @@ always last	aina viimeinen
 and {} more	ja {} muuta
 and {} more objects	ja {} muuta kohdetta
 any	mikä tahansa
+automatic, or e.g. {report} {from} – {to}	automaattinen tai esim. {report} {from} – {to}
 both ends	molemmat päät
 built-in	sisäinen
 by hand	käsin

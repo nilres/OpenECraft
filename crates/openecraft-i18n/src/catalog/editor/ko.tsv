@@ -402,6 +402,7 @@ Bottom right	오른쪽 아래
 Bottom right corner	오른쪽 아래 모서리
 Boundary	경계
 Boxes	박스
+Break point: automatic connections do not run across it; a connection drawn there is removed	분리점: 자동 연결이 이 점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	전원의 각 보호 장치에서 단락 전류 대비 차단 용량, 회로 끝의 최소 고장 전류에서의 차단, 케이블의 단락 내량 및 상위 장치와의 선택 차단.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	브리지: 네 연결선. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽으로 갑니다
 Bring forward	앞으로 가져오기
@@ -543,6 +544,7 @@ Clearance	이격 거리
 Click	클릭
 Click a text or a cross reference: follow its link	텍스트 또는 상호 참조 클릭: 링크 열기
 Click an element in the drawing to edit it.	도면의 요소를 클릭하여 편집하세요.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	두 연결점 사이를 클릭합니다: 자동 연결이 분리점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다 · Esc 또는 오른쪽 클릭으로 종료
 Click both ends of the diameter, then the side of the semicircle	지름의 양 끝을 클릭한 다음 반원의 방향을 클릭하세요
 Click centre, then a point on the circle	중심을 클릭한 후 원 위의 점을 클릭하세요
 Click in a room to place {}	방을 클릭하여 {} 배치
@@ -929,6 +931,7 @@ Dissolve	해제
 Distance	거리
 Distance between rungs (mm)	가로줄 간격(mm)
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
+Distance from the last page before the block; 1: the next number	블록 앞 마지막 페이지와의 간격. 1: 다음 번호
 Distance in mm	거리(mm)
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the line	선의 거리
@@ -950,6 +953,7 @@ Do the gesture…	제스처를 하세요…
 Dock	도킹
 Dock pane	창 도킹
 Document {} embedded ({})	문서 {} 포함됨({})
+Does not apply to this project	이 프로젝트에 적용되지 않음
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
 Done ones too	완료된 항목 포함
@@ -1090,6 +1094,7 @@ Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
 End	끝
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	단자 부품의 기술 데이터(End bracket, End plate)에서 가져온 엔드 브래킷과 엔드 플레이트
+End of a move: adopted device tags stay as they are	이동 끝: 가져온 장치 태그가 그대로 유지됩니다
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
@@ -1286,6 +1291,7 @@ Furniture	가구
 Furniture and task areas	가구와 작업 영역
 Furniture, task areas and observers	가구, 작업 영역, 관찰자
 Further devices	추가 장치
+Further pages of a group as subpages (20.1, 20.2)	그룹의 다음 페이지를 하위 페이지로 (20.1, 20.2)
 Further placement of the function on page {}	{} 페이지에 있는 기능의 추가 배치
 Further project settings	기타 프로젝트 설정
 Gap	간격
@@ -1534,6 +1540,7 @@ Invert the direction of panning by scrolling	스크롤 이동 방향 반전
 Invert vertically	세로 방향 반전
 Inverter or charge controller (devices with PV input data)	인버터 또는 충전 컨트롤러 (태양광 입력 데이터가 있는 장치)
 Isolines	등조도선
+It lies on a wire: the connection is not interrupted.	전선 위에 있습니다: 연결이 분리되지 않았습니다.
 It stands through the working plane: the points in it are no part of the plane	작업면을 관통해 서 있음: 그 안의 점은 작업면에 속하지 않습니다
 It takes the place of the bundled template of this name.	이 이름의 기본 제공 템플릿을 대신합니다.
 Items copied: {}	복사한 요소: {}
@@ -1963,6 +1970,7 @@ Next bigger tool	다음으로 큰 공구
 Next free contact numbers on this device	이 장치의 다음 빈 접점 번호
 Next handle of the layout item being moved or placed	이동하거나 배치하는 레이아웃 항목의 다음 기준점
 Next item	다음 항목
+Next multiple of	다음 배수
 Next open pane	다음 열린 창
 Next page tab	다음 페이지 탭
 Next pane	다음 창
@@ -2010,6 +2018,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	필터에 맞는 매크로 박스가 없습니다.
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
+No neighbour to adopt the tag from; it keeps the one it had	태그를 가져올 이웃이 없습니다. 이전 태그를 유지합니다
 No numbers for	번호를 붙이지 않을 대상
 No option fits the filter.	필터와 일치하는 옵션이 없습니다.
 No other cabinet in the project	프로젝트에 다른 외함이 없음
@@ -2105,6 +2114,7 @@ Number of rungs	가로줄 수
 Number pins	핀 번호 지정
 Number prefix	번호 접두사
 Number terminals	단자 번호 지정
+Number the pages with every generation	생성할 때마다 페이지 번호 매기기
 Number the parts	부품에 번호 지정
 Number wires	전선 번호 지정
 Numbering	번호 지정
@@ -2118,6 +2128,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
 Offer it again	다시 제안
+Offset for every group	그룹마다 오프셋
 Offset from one row to the next: downwards for lists, sideways for rows side by side	한 행에서 다음 행까지의 오프셋: 목록은 아래쪽, 나란히 놓인 행은 옆쪽
 Older version: {}	이전 버전: {}
 Ollama (on this computer)	Ollama(이 컴퓨터)
@@ -2284,6 +2295,7 @@ PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: �
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
 Pack	붙이기
+Page 12 and an offset of 5 give 20 for 10; 0: any number	페이지 12, 오프셋 5, 배수 10이면 20. 0: 모든 번호
 Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
@@ -2293,6 +2305,7 @@ Page heading	페이지 제목
 Page in new window	새 창에서 페이지
 Page list, devices, parts, panel layout and settings	페이지 목록, 장치, 부품, 패널 레이아웃 및 설정
 Page name / number	페이지 이름 / 번호
+Page numbers	페이지 번호
 Page numbers count	페이지 번호 매기기
 Page properties…	페이지 속성…
 Page template {} saved	페이지 템플릿 {} 저장됨
@@ -2307,6 +2320,7 @@ Page {} is locked by {}: nothing can be copied onto it.	페이지 {}이(가) {}�
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
 Page {} locked	페이지 {} 잠김
 Pages and templates using the frame follow	이 프레임을 사용하는 페이지와 템플릿이 따라갑니다
+Pages in the structure of their group	페이지를 그룹의 구조에 배치
 Pages of revision {}	개정 {}의 페이지
 Pages of the panel layout and of buildings stay in their project	패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
 Pages of the selected block	선택한 블록의 페이지
@@ -3335,6 +3349,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
+The connection was removed at the break point	분리점의 연결을 제거했습니다
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	연결은 레이어의 선 종류와 선 두께로 그려지고, 전선 색상을 표시하지 않는 곳에서는 레이어의 색상으로 그려집니다. 레이어를 숨겨도 연결은 숨겨지지 않습니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.
@@ -3900,6 +3916,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	승인자가 없으면 새 개정이 바로 릴리스됩니다.
 Without bus system	버스 시스템 없음
 Without it, a report with no rows has no page. A block without groups always has one.	이 옵션이 없으면 행이 없는 보고서에는 페이지가 없습니다. 그룹이 없는 블록에는 항상 페이지가 있습니다.
+Without it, pages keep the names they have	선택하지 않으면 페이지 이름이 유지됩니다
 Without picture	이미지가 없을 때
 Without power loss data: {}	전력 손실 데이터 없음: {}
 Without the page on the same page	같은 페이지에서는 페이지 없이
@@ -3946,6 +3963,7 @@ always	항상
 always last	항상 마지막
 and {} more	외 {}개
 any	제한 없음
+automatic, or e.g. {report} {from} – {to}	자동 또는 예: {report} {from} – {to}
 both ends	양쪽 끝
 built-in	기본 제공
 by hand	수동

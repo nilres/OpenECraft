@@ -59,6 +59,7 @@ Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
 Brake	Broms
+Break point	Brytpunkt
 Breaking capacity	Brytförmåga
 Breaking capacity of {} below the fault current at the origin	Brytförmåga för {} under felströmmen vid matningspunkten
 Bridge	Brygga
@@ -203,6 +204,7 @@ Depth	Djup
 Descending	Fallande
 Description	Beskrivning
 Description (for a whole page: default the page description)	Beskrivning (för en hel sida: standard är sidbeskrivningen)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivning av de genererade sidorna; {report}, {group}, {from}, {to}, {page}, {pages} och kolumnnamn inom klamrar ersätts; tomt: rapportens titel med gruppen
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
@@ -297,6 +299,7 @@ Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat som säger om blocket gäller, t.ex. project.name = \"Line 1\"; ett block som inte gäller har inga sidor; tomt: det gäller
 Forms and frames	Formulär och ramar
 Frame	Ram
 Frequency	Frekvens
@@ -996,6 +999,7 @@ The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
 The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
+The pages of a group take the function and location of its device tag instead of those of the block	Sidorna i en grupp får funktion och plats från gruppens beteckning i stället för blockets
 The part number must not be empty	Artikelnumret får inte vara tomt
 The plugin Project management is switched off	Tillägget Projekthantering är avstängt
 The plugin Sheets is switched off	Tillägget Blad är avstängt

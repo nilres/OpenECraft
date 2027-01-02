@@ -412,6 +412,7 @@ Bottom right	Jobb alsó
 Bottom right corner	Jobb alsó sarok
 Boundary	Határ
 Boxes	Dobozok
+Break point: automatic connections do not run across it; a connection drawn there is removed	Töréspont: az automatikus összeköttetések nem haladnak át rajta; az ott rajzolt összeköttetés törlődik
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Megszakítóképesség a zárlati árammal szemben a hálózat minden védőkészülékénél, lekapcsolás a legkisebb hibaáramnál az áramkör végén, a kábelek zárlati szilárdsága és szelektivitás az előtte kapcsolt készülékkel.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Híd: négy vezeték; a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez
 Bring forward	Előrébb hozás
@@ -558,6 +559,7 @@ Clearance	Szabad tér
 Click	Kattintás
 Click a text or a cross reference: follow its link	Kattintás egy szövegre vagy kereszthivatkozásra: hivatkozásának követése
 Click an element in the drawing to edit it.	Kattintson a rajz egy elemére a szerkesztéséhez.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Kattintson két csatlakozási pont közé: a törésponton nem halad át automatikus összeköttetés, az ott rajzolt törlődik · Esc vagy jobb kattintás a befejezéshez
 Click both ends of the diameter, then the side of the semicircle	Kattintson az átmérő két végére, majd a félkör oldalára
 Click centre, then a point on the circle	Kattintson a középpontra, majd a kör egy pontjára
 Click in a room to place {}	Kattintson egy helyiségbe {} elhelyezéséhez
@@ -956,6 +958,7 @@ Dissolve	Feloszlatás
 Distance	Távolság
 Distance between rungs (mm)	Létrafokok távolsága (mm)
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
+Distance from the last page before the block; 1: the next number	Távolság a blokk előtti utolsó oldaltól; 1: a következő szám
 Distance in mm	Távolság mm-ben
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
 Distance of the line	A vonal távolsága
@@ -977,6 +980,7 @@ Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
 Dock pane	Panel rögzítése
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
+Does not apply to this project	Nem vonatkozik erre a projektre
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
 Done ones too	A befejezettek is
@@ -1121,6 +1125,7 @@ Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és e
 End	Vég
 End angle	Végszög
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Végbakok és zárófedelek a sorkapocs-alkatrészek műszaki adataiból (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Áthelyezés vége: az átvett eszközjelölések változatlanok maradnak
 End of the arc	Az ív vége
 End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
@@ -1323,6 +1328,7 @@ Furniture	Bútor
 Furniture and task areas	Bútorok és látási feladatok területei
 Furniture, task areas and observers	Bútorok, látási feladatok területei és megfigyelők
 Further devices	További készülékek
+Further pages of a group as subpages (20.1, 20.2)	A csoport további oldalai aloldalként (20.1, 20.2)
 Further placement of the function on page {}	A(z) {} oldalon lévő funkció további elhelyezése
 Further project settings	További projektbeállítások
 Gap	Hézag
@@ -1576,6 +1582,7 @@ Invert the direction of panning by scrolling	A görgetéssel való mozgatás ir�
 Invert vertically	Függőleges megfordítás
 Inverter or charge controller (devices with PV input data)	Inverter vagy töltésszabályozó (PV-bemeneti adatokkal rendelkező eszközök)
 Isolines	Izovonalak
+It lies on a wire: the connection is not interrupted.	Egy vezetéken van: az összeköttetés nincs megszakítva.
 It stands through the working plane: the points in it are no part of the plane	A munkasíkon áthaladva áll: a benne lévő pontok nem tartoznak a síkhoz
 It takes the place of the bundled template of this name.	Az ilyen nevű mellékelt sablon helyébe lép.
 Items copied: {}	Másolt elemek: {}
@@ -2018,6 +2025,7 @@ Next bigger tool	Következő nagyobb szerszám
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
 Next item	Következő elem
+Next multiple of	Következő többszöröse
 Next open pane	Következő nyitott panel
 Next page tab	Következő oldallap
 Next pane	Következő panel
@@ -2066,6 +2074,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Egyetlen makródoboz sem felel meg a szűrőnek.
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
+No neighbour to adopt the tag from; it keeps the one it had	Nincs szomszéd, amelytől a jelölés átvehető; a korábbi megmarad
 No numbers for	Nincs szám ezekhez:
 No option fits the filter.	Egy opció sem felel meg a szűrőnek.
 No other cabinet in the project	Nincs másik szekrény a projektben
@@ -2169,6 +2178,7 @@ Number of rungs	Létrafokok száma
 Number pins	Érintkezőtűk számozása
 Number prefix	Számelőtag
 Number terminals	Sorkapcsok számozása
+Number the pages with every generation	Oldalak számozása minden létrehozáskor
 Number the parts	Alkatrészek számozása
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
@@ -2183,6 +2193,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás
+Offset for every group	Eltolás minden csoportnál
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
 Ollama (on this computer)	Ollama (ezen a számítógépen)
@@ -2352,6 +2363,7 @@ PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
 Pack	Összetolás
+Page 12 and an offset of 5 give 20 for 10; 0: any number	A 12. oldal és az 5-ös eltolás 10-nél 20-at ad; 0: bármely szám
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
@@ -2361,6 +2373,7 @@ Page heading	Oldalcím
 Page in new window	Oldal új ablakban
 Page list, devices, parts, panel layout and settings	Oldallista, készülékek, alkatrészek, szekrényelrendezés és beállítások
 Page name / number	Oldalnév / -szám
+Page numbers	Oldalszámok
 Page numbers count	Oldalszámozás
 Page of the target	A cél oldala
 Page properties…	Oldaltulajdonságok…
@@ -2376,6 +2389,7 @@ Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárol
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
+Pages in the structure of their group	Oldalak a csoportjuk struktúrájában
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the panel layout and of buildings stay in their project	A szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Pages of the selected block	A kijelölt blokk oldalai
@@ -3441,6 +3455,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
 The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
 The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
+The connection was removed at the break point	A töréspontnál az összeköttetés törölve lett
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Az összeköttetések a réteg vonaltípusával és vonalvastagságával rajzolódnak, és a színével ott, ahol nem mutatnak érszínt; a réteg elrejtése nem rejti el őket
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
@@ -4020,6 +4036,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül
 Without it, a report with no rows has no page. A block without groups always has one.	Enélkül a sorok nélküli jelentésnek nincs oldala. A csoportok nélküli blokknak mindig van.
+Without it, pages keep the names they have	Enélkül az oldalak megtartják a nevüket
 Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
 Without the page on the same page	Az oldal nélkül ugyanazon az oldalon
@@ -4070,6 +4087,7 @@ always	mindig
 always last	mindig az utolsó
 and {} more	és még {}
 any	bármennyi
+automatic, or e.g. {report} {from} – {to}	automatikus vagy pl. {report} {from} – {to}
 both ends	mindkét vég
 built-in	beépített
 by hand	kézzel
