@@ -225,6 +225,7 @@ Aligned	对齐
 Alignment	对齐
 All	全部
 All aspects	所有方面
+All cables shown	所有显示的电缆
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All cores of cable {} are placed	电缆 {} 的所有线芯均已放置
 All devices are numbered already.	所有设备均已编号。
@@ -433,6 +434,7 @@ Cable from	电缆来自
 Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
 Cables and tubes	电缆和管子
+Cables changed: {}, nothing to do: {}, left out: {}.	已更改的电缆：{}，无需处理：{}，已跳过：{}。
 Cables…	电缆…
 Calculate in the Lighting tab starts the calculation again	在“照明”选项卡中点击“计算”可重新开始计算
 Calculating the daylight of a year	计算全年日光
@@ -668,6 +670,7 @@ Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
 Connections added to the cable: {}.	已添加到电缆的连接：{}。
 Connections of four or more wires always have a dot.	四根及以上导线的连接始终带有圆点。
+Connections or cores without a match: {}	没有匹配的连接或线芯：{}
 Connections whose two ends are both on selected wires	两端都位于所选导线上的连接
 Connections without a defined potential	没有定义电位的连接
 Connectors	连接器
@@ -1271,6 +1274,7 @@ Functions of the project data not placed yet	项目数据中尚未放置的功�
 Furniture	家具
 Furniture and task areas	家具和任务区
 Furniture, task areas and observers	家具、任务区和观察者
+Further cables left out: {}	其他跳过的电缆：{}
 Further devices	其他设备
 Further placement of the function on page {}	第 {} 页上功能的附加放置
 Further project settings	其他项目设置
@@ -2105,6 +2109,7 @@ One length for the rails, ducts and busbars selected	所选导轨、线槽和母
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
+One step on every cable of the list below; one undo step	对下面列表中的每根电缆执行一个步骤；只有一个撤销步骤
 One, two and three per edge from	每条边一个、两个和三个的起始长度
 Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID

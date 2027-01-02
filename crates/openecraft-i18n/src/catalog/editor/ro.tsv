@@ -229,6 +229,7 @@ Alignment	Aliniere
 All	Toate
 All aspects	Toate aspectele
 All bodies	Toate corpurile
+All cables shown	Toate cablurile afișate
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All cores of cable {} are placed	Toate conductoarele cablului {} sunt plasate
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
@@ -446,6 +447,7 @@ Cable markers	Marcaje de cablu
 Cable passage to {}	Trecere de cabluri spre {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cablurile și țevile sunt pozate din nou în fundal; până atunci vederea 3D arată traseele anterioare.
 Cables and tubes	Cabluri și tuburi
+Cables changed: {}, nothing to do: {}, left out: {}.	Cabluri modificate: {}, nimic de făcut: {}, omise: {}.
 Cables…	Cabluri…
 Calculate in the Lighting tab starts the calculation again	Calculați în fila Iluminat pornește din nou calculul
 Calculating the daylight of a year	Se calculează lumina naturală a unui an
@@ -687,6 +689,7 @@ Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
 Connections added to the cable: {}.	Conexiuni adăugate la cablu: {}.
 Connections of four or more wires always have a dot.	Joncțiunile a patru sau mai multe fire au întotdeauna un punct.
+Connections or cores without a match: {}	Conexiuni sau conductoare fără corespondent: {}
 Connections whose two ends are both on selected wires	Conexiunile ale căror ambele capete se află pe conductoarele selectate
 Connections without a defined potential	Conexiuni fără potențial definit
 Connectors	Conectori
@@ -1307,6 +1310,7 @@ Functions of the project data not placed yet	Funcții ale datelor proiectului î
 Furniture	Mobilier
 Furniture and task areas	Mobilier și zone de lucru
 Furniture, task areas and observers	Mobilier, zone de lucru și observatori
+Further cables left out: {}	Alte cabluri omise: {}
 Further devices	Alte dispozitive
 Further placement of the function on page {}	Plasare suplimentară a funcției de pe pagina {}
 Further project settings	Alte setări ale proiectului
@@ -2169,6 +2173,7 @@ One length for the rails, ducts and busbars selected	O singură lungime pentru �
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
+One step on every cable of the list below; one undo step	Un pas pe fiecare cablu din lista de mai jos; un singur pas de anulare
 One, two and three per edge from	Una, două și trei pe margine de la
 Only a join has separators	Doar un join are separatori
 Only a project folder (.oecproj) has a project ID	Doar un dosar de proiect (.oecproj) are un ID de proiect

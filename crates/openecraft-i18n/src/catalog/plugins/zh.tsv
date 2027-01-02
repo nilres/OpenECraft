@@ -366,6 +366,7 @@ Distribute vertically (default horizontally)	垂直分布（默认水平）
 Distributes symbols, texts and graphics evenly between the first and the last one	在第一个和最后一个之间均匀分布符号、文本和图形
 Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数（0：IEC 61439-1，表 101）
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	对多根电缆执行一个步骤，全部为一个撤销步骤：reassign 或 reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals 或 free_terminals (connect_spare_cores)。无法执行该步骤的电缆将被跳过，并在 skipped 中列出原因
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	门和窗：left_in（默认，从内侧看左侧铰链，向房间内开）、right_in、left_out、right_out、slide_left 或 slide_right
 Draw a circuit	绘制回路
 Draw the contact image of coils and overload relays (default true)	绘制线圈和热过载继电器的触点映像（默认 true）
@@ -1040,6 +1041,7 @@ Only lines without a translation into this language	仅限未翻译为此语言�
 Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list the terminals, change nothing	仅列出端子，不做任何更改
+Only list what would be done, change nothing	仅列出将要执行的操作，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
 Only lists the designations, nothing is changed	仅列出名称，不做任何更改
@@ -1061,6 +1063,7 @@ Only the parts with this text in number, type, description or manufacturer	仅�
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	仅此设备的符号或此电缆的电缆定义（其标识）
 Only the texts of this symbol, wire or cable definition line	仅此符号、导线或电缆定义线的文本
+Only these cables (tags, separated by blanks)	仅这些电缆（标识，以空格分隔）
 Only these devices (tags separated by commas)	仅限这些设备（标识符以逗号分隔）
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	仅这些条目，格式为 <kind>:<key>，以逗号分隔（回答中列出的名称）。标记为 uncertain 的条目仅在此处指定时才发送：历史未显示其状态是由主库中的状态生成的，发送会为所有人覆盖该状态
@@ -1671,6 +1674,7 @@ The standard to remove it from	从哪个标准移除
 The standard {} has no {} {}	标准 {} 没有 {} {}
 The standard {} is not in the list of {}: {}	标准 {} 不在 {} 的列表中：{}
 The standard; empty takes the pin back	标准；留空则取消固定
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	步骤：reassign, reassign_all, collect, spare_terminals 或 free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
@@ -1791,6 +1795,7 @@ Unknown side: {}	未知方位: {}
 Unknown source rule: {}	未知的来源规则：{}
 Unknown state: {}	未知状态：{}
 Unknown station kind: {}	未知站类型：{}
+Unknown step: {}	未知步骤：{}
 Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	未知文本字段：{} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition)

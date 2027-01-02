@@ -366,6 +366,7 @@ Distribute vertically (default horizontally)	垂直方向に均等配置 (既定
 Distributes symbols, texts and graphics evenly between the first and the last one	シンボル、テキスト、グラフィックを最初と最後の間に均等に配置します
 Diversity factor of the loads (0: IEC 61439-1, table 101)	負荷の分散率 (0: IEC 61439-1、表 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	複数のケーブルに 1 つの操作を行い、全体を 1 回で元に戻せます: reassign または reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals または free_terminals (connect_spare_cores)。操作できないケーブルは対象外とし、skipped に理由とともに示します
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	ドアと窓：left_in（既定、内側から見て左吊り元、室内側へ開く）、right_in、left_out、right_out、slide_left または slide_right
 Draw a circuit	回路を描く
 Draw the contact image of coils and overload relays (default true)	コイルと熱動形過負荷継電器の接点イメージを描画 (既定 true)
@@ -1040,6 +1041,7 @@ Only lines without a translation into this language	この言語への翻訳が�
 Only list the connections and their cores, change nothing	接続とその芯線を一覧表示するだけで、何も変更しない
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list the terminals, change nothing	端子を一覧表示するだけで、何も変更しない
+Only list what would be done, change nothing	実行される内容を一覧表示するだけで、何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
 Only list what would change	変更される内容の一覧表示のみ
 Only lists the designations, nothing is changed	名称を一覧表示するだけで、何も変更しません
@@ -1061,6 +1063,7 @@ Only the parts with this text in number, type, description or manufacturer	番�
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only the symbols of this device or the cable definitions of this cable (its tag)	このデバイスのシンボルまたはこのケーブルのケーブル定義のみ (そのタグ)
 Only the texts of this symbol, wire or cable definition line	このシンボル、電線またはケーブル定義線のテキストのみ
+Only these cables (tags, separated by blanks)	これらのケーブルのみ (記号を空白で区切る)
 Only these devices (tags separated by commas)	これらのデバイスのみ (タグをコンマで区切る)
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	これらの項目のみ。<kind>:<key> をコンマで区切ります (回答が一覧表示する名前)。uncertain と示された項目は、ここで指定した場合のみ送信されます。その状態がマスターライブラリの状態から作成されたことを履歴が示しておらず、送信するとすべてのユーザーの状態が上書きされるためです
@@ -1671,6 +1674,7 @@ The standard to remove it from	削除元の規格
 The standard {} has no {} {}	規格 {} に {} {} はありません
 The standard {} is not in the list of {}: {}	規格 {} は {} のリストにありません: {}
 The standard; empty takes the pin back	規格。空なら固定を解除します
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	操作: reassign, reassign_all, collect, spare_terminals または free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	シンボル {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	シンボル {}（規格 {}）はプログラムに付属しています。プロジェクトにコピーし (copy_symbol_to_project)、コピーを変更してから as = {} で規格にコピーしてください
@@ -1791,6 +1795,7 @@ Unknown side: {}	不明な位置: {}
 Unknown source rule: {}	不明なソース規則：{}
 Unknown state: {}	不明な状態: {}
 Unknown station kind: {}	不明なステーションの種類: {}
+Unknown step: {}	不明な操作: {}
 Unknown table: {}	不明な表: {}
 Unknown termination: {}	不明な端末処理：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	不明なテキストフィールド: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition)

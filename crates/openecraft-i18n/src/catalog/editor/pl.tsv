@@ -229,6 +229,7 @@ Alignment	Wyrównanie
 All	Wszystkie
 All aspects	Wszystkie aspekty
 All bodies	Wszystkie bryły
+All cables shown	Wszystkie pokazane kable
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
 All cores of cable {} are placed	Wszystkie żyły kabla {} są umieszczone
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
@@ -447,6 +448,7 @@ Cable markers	Oznaczniki kabli
 Cable passage to {}	Przepust kablowy do {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kable i rury są prowadzone ponownie w tle; do tego czasu widok 3D pokazuje ich wcześniejsze trasy.
 Cables and tubes	Kable i węże
+Cables changed: {}, nothing to do: {}, left out: {}.	Zmienione kable: {}, nic do zrobienia: {}, pominięte: {}.
 Cables…	Kable…
 Calculate in the Lighting tab starts the calculation again	Oblicz na karcie Oświetlenie uruchamia obliczenia ponownie
 Calculating the daylight of a year	Obliczanie światła dziennego dla roku
@@ -688,6 +690,7 @@ Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
 Connections added to the cable: {}.	Połączenia dodane do kabla: {}.
 Connections of four or more wires always have a dot.	Połączenia czterech lub więcej przewodów zawsze mają kropkę.
+Connections or cores without a match: {}	Połączenia lub żyły bez odpowiednika: {}
 Connections whose two ends are both on selected wires	Połączenia, których oba końce leżą na zaznaczonych przewodach
 Connections without a defined potential	Połączenia bez zdefiniowanego potencjału
 Connectors	Złącza
@@ -1308,6 +1311,7 @@ Functions of the project data not placed yet	Funkcje danych projektu jeszcze nie
 Furniture	Meble
 Furniture and task areas	Meble i obszary zadania wzrokowego
 Furniture, task areas and observers	Meble, obszary zadania wzrokowego i obserwatorzy
+Further cables left out: {}	Dalsze pominięte kable: {}
 Further devices	Dalsze urządzenia
 Further placement of the function on page {}	Kolejne umieszczenie funkcji ze strony {}
 Further project settings	Dalsze ustawienia projektu
@@ -2171,6 +2175,7 @@ One length for the rails, ducts and busbars selected	Jedna długość dla zaznac
 One level down	Poziom niżej
 One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
+One step on every cable of the list below; one undo step	Jeden krok na każdym kablu poniższej listy; jeden krok cofania
 One, two and three per edge from	Jeden, dwa i trzy na krawędź od
 Only a join has separators	Tylko join ma separatory
 Only a project folder (.oecproj) has a project ID	Tylko folder projektu (.oecproj) ma identyfikator projektu

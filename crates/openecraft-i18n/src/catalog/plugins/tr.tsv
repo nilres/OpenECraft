@@ -394,6 +394,7 @@ Distribute vertically (default horizontally)	Dikey dağıt (varsayılan yatay)
 Distributes symbols, texts and graphics evenly between the first and the last one	Sembolleri, metinleri ve grafikleri ilk ve son öğe arasında eşit olarak dağıtır
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlılık faktörü (0: IEC 61439-1, tablo 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Birden çok kabloda bir adımı tek geri alma adımında uygular: reassign veya reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals veya free_terminals (connect_spare_cores). Adımın uygulanamadığı kablo atlanır ve nedeniyle birlikte skipped içinde belirtilir
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Kapılar ve pencereler: left_in (varsayılan, içeriden bakıldığında menteşe solda, odaya açılır), right_in, left_out, right_out, slide_left veya slide_right
 Draw a circuit	Devre çiz
 Draw the contact image of coils and overload relays (default true)	Bobinlerin ve termik rölelerin kontak görüntüsünü çiz (varsayılan true)
@@ -1109,6 +1110,7 @@ Only lines without a translation into this language	Yalnızca bu dile çevirisi 
 Only list the connections and their cores, change nothing	Yalnızca bağlantıları ve damarlarını listele, hiçbir şeyi değiştirme
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only list the terminals, change nothing	Yalnızca klemensleri listele, hiçbir şeyi değiştirme
+Only list what would be done, change nothing	Yalnızca ne yapılacağını listele, hiçbir şeyi değiştirme
 Only list what would be sent (default true); false sends it	Yalnızca nelerin gönderileceğini listele (varsayılan true); false gönderir
 Only list what would change	Yalnızca neyin değişeceğini listele
 Only lists the designations, nothing is changed	Yalnızca tanımları listeler, hiçbir şey değiştirilmez
@@ -1132,6 +1134,7 @@ Only the parts with this text in number, type, description or manufacturer	Yaln�
 Only the settings that come from this level: default, company, workstation, user or project	Yalnızca bu düzeyden gelen ayarlar: default, company, workstation, user veya project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Yalnızca bu cihazın sembolleri veya bu kablonun kablo tanımları (etiketi)
 Only the texts of this symbol, wire or cable definition line	Yalnızca bu sembolün, telin veya kablo tanımı çizgisinin metinleri
+Only these cables (tags, separated by blanks)	Yalnızca bu kablolar (boşlukla ayrılmış etiketler)
 Only these devices (tags separated by commas)	Yalnızca bu cihazlar (virgülle ayrılmış etiketler)
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Yalnızca bu öğeler, virgülle ayrılmış <kind>:<key> olarak (yanıtın listelediği adlar). uncertain olarak işaretlenen bir öğe yalnızca burada belirtilirse gönderilir: geçmiş, durumunun ana kitaplıktakinden yapıldığını göstermiyor ve gönderim onu herkes için değiştirir
@@ -1775,6 +1778,7 @@ The standard to remove it from	Kaldırılacağı standart
 The standard {} has no {} {}	{} standardında {} {} yok
 The standard {} is not in the list of {}: {}	{} standardı {} listesinde değil: {}
 The standard; empty takes the pin back	Standart; boş, sabitlemeyi geri alır
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Adım: reassign, reassign_all, collect, spare_terminals veya free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Bir kesişmenin düz çizgisi: vertical veya horizontal (varsayılan vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Sembol {}, {} sayfaları tarafından kullanılıyor: bu değişiklikten sonra projenin hiçbir standardında olmazdı
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Sembol {} ({} standardı) programla birlikte gelir: onu projeye kopyalayın (copy_symbol_to_project), kopyayı değiştirin ve as = {} ile standarda kopyalayın
@@ -1899,6 +1903,7 @@ Unknown side: {}	Bilinmeyen taraf: {}
 Unknown source rule: {}	Bilinmeyen kaynak kuralı: {}
 Unknown state: {}	Bilinmeyen durum: {}
 Unknown station kind: {}	Bilinmeyen istasyon türü: {}
+Unknown step: {}	Bilinmeyen adım: {}
 Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Bilinmeyen metin alanı: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable veya cable_definition)

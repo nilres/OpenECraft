@@ -1079,6 +1079,9 @@ sie in `connected` und die freien Schirmadern in `shields_left`, und `list_cable
 `from` und `to` nennen die beiden Leisten für ein Kabel
 ohne gezeichnete Verbindung oder eines auf mehreren Paaren von Leisten. Mit `free_terminals` legt der Befehl die Adern auf Klemmen der Leisten, die auf keiner Seite sind und an denen nichts
 angeschlossen ist, statt neue anzulegen; `without_terminal` nennt die übrigen Adern.
+`run_on_cables` (`step`, `cables`, `dry_run`) führt `reassign_cores` oder einen dieser beiden Befehle an mehreren Kabeln in einem Schritt für Rückgängig aus:
+`reassign`, `reassign_all`, `collect`, `spare_terminals` oder `free_terminals`; `cables` antwortet für jedes, und
+`skipped` nennt die ausgelassenen mit dem Grund (`reason`).
 Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`

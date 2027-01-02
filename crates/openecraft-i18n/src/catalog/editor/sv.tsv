@@ -229,6 +229,7 @@ Alignment	Justering
 All	Alla
 All aspects	Alla aspekter
 All bodies	Alla kroppar
+All cables shown	Alla visade kablar
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
 All cores of cable {} are placed	Alla ledare i kabel {} är placerade
 All devices are numbered already.	Alla apparater är redan numrerade.
@@ -447,6 +448,7 @@ Cable markers	Kabelmärkningar
 Cable passage to {}	Kabelgenomföring till {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablar och rör dras om i bakgrunden; tills dess visar 3D-vyn deras tidigare dragningar.
 Cables and tubes	Kablar och slangar
+Cables changed: {}, nothing to do: {}, left out: {}.	Ändrade kablar: {}, inget att göra: {}, utelämnade: {}.
 Cables…	Kablar…
 Calculate in the Lighting tab starts the calculation again	Beräkna i fliken Belysning startar beräkningen igen
 Calculating the daylight of a year	Dagsljuset för ett år beräknas
@@ -688,6 +690,7 @@ Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
 Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
 Connections of four or more wires always have a dot.	Förbindelser mellan fyra eller fler ledningar har alltid en punkt.
+Connections or cores without a match: {}	Förbindningar eller ledare utan motsvarighet: {}
 Connections whose two ends are both on selected wires	Förbindelser vars båda ändar ligger på markerade ledningar
 Connections without a defined potential	Förbindelser utan definierad potential
 Connectors	Kontaktdon
@@ -1308,6 +1311,7 @@ Functions of the project data not placed yet	Funktioner i projektdata som inte �
 Furniture	Möbler
 Furniture and task areas	Möbler och synuppgiftsområden
 Furniture, task areas and observers	Möbler, synuppgiftsområden och observatörer
+Further cables left out: {}	Ytterligare utelämnade kablar: {}
 Further devices	Ytterligare apparater
 Further placement of the function on page {}	Ytterligare placering av funktionen på sida {}
 Further project settings	Övriga projektinställningar
@@ -2170,6 +2174,7 @@ One length for the rails, ducts and busbars selected	En längd för de markerade
 One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
+One step on every cable of the list below; one undo step	Ett steg på varje kabel i listan nedan; ett ångra-steg
 One, two and three per edge from	En, två och tre per kant från
 Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID

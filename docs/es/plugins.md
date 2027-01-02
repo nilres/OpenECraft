@@ -1077,6 +1077,9 @@ conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra lo
 `from` y `to` indican las dos regletas para un cable
 sin conexión dibujada o en varios pares de regletas. Con `free_terminals` pone los conductores en bornes de las regletas que no están en ninguna página y a los que no hay
 nada conectado en lugar de crear nuevos; `without_terminal` indica los conductores que quedan.
+`run_on_cables` (`step`, `cables`, `dry_run`) realiza `reassign_cores` o uno de estos dos en varios cables en un paso de deshacer: `reassign`,
+`reassign_all`, `collect`, `spare_terminals` o `free_terminals`; `cables` responde por cada uno y `skipped` indica los
+omitidos con el motivo (`reason`).
 La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.

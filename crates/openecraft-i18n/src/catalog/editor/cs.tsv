@@ -229,6 +229,7 @@ Alignment	Zarovnání
 All	Vše
 All aspects	Všechny aspekty
 All bodies	Všechna tělesa
+All cables shown	Všechny zobrazené kabely
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
@@ -446,6 +447,7 @@ Cable markers	Štítky kabelů
 Cable passage to {}	Kabelová průchodka do {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabely a potrubí se v pozadí vedou znovu; do té doby 3D pohled ukazuje jejich dřívější trasy.
 Cables and tubes	Kabely a hadice
+Cables changed: {}, nothing to do: {}, left out: {}.	Změněné kabely: {}, nic k provedení: {}, vynechané: {}.
 Cables…	Kabely…
 Calculate in the Lighting tab starts the calculation again	Vypočítat na kartě Osvětlení spustí výpočet znovu
 Calculating the daylight of a year	Počítá se denní světlo za rok
@@ -687,6 +689,7 @@ Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
 Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
 Connections of four or more wires always have a dot.	Spojení čtyř a více vodičů mají vždy tečku.
+Connections or cores without a match: {}	Spojení nebo žíly bez protějšku: {}
 Connections whose two ends are both on selected wires	Spojení, jejichž oba konce leží na vybraných vodičích
 Connections without a defined potential	Spojení bez definovaného potenciálu
 Connectors	Konektory
@@ -1307,6 +1310,7 @@ Functions of the project data not placed yet	Funkce dat projektu, které ještě
 Furniture	Nábytek
 Furniture and task areas	Nábytek a oblasti zrakového úkolu
 Furniture, task areas and observers	Nábytek, oblasti zrakového úkolu a pozorovatelé
+Further cables left out: {}	Další vynechané kabely: {}
 Further devices	Další přístroje
 Further placement of the function on page {}	Další umístění funkce na stránce {}
 Further project settings	Další nastavení projektu
@@ -2169,6 +2173,7 @@ One length for the rails, ducts and busbars selected	Jedna délka pro vybrané l
 One level down	O úroveň níž
 One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
+One step on every cable of the list below; one undo step	Jeden krok na každém kabelu seznamu níže; jeden krok zpět
 One, two and three per edge from	Jeden, dva a tři na hranu od
 Only a join has separators	Oddělovače má jen join
 Only a project folder (.oecproj) has a project ID	ID projektu má jen složka projektu (.oecproj)

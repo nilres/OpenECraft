@@ -370,6 +370,7 @@ Distribute vertically (default horizontally)	Розподілити по вер�
 Distributes symbols, texts and graphics evenly between the first and the last one	Рівномірно розподіляє символи, тексти й графіку між першим і останнім
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коефіцієнт одночасності навантажень (0: IEC 61439-1, таблиця 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) сторінки, напр. EFS (коди: list_structure); порожньо: немає
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Виконує один крок для кількох кабелів, усе за один крок скасування: reassign або reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals або free_terminals (connect_spare_cores). Кабель, для якого крок неможливий, пропускається і вказується в skipped із причиною
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двері та вікна: left_in (типово, петлі зліва при погляді зсередини, відчиняється всередину приміщення), right_in, left_out, right_out, slide_left або slide_right
 Draw a circuit	Намалювати коло
 Draw the contact image of coils and overload relays (default true)	Відображати контакти котушок і теплових реле (за замовчуванням true)
@@ -1055,6 +1056,7 @@ Only lines without a translation into this language	Лише рядки без �
 Only list the connections and their cores, change nothing	Лише показати з'єднання та їхні жили, нічого не змінювати
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only list the terminals, change nothing	Лише показати клеми, нічого не змінювати
+Only list what would be done, change nothing	Лише показати, що було б зроблено, нічого не змінювати
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
 Only list what would change	Лише перелічити, що змінилося б
 Only lists the designations, nothing is changed	Лише показує позначення, нічого не змінюється
@@ -1076,6 +1078,7 @@ Only the parts with this text in number, type, description or manufacturer	Ли�
 Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Лише символи цього пристрою або визначення кабелю цього кабелю (його позначення)
 Only the texts of this symbol, wire or cable definition line	Лише тексти цього символу, проводу або лінії визначення кабелю
+Only these cables (tags, separated by blanks)	Лише ці кабелі (позначення через пробіл)
 Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
@@ -1696,6 +1699,7 @@ The standard to remove it from	Стандарт, з якого вилучити
 The standard {} has no {} {}	Стандарт {} не має {} {}
 The standard {} is not in the list of {}: {}	Стандарту {} немає у списку {}: {}
 The standard; empty takes the pin back	Стандарт; порожньо знімає закріплення
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Крок: reassign, reassign_all, collect, spare_terminals або free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} використовують сторінки {}: після цієї зміни його не мав би жоден стандарт проєкту
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарту {} постачається з програмою: скопіюйте його до проєкту (copy_symbol_to_project), змініть копію та скопіюйте її до стандарту з as = {}
@@ -1816,6 +1820,7 @@ Unknown side: {}	Невідома сторона: {}
 Unknown source rule: {}	Невідоме правило джерела: {}
 Unknown state: {}	Невідомий стан: {}
 Unknown station kind: {}	Невідомий вид станції: {}
+Unknown step: {}	Невідомий крок: {}
 Unknown table: {}	Невідома таблиця: {}
 Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)

@@ -684,6 +684,7 @@ Diversity factor of the loads (0: IEC 61439-1, table 101)	Kuormien samanaikaisuu
 Do not divide long words	Älä tavuta pitkiä sanoja
 Do not show a number that is zero	Älä näytä nollaa
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sivun dokumenttilaji (&), esim. EFS (koodit: list_structure); tyhjä: ei mitään
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Tekee yhden vaiheen usealle kaapelille yhtenä kumoamisvaiheena: reassign tai reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals tai free_terminals (connect_spare_cores). Kaapeli, jolle vaihetta ei voi tehdä, ohitetaan ja nimetään kohdassa skipped syyn kanssa
 Door leaf from the left, from 1	Ovilehti vasemmalta lukien, alkaen 1
 Door leaf from the left, from 1 (needed for a door of several leaves)	Ovilehti vasemmalta lukien, alkaen 1 (tarvitaan monilehtisessä ovessa)
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ovet ja ikkunat: left_in (oletus, saranat vasemmalla sisältä katsottuna, aukeaa huoneeseen), right_in, left_out, right_out, slide_left tai slide_right
@@ -1949,6 +1950,7 @@ Only list the translations, change nothing	Luettelee vain käännökset eikä mu
 Only list what a run would do, change nothing	Listaa vain mitä ajo tekisi, älä muuta mitään
 Only list what the sync would take and keep; nothing is changed	Luettele vain, mitä synkronointi ottaisi käyttöön ja säilyttäisi; mitään ei muuteta
 Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
+Only list what would be done, change nothing	Luettele vain, mitä tehtäisiin, älä muuta mitään
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
 Only list what would change	Luettele vain, mikä muuttuisi
@@ -1999,6 +2001,7 @@ Only the texts of the pages of this working section (list_working_sections) and 
 Only the texts of these pages and of the devices and cables on them: names and ranges, e.g. 1-3, 5 (default: the whole project)	Vain näiden sivujen sekä niillä olevien laitteiden ja kaapeleiden tekstit: nimet ja välit, esim. 1-3, 5 (oletus: koko projekti)
 Only the texts of this symbol, wire or cable definition line	Vain tämän symbolin, johdon tai kaapelimääritysviivan tekstit
 Only the values of this property, by key or name	Vain tämän ominaisuuden arvot avaimen tai nimen perusteella
+Only these cables (tags, separated by blanks)	Vain nämä kaapelit (tunnukset välilyönnein erotettuina)
 Only these cards, separated by commas	Vain nämä kortit pilkuilla erotettuina
 Only these devices (tags separated by commas)	Vain nämä laitteet (tunnukset pilkuilla erotettuina)
 Only these groups of the first column (e.g. +UV1 or -X*, several separated by commas); empty: all	Vain nämä ensimmäisen sarakkeen ryhmät (esim. +UV1 tai -X*, useita pilkuin erotettuina); tyhjä: kaikki
@@ -3137,6 +3140,7 @@ The standard {} has no master library to follow: set it first (set_library_maste
 The standard {} has no {} {}	Standardissa {} ei ole kohdetta {} {}
 The standard {} is not in the list of {}: {}	Standardi {} ei ole lajin {} listassa: {}
 The standard; empty takes the pin back	Standardi; tyhjä poistaa kiinnityksen
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Vaihe: reassign, reassign_all, collect, spare_terminals tai free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	Risteyksen suora linja: vertical tai horizontal (oletus vertical)
 The stretch from the last point to the end runs straight at any angle	Osuus viimeisestä pisteestä loppuun kulkee suorana missä tahansa kulmassa
 The stretch to the point runs straight at any angle, not in right angles	Osuus pisteeseen kulkee suorana missä tahansa kulmassa suorakulmaisen sijaan
@@ -3338,6 +3342,7 @@ Unknown source rule: {}	Tuntematon lähdesääntö: {}
 Unknown source {} (use manual or automatic)	Tuntematon lähde {} (käytä arvoa manual tai automatic)
 Unknown state: {}	Tuntematon tila: {}
 Unknown station kind: {}	Tuntematon asematyyppi: {}
+Unknown step: {}	Tuntematon vaihe: {}
 Unknown table: {}	Tuntematon taulukko: {}
 Unknown termination: {}	Tuntematon pääte: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Tuntematon tekstikenttä: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable tai cable_definition)

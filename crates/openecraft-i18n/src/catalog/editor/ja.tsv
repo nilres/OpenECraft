@@ -225,6 +225,7 @@ Aligned	平行
 Alignment	整列
 All	すべて
 All aspects	すべてのアスペクト
+All cables shown	表示中のすべてのケーブル
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
 All cores of cable {} are placed	ケーブル {} の芯線はすべて配置されました
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
@@ -435,6 +436,7 @@ Cable from	ケーブルの接続元
 Cable markers	ケーブルマーカー
 Cable passage to {}	{} へのケーブル貫通口
 Cables and tubes	ケーブルとチューブ
+Cables changed: {}, nothing to do: {}, left out: {}.	変更したケーブル: {}、変更なし: {}、対象外: {}。
 Cables…	ケーブル…
 Calculate in the Lighting tab starts the calculation again	照明タブの「計算」で計算をやり直します
 Calculating the daylight of a year	年間の昼光を計算中
@@ -671,6 +673,7 @@ Connections ({})	接続 ({})
 Connections / harness	接続 / ハーネス
 Connections added to the cable: {}.	ケーブルに追加した接続: {}。
 Connections of four or more wires always have a dot.	4 本以上の配線の接続には常に点が付きます。
+Connections or cores without a match: {}	対応するものがない接続または芯線: {}
 Connections whose two ends are both on selected wires	両端が選択した電線上にある接続
 Connections without a defined potential	電位が定義されていない接続
 Connectors	コネクター
@@ -1274,6 +1277,7 @@ Functions of the project data not placed yet	まだ配置されていないプ�
 Furniture	家具
 Furniture and task areas	家具と作業領域
 Furniture, task areas and observers	家具、作業領域、観測者
+Further cables left out: {}	その他の対象外のケーブル: {}
 Further devices	その他のデバイス
 Further placement of the function on page {}	ページ {} の機能の追加配置
 Further project settings	その他のプロジェクト設定
@@ -2109,6 +2113,7 @@ One length for the rails, ducts and busbars selected	選択したレール、ダ
 One level down	1 レベル下へ
 One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
+One step on every cable of the list below; one undo step	下の一覧の各ケーブルに 1 つの操作を行います。元に戻す操作は 1 回です
 One, two and three per edge from	辺ごとに 1、2、3 個となる長さ
 Only a join has separators	区切りがあるのは join だけです
 Only a project folder (.oecproj) has a project ID	プロジェクト ID を持つのはプロジェクトフォルダー（.oecproj）だけです

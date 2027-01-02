@@ -232,6 +232,7 @@ Alignment	Hizalama
 All	Tümü
 All aspects	Tüm yönler
 All bodies	Tüm gövdeler
+All cables shown	Gösterilen tüm kablolar
 All connections take the values of their connection definition points	Tüm bağlantılar, bağlantı tanım noktalarının değerlerini alır
 All cores of cable {} are placed	{} kablosunun tüm damarları yerleştirildi
 All devices are numbered already.	Tüm cihazlar zaten numaralandırılmış.
@@ -463,6 +464,7 @@ Cable markers	Kablo işaretleri
 Cable passage to {}	{} ile kablo geçişi
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablolar ve borular arka planda yeniden yönlendiriliyor; o zamana kadar 3D görünüm önceki güzergâhlarını gösterir.
 Cables and tubes	Kablolar ve tüpler
+Cables changed: {}, nothing to do: {}, left out: {}.	Değiştirilen kablolar: {}, yapılacak bir şey yok: {}, atlanan: {}.
 Cables…	Kablolar…
 Calculate in the Lighting tab starts the calculation again	Aydınlatma sekmesinde Hesapla, hesaplamayı yeniden başlatır
 Calculating the daylight of a year	Bir yılın gün ışığı hesaplanıyor
@@ -705,6 +707,7 @@ Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
 Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
 Connections of four or more wires always have a dot.	Dört veya daha fazla telin bağlantılarında her zaman nokta bulunur.
+Connections or cores without a match: {}	Karşılığı olmayan bağlantılar veya damarlar: {}
 Connections whose two ends are both on selected wires	İki ucu da seçili teller üzerinde olan bağlantılar
 Connections without a defined potential	Tanımlı potansiyeli olmayan bağlantılar
 Connectors	Konnektörler
@@ -1358,6 +1361,7 @@ Functions of the project data not placed yet	Proje verilerinin henüz yerleştir
 Furniture	Mobilya
 Furniture and task areas	Mobilya ve görev alanları
 Furniture, task areas and observers	Mobilya, görev alanları ve gözlemciler
+Further cables left out: {}	Atlanan diğer kablolar: {}
 Further devices	Diğer cihazlar
 Further placement of the function on page {}	{} sayfasındaki fonksiyonun ek yerleştirmesi
 Further project settings	Diğer proje ayarları
@@ -2241,6 +2245,7 @@ One length for the rails, ducts and busbars selected	Seçili raylar, kanallar ve
 One level down	Bir seviye aşağı
 One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
+One step on every cable of the list below; one undo step	Aşağıdaki listenin her kablosunda bir adım; tek geri alma adımı
 One, two and three per edge from	Kenar başına bir, iki ve üç için başlangıç
 Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır

@@ -1082,6 +1082,9 @@ borne de réserve sur les deux, encore sur aucune page ; la commande les liste d
 `from` et `to` nomment les deux borniers pour un câble
 sans liaison dessinée ou sur plusieurs paires de borniers. Avec `free_terminals`, la commande met les conducteurs sur des bornes des borniers qui ne sont sur aucune page et
 auxquelles rien n'est raccordé au lieu d'en créer ; `without_terminal` nomme les conducteurs restants.
+`run_on_cables` (`step`, `cables`, `dry_run`) effectue `reassign_cores` ou l'une de ces deux commandes sur plusieurs câbles en une étape d'annulation :
+`reassign`, `reassign_all`, `collect`, `spare_terminals` ou `free_terminals` ; `cables` répond pour chacun et `skipped`
+nomme ceux laissés de côté avec la raison (`reason`).
 La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou

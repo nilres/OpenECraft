@@ -229,6 +229,7 @@ Alignment	Uitlijning
 All	Alle
 All aspects	Alle aspecten
 All bodies	Alle lichamen
+All cables shown	Alle getoonde kabels
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
 All cores of cable {} are placed	Alle aders van kabel {} zijn geplaatst
 All devices are numbered already.	Alle apparaten zijn al genummerd.
@@ -447,6 +448,7 @@ Cable markers	Kabelmarkeringen
 Cable passage to {}	Kabeldoorvoer naar {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabels en leidingen worden op de achtergrond opnieuw gerouteerd; tot dan toont de 3D-weergave hun eerdere routes.
 Cables and tubes	Kabels en slangen
+Cables changed: {}, nothing to do: {}, left out: {}.	Gewijzigde kabels: {}, niets te doen: {}, overgeslagen: {}.
 Cables…	Kabels…
 Calculate in the Lighting tab starts the calculation again	Berekenen op het tabblad Verlichting start de berekening opnieuw
 Calculating the daylight of a year	Daglicht van een jaar berekenen
@@ -688,6 +690,7 @@ Connections ({})	Verbindingen ({})
 Connections / harness	Verbindingen / kabelboom
 Connections added to the cable: {}.	Verbindingen aan de kabel toegevoegd: {}.
 Connections of four or more wires always have a dot.	Verbindingen van vier of meer draden hebben altijd een punt.
+Connections or cores without a match: {}	Verbindingen of aders zonder tegenhanger: {}
 Connections whose two ends are both on selected wires	Verbindingen waarvan beide uiteinden op geselecteerde draden liggen
 Connections without a defined potential	Verbindingen zonder gedefinieerde potentiaal
 Connectors	Connectoren
@@ -1308,6 +1311,7 @@ Functions of the project data not placed yet	Functies van de projectgegevens die
 Furniture	Meubilair
 Furniture and task areas	Meubilair en taakgebieden
 Furniture, task areas and observers	Meubilair, taakgebieden en waarnemers
+Further cables left out: {}	Verdere overgeslagen kabels: {}
 Further devices	Verdere apparaten
 Further placement of the function on page {}	Verdere plaatsing van de functie op pagina {}
 Further project settings	Overige projectinstellingen
@@ -2170,6 +2174,7 @@ One length for the rails, ducts and busbars selected	Eén lengte voor de geselec
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
+One step on every cable of the list below; one undo step	Eén stap op elke kabel van de lijst hieronder; één stap ongedaan maken
 One, two and three per edge from	Een, twee en drie per rand vanaf
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID

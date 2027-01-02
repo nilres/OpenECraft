@@ -229,6 +229,7 @@ Alignment	Вирівнювання
 All	Усі
 All aspects	Усі аспекти
 All bodies	Усі тіла
+All cables shown	Усі показані кабелі
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All cores of cable {} are placed	Усі жили кабелю {} розміщено
 All devices are numbered already.	Усі пристрої вже пронумеровано.
@@ -446,6 +447,7 @@ Cable markers	Маркери кабелів
 Cable passage to {}	Кабельний прохід до {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабелі та труби прокладаються заново у фоновому режимі; доти 3D-вигляд показує їхні попередні траси.
 Cables and tubes	Кабелі та шланги
+Cables changed: {}, nothing to do: {}, left out: {}.	Змінено кабелів: {}, нічого робити: {}, пропущено: {}.
 Cables…	Кабелі…
 Calculate in the Lighting tab starts the calculation again	Обчислити у вкладці Освітлення — запускає розрахунок знову
 Calculating the daylight of a year	Розраховується денне світло за рік
@@ -686,6 +688,7 @@ Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут
 Connections added to the cable: {}.	Додано з'єднань до кабелю: {}.
 Connections of four or more wires always have a dot.	З'єднання чотирьох і більше проводів завжди позначаються крапкою.
+Connections or cores without a match: {}	З'єднань або жил без відповідника: {}
 Connections whose two ends are both on selected wires	З’єднання, обидва кінці яких лежать на вибраних проводах
 Connections without a defined potential	З’єднання без визначеного потенціалу
 Connectors	Роз’єми
@@ -1306,6 +1309,7 @@ Functions of the project data not placed yet	Ще не розміщені фун
 Furniture	Меблі
 Furniture and task areas	Меблі та зони зорової задачі
 Furniture, task areas and observers	Меблі, зони зорової задачі та спостерігачі
+Further cables left out: {}	Ще пропущено кабелів: {}
 Further devices	Інші пристрої
 Further placement of the function on page {}	Додаткове розміщення функції на сторінці {}
 Further project settings	Інші параметри проєкту
@@ -2168,6 +2172,7 @@ One length for the rails, ducts and busbars selected	Одна довжина д�
 One level down	На рівень нижче
 One level up	На рівень вище
 One row per label	Один рядок на кожну мітку
+One step on every cable of the list below; one undo step	Один крок для кожного кабелю списку нижче; один крок скасування
 One, two and three per edge from	Одна, дві й три на кромку від
 Only a join has separators	Роздільники є лише в join
 Only a project folder (.oecproj) has a project ID	ID проєкту має лише папка проєкту (.oecproj)

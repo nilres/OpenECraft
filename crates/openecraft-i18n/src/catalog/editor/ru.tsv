@@ -229,6 +229,7 @@ Alignment	Выравнивание
 All	Все
 All aspects	Все аспекты
 All bodies	Все тела
+All cables shown	Все показанные кабели
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All cores of cable {} are placed	Все жилы кабеля {} размещены
 All devices are numbered already.	Все устройства уже пронумерованы.
@@ -446,6 +447,7 @@ Cable markers	Маркировка кабелей
 Cable passage to {}	Кабельный проход к {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
+Cables changed: {}, nothing to do: {}, left out: {}.	Изменено кабелей: {}, нечего делать: {}, пропущено: {}.
 Cables…	Кабели…
 Calculate in the Lighting tab starts the calculation again	Расчёт на вкладке «Освещение» запускает расчёт заново
 Calculating the daylight of a year	Расчёт дневного света за год
@@ -686,6 +688,7 @@ Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
 Connections added to the cable: {}.	Добавлено соединений в кабель: {}.
 Connections of four or more wires always have a dot.	Соединения четырёх и более проводов всегда обозначаются точкой.
+Connections or cores without a match: {}	Соединений или жил без соответствия: {}
 Connections whose two ends are both on selected wires	Соединения, оба конца которых лежат на выбранных проводах
 Connections without a defined potential	Соединения без определённого потенциала
 Connectors	Разъёмы
@@ -1306,6 +1309,7 @@ Functions of the project data not placed yet	Ещё не размещённые 
 Furniture	Мебель
 Furniture and task areas	Мебель и рабочие зоны
 Furniture, task areas and observers	Мебель, рабочие зоны и наблюдатели
+Further cables left out: {}	Ещё пропущено кабелей: {}
 Further devices	Другие устройства
 Further placement of the function on page {}	Дополнительное размещение функции на странице {}
 Further project settings	Другие настройки проекта
@@ -2168,6 +2172,7 @@ One length for the rails, ducts and busbars selected	Одна длина для 
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
+One step on every cable of the list below; one undo step	Один шаг для каждого кабеля списка ниже; один шаг отмены
 One, two and three per edge from	Одна, две и три на кромку от
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)

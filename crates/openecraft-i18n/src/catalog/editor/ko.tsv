@@ -225,6 +225,7 @@ Aligned	정렬
 Alignment	정렬
 All	모두
 All aspects	모든 측면
+All cables shown	표시된 모든 케이블
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
 All cores of cable {} are placed	케이블 {}의 모든 심선이 배치되었습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
@@ -434,6 +435,7 @@ Cable from	케이블 시작점
 Cable markers	케이블 마커
 Cable passage to {}	{}(으)로의 케이블 통로
 Cables and tubes	케이블 및 튜브
+Cables changed: {}, nothing to do: {}, left out: {}.	변경된 케이블: {}, 할 일 없음: {}, 제외됨: {}.
 Cables…	케이블…
 Calculate in the Lighting tab starts the calculation again	조명 탭에서 계산을 누르면 계산이 다시 시작됩니다
 Calculating the daylight of a year	연간 주광 계산 중
@@ -669,6 +671,7 @@ Connections ({})	연결({})
 Connections / harness	연결 / 하네스
 Connections added to the cable: {}.	케이블에 추가된 연결: {}.
 Connections of four or more wires always have a dot.	네 개 이상의 전선 연결에는 항상 점이 표시됩니다.
+Connections or cores without a match: {}	일치하는 항목이 없는 연결 또는 심선: {}
 Connections whose two ends are both on selected wires	양쪽 끝이 모두 선택한 전선에 있는 연결
 Connections without a defined potential	정의된 전위가 없는 연결
 Connectors	커넥터
@@ -1272,6 +1275,7 @@ Functions of the project data not placed yet	아직 배치되지 않은 프로�
 Furniture	가구
 Furniture and task areas	가구와 작업 영역
 Furniture, task areas and observers	가구, 작업 영역, 관찰자
+Further cables left out: {}	그 밖에 제외된 케이블: {}
 Further devices	추가 장치
 Further placement of the function on page {}	{} 페이지에 있는 기능의 추가 배치
 Further project settings	기타 프로젝트 설정
@@ -2107,6 +2111,7 @@ One length for the rails, ducts and busbars selected	선택한 레일, 덕트, �
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
+One step on every cable of the list below; one undo step	아래 목록의 모든 케이블에 한 단계를 실행합니다. 실행 취소는 한 번입니다
 One, two and three per edge from	가장자리마다 1개, 2개, 3개를 두는 길이
 Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다

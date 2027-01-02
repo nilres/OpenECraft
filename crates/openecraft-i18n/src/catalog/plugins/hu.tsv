@@ -370,6 +370,7 @@ Distribute vertically (default horizontally)	Függőleges elosztás (alapértelm
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Egy lépést hajt végre több kábelen, mindent egyetlen visszavonási lépésben: reassign vagy reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals vagy free_terminals (connect_spare_cores). Az a kábel, amelyen a lépés nem lehetséges, kimarad, és a skipped az okkal együtt megnevezi
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ajtók és ablakok: left_in (alapértelmezés, zsanér balra belülről nézve, a helyiség felé nyílik), right_in, left_out, right_out, slide_left vagy slide_right
 Draw a circuit	Áramkör rajzolása
 Draw the contact image of coils and overload relays (default true)	Tekercsek és hőkioldók érintkezőtükrének rajzolása (alapértelmezés: true)
@@ -1055,6 +1056,7 @@ Only lines without a translation into this language	Csak az erre a nyelvre le ne
 Only list the connections and their cores, change nothing	Csak a kapcsolatok és ereik felsorolása, semmi sem változik
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only list the terminals, change nothing	Csak a kapcsok felsorolása, semmi sem változik
+Only list what would be done, change nothing	Csak annak felsorolása, ami történne, semmi sem változik
 Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
 Only list what would change	Csak felsorolja, mi változna
 Only lists the designations, nothing is changed	Csak felsorolja a jelöléseket, semmi sem változik
@@ -1076,6 +1078,7 @@ Only the parts with this text in number, type, description or manufacturer	Csak 
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
 Only the texts of this symbol, wire or cable definition line	Csak ennek a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak a szövegei
+Only these cables (tags, separated by blanks)	Csak ezek a kábelek (jelek szóközzel elválasztva)
 Only these devices (tags separated by commas)	Csak ezek a készülékek (vesszővel elválasztott azonosítók)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
@@ -1696,6 +1699,7 @@ The standard to remove it from	A szabvány, ahonnan eltávolítja
 The standard {} has no {} {}	A(z) {} szabványban nincs {} {}
 The standard {} is not in the list of {}: {}	A(z) {} szabvány nincs a(z) {} listájában: {}
 The standard; empty takes the pin back	A szabvány; üres esetén megszűnik a rögzítés
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	A lépés: reassign, reassign_all, collect, spare_terminals vagy free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szimbólumot a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	A(z) {} szimbólum a(z) {} szabványban a programmal érkezik: másolja a projektbe (copy_symbol_to_project), módosítsa a másolatot, és másolja azt a szabványba ezzel: as = {}
@@ -1816,6 +1820,7 @@ Unknown side: {}	Ismeretlen oldal: {}
 Unknown source rule: {}	Ismeretlen forrásszabály: {}
 Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
+Unknown step: {}	Ismeretlen lépés: {}
 Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)

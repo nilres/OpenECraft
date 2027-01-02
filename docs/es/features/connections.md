@@ -106,6 +106,10 @@ que les corresponden, con su sección; el cable nuevo solo tiene esos conductore
 conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
 nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
 
+**Todos los cables mostrados** encima de la lista realiza uno de estos pasos en cada cable de la lista, tal como la
+muestra la vista: reasignar conductores, recopilar conexiones o conectar los conductores libres a bornes.
+Es un solo paso de deshacer. Un cable en el que no se puede hacer se omite y se indica con el motivo.
+
 **Conectar los conductores libres a bornes de reserva** en el mismo menú sirve para un cable entre dos regletas
 de bornes del que no todos los conductores están dibujados. Cada conductor libre recibe un nuevo borne de reserva
 al final de ambas regletas, numerado a partir del número más alto, y queda conectado entre ellos; un conductor de

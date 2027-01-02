@@ -106,6 +106,11 @@ qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteur
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
+**Tous les câbles affichés** au-dessus de la liste effectue l'une de ces étapes sur chaque câble de la liste, telle que
+la vue la montre : réaffecter les conducteurs, collecter les liaisons ou raccorder les conducteurs libres
+à des bornes. C'est une seule étape d'annulation. Un câble sur lequel l'étape est impossible est laissé de côté et nommé
+avec la raison.
+
 **Raccorder les conducteurs libres à des bornes de réserve** dans le même menu sert à un câble entre deux
 borniers dont tous les conducteurs ne sont pas dessinés. Chaque conducteur libre reçoit une nouvelle borne de
 réserve à la fin des deux borniers, numérotée à la suite du numéro le plus élevé, et est raccordé entre elles ;

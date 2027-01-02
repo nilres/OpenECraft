@@ -110,6 +110,10 @@ noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und di
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
 
+**Alle gezeigten Kabel** über der Liste führt einen dieser Schritte an jedem Kabel der Liste aus, so wie die
+Ansicht sie zeigt: Adern neu zuordnen, Verbindungen einsammeln oder freie Adern an Klemmen anschließen. Es ist ein
+Schritt für Rückgängig. Ein Kabel, an dem der Schritt nicht möglich ist, wird ausgelassen und mit dem Grund genannt.
+
 **Freie Adern an Reserveklemmen anschließen** im selben Menü ist für ein Kabel zwischen zwei
 Klemmenleisten, von dem nicht jede Ader gezeichnet ist. Jede freie Ader erhält am Ende beider Leisten eine
 neue Reserveklemme, ab der höchsten Nummer weitergezählt, und wird dazwischen angeschlossen; eine

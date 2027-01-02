@@ -350,6 +350,7 @@ All as KBL (ZIP)…	Kaikki KBL-muodossa (ZIP)…
 All aspects	Kaikki aspektit
 All bodies	Kaikki kappaleet
 All cables	Kaikki kaapelit
+All cables shown	Kaikki näytetyt kaapelit
 All changes are saved on the project server	Kaikki muutokset on tallennettu projektipalvelimelle
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All cores of cable {} are placed	Kaikki kaapelin {} johtimet on sijoitettu
@@ -654,6 +655,7 @@ Cable markers	Kaapelimerkit
 Cable passage to {}	Kaapelin läpivientiaukko kohteeseen {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kaapelit ja putket reititetään uudelleen taustalla; siihen asti 3D-näkymä näyttää niiden aiemmat reitit.
 Cables and tubes	Kaapelit ja putket
+Cables changed: {}, nothing to do: {}, left out: {}.	Muutetut kaapelit: {}, ei tehtävää: {}, ohitetut: {}.
 Cables, tubes and pipes are routed through it from one building to the other	Kaapelit, letkut ja putket reititetään sen kautta rakennuksesta toiseen
 Cables…	Kaapelit…
 Calculate in the Lighting tab starts the calculation again	Laske-painike Valaistus-välilehdellä käynnistää laskennan uudelleen
@@ -1049,6 +1051,7 @@ Connections / harness	Yhteydet / johtosarja
 Connections added to the cable: {}.	Kaapeliin lisätyt liitännät: {}.
 Connections of four or more wires always have a dot.	Neljän tai useamman johtimen liitoksissa on aina piste.
 Connections of the circuits	Virtapiirien kytkennät
+Connections or cores without a match: {}	Liitännät tai johtimet ilman vastinetta: {}
 Connections whose two ends are both on selected wires	Yhteydet, joiden molemmat päät ovat valituissa johdoissa
 Connections without a defined potential	Yhteydet ilman määritettyä potentiaalia
 Connectors	Liittimet
@@ -1913,6 +1916,7 @@ Functions of the project data not placed yet	Projektitietojen toiminnot, joita e
 Furniture	Kalusteet
 Furniture and task areas	Kalusteet ja tehtäväalueet
 Furniture, task areas and observers	Kalusteet, tehtäväalueet ja tarkkailijat
+Further cables left out: {}	Muut ohitetut kaapelit: {}
 Further devices	Muut laitteet
 Further placement of the function on page {}	Sivulla {} olevan toiminnon lisäsijoitus
 Further project settings	Muut projektin asetukset
@@ -3101,6 +3105,7 @@ One level down	Taso alemmas
 One level up	Taso ylemmäs
 One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Yksi kuvio millimetreinä: yli 0 on viiva, alle 0 on väli, 0 on piste
 One row per label	Yksi rivi merkintäkilpeä kohden
+One step on every cable of the list below; one undo step	Yksi vaihe jokaiselle alla olevan luettelon kaapelille; yksi kumoamisvaihe
 One, two and three per edge from	Yksi, kaksi ja kolme reunaa kohti alkaen
 Only a join has separators	Vain joinilla on erottimia
 Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus

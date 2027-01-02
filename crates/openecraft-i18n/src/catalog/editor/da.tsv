@@ -229,6 +229,7 @@ Alignment	Justering
 All	Alle
 All aspects	Alle aspekter
 All bodies	Alle legemer
+All cables shown	Alle viste kabler
 All connections take the values of their connection definition points	Alle forbindelser overtager værdierne fra deres forbindelsesdefinitionspunkter
 All cores of cable {} are placed	Alle ledere i kabel {} er placeret
 All devices are numbered already.	Alle enheder er allerede nummereret.
@@ -447,6 +448,7 @@ Cable markers	Kabelmærkater
 Cable passage to {}	Kabelgennemføring til {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabler og rør føres igen i baggrunden; indtil da viser 3D-visningen deres tidligere føringer.
 Cables and tubes	Kabler og slanger
+Cables changed: {}, nothing to do: {}, left out: {}.	Ændrede kabler: {}, intet at gøre: {}, udeladt: {}.
 Cables…	Kabler…
 Calculate in the Lighting tab starts the calculation again	Beregn i fanen Belysning starter beregningen igen
 Calculating the daylight of a year	Dagslyset for et år beregnes
@@ -688,6 +690,7 @@ Connections ({})	Forbindelser ({})
 Connections / harness	Forbindelser / ledningsnet
 Connections added to the cable: {}.	Forbindelser føjet til kablet: {}.
 Connections of four or more wires always have a dot.	Forbindelser mellem fire eller flere ledninger har altid en prik.
+Connections or cores without a match: {}	Forbindelser eller ledere uden modstykke: {}
 Connections whose two ends are both on selected wires	Forbindelser, hvis to ender begge ligger på markerede ledninger
 Connections without a defined potential	Forbindelser uden defineret potentiale
 Connectors	Stik
@@ -1308,6 +1311,7 @@ Functions of the project data not placed yet	Funktioner i projektdata, der endnu
 Furniture	Møbler
 Furniture and task areas	Møbler og synsopgaveområder
 Furniture, task areas and observers	Møbler, synsopgaveområder og observatører
+Further cables left out: {}	Yderligere udeladte kabler: {}
 Further devices	Yderligere enheder
 Further placement of the function on page {}	Yderligere placering af funktionen på side {}
 Further project settings	Øvrige projektindstillinger
@@ -2170,6 +2174,7 @@ One length for the rails, ducts and busbars selected	Én længde til de markered
 One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
+One step on every cable of the list below; one undo step	Ét trin på hvert kabel i listen nedenfor; ét fortryd-trin
 One, two and three per edge from	En, to og tre pr. kant fra
 Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID

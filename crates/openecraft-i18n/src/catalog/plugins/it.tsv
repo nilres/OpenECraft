@@ -371,6 +371,7 @@ Distribute vertically (default horizontally)	Distribuisci verticalmente (predefi
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuisce simboli, testi e grafica in modo uniforme tra il primo e l'ultimo
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fattore di contemporaneità delle utenze (0: IEC 61439-1, tabella 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Esegue un passaggio su più cavi, tutto in un solo passo di annullamento: reassign o reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals o free_terminals (connect_spare_cores). Un cavo su cui il passaggio non è possibile viene tralasciato e indicato in skipped con il motivo
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Porte e finestre: left_in (predefinito, cerniere a sinistra viste dall'interno, apre nel locale), right_in, left_out, right_out, slide_left o slide_right
 Draw a circuit	Disegna un circuito
 Draw the contact image of coils and overload relays (default true)	Disegna l'immagine dei contatti di bobine e relè termici (predefinito true)
@@ -1056,6 +1057,7 @@ Only lines without a translation into this language	Solo righe senza traduzione 
 Only list the connections and their cores, change nothing	Elencare solo i collegamenti e i loro conduttori, non modificare nulla
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
 Only list the terminals, change nothing	Elencare solo i morsetti, non modificare nulla
+Only list what would be done, change nothing	Elencare solo ciò che verrebbe fatto, non modificare nulla
 Only list what would be sent (default true); false sends it	Elenca solo ciò che verrebbe inviato (predefinito true); false lo invia
 Only list what would change	Elenca solo ciò che cambierebbe
 Only lists the designations, nothing is changed	Elenca solo le designazioni, non viene modificato nulla
@@ -1077,6 +1079,7 @@ Only the parts with this text in number, type, description or manufacturer	Solo 
 Only the settings that come from this level: default, company, workstation, user or project	Solo le impostazioni che provengono da questo livello: default, company, workstation, user o project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Solo i simboli di questo dispositivo o le definizioni di cavo di questo cavo (la sua sigla)
 Only the texts of this symbol, wire or cable definition line	Solo i testi di questo simbolo, conduttore o linea di definizione cavo
+Only these cables (tags, separated by blanks)	Solo questi cavi (sigle, separate da spazi)
 Only these devices (tags separated by commas)	Solo questi dispositivi (sigle separate da virgole)
 Only these identifying letters (separated by commas, e.g. K,Q)	Solo queste lettere identificative (separate da virgole, ad es. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Solo questi elementi, come <kind>:<key> separati da virgole (i nomi elencati dalla risposta). Un elemento contrassegnato uncertain viene inviato solo se indicato qui: la cronologia non mostra che il suo stato derivi da quello della libreria master, che l'invio sovrascrive per tutti
@@ -1697,6 +1700,7 @@ The standard to remove it from	La norma da cui rimuoverlo
 The standard {} has no {} {}	La norma {} non ha {} {}
 The standard {} is not in the list of {}: {}	La norma {} non è nell'elenco di {}: {}
 The standard; empty takes the pin back	La norma; vuoto toglie il fissaggio
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Il passaggio: reassign, reassign_all, collect, spare_terminals o free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	La linea dritta di un incrocio: vertical o horizontal (predefinito vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Il simbolo {} è usato dalle pagine {}: dopo questa modifica nessuna norma del progetto lo avrebbe
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Il simbolo {} della norma {} è fornito con il programma: copialo nel progetto (copy_symbol_to_project), modifica la copia e copiala nella norma con as = {}
@@ -1817,6 +1821,7 @@ Unknown side: {}	Lato sconosciuto: {}
 Unknown source rule: {}	Regola della fonte sconosciuta: {}
 Unknown state: {}	Stato sconosciuto: {}
 Unknown station kind: {}	Tipo di stazione sconosciuto: {}
+Unknown step: {}	Passaggio sconosciuto: {}
 Unknown table: {}	Tabella sconosciuta: {}
 Unknown termination: {}	Terminazione sconosciuta: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Campo di testo sconosciuto: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable o cable_definition)

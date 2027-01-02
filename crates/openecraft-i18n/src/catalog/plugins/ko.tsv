@@ -366,6 +366,7 @@ Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	여러 케이블에 한 단계를 실행하며 전체를 한 번에 실행 취소할 수 있습니다: reassign 또는 reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals 또는 free_terminals (connect_spare_cores). 단계를 실행할 수 없는 케이블은 제외되고 skipped에 이유와 함께 표시됩니다
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
 Draw a circuit	회로 그리기
 Draw the contact image of coils and overload relays (default true)	코일과 열동형 과부하 계전기의 접점 이미지 그리기(기본값 true)
@@ -1040,6 +1041,7 @@ Only lines without a translation into this language	이 언어로 번역되지 �
 Only list the connections and their cores, change nothing	연결과 그 심선만 나열하고 아무것도 변경하지 않음
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list the terminals, change nothing	단자만 나열하고 아무것도 변경하지 않음
+Only list what would be done, change nothing	실행될 내용만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
 Only list what would change	변경될 내용만 나열
 Only lists the designations, nothing is changed	명칭만 나열하고 아무것도 변경하지 않습니다
@@ -1061,6 +1063,7 @@ Only the parts with this text in number, type, description or manufacturer	번�
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
 Only the texts of this symbol, wire or cable definition line	이 심볼, 전선 또는 케이블 정의 선의 텍스트만
+Only these cables (tags, separated by blanks)	이 케이블만 (태그를 공백으로 구분)
 Only these devices (tags separated by commas)	이 장치만 (쉼표로 구분한 태그)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	이 항목만, <kind>:<key> 형식으로 쉼표로 구분 (응답이 나열하는 이름). uncertain으로 표시된 항목은 여기에 지정한 경우에만 전송됩니다. 해당 상태가 마스터 라이브러리의 상태에서 만든 것임을 기록이 보여 주지 않으며, 전송하면 모든 사용자의 상태를 덮어씁니다
@@ -1671,6 +1674,7 @@ The standard to remove it from	제거할 표준
 The standard {} has no {} {}	표준 {}에 {} {}이(가) 없습니다
 The standard {} is not in the list of {}: {}	표준 {}은(는) {}의 목록에 없습니다: {}
 The standard; empty takes the pin back	표준. 비우면 고정을 해제합니다
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	단계: reassign, reassign_all, collect, spare_terminals 또는 free_terminals
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	심볼 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	심볼 {}(표준 {})은(는) 프로그램과 함께 제공됩니다. 프로젝트로 복사하고(copy_symbol_to_project) 복사본을 변경한 다음 as = {}로 표준에 복사하십시오
@@ -1791,6 +1795,7 @@ Unknown side: {}	알 수 없는 위치: {}
 Unknown source rule: {}	알 수 없는 원본 규칙: {}
 Unknown state: {}	알 수 없는 상태: {}
 Unknown station kind: {}	알 수 없는 스테이션 종류: {}
+Unknown step: {}	알 수 없는 단계: {}
 Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	알 수 없는 텍스트 필드: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition)

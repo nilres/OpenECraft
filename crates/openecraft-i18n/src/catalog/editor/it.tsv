@@ -229,6 +229,7 @@ Alignment	Allineamento
 All	Tutti
 All aspects	Tutti gli aspetti
 All bodies	Tutti i corpi
+All cables shown	Tutti i cavi visualizzati
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
 All cores of cable {} are placed	Tutti i conduttori del cavo {} sono posizionati
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
@@ -447,6 +448,7 @@ Cable markers	Marcatori cavo
 Cable passage to {}	Passaggio cavi verso {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cavi e tubi vengono instradati di nuovo in background; fino ad allora la vista 3D mostra i percorsi precedenti.
 Cables and tubes	Cavi e tubi
+Cables changed: {}, nothing to do: {}, left out: {}.	Cavi modificati: {}, nulla da fare: {}, tralasciati: {}.
 Cables…	Cavi…
 Calculate in the Lighting tab starts the calculation again	Calcola nella scheda Illuminazione riavvia il calcolo
 Calculating the daylight of a year	Calcolo della luce diurna di un anno
@@ -688,6 +690,7 @@ Connections ({})	Collegamenti ({})
 Connections / harness	Collegamenti / cablaggio
 Connections added to the cable: {}.	Collegamenti aggiunti al cavo: {}.
 Connections of four or more wires always have a dot.	Le giunzioni di quattro o più fili hanno sempre un punto.
+Connections or cores without a match: {}	Collegamenti o conduttori senza corrispondenza: {}
 Connections whose two ends are both on selected wires	Collegamenti con entrambe le estremità su conduttori selezionati
 Connections without a defined potential	Collegamenti senza potenziale definito
 Connectors	Connettori
@@ -1308,6 +1311,7 @@ Functions of the project data not placed yet	Funzioni dei dati di progetto non a
 Furniture	Arredo
 Furniture and task areas	Arredi e aree del compito visivo
 Furniture, task areas and observers	Arredi, aree del compito visivo e osservatori
+Further cables left out: {}	Altri cavi tralasciati: {}
 Further devices	Altri dispositivi
 Further placement of the function on page {}	Ulteriore posizionamento della funzione a pagina {}
 Further project settings	Altre impostazioni del progetto
@@ -2170,6 +2174,7 @@ One length for the rails, ducts and busbars selected	Una sola lunghezza per le g
 One level down	Un livello più in basso
 One level up	Un livello più in alto
 One row per label	Una riga per etichetta
+One step on every cable of the list below; one undo step	Un passaggio su ogni cavo dell'elenco sottostante; un solo passo di annullamento
 One, two and three per edge from	Uno, due e tre per bordo da
 Only a join has separators	Solo un join ha separatori
 Only a project folder (.oecproj) has a project ID	Solo una cartella di progetto (.oecproj) ha un ID progetto
