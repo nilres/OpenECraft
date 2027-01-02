@@ -1522,8 +1522,8 @@ Keep the luminaires on the ceiling	Оставить светильники на 
 Keep the values	Оставить значения
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
-Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Сохраняет настройки под этим именем вместо настроек профиля с этим именем; пароль никогда не сохраняется
 Keeps the rows that do not match the filter	Сохраняет строки, которые не соответствуют фильтру
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Сохраняет настройки под этим именем вместо настроек профиля с этим именем; пароль никогда не сохраняется
 Kept changes	Сохранённые изменения
 Kept in the settings file of the user and used by every project.	Хранится в файле настроек пользователя и используется всеми проектами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Хранятся в файле настроек пользователя. Проект может задать собственное число шагов отмены; имя и последние проекты являются настройками этого компьютера.

@@ -2496,8 +2496,8 @@ The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
-The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
+The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en

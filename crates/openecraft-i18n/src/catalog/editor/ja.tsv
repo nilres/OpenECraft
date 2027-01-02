@@ -1484,8 +1484,8 @@ Keep the luminaires on the ceiling	照明器具を天井に残す
 Keep the values	値を保持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
-Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	この名前で設定を保存し、同じ名前のプロファイルの設定を置き換えます。パスワードは保存されません
 Keeps the rows that do not match the filter	フィルターに一致しない行を表示します
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	この名前で設定を保存し、同じ名前のプロファイルの設定を置き換えます。パスワードは保存されません
 Kept changes	保管された変更
 Kept in the settings file of the user and used by every project.	ユーザーの設定ファイルに保存され、すべてのプロジェクトで使用されます。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。

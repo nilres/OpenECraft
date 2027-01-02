@@ -2376,8 +2376,8 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
-The project has no linked files collected in it	프로젝트에 수집된 연결된 파일이 없습니다
 The project has no device of this tag	프로젝트에 이 기호의 장치가 없습니다
+The project has no linked files collected in it	프로젝트에 수집된 연결된 파일이 없습니다
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
 The project has several enclosures: name one	프로젝트에 외함이 여러 개 있습니다: 하나를 지정하세요

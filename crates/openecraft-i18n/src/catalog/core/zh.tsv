@@ -2369,8 +2369,8 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
-The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no device of this tag	项目中没有此标识的设备
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
 The project has several enclosures: name one	项目有多个机柜：请指定一个

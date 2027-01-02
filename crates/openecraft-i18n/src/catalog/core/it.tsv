@@ -2500,8 +2500,8 @@ The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
-The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no device of this tag	Il progetto non ha alcun dispositivo con questa sigla
+The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
