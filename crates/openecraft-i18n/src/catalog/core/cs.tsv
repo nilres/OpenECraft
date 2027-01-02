@@ -155,6 +155,7 @@ An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 An outline has 3 to {} corners, not {}	Obrys má 3 až {} rohů, ne {}
 Analog input module	Modul analogových vstupů
 Analog output module	Modul analogových výstupů
+Analysed: its symbols and wires give devices, connections and reports	Vyhodnocuje se: její symboly a vodiče dávají přístroje, spojení a výkazy
 Analysis	Analýza
 Another program changed library items of the master library during the send: the contents before that are in {}	Jiný program během odesílání změnil položky hlavní knihovny: předchozí obsah je v {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Jiný program zapisuje složku projektu {} a nekončí: nic nebylo zapsáno. Zkuste to znovu
@@ -429,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Spoj
 Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
 Connector pin-outs: mating faces and pin tables (SVG)	Zapojení konektorů: čelní strany a tabulky pinů (SVG)
+Connects automatically: the connections are made from the drawing	Spojuje automaticky: spojení vznikají z výkresu
 Contact material	Materiál kontaktů
 Contactor (single-line)	Stykač (jednopólové zobrazení)
 Contactor at least (AC-3)	Stykač nejméně (AC-3)
@@ -646,6 +648,7 @@ Downward shift of the connection point designations	Posun označení přípojný
 Downwards	Dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
+Drawing only: takes no functions	Pouze kresba: nepřijímá funkce
 Drawn	Kresleno
 Drill	Vrták
 Drilling	Vrtání
@@ -1237,6 +1240,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schéma aktualizace bere jen některé z jeho rámečků a projekt uchovává jedno makro od každého názvu. Aktualizujte všechny jeho rámečky
 Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
+Made from a report	Vytvořena z výkazu
 Magnetic sensor	Magnetický senzor
 Magnetic trip current	Magnetický vybavovací proud
 Main bonding	Hlavní ochranné pospojování
@@ -1499,6 +1503,7 @@ Not a valid property library: {}	Není platná knihovna vlastností: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Není kód barvy vodiče: {} (jedno až šest písmen, např. LBU)
 Not actuated	Neaktivováno
 Not an Excel workbook (.xlsx)	Není sešit aplikace Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Nevyhodnocuje se: její symboly a vodiče nedávají žádná spojení
 Not connected	Nepřipojeno
 Not found	Nenalezeno
 Not grouped	Bez seskupení
@@ -1687,7 +1692,9 @@ Page property of the property database (by key)	Vlastnost stránky z databáze v
 Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page types	Typy stránek
 Page {} already exists	Stránka {} již existuje
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Stránka {} nemůže převzít typ stránky {}: není založen na typu jejího druhu ({})
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
+Page {} holds functions, which a graphic page type does not take: {}	Stránka {} obsahuje funkce, které grafický typ stránky nepřijímá: {}
 Page {} is locked	Stránka {} je uzamčena
 Page {} is no schematic, overview or graphics page: it takes no objects	Stránka {} není stránkou schématu, přehledu ani grafiky: nepřijímá žádné objekty
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
@@ -2994,6 +3001,7 @@ auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (třída spojení {})
 auto: {} (potential {})	auto: {} (potenciál {})
 auto: {} (project default)	auto: {} (výchozí nastavení projektu)
+automatic	automatický
 back-up {}	záložní {}
 bayed (open)	spojeno do řady (otevřeno)
 below	dole
@@ -3037,6 +3045,7 @@ in {}	v {}
 in-line	průchozí
 incl.	vč.
 instead of {}	místo {}
+interactive	interaktivní
 intolerable	nesnesitelné
 ip (kA)	ip (kA)
 is	je

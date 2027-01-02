@@ -156,6 +156,7 @@ An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 An outline has 3 to {} corners, not {}	En kontur har 3 till {} hörn, inte {}
 Analog input module	Analog ingångsmodul
 Analog output module	Analog utgångsmodul
+Analysed: its symbols and wires give devices, connections and reports	Analyseras: dess symboler och ledare ger apparater, förbindelser och rapporter
 Analysis	Analys
 Another program changed library items of the master library during the send: the contents before that are in {}	Ett annat program ändrade objekt i huvudbiblioteket under sändningen: innehållet före det finns i {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Ett annat program skriver projektmappen {} och blir inte klart: inget skrevs. Försök igen
@@ -430,6 +431,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	För
 Connections of the conductors	Ledarnas anslutningar
 Connector pin-outs and flat cables	Kontakters stiftbeläggning och flatkablar
 Connector pin-outs: mating faces and pin tables (SVG)	Kontakters stiftbeläggning: anslutningssidor och stifttabeller (SVG)
+Connects automatically: the connections are made from the drawing	Ansluter automatiskt: förbindelserna skapas från ritningen
 Contact material	Kontaktmaterial
 Contactor (single-line)	Kontaktor (enlinje)
 Contactor at least (AC-3)	Kontaktor minst (AC-3)
@@ -647,6 +649,7 @@ Downward shift of the connection point designations	Förskjutning av anslutnings
 Downwards	Nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
+Drawing only: takes no functions	Endast ritning: tar inga funktioner
 Drawn	Ritad
 Drill	Borr
 Drilling	Borrning
@@ -1239,6 +1242,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: uppdateringsschemat tar bara några av dess rutor, och projektet behåller ett makro per namn. Uppdatera alla dess rutor
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
+Made from a report	Skapad från en rapport
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
 Main bonding	Skyddspotentialutjämning
@@ -1502,6 +1506,7 @@ Not a valid property library: {}	Inget giltigt egenskapsbibliotek: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Ingen ledarfärgskod: {} (en till sex bokstäver, t.ex. LBU)
 Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
+Not analysed: its symbols and wires give no connections	Analyseras inte: dess symboler och ledare ger inga förbindelser
 Not connected	Inte ansluten
 Not found	Hittades inte
 Not grouped	Inte grupperat
@@ -1690,7 +1695,9 @@ Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page types	Sidtyper
 Page {} already exists	Sidan {} finns redan
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sida {} kan inte ta sidtypen {}: den bygger inte på typen för sidans slag ({})
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
+Page {} holds functions, which a graphic page type does not take: {}	Sida {} innehåller funktioner, som en grafisk sidtyp inte tar emot: {}
 Page {} is locked	Sida {} är låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Sida {} är ingen schema-, översikts- eller grafiksida: den tar inte emot objekt
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
@@ -2999,6 +3006,7 @@ auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (förbindelseklass {})
 auto: {} (potential {})	auto: {} (potential {})
 auto: {} (project default)	auto: {} (projektstandard)
+automatic	automatisk
 back-up {}	back-up {}
 bayed (open)	sammanbyggd (öppen)
 below	nedan
@@ -3042,6 +3050,7 @@ in {}	i {}
 in-line	genomgående
 incl.	inkl.
 instead of {}	i stället för {}
+interactive	interaktiv
 intolerable	outhärdlig
 ip (kA)	ip (kA)
 is	är
