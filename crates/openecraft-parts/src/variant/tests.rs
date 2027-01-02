@@ -160,6 +160,23 @@ fn pushing_a_part_brings_its_accessory_lists() {
     assert!(push_with_bases(&mut parts, "T.M", &find).is_empty());
 }
 
+#[test]
+fn a_part_is_copied_as_a_new_record_with_the_variants_chosen() {
+    let variant = |number: &str, id: &str| Part { number: number.into(), variant_of: "T.A".into(), variant: id.into(), voltage: id.into(), ..Default::default() };
+    let source = [Part { number: "T.A".into(), power: "4 kW".into(), erp_number: "100".into(), revision: 3, ..Default::default() }, variant("T.A-V1", "V1"), variant("T.A-V2", "V2"), variant("OTHER", "V3"), part_named("T.B-V1")];
+    let find = |n: &str| source.iter().find(|p| p.number == n).cloned();
+    let taken = |n: &str| find(n).is_some();
+    let chosen = |v: &[&str]| copies("T.A", "T.B", &v.iter().map(|n| n.to_string()).collect::<Vec<_>>(), &find, &taken);
+    let made = chosen(&["T.A-V1", "OTHER"]).unwrap();
+    // T.B-V1 is another part already.
+    assert_eq!(made.iter().map(|p| (p.number.as_str(), p.variant_of.as_str(), p.variant.as_str())).collect::<Vec<_>>(), [("T.B", "", ""), ("T.B-V1_1", "T.B", "V1"), ("OTHER_COPY", "T.B", "V3")]);
+    assert_eq!((made[0].power.as_str(), made[0].erp_number.as_str(), made[0].revision, made[1].voltage.as_str()), ("4 kW", "", 0, "V1"));
+    assert!(chosen(&["T.B-V1"]).is_none() && chosen(&["T.NONE"]).is_none(), "no variants of it");
+    // A variant alone becomes a further one of its base.
+    let further = copies("T.A-V1", "T.A-V9", &[], &find, &taken).unwrap();
+    assert_eq!((further[0].variant_of.as_str(), further[0].variant.as_str()), ("T.A", id_of("T.A", "T.A-V9").as_str()));
+}
+
 fn part_named(number: &str) -> Part {
     Part { number: number.into(), ..Default::default() }
 }

@@ -109,6 +109,7 @@ Circuit breaker	Interruttore automatico
 Circuits	Circuiti
 Class	Classe
 Classes	Classi
+Classification	Classificazione
 Clear filters	Cancella filtri
 Clearance bottom	Distanza in basso
 Clearance top	Distanza in alto
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	I dati degli articoli vengono ge
 Part number	Codice articolo
 Part number already exists	Il codice articolo esiste già
 Part number of the luminaire	Numero articolo dell'apparecchio di illuminazione
+Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
