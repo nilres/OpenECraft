@@ -4874,8 +4874,9 @@ fn a_line_places_definition_points_on_several_wires() {
     assert_eq!(placed["points"].as_array().unwrap().iter().map(|c| c["line"].as_u64().unwrap()).collect::<Vec<_>>(), wires);
     assert_eq!(placed["wires_changed"], 3);
     let ids = placed["ids"].clone();
-    let changed = run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "BU"})).unwrap();
+    let changed = run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "BU", "wire_type": "H07V-K"})).unwrap();
     assert_eq!(changed["wires_changed"], 3);
+    assert!(s.project().unwrap().pages[0].wires.iter().filter(|w| wires.contains(&w.id)).all(|w| w.wire_type == "H07V-K"));
     let look = |s: &Session| s.project().unwrap().pages[0].wires.iter().filter(|w| wires.contains(&w.id)).map(|w| format!("{} {}", w.color, w.cross_section)).collect::<Vec<_>>();
     assert_eq!(look(&s), ["BU 1.5 mm²"; 3], "the values not given stay");
     assert_eq!(run(&mut s, "place_definition_points", json!({"page": "1", "points": [[90, 30], [90, 90]]})).unwrap_err(), "The line crosses no wire");
