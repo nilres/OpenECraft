@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Běžn
 A connection needs two different connection points	Spojení potřebuje dva různé přípojné body
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Vazba říká, jak vůči sobě leží dva prvky skříně. Prvky lze posunout: nic je samo nenásleduje. Náprava: vraťte prvky zpět, změňte hodnotu vazby nebo ji smažte.
 A copper bar needs at least one segment	Měděná přípojnice potřebuje alespoň jeden úsek
+A device cannot join itself	Přístroj nelze sloučit se sebou samým
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
 A new page type needs the built-in type it is based on: {}	Nový typ stránky potřebuje vestavěný typ, ze kterého vychází: {}
@@ -80,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Pov
 Allowed values separated by commas (empty: any value)	Povolené hodnoty oddělené čárkami (prázdné: libovolná hodnota)
 Also create a bus cable for every connection without cable	Vytvořit také sběrnicový kabel pro každé spojení bez kabelu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Uvést také autonomii denního světla a hodiny slunce v každém bodě mřížky
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Přidělit označení i přístrojům, které žádné nemají (jejich hlavním funkcím na stránkách schémat), také s only_open
 Also give the illuminance at every point of the grid	Uvést také osvětlenost v každém bodě mřížky
 Also properties without a value	I vlastnosti bez hodnoty
 Also remove entries the project no longer uses	Odebrat i položky, které projekt již nepoužívá
@@ -847,6 +849,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Vypíše schémata aktualizace maker: které rámečky maker berou update_macro a update_macro_boxes se schématem, kolika rámečkům odpovídají jeho názvy, názvy, které v projektu nic nemá, a normu, ze které pochází (general: vlastní schéma projektu)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Vypíše využití, která může místnost mít pro výpočet osvětlení, s osvětleností (lx), rovnoměrností a mezní hodnotou hodnocení oslnění (UGR), které každé požaduje
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Vypíše pohledy (navigátory a seznamy objektů, vestavěné, z pluginů a z projektu): název pro run_view, titulek a vstupy
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Vypíše, co k sobě nepasuje, když se přístroj připojí k jinému (rename_device s merge): rozdílné hodnoty vlastnosti, dva hlavní artikly nebo hlavní funkce, označení připojovacích bodů, která mají oba. Nic nemění
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Vypíše, čím obvod v simulaci pohybuje: pohyby projektu a pohyby vytvořené pro válce tekutinového schématu, s přístroji, které jimi pohybují, a jejich polohovými spínači
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Vypíše, co výpočet osvětlení ví o místnostech: využití, požadovanou osvětlenost (lx), rovnoměrnost, pracovní rovinu, činitele odrazu a svítidla s jejich místem v půdorysu místnosti (x, z v mm), výškou nad podlahou, světelným tokem (lm), příkonem (W) a původem jejich rozložení svítivosti (file, flux: je znám pouze světelný tok, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Vypíše, kde se zařízení vyskytuje: jeho symboly na stránkách a jeho prvky v sestavě rozváděče, každý s typem zobrazení (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1650,6 +1653,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag new devices by the format (default off: letter & n)	Označovat nová zařízení podle formátu (výchozí vypnuto: letter & n)
+Tag of the device it joins	Označení přístroje, ke kterému se připojuje
+Tag of the device that joins	Označení přístroje, který se připojuje
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Označení prvního přístroje; jeho poslední číslo se počítá dál (výchozí: další volné označení s písmeny artiklu)
 Tag of the other device	Označení druhého přístroje
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
@@ -1823,6 +1828,7 @@ The standard; empty takes the pin back	Norma; prázdné zruší připnutí
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} se dodává s programem: zkopírujte jej do projektu (copy_symbol_to_project), upravte kopii a zkopírujte ji do normy s as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Označení symbolu umístěného bez zadaného označení: number (další v pořadí, výchozí), later (-K1?, k pozdějšímu očíslování) nebo empty (žádné; svorky, konektory, karty PLC, boxy zařízení a umístěné artikly se přesto očíslují)
 The text has no ladder rungs: give rungs	Text nemá příčky žebříčku: zadejte rungs
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Text zadaný do každého vstupu pohledu podle jeho názvu, např. {\"text\": \"K1\"}
@@ -1949,6 +1955,7 @@ Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
 Unknown units: {} (mm, in or fraction)	Neznámé jednotky: {} (mm, in nebo fraction)
 Unknown usage {}: use used, unused or deprecated	Neznámé použití {}: zadejte used, unused nebo deprecated
+Unknown value for insertion: {} (number, later or empty)	Neznámá hodnota pro insertion: {} (number, later nebo empty)
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
 Unknown way of opening: {}	Neznámý způsob otevírání: {}
@@ -2010,6 +2017,7 @@ Wires crossing without connection: none, arc, bridge or gap	Vodiče křížící
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Vodiče příliš tenké pro svůj ochranný přístroj a úbytek napětí kabelů (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	S line 0: přípojný bod, ke kterému spojení vede, <id symbolu>:<index pinu>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	S line 0: přípojný bod, ze kterého spojení vychází, <id symbolu>:<index pinu>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	S merge: klíče vlastností (list_merge_conflicts), jejichž hodnoty se převezmou z připojovaného přístroje místo hodnot stávajícího
 With pages for every group: one page without rows while no group has any (default false)	Se stránkami pro každou skupinu: jedna stránka bez řádků, dokud žádná skupina žádné nemá (výchozí false)
 With sort_connected also the PE terminals (default: they stay where they are)	Se sort_connected také svorky PE (výchozí: zůstanou, kde jsou)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Při structure different jen odlišné aspekty cílové stránky: +CAB2/3.4 (výchozí false)
@@ -2088,6 +2096,8 @@ scale, scale_round or keep	scale, scale_round nebo keep
 sequential, page_column, potential or format	sequential, page_column, potential nebo format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium nebo plastic
 source, target or none	source (zdroj), target (cíl) nebo none (žádný)
+take is a list of property keys	take je seznam klíčů vlastností
+take needs merge	take vyžaduje merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link nebo quantity (výchozí text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt nebo it
 too long	příliš dlouhé

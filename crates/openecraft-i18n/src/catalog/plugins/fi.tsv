@@ -26,6 +26,7 @@ A connection needs two different connection points	Yhteys tarvitsee kaksi eri li
 A constraint relates two different items	Rajoite yhdistää kaksi eri elementtiä
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ehto kertoo, miten kaapin kaksi osaa sijaitsevat toisiinsa nähden. Osia voi siirtää: mikään ei seuraa itsestään. Korjaus: siirrä osat takaisin, muuta ehdon arvoa tai poista ehto.
 A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden osuuden
+A device cannot join itself	Laitetta ei voi yhdistää itseensä
 A distance is not negative	Etäisyys ei voi olla negatiivinen
 A frame has at most 60 path areas per direction	Piirustuskehyksessä voi olla enintään 60 virtatiealuetta suuntaa kohden
 A harness needs a tag	Johdinsarja tarvitsee tunnuksen
@@ -184,6 +185,7 @@ Allowed values separated by commas (empty: any value)	Sallitut arvot pilkuin ero
 Along and across must be at right angles	Pitkittäis- ja poikittaissuunnan on oltava suorassa kulmassa
 Also create a bus cable for every connection without cable	Luo myös väyläkaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 Also give the daylight autonomy and the hours of sun at every point of the grid	Anna myös päivänvaloautonomia ja aurinkotunnit ruudukon jokaisessa pisteessä
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Anna tunnus myös laitteille, joilla ei ole tunnusta (niiden päätoiminnoille piirikaaviosivuilla), myös kun only_open on käytössä
 Also give the illuminance at every point of the grid	Anna myös valaistusvoimakkuus ruudukon jokaisessa pisteessä
 Also properties without a value	Myös ominaisuudet ilman arvoa
 Also remove entries the project no longer uses	Poista myös merkinnät, joita projekti ei enää käytä
@@ -1513,6 +1515,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists the working sections of the project with their filters, the number of their objects, their pages and the sections they overlap	Luettelee projektin työosiot suodattimineen, objektimäärineen, sivuineen ja osioineen, joiden kanssa ne menevät päällekkäin
 Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a revision or checkpoint of the project or with another project	Luettelee muutokset projektin toisesta tilasta tähän tilaan kohteen ID:n mukaan: lisätyt, poistetut, muutetut ja siirretyt kohteet, yksi merkintä muutettua ominaisuutta kohden; laitteet yhdistetään ID:n perusteella, joten uudelleennimetty laite näkyy muutettuna. Vertaa projektin revisioon, tarkistuspisteeseen tai toiseen projektiin
 Lists what changed since a revision: the changed items of each page and, for a revision that keeps the whole project (a release or a checkpoint), the changed devices, strips, cables, parts and settings. Without a name it is the last released revision	Luettelee muutokset revisiosta alkaen: kunkin sivun muutetut kohteet sekä koko projektin säilyttävässä revisiossa (julkaisu tai tarkistuspiste) muutetut laitteet, riviliitinrimat, kaapelit, osat ja asetukset. Ilman nimeä verrataan viimeisimpään julkaistuun revisioon
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Luettelee, mikä ei sovi yhteen, kun laite liittyy toiseen (rename_device ja merge): ominaisuuden eri arvot, kaksi pääosaa tai päätoimintoa, molemmissa olevat liitäntäpistemerkinnät. Ei muuta mitään
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Luettelee, mitä virtapiiri liikuttaa simulaatiossa: projektin liikkeet ja fluidikaavion sylintereille luodut liikkeet sekä niitä liikuttavat laitteet ja niiden asentokytkimet
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Luettelee, mitä valaistuslaskenta tietää tiloista: käyttötarkoituksen, vaaditun valaistusvoimakkuuden (lx), tasaisuuden, työtason, heijastuskertoimet sekä valaisimet paikkoineen tilan pohjapiirroksessa (x, z mm:nä), korkeuden lattiasta, valovirran (lm), tehon (W) ja sen, mistä niiden valonjako tulee (file: tiedosto, flux: vain valovirta tiedossa, none: ei mitään)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Luettelee, missä laite esiintyy: sen symbolit sivuilla ja sen kohteet keskuksen asettelussa, kukin esitystyyppeineen (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -2929,6 +2932,8 @@ TT system: earth resistance RA of the exposed parts in Ω (0: not given)	TT-jär
 Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
+Tag of the device it joins	Sen laitteen tunnus, johon liitytään
+Tag of the device that joins	Liittyvän laitteen tunnus
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Ensimmäisen laitteen tunnus; sen viimeistä numeroa jatketaan (oletus: seuraava vapaa tunnus osan kirjaimilla)
 Tag of the other device	Toisen laitteen tunnus
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
@@ -3273,6 +3278,7 @@ The stretch from the last point to the end runs straight at any angle	Osuus viim
 The stretch to the point runs straight at any angle, not in right angles	Osuus pisteeseen kulkee suorana missä tahansa kulmassa suorakulmaisen sijaan
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolia {} käyttävät sivut {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symboli {} standardissa {} tulee ohjelman mukana: kopioi se projektiin (copy_symbol_to_project), muuta kopiota ja kopioi se standardiin arvolla as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Ilman annettua tunnusta sijoitetun symbolin tunnus: number (seuraava, oletus), later (-K1?, numeroidaan myöhemmin) tai empty (ei tunnusta; riviliittimet, pistoliittimet, PLC-kortit, laitelaatikot ja sijoitetut osat numeroidaan silti)
 The temperatures must rise from t_min over t_mean to t_max	Lämpötilojen on noustava arvosta t_min arvon t_mean kautta arvoon t_max
 The text has no ladder rungs: give rungs	Tekstissä ei ole tikapuun askelmia: anna rungs
 The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään 0,5 mm
@@ -3482,6 +3488,7 @@ Unknown type of check: {}	Tuntematon tarkistuksen tyyppi: {}
 Unknown units: {} (mm, in or fraction)	Tuntemattomat yksiköt: {} (mm, in tai fraction)
 Unknown usage {}: use used, unused or deprecated	Tuntematon käyttö {}: anna used, unused tai deprecated
 Unknown usage: {}	Tuntematon käyttötapa: {}
+Unknown value for insertion: {} (number, later or empty)	Tuntematon arvo parametrille insertion: {} (number, later tai empty)
 Unknown value for per: {} (connection or wire)	Tuntematon per-arvo: {} (connection tai wire)
 Unknown value for reuse: {} (never or fill_gaps)	Tuntematon arvo parametrille reuse: {} (never tai fill_gaps)
 Unknown value {} for {}	Tuntematon arvo {} parametrille {}
@@ -3591,6 +3598,7 @@ Wires crossing without connection: none, arc, bridge or gap	Ilman liitosta riste
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Suojalaitteelleen liian ohuet johdot ja kaapelien jännitteenalenema (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Kun line on 0: liitäntäpiste, johon yhteys johtaa, <symbolin tunnus>:<nastan indeksi>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Kun line on 0: liitäntäpiste, josta yhteys lähtee, <symbolin tunnus>:<nastan indeksi>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Kun merge: niiden ominaisuuksien avaimet (list_merge_conflicts), joiden arvot otetaan liittyvältä laitteelta olemassa olevan arvojen sijaan
 With pages for every group: one page without rows while no group has any (default false)	Kun joka ryhmällä on omat sivut: yksi sivu ilman rivejä, kun missään ryhmässä ei ole rivejä (oletus false)
 With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"	Parametrin property kanssa: operaattori ja arvo ominaisuuden yksikössä tekstin sijaan, esim. \"> 2 kW\"
 With sort_connected also the PE terminals (default: they stay where they are)	Valinnalla sort_connected myös PE-riviliittimet (oletus: ne pysyvät paikoillaan)
@@ -3738,6 +3746,8 @@ sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel,
 source, target or none	source (lähde), target (kohde) tai none (ei mitään)
 straight, quarter_landing, two_quarter_landings, half_landing or spiral	straight, quarter_landing, two_quarter_landings, half_landing tai spiral
 surface, wall, floor or default	surface, wall, floor tai default
+take is a list of property keys	take on luettelo ominaisuusavaimista
+take needs merge	take edellyttää mergeä
 tape, tube, corrugated_tube, sleeve or heat_shrink	tape, tube, corrugated_tube, sleeve tai heat_shrink
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link tai quantity (oletus text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt tai it

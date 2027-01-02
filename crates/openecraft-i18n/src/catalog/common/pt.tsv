@@ -167,6 +167,7 @@ Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
 Copper bars	Barras de cobre
+Copy	Copiar
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -318,6 +319,7 @@ Function definitions	Definições de função
 Function template	Modelo de função
 Function test	Teste de funcionamento
 Function text	Texto de função
+Function texts	Textos de função
 Functional safety	Segurança funcional
 Functions	Funções
 Fuse	Fusível
@@ -697,11 +699,13 @@ Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part picture	Imagem da peça
 Part {}	Peça {}
+Part {} exists already	A peça {} já existe
 Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
+Paste	Colar
 Phase sequence	Sequência de fases
 Phases	Fases
 Phone	Telefone

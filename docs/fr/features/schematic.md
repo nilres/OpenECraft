@@ -625,6 +625,10 @@ l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eu
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
 
+*Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
+les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
+de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
+
 *Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
 appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
 traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
@@ -1014,6 +1018,12 @@ Les noms de produits, références et autres textes qui restent tels quels vont 
 dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une série. Un texte
 de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
 n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
+
+*Ce qui est traduit*, dans la même fenêtre, active et désactive des genres de textes entiers,
+comme les textes de fonction, les textes libres ou une propriété traduite, et les textes sur les
+pages d'un type, comme les pages graphiques. Ce qui n'est pas coché reste dans la langue source
+sur les pages et dans la sortie de chaque langue, et n'est pas signalé comme manquant. Ses
+traductions restent dans le dictionnaire.
 
 Une partie du projet se traduit par ses pages (ou une section de travail) dans la même fenêtre :
 *Aperçu de la traduction* cherche les textes ouverts dans le dictionnaire système, demande le
