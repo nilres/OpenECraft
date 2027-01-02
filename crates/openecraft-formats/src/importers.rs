@@ -8,6 +8,8 @@ use crate::params::{optional, Kind, Param};
 use openecraft_core::exporters::missing_words;
 use openecraft_i18n::tr_const;
 
+mod cad;
+
 const FIT: Param = optional("fit", Kind::Bool, tr_const!("Scale sheets whose drawing is larger than the drawing area of the page down to fit"));
 
 const ROOMS: Param = optional("rooms", Kind::Bool, tr_const!("Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level"));
@@ -32,7 +34,29 @@ pub fn builtin() -> Vec<Importer> {
         let options = crate::visio::Options { fit: a.flag("fit") };
         crate::visio::import_with(bytes, options).map(|i| Imported { project: i.project, left_out: i.left_out })
     });
+    reg.importer("eplan", tr_const!("EPLAN project backup (.zw1)"), &["zw1"], cad::eplan);
+    reg.importer("epdz", tr_const!("EPLAN project export (.epdz)"), &["epdz"], cad::epdz);
+    reg.importer("eplan_aml", tr_const!("EPLAN project as AutomationML (.aml)"), &["aml"], cad::eplan_aml);
+    reg.importer("wscad", tr_const!("WSCAD project backup (.wsPRAX)"), &["wsprax"], cad::folder);
+    reg.importer("wscad_page", tr_const!("Single page of a WSCAD project, as a drawing (.wsELD, .wsCBD and others)"), &["wseld", "wsfld", "wspid", "wscbd", "wscsd", "wsgrd", "wssmd"], cad::wscad_page);
+    reg.importer("splan", tr_const!("sPlan drawing (.spl8)"), &["spl8"], cad::splan);
+    reg.importer("see", tr_const!("SEE Electrical project (.sep)"), &["sep"], cad::see);
+    reg.importer("qet", tr_const!("QElectroTech project or element (.qet, .qetz, .elmt)"), &["qet", "qetz", "elmt"], cad::qet);
+    reg.importer("fluidsim", tr_const!("FluidSIM circuit (.circ)"), &["circ"], cad::fluidsim);
+    reg.importer("kicad", tr_const!("KiCad schematic (.kicad_sch)"), &["kicad_sch"], cad::kicad);
+    reg.importer("tia", tr_const!("PLC tags and blocks of the TIA Portal (.xml, .xlsx)"), &["xml", "xlsx"], cad::tia);
+    reg.importer("project_folder", tr_const!("Project folder of EPLAN, WSCAD, KiCad, AutoCAD Electrical, FluidSIM or the TIA Portal, or elements of QElectroTech, as an archive (.zip)"), &["zip"], cad::folder);
     reg.importers
+}
+
+/// Whether an importer above reads the file as a project of its own. The endings of some also belong to files for the
+/// open project: the hardware of a PLC (`.aml`) and lists of words (`.xlsx`).
+pub fn is_project(name: &str, bytes: &[u8]) -> bool {
+    match name.to_lowercase().rsplit_once('.').map(|n| n.1) {
+        Some("aml") => openecraft_eplan::automation::is_export(bytes),
+        Some("xlsx") => openecraft_tia::source::is_export(bytes),
+        _ => true,
+    }
 }
 
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("Name of the system the IDs of the file belong to, e.g. erp (default: csv)"));
