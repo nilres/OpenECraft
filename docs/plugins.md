@@ -1013,7 +1013,8 @@ The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`ca
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
 `all`, `group` with the `cores` it covers, `external`, or `none` for a cable without a shield)
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
-IDs and ends, and the definition lines of the cable (`lines`). `show_shield` (`page`, `id` of a definition line, `name`) draws
+IDs and ends, and the definition lines of the cable (`lines`). `in_part` of each core and `missing` compare the cores with those of the part (`null`: the part states none).
+`show_shield` (`page`, `id` of a definition line, `name`) draws
 the shield of that name at the line, `shown` false takes it off. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
 and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. `set_shield_point` (`id`, `cable`, optional `shield`) binds a placed symbol `cable_shield` to a shield, whose connection it then draws. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
@@ -1027,6 +1028,8 @@ the part of a cable from a preselection list (`parts`, in order; without it the 
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
 core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
 of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
+crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
@@ -1554,6 +1557,16 @@ it keeps its id, main part, description and values, the other device fills what 
 main functions are left to the checks. Two terminal strips, plugs, PLC cards or heads of PLC
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
+
+`exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
+functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
+pages, are refused.
+
+`create_devices` makes devices without a symbol, to be placed later: `count` devices (default 1) from `tag` on,
+whose last number is counted on and keeps its leading zeros, each with `description` and the main part
+`part`. Without `tag` the next free one is taken, by the letters of the part and in `structure`. When one of
+the tags exists already nothing is created. `list_unplaced_devices` lists the devices with data, no symbol
+and no place in the panel layout (`tag`, `description`, `parts`).
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages

@@ -555,6 +555,7 @@ fn lines_between_neighbours_become_jumpers() {
 /// Roadmap F08.2: the type of a terminal as entered, else of its symbol, else of its part, in `get_strip`.
 #[test]
 fn a_terminal_says_its_type() {
+    use openecraft_core::forms::{ReportColumn, ReportDef, ReportRoot};
     let mut s = new_session();
     let place = |s: &mut Session, symbol: &str, x: i32| run(s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": 100, "tag": "-X5" })).unwrap()["id"].as_u64().unwrap();
     let ids: Vec<u64> = ["term", "term_pe", "term_fuse", "term_disc"].iter().zip([40, 80, 120, 160]).map(|(symbol, x)| place(&mut s, symbol, x)).collect();
@@ -571,6 +572,19 @@ fn a_terminal_says_its_type() {
     assert_eq!([of(&prj, ids[0]), of(&prj, ids[1])], ["N", "PE"]);
     run(&mut s, "set_properties", json!({ "object": format!("function:{}", ids[0]), "values": { "terminal.type": "Diode" } })).unwrap();
     assert_eq!(types(&mut s), ["Diode", "PE", "Fuse", "Disconnect"]);
+    let prj = s.project().unwrap();
+    let an = openecraft_analysis::builtin_analysis(prj);
+    // The type in `column` of the row that leads to each terminal: the rows stand as the terminals do on the rail.
+    let shown = |t: &openecraft_core::table::Table, column: usize| -> Vec<String> {
+        ids.iter().map(|id| t.rows[t.targets.iter().position(|x| x.is_some_and(|x| x.1 == *id)).unwrap()][column].clone()).collect()
+    };
+    let diagram = an.report(prj, openecraft_core::model::ReportKind::TerminalDiagram).unwrap();
+    let column = diagram.headers.iter().position(|h| h == "Terminal type").unwrap();
+    assert_eq!(shown(&diagram, column), ["Diode", "PE", "Fuse", "Disconnect"]);
+    // Report definitions over terminals have it too.
+    let column = ReportColumn { header: "X".into(), format: "type".into(), width: 1.0, ..Default::default() };
+    let def = ReportDef { root: ReportRoot::Terminal, columns: vec![column], ..Default::default() };
+    assert_eq!(shown(&openecraft_analysis::report_def::run(prj, &an, &def).unwrap(), 0), ["Diode", "PE", "Fuse", "Disconnect"]);
 }
 
 /// Roadmap F08.2: points that a terminal connects have one potential type; missing ones are no finding.
@@ -835,6 +849,17 @@ fn an_area_has_a_part_of_its_own() {
     let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
     let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
+}
+
+/// The type of a terminal in an area with a part of its own is that of this part, not that of the strip.
+#[test]
+fn a_terminal_of_an_area_has_the_type_of_its_part() {
+    let mut s = new_session();
+    let ids: Vec<u64> = [40, 80].map(|x| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": x, "y": 100, "tag": "-X5", "label": (x / 40).to_string() })).unwrap()["id"].as_u64().unwrap()).to_vec();
+    run(&mut s, "set_area_part", json!({ "strip": "-X5", "id": ids[1], "part": "GEN.TB-N-2.5" })).unwrap();
+    let prj = s.project().unwrap();
+    let of = |id: u64| strips::terminal_type(prj, prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap());
+    assert_eq!([of(ids[0]), of(ids[1])], ["Feed-through", "N"]);
 }
 
 /// The designations of the function templates as a typed step, by a scheme too.

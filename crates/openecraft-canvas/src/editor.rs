@@ -1535,6 +1535,7 @@ impl Editor {
                 "Click where four wires meet: the bridge leads the connection from one side to the three others, the opposite side first · {} turns it · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::Junction(JunctionKind::Break) => tr("Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish").to_string(),
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
@@ -2112,7 +2113,7 @@ impl Editor {
                 .map(|d| (0..d.pins.len()).any(|i| d.pin_world(i, s.pos, s.rot, s.mirror).same(q)))
                 .unwrap_or(false)
         });
-        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
+        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(q))
     }
 
     /// The connection symbol the tool would place at `q`: a T-junction or a corner
@@ -3433,7 +3434,7 @@ impl Editor {
                 }
             }
             Tool::CableDef => {
-                let id = cabledef::add(prj, page_i, pts[0], pts[1], &self.cable_target);
+                let id = openecraft_core::core_rules::draw(prj, page_i, [pts[0], pts[1]], &self.cable_target);
                 if let Some(c) = prj.pages[page_i].cable_defs.iter().find(|c| c.id == id) {
                     let result = cabledef::plan(prj, page_i, c.a, c.b, &c.cable);
                     out.message = Some(result.summary());
@@ -3821,6 +3822,17 @@ impl Editor {
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
+        if kind == JunctionKind::Break {
+            if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
+                out.message = Some(tr("There is a connection symbol at this point already").to_string());
+                return;
+            }
+            let removed = routing::break_wires(prj, page_i, sn);
+            let id = prj.new_id();
+            prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
+            out.message = (removed > 0).then(|| tr("The connection was removed at the break point").to_string());
+            return;
+        }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
         let id = match routing::replace_junction(prj, page_i, &j) {
             Some(Ok(id)) => id,
@@ -3847,6 +3859,7 @@ impl Editor {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
+                JunctionKind::Break => String::new(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })

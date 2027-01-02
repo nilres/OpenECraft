@@ -47,6 +47,11 @@ setzt. Ein Schutzleiter übernimmt keine Farbvorgabe. Ein älteres Projekt zeigt
 Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbindungen andere Werte erhalten. Der Befehl
 `set_wire_defaults` nimmt `through_potentials`, und `dry_run` zählt nur.
 
+Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
+des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
+der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+
 **Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
 Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
 nächsten Anschlüssen von Betriebsmitteln und Klemmen, *Signal verfolgen* geht weiter durch Klemmen, Stecker und
@@ -141,6 +146,11 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
+Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
+fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
+antwortet dasselbe mit `in_part` an jeder Ader und `missing`.
+
 Eine Kabeldefinitionslinie kann einen *Schirm* zeichnen. Mit einem Namen in ihren Eigenschaften ist er der Schirm dieses
 Namens am Kabel (`show_shield --page 1 --id 42 --name S1`): Ein neuer umfasst die Adern, die die Linie kreuzt, und eine
 weitere Linie mit demselben Namen, auch auf einer anderen Seite, zeigt denselben Schirm und fügt die Adern hinzu, die sie
@@ -166,6 +176,13 @@ auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort
 die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
+
+Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
+*Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
+passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
+noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
+Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
+Verbindungen.
 
 ## Verbindungs- und Kabeldefinitionen
 
@@ -435,15 +452,21 @@ Betriebsmittel der Arme weiter, die mit dem verknüpft sind, an dem die Leitung 
 
 Ein Verbindungssymbol, das auf ein anderes platziert wird, **nimmt dessen Platz ein**: ein T-Stück auf einer Ecke behält die zwei Leitungen, dreht sich nach ihnen
 und wird mit *Autoverbinden* mit dem Anschluss verbunden, der seinem neuen Arm gegenüberliegt. Ein Symbol ohne Arm für eine der Leitungen dort wird
-abgelehnt. Solange ein Symbolwerkzeug aktiv ist, zeichnet *Punkt* im Bereich Eigenschaften die nächsten Symbole als Punkt, für alle Werkzeuge, bis es
+abgelehnt, und ein Trennpunkt ersetzt nichts. Solange ein Symbolwerkzeug aktiv ist, zeichnet *Punkt* im Bereich Eigenschaften die nächsten Symbole als Punkt, für alle Werkzeuge, bis es
 ausgeschaltet wird; *Einstellungen › 2D- und 3D-Umgebung* sagt, womit die Werkzeuge beginnen. Befehle: `replace` von `add_t_junction`, `add_corner`, `add_crossing` und `add_bridge`.
+
+Ein **Trennpunkt** (*Einfügen › Verbindungen › Trennpunkt*) hält zwei einander zugewandte Anschlüsse
+getrennt: Automatische Verbindungen laufen nicht darüber. Auf eine Leitung gesetzt, entfernt er die Verbindung bis zum
+nächsten Anschluss oder Abzweig auf beiden Seiten. Er wird als kleines Kreuz nur auf dem Bildschirm gezeichnet, nicht in
+Ausdrucken und Exporten, und verbindet keine Leitungen; die Prüfung meldet einen, durch den eine Leitung läuft. Ohne den Trennpunkt
+zeichnet *Autoverbinden* die Verbindung wieder. Trennpunkte aus EPLAN-Makros und Projektexporten werden ebenfalls gesetzt.
 
 Befehle: `add_t_junction` (Richtung aus den Leitungen dort, wenn nicht angegeben),
 `add_corner`
 (Arme aus den Leitungen dort, z. B. `down left`), `add_crossing` (`line` vertical oder
 horizontal, `variant` 1 oder 2), `add_bridge` (`direction`, aus der die Verbindung
 kommt), alle
-mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `update_connection_symbol`,
+mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
