@@ -181,6 +181,7 @@ A page with the installation plan of this level for printing and the PDF export	
 A page without rows while no group has any	Eine Seite ohne Zeilen, solange keine Gruppe welche hat	Une page sans lignes tant qu'aucun groupe n'en a	Una página sin filas mientras ningún grupo tenga
 A part of a page, a page or a panel layout kept for reuse and inserted as often as it is needed.	Ein Teil einer Seite, eine Seite oder ein Schaltschrankaufbau, der zur Wiederverwendung aufbewahrt und beliebig oft eingefügt wird.	Une partie de page, une page ou une implantation d'armoire conservée pour être réutilisée et insérée aussi souvent que nécessaire.	Una parte de una página, una página o una disposición de armario guardada para reutilizarla e insertarla tantas veces como haga falta.
 A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Ein Teil des Verlaufs ist beschädigt oder nicht lesbar, daher ist unsicher, wer ein Objekt gelöscht hat	Une partie de l'historique est endommagée ou illisible : l'auteur d'une suppression est donc incertain	Una parte del historial está dañada o no se puede leer, por lo que no es seguro quién eliminó un objeto
+A part with this number exists already	Ein Artikel mit dieser Nummer existiert bereits	Un article avec ce numéro existe déjà	Ya existe un artículo con este número
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
 A profile needs a name that no other profile has	Ein Profil braucht einen Namen, den kein anderes Profil hat	Un profil a besoin d'un nom qu'aucun autre profil n'a	Un perfil necesita un nombre que ningún otro perfil tenga
@@ -3155,6 +3156,7 @@ Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
 Number of recently used entries	Anzahl zuletzt verwendeter Einträge	Nombre d'entrées utilisées récemment	Número de entradas usadas recientemente
 Number of rungs	Anzahl der Sprossen	Nombre de barreaux	Número de peldaños
+Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Número de la copia de {}
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number the parts	Artikel nummerieren	Numéroter les articles	Numerar los artículos
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
@@ -5704,6 +5706,7 @@ Variables	Variablen	Variables	Variables
 Variant {}	Variante {}	Variante {}	Variante {}
 Variant {} of macro {} replaced	Variante {} von Makro {} ersetzt	Variante {} de la macro {} remplacée	Variante {} de la macro {} reemplazada
 Variant {} of macro {} saved	Variante {} von Makro {} gespeichert	Variante {} de la macro {} enregistrée	Variante {} de la macro {} guardada
+Variants to copy along:	Mitzukopierende Varianten:	Variantes à copier aussi :	Variantes que se copian también:
 Vault	Vault	Coffre	Almacén
 Vault Professional 2025.2 or newer (Vault Data API)	Vault Professional 2025.2 oder neuer (Vault Data API)	Vault Professional 2025.2 ou plus récent (Vault Data API)	Vault Professional 2025.2 o posterior (Vault Data API)
 Vault: the session names no vault	Vault: Die Sitzung nennt keinen Vault	Vault : la session n'indique aucun coffre	Vault: la sesión no indica ningún almacén
@@ -6601,6 +6604,3 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
-Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Número de la copia de {}
-Variants to copy along:	Mitzukopierende Varianten:	Variantes à copier aussi :	Variantes que se copian también:
-A part with this number exists already	Ein Artikel mit dieser Nummer existiert bereits	Un article avec ce numéro existe déjà	Ya existe un artículo con este número
