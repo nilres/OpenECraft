@@ -1566,3 +1566,33 @@ fn an_archive_is_looked_at_and_restored_over_a_project_only_when_asked() {
     assert!(run(&mut s, "restore_archive", json!({ "path": archive, "folder": folder, "replace": true })).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// F02.4: pages of a project with other structure settings come without the aspects this one lacks,
+/// and a second copy replaces the first.
+#[test]
+fn copy_pages_from_project_fits_the_structure_and_replaces_pages() {
+    let mut from = openecraft_core::sample::demo_project();
+    let i = from.pages.iter().position(|p| !p.symbols.is_empty() && transfer::copies(p.kind)).unwrap();
+    from.pages[i].installation = "SITE".into();
+    from.pages[i].description = "First".into();
+    let name = openecraft_core::structure::page_full_name(&from.pages[i]);
+    let dir = temp_dir("mgmt-adapt-pages");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    std::fs::write(&path, from.to_json()).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let mut args = json!({ "path": path.display().to_string(), "pages": name, "fit_structure": true, "function": "PLANT", "adapt": [{ "page": name, "name": "50" }] });
+    run(&mut s, "copy_pages_from_project", args.clone()).unwrap();
+    let count = s.project().unwrap().pages.len();
+    let made = &s.project().unwrap().pages[count - 1];
+    assert_eq!((made.function.as_str(), made.installation.as_str()), ("PLANT", ""));
+    from.pages[i].description = "Second".into();
+    std::fs::write(&path, from.to_json()).unwrap();
+    assert!(run(&mut s, "copy_pages_from_project", args.clone()).is_err(), "page 50 exists");
+    args["overwrite"] = true.into();
+    run(&mut s, "copy_pages_from_project", args).unwrap();
+    let pages = &s.project().unwrap().pages;
+    assert_eq!((pages.len(), pages[count - 1].description.as_str(), pages[count - 1].name.as_str()), (count, "Second", "50"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
