@@ -109,7 +109,7 @@ fn free_terminals(prj: &Project, strip: &str) -> Vec<(Terminal, bool)> {
     let mut taken: HashSet<u64> = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).map(|e| e.0).collect();
     taken.extend(prj.strips.get(strip).iter().flat_map(|d| &d.links).flat_map(|l| [l.a.symbol, l.b.symbol]));
     strips::unplaced_terminals(prj, strip).into_iter().filter(|t| !taken.contains(&t.id)).map(|t| {
-        let pe = strips::is_pe_symbol(&strips::symbol_of(prj, &t).sym);
+        let pe = strips::is_pe_symbol(prj, &strips::symbol_of(prj, &t).sym);
         (t, pe)
     }).collect()
 }
