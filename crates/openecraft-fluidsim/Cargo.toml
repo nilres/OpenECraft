@@ -1,0 +1,14 @@
+[package]
+name = "openecraft-fluidsim"
+version.workspace = true
+edition = "2021"
+description = "FluidSIM import for openecraft-core: the circuits of .circ files, their fluid and electrical parts, lines and GRAFCET charts, drawn with symbols of its own"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+flate2 = "1"
+openecraft-base = { path = "../openecraft-base" }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+serde_json = { workspace = true }

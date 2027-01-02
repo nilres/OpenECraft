@@ -684,6 +684,8 @@ pub(super) const ROWS: &[Row] = &[
     // F10.6 (E-10-039): the user-defined data type a symbolic address is in.
     r("plc.udt_name", tr_const!("Name of the user-defined data type"), PlcPoint, Plc, Text, ""),
     r("plc.udt_type", tr_const!("User-defined data type"), PlcPoint, Plc, Text, ""),
+    // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
+    r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
     // What the tools of the connection symbols begin with, a setting of the user (F06.9).
     r("project.junctions_as_dots", tr_const!("New T-junctions, crossings and bridges are drawn as a dot"), Project, General, Bool, "").setting(),
 ];

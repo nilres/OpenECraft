@@ -89,7 +89,8 @@ pub fn dxf_bytes(dwg: &[u8]) -> Result<Vec<u8>, String> {
     DxfWriter::new(&read_dwg(dwg)?).write_to_vec().map_err(|e| tr_fmt!("Cannot read the DWG file: {}", e))
 }
 
-fn read_dwg(dwg: &[u8]) -> Result<CadDocument, String> {
+/// The drawing of a DWG file.
+pub fn read_dwg(dwg: &[u8]) -> Result<CadDocument, String> {
     if !is_dwg(dwg) {
         return Err(tr("Not a DWG file").into());
     }
