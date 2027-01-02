@@ -149,6 +149,13 @@ pub fn passes_potential_by_default(kind: FnKind) -> bool {
     )
 }
 
+/// Whether a function of the kind opens and closes the poles it passes the potential through in
+/// operation: main switches and main contacts, not protective devices and meters.
+pub fn switches(kind: FnKind) -> bool {
+    use FnKind as K;
+    matches!(kind, K::Disconnector3 | K::Disconnector4 | K::MainContacts3 | K::MainContacts4 | K::MainContact)
+}
+
 /// The pole pairs of the built-in definitions that pass the potential on
 /// ([`passes_potential_by_default`]), by the marks the poles of protective and switching
 /// devices carry: of these each symbol has those that name two of its connection points.
@@ -169,6 +176,13 @@ const POLES: &[(&str, &str)] = &[
     ("3/L2", "4/T2"),
     ("5/L3", "6/T3"),
 ];
+
+/// Whether a function of the kind is a consumer between the potentials at its connection points: not a device that
+/// makes another voltage of them (power supplies, transformers, drives).
+pub fn consumes(kind: FnKind) -> bool {
+    use FnKind as K;
+    matches!(kind, K::Motor3 | K::Motor1 | K::MotorDc | K::Heater | K::SocketOutlet | K::Coil | K::Valve | K::Brake | K::Signal)
+}
 
 /// The [`POLES`] of a symbol: as [`FunctionDef::through`] writes them, and the other side of
 /// each connection point.

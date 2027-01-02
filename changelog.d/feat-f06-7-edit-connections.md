@@ -1,0 +1,1 @@
+- **Edit connections in the navigator:** choose one or several connections in the Connections pane (Ctrl, Shift) and set their colour, cross-section, class and description, or the number of one, above the list; the values go onto their definition points, and a connection without one gets one. Command `update_connections`.

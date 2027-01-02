@@ -203,7 +203,7 @@ pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, Strin
 /// through the terminations chosen in the layout. Nothing else than the texts of the definition reads the rows.
 fn names_ends(def: &ReportDef) -> bool {
     let text = format!("{def:?}");
-    def.root == ReportRoot::Connection && ["_termination", "_strip", "_end_part"].iter().any(|n| text.contains(n))
+    def.root == ReportRoot::Connection && ["_termination", "_strip", "_end_part", "_torque"].iter().any(|n| text.contains(n))
 }
 
 /// [`run`] through a reader of the queries: the project as [`PROJECT`] has it and the areas of
@@ -507,19 +507,22 @@ impl DerivedRows {
     /// [`DerivedRows::of`] from the areas of the analysis `rd` reads ([`root_areas`]); `prj` is its project or a view of it.
     /// `ends`: whether the rows of connections say how their ends are made ([`names_ends`]).
     fn read(prj: &Project, rd: &Reader, root: &ReportRoot, ends: bool) -> Option<Self> {
+        // What shows nets sees the terminals drawn open; the calculations below do not.
+        let drawn = |nl| openecraft_core::netlist::as_drawn(prj, nl);
+        let connections = || openecraft_core::netlist::connections_as_drawn(prj, rd.connections());
         Some(match root.derived()? {
-            DerivedKind::Net => Self::nets(prj, rd.netlist()),
-            DerivedKind::PlcChannel => Self::plc(prj, rd.netlist()),
+            DerivedKind::Net => Self::nets(prj, &drawn(rd.netlist())),
+            DerivedKind::PlcChannel => Self::plc(prj, &drawn(rd.netlist())),
             DerivedKind::Hose => Self::hoses(prj, rd.open(), rd.routing()),
             DerivedKind::Tubing => Self::tubing(prj, rd.open(), rd.routing()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
-            DerivedKind::Connection => Self::connections(prj, rd.connections(), ends.then(|| rd.ends())),
-            DerivedKind::Terminal => points::terminals(prj, rd.connections(), rd.netlist()),
-            DerivedKind::PlugPin => points::plug_pins(prj, rd.connections(), rd.netlist()),
-            DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
-            DerivedKind::CableCore => points::cores(prj, rd.connections()),
-            DerivedKind::TerminalStrip => strips::strips(prj, rd.netlist(), rd.open()),
+            DerivedKind::Connection => Self::connections(prj, &connections(), ends.then(|| rd.ends())),
+            DerivedKind::Terminal => points::terminals(prj, &connections(), &drawn(rd.netlist())),
+            DerivedKind::PlugPin => points::plug_pins(prj, &connections(), &drawn(rd.netlist())),
+            DerivedKind::ConnectionPoint => points::connection_points(prj, &connections()),
+            DerivedKind::CableCore => points::cores(prj, &connections()),
+            DerivedKind::TerminalStrip => strips::strips(prj, &drawn(rd.netlist()), rd.open()),
             DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Safety => electrical::safety(prj),
             DerivedKind::RuleCheck => electrical::rule_checks(prj, rd.connections()),
@@ -569,6 +572,8 @@ impl DerivedRows {
                     text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
+                    measured(def.frequency, UnitGroup::Frequency, "Hz"),
+                    list_value(&def.counters),
                 ];
                 (values, crate::reports::net_place(prj, net))
             })
@@ -718,7 +723,8 @@ impl DerivedRows {
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
     /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
-    /// whether its wires are drawn from end to end, the devices its conductor runs through, its place among those of its net and with `ends` how its ends are made.
+    /// whether its wires are drawn from end to end, the devices its conductor runs through, its place among those of its net and with `ends` how its ends are made and the
+    /// tightening torques of the clamps there.
     fn connections(prj: &Project, conns: &[Connection], ends: Option<&openecraft_core::production::Ends>) -> Self {
         let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
         let rows = conns
@@ -739,6 +745,10 @@ impl DerivedRows {
                     text_value(&c.description),
                     text_value(&c.net),
                     Value::Num(*index as f64),
+                    text_value(c.kind()),
+                    text_value(c.administration()),
+                    text_value(&c.part),
+                    measured(c.length, UnitGroup::Length, "m"),
                 ]);
                 let made = ends.filter(|_| c.joint.is_empty()).map_or([None, None], |ends| {
                     let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));
@@ -749,6 +759,11 @@ impl DerivedRows {
                 values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
                 // A twin ferrule is counted at one of its two wires.
                 values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
+                let torque = |p| match ends.filter(|_| c.joint.is_empty()) {
+                    Some(ends) => ends.clamp(&openecraft_core::netlist::pin_designation(prj, p)).torque_text(),
+                    None => String::new(),
+                };
+                values.extend([c.a, c.b].map(|p| text_value(&torque(p))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();
