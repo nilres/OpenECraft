@@ -287,6 +287,8 @@ struct PageScan {
     wires: Vec<(u64, usize)>,
     /// (strip, terminal designation) -> node
     terminals: Vec<((String, String), usize)>,
+    /// The connection points of the pieces of distributed terminals: (terminal, pin) -> node
+    pieces: Vec<((u64, usize), usize)>,
     /// (plug, pin designation) -> node
     plug_pins: Vec<((String, String), usize)>,
     /// `pot:` / `int:` names -> node
@@ -314,12 +316,12 @@ impl PageScan {
     /// Whether a netlist joins this scan as it joins `now`: the same but for the tags and designations of devices, which
     /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals and plugs.
     fn joins_alike(&self, now: &PageScan, bridge_terminals: bool) -> bool {
-        let PageScan { nodes, pins, connection_points, wires, terminals, plug_pins, named, shown, device_pins: _, unused } = self;
+        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused } = self;
         *nodes == now.nodes
             && *pins == now.pins
             && *connection_points == now.connection_points
             && *wires == now.wires
-            && (!bridge_terminals || *terminals == now.terminals && *plug_pins == now.plug_pins)
+            && (!bridge_terminals || *terminals == now.terminals && *pieces == now.pieces && *plug_pins == now.plug_pins)
             && *named == now.named
             && shown.len() == now.shown.len()
             && shown.iter().zip(&now.shown).all(|(a, b)| (a.sym, a.id, a.pin, a.node) == (b.sym, b.id, b.pin, b.node))
@@ -345,7 +347,7 @@ impl PageScan {
         // terminal jumper rail); other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
             for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
@@ -371,7 +373,7 @@ impl PageScan {
         }
         for (si, s) in page.symbols.iter().enumerate() {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
             let mut nodes = Vec::new();
@@ -391,6 +393,11 @@ impl PageScan {
                         }
                     }
                 }
+            }
+            // A piece is joined to its terminal, which joins its sides, when the scans are joined.
+            if s.is_piece() {
+                scan.pieces.extend(nodes.iter().enumerate().map(|(i, &n)| ((s.function, i), n)));
+                continue;
             }
             if sides.joins(s) || !def.func.is_feedthrough() {
                 for &(x, y) in &def.bridges {
@@ -425,6 +432,9 @@ impl PageScan {
         for (_, _, n) in &mut scan.connection_points {
             *n = node(&mut uf, *n);
         }
+        for (_, n) in &mut scan.pieces {
+            *n = node(&mut uf, *n);
+        }
         for n in scan.terminals.iter_mut().chain(&mut scan.plug_pins).chain(&mut scan.device_pins).map(|(_, n)| n).chain(scan.named.iter_mut().map(|(_, n)| n)) {
             *n = node(&mut uf, *n);
         }
@@ -434,6 +444,29 @@ impl PageScan {
         }
         scan.nodes = local.len();
         scan
+    }
+}
+
+/// Joins the connection points of the pieces of distributed terminals to those of their terminals: each to the same
+/// one, a further one to the last.
+fn join_pieces(uf: &mut Uf, scans: &[(usize, &Arc<PageScan>, usize)]) {
+    let wanted: HashSet<u64> = scans.iter().flat_map(|(_, s, _)| s.pieces.iter().map(|((terminal, _), _)| *terminal)).collect();
+    if wanted.is_empty() {
+        return;
+    }
+    let mut of: HashMap<u64, BTreeMap<usize, usize>> = HashMap::new();
+    for (_, scan, first) in scans {
+        for &(id, pin, node) in scan.connection_points.iter().filter(|(id, ..)| wanted.contains(id)) {
+            of.entry(id).or_default().insert(pin, first + node);
+        }
+    }
+    for (_, scan, first) in scans {
+        for ((terminal, pin), node) in &scan.pieces {
+            let point = of.get(terminal).and_then(|pins| pins.get(pin).or_else(|| pins.values().last()));
+            if let Some(&point) = point {
+                uf.union(first + node, point);
+            }
+        }
     }
 }
 
@@ -540,7 +573,7 @@ fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
     let mut points = HashSet::new();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        if matches!(s.func(&def), Func::Overview) || !def.func.has_tag() {
+        if s.unwired(&def) || !def.func.has_tag() {
             continue;
         }
         for (i, pin) in def.pins.iter().enumerate() {
@@ -731,6 +764,7 @@ impl Netlist {
                     uf.union(w[0], w[1]);
                 }
             }
+            join_pieces(&mut uf, &offsets);
             // PE terminals on the mounting rail of a board.
             for group in rails {
                 let nodes: Vec<usize> = group.iter().filter_map(|k| terminals.get(k).copied()).collect();

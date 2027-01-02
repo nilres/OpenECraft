@@ -928,6 +928,20 @@ fn place_in_another_representation_runs_place_function_as_one_step() {
     assert!(errors(&app).iter().any(|e| e.contains("-Q1")), "and says why");
 }
 
+/// Roadmap F08.9: with a terminal the tool draws a piece of it on a schematic page.
+#[test]
+fn place_in_another_representation_draws_a_terminal_in_pieces() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let t = openecraft_core::strips::terminals(&app.session.prj, "-X1").remove(0);
+    (app.session.page, app.editor.selection) = (t.page, [t.id].into());
+    app.exec(&ctx, Cmd::PlaceInAnotherRepresentation);
+    let Tool::Place(symbol) = app.editor.tool.clone() else { panic!("{:?}", app.editor.tool) };
+    assert_eq!(app.editor.place_function, Some(t.id));
+    app.place_function(&ctx, crate::editor::PlaceFunction { function: t.id, page: t.page, symbol: symbol.into(), at: openecraft_core::geom::p(20.0, 20.0), rot: 0, mirror: false });
+    let placed = app.session.prj.pages[t.page].symbols.last().unwrap();
+    assert!(placed.is_piece() && placed.function == t.id, "{:?}", errors(&app));
+}
+
 #[test]
 fn place_in_another_representation_places_where_the_pointer_snapped() {
     use openecraft_core::model::{Page, PageKind, SymbolInst};

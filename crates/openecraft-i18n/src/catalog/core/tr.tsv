@@ -3361,6 +3361,7 @@ yellow	sarı
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: serbest kenarı panonun yanına çarpardı
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: arkasındaki {} panonun yanına çarpardı
 {}: symbol {} draws no main function; exchange the symbol first	{}: {} sembolü ana fonksiyon çizmiyor; önce sembolü değiştirin
+{}: symbol {} has not as many connection points as the terminal	{}: {} sembolünün klemens kadar bağlantı noktası yok
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: {} sembolünün {} bağlantı noktası var, çizili sembolün {}
 {}: symbol {} is no function of this device	{}: {} sembolü bu cihazın bir fonksiyonu değil
 {}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: {} klemensi açılamaz, tipi {}; ayırma, anahtarlama ve sigortalı klemensler açılabilir
@@ -3412,6 +3413,7 @@ yellow	sarı
 {}: the station has no port {}	{}: istasyonda {} portu yok
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: PV dizisi {} içindeki diziler {} modül bağlıyor, dizide {} var
 {}: the symbol is the function of further placements	{}: sembol, ek yerleştirmelerin fonksiyonudur
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: klemensin kendisi, değerlendirilmeyen {} sayfasında; bir bölüm için klemensin bir şema sayfasında olması gerekir
 {}: the {} ({} x {} mm) is larger than the working area of {}	{0}: {1} ({2} x {3} mm), {4} çalışma alanından büyük
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
