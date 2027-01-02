@@ -242,7 +242,9 @@ Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
 Add New	Lisää uusi
 Add a command	Lisää komento
+Add a fixing here	Lisää kiinnitys tähän
 Add a level	Lisää taso
+Add a protection	Lisää suojaus
 Add a spare terminal	Lisää varariviliitin
 Add a standard	Lisää standardi
 Add a target language to translate the project texts.	Lisää kohdekieli kääntääksesi projektin tekstit.
@@ -1275,6 +1277,7 @@ Delete the line type; its shapes and layers keep the look older versions draw	Po
 Delete the plug from the whole project: its symbols on all pages, its places in the panel layout and its parts	Poista pistoke koko projektista: sen symbolit kaikilta sivuilta, sen paikat kaappiasennuksessa ja sen osat
 Delete the property and all its values	Poista ominaisuus ja kaikki sen arvot
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Poistetaanko julkaistu revisio {}? Sen säilyttämät sivut menetetään; projekti palaa edelliseen revisioon.
+Delete the segment	Poista osuus
 Delete the symbol {}?	Poistetaanko symboli {}?
 Delete the workspace {}?	Poistetaanko työtila {}?
 Delete the {} checked parts?	Poistetaanko {} valittua osaa?
@@ -1680,6 +1683,10 @@ Export library…	Vie kirjasto…
 Export macros (JSON)…	Vie makrot (JSON)…
 Export marking (CSV)…	Vie merkinnät (CSV)…
 Export marking (Excel)…	Vie merkinnät (Excel)…
+Export profile	Vientiprofiili
+Export profile {} deleted	Vientiprofiili {} poistettu
+Export profile {} saved	Vientiprofiili {} tallennettu
+Export profile {} saved, without the password	Vientiprofiili {} tallennettu ilman salasanaa
 Export profiles of the project	Projektin vientiprofiilit
 Export settings…	Vie asetukset…
 Export symbol table (CSV)…	Vie symbolitaulukko (CSV)…
@@ -1779,6 +1786,7 @@ Fitted to the text	Sovitettu tekstiin
 Fitting the terminal ({} mm)	Riviliittimeen sopiva ({} mm)
 Fix all {} of this kind	Korjaa kaikki {} tämän tyyppiset
 Fixed page output from another project	Kiinteä sivutuloste toisesta projektista
+Fixing {} added	Kiinnitys {} lisätty
 Float	Irrota
 Floor	Pohja
 Floor above ground	Lattia maan yläpuolella
@@ -2013,6 +2021,7 @@ Hide	Piilota
 Hide PV modules	Piilota aurinkopaneelit
 Hide all duct covers	Piilota kaikki johtokourujen kannet
 Hide ceiling	Piilota katto
+Hide harnesses	Piilota johtosarjat
 Hide pane to edge	Piilota ruutu reunaan
 Hide the Discord button (shown again in Settings › Appearance)	Piilota Discord-painike (näytetään uudelleen kohdassa Asetukset › Ulkoasu)
 Hide the details, the buttons and the note	Piilota tiedot, painikkeet ja huomautus
@@ -2239,6 +2248,7 @@ Its wires take their values from the potential or the project default again	Sen 
 Join	Liity
 Join collinear wires	Yhdistä samalla suoralla olevat johdot
 Join identifiers that get the same text	Yhdistä tunnukset, jotka saavat saman tekstin
+Join the segments here	Yhdistä osuudet tässä
 Joins	Yhdistää
 Joins the identifier that exists	Yhdistyy olemassa olevaan tunnukseen
 Joins wire pieces in a line where nothing else connects (current page)	Yhdistää johdonpalat linjassa, jossa mitään muuta ei liity (nykyinen sivu)
@@ -2252,6 +2262,7 @@ KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections 
 KBL (XML)…	KBL (XML)…
 KBL usage	KBL-käyttö
 Keep	Säilytä
+Keep a wire out of it	Pidä johdin poissa siitä
 Keep connections	Säilytä liitännät
 Keep its content	Säilytä sen sisältö
 Keep its pages	Säilytä sen sivut
@@ -2271,6 +2282,7 @@ Keeps a copy of the folder beside it, writes every file again in the current lay
 Keeps the files' values	Säilyttää tiedostojen arvot
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Keeps the rows that do not match the filter	Säilyttää rivit, jotka eivät vastaa suodatinta
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
@@ -2334,12 +2346,14 @@ Layout checks	Asennustarkistukset
 Layout properties	Asennuskuvan ominaisuudet
 Layout space	Asennustila
 Layout spaces	Asennustilat
+Lead a wire through it	Vie johdin sen läpi
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Ohjaa reitti tässä olevan pisteen kautta: vedä sitä reitittääksesi johdon, kaapelin tai putken uudelleen sen taivutussäteellä ja vapaana kaikesta
 Lead through	Vie läpi
 Leader line	Viiteviiva
 Least rows of a group	Ryhmän vähimmäisrivimäärä
 Leave empty to join column and row without a separator (/3.4B)	Jätä tyhjäksi yhdistääksesi sarakkeen ja rivin ilman erotinta (/3.4B)
 Leave it	Jätä ennalleen
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Jätä suunniteltujen johtosarjojen niput pois 3D-näkymästä: niiden osuudet, suojaukset ja kiinnitykset
 Leave out the ceilings of the rooms and the roofs in the 3D view	Jätä tilojen katot ja yläpohjat pois 3D-näkymästä
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Jätä kaikkien johtokanavien kannet pois 3D-näkymästä: niissä olevat johtimet näkyvät
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
@@ -2755,6 +2769,7 @@ New schematic page	Uusi piirikaaviosivu
 New scheme	Uusi skeema
 New scheme…	Uusi malli…
 New section	Uusi osio
+New segment to	Uusi osuus kohteeseen
 New shaft	Uusi kuilu
 New stair	Uudet portaat
 New standard, e.g. acme	Uusi standardi, esim. acme
@@ -2921,6 +2936,7 @@ No user symbols yet. Create one or copy a built-in symbol.	Ei vielä käyttäjä
 No value	Ei arvoa
 No voltage: no source reaches this wire	Ei jännitettä: mikään lähde ei ulotu tähän johtoon
 Node	Solmu
+Node {} and segment {} added	Solmu {} ja osuus {} lisätty
 Nodes	Solmut
 None – draw it with the redline / greenline tools of the toolbar.	Ei mitään – piirrä ne työkalurivin redline- / greenline-työkaluilla.
 None – editing a page or the project data locks it.	Ei mitään – sivun tai projektin tietojen muokkaaminen lukitsee ne.
@@ -3573,6 +3589,7 @@ Property values no definition explains ({})	Ominaisuusarvot ilman määritystä 
 Property {} added	Ominaisuus {} lisätty
 Proposal	Ehdotus
 Proposed	Ehdotettu
+Protection {} added	Suojaus {} lisätty
 Protections and fixings ({})	Suojaukset ja kiinnitykset ({})
 Protective device up to	Suojalaite enintään
 Publish	Julkaise
@@ -3950,6 +3967,7 @@ Routing network	Reititysverkko
 Routing path	Reitityspolku
 Routing path {} – double-click or Enter to finish	Reitityspolku {} – lopeta kaksoisnapsautuksella tai Enterillä
 Routing paths	Reitityspolut
+Routing rule set for the wire {}	Reitityssääntö asetettu johtimelle {}
 Routing rule {}: step {} is skipped	Reitityssääntö {}: vaihe {} ohitetaan
 Routing the cables and wires again… the routes shown are from before the last change	Kaapeleita ja johtimia reititetään uudelleen… näytetyt reitit ovat ennen viimeistä muutosta
 Row	Rivi
@@ -4108,8 +4126,11 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment ids of a derived topology may change: store the topology before placing parts on single segments.	Johdetun topologian segmenttitunnukset voivat muuttua: tallenna topologia ennen osien sijoittamista yksittäisille segmenteille.
 Segment table	Segmenttitaulukko
 Segment {}	Segmentti {}
+Segment {} added	Osuus {} lisätty
+Segment {} deleted	Osuus {} poistettu
 Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
 Segments	Osuudet
+Segments joined to {}	Osuudet yhdistetty: {}
 Segregation	Erottelu
 Segregation factor	Erottelukerroin
 Select / move (Esc)	Valitse / siirrä (Esc)
@@ -4432,6 +4453,7 @@ Spline	Splini
 Split down	Jaa alas
 Split project	Jaettu projekti
 Split right	Jaa oikealle
+Split the segment here	Jaa osuus tässä
 Stacked	Allekkain
 Stamp	Leima
 Standard form of the report	Raportin vakiolomake
@@ -4803,6 +4825,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The enclosures bayed with this one beside it, as they stand in the line-up	Tähän koteloon liitetyt kotelot sen vieressä, kuten ne seisovat rivissä
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
+The export profile {} belongs to another export: choose another name	Vientiprofiili {} kuuluu toiseen vientiin: valitse toinen nimi
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file changes nothing	Tiedosto ei muuta mitään
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
@@ -5135,6 +5158,7 @@ The service is busy or the limit of the account is reached ({}): {}	Palvelu on v
 The service refused the key ({}): {}	Palvelu hylkäsi avaimen ({}): {}
 The setting {} was {} before	Asetus {} oli aiemmin {}
 The settings of git pull this branch from another place than they push it to: get the commits with git in a terminal	Git-asetukset hakevat tämän haaran eri paikasta kuin minne ne lähettävät sen: hae commitit gitillä päätteessä
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Tämän ikkunan asetukset tallennettuina projektiin nimellä; Tiedosto › Vienti ja komentorivi tekevät viennin niillä
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Osuus päivänvalosta, jonka lika jättää ikkunoiden lasille: 0,9 puhdistetuille ikkunoille, 1 puhtaalle lasille
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kankaan aukkojen osuus: siellä valo menee suoraan läpi, ja aurinko sen mukana
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden, keskimäärin työtasolla

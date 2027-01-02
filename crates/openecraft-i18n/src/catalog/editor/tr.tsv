@@ -154,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Etkin:
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
 Add a command	Komut ekle
+Add a fixing here	Buraya sabitleme ekle
 Add a level	Düzey ekle
+Add a protection	Koruma ekle
 Add a spare terminal	Yedek klemens ekle
 Add a standard	Standart ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
@@ -873,6 +875,7 @@ Delete template	Şablonu sil
 Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property and all its values	Özelliği ve tüm değerlerini sil
+Delete the segment	Bölümü sil
 Delete the symbol {}?	{} sembolü silinsin mi?
 Delete this view	Bu görünümü sil
 Delete this workspace	Bu çalışma alanını sil
@@ -1190,6 +1193,10 @@ Export library…	Kütüphaneyi dışa aktar…
 Export macros (JSON)…	Makroları dışa aktar (JSON)…
 Export marking (CSV)…	İşaretlemeyi dışa aktar (CSV)…
 Export marking (Excel)…	Etiketlemeyi dışa aktar (Excel)…
+Export profile	Dışa aktarma profili
+Export profile {} deleted	{} dışa aktarma profili silindi
+Export profile {} saved	{} dışa aktarma profili kaydedildi
+Export profile {} saved, without the password	{} dışa aktarma profili parola olmadan kaydedildi
 Export settings…	Ayarları dışa aktar…
 Export symbol table (CSV)…	Sembol tablosunu dışa aktar (CSV)…
 Export the messages as CSV	Mesajları CSV olarak dışa aktar
@@ -1257,6 +1264,7 @@ Fit page	Sayfaya sığdır
 Fits {}	{} ile uyumlu
 Fitted	Takılı
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	En boy oranı korunarak dikdörtgene sığdırılır (PNG, JPEG)
+Fixing {} added	Sabitleme {} eklendi
 Float	Ayır
 Floor	Taban
 Floor above ground	Zeminden yükseklik
@@ -1417,6 +1425,7 @@ Heights above floor (IEC 60204-1)	Zeminden yükseklikler (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tıklarken, taşırken veya kaydırırken basılı tutulur. macOS'ta Ctrl, Cmd'dir.
 Help	Yardım
 Hide PV modules	PV modüllerini gizle
+Hide harnesses	Kablo demetlerini gizle
 Hide left panel	Sol paneli gizle
 Hide pane to edge	Paneli kenara gizle
 Hide right panel	Sağ paneli gizle
@@ -1598,6 +1607,7 @@ Its pages replace the pages taken out	Sayfaları dışarı alınan sayfaların y
 Its wires take their values from the potential or the project default again	Telleri değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Join collinear wires	Doğrusal telleri birleştir
 Join identifiers that get the same text	Aynı metni alan tanımlayıcıları birleştir
+Join the segments here	Bölümleri burada birleştir
 Joins	Bağlar
 Joins the identifier that exists	Var olan tanımlayıcıyla birleşir
 Joins wire pieces in a line where nothing else connects (current page)	Başka hiçbir şeyin bağlanmadığı yerlerde bir hat üzerindeki tel parçalarını birleştirir (geçerli sayfa)
@@ -1606,6 +1616,7 @@ Jumps over the other:	Diğerinin üzerinden atlar:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Buatlar, sabit cihazlar için bağlantı kutuları ve duman dedektörleri
 K, Q, MM …	K, Q, MM …
 Keep	Koru
+Keep a wire out of it	Bir teli dışında tut
 Keep connections	Bağlantıları koru
 Keep its content	İçeriğini koru
 Keep on this page	Bu sayfada tut
@@ -1618,6 +1629,7 @@ Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Keeps the rows that do not match the filter	Filtreye uymayan satırları korur
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Ayarları bu adla, bu addaki profilin ayarlarının yerine saklar; parola hiçbir zaman saklanmaz
 Kept changes	Saklanan değişiklikler
 Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
@@ -1663,8 +1675,10 @@ Layout checks	Yerleşim kontrolleri
 Layout properties	Yerleşim özellikleri
 Layout space	Montaj alanı
 Layout spaces	Montaj alanları
+Lead a wire through it	İçinden bir tel geçir
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Güzergâhı buradaki bir noktadan geçir: teli, kabloyu veya tüpü bükme yarıçapını koruyarak ve her şeyden uzak yeniden döşemek için sürükleyin
 Leave empty to join column and row without a separator (/3.4B)	Sütun ve satırı ayırıcısız birleştirmek için boş bırakın (/3.4B)
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Tasarlanan kablo demetlerini 3B görünümde gösterme: bölümleri, korumaları ve sabitlemeleri
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde odaların tavanlarını ve çatıları gösterme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
@@ -1990,6 +2004,7 @@ New scenario	Yeni senaryo
 New schematic page	Yeni şema sayfası
 New scheme	Yeni şema
 New section	Yeni bölüm
+New segment to	Yeni bölüm, hedef
 New shaft	Yeni şaft
 New stair	Yeni merdiven
 New standard, e.g. acme	Yeni standart, örn. acme
@@ -2100,6 +2115,7 @@ No unit	Birim yok
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 No voltage: no source reaches this wire	Gerilim yok: bu tele hiçbir kaynak ulaşmıyor
 Node	Düğüm
+Node {} and segment {} added	Düğüm {} ve bölüm {} eklendi
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 None: it stays dark	Yok: karanlık kalır
@@ -2579,6 +2595,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Özellik grupları
 Property placement	Özellik yerleşimi
 Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
+Protection {} added	Koruma {} eklendi
 Publish	Yayımla
 Punch of the size, else contour	Boyuta uygun zımba, yoksa kontur
 Punching code	Zımbalama kodu
@@ -2842,6 +2859,7 @@ Routing around symbols	Sembollerin etrafından yönlendirme
 Routing path	Yönlendirme yolu
 Routing path {} – double-click or Enter to finish	Yönlendirme yolu {} – bitirmek için çift tıklayın veya Enter'a basın
 Routing paths	Yönlendirme yolları
+Routing rule set for the wire {}	{} teli için yönlendirme kuralı ayarlandı
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
 Row distance	Sıra aralığı
@@ -2972,8 +2990,11 @@ See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
 Segment table	Segment tablosu
 Segment {}	Segment {}
+Segment {} added	Bölüm {} eklendi
+Segment {} deleted	Bölüm {} silindi
 Segment {} shares its id with another segment and cannot be changed here	{} segmenti başka bir segmentle aynı kimliğe sahip ve burada değiştirilemez
 Segments	Segmentler
+Segments joined to {}	Bölümler {} olarak birleştirildi
 Segregation	Ayırma
 Segregation factor	Ayırma faktörü
 Select / move (Esc)	Seç / taşı (Esc)
@@ -3200,6 +3221,7 @@ Spline	Spline
 Split down	Aşağı böl
 Split project	Bölünmüş proje
 Split right	Sağa böl
+Split the segment here	Bölümü burada ayır
 Stamp	Damga
 Standard form of the report	Raporun standart formu
 Standard size	Standart boyut
@@ -3441,6 +3463,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Pano sol tarafıyla seçilen panonun sağ tarafına dayanır; teller aralarında kablo geçişlerinden geçer
 The enclosures bayed with this one beside it, as they stand in the line-up	Bu kabine yan yana eklenmiş kabinler, sırada durdukları gibi
 The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
+The export profile {} belongs to another export: choose another name	{} dışa aktarma profili başka bir dışa aktarmaya ait: başka bir ad seçin
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The faces side by side at one scale again; the places and scales set by hand are lost	Yüzler yeniden tek ölçekte yan yana; elle verilen yerler ve ölçekler kaybolur
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
@@ -3640,6 +3663,7 @@ The service answered with an error: {}	Hizmet bir hatayla yanıt verdi: {}
 The service cannot be reached: {}	Hizmete ulaşılamıyor: {}
 The service is busy or the limit of the account is reached ({}): {}	Hizmet meşgul veya hesabın sınırına ulaşıldı ({}): {}
 The service refused the key ({}): {}	Hizmet anahtarı reddetti ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Bu pencerenin projede bir adla saklanan ayarları; Dosya › Dışa aktar ve komut satırı dışa aktarmayı bunlarla yapar
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Pencerelerin camındaki kirin bıraktığı gün ışığı payı: temizlenen pencereler için 0,9, temiz cam için 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kumaşın açıklık olan payı: orada ışık düz devam eder, güneş de onunla birlikte
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Yalnızca gün ışığının gerekli aydınlık şiddetine ulaştığı kullanım saatlerinin payı, çalışma düzlemi üzerinde ortalama olarak
