@@ -166,6 +166,12 @@ laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mi
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
 
+*Schéma de rapport* dans les propriétés d'un bornier, d'un connecteur, d'un câble ou d'un autre appareil
+(`device.report_scheme`, `cable.report_scheme`) nomme un schéma de rapport propre : dans un bloc avec des pages par
+groupe, les pages de cet appareil le prennent à la place du schéma du bloc, avec ses colonnes, ses lignes par page et son
+titre. Le schéma du bloc reste quand le rapport n'a pas de schéma de ce nom ou quand celui-ci groupe les lignes selon une
+autre colonne.
+
 **Noms, descriptions et structure des pages d'un bloc** : *Numéroter les pages à chaque
 génération* continue le compte depuis la dernière page avant le bloc : *Décalage* est la
 distance à celle-ci et *Multiple suivant de* arrondit vers le haut (la page 12 avec 5 et 10
@@ -513,6 +519,11 @@ soient leurs flèches, sauf si cette page a des points des deux sens : un point 
 après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
+
+*Espaces réservés et colonnes des formulaires* (vérification `form_contents`) regarde dans les formulaires eux-mêmes : la
+vérification nomme les espaces réservés des cartouches, des cadres, du tampon et des formulaires de rapport dessinés que
+rien ne remplit, les colonnes qu'un formulaire ou un schéma nomme et que son rapport n'a pas, et les appareils et câbles
+dont aucun rapport n'a le schéma propre. Les formulaires des rapports d'un plugin ne sont pas jugés.
 
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, cartouches,
 formulaires, schémas et définitions de rapport, macros 3D, modèles de page, sa table de styles de tracé, ses tables de

@@ -111,6 +111,7 @@ pub enum Cmd {
     CrossingTool,
     BridgeTool,
     BreakPointTool,
+    DiagonalTool,
     InterruptionPoint,
     PotentialPoint,
     DeviceBoxTool,
@@ -168,6 +169,8 @@ pub enum Cmd {
     RenameDevice,
     ExchangeDeviceTags,
     RenameCable,
+    GenerateCables,
+    NumberCables,
     PartSelection,
     ShowInLayout,
     ShowIn3d,
@@ -590,6 +593,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CrossingTool
             | Cmd::BridgeTool
             | Cmd::BreakPointTool
+            | Cmd::DiagonalTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::DeviceBoxTool
@@ -896,6 +900,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
     d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
         .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
+    d(C::DiagonalTool, "diagonal_connection", tr_const!("Diagonal connection"), I::Diagonal)
+        .tip(tr_const!("A connection straight between two points, also at an angle, e.g. where two phases change places")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
@@ -974,7 +980,9 @@ pub static ALL: &[Def] = &[
     d(C::ActiveLayer, "active_layer", tr_const!("Layer"), I::Layer).menu(),
     d(C::Properties, "properties", tr_const!("Properties…"), I::Properties).keys("F2").tip(tr_const!("The properties of the selection in a window beside the page")),
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
+    d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
     d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
+    d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
     d(C::PartSelection, "part_selection", tr_const!("Part selection…"), I::Parts),
     d(C::GoTo, "go_to", tr_const!("Go to"), I::CrossRef).menu().tip(tr_const!("Every place of the selected device: its functions on the pages, its items in the panel layout")),

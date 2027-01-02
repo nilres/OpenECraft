@@ -28,6 +28,8 @@ pub(crate) use openecraft_panes::app::*;
 mod arrange_ui;
 mod assistant_ui;
 mod backstage;
+mod cable_numbering_ui;
+mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
 mod replace_symbol;
@@ -208,6 +210,10 @@ pub struct App {
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The Generate cables dialog.
+    cable_gen: cablegen_ui::CableGen,
+    /// The Number cables dialog.
+    cable_numbering: cable_numbering_ui::CableNumbering,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
     /// The pane Bulk replace symbols.
@@ -648,7 +654,7 @@ impl App {
             server_url = openecraft_ui::io::site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
             eplan_url = stored::get(storage, "eplan_portal_url");
             server_kind = stored::get(storage, "parts_server_kind");
-            macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());
+            macro_lib = stored::macros(storage);
             stored_templates = stored::get_as(storage, templates_ui::STORAGE_KEY, |text| serde_json::from_str(text).ok()).unwrap_or_default();
             recent_templates = stored::get(storage, crate::recent::TEMPLATES_KEY).unwrap_or_default();
             if let Some(db) = stored::get_as(storage, "project_database", |text| openecraft_core::projects::Database::from_json(text).ok()) {
@@ -794,6 +800,8 @@ impl App {
             rename_device: None,
             new_device: None,
             rename_cable: None,
+            cable_gen: Default::default(),
+            cable_numbering: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -2774,7 +2782,7 @@ impl eframe::App for App {
         stored::set(storage, "eplan_portal_url", &self.parts_ui.server.url_of(PortalKind::Eplan));
         stored::set(storage, "parts_server_kind", &self.parts_ui.server.kind);
         if self.shutdown.is_none() {
-            storage.set_string("macros", self.macro_lib.to_json());
+            stored::set_macros(storage, &self.macro_lib);
         }
         storage.set_string("project_database", self.projects_ui.db.to_json());
         stored::set(storage, templates_ui::STORAGE_KEY, &self.templates_ui.stored);

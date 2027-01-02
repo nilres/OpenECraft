@@ -1086,7 +1086,17 @@ Verbindungen gibt, ohne seinen Artikel und Typ.
 `generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`; der
+Schutzleiter nimmt die Ader `GNYE`, und quer über die Leitungen wird eine Kabeldefinitionslinie gezeichnet, außer
+`draw` ist `false`. `pages` beschränkt es auf Verbindungen dieser Seiten, `devices` nimmt alle Verbindungen dieser
+Geräte, `per_function` erzeugt ein Kabel je Symbol eines Geräts. Ein weiterer Lauf ersetzt, was der Lauf davor
+erzeugt hat (`generated` in `list_cables`), und behält dessen BMK, Artikel und Länge; `delete_generated_cables`
+entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das kein Lauf anfasst.
+Kabel auf freigegebenen Seiten bleiben (`released`), und Verbindungen, die auf einer enden, werden nur gezählt
+(`connections_on_released_pages`).
+`number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`: an, außer `false`, `manual_first`, `by_ends`, `cables`,
+`dry_run`); Kabel freigegebener Seiten behalten ihres (`released`). Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,
@@ -1435,7 +1445,10 @@ als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im E
 ein Makro einer ganzen Seite wird als neue Seite nach `page` eingefügt (`page` der Antwort).
 `make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
 den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
-ohne das Projekt zu ändern.
+ohne das Projekt zu ändern. `handle_x` und `handle_y` (mm auf dieser Seite, beide oder keiner) setzen seinen Einfügegriff, den Punkt, der
+auf `x` / `y` kommt; das Makro hält ihn als `clip.anchor`, ohne Griff fehlt das Feld. `pages` (Seitennamen durch Kommas getrennt, nicht mit
+`ids`) macht aus `page` und diesen Seiten ein Makro: Sein `kind` ist `Pages`, und `pages` enthält die weiteren (`clip`, `page_description`,
+`representation`), deren Projektdaten im `clip` der ersten stehen. `insert_macro` fügt alle ein und nennt sie in `pages`, ohne Makrokasten.
 
 Ein Makro kann mehrere Darstellungsarten enthalten (`representations`): mehrpolig
 (seine eigenen Elemente, wenn `representation` keine andere Art nennt), einpolig,

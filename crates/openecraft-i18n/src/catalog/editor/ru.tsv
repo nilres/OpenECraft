@@ -71,6 +71,7 @@ A box that shades the light and reflects it	Короб, который зате�
 A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
 A built-in machine is as it was again	Встроенный станок снова такой, каким был
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Нарисованная вручную линия определения кабеля даёт пересекаемым соединениям подходящие жилы этого кабеля. Новый кабель не получает ни его изделия, ни типа. По проводам кабеля линия продолжает этот кабель.
+A cable for each symbol of a device	Отдельный кабель для каждого символа устройства
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
@@ -231,6 +232,8 @@ Alignment	Выравнивание
 All	Все
 All aspects	Все аспекты
 All bodies	Все тела
+All cables are numbered already.	Все кабели уже пронумерованы.
+All connections of the selected devices	Все соединения выбранных устройств
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All devices are numbered already.	Все устройства уже пронумерованы.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Все устройства между этими высотами (11.2.1); 0 … 0 отключает проверку
@@ -316,6 +319,7 @@ As all sheet metal faces	Как все листовые поверхности
 As defined by the check	Как задано проверкой
 As files beside the drawing	Файлами рядом с чертежом
 As in the project	Как в проекте
+As its surface	Как его поверхность
 As set all year	Как задано, весь год
 As set for the device	Как задано для устройства
 As set for the project	Как задано для проекта
@@ -456,6 +460,8 @@ Cable markers	Маркировка кабелей
 Cable passage to {}	Кабельный проход к {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
+Cables between the same devices one after another	Кабели между одними и теми же устройствами подряд
+Cables made by hand before the generated ones	Кабели, созданные вручную, перед созданными автоматически
 Cables…	Кабели…
 Calculate in the Lighting tab starts the calculation again	Расчёт на вкладке «Освещение» запускает расчёт заново
 Calculating the daylight of a year	Расчёт дневного света за год
@@ -586,6 +592,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Щёлкните углы машины или здания, дважды щёлкните для завершения
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Щёлкайте по углам границы участка · по первому, двойной щелчок или Enter: замкнуть · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Щёлкайте по концам внутренних стен; каждый щелчок начинает следующую, концы у стены притягиваются к ней. Esc, Enter или двойной щелчок завершают цепочку, повторный Esc — инструмент.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Щелкните точку, за которую макрос будет держаться на курсоре · Esc или правая кнопка – отмена
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Щёлкните точки, через которые проходит кривая · двойной щелчок, {} или правый щелчок завершает сплайн · Esc для завершения
 Click to add a node of the route network	Щёлкните, чтобы добавить узел сети трасс
 Click to add to the selected text.	Щёлкните, чтобы добавить к выбранному тексту.
@@ -691,6 +698,9 @@ Connection points 1 and 2 are connected inside	Точки подключения
 Connection:	Соединение:
 Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
+Connections between locations, current page	Соединения между местами установки, текущий лист
+Connections between locations, whole project	Соединения между местами установки, весь проект
+Connections left without a cable, as they end on released pages: {}	Соединения, оставленные без кабеля, так как они заканчиваются на выпущенных листах: {}
 Connections of four or more wires always have a dot.	Соединения четырёх и более проводов всегда обозначаются точкой.
 Connections whose two ends are both on selected wires	Соединения, оба конца которых лежат на выбранных проводах
 Connections without a defined potential	Соединения без определённого потенциала
@@ -845,6 +855,7 @@ Delete device	Удалить устройство
 Delete earth electrode	Удалить заземлитель
 Delete enclosure	Удалить корпус
 Delete enclosure {} with everything placed in it?	Удалить корпус {} со всем, что в нём размещено?
+Delete generated cables	Удалить созданные кабели
 Delete group	Удалить группу
 Delete harness (its wires are removed from it)	Удалить жгут (его провода отвязываются от него)
 Delete its content too	Удалить и её содержимое
@@ -1026,6 +1037,7 @@ Draw	Рисовать
 Draw a line across the wires that are cores of this cable	Проведите линию через провода, которые являются жилами этого кабеля
 Draw another line for this cable	Провести ещё одну линию для этого кабеля
 Draw cable definition	Нарисовать определение кабеля
+Draw cable definition lines	Рисовать линии определения кабеля
 Draw connections	Рисовать соединения
 Draw connections between facing connection points when symbols are placed or moved	Рисовать соединения между обращёнными друг к другу точками подключения при размещении или перемещении символов
 Draw inner walls	Рисовать внутренние стены
@@ -1068,6 +1080,7 @@ Drop {} onto {} to add it to the device	Отпустите {} на {}, чтоб�
 Duct fill	Заполнение канала
 Duct fill limit	Предел заполнения канала
 Duplicate	Дублировать
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигателя и один для его тормоза; иначе один кабель на пару устройств
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
@@ -1332,6 +1345,8 @@ Gap	Зазор
 Gap between devices	Зазор между устройствами
 Gather windows	Собрать окна
 Generate all	Создать все
+Generate cables	Создать кабели
+Generate cables…	Создать кабели…
 Generate pages	Создать листы
 Generate pages from macros by options and rules	Создание листов из макросов по параметрам и правилам
 Generate report pages per strip, plug, cable or device	Создание листов отчёта для каждой колодки, штекера, кабеля или устройства
@@ -1436,6 +1451,8 @@ Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
 Holes and cutouts by machine	Отверстия и вырезы на станке
+Holes of horizontal rails and ducts counted from	Отверстия горизонтальных реек и каналов отсчитываются от
+Holes of vertical rails and ducts counted from	Отверстия вертикальных реек и каналов отсчитываются от
 Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
@@ -1555,6 +1572,7 @@ Insert with	Вставить с
 Insert {} pages	Вставить листы: {}
 Inserted as	Вставляется как
 Inserted {}	Вставлен {}
+Insertion handle	Точка захвата
 Inserts a point in the middle of the segment	Вставляет точку в середину сегмента
 Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
@@ -1611,11 +1629,15 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Р�
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
 Keep a wire out of it	Не вести через него провод
+Keep as manual cable	Оставить как ручной кабель
+Keep as manual cables	Оставить как ручные кабели
 Keep connections	Сохранять соединения
+Keep existing cable tags	Сохранить существующие обозначения кабелей
 Keep its content	Сохранить её содержимое
 Keep on this page	Оставить на этом листе
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
+Keep the identifying letters of each cable	Сохранить буквенный код каждого кабеля
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep the luminaires on the ceiling	Оставить светильники на потолке
 Keep the numbers given	Сохранить присвоенные номера
@@ -1658,6 +1680,8 @@ Last released revision	Последняя выпущенная ревизия
 Last save confirmed by the project server: {}	Последнее сохранение, подтверждённое сервером проектов: {}
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
+Later runs leave the cables generated so far alone	Последующие запуски не трогают уже созданные кабели
+Later runs of Generate cables leave it alone	Последующие запуски команды «Создать кабели» его не трогают
 Latitude, longitude	Широта, долгота
 Layer {}	Слой {}
 Layer: {}	Слой: {}
@@ -1783,6 +1807,7 @@ Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} inserted as page {}	Макрос {} вставлен как лист {}
+Macro {} inserted as {} pages, the first is {}	Макрос {} вставлен, листов: {}, первый: {}
 Macro {} saved	Макрос {} сохранён
 Macro, page or state	Макрос, страница или состояние
 Macros ({})	Макросы ({})
@@ -1790,6 +1815,8 @@ Macros inserted from now on are recorded as macro boxes.	Макросы, вст�
 Macros not read ({})	Непрочитанные макросы ({})
 Macros placed on the pages (not printed)	Макросы, размещённые на листах (не печатаются)
 Macro…	Макрос…
+Made by hand, as the machining strategy says: {}	Делается вручную, как задаёт стратегия обработки: {}
+Made by machine	Делается на станке
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
 Main working window	Главное рабочее окно
@@ -1799,6 +1826,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
 Maker	Производитель
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Составляет для места участка год из ясных, переменно облачных и пасмурных дней: достаточно для сравнения помещений, но не погода места
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Создаёт кабели для соединений, у которых их нет. Следующий запуск заменяет созданные здесь кабели; созданные вручную остаются.
 Makes the current page content of the option	Делает текущий лист содержимым опции
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Делает текст интерфейса светлее в тёмной теме и темнее в светлой
 Manage plugins	Управление плагинами
@@ -2044,6 +2072,7 @@ No cables defined.	Кабели не определены.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелей пока нет. Нарисуйте определение кабеля через провода или добавьте кабель.
 No change requests yet.	Запросов на изменение пока нет.
 No changes since revision {}.	Нет изменений с ревизии {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Здесь нет соединений без кабеля. Для соединений между местами установки нужно место (+) в обозначениях обоих устройств.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
 No designation changes.	Ни одно обозначение не меняется.
 No device has its main function in the box.	Ни у одного устройства главная функция не находится в рамке.
@@ -2161,6 +2190,7 @@ Nothing is measured here	Здесь ничего не измеряется
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Ничего не отмечается и не берётся автоматически, пока историю проекта нельзя снова прочитать полностью: {}
 Nothing left in this list.	В этом списке больше ничего нет.
 Nothing to change	Нечего изменять
+Nothing to generate	Создавать нечего
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Обрабатывать нечего: ни одному элементу корпуса не нужны отверстие или вырез.
 Nothing to send: the target has every library item of the project as it is.	Нечего отправлять: в целевой папке есть каждый элемент библиотеки проекта в его текущем виде.
 Nothing to show	Нет данных для отображения
@@ -2168,6 +2198,8 @@ Nothing to show.	Нечего показать.
 Nothing to show: the other sections are hidden.	Нечего показать: остальные разделы скрыты.
 Nothing was taken over	Ничего не перенято
 Number by rule…	Нумеровать по правилу…
+Number cables	Пронумеровать кабели
+Number cables…	Пронумеровать кабели…
 Number contacts automatically (13/14, 21/22 …)	Нумеровать контакты автоматически (13/14, 21/22 …)
 Number cores	Нумеровать жилы
 Number devices	Пронумеровать устройства
@@ -2183,6 +2215,7 @@ Number wires	Нумеровать провода
 Number within the section if the target is in the same section	Номер в разделе, если цель в том же разделе
 Numbering	Нумерация
 Numbers removed from {} wires	Номера удалены у проводов: {}
+Numbers the cables per structure and identifying letters in the order of the drawing.	Нумерует кабели по структуре и буквенному коду в порядке чертежа.
 Numeric	Числовой
 Observer	Наблюдатель
 Of an identifier only the text of its own level is searched	В идентификаторе поиск идёт только по тексту его собственного уровня
@@ -2191,6 +2224,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	О
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Выключено: отверстия и вырезы этих поверхностей не входят в схему сверления и программы, если элемент не задаёт иное
 Offer it again	Предлагать снова
 Offset for every group	Смещение для каждой группы
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Смещение от одной строки к следующей: вниз для списков, вбок для строк, расположенных рядом
@@ -2584,6 +2618,7 @@ Production wire list and bill of materials	Производственный сп
 Profile name	Имя профиля
 Profiles	Профили
 Program format	Формат программы
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Программы только с отверстиями и вырезами элементов, выбранных в компоновке шкафа, в одном файле ZIP
 Project (stays unless chosen)	Проект (остаётся, если не выбрано)
 Project access	Доступ к проекту
 Project and user settings in one dialog	Настройки проекта и пользователя в одном диалоге
@@ -2744,6 +2779,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Удалить элементы библиотеки: {}
 Remove {} old marks	Удалить старые отметки ({})
 Removed in the target	Удалён в целевой папке
+Removed: {}	Удалено: {}
 Removes the definitions no page or device uses	Удаляет определения, которые не используются ни одним листом или устройством
 Removes the device with its data, its parts and its place in the panel layout	Удаляет устройство с его данными, изделиями и местом в компоновке шкафа
 Removes the list of this kind: its items are looked up in the project's list again	Удаляет список этого вида: его элементы снова ищутся в списке проекта
@@ -2946,11 +2982,13 @@ Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
 Save programs…	Сохранить программы…
 Save removal list…	Сохранить список на удаление…
+Save selected items…	Сохранить выбранные элементы…
 Save selected wires…	Сохранить выбранные провода…
 Save selection as macro…	Сохранить выделенное как макрос…
 Save shared projects to the project server automatically	Автоматически сохранять общие проекты на сервере проектов
 Save the box content as the macro in the library	Сохранить содержимое рамки как макрос в библиотеке
 Save this program	Сохранить эту программу
+Save ticked faces…	Сохранить отмеченные поверхности…
 Save to project server	Сохранить на сервере проектов
 Save to project server: {}	Сохранить на сервере проектов: {}
 Save to project server: {} – the connection is lost, saving tries again	Сохранить на сервере проектов: {} – соединение потеряно, сохранение повторит попытку
@@ -3082,6 +3120,7 @@ Servers	Серверы
 Service space in front	Зона обслуживания спереди
 Session log	Журнал сеанса
 Set base point	Задать базовую точку
+Set by a click	Задать щелчком
 Set by hand	Задать вручную
 Set length	Заданная длина
 Set the cable lengths to the planned cut lengths	Установить длины кабелей равными запланированным длинам отрезков
@@ -3093,6 +3132,7 @@ Settings scheme (JSON)	Схема настроек (JSON)
 Settings taken over: {}	Приняты настройки: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Настройки, затем раздел строк для каждого шага программы. Имена в фигурных скобках заменяются; прописными буквами записывается и текст.
 Settings…	Настройки…
+Several pages marked in the page list become one macro	Несколько листов, отмеченных в списке листов, становятся одним макросом
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести объекты, и перетащите их снова.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести лист, и перетащите лист снова.
 Shade every second row	Затенять каждую вторую строку
@@ -3392,6 +3432,7 @@ Taken over: {} mounting plates and planes, {} items changed	Перенято м�
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Принимает обозначения точек подключения всех функций этого устройства из шаблонов функций его изделий
+Takes the item's own setting off: made as the machining strategy says of its surface	Снимает собственную настройку элемента: делается так, как стратегия обработки задаёт для его поверхности
 Takes the point out of the route	Убирает точку из пути
 Takes the rights of the role away, whatever other grants give	Отнимает права роли независимо от того, что дают другие назначения
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Выбирает путь с наименьшим весом: его длина в шагах сетки, 1,2 за изгиб и 1,5 за пересечённый провод. Выкл.: провода растягиваются и сохраняют свои углы.
@@ -3613,6 +3654,7 @@ The plugin of wiring is switched off	Плагин монтажа проводо�
 The plugin {} is switched off	Плагин «{}» отключён
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не удалось прочитать плагины, сохранённые из прежних сеансов. Они остаются как есть; плагины, загруженные сейчас из файла, действуют только в этом сеансе.
 The plugins of the last session are still being read. Try again in a moment.	Плагины последнего сеанса ещё считываются. Повторите попытку чуть позже.
+The point of the page the macro hangs on the cursor by when it is inserted	Точка листа, за которую макрос держится на курсоре при вставке
 The point the handle is on; choosing one moves the item there	Точка, на которой лежит точка захвата; выбор перемещает элемент туда
 The point the item is held by when it is moved or mounted	Точка, за которую элемент держат при перемещении или монтаже
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
@@ -3636,6 +3678,7 @@ The project has no data of this part	В проекте нет данных об 
 The project has no reference drawings	В проекте нет опорных чертежей
 The project has no rooms	В проекте нет помещений
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проект анализируется и проверяется в фоновом режиме; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов виды, которым нужен анализ, остаются пустыми до его завершения.
+The project is being analysed…	Проект анализируется…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проект проверяется в воркере рядом со страницей; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов сообщения, указывающие на место, скрыты до повторной проверки проекта.
 The project keeps its revision of this item: unpin it to take the source's	Проект сохраняет свою ревизию этого элемента: открепите его, чтобы принять ревизию источника
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Не удалось прочитать проект последнего сеанса из файловой системы браузера. Он остаётся там и появится снова при следующем запуске, который сможет его прочитать; скачайте то, что начертите до этого.
@@ -3839,6 +3882,7 @@ UGR {}, at most {}	UGR {}, не более {}
 UI scale	Масштаб интерфейса
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; впервые в {}
+Unchanged, on released pages: {}	Без изменений, на выпущенных листах: {}
 Understood	Понятно
 Undo brings it back.	Отмена вернёт его.
 Undo list	Список отмены
@@ -4030,6 +4074,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	Со всем, ч�
 With its middle where the roof was clicked in the 3D view	Серединой там, где в 3D-виде щёлкнули по крыше
 With the current pages; the approvals so far become void	С текущими листами; полученные утверждения аннулируются
 With the levels below	С уровнями ниже
+With their definition lines, in the whole project	С их линиями определения, во всём проекте
 With values only	Только со значениями
 Withdraw	Отозвать
 Without a part	Без изделия
@@ -4092,6 +4137,8 @@ automatic, or e.g. {report} {from} – {to}	автоматически или, �
 both ends	оба конца
 built-in	встроенное
 by hand	вручную
+cable changes	кабель изменяется
+cable stays as it is	кабель не меняется
 changed in the library	изменён в библиотеке
 computed	вычислено
 connection point	точка подключения
@@ -4147,6 +4194,7 @@ max. {} °C	макс. {} °C
 may overlap	могут перекрываться
 model	модель
 name	имя
+new cable	новый кабель
 no	нет
 no answer	нет ответа
 no electrical data of the module	нет электрических данных модуля
@@ -4190,6 +4238,7 @@ vertical	вертикально
 with bus cables	с шинными кабелями
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y от базовой точки · @dx dy или @длина<угол от последней точки · !x y на странице (всегда мм, также в единицах сетки; градусы против часовой стрелки) · Enter в пустом поле завершает фигуру
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} в тексте — номер ступени.
 {}   {} m east, {} m north of the reference point	{}   {} м к востоку, {} м к северу от опорной точки
@@ -4528,6 +4577,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Изображение
 ➕ Insert (click into the page)	➕ Вставить (щёлкните на листе)
 ➕ Insert as new page	➕ Вставить как новый лист
+➕ Insert as new pages	➕ Вставить как новые листы
 ➕ Label	➕ Надпись
 ➕ Line	➕ Линия
 ➕ Place property	➕ Разместить свойство

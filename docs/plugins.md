@@ -1038,7 +1038,15 @@ crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`dry_run`; the protective conductor takes the core `GNYE`, and a cable definition line is drawn across the wires
+unless `draw` is `false`. `pages` limits it to connections on these pages, `devices` takes all connections of these
+devices, `per_function` makes a cable for each symbol of a device. A further run replaces what the run before
+made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_generated_cables` removes it and
+`keep_generated_cables` makes it a manual cable, which no run touches. Cables shown on released pages stay (`released`),
+and connections that end on one are only counted (`connections_on_released_pages`).
+`number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
+(`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`: on unless `false`, `manual_first`, `by_ends`,
+`cables`, `dry_run`); cables of released pages keep theirs (`released`). The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
@@ -1351,7 +1359,11 @@ variants (default the first). It is pasted at `x` / `y` and recorded as a
 macro box (the answer's `macro_box`), as when placing it in the editor; a macro of a
 whole page is inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
-devices, cables and parts it uses, without changing the project.
+devices, cables and parts it uses, without changing the project. `handle_x` and `handle_y` (mm on that page, both or none) set
+its insertion handle, the point that comes to `x` / `y`; the macro holds it as `clip.anchor`, left out when there is none. `pages` (page names
+separated by commas, not with `ids`) makes one macro of `page` and those pages: its `kind` is `Pages`, and `pages` holds the further ones
+(`clip`, `page_description`, `representation`), whose project data is in the `clip` of the first. `insert_macro` inserts them all and
+names them in `pages`, without a macro box.
 
 A macro may hold several representation types (`representations`): multi-line (its own
 items unless `representation` names another type), single-line, panel layout

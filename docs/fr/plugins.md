@@ -1090,7 +1090,16 @@ liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
-`dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`dry_run` ; le conducteur de protection prend le conducteur `GNYE`, et une ligne de définition de câble est dessinée
+en travers des fils, sauf si `draw` vaut `false`. `pages` le limite aux liaisons de ces pages, `devices` prend toutes
+les liaisons de ces appareils, `per_function` crée un câble par symbole d'un appareil. Une nouvelle exécution remplace
+ce que la précédente a créé (`generated` dans `list_cables`) et en garde le repère, l'article et la longueur ;
+`delete_generated_cables` le supprime et `keep_generated_cables` en fait un câble manuel, qu'aucune exécution ne
+touche. Les câbles montrés sur des pages libérées restent (`released`), et les liaisons qui aboutissent sur l'une
+d'elles sont seulement comptées (`connections_on_released_pages`).
+`number_cables` donne aux câbles de nouveaux repères dans l'ordre du dessin, par structure et lettres repères
+(`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters` : activé sauf `false`,
+`manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de
@@ -1433,7 +1442,11 @@ choisit la macro, qui peut être omise quand la bibliothèque n'en contient qu'u
 comme lors de son placement dans l'éditeur ; une macro d'une page entière est insérée comme nouvelle
 page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
 page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
-articles qu'elle utilise, sans modifier le projet.
+articles qu'elle utilise, sans modifier le projet. `handle_x` et `handle_y` (mm sur cette page, les deux ou aucun) définissent sa poignée
+d'insertion, le point placé en `x` / `y` ; la macro la garde dans `clip.anchor`, absent sans poignée. `pages` (noms de pages séparés par des
+virgules, pas avec `ids`) fait une macro de `page` et de ces pages : son `kind` est `Pages`, et `pages` contient les suivantes (`clip`,
+`page_description`, `representation`), dont les données de projet sont dans le `clip` de la première. `insert_macro` les insère toutes et
+les nomme dans `pages`, sans boîte de macro.
 
 Une macro peut contenir plusieurs types de représentation (`representations`) :
 multifilaire (ses propres éléments si `representation` ne nomme pas un autre type),

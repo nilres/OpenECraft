@@ -1148,3 +1148,48 @@ fn a_cabinet_takes_over_from_the_most_similar_one() {
     }
     assert_eq!(*s.project().unwrap(), before);
 }
+
+#[test]
+fn what_is_placed_is_fitted_with_the_drilling_pattern_given() {
+    use openecraft_core::model::DeviceData;
+    use openecraft_core::parts::{DrillingPattern, Part, PartRef};
+    let mut prj = Project::default();
+    let plain = Part { number: "X.PLAIN".into(), width: 90.0, height: 150.0, depth: 70.0, ..Default::default() };
+    let mut part = Part { number: "X.CB".into(), ..plain.clone() };
+    part.mounting_data.patterns = vec![DrillingPattern { name: "REAR".into(), holes: vec![[15.0, 10.0]], ..Default::default() }];
+    for (tag, number) in [("-Q1", "X.CB"), ("-Q2", "X.PLAIN"), ("-Q3", "X.CB")] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
+    }
+    prj.parts = vec![plain, part];
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 800.0, height: 1000.0, depth: 300.0, ..Default::default() });
+    let mut s = with_project(prj);
+    let at = |more: Value| {
+        let mut args = json!({ "enclosure": "+C1", "x": 100, "y": 100 });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    // Held by the hole of the pattern.
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "pattern": "REAR", "handle": "hole1" }))).unwrap();
+    assert_eq!((&it["pattern"], &it["x"], &it["y"]), (&json!("REAR"), &json!(85.0), &json!(90.0)));
+    let before = s.project().unwrap().to_json();
+    for (command, args) in [
+        ("place_cabinet_device", at(json!({ "tag": "-Q2", "pattern": "REAR" }))),
+        ("place_devices_in_row", at(json!({ "tags": ["-Q2"], "pattern": "REAR" }))),
+        ("place_accessory", at(json!({ "part": "X.PLAIN", "face": "plate", "pattern": "REAR" }))),
+        ("place_panel_device", at(json!({ "tag": "-Q2", "part": "X.PLAIN", "width": 90, "height": 150, "pattern": "REAR" }))),
+    ] {
+        assert!(run(&mut s, command, args).unwrap_err().contains("no drilling pattern REAR"), "{command}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    // It moves with the pattern it has, until the part's own is asked for.
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "x": 300 }))).unwrap();
+    assert_eq!(it["pattern"], "REAR");
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "pattern": "" }))).unwrap();
+    assert_eq!(it["pattern"], "");
+    // In a row those whose part has it.
+    let row = run(&mut s, "place_devices_in_row", at(json!({ "tags": ["-Q1", "-Q2", "-Q3"], "pattern": "REAR" }))).unwrap();
+    let patterns: Vec<&Value> = row["items"].as_array().unwrap().iter().map(|i| &i["pattern"]).collect();
+    assert_eq!(patterns, [&json!("REAR"), &json!(""), &json!("REAR")]);
+    let twice = run(&mut s, "place_accessory", at(json!({ "part": "X.CB", "face": "plate", "y": 500, "count": 2, "pattern": "REAR" }))).unwrap();
+    assert_eq!((&twice["pattern"], &twice["further"][0]["pattern"]), (&json!("REAR"), &json!("REAR")));
+}

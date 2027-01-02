@@ -597,6 +597,7 @@ impl App {
             }
             T::Machining => {
                 self.machining_ui.selection = (self.session.page, self.editor.selection.clone());
+                self.machining_ui.items = self.panel_ui.selection.clone();
                 let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
                 self.machining_asked(ui.ctx(), out);
             }

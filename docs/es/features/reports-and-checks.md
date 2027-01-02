@@ -167,6 +167,11 @@ actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyect
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
 
+*Esquema de informe* en las propiedades de una regleta, un conector, un cable u otro aparato (`device.report_scheme`,
+`cable.report_scheme`) nombra un esquema de informe propio: en un bloque con páginas por grupo, las páginas de ese aparato
+lo toman en lugar del esquema del bloque, con sus columnas, filas por página y título. Queda el esquema del bloque cuando
+el informe no tiene un esquema de ese nombre o cuando este agrupa las filas por otra columna.
+
 **Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
 cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
 la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 12 con 5 y
@@ -509,6 +514,11 @@ de un punto definido como entrante en la primera página de su nombre o como sal
 entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos sentidos: entonces un punto
 que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
+
+*Marcadores y columnas de los formularios* (comprobación `form_contents`) mira dentro de los propios formularios: nombra los
+marcadores de cajetines, marcos, sello y formularios de informe dibujados que nada rellena, las columnas que un
+formulario o esquema nombra y su informe no tiene, y los dispositivos y cables cuyo esquema propio no tiene
+ningún informe. Los formularios de los informes de un plugin no se juzgan.
 
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,
 formularios, esquemas y definiciones de informe, macros 3D, plantillas de página, su tabla de estilos de trazado, tablas de
