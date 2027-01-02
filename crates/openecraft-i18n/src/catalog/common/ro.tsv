@@ -41,6 +41,7 @@ Approve	Avizare
 Approvers	Avizatori
 Archive	Arhivă
 Area	Zonă
+As drawn	Ca în desen
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
@@ -602,6 +603,7 @@ Number of cables	Număr de cabluri
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
+Numbers the slots of the cards of a rack in the order of its table	Numerotează sloturile cardurilor unui rack în ordinea tabelului său
 OK	OK
 Object	Obiect
 Off	Dezactivat
@@ -979,6 +981,7 @@ The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol 
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
 The glare rating UGR {} is above its limit of {}	Indicele de orbire UGR {} depășește limita sa de {}
 The identifier must not be empty	Identificatorul nu poate fi gol
+The line crosses no wire	Linia nu intersectează niciun conductor
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună

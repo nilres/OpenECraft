@@ -80,7 +80,7 @@ von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht v
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
 Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `number_terminals`, `renumber_strip`, `renumber_jumpers`.
 
 **Artikel einer Klemme**: Eine Klemme kann statt des Artikels der Leiste einen eigenen haben. Im Reiter *Artikel* einer Klemme sagt *Gilt für*, ob ein gewählter Artikel für diese Klemme, die ausgewählten Klemmen oder die ganze Leiste ist, und *Zurück zum Artikel der Leiste* nimmt der Klemme ihren eigenen Artikel; mehrere ausgewählte Klemmen zeigen dieselbe Karte. Die anderen Klemmen behalten ihren Artikel; nur Klemmen ganz ohne Artikel nehmen den ersten, den die Leiste erhält, was eine Meldung sagt. Ein Artikel, der keine Klemme ist, etwa ein Endhalter, ein Abschlussdeckel oder eine Brücke, wird abgelehnt. Befehl: `set_terminal_part`, mit `terminals`, `ids` oder `whole_strip` und `part` (ohne: wieder der Artikel der Leiste).
 
@@ -129,6 +129,8 @@ sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Ansc
 
 **SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
 
+**Nummerieren nach Regel** (Leistenfenster und Steckerfenster, *Nach Regel nummerieren…*; `number_terminals`, `number_plug_pins`): Startwert, Schrittweite, Präfix und Suffix, die Reihenfolge (in der angezeigten Reihenfolge, Seite für Seite, Etage für Etage, nach externen Kabeln und ihren Adern) und was mit Bezeichnungen mit Buchstaben geschieht: Sie bleiben, behalten ihre Buchstaben mit einer neuen Nummer oder weichen der Nummer. Eine Nummer je Block macht aus den Etagen `7`, `8a`, `9b` die Bezeichnungen `1`, `1a`, `1b`. N- und PE-Klemmen können bleiben, mit oder ohne eine für sie ausgelassene Nummer. Es lassen sich nur markierte Zeilen oder nur Bezeichnungen mit einem `?` anstelle einer Nummer nummerieren; die Nummern aller anderen werden ausgelassen. Das Fenster zeigt jede Änderung, bevor sie gemacht wird. Brücken und Blöcke bleiben auf ihren Klemmen, alles behält seinen Platz, wenn nicht Sortieren gewählt ist, und die Pins eines gekoppelten Gegensteckers folgen, sodass sie weiter ineinander stecken.
+
 **Berichte einer Leiste** (Leistenfenster, *Berichte*; `set_strip left_out_of=…`): Eine Leiste kann aus dem Klemmenplan, dem Klemmenanschlussplan, der Klemmenleistenübersicht oder der Klemmenaufreihung herausgelassen werden, aus jedem für sich. Überall sonst bleibt sie eine Leiste: auf der Schiene, in der Stückliste, in der Netzliste und in den Prüfungen. Berichtsblöcke verlieren die Seiten einer herausgelassenen Leiste mit ihrer nächsten Erzeugung. Eigene Auswertungsdefinitionen über Klemmen, Klemmleisten und Leistenelemente zeigen jede Leiste; der Name `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) sagt, ob der eingebaute Bericht sie zeigt, auch als Filter.
 
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
@@ -162,7 +164,7 @@ Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
 nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
 der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
-Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
+Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `number_plug_pins`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins
 werden als Reserve aufgeführt). Die Prüfung meldet doppelt platzierte Pins und mehr Pins,

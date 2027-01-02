@@ -155,8 +155,13 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Connections and potentials**
 
 - The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
+- A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
 - The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
 - Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
+- The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).
+- The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
+- The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
+- The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 
 **Cables and routes**
 

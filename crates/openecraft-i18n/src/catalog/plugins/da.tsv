@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ændrer navn, plads, størrelse, type eller varer for et monteringsplan; det, der er monteret på det, følger med
 Changes the properties of a wire	Ændrer egenskaberne for en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ændrer system, størrelse og komponenter for en kapsling (sokkel, sammenbyggede sider, flangeplade); forankrede elementer følger med
+Changes the values given of connection definition points; their connections take them	Ændrer de angivne værdier for forbindelsesdefinitionspunkter; deres forbindelser overtager dem
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Ændrer version, kilde og beskrivelse for en makroboks; det, der ikke er angivet, bliver. En makro, der genereres eller gemmes fra boksen, får dem; en opdatering af boksen erstatter dem med makroens og angiver, hvad den erstattede
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Ændrer værdier for en placeret makro på stedet: dens symboler beholder deres apparatbetegnelser og ledninger. Viser, hvad der blev tilføjet, fjernet og skrevet oven i manuelle ændringer. Afvises, hvis en ledning uden for makroen ville miste sit tilslutningspunkt
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollér kun de meddelelser, der er accepteret som kontrolleret: de, der stadig findes, bliver, de andre vises som løst
@@ -324,6 +325,7 @@ Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
 Description of the macro	Makroens beskrivelse
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
 Device boxes	Enhedsbokse
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
 Device description id of the head (list_device_descriptions)	Id for hovedets enhedsbeskrivelse (list_device_descriptions)
@@ -357,6 +359,7 @@ Dimension id	Målsætningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens retning: left, right, up eller down (standard: efter lederne der)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Synsretning i grader, med uret på planen: 0 ser langs x
 Distance between power and signal or fluid in mm	Afstand mellem kraft og signal eller fluid i mm
+Distance between two numbers (default 1)	Afstand mellem to numre (standard 1)
 Distance between two rungs in mm (1 to 500, default 20)	Afstand mellem to trin i mm (1 til 500, standard 20)
 Distance from devices, rails and busbars in mm	Afstand fra enheder, skinner og samleskinner i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Afstand fra række til række på et fladt tag eller jordmonteret i mm (0: skyggefri om vinteren)
@@ -601,8 +604,11 @@ Identifier, e.g. A1 or CAB1	Betegnelse, f.eks. A1 eller CAB1
 Ids of interruption points	Id'er for afbrydelsespunkter
 Ids of page items	Id'er for sideelementer
 Ids of symbols and connection symbols (default: all symbols of the page)	Id'er for symboler og forbindelsessymboler (standard: alle symboler på siden)
+Ids of the connection definition points	Id'er for forbindelsesdefinitionspunkterne
 Ids of the kept content (default: all of it)	Id'er for det bevarede indhold (standard: det hele)
 Ids of the pages to move, instead of or beside their names	ID'er for siderne, der skal flyttes, i stedet for eller ud over navnene
+Ids of the symbols of the pins to number (see get_plug); without them all	Id'er for symbolerne for de ben, der skal nummereres (se get_plug); uden dem alle
+Ids of the terminals to number (see get_strip); without them all	Id'er for de klemmer, der skal nummereres (se get_strip); uden dem alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrke på arbejdsplanet, som feltet skal nå, i lx; uden: det, rummet kræver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrke udenfor, som halvdelen af et års dagslystimer når, i lx; 0: ikke kendt
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrke under åben, overskyet himmel i lx, over 0 (standard 10000)
@@ -713,6 +719,7 @@ Length in mm (action length)	Længde i mm (handlingen length)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Etager i en blok: designation (etager med fælles betegnelse beholder en fælles; standard), block (ét nummer til blokken, så 7, 8a, 9b med letters=keep bliver til 1, 1a, 1b) eller each (et nummer til hver etage)
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
@@ -965,6 +972,7 @@ No cable duct, routing path or door crossing {}	Ingen kabelkanal, føringsvej el
 No checkpoint {}	Intet kontrolpunkt {}
 No comparison scheme {}	Intet sammenligningsskema {}
 No connection class {}	Ingen forbindelsesklasse {}
+No connection definition point {}	Intet forbindelsesdefinitionspunkt {}
 No connection point {} on this page	Intet tilslutningspunkt {} på denne side
 No connection symbol with id {}	Intet forbindelsessymbol med id {}
 No control point {}	Intet støttepunkt {}
@@ -1036,9 +1044,12 @@ Number of the control point along the route, from 1 (all if missing)	Støttepunk
 Number of the point after which a new point at x, z is added	Nummer på det punkt, et nyt punkt ved x, z tilføjes efter
 Number of the point that goes to x, z (1: the start)	Nummer på det punkt, der flyttes til x, z (1: starten)
 Number of the point that is taken out	Nummer på det punkt, der fjernes
+Number only designations with a ?, the place of a number not given yet	Nummerér kun betegnelser med et ?, pladsen for et endnu ikke tildelt nummer
 Numbering schemes of the library items and the shipped items in number order	Nummereringsskemaer for bibliotekselementerne og de medleverede elementer i nummerrækkefølge
 Numbers the pages with a start value and step; released pages keep their name	Nummererer siderne med en startværdi og et trin; frigivne sider beholder deres navn
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Nummererer benene i et stik efter regel, ligesom number_terminals gør for en klemrække; benene i et koblet modstykke, der passer sammen med dem, får de samme betegnelser
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummererer klemmerne i en klemrække 1 … n i rækkefølge; ikke-numeriske betegnelser som PE bevares
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Nummererer klemmerne i en klemrække efter regel: startværdi, trin, præfiks og suffiks, rækkefølgen og hvad der sker med bogstaver, etagerne i en blok samt N- og PE-klemmer; broer, blokke og klemrækkens orden bevares
 Numbers the wires by the numbering scheme of the project	Nummererer ledningerne efter projektets nummereringsskema
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=værdi, OPTION!=værdi, OPTION=a|b forbundet med & (tom: altid)
 Object {} has no text field {}	Objektet {} har intet tekstfelt {}
@@ -1179,6 +1190,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Pladsholderværdier 
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerer en bro, hvor fire ledere mødes: forbindelsen kommer ind på én side og går til de tre andre, den modsatte først, derefter venstre / øverste, derefter højre / nederste
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning efter dens ID og andelen af dens længde fra starten; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Placerer et forbindelsesdefinitionspunkt på hver ledning, som en linje krydser, i rækkefølge fra dens start; deres forbindelser overtager den angivne farve, det angivne tværsnit og den angivne forbindelsesklasse
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Placerer et hjørne: der mødes to ledere i ret vinkel, og tilslutningspunkter over for dets arme forbindes med det
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerer et rettet T-stykke, hvor tre ledere mødes: det angiver den enhed, forbindelsens to ledere udgår fra (kilden), og rækkefølgen af deres mål i stedet for diagrammets rækkefølge
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Placerer en rettet krydsning, hvor to ledere krydser hinanden: den forbinder dem, og hver ende af dens linje forbindes først ligeud og derefter til en arm på tværs
@@ -1401,6 +1413,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Sender bibliotekselementer i projektet med deres revisioner til et hovedbibliotek (en anden projektmappe eller biblioteksmappe), hvilket fortryd ikke tager tilbage: viser, hvad der ville blive sendt, medmindre dry_run er false. De elementer, der er nyere i projektet, sendes, et nyt kun når det nævnes, eller med new. Et element, der er nyere i hovedbiblioteket, ændret på begge sider eller fjernet på en side, skrives aldrig og vises med sit tilfælde og begge datoer (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synkroniser først (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flytter symboler, tekster, billeder og figurer bag de andre af samme slags
 Separator: semicolon, comma or tab	Separator: semicolon, comma eller tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Numrenes rækkefølge: order (stikkets; standard), page (side for side, fra venstre mod højre) eller cable (efter kablerne og deres ledere)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Numrenes rækkefølge: order (klemrækkens; standard), page (side for side, fra venstre mod højre), level (først den nederste etage i alle blokke) eller cable (efter de eksterne kabler og deres ledere)
 Sequences of commands kept in the project, each a command of its own	Rækker af kommandoer gemt i projektet, hver sin egen kommando
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Angiver en indstilling for projektet; projektniveauet går forud for bruger, arbejdsstation og firma (undtagen indstillinger for denne computer som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Angiver, hvordan krydsreferencer vises (kun de angivne indstillinger), og viser indstillingerne
@@ -1512,6 +1526,7 @@ Smallest inner radius as a multiple of the thickness	Mindste indvendige radius s
 Smallest room kept, m² (default 1; kept with the floor plan)	Mindste rum der beholdes, m² (standard 1; gemmes med plantegningen)
 Smallest web at cutouts	Mindste materiale ved udskæringer
 Smallest web between holes	Mindste materiale mellem huller
+Sort by the new designations; without it everything keeps its place	Sortér efter de nye betegnelser; uden dette beholder alt sin plads
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterer betegnelserne for et aspekt, niveau for niveau, eller koderne for et sideaspekt; derefter kan de igen flyttes i hånden, og intet omnummereres
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Kilde for en forbindelse: placement (den ende, der blev placeret først) eller tag_order (den ende, hvis apparatbetegnelse kommer først)
@@ -1562,6 +1577,7 @@ Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Brug ledige numre fra startværdien og opefter (standard); false: fortsæt efter det højeste nummer blandt det, der ikke nummereres
 Take the blind away	Fjern solafskærmningen
 Take the cut lengths over as cable lengths	Overtag afkortningslængderne som kabellængder
 Take the light distribution away	Fjern lysfordelingen
@@ -1588,6 +1604,10 @@ Terminal designation to put it before; without it: at the end	Betegnelse på kle
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemmebetegnelse, eller nøglen for en klemme på en etage sat på symbolet (3@2)
 Terminal designations in strip order, separated by commas	Klemmebetegnelser i rækkefølge, adskilt af kommaer
 Terminal order, levels, jumpers, spare terminals and accessories	Klemmerækkefølge, etager, broer, reserveklemmer og tilbehør
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Klemmer eller ben til en nulleder: number (standard), count (de bliver, og der springes et nummer over for hver) eller skip (de bliver og optager intet nummer)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Klemmer eller ben til en beskyttelsesleder: number (standard), count eller skip, som for n
+Text after the number	Tekst efter nummeret
+Text before the number	Tekst før nummeret
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Tekstfelt, som list_text_fields benævner det: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition
 Text height in mm (0: fitted to the page)	Teksthøjde i mm (0: tilpasset siden)
 Text height in mm (default 3.5)	Teksthøjde i mm (standard 3.5)
@@ -1645,6 +1665,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	Længden må ikke være negativ
 The lengths for one, two and three holding tabs must not fall	Længderne for en, to og tre holdetapper må ikke falde
 The library items of the project with their IDs and content hashes	Projektets bibliotekselementer med deres ID'er og indholdshashes
+The line needs a start and an end point	Linjen skal have et start- og et slutpunkt
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
 The linked file, relative to the project folder or absolute	Den tilknyttede fil, relativ til projektmappen eller absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerne på rummets loft bliver og lyser sammen med feltet; uden: feltet træder i deres sted

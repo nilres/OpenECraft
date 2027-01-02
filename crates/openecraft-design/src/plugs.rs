@@ -63,6 +63,12 @@ fn store_order(prj: &mut Project, order: &[Pin], moved: &[bool]) {
     }
 }
 
+/// Gives the pins of `list` that have no key one, so that they keep this order whatever their
+/// designations become.
+pub fn keep_order(prj: &mut Project, list: &[Pin]) {
+    store_order(prj, list, &vec![false; list.len()]);
+}
+
 /// Pin designations in plug order (each once).
 pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
     labels(&pins(prj, plug))

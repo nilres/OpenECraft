@@ -1341,7 +1341,7 @@ impl DerivedKind {
     /// A check of a definition takes the names from here.
     pub fn names(self) -> &'static [&'static str] {
         match self {
-            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages", "frequency", "counter_potentials"],
             DerivedKind::PlcChannel => &[
                 "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
                 "slot", "byte", "bit",

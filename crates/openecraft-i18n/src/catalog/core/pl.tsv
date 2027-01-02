@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Trwa scalanie, rebase lub cherry-pick: najpierw je przerwij (git merge --abort, git rebase --abort lub git cherry-pick --abort), potem uruchom resolve_client_clash
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
+A number for every level	Numer dla każdego piętra
 A page named {} already exists	Strona o nazwie {} już istnieje
 A page needs a name	Strona musi mieć nazwę
 A page of the PDF file has no size or is too large	Strona pliku PDF nie ma rozmiaru lub jest za duża
@@ -162,7 +163,6 @@ Approvals	Dopuszczenia
 Approved by	Zatwierdził
 Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
-As drawn	Jak narysowano
 Assemblies that contain themselves	Zespoły zawierające same siebie
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
@@ -254,6 +254,7 @@ Buzzer	Brzęczyk
 Buzzer BZ (JIS)	Brzęczyk BZ (JIS)
 By cross-section (thickest first)	Według przekroju (od najgrubszego)
 By device	Według urządzenia
+By external cables	Według kabli zewnętrznych
 By position (top left first)	Według położenia (od lewego górnego)
 By wire number	Według numeru przewodu
 CH (Switzerland)	CH (Szwajcaria)
@@ -1013,6 +1014,7 @@ In engineering	W opracowaniu
 In production	W produkcji
 In the ceiling, along the walls	W suficie, wzdłuż ścian
 In the floor, along the walls	W podłodze, wzdłuż ścian
+In the order shown	W pokazanej kolejności
 Inches, decimal	Cale, dziesiętnie
 Inches, fractions	Cale, ułamki
 Incoming supply	Zasilanie
@@ -1102,6 +1104,7 @@ Junction box with terminals	Puszka rozgałęźna z zaciskami
 Junction box with terminals three-phase	Puszka rozgałęźna z zaciskami trójfazowa
 Keep a backup of a project file when it is saved	Zachowaj kopię zapasową pliku projektu przy zapisie
 Keep free	Zachowaj wolne
+Keep the letters, renew the number	Zachowaj litery, odnów numer
 Kelvin	Kelwin
 Key switch NC	Przełącznik kluczykowy, rozwierny
 Key switch NC, latching	Przełącznik kluczykowy, rozwierny, z zatrzaskiem
@@ -1142,6 +1145,9 @@ Lead time (days)	Czas dostawy (dni)
 Leakage current	Prąd upływu
 Leakage line	Przewód przecieku
 Least height of the texts on the pages	Najmniejsza wysokość tekstów na stronach
+Leave out	Pomiń
+Leave these designations	Pozostaw te oznaczenia
+Leave, but count	Pozostaw, ale licz
 Left door leaf	Lewe skrzydło drzwi
 Left door leaf (front view)	Lewe skrzydło drzwi (widok z przodu)
 Left side panel	Lewa ściana boczna
@@ -1154,6 +1160,7 @@ Letter codes of the project	Kody literowe projektu
 Letter landscape	Letter poziomo
 Letters (A, B, C)	Litery (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litery sprzed IEC 81346: -K1 przekaźnik i stycznik, -H1 lampka sygnalizacyjna, -V1 dioda, -Y1 zawór elektromagnetyczny
+Level by level	Piętro po piętrze
 Level sensor	Czujnik poziomu
 Level switch	Łącznik poziomu
 Library items of the master library could not be put back: their former contents are in {}	Nie udało się przywrócić elementów biblioteki głównej: ich wcześniejsza zawartość jest w {}
@@ -1486,6 +1493,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Nic nie wysłano: nie można zapisać {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nic nie wysłano: {} właśnie wysyła elementy do tej biblioteki głównej ({}). Spróbuj ponownie za chwilę
 Nothing would be left in the macro box of {}: remove the box instead	W ramce makra {} nic by nie zostało: zamiast tego usuń ramkę
+Number like the others	Numeruj jak pozostałe
 Number of NC contacts	Liczba styków rozwiernych
 Number of NO contacts	Liczba styków zwiernych
 Number of auxiliary functions	Liczba funkcji pomocniczych
@@ -1517,7 +1525,9 @@ Ohm	Om
 Ohmmeter	Omomierz
 Oil resistant	Olejoodporny
 On another computer, not looked at	Na innym komputerze, nie sprawdzono
+One number per block	Jeden numer na blok
 One number per connection (shared by its wires)	Jeden numer na połączenie (wspólny dla jego przewodów)
+One number per designation	Jeden numer na oznaczenie
 One number per wire (between two connection points)	Jeden numer na przewód (między dwoma punktami połączenia)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna strona schematu z potencjałami +24V / 0V, przyciskami, przełącznikiem wyboru, lampkami i bezpiecznikiem; artykuły i zestawienie materiałów.
 One schematic page, the potentials of IEC 60204-1	Jedna strona schematu, potencjały wg IEC 60204-1
@@ -1639,6 +1649,7 @@ Pack to the left	Dosuń w lewo
 Pack to the right	Dosuń w prawo
 Pack upwards	Dosuń w górę
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
+Page by page	Strona po stronie
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
 Page list	Lista stron
@@ -1946,6 +1957,7 @@ Released pages cannot be deleted	Nie można usuwać wydanych stron
 Remote I/O	Rozproszone wejścia/wyjścia
 Remote I/O {} has no controller	Rozproszone wejścia/wyjścia {} nie mają sterownika
 Reopen the last project at start	Otwórz ponownie ostatni projekt przy starcie
+Replace by the number	Zastąp numerem
 Replace needs the text to find	Zamiana wymaga tekstu do wyszukania
 Replacement part number	Numer artykułu zamiennego
 Replacement table {} comes from standard {}, further down the list than {}	Tabela zamian {} pochodzi z normy {}, niżej na liście niż {}
@@ -2533,6 +2545,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
 The position numbers would go beyond {}: choose a smaller start or step	Numery pozycji przekroczyłyby {}: wybierz mniejszy początek lub krok
+The prefix and the suffix cannot contain @, ? or a comma	Prefiks i sufiks nie mogą zawierać @, ? ani przecinka
 The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Nazwa programu {} nie jest numerem jak nazwa pierwszego programu: ustaw cyfry jako jej koniec (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
@@ -2593,6 +2606,7 @@ The separator of join stays its first argument	Separator funkcji join pozostaje 
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
+The start is 0 to {}, the step 1 to {}	Wartość początkowa wynosi od 0 do {}, krok od 1 do {}
 The subproject needs a name	Podprojekt wymaga nazwy
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbol podłącza ekran kabla, ale nie wybrano kabla lub ekran został usunięty. Rozwiązanie: wybierz kabel i jego ekran we właściwościach symbolu albo usuń symbol.
 The symbol has no connection points.	Symbol nie ma punktów połączeń.
@@ -3123,6 +3137,7 @@ yellow	żółty
 {} is not a connection point, e.g. -K1:13	{} nie jest punktem przyłączenia, np. -K1:13
 {} is not a name	{} nie jest nazwą
 {} is not a property of {}	{} nie jest właściwością {}
+{} is not a terminal part	{} nie jest artykułem zacisku
 {} is not a time	{} nie jest czasem
 {} is not a variable for whole numbers	{} nie jest zmienną dla liczb całkowitych
 {} is not an approver of this project	{} nie jest zatwierdzającym tego projektu

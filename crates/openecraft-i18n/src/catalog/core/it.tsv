@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Un apparecchio di illuminazione ruota a passi
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
 A name expected at the end of the program	È atteso un nome alla fine del programma
 A name expected instead of {}	È atteso un nome al posto di {}
+A number for every level	Un numero per ogni livello
 A page named {} already exists	Esiste già una pagina denominata {}
 A page needs a name	Una pagina ha bisogno di un nome
 A page of the PDF file has no size or is too large	Una pagina del file PDF non ha dimensioni o è troppo grande
@@ -162,7 +163,6 @@ Approvals	Omologazioni
 Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
-As drawn	Come disegnata
 Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
@@ -252,6 +252,7 @@ Buzzer	Cicalino
 Buzzer BZ (JIS)	Cicalino BZ (JIS)
 By cross-section (thickest first)	Per sezione (prima la più grande)
 By device	Per dispositivo
+By external cables	Per cavi esterni
 By position (top left first)	Per posizione (prima in alto a sinistra)
 By wire number	Per numero conduttore
 CH (Switzerland)	CH (Svizzera)
@@ -1004,6 +1005,7 @@ In engineering	In progettazione
 In production	In produzione
 In the ceiling, along the walls	Nel soffitto, lungo le pareti
 In the floor, along the walls	Nel pavimento, lungo le pareti
+In the order shown	Nell’ordine mostrato
 Inches, decimal	Pollici, decimali
 Inches, fractions	Pollici, frazioni
 Incoming supply	Alimentazione in ingresso
@@ -1093,6 +1095,7 @@ Junction box with terminals	Scatola di derivazione con morsetti
 Junction box with terminals three-phase	Scatola di derivazione con morsetti trifase
 Keep a backup of a project file when it is saved	Conserva una copia di backup del file di progetto al salvataggio
 Keep free	Mantieni libero
+Keep the letters, renew the number	Mantieni le lettere, rinnova il numero
 Kelvin	Kelvin
 Key switch NC	Selettore a chiave NC
 Key switch NC, latching	Selettore a chiave NC, con ritenuta
@@ -1133,6 +1136,9 @@ Lead time (days)	Tempo di consegna (giorni)
 Leakage current	Corrente di dispersione
 Leakage line	Linea di drenaggio
 Least height of the texts on the pages	Altezza più piccola dei testi sulle pagine
+Leave out	Ometti
+Leave these designations	Lascia queste designazioni
+Leave, but count	Lascia, ma conta
 Left door leaf	Anta sinistra della porta
 Left door leaf (front view)	Anta sinistra della porta (vista frontale)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Tralasciati, perché sono collegamenti a una cartella, a nulla o a un file che non appartiene al progetto: {}
@@ -1146,6 +1152,7 @@ Letter codes of the project	Codici letterali del progetto
 Letter landscape	Letter orizzontale
 Letters (A, B, C)	Lettere (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Lettere precedenti alla IEC 81346: -K1 relè e contattore, -H1 lampada di segnalazione, -V1 diodo, -Y1 elettrovalvola
+Level by level	Livello per livello
 Level sensor	Sensore di livello
 Level switch	Interruttore di livello
 Library items of the master library could not be put back: their former contents are in {}	Non è stato possibile ripristinare elementi della libreria master: i loro contenuti precedenti sono in {}
@@ -1477,6 +1484,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Non è stato inviato nulla: impossibile scrivere {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Non è stato inviato nulla: {} sta inviando elementi a questa libreria principale proprio ora ({}). Riprovare tra un momento
 Nothing would be left in the macro box of {}: remove the box instead	Nel riquadro macro di {} non resterebbe nulla: rimuovere invece il riquadro
+Number like the others	Numera come gli altri
 Number of NC contacts	Numero di contatti NC
 Number of NO contacts	Numero di contatti NA
 Number of auxiliary functions	Numero di funzioni ausiliarie
@@ -1508,7 +1516,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmetro
 Oil resistant	Resistente all'olio
 On another computer, not looked at	Su un altro computer, non esaminato
+One number per block	Un numero per blocco
 One number per connection (shared by its wires)	Un numero per collegamento (comune ai suoi conduttori)
+One number per designation	Un numero per designazione
 One number per wire (between two connection points)	Un numero per conduttore (tra due punti di connessione)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Una pagina di schema con i potenziali +24V / 0V, pulsanti, un selettore, spie e un fusibile; articoli e distinta materiali.
 One schematic page, the potentials of IEC 60204-1	Una pagina di schema, i potenziali secondo IEC 60204-1
@@ -1630,6 +1640,7 @@ Pack to the left	Accosta a sinistra
 Pack to the right	Accosta a destra
 Pack upwards	Accosta verso l'alto
 Page / column (3.4.1)	Pagina / colonna (3.4.1)
+Page by page	Pagina per pagina
 Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
 Page list	Elenco delle pagine
@@ -1936,6 +1947,7 @@ Released pages cannot be deleted	Le pagine rilasciate non possono essere elimina
 Remote I/O	I/O decentrati
 Remote I/O {} has no controller	Gli I/O decentrati {} non hanno un controllore
 Reopen the last project at start	Riapri l'ultimo progetto all'avvio
+Replace by the number	Sostituisci con il numero
 Replace needs the text to find	La sostituzione richiede il testo da cercare
 Replacement part number	Codice articolo sostitutivo
 Replacement table {} comes from standard {}, further down the list than {}	La tabella di sostituzione {} viene dalla norma {}, più in basso nell'elenco di {}
@@ -2521,6 +2533,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The position numbers would go beyond {}: choose a smaller start or step	I numeri di posizione supererebbero {}: scegliere un inizio o un passo più piccolo
+The prefix and the suffix cannot contain @, ? or a comma	Il prefisso e il suffisso non possono contenere @, ? o una virgola
 The program name is longer than {} characters	Il nome del programma supera i {} caratteri
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Il nome di programma {} non è un numero come quello del primo programma: impostare delle cifre come fine (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
@@ -2581,6 +2594,7 @@ The separator of join stays its first argument	Il separatore di join resta il su
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo
 The slanted walls of {} rooms: they got corners at right angles	Le pareti oblique di {} locali: hanno ricevuto angoli retti
+The start is 0 to {}, the step 1 to {}	Il valore iniziale va da 0 a {}, il passo da 1 a {}
 The subproject needs a name	Il sottoprogetto richiede un nome
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Il simbolo collega lo schermo di un cavo, ma nessun cavo è scelto o lo schermo è stato rimosso. Rimedio: scegliere il cavo e il suo schermo nelle proprietà del simbolo, oppure eliminare il simbolo.
 The symbol has no connection points.	Il simbolo non ha punti di connessione.
@@ -3111,6 +3125,7 @@ yellow	giallo
 {} is not a connection point, e.g. -K1:13	{} non è un punto di connessione, ad es. -K1:13
 {} is not a name	{} non è un nome
 {} is not a property of {}	{} non è una proprietà di {}
+{} is not a terminal part	{} non è un articolo morsetto
 {} is not a time	{} non è un tempo
 {} is not a variable for whole numbers	{} non è una variabile per numeri interi
 {} is not an approver of this project	{} non è un approvatore di questo progetto

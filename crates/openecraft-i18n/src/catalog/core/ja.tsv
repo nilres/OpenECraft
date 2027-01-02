@@ -45,6 +45,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A number for every level	段ごとに 1 つの番号
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
 A page of the PDF file has no size or is too large	PDF ファイルのページにサイズがないか、大きすぎます
@@ -148,7 +149,6 @@ Approvals	認証
 Approved by	承認者
 Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
-As drawn	描いたとおり
 Asset number	資産番号
 Assumed	推定
 Author of the last revision	最終リビジョンの作成者
@@ -231,6 +231,7 @@ Buzzer	ブザー
 Buzzer BZ (JIS)	ブザー BZ (JIS)
 By cross-section (thickest first)	断面積順 (太いものから)
 By device	デバイス順
+By external cables	外部ケーブル順
 By position (top left first)	位置順 (左上から)
 By wire number	電線番号順
 CH (Switzerland)	CH (スイス)
@@ -962,6 +963,7 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
+In the order shown	表示されている順
 Inches, decimal	インチ、小数
 Inches, fractions	インチ、分数
 Incoming supply	受電
@@ -1042,6 +1044,7 @@ Junction box	ジャンクションボックス
 Junction box with terminals	端子付きジャンクションボックス
 Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Keep free	空けておく
+Keep the letters, renew the number	文字を残して番号を更新
 Kelvin	ケルビン
 Key switch NC	キースイッチ b接点
 Key switch NC, latching	キースイッチ b接点 (保持形)
@@ -1079,6 +1082,9 @@ Lead time (days)	リードタイム (日)
 Leakage current	漏れ電流
 Leakage line	ドレンライン
 Least height of the texts on the pages	ページのテキストの下限の高さ
+Leave out	除外
+Leave these designations	これらの名称は変更しない
+Leave, but count	変更しないが数に含める
 Left door leaf	左扉
 Left door leaf (front view)	左扉 (正面図)
 Left side panel	左側板
@@ -1091,6 +1097,7 @@ Letter codes of the project	プロジェクトの英字コード
 Letter landscape	Letter 横
 Letters (A, B, C)	文字 (A、B、C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 以前の文字: -K1 リレーと電磁接触器、-H1 表示灯、-V1 ダイオード、-Y1 電磁弁
+Level by level	段ごとに
 Level sensor	レベルセンサー
 Level switch	レベルスイッチ
 Library items of the master library could not be put back: their former contents are in {}	マスターライブラリの項目を元に戻せませんでした。以前の内容は {} にあります
@@ -1408,6 +1415,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	何も送信されませんでした: {} に書き込めません ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	何も送信されませんでした: {} が現在このマスターライブラリにライブラリ項目を送信しています ({})。しばらくしてからもう一度実行してください
 Nothing would be left in the macro box of {}: remove the box instead	{} のマクロボックスに何も残りません：代わりにボックスを削除してください
+Number like the others	ほかと同じように番号を付ける
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
 Number of auxiliary functions	補助機能の数
@@ -1439,7 +1447,9 @@ Ohm	オーム
 Ohmmeter	抵抗計
 Oil resistant	耐油性
 On another computer, not looked at	別のコンピューター上、未確認
+One number per block	ブロックごとに 1 つの番号
 One number per connection (shared by its wires)	接続ごとに 1 つの番号（その電線で共通）
+One number per designation	名称ごとに 1 つの番号
 One number per wire (between two connection points)	電線ごとに 1 つの番号（2 つの接続ポイントの間）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V の電位、押しボタン、セレクタスイッチ、表示灯、ヒューズを含む1枚の回路図ページ。部品と部品表。
 One schematic page, the potentials of IEC 60204-1	回路図ページ 1 枚、IEC 60204-1 の電位
@@ -1558,6 +1568,7 @@ Pack to the left	左に寄せる
 Pack to the right	右に寄せる
 Pack upwards	上に寄せる
 Page / column (3.4.1)	ページ / 列 (3.4.1)
+Page by page	ページごとに
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page list	ページ一覧
@@ -1861,6 +1872,7 @@ Released pages cannot be deleted	リリース済みのページは削除でき�
 Remote I/O	リモート I/O
 Remote I/O {} has no controller	リモート I/O {} にコントローラーがありません
 Reopen the last project at start	起動時に前回のプロジェクトを再び開く
+Replace by the number	番号に置き換える
 Replace needs the text to find	置換には検索するテキストが必要です
 Replacement part number	代替部品番号
 Replacement table {} comes from standard {}, further down the list than {}	置換テーブル {} は規格 {} からのもので、リストで {} より下にあります
@@ -2415,6 +2427,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The position numbers would go beyond {}: choose a smaller start or step	位置番号が {} を超えます。開始または増分を小さくしてください
+The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	プログラム名 {} は最初のプログラムの名前のような番号ではありません。末尾に数字を設定してください (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
@@ -2471,6 +2484,7 @@ The separator of join stays its first argument	join の区切り文字は最初�
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
+The start is 0 to {}, the step 1 to {}	開始値は 0 から {}、増分は 1 から {} です
 The subproject needs a name	サブプロジェクトには名前が必要です
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	このシンボルはケーブルのシールドを接続しますが、ケーブルが選択されていないか、シールドが削除されています。対処: シンボルのプロパティでケーブルとシールドを選択するか、シンボルを削除してください。
 The symbol has no connection points.	シンボルに接続ポイントがありません。
@@ -2982,6 +2996,7 @@ yellow	黄
 {} is not a connection point, e.g. -K1:13	{} は接続点ではありません。例：-K1:13
 {} is not a name	{} は名前ではありません
 {} is not a property of {}	{} は {} のプロパティではありません
+{} is not a terminal part	{} は端子部品ではありません
 {} is not a time	{} は時間ではありません
 {} is not a variable for whole numbers	{} は整数の変数ではありません
 {} is not an approver of this project	{} はこのプロジェクトの承認者ではありません

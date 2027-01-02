@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Wijzigt de naam, plaats, grootte, soort of artikelen van een montagevlak; wat erop gemonteerd is, gaat mee
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
+Changes the values given of connection definition points; their connections take them	Wijzigt de opgegeven waarden van verbindingsdefinitiepunten; hun verbindingen nemen ze over
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Wijzigt de versie, de bron en de beschrijving van een macrokader; wat niet is opgegeven blijft. Een macro die uit het kader wordt gegenereerd of opgeslagen krijgt ze; een update van het kader vervangt ze door die van de macro en noemt wat is vervangen
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Wijzigt waarden van een geplaatste macro ter plaatse: de symbolen behouden hun apparaatcoderingen en draden. Somt op wat is toegevoegd, verwijderd en over handmatige wijzigingen heen is geschreven. Geweigerd als een draad buiten de macro zijn aansluitpunt zou verliezen
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Alleen de als gecontroleerd geaccepteerde meldingen controleren: die nog gevonden worden blijven, de andere worden als opgelost vermeld
@@ -324,6 +325,7 @@ Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
 Description of the macro	Beschrijving van de macro
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Benamingen met letters: skip (ze blijven; standaard), keep (alleen hun eerste nummer wordt vervangen; opeenvolgende met hetzelfde nummer behouden samen één nummer) of replace (het nummer komt op hun plaats)
 Device boxes	Apparaatboxen
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)
 Device description id of the head (list_device_descriptions)	Id van de apparaatbeschrijving van de kop (list_device_descriptions)
@@ -357,6 +359,7 @@ Dimension id	Id van de maat
 Direction of the stem: left, right, up or down (default: from the wires there)	Richting van de steel: left, right, up of down (standaard: volgens de draden daar)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Kijkrichting in graden, rechtsom op de plattegrond: 0 kijkt langs x
 Distance between power and signal or fluid in mm	Afstand tussen vermogen en signaal of fluïdum in mm
+Distance between two numbers (default 1)	Afstand tussen twee nummers (standaard 1)
 Distance between two rungs in mm (1 to 500, default 20)	Afstand tussen twee rungen in mm (1 tot 500, standaard 20)
 Distance from devices, rails and busbars in mm	Afstand tot apparaten, rails en stroomrails in mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Afstand van rij tot rij op een plat dak of vrijstaand in mm (0: in de winter schaduwvrij)
@@ -601,8 +604,11 @@ Identifier, e.g. A1 or CAB1	Aanduiding, bijv. A1 of CAB1
 Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
+Ids of the connection definition points	ID's van de verbindingsdefinitiepunten
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
 Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
+Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
+Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Verlichtingssterkte onder de open, bewolkte hemel in lx, boven 0 (standaard 10000)
@@ -713,6 +719,7 @@ Length in mm (action length)	Lengte in mm (actie length)
 Length inside an enclosure per end in metres	Lengte in de behuizing per einde in meter
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
 Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Etages van een blok: designation (etages met een gezamenlijke benaming blijven er een delen; standaard), block (één nummer voor het blok, zodat 7, 8a, 9b met letters=keep 1, 1a, 1b worden) of each (een nummer voor elke etage)
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
@@ -965,6 +972,7 @@ No cable duct, routing path or door crossing {}	Geen kabelgoot, routeringspad of
 No checkpoint {}	Geen controlepunt {}
 No comparison scheme {}	Geen vergelijkingsschema {}
 No connection class {}	Geen verbindingsklasse {}
+No connection definition point {}	Geen verbindingsdefinitiepunt {}
 No connection point {} on this page	Geen aansluitpunt {} op deze pagina
 No connection symbol with id {}	Geen verbindingssymbool met id {}
 No control point {}	Geen steunpunt {}
@@ -1036,9 +1044,12 @@ Number of the control point along the route, from 1 (all if missing)	Nummer van 
 Number of the point after which a new point at x, z is added	Nummer van het punt waarna een nieuw punt op x, z wordt toegevoegd
 Number of the point that goes to x, z (1: the start)	Nummer van het punt dat naar x, z gaat (1: het begin)
 Number of the point that is taken out	Nummer van het punt dat wordt verwijderd
+Number only designations with a ?, the place of a number not given yet	Alleen benamingen met een ? nummeren, de plaats van een nog niet toegekend nummer
 Numbering schemes of the library items and the shipped items in number order	Nummeringsschema's van de bibliotheekitems en de meegeleverde items in nummervolgorde
 Numbers the pages with a start value and step; released pages keep their name	Nummert de pagina's met een beginwaarde en stap; vrijgegeven pagina's behouden hun naam
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Nummert de pennen van een stekker volgens een regel, zoals number_terminals dat voor een strook doet; de pennen van een gekoppeld tegenstuk die ermee samensteken krijgen dezelfde benamingen
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummert de klemmen van een strook 1 … n in strookvolgorde; niet-numerieke aanduidingen zoals PE blijven behouden
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Nummert de klemmen van een strook volgens een regel: startwaarde, stapgrootte, voorvoegsel en achtervoegsel, de volgorde en wat er met letters, de etages van een blok en N- en PE-klemmen gebeurt; bruggen, blokken en de volgorde blijven
 Numbers the wires by the numbering scheme of the project	Nummert de draden volgens het nummeringsschema van het project
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=waarde, OPTION!=waarde, OPTION=a|b gekoppeld met & (leeg: altijd)
 Object {} has no text field {}	Object {} heeft geen tekstveld {}
@@ -1179,6 +1190,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Waarden van tijdelij
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Plaatst een brug waar vier draden samenkomen: de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende, dan de linker / bovenste, dan de rechter / onderste
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Plaatst een verbindingsdefinitiepunt op een draad via zijn ID en het aandeel van zijn lengte vanaf het begin; de verbinding neemt het nummer, de kleur, de doorsnede en de verbindingsklasse ervan over
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Plaatst een verbindingsdefinitiepunt op een draad; de verbinding neemt het nummer, de kleur, de doorsnede en de verbindingsklasse ervan over
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Plaatst een verbindingsdefinitiepunt op elke draad die een lijn kruist, in volgorde vanaf het begin; hun verbindingen nemen de opgegeven kleur, doorsnede en verbindingsklasse over
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Plaatst een hoek: daar komen twee draden in een rechte hoek samen, en aansluitpunten tegenover zijn armen worden ermee verbonden
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plaatst een gericht T-stuk waar drie draden samenkomen: het benoemt het apparaat waar de twee draden van de verbinding beginnen (de bron) en de volgorde van hun doelen, in plaats van de schemavolgorde
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plaatst een gerichte kruising waar twee draden kruisen: hij verbindt ze, en elk uiteinde van zijn lijn wordt eerst rechtdoor en dan naar een dwarse arm bedraad
@@ -1401,6 +1413,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Verzendt bibliotheekitems van het project met hun revisies naar een hoofdbibliotheek (een andere projectmap of bibliotheekmap), wat ongedaan maken niet terugneemt: toont wat zou worden verzonden, tenzij dry_run false is. De items die nieuwer zijn in het project worden verzonden, een nieuw item alleen als het wordt genoemd of met new. Een item dat nieuwer is in de hoofdbibliotheek, aan beide kanten is gewijzigd of aan een kant is verwijderd, wordt nooit geschreven en wordt getoond met zijn geval en beide datums (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchroniseer eerst (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Stuurt symbolen, teksten, afbeeldingen en vormen naar achteren, achter de andere van hun soort
 Separator: semicolon, comma or tab	Scheidingsteken: semicolon, comma of tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Volgorde van de nummers: order (die van de stekker; standaard), page (pagina voor pagina, van links naar rechts) of cable (op de kabels en hun aders)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Volgorde van de nummers: order (die van de strook; standaard), page (pagina voor pagina, van links naar rechts), level (eerst de onderste etage van alle blokken) of cable (op de externe kabels en hun aders)
 Sequences of commands kept in the project, each a command of its own	Reeksen opdrachten die in het project worden bewaard, elk een eigen opdracht
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stelt een instelling voor het project in; het projectniveau gaat voor gebruiker, werkplek en bedrijf (behalve instellingen van deze computer zoals project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Stelt in hoe kruisverwijzingen worden weergegeven (alleen de opgegeven instellingen) en toont de instellingen
@@ -1512,6 +1526,7 @@ Smallest inner radius as a multiple of the thickness	Kleinste binnenradius als v
 Smallest room kept, m² (default 1; kept with the floor plan)	Kleinste ruimte die blijft, m² (standaard 1; opgeslagen met de plattegrond)
 Smallest web at cutouts	Kleinste brug bij uitsparingen
 Smallest web between holes	Kleinste brug tussen boringen
+Sort by the new designations; without it everything keeps its place	Sorteren op de nieuwe benamingen; zonder dit behoudt alles zijn plaats
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorteert de aanduidingen van een aspect, niveau voor niveau, of de codes van een pagina-aspect; daarna kunnen ze weer met de hand worden verplaatst en er wordt niets hernummerd
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorteert de pagina's binnen de secties op hun aanduiding: op de niveaus van de paginaboom (zonder niveaus op alle aspecten), op de codes van een pagina-aspect in de volgorde van hun definitie, daarna op paginanummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bron van een verbinding: placement (het eerst geplaatste uiteinde) of tag_order (het uiteinde waarvan de apparaatcode eerst komt)
@@ -1562,6 +1577,7 @@ Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
 Tags of the devices that move it back	Aanduidingen van de apparaten die het terug bewegen
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Aanduidingen van de apparaten die het vooruit bewegen zolang ze aan zijn of werken, gescheiden door spaties; een motor die linksom draait beweegt het terug
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Vrije nummers vanaf de startwaarde gebruiken (standaard); false: doorgaan na het hoogste nummer van wat niet wordt genummerd
 Take the blind away	Zonwering weghalen
 Take the cut lengths over as cable lengths	Snijlengten overnemen als kabellengten
 Take the light distribution away	Lichtverdeling weghalen
@@ -1588,6 +1604,10 @@ Terminal designation to put it before; without it: at the end	Aanduiding van de 
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemaanduiding, of de sleutel van een klem op een etage op het symbool (3@2)
 Terminal designations in strip order, separated by commas	Klemaanduidingen in strookvolgorde, gescheiden door komma's
 Terminal order, levels, jumpers, spare terminals and accessories	Klemvolgorde, etages, bruggen, reserveklemmen en toebehoren
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Klemmen of pennen van een neutrale geleider: number (standaard), count (ze blijven en voor elk wordt een nummer overgeslagen) of skip (ze blijven en krijgen geen nummer)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Klemmen of pennen van een beschermingsgeleider: number (standaard), count of skip, zoals bij n
+Text after the number	Tekst na het nummer
+Text before the number	Tekst vóór het nummer
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Tekstveld zoals list_text_fields het noemt: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition
 Text height in mm (0: fitted to the page)	Teksthoogte in mm (0: aan de pagina aangepast)
 Text height in mm (default 3.5)	Teksthoogte in mm (standaard 3.5)
@@ -1645,6 +1665,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	De lengte mag niet negatief zijn
 The lengths for one, two and three holding tabs must not fall	De lengtes voor één, twee en drie bevestigingsbruggen mogen niet kleiner worden
 The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
+The line needs a start and an end point	De lijn heeft een begin- en een eindpunt nodig
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	De armaturen op het plafond van de ruimte blijven en branden met het veld; zonder: het veld neemt hun plaats in

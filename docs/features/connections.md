@@ -45,6 +45,42 @@ conductor takes no default colour. A project from before keeps showing what it d
 switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
 `through_potentials`, and `dry_run` only counts.
 
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
+**Wiring order**: in the properties of a wire or of a connection definition point on a net of three or more connection points, *Wiring order* lists
+them in the order they are wired. The arrows move one, *One after the other* wires each to the next, *All from the first* wires every other to the first.
+The order is kept at a connection definition point on the net and counts in the connection list, the wire lists and the
+panel layout; *As drawn* takes it off. Drawn targets win: a net with a T-junction or on a page that uses its drawn wire targets is wired as it is drawn. Connection points that come to the net later follow at the end. It stays with its
+devices when they are renamed, moved or copied; the check of contradicting definition points reports one that names a connection point no longer on the
+net. Command: `set_wiring_order`.
+*Shortest in the panel layout* puts the connection points into the one chain with the shortest wires between the devices as they are placed, led through the
+cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order set by hand is left alone unless
+one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always. An order it worked out before it works out again.
+
+**Rules for the wiring order**: *Wiring order of nets* in *Connections › Wire crossings…* (`wiring_rules`) says how a net without drawn targets is wired.
+The first rule for the type and the name of its potential counts: *One after the other* with the shortest wires, *All from the first*, or *As drawn*, which
+leaves the net alone, for example a safety circuit whose order is part of the design. *First device* names the device it starts from, such as the bar of the
+protective earth `-XPE*` (with or without its structure); *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
+them to one net, `order_wiring` to all. The check *Wiring order of nets* reports a net whose order cannot be worked out, for example because a device is not
+placed. An order once worked out stays when devices are moved, until it is worked out again; on a released page it does not change.
+
+**Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
+`merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
+go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
+
+**Release**: a revision that is released keeps the order of every net, also of those nobody set one for. While the pages of a net are released it is wired in
+that order in reports, production data and the panel layout, also when a device is moved to another enclosure; once one of its pages is changed in the next
+revision, the order comes from the definition point, the drawing and the panel layout again. The check *Wiring order of nets* names a net that has other
+connection points than at its release.
+
+A potential states its **frequency** and its **counter potentials**: those a consumer on it may also be connected to (`N`, `L2` and `L3` for
+`L1`). The check of the potential definitions reports a motor, heater, coil, valve, brake, lamp or socket between two potentials of which one
+states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
+reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
+without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are
@@ -224,6 +260,12 @@ point with its values; the check reports a planned point it could not take over,
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
 
+Drag the tool *Connection definition point* across several wires to place a point on each of
+them. The points are selected then: colour, cross-section and connection class
+typed in the properties go onto all of them, and *Align* and *Distribute* slide the points along their wires.
+The commands `place_definition_points` (a line of two `points`) and
+`update_definition_points` (`ids` and the values) do the same.
+
 A definition point also sets the **wire type**, the **part** (the part number of the wire) and the **length** in
 metres of its connection. The wire type goes onto the wires like the colour; the part and the length are read from
 the point. The length counts for one connection: on wires that several connections share it is not used, and the
@@ -369,7 +411,7 @@ points later takes over their values, and the unplaced one is gone. *Delete plac
 keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
 connection points are refused.
 *Place on a wire* in the menu of a connection, or below the values of the chosen ones, puts its data onto another wire of the drawing: click on the
-wire, and with several chosen connections on one after the other. A connection definition point there gives the connection of the wire what is
+wire, or drag across several to place the chosen connections in order. A connection definition point there gives the connection of the wire what is
 set on the one placed. An unplaced connection is drawn then and gone from the unplaced ones; a drawn one keeps its number and its length to itself
 (`place_connection`).
 The other way round, *Data of an existing connection* in the properties of a wire or of a connection definition point lists the connections to take the

@@ -45,6 +45,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
+A number for every level	每层一个编号
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
 A page of the PDF file has no size or is too large	PDF 文件的一个页面没有大小或太大
@@ -147,7 +148,6 @@ Approvals	认证
 Approved by	批准人
 Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
-As drawn	按绘制长度
 Asset number	资产编号
 Assumed	假定
 Author of the last revision	最新修订的作者
@@ -230,6 +230,7 @@ Buzzer	蜂鸣器
 Buzzer BZ (JIS)	蜂鸣器 BZ (JIS)
 By cross-section (thickest first)	按截面积（最粗优先）
 By device	按设备
+By external cables	按外部电缆
 By position (top left first)	按位置（左上优先）
 By wire number	按线号
 Cable connection diagram	电缆连接图
@@ -957,6 +958,7 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
+In the order shown	按显示的顺序
 Inches, decimal	英寸，小数
 Inches, fractions	英寸，分数
 Incoming supply	进线电源
@@ -1036,6 +1038,7 @@ Junction box	接线盒
 Junction box with terminals	带端子的接线盒
 Junction box with terminals three-phase	带端子的三相接线盒
 Keep free	保持空出
+Keep the letters, renew the number	保留字母，重新编号
 Kelvin	开
 Key switch NC	钥匙开关，常闭
 Key switch NC, latching	钥匙开关，常闭，自锁
@@ -1062,6 +1065,9 @@ Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
 Least height of the texts on the pages	页面上文本的高度下限
+Leave out	略过
+Leave these designations	保留这些标识
+Leave, but count	保留，但计数
 Left door leaf	左门扇
 Left door leaf (front view)	左门扇（正视图）
 Left side panel	左侧板
@@ -1074,6 +1080,7 @@ Letter codes of the project	项目的字母代码
 Letter landscape	Letter 横向
 Letters (A, B, C)	字母（A、B、C）
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 之前的字母：-K1 继电器和接触器、-H1 信号灯、-V1 二极管、-Y1 电磁阀
+Level by level	逐层
 Level sensor	液位传感器
 Level switch	液位开关
 Library items of the master library could not be put back: their former contents are in {}	无法还原主库的条目：其先前的内容在 {}
@@ -1386,6 +1393,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	未发送任何内容：无法写入 {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	未发送任何内容：{} 正在向此主库发送库条目 ({})。请稍后重试
 Nothing would be left in the macro box of {}: remove the box instead	{} 的宏边框中将不再有任何元素：请改为删除边框
+Number like the others	与其他一样编号
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
 Number of auxiliary functions	辅助功能数
@@ -1417,7 +1425,9 @@ Ohm	欧姆
 Ohmmeter	欧姆表
 Oil resistant	耐油
 On another computer, not looked at	在另一台计算机上，未查看
+One number per block	每个块一个编号
 One number per connection (shared by its wires)	每个连接一个编号（其导线共用）
+One number per designation	每个标识一个编号
 One number per wire (between two connection points)	每根导线一个编号（两个连接点之间）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	一页原理图，包含 +24V / 0V 电位、按钮、选择开关、指示灯和熔断器；部件和物料清单。
 One schematic page, the potentials of IEC 60204-1	一个原理图页，IEC 60204-1 的电位
@@ -1536,6 +1546,7 @@ Pack to the left	向左靠紧
 Pack to the right	向右靠紧
 Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
+Page by page	逐页
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page list	页面列表
@@ -1836,6 +1847,7 @@ Released pages cannot be deleted	无法删除已发布页
 Remote I/O	分布式 I/O
 Remote I/O {} has no controller	分布式 I/O {} 没有控制器
 Reopen the last project at start	启动时重新打开上一个项目
+Replace by the number	替换为编号
 Replace needs the text to find	替换需要提供要查找的文本
 Replacement part number	替换部件编号
 Replacement table {} comes from standard {}, further down the list than {}	替换表 {} 来自标准 {}，在列表中位于 {} 之后
@@ -2389,6 +2401,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The position numbers would go beyond {}: choose a smaller start or step	位置编号将超过 {}: 请选择较小的开始值或步长
+The prefix and the suffix cannot contain @, ? or a comma	前缀和后缀不能包含 @、? 或逗号
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	程序名称 {} 不像第一个程序的名称那样是数字：请将其结尾设置为数字 (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
@@ -2445,6 +2458,7 @@ The separator of join stays its first argument	join 的分隔符仍是其第一�
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
+The start is 0 to {}, the step 1 to {}	起始值为 0 到 {}，步长为 1 到 {}
 The subproject needs a name	子项目需要名称
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	此符号连接电缆的屏蔽, 但未选择电缆或屏蔽已被删除。解决方法: 在符号的属性中选择电缆及其屏蔽, 或删除该符号。
 The symbol has no connection points.	该符号没有连接点。
@@ -2952,6 +2966,7 @@ yellow	黄色
 {} is not a connection point, e.g. -K1:13	{} 不是连接点，例如 -K1:13
 {} is not a name	{} 不是名称
 {} is not a property of {}	{} 不是 {} 的属性
+{} is not a terminal part	{} 不是端子部件
 {} is not a time	{} 不是时间值
 {} is not a variable for whole numbers	{} 不是整数变量
 {} is not an approver of this project	{} 不是此项目的审批人
