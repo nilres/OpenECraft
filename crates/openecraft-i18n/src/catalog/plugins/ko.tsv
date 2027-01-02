@@ -19,7 +19,6 @@ A report definition named {} exists already	{}라는 이름의 보고서 정의�
 A round cutout, a hexagon and an octagon have one size: give a diameter	원형 컷아웃, 6각형, 8각형은 크기가 하나입니다: 직경을 지정하십시오
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	배선 경로 규칙에는 통과하거나 피할 케이블 덕트, 배선 경로 또는 도어 통과부가 필요합니다
 A rule by letters needs letters	문자 기준 규칙에는 문자가 필요합니다
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	고정 탭을 남기는 각 프로그램의 두 번째 프로그램: 조각을 제거한 후 이 탭만 절단합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A standard cannot hold {} yet: only {}	표준에는 아직 {}을(를) 넣을 수 없습니다: {}만 가능
