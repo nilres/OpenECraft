@@ -623,6 +623,7 @@ Object	Objekt
 Off	Av
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
+Only cables with a question mark in their tag get a number	Endast kablar med ett frågetecken i beteckningen får ett nummer
 Only rows containing this text	Endast rader som innehåller den här texten
 Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
@@ -1067,6 +1068,7 @@ Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
 Unknown device: {}	Okänd enhet: {}
 Unknown enclosure system: {}	Okänt kapslingssystem: {}
+Unknown face {}	Okänd yta {}
 Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
@@ -1199,6 +1201,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
 {} on page {}	{} på sida {}
+{} pages	{} sidor
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare

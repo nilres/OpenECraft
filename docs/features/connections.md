@@ -156,6 +156,23 @@ end, e.g. for the way inside a machine from the last node to the motor. It comes
 that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
 `extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
 
+**Generate cables…** in *Connections › Cables* makes cables for the connections that have none:
+those between devices of different locations (`+`) in the whole project or on the current page, or
+all connections of the devices selected. Each pair of devices gets one cable with a core per
+connection, or each symbol of a device its own (the motor and its brake); the protective conductor
+takes the green-yellow core. The dialog lists the cables before anything changes, and a cable
+definition line is drawn across the wires that run side by side. A cross-section no connection gives
+stays empty. A further run, also with other settings, replaces the cables generated before; a cable
+that still carries a connection keeps its tag, part and length. Cables made by hand are never
+changed: *Keep as manual cables* turns generated ones into such cables, *Delete generated cables*
+removes them. Cables shown on released pages stay as they are, and connections that end on a released
+page are left without a cable; the dialog gives their number.
+
+**Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
+drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
+existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
+The cables of released pages keep their tags and are named.
+
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that

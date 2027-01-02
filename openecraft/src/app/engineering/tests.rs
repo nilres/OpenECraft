@@ -356,6 +356,33 @@ fn a_macro_with_parameters_is_armed_with_the_values_of_the_list_or_refused() {
     assert_eq!(app.editor.insert.as_ref().unwrap().devices["-X90"].parts[0].number, "SO-A");
 }
 
+#[test]
+fn a_macro_is_saved_with_the_handle_that_was_clicked_and_hangs_there() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Standards".into();
+    app.replace_project(prj, None);
+    app.goto_page(1, 0);
+    app.editor.selection = [app.session.prj.pages[1].symbols[0].id].into();
+    app.save_as_macro(&ctx, false);
+    assert_eq!(app.eng.saving.as_ref().unwrap().data.source_project, "Standards");
+    // The dialog waits while the page is clicked, and takes the point afterwards.
+    let dialog = |app: &mut App| ctx.run_ui(Default::default(), |ui| app.save_macro_dialog(ui.ctx())).drop_without_applying_deltas();
+    let at = openecraft_core::geom::p(40.0, 60.0);
+    app.editor.set_tool(Tool::MacroHandle);
+    app.editor.macro_handle = Some(at);
+    dialog(&mut app);
+    assert_eq!(app.eng.saving.as_ref().unwrap().clip.anchor, None);
+    app.editor.set_tool(Tool::Select);
+    dialog(&mut app);
+    let m = app.eng.saving.take().unwrap();
+    assert_eq!(m.clip.anchor, Some(at));
+    app.window_macro_ready(&ctx, m);
+    let clip = app.editor.insert.as_ref().unwrap();
+    assert!(openecraft_core::ops::paste_offset(clip, at).same(Default::default()), "the handle is at the cursor");
+}
+
 /// The macros pane used with the mouse and the keyboard.
 struct Pane {
     ctx: egui::Context,

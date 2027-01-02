@@ -1692,6 +1692,27 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
 }
 
 #[test]
+fn a_macro_is_made_with_a_handle_and_placed_by_it() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap();
+    let make = |more: Value| {
+        let mut args = json!({"page": page.name, "ids": [motor.id], "name": "Motor"});
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    let plain = run(&mut s, "make_macro", make(json!({}))).unwrap();
+    assert!(plain["macro"]["clip"].get("anchor").is_none(), "an empty handle is left out");
+    assert!(run(&mut s, "make_macro", make(json!({"handle_x": 10}))).is_err());
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "name": "Page", "handle_x": 10, "handle_y": 10})).is_err());
+    let made = run(&mut s, "make_macro", make(json!({"handle_x": motor.pos.x, "handle_y": motor.pos.y}))).unwrap();
+    let placed = run(&mut s, "insert_macro", json!({"page": page.name, "macro": made["macro"].to_string(), "x": 300, "y": 200})).unwrap();
+    let id = placed["ids"][0].as_u64().unwrap();
+    let new = s.project().unwrap().pages[1].symbols.iter().find(|x| x.id == id).unwrap().pos;
+    assert!((new - p(300.0, 200.0)).len() < 4.0, "{new:?}");
+}
+
+#[test]
 fn update_symbol_draws_another_symbol_with_the_data_and_wires_of_the_placed_one() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"pb_no","x":60,"y":120})).unwrap();
@@ -4683,6 +4704,27 @@ fn definition_points_take_wire_type_part_and_length() {
     run(&mut s, "update_connections", json!({ "wires": [wire], "part": "", "length": 0 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
     assert!(run(&mut s, "update_connections", json!({ "wires": [wire], "length": -1 })).is_err());
+}
+
+#[test]
+fn a_macro_of_several_pages_is_made_and_inserted_after_a_page() {
+    let mut s = demo_session();
+    let names: Vec<String> = s.project().unwrap().pages[1..3].iter().map(|p| p.name.clone()).collect();
+    let make = |more: Value| {
+        let mut args = json!({"page": names[0], "pages": names[1], "name": "Conveyor"});
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    assert!(run(&mut s, "make_macro", make(json!({"ids": [1]}))).is_err());
+    assert!(run(&mut s, "make_macro", make(json!({"handle_x": 1, "handle_y": 1}))).is_err());
+    let made = run(&mut s, "make_macro", make(json!({}))).unwrap();
+    assert_eq!((made["kind"].as_str(), made["macro"]["pages"].as_array().map(Vec::len)), (Some("pages"), Some(1)));
+    let pages = s.project().unwrap().pages.len();
+    let inserted = run(&mut s, "insert_macro", json!({"page": names[1], "macro": made["macro"].to_string()})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages.len(), pages + 2);
+    let new: Vec<&str> = prj.pages[3..5].iter().map(|p| p.name.as_str()).collect();
+    assert_eq!((&inserted["pages"], &inserted["page"]), (&json!(new), &json!(new[0])));
 }
 
 /// F06.8: a connection placed on a wire gives the connection there what is set on it: a drawn one all but its number, an

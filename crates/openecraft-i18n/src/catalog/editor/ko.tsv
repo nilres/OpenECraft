@@ -70,6 +70,7 @@ A box that shades the light and reflects it	빛을 가리고 반사하는 상자
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
 A built-in machine is as it was again	기본 제공 기계는 원래 상태로 돌아갑니다
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	손으로 그린 케이블 정의선은 교차하는 연결에 이 케이블의 맞는 심선을 줍니다. 새 케이블은 부품도 유형도 가져오지 않습니다. 케이블의 전선 위에 그리면 그 케이블을 이어 갑니다.
+A cable for each symbol of a device	장치의 각 심볼마다 케이블 하나
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
@@ -227,6 +228,8 @@ Aligned	정렬
 Alignment	정렬
 All	모두
 All aspects	모든 측면
+All cables are numbered already.	모든 케이블에 이미 번호가 있습니다.
+All connections of the selected devices	선택한 장치의 모든 연결
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	모든 장치가 이 높이 사이에 있어야 함(11.2.1). 0 … 0이면 검사 안 함
@@ -308,6 +311,7 @@ As all sheet metal faces	모든 판금 면과 같게
 As defined by the check	검사에서 정의한 대로
 As files beside the drawing	도면 옆의 파일로
 As in the project	프로젝트와 동일
+As its surface	표면과 같음
 As set all year	연중 설정대로
 As set for the device	장치 설정대로
 As set for the project	프로젝트 설정대로
@@ -444,6 +448,8 @@ Cable from	케이블 시작점
 Cable markers	케이블 마커
 Cable passage to {}	{}(으)로의 케이블 통로
 Cables and tubes	케이블 및 튜브
+Cables between the same devices one after another	같은 장치 사이의 케이블은 연달아
+Cables made by hand before the generated ones	수동으로 만든 케이블을 생성된 케이블보다 먼저
 Cables…	케이블…
 Calculate in the Lighting tab starts the calculation again	조명 탭에서 계산을 누르면 계산이 다시 시작됩니다
 Calculating the daylight of a year	연간 주광 계산 중
@@ -571,6 +577,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	기계 또는 건물의 모서리를 클릭하고 두 번 클릭하여 완료
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	부지 경계의 꼭짓점 클릭 · 첫 번째 클릭, 더블클릭 또는 Enter: 닫기 · Backspace: 뒤로 · Esc: 중지
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	내벽의 끝점을 클릭하십시오. 클릭할 때마다 다음 내벽이 시작되며, 벽 근처의 끝점은 벽에 맞춰집니다. Esc, Enter 또는 두 번 클릭으로 연속 그리기를 끝내고, Esc를 한 번 더 누르면 도구가 끝납니다.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	매크로가 커서에 걸릴 점을 클릭 · Esc 또는 오른쪽 클릭으로 취소
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
@@ -674,6 +681,9 @@ Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
+Connections between locations, current page	위치 간 연결, 현재 페이지
+Connections between locations, whole project	위치 간 연결, 전체 프로젝트
+Connections left without a cable, as they end on released pages: {}	릴리스된 페이지에서 끝나므로 케이블 없이 남긴 연결: {}
 Connections of four or more wires always have a dot.	네 개 이상의 전선 연결에는 항상 점이 표시됩니다.
 Connections whose two ends are both on selected wires	양쪽 끝이 모두 선택한 전선에 있는 연결
 Connections without a defined potential	정의된 전위가 없는 연결
@@ -824,6 +834,7 @@ Delete device	장치 삭제
 Delete earth electrode	접지극 삭제
 Delete enclosure	외함 삭제
 Delete enclosure {} with everything placed in it?	외함 {}을(를) 그 안에 배치된 모든 것과 함께 삭제하시겠습니까?
+Delete generated cables	생성된 케이블 삭제
 Delete group	그룹 삭제
 Delete harness (its wires are removed from it)	하네스 삭제(하네스의 전선은 하네스에서 제거됨)
 Delete its content too	내용도 삭제
@@ -1001,6 +1012,7 @@ Draw	그리기
 Draw a line across the wires that are cores of this cable	이 케이블의 심선인 전선을 가로질러 선을 그리세요
 Draw another line for this cable	이 케이블에 대해 다른 선 그리기
 Draw cable definition	케이블 정의 그리기
+Draw cable definition lines	케이블 정의선 그리기
 Draw connections between facing connection points when symbols are placed or moved	심볼을 배치하거나 이동할 때 마주 보는 연결 지점 사이에 연결 그리기
 Draw inner walls	내벽 그리기
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	배치도에 부지 경계를 그립니다: 꼭짓점을 클릭하고 첫 번째를 클릭하거나 Enter로 닫습니다. 모든 건물은 그 안에 있어야 합니다
@@ -1041,6 +1053,7 @@ Drop {} onto {} to add it to the device	{0}을(를) {1}에 놓아 장치에 추�
 Duct fill	덕트 충전율
 Duct fill limit	덕트 충전율 한계
 Duplicate	복제
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	예: 모터용 하나와 그 브레이크용 하나, 그렇지 않으면 장치 쌍마다 케이블 하나
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
@@ -1298,6 +1311,8 @@ Gap	간격
 Gap between devices	장치 간 간격
 Gather windows	창 모으기
 Generate all	모두 생성
+Generate cables	케이블 생성
+Generate cables…	케이블 생성…
 Generate pages	페이지 생성
 Generate pages from macros by options and rules	옵션과 규칙에 따라 매크로에서 페이지 생성
 Generate report pages per strip, plug, cable or device	단자대, 플러그, 케이블 또는 장치별로 보고서 페이지 생성
@@ -1402,6 +1417,8 @@ Holding tabs	고정 탭
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
 Holes and cutouts by machine	구멍과 컷아웃를 기계로
+Holes of horizontal rails and ducts counted from	수평 레일과 덕트의 구멍을 세는 기준 쪽
+Holes of vertical rails and ducts counted from	수직 레일과 덕트의 구멍을 세는 기준 쪽
 Holes without a tool of their size	크기에 맞는 공구가 없는 구멍
 Home	홈
 Hook distance	후크 간격
@@ -1518,6 +1535,7 @@ Insert with	삽입 방식
 Insert {} pages	{}페이지 삽입
 Inserted as	삽입 이름
 Inserted {}	{}에 삽입됨
+Insertion handle	삽입 기준점
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
 Install OpenECraft {}	OpenECraft {} 설치
@@ -1571,11 +1589,15 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	정
 K, Q, MM …	K, Q, MM …
 Keep	유지
 Keep a wire out of it	전선이 지나지 않게 함
+Keep as manual cable	수동 케이블로 유지
+Keep as manual cables	모두 수동 케이블로 유지
 Keep connections	연결 유지
+Keep existing cable tags	기존 케이블 태그 유지
 Keep its content	내용 유지
 Keep on this page	이 페이지에 유지
 Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이전 페이지와 함께 유지
 Keep the degree of protection	보호 등급 유지
+Keep the identifying letters of each cable	각 케이블의 식별 문자 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
 Keep the numbers given	지정된 번호 유지
@@ -1615,6 +1637,8 @@ Last released revision	마지막으로 릴리스된 리비전
 Last save confirmed by the project server: {}	프로젝트 서버가 확인한 마지막 저장: {}
 Last {} s	최근 {} s
 Later in the order of the pages	페이지 순서에서 뒤로
+Later runs leave the cables generated so far alone	이후 실행은 지금까지 생성된 케이블을 건드리지 않습니다
+Later runs of Generate cables leave it alone	이후 케이블 생성 실행은 이 케이블을 건드리지 않습니다
 Latitude, longitude	위도, 경도
 Layer {}	레이어 {}
 Layer: {}	레이어: {}
@@ -1681,6 +1705,7 @@ Linked file	연결된 파일
 Linked to this request	이 요청에 연결됨
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 기능 텍스트를 복사합니다
 List for	목록:
+List only these pages	이 페이지만 목록에 표시
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
@@ -1735,6 +1760,7 @@ Macro boxes ({})	매크로 박스({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	매크로를 프로젝트에만 저장했습니다. General에 고정되어 있고 매크로 라이브러리에 같은 이름의 다른 매크로가 있습니다
 Macro saved to the library	매크로를 라이브러리에 저장했습니다
 Macro {} inserted as page {}	매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
+Macro {} inserted as {} pages, the first is {}	매크로 {} 삽입됨: 페이지 {}개, 첫 페이지 {}
 Macro {} saved	매크로 {} 저장됨
 Macro, page or state	매크로, 페이지 또는 상태
 Macros ({})	매크로 ({})
@@ -1742,6 +1768,8 @@ Macros inserted from now on are recorded as macro boxes.	지금부터 삽입되�
 Macros not read ({})	읽지 못한 매크로 ({})
 Macros placed on the pages (not printed)	페이지에 배치된 매크로(인쇄되지 않음)
 Macro…	매크로…
+Made by hand, as the machining strategy says: {}	가공 방식에 따라 수작업으로 제작: {}
+Made by machine	기계로 제작
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
 Main working window	주 작업 창
@@ -1751,6 +1779,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
 Maker	제조업체
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	장소 위치에 맞춰 맑은 날, 부분적으로 흐린 날, 흐린 날로 한 해를 구성합니다: 방을 비교하기에는 충분하지만 그 장소의 실제 기상은 아닙니다
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	케이블이 없는 연결에 케이블을 만듭니다. 다시 실행하면 여기서 만든 케이블이 교체되고, 수동으로 만든 케이블은 그대로 남습니다.
 Makes the current page content of the option	현재 페이지를 옵션의 내용으로 지정합니다
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	어두운 테마에서는 화면 텍스트를 더 밝게, 밝은 테마에서는 더 어둡게 합니다
 Manage plugins	플러그인 관리
@@ -1990,6 +2019,7 @@ No cables defined.	정의된 케이블이 없습니다.
 No cables yet. Draw a cable definition across wires or add a cable.	아직 케이블이 없습니다. 전선을 가로질러 케이블 정의를 그리거나 케이블을 추가하세요.
 No change requests yet.	아직 변경 요청이 없습니다.
 No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	여기에는 케이블 없는 연결이 없습니다. 위치 간 연결에는 두 장치의 태그에 모두 위치(+)가 필요합니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No designation changes.	변경되는 명칭이 없습니다.
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
@@ -2100,6 +2130,7 @@ Nothing is measured here	여기서는 아무것도 측정되지 않습니다
 Nothing is ticked or followed until the history of the project can be read whole again: {}	프로젝트의 기록을 다시 모두 읽을 수 있을 때까지 자동으로 선택하거나 가져오지 않습니다: {}
 Nothing left in this list.	이 목록에 남은 항목이 없습니다.
 Nothing to change	변경할 항목 없음
+Nothing to generate	생성할 것이 없습니다
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	가공할 것이 없습니다: 외함의 어떤 요소에도 구멍이나 컷아웃이 필요하지 않습니다.
 Nothing to send: the target has every library item of the project as it is.	보낼 것이 없습니다: 대상에 프로젝트의 모든 라이브러리 항목이 그대로 있습니다.
 Nothing to show	표시할 항목 없음
@@ -2107,6 +2138,8 @@ Nothing to show.	표시할 내용이 없습니다.
 Nothing to show: the other sections are hidden.	표시할 항목이 없습니다. 다른 영역은 숨겨져 있습니다.
 Nothing was taken over	적용된 것이 없음
 Number by rule…	규칙으로 번호 지정…
+Number cables	케이블 번호 매기기
+Number cables…	케이블 번호 매기기…
 Number contacts automatically (13/14, 21/22 …)	접점 자동 번호 지정(13/14, 21/22 …)
 Number cores	심선 번호 지정
 Number devices	장치 번호 지정
@@ -2121,6 +2154,7 @@ Number the parts	부품에 번호 지정
 Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
+Numbers the cables per structure and identifying letters in the order of the drawing.	구조와 식별 문자별로 도면 순서에 따라 케이블에 번호를 매깁니다.
 Numeric	숫자
 Observer	관찰자
 Of an identifier only the text of its own level is searched	식별자에서는 자기 레벨의 텍스트만 검색합니다
@@ -2129,6 +2163,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	끔: 구멍과 컷아웃이 드릴 패턴과 기계 프로그램에서 제외됩니다. 수동으로 만들거나 이미 있습니다
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	끔: 항목에 다른 설정이 없으면 이 표면의 구멍과 컷아웃은 드릴 패턴과 프로그램에서 제외됩니다
 Offer it again	다시 제안
 Offset for every group	그룹마다 오프셋
 Offset from one row to the next: downwards for lists, sideways for rows side by side	한 행에서 다음 행까지의 오프셋: 목록은 아래쪽, 나란히 놓인 행은 옆쪽
@@ -2308,6 +2343,7 @@ Page list, devices, parts, panel layout and settings	페이지 목록, 장치, �
 Page name / number	페이지 이름 / 번호
 Page numbers	페이지 번호
 Page numbers count	페이지 번호 매기기
+Page preview	페이지 미리 보기
 Page properties…	페이지 속성…
 Page template {} saved	페이지 템플릿 {} 저장됨
 Page templates (JSON) from another project	다른 프로젝트의 페이지 템플릿(JSON)
@@ -2492,6 +2528,7 @@ Prefix by the kind of the target page	대상 페이지 종류별 접두사
 Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
+Preview these pages	이 페이지 미리 보기
 Previous item	이전 항목
 Previous open pane	이전 열린 창
 Previous page tab	이전 페이지 탭
@@ -2509,6 +2546,7 @@ Production wire list and bill of materials	생산용 전선 목록 및 자재 �
 Profile name	프로필 이름
 Profiles	프로필
 Program format	프로그램 형식
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	패널 레이아웃에서 선택한 항목의 구멍과 컷아웃만 있는 프로그램, 하나의 ZIP 파일
 Project (stays unless chosen)	프로젝트(선택하지 않으면 유지)
 Project access	프로젝트 액세스
 Project and user settings in one dialog	프로젝트 설정과 사용자 설정을 한 대화 상자에서
@@ -2660,6 +2698,7 @@ Remove {}	{} 제거
 Remove {} library items	라이브러리 항목 {}개 제거
 Remove {} old marks	오래된 표시 {}개 제거
 Removed in the target	대상에서 제거됨
+Removed: {}	제거됨: {}
 Removes the definitions no page or device uses	어떤 페이지나 장치도 사용하지 않는 정의를 제거합니다
 Removes the device with its data, its parts and its place in the panel layout	장치를 데이터, 부품, 패널 레이아웃의 위치와 함께 제거합니다
 Removes the list of this kind: its items are looked up in the project's list again	이 종류의 목록을 제거합니다. 항목을 다시 프로젝트 목록에서 찾습니다
@@ -2858,11 +2897,13 @@ Save page as template	페이지를 템플릿으로 저장
 Save page as template…	페이지를 템플릿으로 저장…
 Save programs…	프로그램 저장…
 Save removal list…	제거 목록 저장…
+Save selected items…	선택한 항목 저장…
 Save selected wires…	선택한 전선 저장…
 Save selection as macro…	선택 항목을 매크로로 저장…
 Save shared projects to the project server automatically	공유 프로젝트를 프로젝트 서버에 자동으로 저장
 Save the box content as the macro in the library	박스 내용을 라이브러리에 매크로로 저장
 Save this program	이 프로그램 저장
+Save ticked faces…	선택한 면 저장…
 Save to project server	프로젝트 서버에 저장
 Save to project server: {}	프로젝트 서버에 저장: {}
 Save to project server: {} – the connection is lost, saving tries again	프로젝트 서버에 저장: {} – 연결이 손실되었습니다. 저장을 다시 시도합니다
@@ -2957,12 +2998,14 @@ Select device	장치 선택
 Select none	선택 안 함
 Select objects on the page first	먼저 페이지에서 개체를 선택하십시오
 Select on this page	이 페이지에서 선택
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	페이지 창에서 Ctrl+클릭 또는 Shift+클릭으로 페이지를 선택하거나 페이지 또는 그룹의 메뉴에서 이 페이지 미리 보기를 선택하십시오
 Select part…	부품 선택…
 Select same type	같은 유형 선택
 Select same type in frame	프레임 안의 같은 유형 선택
 Select the devices to number on the page.	번호를 매길 장치를 페이지에서 선택하세요.
 Select wire	전선 선택
 Select wires on this page	이 페이지에서 전선 선택
+Selected pages: {}	선택한 페이지: {}
 Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
@@ -2987,6 +3030,7 @@ Servers	서버
 Service space in front	전면 서비스 공간
 Session log	세션 로그
 Set base point	기준점 설정
+Set by a click	클릭하여 설정
 Set by hand	수동으로 설정
 Set length	지정 길이
 Set the cable lengths to the planned cut lengths	케이블 길이를 계획된 절단 길이로 설정
@@ -2998,6 +3042,7 @@ Settings scheme (JSON)	설정 스키마(JSON)
 Settings taken over: {}	설정을 적용했습니다: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	설정 다음에 프로그램의 각 단계에 대한 줄 구역이 이어집니다. 중괄호 안의 이름은 바뀌며, 대문자로 쓰면 텍스트도 대문자가 됩니다.
 Settings…	설정…
+Several pages marked in the page list become one macro	페이지 목록에서 표시한 여러 페이지는 하나의 매크로가 됩니다
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	포인터 아래에 여러 창이 있습니다. 객체를 놓을 창을 클릭한 다음 다시 끌어 놓으십시오.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	포인터 아래에 여러 창이 있습니다. 페이지를 놓을 창을 클릭한 다음 페이지를 다시 끌어 놓으십시오.
 Shade every second row	한 줄 걸러 음영
@@ -3017,6 +3062,7 @@ Shortest profile	최단 프로파일
 Show	표시
 Show a row of buttons for the view settings at the top of the 3D view	3D 보기 위쪽에 보기 설정 버튼 줄 표시
 Show all enclosures side by side at their places in the room	모든 외함을 공간 내 해당 위치에 나란히 표시
+Show all pages	모든 페이지 표시
 Show all sections	모든 영역 표시
 Show as list	목록으로 표시
 Show as tiles	타일로 표시
@@ -3113,6 +3159,7 @@ Slat distance	슬랫 간격
 Slat width	슬랫 너비
 Slot depth	홈 깊이
 Slots	슬롯
+Small pictures of the pages selected in the Pages pane; a double click opens one	페이지 창에서 선택한 페이지의 작은 그림. 두 번 클릭하면 열립니다
 Small points	작은 점
 Smallest	최소
 Smallest cross-section of control circuits	제어 회로의 최소 단면적
@@ -3286,6 +3333,7 @@ Taken over: {} mounting plates and planes, {} items changed	적용됨: 장착 �
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)
 Takes the connection point designations of all functions of this device from the function templates of its parts	이 장치의 모든 기능의 연결 지점 명칭을 부품의 기능 템플릿에서 가져옵니다
+Takes the item's own setting off: made as the machining strategy says of its surface	항목 자체의 설정을 해제: 가공 방식이 표면에 대해 정한 대로 제작
 Takes the point out of the route	경로에서 점을 제거합니다
 Takes the rights of the role away, whatever other grants give	다른 권한 부여와 관계없이 역할의 권한을 박탈합니다
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	가중치가 가장 작은 경로를 택합니다: 그리드 단위 길이, 꺾임마다 1.2, 교차하는 전선마다 1.5. 사용 안 함: 전선이 늘어나며 모서리를 유지합니다.
@@ -3500,6 +3548,7 @@ The plugin of wiring is switched off	배선 작업 플러그인이 꺼져 있습
 The plugin {} is switched off	플러그인 {}이(가) 꺼져 있습니다
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	이전 세션에서 보관된 플러그인을 읽을 수 없습니다. 그대로 유지됩니다. 지금 파일에서 불러오는 플러그인은 이 세션에만 적용됩니다.
 The plugins of the last session are still being read. Try again in a moment.	마지막 세션의 플러그인을 아직 읽는 중입니다. 잠시 후 다시 시도하세요.
+The point of the page the macro hangs on the cursor by when it is inserted	삽입할 때 매크로가 커서에 걸리는 페이지의 점
 The point the handle is on; choosing one moves the item there	기준점이 있는 점; 선택하면 항목이 그곳으로 이동합니다
 The point the item is held by when it is moved or mounted	항목을 이동하거나 장착할 때의 기준이 되는 점
 The point's coordinates in the coordinate reference system	좌표 참조계에서의 점의 좌표
@@ -3520,6 +3569,7 @@ The project has no data of this part	프로젝트에 이 부품의 데이터가 
 The project has no reference drawings	프로젝트에 참조 도면이 없습니다
 The project has no rooms	프로젝트에 방이 없습니다
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	프로젝트를 백그라운드에서 분석하고 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 분석이 필요한 보기가 완료될 때까지 비어 있습니다.
+The project is being analysed…	프로젝트를 분석하는 중…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	프로젝트를 페이지 옆의 worker에서 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 위치를 가리키는 메시지가 프로젝트를 다시 검사할 때까지 숨겨집니다.
 The project keeps its revision of this item: unpin it to take the source's	프로젝트가 이 항목의 리비전을 유지합니다: 원본의 것을 가져오려면 고정을 해제하십시오
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
@@ -3719,6 +3769,7 @@ UGR {}, at most {}	UGR {}, 최대 {}
 UI scale	UI 배율
 UTC {} h	UTC {} h
 UTC; first at {}	UTC, 처음: {}
+Unchanged, on released pages: {}	변경 없음, 릴리스된 페이지에 있음: {}
 Understood	확인
 Undo brings it back.	실행 취소로 되돌릴 수 있습니다.
 Undo list	실행 취소 목록
@@ -3907,6 +3958,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	아래에 있는 �
 With its middle where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치에 중심을 둠
 With the current pages; the approvals so far become void	현재 페이지로 제출합니다. 지금까지의 승인은 무효가 됩니다
 With the levels below	아래 레벨 포함
+With their definition lines, in the whole project	정의선과 함께, 프로젝트 전체에서
 With values only	값이 있는 항목만
 Withdraw	철회
 Without a part	부품 없음
@@ -3965,6 +4017,8 @@ automatic, or e.g. {report} {from} – {to}	자동 또는 예: {report} {from} �
 both ends	양쪽 끝
 built-in	기본 제공
 by hand	수동
+cable changes	케이블 변경
+cable stays as it is	케이블 그대로 유지
 changed in the library	라이브러리에서 변경됨
 computed	계산됨
 connection point	연결 지점
@@ -4019,6 +4073,7 @@ max. {} °C	최대 {} °C
 may overlap	겹침 허용
 model	모델
 name	이름
+new cable	새 케이블
 no	아니요
 no answer	응답 없음
 no electrical data of the module	모듈의 전기 데이터 없음
@@ -4061,6 +4116,7 @@ vertical	수직
 with bus cables	버스 케이블 포함
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (항상 mm, 그리드 단위에서도; 시계 반대 방향 각도) · 빈 필드에서 Enter 는 도형을 끝냄
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	텍스트의 {rung}은 가로줄의 번호입니다.
 {}   {} m east, {} m north of the reference point	{}   기준점에서 동쪽 {} m, 북쪽 {} m
@@ -4386,6 +4442,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ 이미지
 ➕ Insert (click into the page)	➕ 삽입(페이지 클릭)
 ➕ Insert as new page	➕ 새 페이지로 삽입
+➕ Insert as new pages	➕ 새 페이지로 삽입
 ➕ Label	➕ 레이블
 ➕ Line	➕ 선
 ➕ Place property	➕ 속성 배치
