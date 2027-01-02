@@ -142,7 +142,7 @@ fn every_choice_of_a_group_is_taken() {
         let all = fields.iter().filter_map(|f| if let Edit::Choice(all) = f.edit { Some((f.key, all)) } else { None });
         all.flat_map(|(key, all)| all.iter().map(move |(v, _)| (key, *v))).collect()
     };
-    for (key, v, sub) in choices(GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
+    for (key, v, sub) in choices(NUMBER_GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
         let mut scheme = k.complete(sample(k));
         let group = &mut scheme["wires"]["groups"][0];
         if !sub {
