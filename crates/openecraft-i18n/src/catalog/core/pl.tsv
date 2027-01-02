@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Kolumna widoku ma tyl
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Urządzenie lub kabel ma oznaczenie ze znakiem zapytania: wklejono je do późniejszej numeracji. Rozwiązanie: uruchom numerację urządzeń lub numerację kabli dla oznaczeń ze znakiem zapytania albo nadaj oznaczenie ręcznie.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
@@ -306,6 +307,8 @@ Cable {} has several shields: give the id of one	Kabel {} ma kilka ekranów: pod
 Cable {} is a {} cable on a {} connection	Kabel {} jest kablem {} na połączeniu {}
 Cable {} is used for {} bus connections	Kabel {} jest używany dla połączeń magistrali: {}
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} wymaga promienia gięcia {} mm, prowadnik kablowy {} ma {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: długość jest oznaczona jako znana, ale żadnej nie podano
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: znana długość {} m jest mniejsza niż {} m jego zaplanowanej trasy
 Cables and wire numbers	Kable i numery przewodów
 Calculated with these opened terminals closed: {}	Obliczono z tymi otwartymi zaciskami przyjętymi jako zamknięte: {}
 Cam profile switch NC	Łącznik z krzywką profilową, rozwierny
@@ -1734,6 +1737,8 @@ Part note	Uwaga do artykułu
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
+Part {} names no connection points of a single terminal	Artykuł {} nie podaje punktów połączeń pojedynczego zacisku
+Part {} names the designation of its terminal; all terminals that get it would be one	Artykuł {} podaje oznaczenie swojego zacisku; wszystkie zaciski, które go otrzymają, byłyby jednym
 Partial	Częściowa
 Partition {}	Przegroda {}
 Partly cloudy sky	Niebo częściowo zachmurzone
@@ -2409,6 +2414,7 @@ T fitting	Złączka trójnikowa
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
+Tags still to be numbered	Oznaczenia, które trzeba jeszcze ponumerować
 Tank	Zbiornik
 Tanks	Zbiorniki
 Tap	Gwintownik
@@ -2883,6 +2889,7 @@ User-defined data type	Typ danych zdefiniowany przez użytkownika
 Utilisation (%)	Wykorzystanie (%)
 Utilization category	Kategoria użytkowania
 Vacuum	Próżnia
+Values set for the whole project	Wartości ustawione dla całego projektu
 Valve function	Funkcja zaworu
 Valve terminal	Wyspa zaworowa
 Valve, solenoid valve	Zawór, zawór elektromagnetyczny
@@ -3060,6 +3067,12 @@ is none of	nie jest żadnym z
 is not	nie jest
 is not empty	nie jest puste
 is one of	jest jednym z
+it has the part of its area	ma artykuł swojego obszaru
+it is a level of a multi-level terminal	jest piętrem zacisku wielopoziomowego
+it is open	jest otwarty
+it is placed by itself in the panel layout	jest umieszczony osobno w zabudowie szafy
+its page is not evaluated	jego strona nie jest analizowana
+its part names no connection points; give a part or their number	jego artykuł nie podaje punktów połączeń; podaj artykuł lub ich liczbę
 leakage	przeciek
 low	niski
 measuring	pomiar
@@ -3079,6 +3092,7 @@ on page {}	na stronie {}
 on the door	na drzwiach
 on the left	po lewej
 on the right	po prawej
+one drawing has {} connected connection points, the part has {}	jeden rysunek ma połączone punkty połączeń w liczbie {}, artykuł ma ich {}
 orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
@@ -3096,6 +3110,7 @@ rerouted (frozen route no longer possible)	poprowadzony ponownie (zamrożona tra
 resolved	rozwiązany
 return	powrót
 routed	poprowadzony
+routed, known length of {} m stays	ułożony, znana długość {} m pozostaje
 section {}	sekcja {}
 shield clamp ({} mm away)	zacisk ekranu ({} mm dalej)
 silver	srebrny
@@ -3146,6 +3161,7 @@ yellow	żółty
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Zmiany dziennika operacji sprzeczne ze zmianami wprowadzonymi w międzyczasie w plikach: {}; pliki zachowują swoje wartości
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie do plików zmienionych w międzyczasie przez inny program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Zmian całych pól w dzienniku operacji nie można zastosować ponownie, dziennik nie zawiera ich wartości: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	połączone punkty połączeń: {}, artykuł ma ich {}; zacisk jest dzielony tylko wtedy, gdy oznaczenia są nadawane od nowa
 {} differences taken over	Przejęte różnice: {}
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
@@ -3207,6 +3223,7 @@ yellow	żółty
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no assignment of the form Set.Name=property	{} nie jest przypisaniem w postaci Zestaw.Nazwa=właściwość
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
+{} is no function of {}	{} nie jest funkcją urządzenia {}
 {} is no input of the symbol	{} nie jest wejściem symbolu
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} już nie istnieje, inny program zmienił nazwę, przeniósł lub usunął: nic nie zapisano
 {} is no luminaire for the ceiling	{} nie jest oprawą sufitową
@@ -3235,6 +3252,7 @@ yellow	żółty
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} jest selektywny względem {} tylko do {} A (prąd zwarciowy {} A)
 {} is short-circuited	{}: zwarcie
 {} is short-circuited through {}	{}: zwarcie przez {}
+{} is still to be numbered	{} wymaga jeszcze numeracji
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} to archiwum folderu projektu i jest tylko odczytywane: zaimportuj je jako folder projektu, aby zmienić projekt
 {} is used already	{} jest już używane
 {} is used before it is defined	{} jest używane przed zdefiniowaniem
@@ -3406,6 +3424,8 @@ yellow	żółty
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
+{}: not optimized, nothing is changed: a potential would be parted	{}: nie zoptymalizowano, nic nie zmieniono: potencjał zostałby rozdzielony
+{}: not optimized, nothing is changed: two potentials would be connected	{}: nie zoptymalizowano, nic nie zmieniono: dwa potencjały zostałyby połączone
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niezweryfikowane, w danych części szyny zbiorczej {} za nim brakuje prądu znamionowego lub wymiaru szyn
 {}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy
