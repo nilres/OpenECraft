@@ -797,6 +797,12 @@ that no potential connection point carries yet; drag one into the page (or click
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
 
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
+
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,
 `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), its position and

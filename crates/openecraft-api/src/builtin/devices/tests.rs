@@ -1531,3 +1531,26 @@ fn the_function_texts_of_a_device_are_listed_and_brought_into_line() {
     }
     assert!(run(&mut s, "list_function_texts", json!({ "tag": "-NOT-THERE" })).is_err());
 }
+
+#[test]
+fn parts_are_monitored_changed_and_taken_off_the_list() {
+    let mut s = demo_session();
+    let part = s.project().unwrap().devices["-K1"].parts[0].number.clone();
+    assert_eq!(run(&mut s, "set_monitored_part", json!({ "part": part, "section": "Paint shop" })).unwrap()["allowed"], 1);
+    run(&mut s, "set_monitored_part", json!({ "part": part, "allowed": 4 })).unwrap();
+    let list = |s: &mut Session| run(s, "list_monitored_parts", json!({})).unwrap();
+    let found = list(&mut s);
+    let first = &found["entries"][0];
+    assert_eq!((&first["total_allowed"], &first["section"]), (&json!(5), &json!("Paint shop")));
+    assert_eq!(first["spare"].as_f64().unwrap(), 5.0 - first["used"].as_f64().unwrap());
+    assert!(!found["unlisted"].as_array().unwrap().iter().any(|u| u["part"] == part.as_str()));
+    let set = run(&mut s, "set_monitored_part", json!({ "index": 1, "allowed": 0 })).unwrap();
+    assert_eq!((&set["part"], &set["allowed"], &set["section"]), (&json!(part), &json!(0), &json!("Paint shop")), "what is left out stays");
+    let before = s.project().unwrap().to_json();
+    for (name, args) in [("set_monitored_part", json!({})), ("set_monitored_part", json!({ "index": 1, "part": " " })), ("set_monitored_part", json!({ "index": 3, "allowed": 1 })), ("set_monitored_part", json!({ "part": "A", "allowed": -1 })), ("remove_monitored_part", json!({ "index": 0 }))] {
+        assert!(run(&mut s, name, args.clone()).is_err(), "{name} {args}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    run(&mut s, "remove_monitored_part", json!({ "index": 1 })).unwrap();
+    assert_eq!(list(&mut s)["entries"].as_array().unwrap().len(), 1);
+}
