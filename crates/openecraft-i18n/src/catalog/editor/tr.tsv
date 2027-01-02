@@ -2451,6 +2451,7 @@ Paste and keep tags	Yapıştır ve etiketleri koru
 Paste pages adapted	Sayfaları uyarlayarak yapıştır
 Paste pages adapted…	Sayfaları uyarlayarak yapıştır…
 Paste rows	Satır yapıştır
+Paste to number later	Sonra numaralandırmak için yapıştır
 Patches of sunlight	Güneş lekeleri
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Plaka üzerinde kablolar, tüpler veya teller için yol: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Path function text	Yol fonksiyon metni
@@ -3622,6 +3623,7 @@ The part of the placed symbol could not be assigned.	Yerleştirilen sembolün pa
 The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Yapıştırılan cihazlar soru işaretli etiketler alır (-K1?); numaralarını cihaz numaralandırma verir
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Yapıştırılan fonksiyonlar cihaz etiketlerini korur: yeni bir cihaz olmak yerine aynı etiketli cihaza katılırlar
 The plane C0 of its light distribution turns with it	Işık dağılımının C0 düzlemi onunla birlikte döner
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür

@@ -2375,6 +2375,7 @@ Paste and keep tags	Lipire cu păstrarea identificatorilor
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri
+Paste to number later	Lipire pentru numerotare ulterioară
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
@@ -3504,6 +3505,7 @@ The part of the placed symbol could not be assigned.	Articolul simbolului plasat
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Dispozitivele lipite primesc identificatori cu semn de întrebare (-K1?); numerotarea dispozitivelor le dă numerele
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui

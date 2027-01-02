@@ -1634,6 +1634,15 @@ pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: imp
     }
 }
 
+/// The first free tag to be numbered later of the structure and letters of `tag`, reserved.
+fn open_tag(tag: &str, letter: &str, taken: &BTreeSet<String>, reserved: &mut BTreeSet<String>) -> String {
+    let dt = crate::structure::Dt::parse(tag);
+    let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
+    let n = (1u64..).map(|n| crate::structure::Dt { name: format!("-{letter}{n}?"), ..dt.clone() }.tag()).find(|t| !taken.contains(t) && !reserved.contains(t)).unwrap_or_default();
+    reserved.insert(n.clone());
+    n
+}
+
 /// Next free address of `card` for a new point of symbol `def`.
 fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     let analog = def.analog_input();
@@ -1726,13 +1735,16 @@ pub enum PasteTags {
     /// and data stay; a pasted main function of it is an auxiliary one. Cables get tags of their own
     /// all the same, as a core is there only once.
     Keep,
+    /// They are devices of their own with a tag to be numbered later: a free number and `?`
+    /// (`-K1?`, [`crate::structure::is_open_tag`]). No counter moves on.
+    Later,
 }
 
 impl PasteTags {
-    pub const KEYS: [&'static str; 2] = ["new", "keep"];
+    pub const KEYS: [&'static str; 3] = ["new", "keep", "later"];
 
     pub fn from_key(key: &str) -> Option<PasteTags> {
-        [PasteTags::New, PasteTags::Keep].into_iter().zip(PasteTags::KEYS).find(|(_, k)| *k == key).map(|(t, _)| t)
+        [PasteTags::New, PasteTags::Keep, PasteTags::Later].into_iter().zip(PasteTags::KEYS).find(|(_, k)| *k == key).map(|(t, _)| t)
     }
 }
 
@@ -1857,9 +1869,17 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     let joins = joined_plugs(prj, clip, &source, &target);
     // The devices that have a main function: with their tags kept, a pasted one joins them as an auxiliary one.
     let mut led: BTreeSet<String> = match tags {
-        PasteTags::New => BTreeSet::new(),
+        PasteTags::New | PasteTags::Later => BTreeSet::new(),
         PasteTags::Keep => prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.clone()).collect(),
     };
+    // Whether a pasted device gets a tag of its own: where the target has its tag, or always when it is numbered later.
+    let own_tag = |tag: &String, there: &BTreeSet<String>, given: &BTreeSet<String>| match tags {
+        PasteTags::New => there.contains(tag),
+        PasteTags::Keep => false,
+        PasteTags::Later => !tag.is_empty() && !given.contains(tag),
+    };
+    // The tags given to be numbered later: the further functions of their devices have them already.
+    let mut given: BTreeSet<String> = BTreeSet::new();
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
     // A plug is there with a placed pin or with a definition.
@@ -1888,9 +1908,14 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                 s.auxiliary = true;
             }
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && tags == PasteTags::New && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && !s.is_shield_point() && own_tag(&s.tag, &existing, &given) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
+                    } else if tags == PasteTags::Later {
+                        let n = open_tag(&s.tag, def.letter, &existing, &mut reserved);
+                        given.insert(n.clone());
+                        rename.insert(s.tag.clone(), n.clone());
+                        s.set_tag(n);
                     } else {
                         // The copy keeps the letters of its tag (`-Q1` → `-Q2`).
                         let dt = crate::structure::Dt::parse(&s.tag);
@@ -1906,8 +1931,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                 }
                 Func::Plug(kind) if !moved => {
                     // A plug is one device: a plug the target has already gets a new tag.
-                    if tags == PasteTags::New && placed.contains(&s.tag) && !joins.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
-                        let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
+                    if own_tag(&s.tag, &placed, &given) && (tags == PasteTags::Later || !joins.contains(&s.tag)) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
+                        let n = if tags == PasteTags::Later { open_tag(&s.tag, def.letter, &existing, &mut reserved) } else { new_tag(prj, &s.tag, def.letter, &mut reserved) };
+                        given.insert(n.clone());
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
                     }

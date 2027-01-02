@@ -339,7 +339,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)
 Device {} already exists; with merge, {} joins it	デバイス {} は既に存在します。merge を使うと {} を結合できます
 Device {} is not numbered: it is on a released page or not among the devices to number	デバイス {} には番号が付きません: リリース済みのページにあるか、番号を付けるデバイスに含まれていません
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	プロジェクトに既にあるデバイス: new (既定。コピーは独自のタグを持つデバイスになる) または keep (コピーした機能は同じタグのデバイスに加わる)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	プロジェクトに既にあるデバイス: new (既定。コピーは独自のタグを持つデバイスになる)、keep (コピーした機能は同じタグのデバイスに加わる) または later (-K1? のようなタグを持つ独立したデバイス。only_open を指定した renumber_devices で番号を付ける)
 Devices with parts that are phased out or discontinued, and their change to the successors	生産終了予定または生産終了の部品を使用しているデバイスと、その後継品への切り替え
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	デバイス、電線、電位、ケーブル、端子台、PLC、盤、流体、電気計算、構造、翻訳
 Diameter in mm	直径 (mm)

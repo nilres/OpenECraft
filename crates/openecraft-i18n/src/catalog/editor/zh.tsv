@@ -2306,6 +2306,7 @@ Paste and keep tags	粘贴并保留标识符
 Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
 Paste rows	粘贴行
+Paste to number later	粘贴后稍后编号
 Patches of sunlight	阳光斑
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	安装板上方电缆、管子或导线的路径：单击各拐点，双击或按 Enter 完成
 Path function text	路径功能文本
@@ -3396,6 +3397,7 @@ The part of the placed symbol could not be assigned.	无法分配已放置符号
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	粘贴的设备获得带问号的标识符 (-K1?)；由设备编号为其分配编号
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	粘贴的功能保留其设备标识符：它们归入具有相同标识符的设备，而不是成为新设备
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线

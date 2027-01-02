@@ -522,6 +522,11 @@ all of it. Command: `set_properties` with `objects`.
 further main function of it as an auxiliary one; cables get tags of their own either way.
 Command: `copy_items` with `tags` and `to_page`.
 
+*Paste to number later* gives the pasted devices tags with a question mark (`-K1?`) and uses up
+no number. *Device numbering…* with *Only tags with a question mark* numbers them in one run and
+leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
+Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
