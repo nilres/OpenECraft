@@ -237,7 +237,7 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             Arc::new(move |rd: &Reader| Ok(overviews::assembly_overview(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
         )),
         ReportKind::TitlePage => Some((vec![Pages, Rest, Info, Template], Arc::new(|rd: &Reader| Ok(overviews::title_page(&rd.view(&[Pages, Rest, Info, Template])))))),
-        ReportKind::PlacedMacros => Some((vec![Pages, Macros], Arc::new(|rd: &Reader| Ok(overviews::placed_macros(&rd.view(&[Pages, Macros])))))),
+        ReportKind::PlacedMacros => Some((vec![Pages, Rest, Macros], Arc::new(|rd: &Reader| Ok(overviews::placed_macros(&rd.view(&[Pages, Rest, Macros])))))),
         // The references to the cards count the columns: a scope of its own, as for the connection list.
         ReportKind::PlcCardOverview => Some((
             vec![Pages, Rest, Parts, Index],

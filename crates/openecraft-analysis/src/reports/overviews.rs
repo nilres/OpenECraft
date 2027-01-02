@@ -138,7 +138,7 @@ pub(super) fn placed_macros(prj: &Project) -> Table {
         let set = kept.and_then(|m| m.value_sets.iter().find(|preset| !preset.values.is_empty() && preset.values == b.values)).map(|preset| preset.name.clone());
         let values = b.values.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ");
         let item = macro_boxes::live_items(&prj.pages[page], b).first().copied().unwrap_or(0);
-        t.push(vec![b.name.clone(), kept.map(|m| m.description.clone()).unwrap_or_default(), b.variant.clone(), set.unwrap_or_default(), values, prj.pages[page].name.clone()], Some((page, item)));
+        t.push(vec![b.name.clone(), kept.map(|m| m.description.clone()).unwrap_or_default(), b.variant.clone(), set.unwrap_or_default(), values, prj.page_full_name(&prj.pages[page])], Some((page, item)));
     }
     t
 }

@@ -93,7 +93,8 @@ fn the_placed_macros_come_with_their_values_and_their_value_set() {
     let sets = vec![openecraft_core::macros::ValueSet { name: "Small".into(), values: values(&[("KW", "1.5")]) }];
     prj.component_classes.push(openecraft_core::macros::Macro { name: "Pump".into(), description: "Pump drive".into(), value_sets: sets, ..Default::default() }.into());
     let t = report(&prj, ReportKind::PlacedMacros);
-    let page = prj.pages[i].name.as_str();
+    let page = prj.page_full_name(&prj.pages[i]);
+    let page = page.as_str();
     assert_eq!(t.header_texts(), ["Macro", "Description", "Variant", "Value set", "Values", "Page"]);
     assert_eq!(t.rows, [["Fan", "", "", "", "KW=2; U=400", page], ["Pump", "Pump drive", "B", "Small", "KW=1.5", page], ["Pump", "Pump drive", "", "", "KW=7", page]]);
     assert!(t.targets.iter().all(|t| *t == Some((i, symbol))));
