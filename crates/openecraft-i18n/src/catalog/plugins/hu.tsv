@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	A kifutó vagy megszűnt alkatrészeket használó készülékeket átállítja az utódalkatrészekre (az utódoknak projektalkatrészeknek kell lenniük)
 Changes name, description or structure of a page	Módosítja egy oldal nevét, leírását vagy struktúráját
 Changes name, description, function, location or parent of a segment	Módosítja egy szegmens nevét, leírását, funkcióját, szerelési helyét vagy szülőjét
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Egyes másolatok módosításai: [{page, name, description, function, location, …, document}]; page a forrás oldala. Az oldal készülékei követik a struktúráját
 Changes position, face, fastening or anchors of a panel item	Módosítja egy elrendezési elem helyzetét, felületét, rögzítését vagy horgonyait
 Changes project properties	Módosítja a projekttulajdonságokat
 Changes the device, connection and terminal tables	Módosítja a készülék-, összeköttetés- és sorkapocstáblázatokat
@@ -333,6 +334,7 @@ Device tag within the segment, e.g. -M1	Készülékazonosító a szegmensen bel�
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Készülékazonosító, pl. -K1; a hiányzó struktúraazonosítókat az oldal vagy a pontnál lévő struktúrakeret adja (a +MP oldalon a -K1 +MP-K1 lesz)
 Device tag: the accessories that can still be added to its parts	Készülékjel: a cikkeihez még hozzáadható tartozékok
 Device tags (text)	Készülékazonosítók (szöveg)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	A másolatok készülékjelölései: {\"jelölés a forrásban\": \"a másolat jelölése\"}, struktúrájukkal együtt teljesen
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
@@ -363,6 +365,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	A sz
 Distribute vertically (default horizontally)	Függőleges elosztás (alapértelmezés: vízszintes)
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
+Document kind (&) of all copies; empty: none; left out: it stays	Az összes másolat dokumentumfajtája (&); üres: nincs; elhagyva: marad
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Az oldal dokumentumfajtája (&), pl. EFS (kódok: list_structure); üres: nincs
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Ajtók és ablakok: left_in (alapértelmezés, zsanér balra belülről nézve, a helyiség felé nyílik), right_in, left_out, right_out, slide_left vagy slide_right
 Draw a circuit	Áramkör rajzolása
@@ -1104,6 +1107,7 @@ Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templ
 Page to move it to (default: its page)	Az oldal, ahová át kell helyezni (alapértelmezés: a saját oldala)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
+Page {} is not among the pages to copy	A(z) {} oldal nincs a másolandó oldalak között
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Azok az oldalak, amelyek száma az új struktúrában foglalt, ott a következő szabadot kapják; enélkül az áthelyezés elutasításra kerül (alapértelmezés: false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)
 Panel layout checks	Szekrényelrendezési ellenőrzések
@@ -1942,6 +1946,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is the name of a built-in view	{} egy beépített nézet neve
 {} is the source language	{} a forrásnyelv
 {} must be 0 or one of {}	A(z) {} értéke 0 vagy a következők egyike legyen: {}
+{} must be a list of objects	{}: objektumok listájának kell lennie
 {} must be at least {}	A(z) {} legalább {} legyen
 {} must be between {} and {}	A(z) {} értéke {} és {} között legyen
 {} names several reference drawings; give its id	{} több referenciarajzot jelöl; adja meg az azonosítóját

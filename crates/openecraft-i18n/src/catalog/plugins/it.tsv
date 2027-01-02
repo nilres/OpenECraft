@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Converte i dispositivi con articoli in dismissione o fuori produzione agli articoli successori (i successori devono essere articoli del progetto)
 Changes name, description or structure of a page	Modifica nome, descrizione o struttura di una pagina
 Changes name, description, function, location or parent of a segment	Modifica nome, descrizione, funzione, luogo o segmento superiore di un segmento
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Modifiche di singole copie: [{page, name, description, function, location, …, document}]; page è la pagina nell'origine. I dispositivi di una pagina seguono la sua struttura
 Changes position, face, fastening or anchors of a panel item	Modifica posizione, faccia, fissaggio o ancoraggi di un elemento del layout
 Changes project properties	Modifica le proprietà del progetto
 Changes the device, connection and terminal tables	Modifica le tabelle di dispositivi, collegamenti e morsetti
@@ -334,6 +335,7 @@ Device tag within the segment, e.g. -M1	Sigla dispositivo all'interno del segmen
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Sigla dispositivo, ad es. -K1; gli identificatori di struttura mancanti vengono dalla pagina o da un riquadro di struttura nel punto (-K1 su una pagina in +MP è +MP-K1)
 Device tag: the accessories that can still be added to its parts	Sigla del dispositivo: gli accessori che si possono ancora aggiungere ai suoi articoli
 Device tags (text)	Sigle dispositivo (testo)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Sigle dei dispositivi delle copie: {\"sigla nell'origine\": \"sigla della copia\"}, complete della loro struttura
 Device tags of the members in slot order, separated by commas or blanks	Sigle dispositivo dei membri nell'ordine dei posti, separate da virgole o spazi
 Device {} already exists; with merge, {} joins it	Il dispositivo {} esiste già; con merge, {} viene unito ad esso
 Device {} is not numbered: it is on a released page or not among the devices to number	Il dispositivo {} non viene numerato: è su una pagina rilasciata o non è tra i dispositivi da numerare
@@ -364,6 +366,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Dist
 Distribute vertically (default horizontally)	Distribuisci verticalmente (predefinito orizzontalmente)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuisce simboli, testi e grafica in modo uniforme tra il primo e l'ultimo
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fattore di contemporaneità delle utenze (0: IEC 61439-1, tabella 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Tipo di documento (&) di tutte le copie; vuoto: nessuno; omesso: resta
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo di documento (&) della pagina, ad es. EFS (codici: list_structure); vuoto: nessuno
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Porte e finestre: left_in (predefinito, cerniere a sinistra viste dall'interno, apre nel locale), right_in, left_out, right_out, slide_left o slide_right
 Draw a circuit	Disegna un circuito
@@ -1105,6 +1108,7 @@ Page template (list_page_templates) instead of kind	Modello di pagina (list_page
 Page to move it to (default: its page)	Pagina su cui spostarlo (predefinito: la sua pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	La pagina {} non può assumere il tipo di pagina {}: non si basa sul tipo della sua specie ({})
 Page {} holds functions, which a graphic page type does not take: {}	La pagina {} contiene funzioni, che un tipo di pagina grafico non accetta: {}
+Page {} is not among the pages to copy	La pagina {} non è tra le pagine da copiare
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Le pagine il cui numero è usato nella nuova struttura ricevono lì il prossimo libero; altrimenti lo spostamento è rifiutato (predefinito false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Le pagine con un suffisso (3.a) restano sottopagine della pagina precedente (predefinito true)
 Panel layout checks	Verifiche del layout del quadro
@@ -1943,6 +1947,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is the name of a built-in view	{} è il nome di una vista integrata
 {} is the source language	{} è la lingua di origine
 {} must be 0 or one of {}	{} deve essere 0 o uno tra {}
+{} must be a list of objects	{} deve essere un elenco di oggetti
 {} must be at least {}	{} deve essere almeno {}
 {} must be between {} and {}	{} deve essere compreso tra {} e {}
 {} names several reference drawings; give its id	{} indica più disegni di riferimento; indicare il suo id

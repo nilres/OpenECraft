@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Byter apparater med artiklar som fasas ut eller har utgått till efterföljande artiklar (efterföljarna måste vara projektartiklar)
 Changes name, description or structure of a page	Ändrar namn, beskrivning eller struktur för en sida
 Changes name, description, function, location or parent of a segment	Ändrar namn, beskrivning, funktion, placering eller överordnat segment för ett segment
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Ändringar av enskilda kopior: [{page, name, description, function, location, …, document}]; page är sidan i källan. Apparaterna på en sida följer med dess struktur
 Changes position, face, fastening or anchors of a panel item	Ändrar position, yta, fastsättning eller förankring för ett layoutobjekt
 Changes project properties	Ändrar projektegenskaper
 Changes the device, connection and terminal tables	Ändrar apparat-, förbindelse- och plinttabellerna
@@ -334,6 +335,7 @@ Device tag within the segment, e.g. -M1	Apparatbeteckning inom segmentet, t.ex. 
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Apparatbeteckning, t.ex. -K1; saknade strukturbeteckningar kommer från sidan eller en strukturruta vid punkten (-K1 på en sida med +MP är +MP-K1)
 Device tag: the accessories that can still be added to its parts	Enhetsbeteckning: tillbehör som fortfarande kan läggas till dess artiklar
 Device tags (text)	Apparatbeteckningar (text)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Kopiornas apparatbeteckningar: {\"beteckning i källan\": \"kopians beteckning\"}, fullständiga med sin struktur
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
 Device {} already exists; with merge, {} joins it	Apparaten {} finns redan; med merge slås {} ihop med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparat {} numreras inte: den finns på en frisläppt sida eller hör inte till apparaterna som numreras
@@ -364,6 +366,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Avst
 Distribute vertically (default horizontally)	Fördela lodrätt (standard vågrätt)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fördelar symboler, texter och grafik jämnt mellan det första och det sista
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Lasternas sammanlagringsfaktor (0: IEC 61439-1, tabell 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Dokumentslag (&) för alla kopior; tomt: inget; utelämnat: det behålls
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dörrar och fönster: left_in (standard, gångjärn till vänster sett inifrån, öppnas in i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Rita en krets
@@ -1105,6 +1108,7 @@ Page template (list_page_templates) instead of kind	Sidmall (list_page_templates
 Page to move it to (default: its page)	Sida att flytta den till (standard: dess sida)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sida {} kan inte ta sidtypen {}: den bygger inte på typen för sidans slag ({})
 Page {} holds functions, which a graphic page type does not take: {}	Sida {} innehåller funktioner, som en grafisk sidtyp inte tar emot: {}
+Page {} is not among the pages to copy	Sidan {} finns inte bland sidorna som ska kopieras
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Sidor vars nummer används i den nya strukturen får nästa lediga där; utan detta avvisas flytten (standard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sidor med tillägg (3.a) förblir undersidor till föregående sida (standard true)
 Panel layout checks	Kontroller av skåplayout
@@ -1943,6 +1947,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is the name of a built-in view	{} är namnet på en inbyggd vy
 {} is the source language	{} är källspråket
 {} must be 0 or one of {}	{} måste vara 0 eller en av {}
+{} must be a list of objects	{} måste vara en lista med objekt
 {} must be at least {}	{} måste vara minst {}
 {} must be between {} and {}	{} måste ligga mellan {} och {}
 {} names several reference drawings; give its id	{} anger flera referensritningar; ange dess id

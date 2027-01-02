@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} 
 Device tag {} must not contain the reserved character {}	Apparaataanduiding {} mag het gereserveerde teken {} niet bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} does not exist	Apparaat {} bestaat niet
+Device {} is not on the pages to copy	Component {} staat niet op de te kopiëren pagina's
 Devices and connection points	Apparaten en aansluitpunten
 Devices by structure	Apparaten op structuur
 Devices by type	Apparaten op type
@@ -1609,7 +1610,6 @@ Pack upwards	Naar boven aaneenschuiven
 Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
-Page name	Paginanaam
 Page number	Paginanummer
 Page numbers used more than once	Meermaals gebruikte paginanummers
 Page order	Paginavolgorde
@@ -2698,6 +2698,7 @@ Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
+Unknown page aspect: {}	Onbekend pagina-aspect: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}

@@ -334,6 +334,7 @@ Automatic (from the potential definition)	Automatico (dalla definizione del pote
 Automatic ({})	Automatico ({})
 Automatic accessories	Accessori automatici
 Automatic configuration	Configurazione automatica
+Automatic page names	Nomi di pagina automatici
 Automatic placement	Posizionamento automatico
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatico: come decide il disegno; Mai: nessun riferimento incrociato; Sempre: anche quelli che mostra la funzione accanto dello stesso dispositivo
 Automatic: {}	Automatico: {}
@@ -860,6 +861,7 @@ Device numbering	Numerazione dei dispositivi
 Device numbering…	Numerazione dei dispositivi…
 Device properties	Proprietà del dispositivo
 Device selection	Selezione dispositivi
+Device tags ({} of {} change)	Sigle dei dispositivi ({} su {} cambiano)
 Device tags, separated by commas	Sigle dispositivo, separate da virgole
 Device {} exists: {} joins it with its functions, parts and places.	Il dispositivo {} esiste: {} viene unito ad esso con funzioni, articoli e posizioni.
 Device, terminal, wire and cable markers for marking software	Marcatori per dispositivi, morsetti, conduttori e cavi per software di marcatura
@@ -1451,6 +1453,7 @@ Input bytes	Byte di ingresso
 Input of the PLC	Ingresso del PLC
 Inputs	Ingressi
 Insert	Inserisci
+Insert 1 page	Inserisci 1 pagina
 Insert a group of items (anchored items go to their place, the others where you click)	Inserisci un gruppo di elementi (quelli ancorati al loro posto, gli altri dove fai clic)
 Insert as report page	Inserisci come pagina di report
 Insert center	Centro di inserimento
@@ -1460,6 +1463,8 @@ Insert mounting layout page	Inserisci pagina layout di montaggio
 Insert page	Inserisci pagina
 Insert placeholder…	Inserisci segnaposto…
 Insert with	Inserisci con
+Insert {} pages	Inserisci {} pagine
+Inserted as	Inserita come
 Inserted {}	Inserito {}
 Inserts a point in the middle of the segment	Inserisce un punto al centro del segmento
 Inside temperature	Temperatura interna
@@ -2216,6 +2221,7 @@ Page tree	Albero delle pagine
 Page {} (deleted)	Pagina {} (eliminata)
 Page {} ({})	Pagina {} ({})
 Page {} belongs to option {}, which is switched off.	La pagina {} appartiene all'opzione {}, che è disattivata.
+Page {} cannot be replaced: working sections keep something on it	La pagina {} non può essere sostituita: sezioni di lavoro vi mantengono qualcosa
 Page {} cannot be told apart by its name, rename it first	La pagina {} non si distingue per nome, rinominala prima
 Page {} is locked by {}: nothing can be copied onto it.	La pagina {} è bloccata da {}: non è possibile copiarvi nulla.
 Page {} is now page {}	La pagina {} è ora la pagina {}
@@ -2263,6 +2269,8 @@ Parts store	Archivio articoli
 Parts with functions: the device gets the part, its first function is placed.	Articoli con funzioni: il dispositivo riceve l'articolo, la sua prima funzione viene posizionata.
 Parts: {}	Articoli: {}
 Paste	Incolla
+Paste pages adapted	Incolla pagine adattate
+Paste pages adapted…	Incolla pagine adattate…
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
@@ -2569,6 +2577,7 @@ Repairing the project folder	Riparazione della cartella del progetto
 Repeat	Ripeti
 Replace	Sostituisci
 Replace all	Sostituisci tutto
+Replace pages of the same name	Sostituisci le pagine con lo stesso nome
 Replace part…	Sostituisci articolo…
 Replace text	Sostituisci testo
 Replace with	Sostituisci con
@@ -2582,6 +2591,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Sostituisce la libreria aziendale con i cartigli, gli schemi di report e le cornici del progetto (editori del server articoli)
 Replaces the content of the macro boxes whose macro changed in the library	Sostituisce il contenuto dei riquadri macro la cui macro è cambiata nella libreria
 Replaces the current version with yours as a change you can undo; the next save stores it	Sostituisce la versione attuale con la tua come modifica annullabile; il prossimo salvataggio la memorizza
+Replaces the page	Sostituisce la pagina
 Replaces the pages of this block	Sostituisce le pagine di questo blocco
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Sostituisce il simbolo di molti posizionamenti in tutto il progetto in un unico passo di annullamento: scegli un simbolo posizionato, seleziona i suoi posizionamenti e scegli il simbolo con cui disegnarli.
 Reply	Rispondi
@@ -2954,6 +2964,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Mostra i locali nell'arco dell'anno meteorologico del lotto: in ogni punto dei loro piani di lavoro le ore dell'anno in cui il sole lo illumina, con le schermature solari alzate
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Mostra i locali nell'arco dell'anno meteorologico del lotto: in ogni punto dei loro piani di lavoro la quota in percentuale delle ore di utilizzo in cui la sola luce diurna raggiunge l'illuminamento richiesto
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Mostra i locali con i loro apparecchi di illuminazione e la luce diurna insieme: l'illuminamento sui loro piani di lavoro all'illuminamento esterno del lotto con cielo coperto
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Mostra struttura, nomi, descrizioni e sigle dei dispositivi delle pagine copiate per modificarli prima che siano inserite dopo la pagina corrente
 Shows the task area in the lighting view	Mostra l'area del compito visivo nella vista illuminazione
 Shows the window in use full screen; F11 again ends it	Mostra a schermo intero la finestra in uso; F11 di nuovo lo termina
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Lato della designazione del punto di connessione che il posizionamento automatico prova per primo; ruota con il simbolo, e altri testi o collegamenti in quel punto spostano comunque la designazione
@@ -3065,8 +3076,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Identificatori di struttura (IEC 81346), modelli e aree di lavoro
 Structure in the box	Struttura nel riquadro
 Structure management	Gestione strutture
+Structure of the source	Struttura dell'origine
 Structure of the target page	Struttura della pagina di destinazione
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Testo strutturato (IEC 61131-3): gli ingressi e le uscite del PLC tramite nome o indirizzo; temporizzatori, contatori e fronti dichiarati tra VAR e END_VAR.
+Structures, names, descriptions and tags as in the source again	Strutture, nomi, descrizioni e sigle di nuovo come nell'origine
 Style	Stile
 Sub-segment	Sottosegmento
 Submit again	Invia di nuovo
@@ -3233,6 +3246,7 @@ The definition was changed meanwhile: Save replaces that version	La definizione 
 The description and the values of the existing device stay; only missing ones are filled in.	La descrizione e i valori del dispositivo esistente restano; vengono completati solo quelli mancanti.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	L'apparecchio o la scatola di derivazione del circuito da cui parte il cavo del prossimo apparecchio: lì il circuito si dirama
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
+The devices of a page move along with its structure. An empty name takes the free name shown.	I dispositivi di una pagina seguono la sua struttura. Un nome vuoto prende il nome libero mostrato.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
 The dictionary is empty: collect the texts from the project.	Il dizionario è vuoto: raccogli i testi dal progetto.
 The differences changed meanwhile	Le differenze sono cambiate nel frattempo
@@ -3816,6 +3830,7 @@ connection point (generated)	punto di connessione (generato)
 current	attuale
 description	descrizione
 device centre	centro del dispositivo
+different	diverso
 different: taking over replaces it	diverso: l'acquisizione lo sostituisce
 e.g. 1.5 mm²	ad es. 1,5 mm²
 e.g. 400 V AC	ad es. 400 V AC

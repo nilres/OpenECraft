@@ -164,6 +164,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	生産終了予定または生産終了の部品を使用しているデバイスを後継部品に切り替えます (後継品はプロジェクト部品である必要があります)
 Changes name, description or structure of a page	ページの名前、説明、または構造を変更します
 Changes name, description, function, location or parent of a segment	セグメントの名前、説明、機能、取付場所、または親を変更します
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	個々のコピーの変更: [{page, name, description, function, location, …, document}]。page は元のページです。ページの機器は構造と一緒に移動します
 Changes position, face, fastening or anchors of a panel item	盤アイテムの位置、面、固定方法、アンカーを変更します
 Changes project properties	プロジェクトプロパティを変更します
 Changes the device, connection and terminal tables	デバイス、接続、端子のテーブルを変更します
@@ -329,6 +330,7 @@ Device tag within the segment, e.g. -M1	セグメント内のデバイスタグ 
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	デバイスタグ (例: -K1)。ない構造識別子はページまたはその位置の構造ボックスから取られます (+MP のページでは -K1 は +MP-K1)
 Device tag: the accessories that can still be added to its parts	機器記号: その部品にまだ追加できるアクセサリ
 Device tags (text)	デバイスタグ (テキスト)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	コピーの機器タグ: {\"元のタグ\": \"コピーのタグ\"}、構造を含む完全なタグ
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)
 Device {} already exists; with merge, {} joins it	デバイス {} は既に存在します。merge を使うと {} を結合できます
 Device {} is not numbered: it is on a released page or not among the devices to number	デバイス {} には番号が付きません: リリース済みのページにあるか、番号を付けるデバイスに含まれていません
@@ -359,6 +361,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	計�
 Distribute vertically (default horizontally)	垂直方向に均等配置 (既定は水平方向)
 Distributes symbols, texts and graphics evenly between the first and the last one	シンボル、テキスト、グラフィックを最初と最後の間に均等に配置します
 Diversity factor of the loads (0: IEC 61439-1, table 101)	負荷の分散率 (0: IEC 61439-1、表 101)
+Document kind (&) of all copies; empty: none; left out: it stays	すべてのコピーの文書種別 (&)。空: なし、省略: 変更なし
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	ドアと窓：left_in（既定、内側から見て左吊り元、室内側へ開く）、right_in、left_out、right_out、slide_left または slide_right
 Draw a circuit	回路を描く
@@ -1088,6 +1091,7 @@ Page template (list_page_templates) instead of kind	kind の代わりのペー�
 Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
+Page {} is not among the pages to copy	ページ {} はコピーするページに含まれていません
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	番号が新しい構造で使用済みのページには次の空き番号が付きます。指定しない場合、移動は拒否されます（既定 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
 Panel layout checks	盤レイアウトチェック
@@ -1916,6 +1920,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is the name of a built-in view	{} は組み込みビューの名前です
 {} is the source language	{} はソース言語です
 {} must be 0 or one of {}	{} は 0 または {} のいずれかである必要があります
+{} must be a list of objects	{} はオブジェクトのリストである必要があります
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
 {} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください

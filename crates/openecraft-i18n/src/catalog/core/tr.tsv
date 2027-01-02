@@ -561,6 +561,7 @@ Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşl
 Device tag {} must not contain the reserved character {}	Cihaz etiketi {} ayrılmış {} karakterini içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} does not exist	Cihaz {} mevcut değil
+Device {} is not on the pages to copy	Cihaz {} kopyalanacak sayfalarda değil
 Devices and connection points	Cihazlar ve bağlantı noktaları
 Devices by structure	Yapıya göre cihazlar
 Devices by type	Türe göre cihazlar
@@ -1612,7 +1613,6 @@ Pack upwards	Yukarı doğru yanaştır
 Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
-Page name	Sayfa adı
 Page number	Sayfa numarası
 Page numbers used more than once	Birden fazla kullanılan sayfa numaraları
 Page order	Sayfa sırası
@@ -2702,6 +2702,7 @@ Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown page aspect: {}	Bilinmeyen sayfa yönü: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}

@@ -522,6 +522,7 @@ Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 
 Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} does not exist	设备 {} 不存在
+Device {} is not on the pages to copy	设备 {} 不在要复制的页上
 Devices and connection points	设备和连接点
 Devices by structure	按结构列出设备
 Devices by type	按类型列出设备
@@ -1516,7 +1517,6 @@ Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
-Page name	页名
 Page number	页码
 Page numbers used more than once	重复使用的页码
 Page order	页顺序
@@ -2557,6 +2557,7 @@ Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
+Unknown page aspect: {}	未知的页方面：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}

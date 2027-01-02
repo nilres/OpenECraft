@@ -527,6 +527,7 @@ Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} 
 Device tag {} must not contain the reserved character {}	機器タグ {} に予約文字 {} を含めることはできません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} does not exist	デバイス {} が存在しません
+Device {} is not on the pages to copy	機器 {} はコピーするページにありません
 Devices and connection points	デバイスと接続ポイント
 Devices by structure	構造別のデバイス
 Devices by type	タイプ別のデバイス
@@ -1538,7 +1539,6 @@ Pack upwards	上に寄せる
 Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
-Page name	ページ名
 Page number	ページ番号
 Page numbers used more than once	複数回使用されているページ番号
 Page order	ページ順序
@@ -2585,6 +2585,7 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
+Unknown page aspect: {}	不明なページの側面: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}

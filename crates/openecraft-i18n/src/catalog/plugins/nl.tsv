@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Zet apparaten met uitlopende of niet meer leverbare artikelen om naar de opvolgerartikelen (de opvolgers moeten projectartikelen zijn)
 Changes name, description or structure of a page	Wijzigt naam, beschrijving of structuur van een pagina
 Changes name, description, function, location or parent of a segment	Wijzigt naam, beschrijving, functie, plaats of bovenliggend segment van een segment
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Wijzigingen van afzonderlijke kopieën: [{page, name, description, function, location, …, document}]; page is de pagina in de bron. De componenten van een pagina gaan mee met de structuur
 Changes position, face, fastening or anchors of a panel item	Wijzigt positie, vlak, bevestiging of verankeringen van een kastelement
 Changes project properties	Wijzigt projecteigenschappen
 Changes the device, connection and terminal tables	Wijzigt de apparaat-, verbindings- en klemtabellen
@@ -334,6 +335,7 @@ Device tag within the segment, e.g. -M1	Apparaataanduiding binnen het segment, b
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Apparaataanduiding, bijv. -K1; ontbrekende structuuraanduidingen komen van de pagina of een structuurkader op het punt (-K1 op een pagina met +MP is +MP-K1)
 Device tag: the accessories that can still be added to its parts	Apparaataanduiding: het toebehoren dat nog aan zijn artikelen kan worden toegevoegd
 Device tags (text)	Apparaataanduidingen (tekst)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Componentcoderingen van de kopieën: {\"codering in de bron\": \"codering van de kopie\"}, volledig met hun structuur
 Device tags of the members in slot order, separated by commas or blanks	Apparaataanduidingen van de leden in plaatsvolgorde, gescheiden door komma's of spaties
 Device {} already exists; with merge, {} joins it	Apparaat {} bestaat al; met merge wordt {} ermee samengevoegd
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparaat {} wordt niet genummerd: het staat op een vrijgegeven pagina of hoort niet bij de te nummeren apparaten
@@ -364,6 +366,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Afst
 Distribute vertically (default horizontally)	Verticaal verdelen (standaard horizontaal)
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Documentsoort (&) van alle kopieën; leeg: geen; weggelaten: blijft
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Documentsoort (&) van de pagina, bijv. EFS (codes: list_structure); leeg: geen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Deuren en ramen: left_in (standaard, scharnieren links gezien van binnen, opent de ruimte in), right_in, left_out, right_out, slide_left of slide_right
 Draw a circuit	Stroomkring tekenen
@@ -1105,6 +1108,7 @@ Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_te
 Page to move it to (default: its page)	Pagina waarnaar het wordt verplaatst (standaard: zijn eigen pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
+Page {} is not among the pages to copy	Pagina {} hoort niet bij de te kopiëren pagina's
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Pagina's waarvan het nummer in de nieuwe structuur in gebruik is, krijgen daar het volgende vrije; anders wordt het verplaatsen geweigerd (standaard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
 Panel layout checks	Controles van de kastlay-out
@@ -1943,6 +1947,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is the name of a built-in view	{} is de naam van een ingebouwde weergave
 {} is the source language	{} is de brontaal
 {} must be 0 or one of {}	{} moet 0 zijn of een van {}
+{} must be a list of objects	{} moet een lijst van objecten zijn
 {} must be at least {}	{} moet minstens {} zijn
 {} must be between {} and {}	{} moet tussen {} en {} liggen
 {} names several reference drawings; give its id	{} noemt meerdere referentietekeningen; geef zijn id op

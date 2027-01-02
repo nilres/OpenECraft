@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Переводит устройства с изделиями, снимаемыми или снятыми с производства, на изделия-преемники (преемники должны быть изделиями проекта)
 Changes name, description or structure of a page	Изменяет имя, описание или структуру листа
 Changes name, description, function, location or parent of a segment	Изменяет имя, описание, функциональное назначение, место установки или родительский сегмент сегмента
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Изменения отдельных копий: [{page, name, description, function, location, …, document}]; page — лист в источнике. Устройства листа переходят вместе с его структурой
 Changes position, face, fastening or anchors of a panel item	Изменяет положение, поверхность, крепление или привязку элемента компоновки
 Changes project properties	Изменяет свойства проекта
 Changes the device, connection and terminal tables	Изменяет таблицы устройств, соединений и клемм
@@ -333,6 +334,7 @@ Device tag within the segment, e.g. -M1	Обозначение устройст�
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Обозначение устройства, например -K1; недостающие идентификаторы структуры берутся с листа или из рамки структуры в этой точке (-K1 на листе с +MP становится +MP-K1)
 Device tag: the accessories that can still be added to its parts	Обозначение устройства: принадлежности, которые ещё можно добавить к его изделиям
 Device tags (text)	Обозначения устройств (текст)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Обозначения устройств копий: {\"обозначение в источнике\": \"обозначение копии\"}, полные, со структурой
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
@@ -363,6 +365,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Ра
 Distribute vertically (default horizontally)	Распределить по вертикали (по умолчанию по горизонтали)
 Distributes symbols, texts and graphics evenly between the first and the last one	Равномерно распределяет символы, тексты и графику между первым и последним
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коэффициент одновременности нагрузок (0: IEC 61439-1, таблица 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Вид документа (&) всех копий; пусто: нет; не указано: остаётся
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) листа, например EFS (коды: list_structure); пусто: нет
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двери и окна: left_in (по умолчанию, петли слева при виде изнутри, открывается внутрь помещения), right_in, left_out, right_out, slide_left или slide_right
 Draw a circuit	Нарисовать цепь
@@ -1104,6 +1107,7 @@ Page template (list_page_templates) instead of kind	Шаблон листа (lis
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
+Page {} is not among the pages to copy	Листа {} нет среди копируемых листов
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Страницы, номер которых занят в новой структуре, получают там следующий свободный; без этого перемещение отклоняется (по умолчанию false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)
 Panel layout checks	Проверки компоновки шкафа
@@ -1942,6 +1946,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is the name of a built-in view	{} — имя встроенного представления
 {} is the source language	{} – исходный язык
 {} must be 0 or one of {}	{} должно быть 0 или одним из значений {}
+{} must be a list of objects	{} должно быть списком объектов
 {} must be at least {}	{} должно быть не меньше {}
 {} must be between {} and {}	{} должно быть от {} до {}
 {} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id

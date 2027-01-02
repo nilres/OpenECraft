@@ -875,6 +875,7 @@ Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit
 Device tags the project has already: {}. The symbols join these devices, which keep the data they have	Betriebsmittelkennzeichen, die das Projekt schon hat: {}. Die Symbole kommen zu diesen Betriebsmitteln, die ihre vorhandenen Daten behalten	Repères d'appareil que le projet a déjà : {}. Les symboles rejoignent ces appareils, qui conservent leurs données	Designaciones de dispositivo que el proyecto ya tiene: {}. Los símbolos se unen a estos dispositivos, que conservan los datos que tienen
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
 Device {} is not connected to bus {}	Betriebsmittel {} ist nicht mit Bus {} verbunden	L'appareil {} n'est pas relié au bus {}	El dispositivo {} no está conectado al bus {}
+Device {} is not on the pages to copy	Betriebsmittel {} ist nicht auf den zu kopierenden Seiten	L'appareil {} n'est pas sur les pages à copier	El equipo {} no está en las páginas que se copian
 Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Betriebsmittel {} ist geschützt: Seine Artikel können nicht geändert und seine Funktionen nicht gelöscht werden	L'appareil {} est protégé : ses articles ne peuvent pas être modifiés ni ses fonctions supprimées	El equipo {} está protegido: sus artículos no se pueden cambiar ni sus funciones borrar
 Devices and connection points	Geräte und Anschlüsse	Appareils et points de connexion	Dispositivos y puntos de conexión
 Devices by structure	Betriebsmittel nach Struktur	Appareils par structure	Dispositivos por estructura
@@ -2283,7 +2284,6 @@ Pack upwards	Nach oben zusammenschieben	Serrer vers le haut	Juntar hacia arriba
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
-Page name	Seitenname	Nom de la page	Nombre de la página
 Page name {}: a subpage is missing after a period	Seitenname {}: Nach einem Punkt fehlt die Unterseite	Nom de page {} : la sous-page manque après un point	Nombre de página {}: falta la subpágina después de un punto
 Page name {}: no /, comma or semicolon, and no structure sign at its start	Seitenname {}: kein /, Komma oder Semikolon und kein Strukturkennzeichen am Anfang	Nom de page {} : pas de /, de virgule ni de point-virgule, et pas de signe de structure au début	Nombre de página {}: sin /, coma ni punto y coma, y sin signo de estructura al principio
 Page name {}: the page number is missing before the subpage	Seitenname {}: Vor der Unterseite fehlt die Seitennummer	Nom de page {} : le numéro de page manque devant la sous-page	Nombre de página {}: falta el número de página delante de la subpágina
@@ -4065,6 +4065,7 @@ Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
+Unknown page aspect: {}	Unbekannter Seitenaspekt: {}	Aspect de page inconnu : {}	Aspecto de página desconocido: {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown placeholder {} in the file name	Unbekannter Platzhalter {} im Dateinamen	Espace réservé {} inconnu dans le nom du fichier	Marcador {} desconocido en el nombre del archivo

@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} 
 Device tag {} must not contain the reserved character {}	Apparatbeteckningen {} får inte innehålla det reserverade tecknet {}
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} does not exist	Apparat {} finns inte
+Device {} is not on the pages to copy	Apparat {} finns inte på sidorna som ska kopieras
 Devices and connection points	Apparater och anslutningspunkter
 Devices by structure	Apparater efter struktur
 Devices by type	Apparater efter typ
@@ -1607,7 +1608,6 @@ Pack upwards	Skjut ihop uppåt
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
-Page name	Sidnamn
 Page number	Sidnummer
 Page numbers used more than once	Sidnummer som används mer än en gång
 Page order	Sidordning
@@ -2693,6 +2693,7 @@ Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
+Unknown page aspect: {}	Okänd sidaspekt: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}

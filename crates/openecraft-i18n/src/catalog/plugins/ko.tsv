@@ -164,6 +164,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	단종 예정 또는 단종된 부품을 사용하는 장치를 후속 부품으로 전환합니다(후속 부품은 프로젝트 부품이어야 함)
 Changes name, description or structure of a page	페이지의 이름, 설명 또는 구조를 변경합니다
 Changes name, description, function, location or parent of a segment	세그먼트의 이름, 설명, 기능, 위치 또는 상위 세그먼트를 변경합니다
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	개별 사본의 변경: [{page, name, description, function, location, …, document}]. page는 원본의 페이지입니다. 페이지의 장치는 구조와 함께 이동합니다
 Changes position, face, fastening or anchors of a panel item	패널 항목의 위치, 면, 고정 방식 또는 앵커를 변경합니다
 Changes project properties	프로젝트 속성을 변경합니다
 Changes the device, connection and terminal tables	장치, 연결 및 단자 테이블을 변경합니다
@@ -329,6 +330,7 @@ Device tag within the segment, e.g. -M1	세그먼트 내 장치 태그(예: -M1)
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	장치 태그(예: -K1). 없는 구조 식별자는 페이지나 그 위치의 구조 박스에서 가져옵니다(+MP 페이지에서 -K1은 +MP-K1)
 Device tag: the accessories that can still be added to its parts	장치 태그: 부품에 아직 추가할 수 있는 액세서리
 Device tags (text)	장치 태그(텍스트)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	사본의 장치 태그: {\"원본의 태그\": \"사본의 태그\"}, 구조를 포함한 전체 태그
 Device tags of the members in slot order, separated by commas or blanks	쉼표나 공백으로 구분된 구성원의 장치 태그(자리 순서)
 Device {} already exists; with merge, {} joins it	장치 {}이(가) 이미 있습니다. merge를 사용하면 {}을(를) 결합합니다
 Device {} is not numbered: it is on a released page or not among the devices to number	장치 {}에 번호를 매기지 않습니다: 릴리스된 페이지에 있거나 번호를 매길 장치에 포함되지 않습니다
@@ -359,6 +361,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	계�
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
+Document kind (&) of all copies; empty: none; left out: it stays	모든 사본의 문서 종류(&). 비어 있음: 없음, 생략: 유지
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	문과 창: left_in(기본값, 안쪽에서 볼 때 왼쪽 경첩, 실내 쪽으로 열림), right_in, left_out, right_out, slide_left 또는 slide_right
 Draw a circuit	회로 그리기
@@ -1088,6 +1091,7 @@ Page template (list_page_templates) instead of kind	kind 대신 페이지 템플
 Page to move it to (default: its page)	이동할 대상 페이지(기본값: 심볼이 있는 페이지)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	페이지 {0}은(는) 페이지 유형 {1}을(를) 가질 수 없습니다: 그 종류의 유형({2})을 기반으로 하지 않습니다
 Page {} holds functions, which a graphic page type does not take: {}	페이지 {}에 그래픽 페이지 유형이 받지 않는 기능이 있습니다: {}
+Page {} is not among the pages to copy	페이지 {}은(는) 복사할 페이지에 없습니다
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	번호가 새 구조에서 사용 중인 페이지는 다음 빈 번호를 받습니다. 지정하지 않으면 이동이 거부됩니다(기본값 false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)
 Panel layout checks	패널 레이아웃 검사
@@ -1916,6 +1920,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is the name of a built-in view	{}은(는) 기본 제공 보기의 이름입니다
 {} is the source language	{}은(는) 원본 언어입니다
 {} must be 0 or one of {}	{}은(는) 0 또는 {} 중 하나여야 합니다
+{} must be a list of objects	{}은(는) 객체 목록이어야 합니다
 {} must be at least {}	{}은(는) {} 이상이어야 합니다
 {} must be between {} and {}	{}은(는) {}에서 {} 사이여야 합니다
 {} names several reference drawings; give its id	{}은(는) 여러 참조 도면을 가리킵니다. ID를 지정하세요

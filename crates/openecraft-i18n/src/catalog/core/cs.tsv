@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Označení {} ne
 Device tag {} must not contain the reserved character {}	Označení přístroje {} nesmí obsahovat vyhrazený znak {}
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} does not exist	Přístroj {} neexistuje
+Device {} is not on the pages to copy	Přístroj {} není na kopírovaných stránkách
 Devices and connection points	Přístroje a přípojné body
 Devices by structure	Přístroje podle struktury
 Devices by type	Přístroje podle typu
@@ -1606,7 +1607,6 @@ Pack upwards	Srazit nahoru
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
-Page name	Název stránky
 Page number	Číslo stránky
 Page numbers used more than once	Čísla stránek použitá vícekrát
 Page order	Pořadí stránek
@@ -2692,6 +2692,7 @@ Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
+Unknown page aspect: {}	Neznámý aspekt stránky: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}

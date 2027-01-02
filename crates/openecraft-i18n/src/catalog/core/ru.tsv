@@ -556,6 +556,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Обозначе
 Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} does not exist	Устройство {} не существует
+Device {} is not on the pages to copy	Устройства {} нет на копируемых листах
 Devices and connection points	Устройства и точки подключения
 Devices by structure	Устройства по структуре
 Devices by type	Устройства по типу
@@ -1605,7 +1606,6 @@ Pack upwards	Сдвинуть вверх
 Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
-Page name	Имя листа
 Page number	Номер листа
 Page numbers used more than once	Номера страниц, использованные несколько раз
 Page order	Порядок листов
@@ -2690,6 +2690,7 @@ Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown page aspect: {}	Неизвестный аспект листа: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}

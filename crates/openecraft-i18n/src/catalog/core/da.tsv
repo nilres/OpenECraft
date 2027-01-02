@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} m
 Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} does not exist	Enheden {} findes ikke
+Device {} is not on the pages to copy	Apparatet {} er ikke på de sider, der skal kopieres
 Devices and connection points	Enheder og tilslutningspunkter
 Devices by structure	Enheder efter struktur
 Devices by type	Enheder efter type
@@ -1607,7 +1608,6 @@ Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
-Page name	Sidenavn
 Page number	Sidenummer
 Page numbers used more than once	Sidenumre brugt mere end én gang
 Page order	Siderækkefølge
@@ -2692,6 +2692,7 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
+Unknown page aspect: {}	Ukendt sideaspekt: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}

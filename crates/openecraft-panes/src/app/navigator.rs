@@ -400,6 +400,7 @@ impl PageTree<'_> {
                 (Cmd::DuplicatePage, copies),
                 (Cmd::CopyPages, copies),
                 (Cmd::PastePages, self.env.can_paste),
+                (Cmd::PastePagesAdapted, self.env.can_paste),
                 (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked && !self.env.limits.keeps(pg.id)),
             ];
             for (cmd, enabled) in commands {

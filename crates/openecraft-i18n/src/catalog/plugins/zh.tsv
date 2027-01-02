@@ -164,6 +164,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	将使用即将停产或已停产部件的设备切换为后续部件（后续部件必须是项目部件）
 Changes name, description or structure of a page	更改页的名称、描述或结构
 Changes name, description, function, location or parent of a segment	更改规划段的名称、描述、功能、位置或上级规划段
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	单个副本的更改：[{page, name, description, function, location, …, document}]；page 是源中的页。页上的设备随其结构一起移动
 Changes position, face, fastening or anchors of a panel item	更改布局元件的位置、面、紧固方式或锚定
 Changes project properties	更改项目属性
 Changes the device, connection and terminal tables	更改设备表、连接表和端子表
@@ -329,6 +330,7 @@ Device tag within the segment, e.g. -M1	规划段内的设备标识符，例如 
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	设备标识符，例如 -K1；缺少的结构标识符取自页或该点的结构框（+MP 页上的 -K1 为 +MP-K1）
 Device tag: the accessories that can still be added to its parts	设备标识：仍可添加到其部件的附件
 Device tags (text)	设备标识符（文本）
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	副本的设备标识：{\"源中的标识\": \"副本的标识\"}，包含完整结构
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔
 Device {} already exists; with merge, {} joins it	设备 {} 已存在；使用 merge 可将 {} 并入其中
 Device {} is not numbered: it is on a released page or not among the devices to number	设备 {} 不会被编号：它位于已发布的页上，或不在要编号的设备之中
@@ -359,6 +361,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	计�
 Distribute vertically (default horizontally)	垂直分布（默认水平）
 Distributes symbols, texts and graphics evenly between the first and the last one	在第一个和最后一个之间均匀分布符号、文本和图形
 Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数（0：IEC 61439-1，表 101）
+Document kind (&) of all copies; empty: none; left out: it stays	所有副本的文档类型 (&)；空：无；省略：保持不变
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	门和窗：left_in（默认，从内侧看左侧铰链，向房间内开）、right_in、left_out、right_out、slide_left 或 slide_right
 Draw a circuit	绘制回路
@@ -1088,6 +1091,7 @@ Page template (list_page_templates) instead of kind	页模板 (list_page_templat
 Page to move it to (default: its page)	要移到的页（默认：符号所在的页）
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
+Page {} is not among the pages to copy	页 {} 不在要复制的页中
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	页码在新结构中已被使用的页面获得那里的下一个空闲页码；否则拒绝移动（默认 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	带后缀的页 (3.a) 保持为前一页的子页（默认 true）
 Panel layout checks	安装板布局检查
@@ -1916,6 +1920,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is the name of a built-in view	{} 是内置视图的名称
 {} is the source language	{} 是源语言
 {} must be 0 or one of {}	{} 必须为 0 或 {} 之一
+{} must be a list of objects	{} 必须是对象列表
 {} must be at least {}	{} 必须至少为 {}
 {} must be between {} and {}	{} 必须介于 {} 和 {} 之间
 {} names several reference drawings; give its id	{} 对应多个参考图纸；请指定其 ID

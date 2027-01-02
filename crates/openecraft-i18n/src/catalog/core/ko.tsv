@@ -524,6 +524,7 @@ Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}
 Device tag {} must not contain the reserved character {}	장치 태그 {}에는 예약 문자 {}를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} does not exist	장치 {}이(가) 없습니다
+Device {} is not on the pages to copy	장치 {}은(는) 복사할 페이지에 없습니다
 Devices and connection points	장치 및 연결점
 Devices by structure	구조별 장치
 Devices by type	유형별 장치
@@ -1524,7 +1525,6 @@ Pack upwards	위로 붙이기
 Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
-Page name	페이지 이름
 Page number	페이지 번호
 Page numbers used more than once	두 번 이상 사용된 페이지 번호
 Page order	페이지 순서
@@ -2566,6 +2566,7 @@ Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown mounting point: {}	알 수 없는 장착점: {}
 Unknown object: {}	알 수 없는 개체: {}
+Unknown page aspect: {}	알 수 없는 페이지 측면: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}

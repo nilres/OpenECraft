@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Trece dispozitivele cu articole în curs de retragere sau scoase din fabricație la articolele succesoare (succesorii trebuie să fie articole ale proiectului)
 Changes name, description or structure of a page	Modifică numele, descrierea sau structura unei pagini
 Changes name, description, function, location or parent of a segment	Modifică numele, descrierea, funcția, locul de montare sau segmentul părinte al unui segment
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Modificări ale copiilor individuale: [{page, name, description, function, location, …, document}]; page este pagina din sursă. Aparatele unei pagini urmează structura acesteia
 Changes position, face, fastening or anchors of a panel item	Modifică poziția, fața, fixarea sau ancorele unui element de tablou
 Changes project properties	Modifică proprietățile proiectului
 Changes the device, connection and terminal tables	Modifică tabelele de dispozitive, conexiuni și borne
@@ -333,6 +334,7 @@ Device tag within the segment, e.g. -M1	Identificatorul de dispozitiv în cadrul
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Identificator de dispozitiv, de ex. -K1; identificatorii de structură lipsă vin de la pagină sau de la o casetă de structură din punct (-K1 pe o pagină cu +MP este +MP-K1)
 Device tag: the accessories that can still be added to its parts	Identificarea aparatului: accesoriile care se mai pot adăuga articolelor sale
 Device tags (text)	Identificatori de dispozitiv (text)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Identificatorii aparatelor din copii: {\"identificator în sursă\": \"identificatorul copiei\"}, compleți cu structura lor
 Device tags of the members in slot order, separated by commas or blanks	Identificatorii de dispozitiv ai membrilor în ordinea locurilor, separați prin virgule sau spații
 Device {} already exists; with merge, {} joins it	Dispozitivul {} există deja; cu merge, {} se unește cu el
 Device {} is not numbered: it is on a released page or not among the devices to number	Dispozitivul {} nu este numerotat: se află pe o pagină aprobată sau nu este printre dispozitivele de numerotat
@@ -363,6 +365,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Dist
 Distribute vertically (default horizontally)	Distribuire verticală (implicit orizontală)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuie simbolurile, textele și grafica uniform între primul și ultimul
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Factorul de simultaneitate al consumatorilor (0: IEC 61439-1, tabelul 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Tipul de document (&) al tuturor copiilor; gol: niciunul; omis: rămâne
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipul de document (&) al paginii, de ex. EFS (coduri: list_structure); gol: niciunul
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Uși și ferestre: left_in (implicit, balamale în stânga văzute din interior, se deschide spre încăpere), right_in, left_out, right_out, slide_left sau slide_right
 Draw a circuit	Desenează un circuit
@@ -1104,6 +1107,7 @@ Page template (list_page_templates) instead of kind	Șablon de pagină (list_pag
 Page to move it to (default: its page)	Pagina pe care se mută (implicit: pagina sa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
+Page {} is not among the pages to copy	Pagina {} nu este printre paginile de copiat
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Paginile al căror număr este folosit în noua structură primesc acolo următorul liber; fără aceasta mutarea este refuzată (implicit false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Paginile cu sufix (3.a) rămân subpagini ale paginii anterioare (implicit true)
 Panel layout checks	Verificări ale amplasării în tablou
@@ -1942,6 +1946,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is the name of a built-in view	{} este numele unei vizualizări integrate
 {} is the source language	{} este limba sursă
 {} must be 0 or one of {}	{} trebuie să fie 0 sau una dintre valorile {}
+{} must be a list of objects	{} trebuie să fie o listă de obiecte
 {} must be at least {}	{} trebuie să fie cel puțin {}
 {} must be between {} and {}	{} trebuie să fie între {} și {}
 {} names several reference drawings; give its id	{} denumește mai multe desene de referință; indicați id-ul său

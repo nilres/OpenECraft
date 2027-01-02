@@ -565,6 +565,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} ni
 Device tag {} must not contain the reserved character {}	Oznaczenie urządzenia {} nie może zawierać zastrzeżonego znaku {}
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} does not exist	Urządzenie {} nie istnieje
+Device {} is not on the pages to copy	Urządzenia {} nie ma na stronach do skopiowania
 Devices and connection points	Urządzenia i punkty połączeń
 Devices by structure	Urządzenia według struktury
 Devices by type	Urządzenia według typu
@@ -1617,7 +1618,6 @@ Pack upwards	Dosuń w górę
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
-Page name	Nazwa strony
 Page number	Numer strony
 Page numbers used more than once	Numery stron użyte więcej niż raz
 Page order	Kolejność stron
@@ -2710,6 +2710,7 @@ Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
+Unknown page aspect: {}	Nieznany aspekt strony: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}

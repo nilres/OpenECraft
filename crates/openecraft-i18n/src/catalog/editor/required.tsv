@@ -527,6 +527,7 @@ Automatic ({})	Automatisch ({})	Automatique ({})	Automática ({})
 Automatic accessories	Automatisches Zubehör	Accessoires automatiques	Accesorios automáticos
 Automatic configuration	Automatische Konfiguration	Configuration automatique	Configuración automática
 Automatic mode pans with identified trackpad input, zooms with mouse-wheel input, and uses the wheel-source policy below for unknown sources.	Der automatische Modus verschiebt bei als Trackpad erkanntem Scrollen, zoomt bei als Mausrad erkanntem Scrollen und verwendet für unbekannte Quellen die unten gewählte Regel.	En mode automatique, le défilement identifié comme provenant d'un pavé tactile déplace la vue, celui d'une molette de souris zoome, et les sources inconnues suivent la règle ci-dessous.	En modo automático, el desplazamiento identificado como panel táctil desplaza la vista, el de la rueda del ratón hace zoom y las fuentes desconocidas siguen la regla siguiente.
+Automatic page names	Automatische Seitennamen	Noms de page automatiques	Nombres de página automáticos
 Automatic placement	Automatische Platzierung	Placement automatique	Colocación automática
 Automatic places	Automatische Plätze	Places automatiques	Lugares automáticos
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisch: wie die Zeichnung entscheidet; Nie: keine Querverweise; Immer: auch die, die die Funktion daneben desselben Geräts zeigt	Automatique : selon le dessin ; Jamais : aucun renvoi ; Toujours : aussi ceux que montre la fonction voisine du même appareil	Automático: según el dibujo; Nunca: sin referencias cruzadas; Siempre: también las que muestra la función contigua del mismo dispositivo
@@ -1367,6 +1368,7 @@ Device of the system not in the file	Betriebsmittel des Systems fehlt in der Dat
 Device properties	Geräteeigenschaften	Propriétés de l'appareil	Propiedades del equipo
 Device selection	Gerätewahl	Sélection d'appareil	Selección de dispositivo
 Device tags	Betriebsmittelkennzeichen	Repères des appareils	Identificadores de los equipos
+Device tags ({} of {} change)	BMK ({} von {} ändern sich)	Repères des appareils ({} sur {} changent)	Identificadores de los equipos (cambian {} de {})
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
@@ -2232,6 +2234,7 @@ Input of the PLC	Eingang der SPS	Entrée de l'automate	Entrada del PLC
 Inputs	Eingänge	Entrées	Entradas
 Inputs ({})	Eingaben ({})	Entrées ({})	Entradas ({})
 Insert	Einfügen	Insertion	Insertar
+Insert 1 page	1 Seite einfügen	Insérer 1 page	Insertar 1 página
 Insert a group of items (anchored items go to their place, the others where you click)	Eine Gruppe von Elementen einfügen (verankerte an ihren Platz, die anderen an die Klickstelle)	Insérer un groupe d'éléments (les éléments ancrés à leur place, les autres là où vous cliquez)	Insertar un grupo de elementos (los anclados en su sitio, los demás donde haga clic)
 Insert as report page	Als Berichtsseite einfügen	Insérer comme page de rapport	Insertar como página de informe
 Insert center	Einfügezentrum	Centre d'insertion	Centro de inserción
@@ -2242,6 +2245,8 @@ Insert page	Seite einfügen	Insérer la page	Insertar página
 Insert placeholder…	Platzhalter einfügen…	Insérer un espace réservé…	Insertar marcador…
 Insert with	Einfügen mit	Insérer avec	Insertar con
 Insert without	Ohne einfügen	Insérer sans	Insertar sin
+Insert {} pages	{} Seiten einfügen	Insérer {} pages	Insertar {} páginas
+Inserted as	Eingefügt als	Insérée comme	Insertada como
 Inserted {}	Eingefügt {}	Inséré le {}	Insertado el {}
 Insertion point	Einfügepunkt	Point d'insertion	Punto de inserción
 Inserts a point in the middle of the segment	Fügt in der Mitte des Abschnitts einen Punkt ein	Insère un point au milieu du tronçon	Inserta un punto en el centro del tramo
@@ -3324,6 +3329,7 @@ Page {} (deleted)	Seite {} (gelöscht)	Page {} (supprimée)	Página {} (eliminad
 Page {} ({})	Seite {} ({})	Page {} ({})	Página {} ({})
 Page {} added	Seite {} angelegt	Page {} ajoutée	Página {} añadida
 Page {} belongs to option {}, which is switched off.	Seite {} gehört zur Option {}, die ausgeschaltet ist.	La page {} appartient à l'option {}, qui est désactivée.	La página {} pertenece a la opción {}, que está desactivada.
+Page {} cannot be replaced: working sections keep something on it	Seite {} kann nicht ersetzt werden: Arbeitsabschnitte behalten etwas auf ihr	La page {} ne peut pas être remplacée : des sections de travail y gardent quelque chose	La página {} no se puede sustituir: hay secciones de trabajo que conservan algo en ella
 Page {} cannot be told apart by its name, rename it first	Seite {} lässt sich nicht an ihrem Namen erkennen, benennen Sie sie zuerst um	La page {} ne peut pas être distinguée par son nom, renommez-la d'abord	La página {} no se distingue por su nombre, cámbiele el nombre primero
 Page {} is locked by {}: nothing can be copied onto it.	Seite {} ist von {} gesperrt: Es kann nichts darauf kopiert werden.	La page {} est verrouillée par {} : rien ne peut y être copié.	La página {} está bloqueada por {}: no se puede copiar nada en ella.
 Page {} is now page {}	Seite {} ist jetzt Seite {}	La page {} est maintenant la page {}	La página {} ahora es la página {}
@@ -3394,6 +3400,8 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
+Paste pages adapted	Seiten angepasst einfügen	Coller les pages adaptées	Pegar páginas adaptadas
+Paste pages adapted…	Seiten angepasst einfügen…	Coller les pages adaptées…	Pegar páginas adaptadas…
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path	Pfad	Chemin	Ruta
 Path areas	Pfadbereiche	Zones de chemin	Áreas de ruta
@@ -3869,6 +3877,7 @@ Repeat	Wiederholen	Répéter	Repetir
 Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
 Replace all {} symbols of this type	Alle {} Symbole dieses Typs ersetzen	Remplacer tous les {} symboles de ce type	Reemplazar los {} símbolos de este tipo
+Replace pages of the same name	Seiten gleichen Namens ersetzen	Remplacer les pages du même nom	Sustituir las páginas del mismo nombre
 Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo…
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
@@ -3889,6 +3898,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersetzt die Firmenbibliothek durch die eigenen Schriftfelder, Auswertungsschemata und Zeichnungsrahmen des Projekts (Bearbeiter des Artikelservers)	Remplace la bibliothèque de l'entreprise par les cartouches, schémas d'évaluation et cadres de dessin du projet (éditeurs du serveur d'articles)	Sustituye la biblioteca de la empresa por los cajetines, esquemas de informe y marcos de dibujo propios del proyecto (editores del servidor de artículos)
 Replaces the content of the macro boxes whose macro changed in the library	Ersetzt den Inhalt der Makrokästen, deren Makro sich in der Bibliothek geändert hat	Remplace le contenu des boîtes de macro dont la macro a changé dans la bibliothèque	Sustituye el contenido de las cajas de macro cuya macro cambió en la biblioteca
 Replaces the current version with yours as a change you can undo; the next save stores it	Ersetzt die aktuelle Fassung durch Ihre, als Änderung, die Sie rückgängig machen können; das nächste Speichern sichert sie	Remplace la version actuelle par la vôtre, comme une modification annulable ; le prochain enregistrement la conserve	Reemplaza la versión actual por la suya como un cambio que se puede deshacer; el próximo guardado la almacena
+Replaces the page	Ersetzt die Seite	Remplace la page	Sustituye la página
 Replaces the pages of this block	Ersetzt die Seiten dieses Blocks	Remplace les pages de ce bloc	Reemplaza las páginas de este bloque
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Ersetzt das Symbol vieler Platzierungen im ganzen Projekt in einem Rückgängig-Schritt: Wählen Sie ein platziertes Symbol, haken Sie seine Platzierungen an und wählen Sie das Symbol, mit dem sie gezeichnet werden.	Remplace le symbole de nombreux placements dans tout le projet en une seule étape d'annulation : choisissez un symbole placé, cochez ses placements et choisissez le symbole avec lequel les dessiner.	Reemplaza el símbolo de muchas colocaciones en todo el proyecto en un solo paso de deshacer: elija un símbolo colocado, marque sus colocaciones y elija el símbolo con el que se dibujarán.
 Reply	Antworten	Répondre	Responder
@@ -4412,6 +4422,7 @@ Shows the rooms over the year of weather of the plot: at each point of their wor
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Zeigt die Räume mit ihren Leuchten und dem Tageslicht zusammen: die Beleuchtungsstärke auf ihren Nutzebenen bei der Beleuchtungsstärke im Freien des Grundstücks unter bedecktem Himmel	Affiche les salles avec leurs luminaires et la lumière du jour ensemble : l'éclairement sur leurs plans utiles pour l'éclairement extérieur du terrain sous un ciel couvert	Muestra las salas con sus luminarias y la luz diurna juntas: la iluminancia en sus planos de trabajo con la iluminancia exterior de la parcela bajo un cielo cubierto
 Shows the set-up of the project folder's git repository in the Git pane: a repository where there is none, the merge driver, the hooks and a GitHub workflow (desktop only)	Zeigt die Einrichtung des git-Repositorys des Projektordners im Fenster Git: ein Repository, wo keines ist, den Merge-Treiber, die Hooks und einen GitHub-Workflow (nur Desktop)	Affiche la configuration du dépôt git du dossier de projet dans le volet Git : un dépôt là où il n'y en a pas, le pilote de fusion, les hooks et un workflow GitHub (bureau uniquement)	Muestra la configuración del repositorio git de la carpeta de proyecto en el panel Git: un repositorio donde no lo hay, el controlador de fusión, los hooks y un workflow de GitHub (solo escritorio)
 Shows the settings of the dimension	Zeigt die Einstellungen des Maßes	Affiche les réglages de la cote	Muestra los ajustes de la cota
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Zeigt Struktur, Namen, Beschreibungen und BMK der kopierten Seiten, um sie zu ändern, bevor sie nach der aktuellen Seite eingefügt werden	Montre la structure, les noms, les descriptions et les repères des pages copiées pour les modifier avant leur insertion après la page actuelle	Muestra la estructura, los nombres, las descripciones y los identificadores de las páginas copiadas para cambiarlos antes de insertarlas después de la página actual
 Shows the task area in the lighting view	Zeigt den Bereich der Sehaufgabe in der Beleuchtungsansicht	Affiche la zone de travail dans la vue d'éclairage	Muestra el área de tarea en la vista de iluminación
 Shows the texts of the symbol to place, turn and format them (Shift+T); Esc ends	Zeigt die Texte des Symbols, um sie zu platzieren, zu drehen und zu formatieren (Umschalt+T); Esc beendet	Affiche les textes du symbole pour les placer, les tourner et les mettre en forme (Maj+T) ; Échap termine	Muestra los textos del símbolo para colocarlos, girarlos y darles formato (Mayús+T); Esc termina
 Shows the texts of the title block to place, turn and format them (Shift+T); Esc ends	Zeigt die Texte des Schriftfelds, um sie zu platzieren, zu drehen und zu formatieren (Umschalt+T); Esc beendet	Affiche les textes du cartouche pour les placer, les tourner et les mettre en forme (Maj+T) ; Échap termine	Muestra los textos del cajetín para colocarlos, girarlos y darles formato (Mayús+T); Esc termina
@@ -4588,8 +4599,10 @@ Structure identifiers nothing uses ({})	Strukturkennzeichen, die nichts verwende
 Structure in the box	Struktur im Kasten	Structure dans le cadre	Estructura en el recuadro
 Structure in the region	Struktur in der Region	Structure dans la région	Estructura en la región
 Structure management	Strukturkennzeichenverwaltung	Gestion des identificateurs de structure	Gestión de identificadores de estructura
+Structure of the source	Struktur der Quelle	Structure de la source	Estructura del origen
 Structure of the target page	Struktur der Zielseite	Structure de la page cible	Estructura de la página destino
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturierter Text (IEC 61131-3): die Ein- und Ausgänge der SPS über Namen oder Adresse, Zeiten, Zähler und Flanken werden zwischen VAR und END_VAR deklariert.	Texte structuré (CEI 61131-3) : les entrées et sorties de l'automate par leur nom ou leur adresse, les temporisations, compteurs et fronts déclarés entre VAR et END_VAR.	Texto estructurado (IEC 61131-3): las entradas y salidas del PLC por su nombre o dirección, los temporizadores, contadores y flancos declarados entre VAR y END_VAR.
+Structures, names, descriptions and tags as in the source again	Strukturen, Namen, Beschreibungen und BMK wieder wie in der Quelle	Structures, noms, descriptions et repères de nouveau comme dans la source	Estructuras, nombres, descripciones e identificadores otra vez como en el origen
 Style	Stil	Style	Estilo
 Sub-segment	Untersegment	Sous-segment	Subsegmento
 Subdevice	Untergerät	Sous-appareil	Subdispositivo
@@ -4890,6 +4903,7 @@ The device tag, the designation, the function text, the connection point designa
 The device tags of the view selected, else of all views of the page	Die Betriebsmittelkennzeichen der gewählten Ansicht, sonst aller Ansichten der Seite	Les repères d'appareil de la vue sélectionnée, sinon de toutes les vues de la page	Los identificadores de la vista seleccionada o, si no hay, de todas las vistas de la página
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Das Betriebsmittel, zu dem diese Funktion gehört. Ein anderes BMK verschiebt die Funktion zu diesem Betriebsmittel (Enter übernimmt, Esc stellt wieder her); Betriebsmittel umbenennen weiter unten benennt das ganze Betriebsmittel um.	L'appareil auquel appartient cette fonction. Un autre repère déplace la fonction vers cet appareil (Entrée applique, Échap rétablit) ; Renommer l'appareil plus bas renomme l'appareil entier.	El dispositivo al que pertenece esta función. Otra identificación mueve la función a ese dispositivo (Intro aplica, Esc restablece); Renombrar dispositivo más abajo renombra el dispositivo completo.
 The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Les appareils ne tiennent pas sur le rail	Los aparatos no caben en el carril
+The devices of a page move along with its structure. An empty name takes the free name shown.	Die Betriebsmittel einer Seite gehen mit ihrer Struktur mit. Ein leerer Name nimmt den gezeigten freien Namen.	Les appareils d'une page suivent sa structure. Un nom vide prend le nom libre affiché.	Los equipos de una página siguen a su estructura. Un nombre vacío toma el nombre libre mostrado.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
 The differences changed meanwhile	Die Unterschiede wurden inzwischen geändert	Les différences ont changé entre-temps	Las diferencias cambiaron entretanto
@@ -5817,6 +5831,7 @@ current	aktuell	à jour	actual
 description	Beschreibung	description	descripción
 designation text; purpose text	Bezeichnungstext; Zwecktext	texte de désignation; libellé de fonction	texto de designación; rótulo de función
 device centre	Gerätemitte	centre de l'appareil	centro del equipo
+different	verschieden	différent	diferente
 different symbols	verschiedenen Symbolen	des symboles différents	símbolos distintos
 different: taking over replaces it	verschieden: Übernehmen ersetzt es	différent : la reprise le remplace	diferente: adoptar lo reemplaza
 drawing frame; drawing border; sheet format	Zeichnungsrahmen; Blattrahmen; Blattformat	cadre de dessin; bordure de folio; format de feuille	marco de dibujo; borde de hoja; formato de hoja

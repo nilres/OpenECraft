@@ -176,6 +176,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazları halef parçalara geçirir (halefler proje parçası olmalıdır)
 Changes name, description or structure of a page	Bir sayfanın adını, açıklamasını veya yapısını değiştirir
 Changes name, description, function, location or parent of a segment	Bir segmentin adını, açıklamasını, fonksiyonunu, konumunu veya üst segmentini değiştirir
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Tek tek kopyaların değişiklikleri: [{page, name, description, function, location, …, document}]; page kaynaktaki sayfadır. Bir sayfanın cihazları yapısıyla birlikte taşınır
 Changes or removes a dimension of a view of a mounting layout page: its points, line, text and colour (set_mounting_view --dimension adds one)	Montaj planı sayfasındaki bir görünümün ölçüsünü değiştirir veya kaldırır: noktaları, çizgisi, metni ve rengi (set_mounting_view --dimension yeni ölçü ekler)
 Changes position, face, fastening or anchors of a panel item	Bir pano öğesinin konumunu, yüzeyini, sabitlemesini veya ankrajlarını değiştirir
 Changes project properties	Proje özelliklerini değiştirir
@@ -355,6 +356,7 @@ Device tag within the segment, e.g. -M1	Segment içindeki cihaz etiketi, ör. -M
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Cihaz etiketi, ör. -K1; eksik yapı tanımlayıcıları sayfadan veya noktadaki yapı kutusundan alınır (+MP sayfasında -K1, +MP-K1 olur)
 Device tag: the accessories that can still be added to its parts	Cihaz etiketi: parçalarına hâlâ eklenebilecek aksesuarlar
 Device tags (text)	Cihaz etiketleri (metin)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Kopyaların cihaz etiketleri: {\"kaynaktaki etiket\": \"kopyanın etiketi\"}, yapılarıyla birlikte tam
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri
 Device {} already exists; with merge, {} joins it	{} cihazı zaten var; merge ile {} ona katılır
 Device {} is not numbered: it is on a released page or not among the devices to number	{} cihazı numaralandırılmıyor: yayımlanmış bir sayfada veya numaralandırılacak cihazlar arasında değil
@@ -387,6 +389,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Hesa
 Distribute vertically (default horizontally)	Dikey dağıt (varsayılan yatay)
 Distributes symbols, texts and graphics evenly between the first and the last one	Sembolleri, metinleri ve grafikleri ilk ve son öğe arasında eşit olarak dağıtır
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlılık faktörü (0: IEC 61439-1, tablo 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Tüm kopyaların belge türü (&); boş: yok; verilmezse: aynı kalır
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Kapılar ve pencereler: left_in (varsayılan, içeriden bakıldığında menteşe solda, odaya açılır), right_in, left_out, right_out, slide_left veya slide_right
 Draw a circuit	Devre çiz
@@ -1162,6 +1165,7 @@ Page to move it to (default: its page)	Taşınacağı sayfa (varsayılan: bulund
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is no mounting layout	{} sayfası bir montaj yerleşimi değil
+Page {} is not among the pages to copy	Sayfa {} kopyalanacak sayfalar arasında değil
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Numarası yeni yapıda kullanılan sayfalar orada sonraki boş numarayı alır; bu olmadan taşıma reddedilir (varsayılan false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Ekli sayfalar (3.a) önceki sayfanın alt sayfaları olarak kalır (varsayılan true)
 Panel layout checks	Pano yerleşimi kontrolleri
@@ -2033,6 +2037,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is the name of a built-in view	{} yerleşik bir görünümün adıdır
 {} is the source language	{} kaynak dildir
 {} must be 0 or one of {}	{}, 0 veya {} değerlerinden biri olmalıdır
+{} must be a list of objects	{} bir nesne listesi olmalıdır
 {} must be at least {}	{} en az {} olmalıdır
 {} must be between {} and {}	{}, {} ile {} arasında olmalıdır
 {} names several reference drawings; give its id	{} birkaç referans çizimini adlandırıyor; kimliğini verin

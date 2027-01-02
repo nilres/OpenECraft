@@ -334,6 +334,7 @@ Automatic (from the potential definition)	Автоматично (з визна�
 Automatic ({})	Автоматично ({})
 Automatic accessories	Автоматичні аксесуари
 Automatic configuration	Автоматична конфігурація
+Automatic page names	Автоматичні назви сторінок
 Automatic placement	Автоматичне розміщення
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Автоматично: як вирішує креслення; Ніколи: без перехресних посилань; Завжди: також ті, що показує сусідня функція того самого пристрою
 Automatic: {}	Автоматично: {}
@@ -859,6 +860,7 @@ Device numbering	Нумерація пристроїв
 Device numbering…	Нумерація пристроїв…
 Device properties	Властивості пристрою
 Device selection	Вибір пристрою
+Device tags ({} of {} change)	Позначення пристроїв (змінюється {} з {})
 Device tags, separated by commas	Позначення пристроїв через кому
 Device {} exists: {} joins it with its functions, parts and places.	Пристрій {} існує: {} об'єднується з ним разом із функціями, виробами й місцями.
 Device, terminal, wire and cable markers for marking software	Маркери пристроїв, клем, проводів і кабелів для програм маркування
@@ -1450,6 +1452,7 @@ Input bytes	Байти входів
 Input of the PLC	Вхід ПЛК
 Inputs	Входи
 Insert	Вставити
+Insert 1 page	Вставити 1 сторінку
 Insert a group of items (anchored items go to their place, the others where you click)	Вставити групу елементів (прив’язані – на своє місце, інші – туди, де ви клацнете)
 Insert as report page	Вставити як сторінку звіту
 Insert center	Центр вставлення
@@ -1459,6 +1462,8 @@ Insert mounting layout page	Вставити сторінку плану мон�
 Insert page	Вставити сторінку
 Insert placeholder…	Вставити заповнювач…
 Insert with	Вставити з
+Insert {} pages	Вставити сторінки: {}
+Inserted as	Вставляється як
 Inserted {}	Вставлено {}
 Inserts a point in the middle of the segment	Вставляє точку в середину сегмента
 Inside temperature	Внутрішня температура
@@ -2215,6 +2220,7 @@ Page tree	Дерево сторінок
 Page {} (deleted)	Сторінка {} (видалено)
 Page {} ({})	Сторінка {} ({})
 Page {} belongs to option {}, which is switched off.	Сторінка {} належить до опції {}, яку вимкнено.
+Page {} cannot be replaced: working sections keep something on it	Сторінку {} не можна замінити: робочі розділи зберігають на ній частину вмісту
 Page {} cannot be told apart by its name, rename it first	Сторінку {} не можна відрізнити за назвою, спершу перейменуйте її
 Page {} is locked by {}: nothing can be copied onto it.	Сторінку {} заблоковано користувачем {}: на неї нічого не можна скопіювати.
 Page {} is now page {}	Сторінка {} тепер сторінка {}
@@ -2262,6 +2268,8 @@ Parts store	Довідник виробів
 Parts with functions: the device gets the part, its first function is placed.	Вироби з функціями: пристрій отримує виріб, його перша функція розміщується.
 Parts: {}	Вироби: {}
 Paste	Вставити з буфера
+Paste pages adapted	Вставити сторінки зі змінами
+Paste pages adapted…	Вставити сторінки зі змінами…
 Patches of sunlight	Плями сонячного світла
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Траса для кабелів, шлангів або проводів над панеллю: клацніть кути, подвійне клацання або Enter – завершити
 Path function text	Текст функції шляху
@@ -2568,6 +2576,7 @@ Repairing the project folder	Виправлення папки проєкту
 Repeat	Повторити
 Replace	Замінити
 Replace all	Замінити все
+Replace pages of the same name	Замінювати сторінки з такою самою назвою
 Replace part…	Замінити виріб…
 Replace text	Замінити текст
 Replace with	Замінити на
@@ -2581,6 +2590,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Замінює бібліотеку компанії власними основними написами, схемами звітів і рамками проєкту (редактори сервера виробів)
 Replaces the content of the macro boxes whose macro changed in the library	Замінює вміст рамок макросів, макрос яких змінився в бібліотеці
 Replaces the current version with yours as a change you can undo; the next save stores it	Замінює поточну версію вашою як зміну, яку можна скасувати; наступне збереження запише її
+Replaces the page	Замінює сторінку
 Replaces the pages of this block	Замінює сторінки цього блоку
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Замінює символ багатьох розміщень в усьому проєкті за один крок скасування: виберіть розміщений символ, позначте його розміщення й виберіть символ, яким їх малювати.
 Reply	Відповісти
@@ -2953,6 +2963,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Показує приміщення протягом року погоди ділянки: у кожній точці їхніх робочих площин години року, у які сонце світить на неї, сонцезахист піднято
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Показує приміщення протягом року погоди ділянки: у кожній точці їхніх робочих площин частку годин використання у відсотках, у які одне денне світло досягає потрібної освітленості
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Показує приміщення зі світильниками та денним світлом разом: освітленість на їхніх робочих площинах за зовнішньої освітленості ділянки під похмурим небом
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Показує структуру, назви, описи та позначення пристроїв скопійованих сторінок, щоб змінити їх перед вставленням після поточної сторінки
 Shows the task area in the lighting view	Показує зону зорової задачі у вигляді освітлення
 Shows the window in use full screen; F11 again ends it	Показує вікно, з яким ви працюєте, на весь екран; повторне F11 вимикає режим
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Сторона позначення точки підключення, яку автоматичне розміщення пробує першою; вона повертається разом із символом, а інші тексти чи з'єднання там і далі зсувають позначення
@@ -3064,8 +3075,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Структурні позначення (IEC 81346), шаблони та робочі області
 Structure in the box	Структура в рамці
 Structure management	Керування структурою
+Structure of the source	Структура джерела
 Structure of the target page	Структура цільової сторінки
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Структурований текст (IEC 61131-3): входи та виходи ПЛК за іменем або адресою; таймери, лічильники та детектори фронтів оголошуються між VAR і END_VAR.
+Structures, names, descriptions and tags as in the source again	Структури, назви, описи та позначення знову як у джерелі
 Style	Стиль
 Sub-segment	Підсегмент
 Submit again	Подати повторно
@@ -3232,6 +3245,7 @@ The definition was changed meanwhile: Save replaces that version	Визначе�
 The description and the values of the existing device stay; only missing ones are filled in.	Опис і значення наявного пристрою залишаються; доповнюються лише відсутні.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Пристрій або відгалужувальна коробка кола, від якої йде кабель наступного пристрою: там коло розгалужується
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
+The devices of a page move along with its structure. An empty name takes the free name shown.	Пристрої сторінки переходять разом з її структурою. Порожня назва отримує показану вільну назву.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
 The differences changed meanwhile	Відмінності тим часом змінилися
@@ -3815,6 +3829,7 @@ connection point (generated)	точка підключення (згенеров
 current	актуальний
 description	опис
 device centre	центр пристрою
+different	різні
 different: taking over replaces it	відрізняється: перенесення замінює його
 e.g. 1.5 mm²	напр. 1,5 мм²
 e.g. 400 V AC	напр. 400 V AC

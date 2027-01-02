@@ -334,6 +334,7 @@ Automatic (from the potential definition)	Automatisk (från potentialdefinitione
 Automatic ({})	Automatisk ({})
 Automatic accessories	Automatiska tillbehör
 Automatic configuration	Automatisk konfiguration
+Automatic page names	Automatiska sidnamn
 Automatic placement	Automatisk placering
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisk: som ritningen avgör; Aldrig: inga korsreferenser; Alltid: även de som funktionen bredvid av samma enhet visar
 Automatic: {}	Automatiskt: {}
@@ -860,6 +861,7 @@ Device numbering	Apparatnumrering
 Device numbering…	Apparatnumrering…
 Device properties	Apparategenskaper
 Device selection	Apparatval
+Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
 Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
@@ -1451,6 +1453,7 @@ Input bytes	Ingångsbyte
 Input of the PLC	PLC:ns ingång
 Inputs	Ingångar
 Insert	Infoga
+Insert 1 page	Infoga 1 sida
 Insert a group of items (anchored items go to their place, the others where you click)	Infoga en grupp av objekt (förankrade objekt hamnar på sin plats, de övriga där du klickar)
 Insert as report page	Infoga som rapportsida
 Insert center	Infogningscenter
@@ -1460,6 +1463,8 @@ Insert mounting layout page	Infoga monteringslayoutsida
 Insert page	Infoga sida
 Insert placeholder…	Infoga platshållare…
 Insert with	Infoga med
+Insert {} pages	Infoga {} sidor
+Inserted as	Infogas som
 Inserted {}	Infogat {}
 Inserts a point in the middle of the segment	Infogar en punkt mitt på segmentet
 Inside temperature	Innertemperatur
@@ -2216,6 +2221,7 @@ Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
 Page {} belongs to option {}, which is switched off.	Sidan {} hör till alternativet {}, som är avstängt.
+Page {} cannot be replaced: working sections keep something on it	Sidan {} kan inte ersättas: arbetsavsnitt behåller något på den
 Page {} cannot be told apart by its name, rename it first	Sida {} går inte att skilja åt på namnet, byt namn först
 Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
@@ -2263,6 +2269,8 @@ Parts store	Artikellager
 Parts with functions: the device gets the part, its first function is placed.	Artiklar med funktioner: apparaten får artikeln, dess första funktion placeras.
 Parts: {}	Artiklar: {}
 Paste	Klistra in
+Paste pages adapted	Klistra in sidor anpassade
+Paste pages adapted…	Klistra in sidor anpassade…
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
@@ -2569,6 +2577,7 @@ Repairing the project folder	Reparerar projektmappen
 Repeat	Upprepa
 Replace	Ersätt
 Replace all	Ersätt alla
+Replace pages of the same name	Ersätt sidor med samma namn
 Replace part…	Ersätt artikel…
 Replace text	Ersätt text
 Replace with	Ersätt med
@@ -2582,6 +2591,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersätter företagsbiblioteket med projektets egna namnrutor, rapportscheman och ritningsramar (redaktörer för artikelservern)
 Replaces the content of the macro boxes whose macro changed in the library	Ersätter innehållet i de makrorutor vars makro har ändrats i biblioteket
 Replaces the current version with yours as a change you can undo; the next save stores it	Ersätter den aktuella versionen med din som en ändring som kan ångras; nästa sparande lagrar den
+Replaces the page	Ersätter sidan
 Replaces the pages of this block	Ersätter sidorna i det här blocket
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Ersätter symbolen för många placeringar i hela projektet i ett ångra-steg: välj en placerad symbol, markera dess placeringar och välj symbolen de ska ritas med.
 Reply	Svara
@@ -2954,6 +2964,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan de timmar under året då solen lyser på den, solskydden uppdragna
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan den andel i procent av användningstimmarna där enbart dagsljuset når den krävda belysningsstyrkan
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Visar rummen med sina armaturer och dagsljuset tillsammans: belysningsstyrkan på deras arbetsplan vid tomtens belysningsstyrka utomhus under mulen himmel
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Visar struktur, namn, beskrivningar och apparatbeteckningar för de kopierade sidorna så att de kan ändras innan de infogas efter den aktuella sidan
 Shows the task area in the lighting view	Visar synuppgiftsområdet i belysningsvyn
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Sida för anslutningspunktens beteckning som den automatiska placeringen provar först; den vrids med symbolen, och andra texter eller förbindelser där skjuter fortfarande beteckningen åt sidan
@@ -3065,8 +3076,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Strukturbeteckningar (IEC 81346), mallar och arbetsområden
 Structure in the box	Struktur i rutan
 Structure management	Strukturhantering
+Structure of the source	Källans struktur
 Structure of the target page	Målsidans struktur
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturerad text (IEC 61131-3): PLC:ns ingångar och utgångar med namn eller adress; timrar, räknare och flanker deklareras mellan VAR och END_VAR.
+Structures, names, descriptions and tags as in the source again	Strukturer, namn, beskrivningar och beteckningar åter som i källan
 Style	Stil
 Sub-segment	Undersegment
 Submit again	Skicka igen
@@ -3233,6 +3246,7 @@ The definition was changed meanwhile: Save replaces that version	Definitionen ha
 The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
+The devices of a page move along with its structure. An empty name takes the free name shown.	Apparaterna på en sida följer med dess struktur. Ett tomt namn får det lediga namn som visas.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordlistan är tom: samla in texterna från projektet.
 The differences changed meanwhile	Skillnaderna har ändrats under tiden
@@ -3816,6 +3830,7 @@ connection point (generated)	anslutningspunkt (genererad)
 current	aktuellt
 description	beskrivning
 device centre	apparatens mitt
+different	olika
 different: taking over replaces it	olika: överföring ersätter det
 e.g. 1.5 mm²	t.ex. 1.5 mm²
 e.g. 400 V AC	t.ex. 400 V AC

@@ -557,6 +557,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu p
 Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} does not exist	Dispozitivul {} nu există
+Device {} is not on the pages to copy	Aparatul {} nu este pe paginile de copiat
 Devices and connection points	Dispozitive și puncte de conexiune
 Devices by structure	Dispozitive după structură
 Devices by type	Dispozitive după tip
@@ -1605,7 +1606,6 @@ Pack upwards	Alipire în sus
 Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
-Page name	Nume pagină
 Page number	Număr pagină
 Page numbers used more than once	Numere de pagină folosite de mai multe ori
 Page order	Ordinea paginilor
@@ -2691,6 +2691,7 @@ Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
+Unknown page aspect: {}	Aspect de pagină necunoscut: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}

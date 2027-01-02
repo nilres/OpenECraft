@@ -318,6 +318,7 @@ Changes name, description or structure of a page	Muuttaa sivun nimeä, kuvausta 
 Changes name, description, function, location or parent of a segment	Muuttaa segmentin nimeä, kuvausta, toimintoa, sijaintia tai ylätasoa
 Changes nothing: jumper numbers follow the strip order by themselves (kept for older scripts)	Ei muuta mitään: siltanumerot seuraavat riviliitinriman järjestystä automaattisesti (säilytetty vanhoja skriptejä varten)
 Changes number, description or parent of a page section; the names of its pages follow	Muuttaa sivuosion numeroa, kuvausta tai yläosiota; sen sivujen nimet päivittyvät mukana
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Yksittäisten kopioiden muutokset: [{page, name, description, function, location, …, document}]; page on lähteen sivu. Sivun laitteet siirtyvät sen rakenteen mukana
 Changes one channel of a complete PLC module symbol	Muuttaa täydellisen PLC-moduulisymbolin yhtä kanavaa
 Changes position, face, fastening or anchors of a panel item	Muuttaa asennusosan sijaintia, pintaa, kiinnitystä tai ankkureita
 Changes project properties	Muuttaa projektin ominaisuuksia
@@ -625,6 +626,7 @@ Device tag, or a part number for a part without device tag	Laitetunnus tai osanu
 Device tag: the accessories that can still be added to its parts	Laitetunnus: lisävarusteet, jotka voi vielä lisätä sen osiin
 Device tags (text)	Laitetunnukset (teksti)
 Device tags of the connectors at the node, separated by commas	Solmussa olevien liittimien laitetunnukset pilkuin erotettuina
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Kopioiden laitetunnukset: {\"tunnus lähteessä\": \"kopion tunnus\"}, täydellisinä rakenteineen
 Device tags of the members in slot order, separated by commas or blanks	Jäsenten laitetunnukset paikkajärjestyksessä pilkuilla tai välilyönneillä erotettuina
 Device type of the function, e.g. synchronous motor, converter, encoder (empty: that of its part)	Toiminnon laitetyyppi, esim. tahtimoottori, taajuusmuuttaja, anturi (tyhjä: sen osan tyyppi)
 Device {} already exists; with merge, {} joins it	Laite {} on jo olemassa; valinnalla merge {} yhdistetään siihen
@@ -677,6 +679,7 @@ Distributes symbols, texts and graphics evenly between the first and the last on
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Kuormien samanaikaisuuskerroin (0: IEC 61439-1, taulukko 101)
 Do not divide long words	Älä tavuta pitkiä sanoja
 Do not show a number that is zero	Älä näytä nollaa
+Document kind (&) of all copies; empty: none; left out: it stays	Kaikkien kopioiden dokumenttilaji (&); tyhjä: ei mitään; pois jätetty: säilyy
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sivun dokumenttilaji (&), esim. EFS (koodit: list_structure); tyhjä: ei mitään
 Door leaf from the left, from 1	Ovilehti vasemmalta lukien, alkaen 1
 Door leaf from the left, from 1 (needed for a door of several leaves)	Ovilehti vasemmalta lukien, alkaen 1 (tarvitaan monilehtisessä ovessa)
@@ -2061,6 +2064,7 @@ Page {} is no installation plan	Sivu {} ei ole asennussuunnitelma
 Page {} is no model view	Sivu {} ei ole mallinäkymä
 Page {} is no mounting layout	Sivu {} ei ole asennuskuva
 Page {} is no page of a report block (continue_report_page)	Sivu {} ei ole raporttilohkon sivu (continue_report_page)
+Page {} is not among the pages to copy	Sivu {} ei ole kopioitavien sivujen joukossa
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Sivut, joiden numero on käytössä uudessa rakenteessa, saavat siellä seuraavan vapaan; ilman tätä siirto hylätään (oletus false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)
 Panel layout checks	Kaappiasennuksen tarkistukset
@@ -3635,6 +3639,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is the record of another plugin: {}	{} on toisen lisäosan tietue: {}
 {} is the source language	{} on lähdekieli
 {} must be 0 or one of {}	{} on oltava 0 tai jokin arvoista {}
+{} must be a list of objects	{}: arvon on oltava luettelo objekteja
 {} must be at least {}	{} on oltava vähintään {}
 {} must be between 0 and 1	Arvon {} on oltava välillä 0–1
 {} must be between {} and {}	{} on oltava välillä {} ja {}
