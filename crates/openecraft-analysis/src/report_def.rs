@@ -49,8 +49,8 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open, Area::Routing],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
-        Some(DerivedKind::Connection)=>&[Area::Connections, Area::Ends],
-        Some( | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::Connection) => &[Area::Connections, Area::Ends],
+        Some(DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
         // The PLC address behind them is that of their net.
         Some(DerivedKind::Terminal | DerivedKind::PlugPin) => &[Area::Connections, Area::Netlist],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
