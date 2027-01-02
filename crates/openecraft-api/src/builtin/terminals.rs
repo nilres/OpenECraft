@@ -187,6 +187,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional_values("external_side", tr_const!("Side of the terminals that is external in the terminal diagram and the terminal connections: top (as without a setting) or bottom"), &["top", "bottom"]),
             optional("main_terminals", Kind::Bool, tr_const!("The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts")),
             optional("left_out_of", Kind::Str, tr_const!("Reports that do not show the strip, separated by commas (empty: all show it): terminal_diagram, terminal_connections, terminal_strip_overview, terminal_lineup")),
+            optional("main_terminals", Kind::Bool, tr_const!("The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts")),
         ],
         run: set_strip,
     },
@@ -372,6 +373,14 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         .collect();
     let main_terminals = !prj.strips.get(strip).is_some_and(|d| d.no_main_terminals);
     let left_out: Vec<&str> = prj.strips.get(strip).into_iter().flat_map(|d| &d.left_out).map(|r| r.report().name()).collect();
+    let areas: Vec<Value> = strips::areas::areas(prj, strip)
+        .iter()
+        .map(|x| {
+            let keys = |list: &[strips::Terminal]| list.iter().map(|t| t.key.clone()).collect::<Vec<_>>();
+            json!({ "main": x.main, "part": x.part, "terminals": keys(&x.terminals), "templates": x.templates, "open": x.open(), "without_template": keys(x.beyond()) })
+        })
+        .collect();
+    let main_terminals = !prj.strips.get(strip).is_some_and(|d| d.no_main_terminals);
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
