@@ -1649,7 +1649,6 @@ Part accessories	Artikeltillbehör
 Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
-Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})

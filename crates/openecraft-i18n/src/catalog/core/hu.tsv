@@ -1646,7 +1646,6 @@ Part accessories	Cikktartozékok
 Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
-Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges

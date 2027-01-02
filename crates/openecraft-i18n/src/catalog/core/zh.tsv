@@ -1557,7 +1557,6 @@ Part accessories	部件附件
 Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
-Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分

@@ -1646,7 +1646,6 @@ Part accessories	Приладдя виробів
 Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
-Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова

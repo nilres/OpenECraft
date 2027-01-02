@@ -1650,7 +1650,6 @@ Part accessories	Accessori degli articoli
 Part description	Descrizione articolo
 Part differs	Articolo diverso
 Part note	Nota articolo
-Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part {} contains itself: {}	L'articolo {} contiene se stesso: {}
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
