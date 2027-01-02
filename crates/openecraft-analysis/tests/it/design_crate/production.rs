@@ -26,6 +26,31 @@ fn with(parts: &[Part]) -> Project {
     Project { parts: parts.to_vec(), ..Default::default() }
 }
 
+/// A variant states only what differs from its base: it is drilled as the base.
+#[test]
+fn a_variant_is_drilled_with_the_mounting_data_of_its_base() {
+    let mut base = Part { number: "X.BASE".into(), width: 90.0, height: 150.0, ..Default::default() };
+    let hole = |at: [f32; 2]| PlacedCutout { offset: at, ..PlacedCutout::centered(Cutout::Round { d: 12.0 }) };
+    base.mounting_data.hole_thread = "M5".into();
+    base.mounting_data.holes = vec![[15.0, 10.0], [75.0, 140.0]];
+    base.mounting_data.patterns = vec![openecraft_core::parts::DrillingPattern { name: "REAR".into(), holes: vec![[20.0, 30.0]], cutouts: vec![hole([0.0, 0.0])], ..Default::default() }];
+    base.mounting_data.front_cutouts = vec![hole([5.0, 5.0])];
+    let variant = Part { number: "X.BASE-RED".into(), variant_of: "X.BASE".into(), description: "Red".into(), ..Default::default() };
+    let prj = with(&[variant, base]);
+    for pattern in ["", "REAR"] {
+        let drilled = |part: &str| {
+            let dev = PanelItem { part: part.into(), pattern: pattern.into(), tag: "-Q1".into(), ..item(1, ItemKind::Device, 100.0, 200.0, 90.0, 150.0) };
+            let e = Enclosure { width: 600.0, height: 800.0, depth: 300.0, items: vec![dev.clone()], ..Default::default() };
+            let holes: Vec<_> = item_holes(&dev, &prj).into_iter().map(|h| (h.pos, h.thread)).collect();
+            let cutouts = [Face::Plate, Face::Door].map(|face| openings(&e, &prj, face).iter().map(|o| (o.center, o.w)).collect::<Vec<_>>());
+            (holes, cutouts)
+        };
+        let (holes, cutouts) = drilled("X.BASE");
+        assert_eq!((holes.len(), cutouts[0].len(), cutouts[1].len()), if pattern.is_empty() { (2, 0, 1) } else { (1, 1, 1) });
+        assert_eq!(drilled("X.BASE-RED"), (holes, cutouts), "{pattern}");
+    }
+}
+
 fn item(id: u64, kind: ItemKind, x: f32, y: f32, w: f32, h: f32) -> PanelItem {
     PanelItem { id, kind, x, y, w, h, d: 40.0, ..Default::default() }
 }

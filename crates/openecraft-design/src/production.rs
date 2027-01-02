@@ -9,10 +9,11 @@ use crate::geom::{p, P, R};
 use crate::model::{natural_cmp, Project};
 use crate::panel::{doors, DoorLeaf, Enclosure, Face, Fastening, ItemKind, PanelItem, PanelRotation, Sheet};
 use crate::parts::vec3::{add, cross, dot, norm, scale, sub, Tri, V3};
-use crate::parts::{Cutout, Part, PlacedCutout};
+use crate::parts::{variant::resolve, Cutout, Part, PlacedCutout};
 use crate::model::manufacturing::HolesFrom;
 pub use crate::model::panel::{CutoutForm, CutoutShape, FerruleCode, Termination, WireTermination};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 
@@ -101,8 +102,8 @@ fn hole_positions(it: &PanelItem, prj: &Project, end: f32, pitch: f32) -> Vec<f3
 /// through the slot.
 pub fn rail_fixings(it: &PanelItem, prj: &Project) -> Vec<f32> {
     use crate::parts::mechanics::{rail_slots, RailProfile};
-    let part = prj.parts.iter().chain(crate::parts::catalog()).find(|x| x.number == it.part);
-    let profile = part.map_or(RailProfile::TopHat { perforated: true }, RailProfile::of);
+    let part = part_of(it, &prj.parts);
+    let profile = part.as_deref().map_or(RailProfile::TopHat { perforated: true }, RailProfile::of);
     let len = it.length();
     let (end, pitch, _) = RAIL_HOLES;
     let at = hole_positions(it, prj, end, pitch);
@@ -156,8 +157,7 @@ fn hole(item: u64, pos: P, thread: &str) -> Hole {
 /// Holes of one item by its fastening (devices on rails, glued or clipped items need
 /// none; weld studs are fixing points without a hole).
 pub fn item_holes(it: &PanelItem, prj: &Project) -> Vec<Hole> {
-    let part = part_of(it, &prj.parts);
-    let fastening = Fastening::resolve(it, part);
+    let fastening = Fastening::resolve(it, part_of(it, &prj.parts).as_deref());
     if !fastening.has_points() {
         return Vec::new();
     }
@@ -171,7 +171,7 @@ pub fn item_holes(it: &PanelItem, prj: &Project) -> Vec<Hole> {
 /// fitted with (which may have none), otherwise the part's own, with their thread and their
 /// places on the face, turned with the item. `None` for a part without such data.
 pub fn part_hole_places(it: &PanelItem, parts: &[Part]) -> Option<(String, Vec<P>)> {
-    let part = part_of(it, parts)?;
+    let part = &*part_of(it, parts)?;
     let (thread, places) = match part.drilling_pattern(&it.pattern) {
         Some(dp) => {
             let thread = if dp.hole_thread.is_empty() { &part.mounting_data.hole_thread } else { &dp.hole_thread };
@@ -182,9 +182,10 @@ pub fn part_hole_places(it: &PanelItem, parts: &[Part]) -> Option<(String, Vec<P
     Some((thread, places.into_iter().map(|q| turned_with(it, part, q)).collect()))
 }
 
-/// The part of an item: one of `parts`, else of the catalog.
-pub fn part_of<'a>(it: &PanelItem, parts: &'a [Part]) -> Option<&'a Part> {
-    parts.iter().find(|x| x.number == it.part).or_else(|| crate::parts::catalog().iter().find(|x| x.number == it.part))
+/// The part of an item: one of `parts`, else of the catalog, a variant with the fields of its base filled in.
+pub fn part_of<'a>(it: &PanelItem, parts: &'a [Part]) -> Option<Cow<'a, Part>> {
+    let find = |number: &str| parts.iter().chain(crate::parts::catalog()).find(|x| x.number == number);
+    find(&it.part).map(|part| resolve(part, &find))
 }
 
 /// The place on the face of a point of the front view of the item's part, turned with the item.
@@ -682,7 +683,8 @@ fn openings_of(e: &Enclosure, parts: &[Part], face: Face, of: &dyn Fn(&PanelItem
         if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) {
             continue;
         }
-        let part = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
+        let part = part_of(it, parts);
+        let part = part.as_deref();
         let scale = accessory_scale(part, it);
         v.extend(item_cutouts(part, it).iter().map(|c| place_cutout(it, part, &scaled(c, scale))));
     }
@@ -690,10 +692,10 @@ fn openings_of(e: &Enclosure, parts: &[Part], face: Face, of: &dyn Fn(&PanelItem
     if face == Face::Door && e.faces().contains(&Face::Door) {
         let (plate, door) = (e.face_offset(Face::Plate), e.face_offset(Face::Door));
         for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device && of(i)) {
-            let Some(part) = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part) else { continue };
+            let Some(part) = part_of(it, parts) else { continue };
             // Where the device is, seen in the door.
             let front = PanelItem { x: it.x + plate.x - door.x, y: it.y + plate.y - door.y, ..it.clone() };
-            v.extend(front_cutouts(part).iter().map(|c| place_cutout(&front, Some(part), c)));
+            v.extend(front_cutouts(&part).iter().map(|c| place_cutout(&front, Some(&part), c)));
         }
     }
     v
@@ -815,6 +817,7 @@ fn holes_assumed(it: &PanelItem, parts: &[Part]) -> bool {
 /// pattern nor its part states one.
 fn cutout_assumed(it: &PanelItem, parts: &[Part]) -> bool {
     let part = part_of(it, parts);
+    let part = part.as_deref();
     let pattern = part.and_then(|p| p.drilling_pattern(&it.pattern));
     it.kind == ItemKind::Device && it.face == Face::Door && pattern.is_none_or(|dp| dp.cutouts.is_empty()) && part.is_none_or(|p| p.cutouts(true).is_empty())
 }
