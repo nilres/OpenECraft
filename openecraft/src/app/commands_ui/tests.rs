@@ -686,6 +686,17 @@ fn pages_are_duplicated_copied_and_pasted_by_their_place() {
     }
 }
 
+/// Issue #2024: a page the list does not show, opened for other pages, is no longer marked.
+#[test]
+fn a_list_of_chosen_pages_forgets_hidden_marks() {
+    let (mut app, _ctx) = app_with(openecraft_core::sample::demo_project());
+    let rows: Vec<usize> = (0..app.session.prj.pages.len()).collect();
+    app.page_marks.click(1, 0, app.page_stamp(), &rows, true, false);
+    assert_eq!(app.page_marks.chosen(0, rows.len(), app.page_stamp()), [0, 1]);
+    app.page_list.list_only(Some([app.session.prj.pages[2].id].into()));
+    assert_eq!(app.page_marks.chosen(0, rows.len(), app.page_stamp()), [0]);
+}
+
 /// Issue #2024: a working section limits Previous and Next page, and the pages it hides are no longer marked.
 #[test]
 fn the_page_filter_limits_turning_pages_and_forgets_hidden_marks() {

@@ -454,6 +454,18 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(prj.pages.len() < chosen && chosen < all);
     assert_eq!(count(json!({ "device_filter": "-K1" })), prj.pages.len());
     assert!(run(json!({ "device_pages": true, "device_filter": "-NONE*" })).unwrap_err().contains("-NONE*"));
+    // Each of the other options of the pages of the devices reaches them, and only with them.
+    let page = |more: Value| {
+        let mut a = json!({ "device_pages": true, "device_filter": "-K1" });
+        a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        run(a)
+    };
+    let plain = page(json!({})).unwrap();
+    for more in [json!({ "device_areas": "placements" }), json!({ "device_properties": "device.width" }), json!({ "part_properties": "part.number" })] {
+        assert_ne!(page(more.clone()).unwrap(), plain, "{more}");
+        assert_eq!(run(more).unwrap(), run(json!({})).unwrap());
+    }
+    assert!(page(json!({ "part_properties": "part.nothing" })).unwrap_err().contains("part.nothing"));
     let links = |a: Value| run(a).unwrap().matches("/Subtype /Link").count();
     assert!(links(json!({ "jump_chain": true })) > links(json!({})));
 }

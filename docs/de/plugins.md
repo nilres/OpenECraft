@@ -650,7 +650,7 @@ nicht findet, bleibt den anderen Modellen überlassen; es folgt keine Anfrage.
 Ein Befehl, der mit einem Fehler antwortet, lässt das Projekt unverändert, auch im
 Editor und im MCP-Server.
 
-Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. Ein Eintrag kann auch ein `supplement` haben, das Zusatzfeld neben der Beschreibung; fehlt es oder ist es leer, bleibt es, wie der Host es hat. `API_VERSION` bleibt gleich.
+Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. Ein Eintrag kann auch ein `supplement` haben, das Zusatzfeld neben der Beschreibung; fehlt es oder ist es leer, bleibt es, wie der Host es hat. Dasselbe gilt für die Codes eines Seitenaspekts (`page_aspects[].entries[]`). `API_VERSION` bleibt gleich.
 
 Betriebsmittel und Kabel sind in dem Projekt, das ein Plugin bekommt, durch ihre Kennzeichen benannt: Ein Symbol, eine Leitung, eine Verbindungs- oder Kabeldefinition, ein Gehäuse, ein Aufbauteil, ein Kabelbaumende, ein Kabelzubehör oder eine Nebentabelle hält das Kennzeichen seines Betriebsmittels oder Kabels (ein Anschluss `tag:pin`), und die Tabellen `devices`, `strips`, `plugs` und `plc_cards`, die Verlegungen der Trassen und die Fluidverbindungen sind nach Kennzeichen geschlüsselt. Die ID-Form, in der Projektdateien sie seit dem Format 2026.12.27 speichern (`{"id": 17}`, `~17`), erreicht nie ein Plugin; die versteckten IDs bleiben in `device_ids`. Der Host bindet die Texte des Projekts, mit dem ein Befehl antwortet, an die Betriebsmittel und Kabel dieser Kennzeichen. `API_VERSION` bleibt gleich.
 
@@ -1086,7 +1086,17 @@ Verbindungen gibt, ohne seinen Artikel und Typ.
 `generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`; der
+Schutzleiter nimmt die Ader `GNYE`, und quer über die Leitungen wird eine Kabeldefinitionslinie gezeichnet, außer
+`draw` ist `false`. `pages` beschränkt es auf Verbindungen dieser Seiten, `devices` nimmt alle Verbindungen dieser
+Geräte, `per_function` erzeugt ein Kabel je Symbol eines Geräts. Ein weiterer Lauf ersetzt, was der Lauf davor
+erzeugt hat (`generated` in `list_cables`), und behält dessen BMK, Artikel und Länge; `delete_generated_cables`
+entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das kein Lauf anfasst.
+Kabel auf freigegebenen Seiten bleiben (`released`), und Verbindungen, die auf einer enden, werden nur gezählt
+(`connections_on_released_pages`).
+`number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`: an, außer `false`, `manual_first`, `by_ends`, `cables`,
+`dry_run`); Kabel freigegebener Seiten behalten ihres (`released`). Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,
@@ -1435,7 +1445,10 @@ als Makrokasten festgehalten (`macro_box` der Antwort), wie beim Platzieren im E
 ein Makro einer ganzen Seite wird als neue Seite nach `page` eingefügt (`page` der Antwort).
 `make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
 den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
-ohne das Projekt zu ändern.
+ohne das Projekt zu ändern. `handle_x` und `handle_y` (mm auf dieser Seite, beide oder keiner) setzen seinen Einfügegriff, den Punkt, der
+auf `x` / `y` kommt; das Makro hält ihn als `clip.anchor`, ohne Griff fehlt das Feld. `pages` (Seitennamen durch Kommas getrennt, nicht mit
+`ids`) macht aus `page` und diesen Seiten ein Makro: Sein `kind` ist `Pages`, und `pages` enthält die weiteren (`clip`, `page_description`,
+`representation`), deren Projektdaten im `clip` der ersten stehen. `insert_macro` fügt alle ein und nennt sie in `pages`, ohne Makrokasten.
 
 Ein Makro kann mehrere Darstellungsarten enthalten (`representations`): mehrpolig
 (seine eigenen Elemente, wenn `representation` keine andere Art nennt), einpolig,

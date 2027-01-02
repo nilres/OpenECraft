@@ -28,6 +28,8 @@ pub(crate) use openecraft_panes::app::*;
 mod arrange_ui;
 mod assistant_ui;
 mod backstage;
+mod cable_numbering_ui;
+mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
 mod replace_symbol;
@@ -208,6 +210,10 @@ pub struct App {
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The Generate cables dialog.
+    cable_gen: cablegen_ui::CableGen,
+    /// The Number cables dialog.
+    cable_numbering: cable_numbering_ui::CableNumbering,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
     /// The pane Bulk replace symbols.
@@ -235,6 +241,8 @@ pub struct App {
     page_filter: page_filter_ui::PageFilter,
     /// The page list of the project shown: its cells and the one typed into.
     page_list: page_list_ui::PageListUi,
+    /// The small pictures of the pages of the project shown.
+    page_preview: Box<openecraft_panes::app::page_preview_ui::PagePreviewUi>,
     /// The Structure pane of each project window.
     structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
@@ -396,6 +404,8 @@ pub struct App {
     page_clip: Option<Box<transfer_ui::PageClip>>,
     /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
     adapt_pages: Option<(u32, Box<openecraft_panes::app::adapt_ui::AdaptPages>)>,
+    /// The window that copies pages between two projects.
+    copy_between: Option<Box<openecraft_panes::app::copy_between_ui::CopyBetween>>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -647,7 +657,7 @@ impl App {
             server_url = openecraft_ui::io::site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
             eplan_url = stored::get(storage, "eplan_portal_url");
             server_kind = stored::get(storage, "parts_server_kind");
-            macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());
+            macro_lib = stored::macros(storage);
             stored_templates = stored::get_as(storage, templates_ui::STORAGE_KEY, |text| serde_json::from_str(text).ok()).unwrap_or_default();
             recent_templates = stored::get(storage, crate::recent::TEMPLATES_KEY).unwrap_or_default();
             if let Some(db) = stored::get_as(storage, "project_database", |text| openecraft_core::projects::Database::from_json(text).ok()) {
@@ -793,6 +803,8 @@ impl App {
             rename_device: None,
             new_device: None,
             rename_cable: None,
+            cable_gen: Default::default(),
+            cable_numbering: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -806,6 +818,7 @@ impl App {
             work_area: String::new(),
             page_filter: page_filter_ui::PageFilter::new(shell.page_filter.clone()),
             page_list: Default::default(),
+            page_preview: Default::default(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
             projects_ui,
@@ -907,6 +920,7 @@ impl App {
             page_marks: Default::default(),
             page_clip: None,
             adapt_pages: None,
+            copy_between: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1754,6 +1768,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
+        *self.page_preview = Default::default();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1798,7 +1813,9 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
+        *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
+        self.copy_between.take_if(|c| c.uses(self.current));
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -2772,7 +2789,7 @@ impl eframe::App for App {
         stored::set(storage, "eplan_portal_url", &self.parts_ui.server.url_of(PortalKind::Eplan));
         stored::set(storage, "parts_server_kind", &self.parts_ui.server.kind);
         if self.shutdown.is_none() {
-            storage.set_string("macros", self.macro_lib.to_json());
+            stored::set_macros(storage, &self.macro_lib);
         }
         storage.set_string("project_database", self.projects_ui.db.to_json());
         stored::set(storage, templates_ui::STORAGE_KEY, &self.templates_ui.stored);

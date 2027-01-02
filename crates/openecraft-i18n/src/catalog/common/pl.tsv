@@ -627,6 +627,7 @@ Object	Obiekt
 Off	Wył.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu.
 On	Wł.
+Only cables with a question mark in their tag get a number	Numer otrzymują tylko kable ze znakiem zapytania w oznaczeniu
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only the boxes this update scheme takes	Tylko ramki, które obejmuje ten schemat aktualizacji
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
@@ -1071,6 +1072,7 @@ Unknown command: {}	Nieznane polecenie: {}
 Unknown connector: {}	Nieznany konektor: {}
 Unknown device: {}	Nieznane urządzenie: {}
 Unknown enclosure system: {}	Nieznany system obudów: {}
+Unknown face {}	Nieznana powierzchnia {}
 Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
@@ -1204,6 +1206,7 @@ yes	tak
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
 {} on page {}	{} na stronie {}
+{} pages	Strony: {}
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}

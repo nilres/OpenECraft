@@ -751,6 +751,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Droga ewakuacyjna {}: {} lx w najciemniejszym punkcie jej pasa środkowego podczas pracy awaryjnej, wymagane jest {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Droga ewakuacyjna {}: {} m jej długości leży poza pomieszczeniami jej poziomu lub w meblach i nie jest obliczane
 Estimated	Oszacowany
+Evenly spaced	Równomiernie rozłożone
 Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
 Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Every wire of the list was exported already and has not changed since	Każdy przewód listy został już wyeksportowany i od tego czasu się nie zmienił
@@ -838,6 +839,8 @@ Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
 Force	Siła
 Fork terminal	Końcówka widełkowa
+Form of the report {}: nothing fills in the placeholder {}	Formularz raportu {}: nic nie wypełnia symbolu zastępczego {}
+Form of the report {}: the report has no column {}	Formularz raportu {}: raport nie ma kolumny {}
 Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
 Forms documentation	Dokumentacja formularzy
@@ -1234,6 +1237,7 @@ Machine number	Numer maszyny
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochodzi z normy {}, niżej na liście niż {}
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersję {} (strona {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: makro z kilkoma stronami nie może mieć parametrów ani komponentów
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
@@ -1549,6 +1553,7 @@ Observer {}	Obserwator {}
 Octagon	Ośmiokąt
 Of the free space	Wolnego miejsca
 Of the nearest rail or duct	Najbliższej szyny lub kanału
+Of the whole face	Całej powierzchni
 Office	Biuro
 Ohm	Om
 Ohmmeter	Omomierz
@@ -1769,6 +1774,7 @@ Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
 Placed macros	Umieszczone makra
+Placeholders and columns of the forms	Symbole zastępcze i kolumny formularzy
 Planned	Zaplanowana
 Plant	Instalacja
 Plant number	Numer instalacji
@@ -1780,6 +1786,7 @@ Plate {}	Płyta {}
 Plot frame documentation	Dokumentacja ramek rysunku
 Plot frame of the page	Ramka rysunku strony
 Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
+Plot frame {}: nothing fills in the placeholder {}	Ramka {}: nic nie wypełnia symbolu zastępczego {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -1886,7 +1893,9 @@ Project property of the property database (by key)	Właściwość projektu z baz
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
 Proof test interval	Interwał testów okresowych
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Właściwości urządzenia na jego stronie w kolejności, rozdzielone ;, według nazwy lub klucza właściwości, każda z własną nazwą po =, np. device.description=Cel (domyślnie: ustawione przy urządzeniu)
 Properties of an IFC file (.ifc)	Właściwości pliku IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Właściwości każdego artykułu na stronie urządzenia (jak device_properties), np. part.manufacturer; part.price (domyślnie: dane techniczne, bez cen i dostawców)
 Prospective short-circuit current	Spodziewany prąd zwarciowy
 Protection against electric shock: the measures and their components	Ochrona przed porażeniem prądem elektrycznym: środki i ich elementy
 Protection class	Klasa ochronności
@@ -2127,11 +2136,14 @@ Scenario	Scenariusz
 Scenario step	Krok scenariusza
 Schematic (multi-line)	Schemat (wielokreskowy)
 Schematic A4 portrait	Schemat A4 pionowo
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schemat {} raportu {}: nic nie wypełnia symbolu zastępczego {}
+Scheme {} of the report {}: the report has no column {}	Schemat {} raportu {}: raport nie ma kolumny {}
 Screen fabric, 5 % open	Tkanina screen, 5 % otwarcia
 Search direction of tag adoption	Kierunek wyszukiwania przy przejmowaniu oznaczenia
 Second	Sekunda
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sekcje stron urządzeń w kolejności, rozdzielone przecinkami: properties, parts, placements (domyślnie: wszystkie)
 Segment definitions	Definicje segmentów
 Segregation: {} run together with power conductors over {} mm	Separacja: {} biegną razem z przewodami mocy na odcinku {} mm
 Selective up to (A)	Selektywny do (A)
@@ -2205,6 +2217,7 @@ Short circuit between {} and {}	Zwarcie między {} a {}
 Short circuit between {} and {} through {}	Zwarcie między {} a {} przez {}
 Shut-off valve	Zawór odcinający
 Side of the connection point designations	Strona oznaczeń punktów połączeń
+Side panel	Ściana boczna
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sygnał
 Signal and operating devices	Aparatura sygnalizacyjna i sterownicza
@@ -2281,6 +2294,7 @@ Square metre	Metr kwadratowy
 Square millimetre	Milimetr kwadratowy
 Stainless steel	Stal nierdzewna
 Stainless steel V4A	Stal nierdzewna V4A
+Stamp: nothing fills in the placeholder {}	Stempel: nic nie wypełnia symbolu zastępczego {}
 Star	Gwiazda
 Star contactor	Stycznik gwiazdy
 Star time	Czas gwiazdy
@@ -2344,6 +2358,9 @@ Suitable for drag chains	Do prowadników kablowych
 Sum	Suma
 Sun {} h a year, {} h where it shines longest	Słońce {} h w roku, {} h tam, gdzie świeci najdłużej
 Supplementary bonding	Połączenia wyrównawcze ochronne dodatkowe
+Supplementary field of the page's document kind (structure management)	Pole dodatkowe rodzaju dokumentu strony (zarządzanie strukturą)
+Supplementary field of the page's function (structure management)	Pole dodatkowe funkcji strony (zarządzanie strukturą)
+Supplementary field of the page's location (structure management)	Pole dodatkowe miejsca montażu strony (zarządzanie strukturą)
 Supplementary fields	Pola dodatkowe
 Suppliers	Dostawcy
 Supply and metering	Zasilanie i pomiary
@@ -2485,6 +2502,7 @@ The corner radius is at most half the short side: {} mm	Promień narożnika to n
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Światło dzienne działki jest ustawione na moment, a jej punkt odniesienia nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
+The device pages have the property {} twice	Strony urządzeń zawierają właściwość {} dwa razy
 The drawing has more than one symbol (block OEC_SYMBOL)	Rysunek ma więcej niż jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Rysunek ma więcej niż {} MB
 The drawing has more than {} points	Rysunek ma więcej niż {} punktów
@@ -2549,6 +2567,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do
 The machine cannot be read: {}	Nie można odczytać maszyny: {}
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
+The macro {} holds several pages: it can only be inserted as pages	Makro {} zawiera kilka stron: można je wstawić tylko jako strony
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} artykułu ma nazwę innego makra w normie {}: aktualizacja ramek makr zastąpiłaby jego rysunek
 The maintenance factor is above 0 and at most 1	Współczynnik utrzymania jest powyżej 0 i co najwyżej 1
 The matching key {} cannot be computed for {}: {}	Klucza dopasowania {} nie można obliczyć dla {}: {}
@@ -2656,6 +2675,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The section needs a name	Sekcja musi mieć nazwę
 The segment {} has no length to split there	Odcinek {} nie ma tam długości do podziału
+The selection has no hole or cutout to make	Wybór nie ma otworu ani wycięcia do wykonania
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2744,6 +2764,7 @@ Timer coil, on-delay	Cewka przekaźnika czasowego, opóźnione załączanie
 Timer relay coil, off-delay	Cewka przekaźnika czasowego, opóźnione odpadanie
 Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałanie
 Title block {} comes from standard {}, further down the list than {}	Tabliczka rysunkowa {} pochodzi z normy {}, niżej na liście niż {}
+Title block {}: nothing fills in the placeholder {}	Tabelka rysunkowa {}: nic nie wypełnia symbolu zastępczego {}
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 Title page	Strona tytułowa
 To order	Do zamówienia
@@ -2842,6 +2863,7 @@ Unknown placeholder {} in the text of a wire, use {}	Nieznany symbol zastępczy 
 Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
 Unknown scope {}, use all or new	Nieznany zakres {}, użyj all lub new
+Unknown section of the device pages: {}, use properties, parts or placements	Nieznana sekcja stron urządzeń: {}, użyj properties, parts lub placements
 Unknown separator {}, use semicolon, comma or tab	Nieznany separator {}, użyj semicolon, comma lub tab
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown source {}, use panel, harness or all	Nieznane źródło {}, użyj panel, harness lub all
@@ -3378,6 +3400,7 @@ yellow	żółty
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu
+{}: no report has a scheme {}, so its pages take that of the report block	{}: żaden raport nie ma schematu {}, więc strony używają schematu bloku raportu
 {}: no second program can cut the holding tabs, its program format names no path	{}: żaden drugi program nie może przeciąć mostków podtrzymujących, format programu nie podaje toru
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: żaden drugi program nie może przeciąć mostków podtrzymujących, szablon nie ma sekcji [rework] z wierszem zatrzymującym maszynę
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)

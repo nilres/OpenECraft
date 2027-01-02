@@ -1161,7 +1161,6 @@ within the limit	raja-arvon sisällä
 {} carries {} A and keeps the voltage drop within {} %.	{} kestää virran {} A ja pitää jännitteenaleneman enintään {} %:ssa.
 {} commands. Type help and a name for its parameters, for example: help rename_device	{} komentoa. Kirjoita help ja nimi nähdäksesi sen parametrit, esimerkiksi: help rename_device
 {} electrical symbols of the category {}, drawn by OpenECraft, the free open source electrical CAE: {}	{} sähkösymbolia luokasta {}, piirtänyt OpenECraft, ilmainen avoimen lähdekoodin sähkö-CAE: {}
-{} pages	{} sivua
 {} projects that come with OpenECraft, from a lamp circuit to a whole building. Each has its sheets, its PDF and a link that opens it in the live demo.	{} OpenECraftin mukana tulevaa projektia lamppupiiristä kokonaiseen rakennukseen. Jokaisella on lehtensä, PDF ja linkki, joka avaa sen live-demossa.
 {} symbols	Symboleja: {}
 {} symbols of the category {} with their drawings, identifying letters and connection points. They come with OpenECraft, free to use in your schematics.	{} symbolia luokasta {} piirroksineen, tunnuskirjaimineen ja liitäntäpisteineen. Ne tulevat OpenECraftin mukana ja ovat vapaasti käytettävissä piirikaavioissasi.

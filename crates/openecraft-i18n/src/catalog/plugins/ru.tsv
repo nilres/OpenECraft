@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	Также неподх
 Also what inactive project options switch off; these hits name their option	Также то, что отключают неактивные опции проекта; в этих результатах указана их опция
 Altitude of the site in m	Высота места установки над уровнем моря в м
 Ambient temperature of the conductors in °C	Температура окружающей среды проводников в °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	У точки захвата есть и handle_x, и handle_y; она для макроса из элементов листа
 An object without a value of its own takes the value of the innermost region that contains it and has one	Объект без собственного значения получает значение самой внутренней содержащей его области, у которой оно есть
 An outline is the shape and the size of the cutout	Контур — это форма и размер выреза
 An outline needs {} points at least	Для контура требуется не менее {} точек
@@ -149,6 +150,7 @@ CNC programs for drilling, milling and punching machines, copper bar bending, en
 Cable tag (default: the next free -W)	Обозначение кабеля (по умолчанию: следующее свободное -W)
 Cable tag, e.g. -W1	Обозначение кабеля, например -W1
 Cable type (default: NYM-J for its cores and cross-section)	Тип кабеля (по умолчанию: NYM-J для его жил и сечения)
+Cable {} was not generated	Кабель {} не был создан автоматически
 Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point	Рассчитывает коэффициент естественной освещённости помещения или каждого помещения: свет на рабочей плоскости при пасмурном небе в процентах от света снаружи под открытым небом, через окна в наружных стенах и мансардные окна и отражённый потолком, стенами, полом и мебелью, светильники выключены. Для каждого помещения: среднее, медиану (то, что достигает половина рабочей плоскости), наименьшее и наибольшее значение, требуемый коэффициент естественной освещённости с долей рабочей плоскости, которая его имеет, и его окна; с points — значение каждой точки
 Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day, and the glare from the windows at the observers or, without any, at assumed seats: the daylight glare probability (DGP) at the seat with the most and its class, imperceptible, perceptible, disturbing or intolerable. The plot needs the latitude and the longitude of its reference point	Рассчитывает дневной свет помещения или каждого помещения в момент времени участка (set_daylight): освещённость на рабочей плоскости в lx при солнце там, где оно стоит в этот момент, и небе этого часа — ясном, переменно облачном или пасмурном, через окна и отражённую помещением, светильники выключены. Для каждого помещения: среднее, значение, которого достигает половина рабочей плоскости, самую тёмную и самую яркую точки, сколько пятен солнечного света лежит на его полу и стенах и сколько часов в этот день солнце светит в него, а также блики от окон у наблюдателей или, если их нет, на предполагаемых местах: вероятность блескости от дневного света (DGP) на месте с наибольшим значением и её класс — незаметная, заметная, мешающая или невыносимая. Участку нужны широта и долгота его опорной точки
 Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered, the illuminance on average in the hours of use of each month and the share of the hours of use with disturbing glare from the windows (a daylight glare probability above 0.40) at the observers or at assumed seats. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds	Рассчитывает дневной свет помещения или каждого помещения за год погоды участка (set_weather), светильники выключены: автономность дневного освещения — долю часов использования, в которые один дневной свет даёт требуемую помещению освещённость, — в среднем по рабочей плоскости и долю плоскости, где она не менее половины, доли часов использования, в которые плоскость слишком тёмная (ниже 100 lx), освещена как требуется и слишком яркая (выше 3000 lx), часы, в которые солнце светит на плоскость через голые окна, часы использования с опущенными жалюзи, среднюю освещённость в часы использования каждого месяца и долю часов использования с мешающим бликом от окон (вероятность блескости от дневного света выше 0.40) у наблюдателей или на предполагаемых местах. Жалюзи помещения опускаются, как заданы, в часы, когда солнце светит на его рабочую плоскость, или остаются так весь год (set_room_lighting, blinds_fixed). Часы использования следуют назначению помещения. Помещение рассчитывается несколько секунд
@@ -403,6 +405,7 @@ Draws a wire through two or more points	Рисует провод через д�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Рисует провода на листах схем и при экспорте в PDF / SVG их цветом или чёрным
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Проводит провода между свободными точками подключения символов, расположенными напротив друг друга, и к свободным плечам Т-образных узлов и углов
 Drilling list of a sheet (CSV)	Список отверстий листа (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Схема сверления для тех устройств, у изделия которых она есть; пусто: собственная схема изделия
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Классы ЭМС кабелей (выход привода, аналоговые, силовые, сигнальные, экран) и проблемы ЭМС
 Each end of a dimension needs a place (x and y) or an item	Каждому концу размера нужно место (x и y) или элемент
 Earth electrode: its name	Заземлитель: его имя
@@ -509,6 +512,7 @@ Functional assignment filter (==)	Фильтр функциональной пр
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Функции с перенятым обозначением сохраняют его и не перенимают обозначение нового соседа
 Furniture: its id as list_lighting shows it	Мебель: её id, как его показывает list_lighting
 Further device tags of the loop, separated by commas or blanks	Другие обозначения устройств контура через запятую или пробел
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Дополнительные листы для макроса из нескольких листов в порядке вставки после page: имена листов через запятую (не вместе с ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
@@ -523,8 +527,10 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Со�
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
 Give a macro box, the name of a macro or all	Укажите рамку макроса, имя макроса или все
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
+Give connections, pages or devices, not several of them	Укажите соединения, листы или устройства, а не несколько из них
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Give either before or steps	Укажите либо before, либо steps
+Give either ids or pages: a macro of several pages holds them whole	Укажите либо ids, либо pages: макрос из нескольких листов содержит их целиком
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}
@@ -639,6 +645,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Внутренняя высота в мм (0 = без ограничения)
 Inner radius as a multiple of the thickness	Внутренний радиус как кратное толщины
 Inner width in mm (0 = no limit)	Внутренняя ширина в мм (0 = без ограничения)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Точка захвата – точка листа, которая попадает в x и y при вставке макроса: x в мм (по умолчанию: левый верхний угол элементов)
+Insertion handle: y in mm, downwards	Точка захвата: y в мм, вниз
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляет 3D-макрос как сборку: привязанные элементы – на своё место, остальные – относительно x / y на поверхности
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Вставляет нативный макрос с его определениями символов: на лист как рамку макроса или, если он содержит весь лист, как новый лист после него
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План электроустановки: показываемые аспекты обозначений устройств через запятую (assignment, function, installation, location, other, product или ==, =, ++, +, #, -); all: полное обозначение
@@ -1122,7 +1130,7 @@ Only the area around the items, in the middle	Только область вок
 Only the blocks of this report, e.g. terminal_diagram	Только блоки этого отчёта, например terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Только отверстия и вырезы этих элементов через запятую: обозначения устройств или идентификаторы элементов (по умолчанию: все)
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the objects of this work area	Только объекты этой рабочей области
@@ -1133,6 +1141,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Только символы этого устройства или определения кабеля этого кабеля (его обозначение)
 Only the texts of this symbol, wire or cable definition line	Только тексты этого символа, провода или линии определения кабеля
 Only these devices (tags separated by commas)	Только эти устройства (обозначения через запятую)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Только эти поверхности через запятую: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... для отдельных листов (по умолчанию: все)
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Только эти элементы, в виде <kind>:<key> через запятую (имена, которые перечисляет ответ). Элемент с пометкой uncertain отправляется, только если назван здесь: история не показывает, что его состояние получено из состояния в главной библиотеке, которое отправка перезапишет для всех
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Только эти виды, через запятую: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1538,6 +1547,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показывает стандарты проекта в их порядке, списки отдельных видов, закреплённые элементы и сколько элементов содержит каждый стандарт
 Shows which standard a key of a library item resolves from and which standards have it	Показывает, из какого стандарта находится ключ элемента библиотеки и в каких стандартах он есть
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Показывает, какие провода получили станки обработки проводов: сколько с тех пор новых или изменённых, и экспортированные провода, которые удалены или изменены
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Сторона, от которой отсчитываются отверстия горизонтальных реек и кабельных каналов: left (слева), right (справа) или even (равномерно между концами)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Сторона, от которой отсчитываются отверстия вертикальных реек и кабельных каналов: top (сверху), bottom (снизу) или even (равномерно между концами)
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
@@ -1605,8 +1616,9 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
-Supplementary field: a second text beside the description; not for a code of a page aspect	Дополнительное поле: второй текст рядом с описанием; не для кода аспекта листа
+Supplementary field: a second text beside the description	Дополнительное поле: второй текст рядом с описанием
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Поверхности, отверстия и вырезы которых делают вручную, если элемент не задаёт иное, через запятую: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; пусто: нет
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Включает или отключает проверку, задаёт уровень её сообщений или её категорию в схеме проверки, которую использует проект (имена, как показывает list_checks)
 Switches the project options with a condition by the configurator options	Переключает опции проекта с условием по параметрам конфигуратора
@@ -1642,6 +1654,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
 Takes pages or page items out of their project option (hidden content is shown again)	Исключает листы или элементы листов из их опции проекта (скрытое содержимое снова отображается)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Убирает удалённые и изменённые провода из списка на удаление, когда мастерская их извлекла
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Снимает собственную настройку обработки элемента: на станке или вручную, как его поверхность (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Снимает закрепление: синхронизация снова предлагает более новые копии элемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводит размеры текстов проекта, созданного до того, как они стали высотами прописных букв (ISO 3098): scale сохраняет высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа (тексты печатаются примерно на 11 % крупнее)
 Target language code	Код целевого языка
@@ -1860,7 +1873,6 @@ Unknown door leaves: {}	Неизвестные створки двери: {}
 Unknown earth electrode: {}	Неизвестный заземлитель: {}
 Unknown earthing system: {}	Неизвестный тип системы заземления: {}
 Unknown extent {}: net, signal or potential	Неизвестный охват {}: net, signal или potential
-Unknown face {}	Неизвестная поверхность {}
 Unknown fastening: {}	Неизвестное крепление: {}
 Unknown field object: {}	Неизвестный полевой объект: {}
 Unknown group kind: {}	Неизвестный вид группы: {}
@@ -1900,11 +1912,13 @@ Unknown separator: {}	Неизвестный разделитель: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Неизвестная форма {}: rect, round, slot, hexagon или octagon
 Unknown shield ends: {}	Неизвестные концы экрана: {}
 Unknown side of a rack: {} (front or rear)	Неизвестная сторона стойки: {} (front или rear)
+Unknown side {}	Неизвестная сторона {}
 Unknown side {} (socket or pin)	Неизвестная сторона {} (socket или pin)
 Unknown side: {}	Неизвестная сторона: {}
 Unknown source rule: {}	Неизвестное правило источника: {}
 Unknown state: {}	Неизвестное состояние: {}
 Unknown station kind: {}	Неизвестный вид станции: {}
+Unknown surface {}	Неизвестный тип поверхности {}
 Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Неизвестное текстовое поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition)
@@ -2002,7 +2016,7 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (забывает порядок, заданный вручную), page (лист за листом, слева направо), cable (по внешним кабелям и их жилам), jumper (клеммы одной перемычки рядом друг с другом) или numeric (по первому числу)
 device (default), position, cross_section or number	device (по умолчанию), position, cross_section или number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; face: длина поверхности или монтажной панели от края до края; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
 error, warning, info, off, or default to take the change back	error, warning, info, off или default, чтобы отменить изменение
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
 foundation, ring or rod	foundation, ring или rod
