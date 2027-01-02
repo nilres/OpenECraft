@@ -192,8 +192,8 @@ fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64,
         let rs = pt_to_mm(view.room_size);
         for &ri in &rooms {
             let e = &layout.enclosures[ri];
-            let description = room_description(prj, ri).filter(|_| view.room_descriptions);
-            let lines: Vec<&str> = [view.room_names.then_some(e.name.as_str()), description].into_iter().flatten().collect();
+            let description = room_description(prj, ri).filter(|_| view.room_descriptions).map(|t| prj.languages.one_line(&|lang| prj.languages.translate(t, lang)));
+            let lines: Vec<&str> = [view.room_names.then_some(e.name.as_str()), description.as_deref()].into_iter().flatten().collect();
             if lines.is_empty() {
                 continue;
             }

@@ -1,11 +1,13 @@
 use super::*;
-use super::super::test_steps::{one_step_of_any_name, project};
+use super::super::test_steps::{one_step, one_step_of_any_name, project, refused};
 // uses of the module
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::Level;
-use openecraft_core::structure::{Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS};
+use openecraft_core::structure::{Aspect, Dt, PageAspectKind, PageNumbers, SortBy, WorkArea, PAGE_ASPECTS};
+use openecraft_core::structure_edit::{self, Edit};
+use openecraft_panes::app::structure_bulk_ui::Bulk;
 
 /// The demo with the functions A1 and A2 on its first pages and the document kind EFS on the first, which no page
 /// aspect of the structures defines.
@@ -45,7 +47,7 @@ fn drawing_the_pane_writes_nothing() {
     let (before, rev) = (project(&session), session.history.rev);
     for _ in 0..2 {
         ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| {
-            let out = structure_pane(&mut session, &plugins(), &mut st, ui);
+            let out = structure_pane(&mut session, &plugins(), &mut st, false, &[], ui);
             assert!(out.error.is_none() && out.action.is_none());
         })
         .drop_without_applying_deltas();
@@ -100,6 +102,7 @@ fn every_click_is_one_step() {
         Step::DefineCode(kind, "EFS".into(), "Circuit diagrams".into()),
         Step::DefineCode(kind, "EMA".into(), String::new()),
         Step::MoveCode(kind, "EMA".into(), Some("EFS".into())),
+        Step::Sort(Level::Page(kind), SortBy::Identifier),
         Step::RemoveCode(kind, "EMA".into()),
         Step::PageTree(vec![Level::Aspect(Aspect::Function), Level::Page(kind)]),
         Step::PageNumbers(PageNumbers::PerDesignation),
@@ -156,7 +159,7 @@ fn work_areas_sharing_a_name_are_told_apart_by_their_row() {
 #[test]
 fn renames_are_one_step_and_a_refused_one_changes_nothing() {
     let mut session = session();
-    let text = one_step_of_any_name(&mut session, |s| step(s, Step::Rename(Aspect::Function, "A1".into(), "B1".into()))).unwrap();
+    let text = one_step_of_any_name(&mut session, |s| step(s, Step::Rename(Aspect::Function, "A1".into(), "B1".into(), false))).unwrap();
     assert!(text.is_some());
     assert_eq!(session.prj.pages[0].function, "B1");
     one_step_of_any_name(&mut session, |s| step(s, Step::RenameCode(document(), "EFS".into(), "EFX".into()))).unwrap();
@@ -264,9 +267,79 @@ fn a_click_is_given_back_and_writes_nothing_itself() {
     let mut session = session();
     let mut st = StructureUi::default();
     let before = project(&session);
-    let mut clicked = |text: &str| super::super::test_steps::click(&ctx, text, |ui| structure_pane(&mut session, &plugins(), &mut st, ui)).action;
+    let mut clicked = |text: &str| super::super::test_steps::click(&ctx, text, |ui| structure_pane(&mut session, &plugins(), &mut st, false, &[], ui)).action;
     assert!(matches!(clicked(tr("Load template…")), Some(Action::LoadTemplate)));
     assert!(matches!(clicked(tr("Save as template…")), Some(Action::SaveTemplate)));
     assert!(matches!(clicked(tr("Apply template")), Some(Action::Edit(Step::Template(0)))));
     assert_eq!(project(&session), before);
+}
+
+/// The step of `edit` as the pane gives it: with the changes its preview shows.
+fn bulk(session: &Session, edit: Edit, merge: bool) -> Step {
+    let changes = structure_edit::plan(&session.prj, &edit).unwrap();
+    Step::Bulk(Bulk { edit, changes, merge })
+}
+
+#[test]
+fn replacing_and_pasting_identifiers_is_one_step_each() {
+    let mut session = session();
+    let edit = Edit::Replace { aspect: Some(Aspect::Function), find: "a".into(), with: "B".into(), match_case: false, identifiers: true, descriptions: false };
+    let click = bulk(&session, edit, false);
+    one_step(&mut session, "replace_in_structure", |s| step(s, click)).unwrap();
+    assert_eq!(session.prj.pages[0].function, "B1");
+    let click = bulk(&session, Edit::Paste(Aspect::Location, "NEW1\tNew cabinet".into()), false);
+    one_step(&mut session, "paste_structure", |s| step(s, click)).unwrap();
+    assert_eq!(session.prj.structures.entry(Aspect::Location, "NEW1").unwrap().description, "New cabinet");
+    // Joining without leave is refused.
+    let edit = Edit::Replace { aspect: Some(Aspect::Function), find: "B1".into(), with: "B2".into(), match_case: true, identifiers: true, descriptions: false };
+    let click = bulk(&session, edit, false);
+    assert!(refused(&mut session, |s| step(s, click)).contains("=B2"));
+}
+
+#[test]
+fn sorting_by_the_description_is_one_step() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "Pump");
+    prj.structures.define(Aspect::Function, "A2", "Feed");
+    prj.sync_device_ids();
+    let mut session = Session::new(prj, None);
+    let first = |s: &Session| s.prj.structures.entries().find(|e| e.aspect == Aspect::Function && ["A1", "A2"].contains(&e.identifier.as_str())).unwrap().identifier.clone();
+    one_step(&mut session, "sort_structure", |s| step(s, Step::Sort(Level::Aspect(Aspect::Function), SortBy::Description))).unwrap();
+    assert_eq!(first(&session), "A2");
+    one_step(&mut session, "sort_structure", |s| step(s, Step::Sort(Level::Aspect(Aspect::Function), SortBy::Identifier))).unwrap();
+    assert_eq!(first(&session), "A1");
+}
+
+#[test]
+fn a_translation_typed_is_an_open_edit_of_the_dictionary() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "Feed");
+    prj.languages.targets = vec!["de".into()];
+    let mut session = Session::new(prj, None);
+    let (before, rev) = (project(&session), session.history.rev);
+    for text in ["Z", "Zu", "Zuführung"] {
+        open_translation(&mut session, "Feed", "de", text.into()).unwrap();
+    }
+    assert_eq!(session.history.rev, rev, "nothing committed while typing");
+    assert!(session.commit(true));
+    assert_eq!(session.history.rev, rev + 1);
+    assert_eq!(session.prj.languages.translate("Feed", "de"), "Zuführung");
+    assert_eq!(session.prj.structures.entry(Aspect::Function, "A1").unwrap().description, "Feed");
+    session.undo();
+    assert_eq!(project(&session), before);
+    assert!(open_translation(&mut session, "Feed", "de", "Zuführung %1".into()).is_err(), "a placeholder the text does not have");
+    assert!(!session.has_open_ops());
+}
+
+#[test]
+fn the_rename_row_asks_whether_the_levels_below_follow() {
+    let ctx = egui::Context::default();
+    let mut prj = demo();
+    prj.pages[1].function = "A1.1".into();
+    let mut session = Session::new(prj, None);
+    let mut st = StructureUi { renaming: Some((Aspect::Function, "A1".into(), "A3".into())), ..Default::default() };
+    let mut clicked = |text: &str, view_only: bool| super::super::test_steps::click(&ctx, text, |ui| structure_pane(&mut session, &plugins(), &mut st, view_only, &[], ui)).action;
+    assert!(clicked(tr("With the levels below"), false).is_none());
+    assert!(clicked(tr("Rename"), true).is_none(), "a viewer renames nothing");
+    assert!(matches!(clicked(tr("Rename"), false), Some(Action::Edit(Step::Rename(Aspect::Function, _, _, true)))));
 }
