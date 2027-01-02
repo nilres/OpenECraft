@@ -849,7 +849,6 @@ Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista
-Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
 Separator text	Elválasztó szöveg
 Series	Sorozat
@@ -858,6 +857,7 @@ Service space	Szervizterület
 Settings	Beállítások
 Shape	Alak
 Sheets	Rajzlapok
+Shield	Árnyékolás
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
 Show history	Előzmények megjelenítése

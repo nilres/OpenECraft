@@ -383,12 +383,14 @@ Conduit	Védőcső
 Connected	Foglalt
 Connection definition point on page {} is not on a wire	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs vezetéken
 Connection list	Összeköttetéslista
+Connection path	Kapcsolati út
 Connection point descriptions	Csatlakozási pontok leírásai
 Connection point {} is in more than one pair the current passes through	A(z) {} csatlakozási pont egynél több olyan párban szerepel, amelyen át az áram folyik
 Connection point {} is not on the {} mm grid.	A(z) {} csatlakozási pont nincs a(z) {} mm-es rácson.
 Connection point {} lies on another one.	A(z) {} csatlakozási pont egy másikon fekszik.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	A(z) {}. lapon lévő kapcsolati szimbólum hurokban vezetékezi a kapcsolatát: a kapcsolat szimbólumai több vezetéket adnak neki, mint amennyire a készülékeinek szüksége van
 Connection symbols	Kapcsolati szimbólumok
+Connection tracking	Kapcsolatok követése
 Connection type	Csatlakozás típusa
 Connection {}	{} összeköttetés
 Connection {} has contradicting connection definition points	A(z) {} összeköttetésnek ellentmondó összeköttetés-definíciós pontjai vannak
@@ -1390,6 +1392,7 @@ No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
 No pin {} on plug {}	Nincs {} láb a(z) {} csatlakozódugón
 No plugs	Nincsenek csatlakozók
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	A fájl egyik tulajdonsága sem viseli a projekt egyik tulajdonságának nevét: definiáljon egyet ezzel a névvel, vagy rendelje hozzá őket a map paraméterrel
 No reference drawing {} on the page	Nincs {} referenciarajz az oldalon
 No report block at or below {}	Nincs kimutatásblokk a(z) {} szinten vagy alatta
 No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
@@ -1797,6 +1800,7 @@ Project property of the property database (by key)	Projekt tulajdonsága a tulaj
 Project revision	Projektrevízió
 Project symbols	Projektszimbólumok
 Proof test interval	Ellenőrző vizsgálat időköze
+Properties of an IFC file (.ifc)	IFC-fájl tulajdonságai (.ifc)
 Prospective short-circuit current	Várható zárlati áram
 Protection against electric shock: the measures and their components	Áramütés elleni védelem: az intézkedések és elemeik
 Protection class	Érintésvédelmi osztály
@@ -2072,6 +2076,7 @@ Semiconductor contactor 3-pole	Félvezetős mágneskapcsoló, 3 pólusú
 Sending stopped and the master library was changed: {} cannot be written ({})	A küldés leállt, és a törzskönyvtár megváltozott: {} nem írható ({})
 Sensing distance	Kapcsolási távolság
 Sensing principle	Érzékelési elv
+Sensor	Érzékelő
 Sensor and measurement	Érzékelés és mérés
 Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
@@ -2198,6 +2203,7 @@ Station {} is not connected to bus {}	A(z) {} állomás nincs csatlakoztatva a(z
 Station {}: bus system {} does not exist	{} állomás: a(z) {} buszrendszer nem létezik
 Steam	Gőz
 Steel, hot-dip galvanised	Tűzihorganyzott acél
+Step no.	Lépés sz.
 Stock	Készlet
 Stock length (mm)	Szálhossz (mm)
 Stop category	Leállítási kategória
@@ -2483,6 +2489,7 @@ The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
+The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
@@ -2493,6 +2500,7 @@ The project name must not end in a dot or a space	A projekt neve nem végződhet
 The project name must not start with a dot	A projekt neve nem kezdődhet ponttal
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	A fájl tulajdonsága, amely az eszköz jelölését tartalmazza, Készlet.Név alakban (alapértelmezés: az OpenECraft exportjáé, különben az elem jelölése vagy neve)
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A szivattyútelep két sorolt álló szekrényben: gyűjtősín-rendszer, sínek és kábelcsatornák, ajtókészülékek és fogantyúk, szűrős ventilátor, lámpa, PE-sín, kábeltömszelencék, kábelátvezetés, klimatizálási számítás, csatornatöltöttség és 3D-útvonaltervezés.
 The record of the key {} has the ID {}	A(z) {} kulcs rekordjának azonosítója {}
@@ -2760,6 +2768,7 @@ Wetted material	Közeggel érintkező anyag
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Amit a szennyeződés a nappali fényből az üvegen meghagy, 0 fölött van és legfeljebb 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Amit az alaprajzlapok a helyiségeik mellé rajzolnak, például jelmagyarázatok és megjegyzések
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	A fájl melyik tulajdonsága tölti ki a projekt melyik tulajdonságát: Készlet.Név=a tulajdonság kulcsa, pontosvesszővel elválasztva (alapértelmezés: a projektben definiált azonos nevű tulajdonságok)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Melyik hivatkozás folytat egy vezetéket a másik lapon: {} hivatkozáspár a sorrendje szerint lett összekötve
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki hagyta jóvá az utolsó revíziót (ellenőrzés); {rev.2.approved_by}: az azt megelőzőt
 Whole drawing	Teljes rajz
@@ -2914,6 +2923,7 @@ suction	szívó
 supply	táp
 terminals {} – {}	sorkapcsok: {} – {}
 the definition of the library symbol has other connection points	a könyvtári szimbólum definíciójának más csatlakozási pontjai vannak
+the file does not state its unit, or one that is not read	a fájl nem adja meg a mértékegységet, vagy olyat ad meg, amely nem olvasható be
 the library symbol is not in the file	a könyvtári szimbólum nincs a fájlban
 the line has a control character	a sor vezérlőkaraktert tartalmaz
 the macro names no library symbol for it	a makró nem nevez meg hozzá könyvtári szimbólumot
@@ -2957,6 +2967,7 @@ yellow	sárga
 {} does not take these values	A(z) {} nem fogadja el ezeket az értékeket
 {} does not take {} and {}	A(z) {} nem fogadja el ezeket: {} és {}
 {} duplicate ids renumbered	{} ismétlődő azonosító újraszámozva
+{} elements have such properties and neither an ID nor a tag of a device	{} elemnek vannak ilyen tulajdonságai, de sem eszközazonosítója, sem eszközjelölése nincs
 {} exists already: nothing was written over	{} már létezik: semmi sem lett felülírva
 {} expected at the end of the program	A program végén {} várható
 {} expected instead of {}	{1} helyett {0} várható
@@ -2970,6 +2981,7 @@ yellow	sárga
 {} from the right	{} jobbról
 {} frozen routes changed their length	{} rögzített nyomvonal hossza megváltozott
 {} further placements repaired	{} további elhelyezés javítva
+{} further values could not be taken	{} további értéket nem lehetett átvenni
 {} has an unknown placeholder. Known are: {}	{}: ismeretlen helyőrző. Az ismertek: {}
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
@@ -3006,6 +3018,7 @@ yellow	sárga
 {} is joined with {}: the supply is grounded	{} és {} össze van kötve: a tápellátás földelt
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
+{} is no assignment of the form Set.Name=property	{} nem Készlet.Név=tulajdonság alakú hozzárendelés
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no input of the symbol	{} nem bemenete a szimbólumnak
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
@@ -3055,6 +3068,7 @@ yellow	sárga
 {} placed properties converted to property keys	{} elhelyezett tulajdonság tulajdonságkulccsá alakítva
 {} planned devices are not in the schematic yet	{} tervezett készülék még nem szerepel a kapcsolási rajzon
 {} poles	{} pólus
+{} properties are lists, tables or other kinds that are not read	{} tulajdonság lista, táblázat vagy más, nem beolvasott fajta
 {} regions were left out: a region cannot belong to a model option	Kihagyott tartományok: {}; egy tartomány nem tartozhat modellopcióhoz
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} könyvtárelem-revíziósort nem sikerült a projektmappa előzményeibe írni, ezért elvetettük őket

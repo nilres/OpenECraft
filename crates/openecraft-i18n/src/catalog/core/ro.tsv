@@ -384,12 +384,14 @@ Conduit	Tub de protecție
 Connected	Ocupat
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
 Connection list	Listă de conexiuni
+Connection path	Traseul conexiunii
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
 Connection point {} is not on the {} mm grid.	Punctul de conexiune {} nu se află pe grila de {} mm.
 Connection point {} lies on another one.	Punctul de conexiune {} se suprapune peste altul.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
 Connection symbols	Simboluri de conexiune
+Connection tracking	Urmărirea conexiunilor
 Connection type	Tip de conexiune
 Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
@@ -1391,6 +1393,7 @@ No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
 No plugs	Niciun conector
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nicio proprietate a fișierului nu are numele unei proprietăți a proiectului: definiți una cu acest nume sau atribuiți-le cu map
 No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No report block at or below {}	Niciun bloc de raport pe sau sub {}
 No revision style with the ID {}	Niciun stil de revizie cu ID-ul {}
@@ -1799,6 +1802,7 @@ Project property of the property database (by key)	Proprietate de proiect din ba
 Project revision	Revizia proiectului
 Project symbols	Simbolurile proiectului
 Proof test interval	Interval de testare periodică
+Properties of an IFC file (.ifc)	Proprietățile unui fișier IFC (.ifc)
 Prospective short-circuit current	Curent de scurtcircuit prezumat
 Protection against electric shock: the measures and their components	Protecție împotriva șocului electric: măsurile și componentele lor
 Protection class	Clasă de protecție
@@ -2074,6 +2078,7 @@ Semiconductor contactor 3-pole	Contactor semiconductor tripolar
 Sending stopped and the master library was changed: {} cannot be written ({})	Trimiterea s-a oprit și biblioteca principală a fost modificată: {} nu poate fi scris ({})
 Sensing distance	Distanță de detecție
 Sensing principle	Principiu de detecție
+Sensor	Senzor
 Sensor and measurement	Senzori și măsurare
 Sensor, measuring transducer	Senzor, traductor de măsură
 Sensors	Senzori
@@ -2200,6 +2205,7 @@ Station {} is not connected to bus {}	Stația {} nu este conectată la magistral
 Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} nu există
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
+Step no.	Nr. pas
 Stock	Stoc
 Stock length (mm)	Lungime de stoc (mm)
 Stop category	Categorie de oprire
@@ -2485,6 +2491,7 @@ The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
+The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
@@ -2495,6 +2502,7 @@ The project name must not end in a dot or a space	Numele proiectului nu trebuie 
 The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Proprietatea fișierului care conține reperul aparatului, ca Set.Nume (implicit: cea a unui export OpenECraft, altfel reperul sau numele elementului)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
 The record of the key {} has the ID {}	Înregistrarea cheii {} are ID-ul {}
@@ -2762,6 +2770,7 @@ Wetted material	Material în contact cu mediul
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ce lasă murdăria din lumina naturală pe sticlă este peste 0 și cel mult 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ce desenează foile de plan lângă încăperile lor, de exemplu legende și note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Unde continuă {} conductoare care se termină pe o trimitere: nicio trimitere de pe cealaltă foaie nu indică înapoi
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Care proprietate a fișierului completează care proprietate a proiectului: Set.Nume=cheia proprietății, separate prin punct și virgulă (implicit: proprietățile cu același nume definite în proiect)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Ce trimitere continuă un conductor pe cealaltă foaie: {} perechi de trimiteri au fost unite în ordinea lor
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Cine a aprobat ultima revizie (verificare); {rev.2.approved_by}: pe cea dinainte
 Whole drawing	Desenul întreg
@@ -2916,6 +2925,7 @@ suction	aspirație
 supply	alimentare
 terminals {} – {}	bornele {} – {}
 the definition of the library symbol has other connection points	definiția simbolului din bibliotecă are alte puncte de conexiune
+the file does not state its unit, or one that is not read	fișierul nu indică unitatea sau indică una care nu se citește
 the library symbol is not in the file	simbolul din bibliotecă nu este în fișier
 the line has a control character	linia conține un caracter de control
 the macro names no library symbol for it	macroul nu indică niciun simbol din bibliotecă pentru acesta
@@ -2959,6 +2969,7 @@ yellow	galben
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
+{} elements have such properties and neither an ID nor a tag of a device	{} elemente au astfel de proprietăți, dar nici ID-ul, nici reperul unui aparat
 {} exists already: nothing was written over	{} există deja: nu a fost suprascris nimic
 {} expected at the end of the program	Se așteaptă {} la sfârșitul programului
 {} expected instead of {}	Se așteaptă {} în loc de {}
@@ -2972,6 +2983,7 @@ yellow	galben
 {} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} further placements repaired	{} plasări suplimentare reparate
+{} further values could not be taken	{} alte valori nu au putut fi preluate
 {} has an unknown placeholder. Known are: {}	{} are un substituent necunoscut. Cunoscuți sunt: {}
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
@@ -3008,6 +3020,7 @@ yellow	galben
 {} is joined with {}: the supply is grounded	{} este legat la {}: alimentarea este legată la pământ
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
+{} is no assignment of the form Set.Name=property	{} nu este o atribuire de forma Set.Nume=proprietate
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
@@ -3057,6 +3070,7 @@ yellow	galben
 {} placed properties converted to property keys	{} proprietăți plasate convertite în chei de proprietate
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă
 {} poles	{} poli
+{} properties are lists, tables or other kinds that are not read	{} proprietăți sunt liste, tabele sau alte tipuri care nu se citesc
 {} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} linii de revizie ale elementelor de bibliotecă nu au putut fi scrise în istoricul dosarului de proiect și au fost abandonate
