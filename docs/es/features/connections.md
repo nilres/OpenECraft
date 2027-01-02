@@ -38,7 +38,8 @@ ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos d
 DC; se aceptan allí donde se indica un color de hilo (hilos, potenciales, valor por
 defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilos y el
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
-se puede eliminar.
+se puede eliminar. Los formatos de informe leen el nombre del color como `connection.color_name` (`list_connections` también lo da): los de
+IEC 60757 los traduce el programa, los del proyecto su diccionario.
 
 ## Clases de conexión
 
@@ -231,7 +232,7 @@ antiguo pasan a esos puntos al abrirlo. Cuando dos puntos de una conexión dan v
 distintos, como tras unir dos hilos, cuenta el punto más cercano al origen de la conexión;
 la comprobación *Puntos de definición contradictorios* (`conflicting_definition_points`)
 notifica la conexión una vez. Las propiedades del hilo muestran de dónde vienen el número y los valores
-de los puntos. Un
+de los puntos. La *Descripción* de un punto es una observación sobre su conexión, que los formatos de informe pueden mostrar. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
 los valores del punto. Una vez dibujada la conexión, la comprobación

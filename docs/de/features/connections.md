@@ -38,7 +38,8 @@ der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, 
 gelten überall, wo eine Aderfarbe angegeben wird (Verbindungen, Potenziale, Vorgabe, zwei
 Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Markierung
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
-verwenden, kann nicht gelöscht werden.
+verwenden, kann nicht gelöscht werden. Auswertungsformate lesen den Namen der Farbe als `connection.color_name`
+(`list_connections` gibt ihn auch aus): die der IEC 60757 übersetzt das Programm, die des Projekts sein Wörterbuch.
 
 ## Verbindungsklassen
 
@@ -243,7 +244,7 @@ verschiedene Werte, wie nach dem Zusammenfassen zweier Leitungen, gilt der Punkt
 der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 (`conflicting_definition_points`) meldet die Verbindung einmal. Die Eigenschaften der
 Leitung zeigen, woher die Nummer und die Werte der
-Punkte kommen. Ein Punkt, den der Befehl `place_definition_point`
+Punkte kommen. Die *Beschreibung* eines Punkts ist eine Bemerkung zu seiner Verbindung, die Auswertungsformate zeigen können. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
 ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
 geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet

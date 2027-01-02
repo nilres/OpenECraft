@@ -172,7 +172,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   seinen eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in der gewählten Währung
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
-  Variantenregel eines Projektartikels.
+  Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
+  viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln. *Kopieren* fragt, welche
+  Varianten des Artikels mitkopiert werden (`copy_project_part`).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -321,7 +324,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Projektartikel entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
-  Hilfsschalterblock).
+  Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel
+  nebeneinander; der dort gewählte geht an das Betriebsmittel.
 - **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
   seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
   Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
@@ -381,6 +385,15 @@ Kabel, Gehäuse, Verdrahtungs- und Beschriftungsmaterial sind dort ohne eigene �
 genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die sich nur in
 Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
 `list_bill_of_materials`.
+
+*Gruppieren nach* in diesem Bereich macht aus der Liste einen Baum: Wählen Sie Hersteller,
+Produktgruppe, Struktur oder Ort, mit *Dann nach…* weitere Ebenen (Ort, dann Hersteller) oder mit
+*➕ Eigenschaft* eine beliebige Eigenschaft des Artikels oder des Betriebsmittels, auch eigene.
+Jede Gruppe zeigt die Anzahl ihrer Zeilen und klappt mit einem Klick zu. Ein Artikel, den mehrere
+Gruppen brauchen, steht in jeder mit der dort verwendeten Menge; zusammen ergeben sie die
+Gesamtmenge. *Kein Wert* enthält, was keinen hat, etwa Kabel und Verdrahtungsmaterial, wenn die
+Betriebsmittel den Wert geben. Die Gruppierung bleibt für Sie erhalten, nicht im Projekt. Im
+Befehl nennt `group_by` die Ebenen: `location,manufacturer` oder `part.supplier`.
 
 *Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
 hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je

@@ -109,6 +109,7 @@ Circuit breaker	Автоматичний вимикач
 Circuits	Кола
 Class	Клас
 Classes	Класи
+Classification	Класифікація
 Clear filters	Скинути фільтри
 Clearance bottom	Відстань знизу
 Clearance top	Відстань згори
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Дані виробів веду
 Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
+Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}

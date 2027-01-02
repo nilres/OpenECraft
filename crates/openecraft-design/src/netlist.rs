@@ -851,6 +851,8 @@ pub struct Connection {
     /// The devices its conductor runs through in one piece ([`crate::model::SymbolInst::conductor_passes`]), by tag; none where
     /// several connections share the wires.
     pub feedthroughs: Vec<String>,
+    /// Remark on it, set on a definition point.
+    pub description: String,
     pub number: String,
     /// Cable tag and core, if the wires are a cable core.
     pub cable: String,
@@ -1234,7 +1236,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     let net_list: Arc<[(usize, u64)]> = net.wires.as_slice().into();
     let net_props = std::cell::OnceCell::new();
     let net_type = std::cell::OnceCell::new();
-    let net_number = std::cell::OnceCell::new();
+    let net_said = std::cell::OnceCell::new();
     let ways = if traced.is_none() && sourced.is_none() && net_core.is_some() { clear_ways(prj, net, &net_wires, &pairs) } else { None };
     let own = match sourced {
         Some((_, own)) => Some(own),
@@ -1296,12 +1298,13 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
         let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
         let unit = part.unwrap_or(physical);
         let held = numbered.as_ref().zip(scoped.as_ref()).and_then(|(units, s)| units.iter().find(|u| u.wires.contains(&s.wires[0])));
-        let number_of = || {
+        let said = || {
             let number = crate::wirenum::wire_number(prj, unit);
-            let given = crate::model::connection::values_of(&crate::wirenum::points_in(prj, points, held.map_or(unit, |u| &**u)));
-            crate::model::connection::effective(&given.number, number).text
+            let points = crate::wirenum::points_in(prj, points, held.map_or(unit, |u| &**u));
+            let description = points.iter().map(|c| &c.description).find(|d| !d.is_empty()).cloned().unwrap_or_default();
+            (crate::model::connection::effective(&crate::model::connection::values_of(&points).number, number).text, description)
         };
-        let number = if std::ptr::eq(unit, net) && held.is_none() { net_number.get_or_init(number_of).clone() } else { number_of() };
+        let (number, description) = if std::ptr::eq(unit, net) && held.is_none() { net_said.get_or_init(said).clone() } else { said() };
         let [a, b] = ends::orient(prj, *pair, stated);
         // Without a way of its own it has the wires at its point, not those of the cores of the net.
         let at_shield = shield.filter(|_| route.is_none() && ways.is_none() && net_core.is_some()).and_then(|p| Some((p.page, p.world(prj)?)));
@@ -1316,6 +1319,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             cross_section: [pair[0], pair[1]].into_iter().filter(|_| joint.is_empty()).filter_map(at_pin).min_by(|a, b| crate::harness::outer_diameter(a).total_cmp(&crate::harness::outer_diameter(b))).unwrap_or_else(|| cross_section.clone()),
             wire_type: core_wire.filter(|w|!w.wire_type.is_empty()).map(|w|w.wire_type.as_str()).unwrap_or_else(||if scoped.is_some() {crate::potentials::wire_type_of(prj,wires)} else {net_type.get_or_init(||crate::potentials::wire_type_of(prj,wires))}).to_string(),
             feedthroughs: feedthroughs(cx, route.or(ways.as_ref().map(|w| &w[i])).or((pairs.len() == 1).then_some(&net.wires)).filter(|_| joint.is_empty())),
+            description,
             number,
             cable,
             core,
@@ -1355,6 +1359,7 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
             cross_section: cd.cross_section.clone(),
             wire_type: String::new(),
             feedthroughs: Vec::new(),
+            description: cd.description.clone(),
             number: cd.number.clone(),
             cable: cd.cable.clone(),
             core: cd.core.clone(),

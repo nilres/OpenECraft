@@ -1,18 +1,28 @@
 use openecraft_core::panel::*;
 // uses of the module
-use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::geom::{p, P, R};
-use openecraft_core::model::Project;
-use openecraft_core::netlist::Connection;
-use openecraft_core::parts::vec3::{Tri, V3};
-use openecraft_core::parts::Exit;
-use openecraft_core::panel::checks::heights;
-use openecraft_core::panel::fastening::Fastening;
-use openecraft_core::panel::lineup::{bay_right_of, positions};
+use openecraft_core::panel::fastening::FasteningExt;
+
+use openecraft_core::geom::{p, P, R};
+
+use openecraft_core::model::Project;
+
+use openecraft_core::netlist::Connection;
+
+use openecraft_core::parts::vec3::{Tri, V3};
+
+use openecraft_core::parts::Exit;
+
+use openecraft_core::panel::checks::heights;
+
+use openecraft_core::panel::fastening::Fastening;
+
+use openecraft_core::panel::lineup::{bay_right_of, positions};
+
 use openecraft_core::panel::points::device_points;
 use openecraft_core::panel::rooms::{
     new_room, stand_on_floor,
-};
+};
+
 use openecraft_core::model::panel::{DoorHinge, Enclosure, Face, ItemKind, Layout, PanelItem, PanelRotation};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -1209,7 +1219,7 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     let wire = |b| Connection {
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
         feedthroughs: Vec::new(), net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false,
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", description: String::new(), wires: Default::default(), route_traced: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its

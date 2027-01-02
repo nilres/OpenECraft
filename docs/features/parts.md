@@ -153,7 +153,10 @@ used, so a large database opens quickly.
   reports, the bill of materials and exports show; without it each part shows its own. Prices are
   never converted: a part without a price in the chosen currency shows `?`, and so do the sums it
   is part of. CSV column `Prices` (a JSON object by currency). On the command line / MCP
-  `set_part_data` sets the texts, the prices and the variant rule of a part of the project.
+  `set_part_data` sets the texts, the prices and the variant rule of a part of the project,
+  `paste_part_data` puts chosen areas of a part on many others and `compare_parts` sets parts side by side. In the parts management,
+  *Paste data…* and *Compare parts* do the same with the parts checked in the tree. *Copy* asks which variants of
+  the part are copied along (`copy_project_part`).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -286,7 +289,8 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Project parts**: parts are copied into the project when assigned; synchronize
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
-  main function); several parts per device with quantity (contactor + aux block).
+  main function); several parts per device with quantity (contactor + aux block). *Compare parts*
+  sets the parts checked in its tree side by side; the one chosen there goes to the device.
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
   main part, *Replace part…* beside a part in the Parts tab of the properties that part;
   a list in the dialog switches between replacing a part and adding one. The new part
@@ -342,6 +346,14 @@ quantity is changed there, the part replaced, and a click on the tag goes to the
 page or in the panel layout. Cables, enclosures, wiring and marking material are named there
 without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
 numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+
+*Group by* in that pane makes the list a tree: choose manufacturer, product group, structure or
+location, add further levels with *Then by…* (location, then manufacturer), or take any property
+of the part or the device with *➕ Property*, your own ones too. Each group shows the number of its
+rows and folds with a click. A part that several groups need stands in each with the quantity used
+there; together they are the total. *No value* holds what has none, such as cables and wiring
+material when the devices give the value. The grouping is kept for you, not in the project. In the
+command `group_by` names the levels: `location,manufacturer` or `part.supplier`.
 
 *Position numbers* in that pane gives every part a number that stays when parts are added or
 removed: with start, step, order and a count that begins again per manufacturer or product

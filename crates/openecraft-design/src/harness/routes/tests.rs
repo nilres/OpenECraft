@@ -36,6 +36,7 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         harness: "-WH1".into(),
         joint: "",
         wires: Arc::new([]),
+        description: String::new(),
         route_traced: false,
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
