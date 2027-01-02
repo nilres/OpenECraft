@@ -50,7 +50,10 @@ switched on in the Potentials pane, which says first how many connections get ot
 
 A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
-weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential, a
+signal takes the layer of its potential. Hiding the layer, or not printing it, does not hide the connections.
+A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
+the potential nor a point names one: all phases thick, the protective conductor dashed.
 
 **Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
 turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
@@ -62,6 +65,7 @@ main contacts and main switches too. Tracking stops where a wire has a potential
 The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+*Place symbol* puts a potential symbol of the name on the page with the next click; the defined potentials without a symbol are listed for it too.
 
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A

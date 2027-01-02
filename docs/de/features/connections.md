@@ -53,7 +53,9 @@ Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbi
 Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
 des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
 der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
-vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+vor, ein Signal übernimmt die Ebene seines Potenzials. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+Eine Ebene für einen ganzen **Potenzialtyp** (*Ebene je Potenzialtyp* unter den Definitionen, `set_potential_type_layer`) gilt, wo weder das
+Potenzial noch ein Punkt eine nennt: alle Außenleiter dick, der Schutzleiter gestrichelt.
 
 **Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
 Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
@@ -65,6 +67,7 @@ durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung eine
 Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
 auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
 und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
+*Symbol platzieren* setzt mit dem nächsten Klick ein Potenzialsymbol mit dem Namen auf die Seite; dafür stehen auch die definierten Potenziale ohne Symbol in der Liste.
 
 **Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
 Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine

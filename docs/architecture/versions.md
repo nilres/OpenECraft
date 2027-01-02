@@ -188,6 +188,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
 - The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 - The core pair a connection definition point asks for (`ConnDef::pair`, F06.6).
+- The layer of each type of potential (`WireDefaults::type_layers`, F06.12).
 
 **Cables and routes**
 

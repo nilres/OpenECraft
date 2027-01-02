@@ -1102,3 +1102,29 @@ fn a_connection_takes_the_layer_of_its_point_or_potential() {
     }
     assert_eq!(on(&prj, fused), "Near");
 }
+
+/// F06.12: the layer of a type of potential comes after that of the potential and of the point, also for a potential
+/// without a definition, and follows a renamed and a removed layer.
+#[test]
+fn a_type_of_potential_has_a_layer() {
+    use openecraft_core::{graphics, potentials::wire_layers};
+    let mut prj = Project::new_default();
+    let (supply, fused) = branch(&mut prj, "fuse");
+    let free = wire(&mut prj, 300.0, 100.0, 300.0, 140.0);
+    let on = |prj: &Project, wire: u64| wire_layers(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), 0).get(&wire).cloned().unwrap_or_default();
+    prj.layers.extend(["Phases", "Own"].map(graphics::Layer::new));
+    prj.wire_defaults.set_type_layer(PotentialKind::L, "Phases");
+    prj.wire_defaults.set_type_layer(PotentialKind::Other, "Own");
+    assert_eq!((on(&prj, supply), on(&prj, fused), on(&prj, free)), ("Phases".into(), "Phases".into(), String::new()), "a wire without a potential has no type");
+    let defs = std::mem::take(&mut prj.potentials);
+    assert_eq!(on(&prj, supply), "Phases", "the type follows from the name");
+    prj.potentials = defs;
+    prj.potentials.iter_mut().find(|d| d.name == "L1").unwrap().layer = "Own".into();
+    assert_eq!(on(&prj, supply), "Own");
+    prj.potentials.iter_mut().for_each(|d| d.layer.clear());
+    graphics::rename_layer(&mut prj, "Phases", "Power");
+    let mut read = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!((on(&read, supply), graphics::layer_count(&read, "Power")), ("Power".into(), 1));
+    graphics::remove_layer(&mut read, "Power");
+    assert_eq!((on(&read, supply), read.wire_defaults.type_layers.len()), (String::new(), 1));
+}

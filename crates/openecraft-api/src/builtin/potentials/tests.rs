@@ -421,3 +421,15 @@ fn a_layer_is_given_to_the_connections_by_command() {
     run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
     assert_eq!(given(&s), ["Power"]);
 }
+
+/// F06.12: a type of potential gets a layer of the project, and loses it with an empty name.
+#[test]
+fn a_type_of_potential_gets_a_layer_by_command() {
+    let mut s = demo_session();
+    s.project_mut().unwrap().layers.push(openecraft_core::graphics::Layer::new("Power"));
+    let set = |s: &mut Session, kind: &str, layer: &str| run(s, "set_potential_type_layer", json!({ "kind": kind, "line_layer": layer }));
+    assert_eq!(set(&mut s, "l", "Power").unwrap()["type_layers"], json!([{ "kind": "l", "line_layer": "Power" }]));
+    assert_eq!(run(&mut s, "list_potentials", json!({})).unwrap()["type_layers"][0]["line_layer"], "Power");
+    assert!(set(&mut s, "l", "nope").is_err() && set(&mut s, "x", "Power").is_err());
+    assert_eq!(set(&mut s, "l", "").unwrap()["type_layers"], json!([]));
+}

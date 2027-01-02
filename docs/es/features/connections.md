@@ -53,7 +53,9 @@ los potenciales* en el panel Potenciales, que indica antes cuántas conexiones r
 Un potencial y un punto de definición de conexión pueden nombrar una **capa** (*Capa* en el panel Potenciales y en las propiedades del
 punto, `line_layer` de `set_potential` y de los comandos de los puntos de definición): las conexiones se dibujan con el tipo y el grosor de
 línea de la capa, y con su color donde no muestran un color de hilo, en pantalla, al imprimir y en las exportaciones. El punto va antes que el
-potencial. Ocultar la capa, o no imprimirla, no oculta las conexiones.
+potencial, una señal toma la capa de su potencial. Ocultar la capa, o no imprimirla, no oculta las conexiones.
+Una capa para todo un **tipo de potencial** (*Capa por tipo de potencial* bajo las definiciones, `set_potential_type_layer`) vale donde ni el
+potencial ni un punto nombra una: todas las fases gruesas, el conductor de protección a trazos.
 
 **Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
 páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los
@@ -65,6 +67,7 @@ también a través de los contactos e interruptores principales. El seguimiento 
 La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenciales*) lista cada potencial con un símbolo,
 también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
 *Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
+*Colocar símbolo* pone un símbolo de potencial con ese nombre en la página con el próximo clic; para ello la lista incluye también los potenciales definidos sin símbolo.
 
 **Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
 en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor

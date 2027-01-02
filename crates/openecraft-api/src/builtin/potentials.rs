@@ -58,6 +58,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_potential,
     },
     CtxSpec {
+        name: "set_potential_type_layer",
+        help: tr_const!("Sets the layer whose colour, line type and line weight the connections of a type of potential are drawn with, where neither the potential nor a connection definition point names one"),
+        params: &[
+            param("kind", Kind::Str, tr_const!("l, n, pe, dc_plus, dc_minus, signal or other")),
+            param("line_layer", Kind::Str, tr_const!("Layer whose colour, line type and line weight the connections are drawn with (empty = none)")),
+        ],
+        run: set_type_layer,
+    },
+    CtxSpec {
         name: "delete_potential",
         help: tr_const!("Deletes a potential definition"),
         params: &[param("name", Kind::Str, tr_const!("Potential name"))],
@@ -150,6 +159,19 @@ pub(super) fn kind_of(k: &str) -> Result<PotentialKind, String> {
     KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))
 }
 
+fn type_layers(prj: &Project) -> Value {
+    prj.wire_defaults.type_layers.iter().map(|t| json!({ "kind": kind_name(t.kind), "line_layer": t.layer })).collect()
+}
+
+fn set_type_layer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let kind = kind_of(a.req("kind"))?;
+        let layer = line_layer_arg(prj, a)?.unwrap_or_default();
+        prj.wire_defaults.set_type_layer(kind, &layer);
+        Ok(json!({ "type_layers": type_layers(prj) }))
+    })
+}
+
 fn kind_name(k: PotentialKind) -> &'static str {
     KINDS.iter().find(|x| x.1 == k).map(|x| x.0).unwrap_or("other")
 }
@@ -206,6 +228,7 @@ fn list(prj: &Project) -> Result<Value, String> {
     Ok(json!({
         "potentials": prj.potentials.iter().map(def_json).collect::<Vec<_>>(),
         "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part, "through_potentials": prj.wire_defaults.through_potentials },
+        "type_layers": type_layers(prj),
         "wire_colors": prj.wire_colors,
         "core_colors": prj.wire_settings.core_colors.key(),
         "color_codes": prj.wire_defaults.colors.iter().map(code_json).collect::<Vec<_>>(),

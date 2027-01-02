@@ -465,9 +465,9 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
             }
         }
     }
-    for d in &prj.potentials {
-        if !d.layer.is_empty() && !v.contains(&d.layer) {
-            v.push(d.layer.clone());
+    for l in prj.potentials.iter().map(|d| &d.layer).chain(prj.wire_defaults.type_layers.iter().map(|t| &t.layer)) {
+        if !l.is_empty() && !v.contains(l) {
+            v.push(l.clone());
         }
     }
     v
@@ -521,6 +521,8 @@ fn page_layer_fields(pg: &mut Page, f: &mut dyn FnMut(&mut String)) {
 fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
     prj.pages.update(|pg| page_layer_fields(pg, &mut f));
     prj.potentials.iter_mut().for_each(|d| f(&mut d.layer));
+    prj.wire_defaults.type_layers.iter_mut().for_each(|t| f(&mut t.layer));
+    prj.wire_defaults.type_layers.retain(|t| !t.layer.is_empty());
     prj.each_switched_off_mut(&mut |item| match item {
         Item::Page(pg) => page_layer_fields(pg, &mut f),
         Item::Symbol(s) => symbol_layer_fields(s, &mut f),
@@ -628,7 +630,7 @@ pub fn layer_count(prj: &Project, name: &str) -> usize {
         .iter()
         .map(|pg| pg.texts.iter().filter(|t| t.layer == name).count() + pg.drawn_layers().iter().flatten().filter(|(l, _)| l == name).map(|(_, n)| n).sum::<usize>() + pg.conn_defs.iter().filter(|c| c.layer == name).count())
         .sum::<usize>()
-        + prj.potentials.iter().filter(|d| !name.is_empty() && d.layer == name).count()
+        + prj.potentials.iter().map(|d| &d.layer).chain(prj.wire_defaults.type_layers.iter().map(|t| &t.layer)).filter(|l| !name.is_empty() && *l == name).count()
 }
 
 // ---------------------------------------------------------------- shapes
