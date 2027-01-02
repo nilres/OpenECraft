@@ -231,6 +231,7 @@ Documentation	문서
 Documents	문서
 Done	완료
 Door	도어
+Door (inside)	도어(안쪽)
 Door cutout	도어 컷아웃
 Download	다운로드
 Download the report as an Excel workbook	보고서를 Excel 통합 문서로 다운로드
@@ -313,6 +314,7 @@ Function definitions	기능 정의
 Function template	기능 템플릿
 Function test	기능 시험
 Function text	기능 텍스트
+Function texts	기능 텍스트
 Functional safety	기능 안전
 Functions	기능
 Fuse	퓨즈

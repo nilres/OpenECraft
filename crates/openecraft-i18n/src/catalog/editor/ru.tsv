@@ -1006,7 +1006,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Также выполненные
 Done.	Готово.
 Door (front)	Дверь (снаружи)
-Door (inside)	Дверь (изнутри)
 Door NC data (DWG)	Данные ЧПУ двери (DWG)
 Door NC data (DXF)	Данные ЧПУ двери (DXF)
 Door clearance	Свободное пространство двери
@@ -1345,7 +1344,6 @@ Full screen	Полноэкранный режим
 Fullest stretch	Наиболее заполненный участок
 Function properties	Свойства функции
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функции для функций в этом столбце, у которых нет собственного (список устройств, схемы клемм, штекеров и ПЛК)
-Function texts	Тексты функций
 Function texts of the device…	Тексты функций устройства…
 Function texts of {}	Тексты функций: {}
 Function {}	Функция {}

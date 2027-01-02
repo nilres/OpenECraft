@@ -373,6 +373,12 @@ página siguiente, el punto saliente los nombra todos y cada uno remite a él. L
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
 
+*Puntos con este nombre* en la pestaña *Presentación* de un punto de interrupción lista los puntos de su nombre en su orden, muestra uno con
+un clic y los mueve hacia arriba y hacia abajo: el orden decide los pares, el origen de la estrella y el recorrido de la cadena. Sin un
+orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colocado más tarde va después de los
+ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
+`list_interruption_points`, `sort_interruption_points`.
+
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
 `{column}` y `{row}` de la contraparte, `{label}` su nombre, `{device}` la designación del
@@ -1024,6 +1030,12 @@ Los nombres de productos, las referencias y similares que quedan tal cual van a 
 y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la lista queda sin
 cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
 pendiente y no se envía a una traducción automática.
+
+*Qué se traduce*, en la misma ventana, activa y desactiva clases enteras de textos, como los
+textos de función, los textos libres o una propiedad que se traduce, y los textos en páginas de
+un tipo, como las páginas de gráficos. Lo que no está marcado queda en el idioma de origen en las
+páginas y en la salida de todos los idiomas, y no se señala como pendiente. Sus traducciones se
+conservan en el diccionario.
 
 Una parte del proyecto se traduce por sus páginas (o una sección de trabajo) en la misma ventana:
 *Vista previa de la traducción* busca los textos pendientes en el diccionario del sistema, pide el

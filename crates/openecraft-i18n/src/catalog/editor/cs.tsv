@@ -1007,7 +1007,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	I vyřízené
 Done.	Hotovo.
 Door (front)	Dveře (přední strana)
-Door (inside)	Dveře (vnitřní strana)
 Door NC data (DWG)	Data NC dveří (DWG)
 Door NC data (DXF)	Data NC dveří (DXF)
 Door clearance	Volný prostor u dveří
@@ -1346,7 +1345,6 @@ Full screen	Celá obrazovka
 Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
-Function texts	Texty funkcí
 Function texts of the device…	Texty funkcí přístroje…
 Function texts of {}	Texty funkcí: {}
 Function {}	Funkce {}

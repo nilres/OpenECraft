@@ -237,6 +237,7 @@ Documentation	Dokumentation
 Documents	Dokument
 Done	Klar
 Door	Dörr
+Door (inside)	Dörr (insida)
 Door cutout	Dörrurtag
 Download	Ladda ned
 Download the report as an Excel workbook	Ladda ned protokollet som Excel-arbetsbok
@@ -319,6 +320,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsmall
 Function test	Funktionsprov
 Function text	Funktionstext
+Function texts	Funktionstexter
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
 Fuse	Säkring

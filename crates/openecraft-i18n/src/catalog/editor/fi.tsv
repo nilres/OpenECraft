@@ -1479,7 +1479,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Myös valmiit
 Done.	Valmis.
 Door (front)	Ovi (edestä)
-Door (inside)	Ovi (sisäpuoli)
 Door NC data (DWG)	Oven NC-tiedot (DWG)
 Door NC data (DXF)	Oven NC-tiedot (DXF)
 Door clearance	Oven vapaa tila
@@ -1950,7 +1949,6 @@ Full screen	Koko näyttö
 Fullest stretch	Eniten täytetty osuus
 Function properties	Toiminnon ominaisuudet
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tämän sarakkeen niiden toimintojen toimintoteksti, joilla ei ole omaa (laiteluettelo, riviliitin-, pistoliitin- ja PLC-kaaviot)
-Function texts	Toimintotekstit
 Function texts of the device…	Laitteen toimintotekstit…
 Function texts of {}	Toimintotekstit: {}
 Function {}	Toiminto {}

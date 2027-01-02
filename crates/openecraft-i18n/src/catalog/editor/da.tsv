@@ -1008,7 +1008,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Også udførte
 Done.	Færdig.
 Door (front)	Dør (forside)
-Door (inside)	Dør (inderside)
 Door NC data (DWG)	NC-data for dør (DWG)
 Door NC data (DXF)	Dør-NC-data (DXF)
 Door clearance	Dørfrigang
@@ -1347,7 +1346,6 @@ Full screen	Fuld skærm
 Fullest stretch	Fyldeste strækning
 Function properties	Funktionsegenskaber
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstekst for de funktioner i denne kolonne, der ikke har deres egen (enhedsliste, klemme-, stik- og PLC-diagrammer)
-Function texts	Funktionstekster
 Function texts of the device…	Enhedens funktionstekster…
 Function texts of {}	Funktionstekster for {}
 Function {}	Funktion {}

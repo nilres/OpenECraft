@@ -373,6 +373,12 @@ einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
 
+*Punkte mit diesem Namen* im Reiter *Darstellung* eines Unterbrechungspunkts listet die Punkte seines Namens in ihrer Reihenfolge,
+zeigt einen mit einem Klick und verschiebt sie nach oben und unten: Die Reihenfolge entscheidet über die Paare, die Quelle des Sterns und
+den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltplanreihenfolge* kehrt zu ihr zurück); ein später
+gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
+`list_interruption_points`, `sort_interruption_points`.
+
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das
@@ -1040,6 +1046,12 @@ die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile
 Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
 Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
 wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
+
+*Was übersetzt wird* im selben Fenster schaltet ganze Textarten ein und aus, etwa die
+Funktionstexte, die freien Texte oder eine übersetzte Eigenschaft, und die Texte auf Seiten eines
+Typs, etwa den Grafikseiten. Was nicht angehakt ist, bleibt auf den Seiten und in der Ausgabe
+jeder Sprache in der Quellsprache und wird nicht als fehlend gemeldet. Seine Übersetzungen
+bleiben im Wörterbuch.
 
 Ein Teil des Projekts wird über seine Seiten (oder einen Arbeitsabschnitt) im selben Fenster
 übersetzt: *Übersetzung ansehen* schlägt die offenen Texte im Systemwörterbuch nach, fragt den

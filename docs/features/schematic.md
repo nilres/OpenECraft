@@ -332,6 +332,12 @@ When the conductor comes in at several points of the next page, the outgoing poi
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
 
+*Points with this name* in the *Display* tab of an interruption point lists the points of its name in their order, shows one with a
+click and moves them up and down: the order decides the pairs, the source of the star and the way of the chain. Without an
+order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
+ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
+`list_interruption_points`, `sort_interruption_points`.
+
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,
 `{column}` and `{row}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
@@ -928,6 +934,12 @@ are not translated* of the same window (or right-click a line of the dictionary 
 *Do not translate*); `OEC-%0` stands for every number of a series. A listed text is left
 unchanged in every language, even if the dictionary has a translation for it, is not
 reported as missing and is not sent to a machine translation.
+
+*What is translated* in the same window switches whole kinds of texts on and off, such as the
+function texts, the free texts or a property that is translated, and the texts on pages of a
+type, such as the graphics pages. What is not checked stays in the source language on the pages
+and in output of every language, and is not reported as missing. Its translations stay in the
+dictionary.
 
 A part of the project is translated by its pages (or a working section) in the same window:
 *Preview translation* looks the open texts up in the system dictionary, asks the translator of
