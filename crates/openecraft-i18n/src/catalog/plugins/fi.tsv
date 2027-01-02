@@ -1826,6 +1826,8 @@ No bus system {}	Ei väyläjärjestelmää {}
 No cable duct {}	Ei johtokourua {}
 No cable duct, routing path or door crossing {}	Ei johtokourua, reitityspolkua tai oven ylitystä {}
 No cable part of the list has {} cores	Millään luettelon kaapeliosalla ei ole {} johdinta
+No cable part of the list with {} cores and enough cross-section is for {} V	Mikään luettelon kaapeliosa, jossa on {} johdinta ja riittävä poikkipinta, ei ole {} V jännitteelle
+No cable part of the list with {} cores has at least {} mm²	Millään luettelon kaapeliosalla, jossa on {} johdinta, ei ole vähintään {} mm²
 No check scheme is named {}	Tarkistuskaaviota nimeltä {} ei ole
 No checkpoint {}	Ei tarkistuspistettä {}
 No comparison scheme {}	Ei vertailukaaviota {}

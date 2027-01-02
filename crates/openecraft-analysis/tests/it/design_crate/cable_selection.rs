@@ -1,4 +1,4 @@
-use openecraft_core::cable_selection::{apply, need, plan, Carried, Choices, Found, Need, Open, Range};
+use openecraft_core::cable_selection::{apply, need, plan, Carried, Choices, Found, Lack, Need, Open, Range};
 use openecraft_core::cablegen::{self, Options};
 use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::model::potentials::{PotentialDef, PotentialKind};
@@ -72,6 +72,22 @@ fn the_lowest_voltage_that_suffices_and_no_thinner_cable() {
     let open = find(&prj, &Need { cores: 2, ..Default::default() }, &all).unwrap().open;
     assert!(open.contains(&Open::Voltage) && open.contains(&Open::CrossSection));
     assert!(find(&prj, &at(300.0), &all).unwrap().open.is_empty());
+}
+
+/// Why no part fits is the first thing none of them has.
+#[test]
+fn what_no_part_has_is_named() {
+    let mut prj = Project::new_default();
+    part(&mut prj, "THIN", "1 2 3", "1.5 mm²", "450/750 V");
+    part(&mut prj, "LOW", "1 2 3", "2.5 mm²", "300 V");
+    let need = |cores, section, volts| Need { cores, cross_section: Some(section), voltage: Some(volts), ..Default::default() };
+    let all = list(&[("THIN", 0.0), ("LOW", 0.0)]);
+    let choices = Choices::of(&prj, &all);
+    for (of, lack) in [(need(4, 1.5, 24.0), Lack::Cores), (need(3, 4.0, 24.0), Lack::CrossSection), (need(3, 2.5, 400.0), Lack::Voltage)] {
+        assert!(choices.find(&of).is_none(), "{lack:?}");
+        assert_eq!(choices.lack(&of), lack);
+    }
+    assert!(choices.find(&need(3, 2.5, 230.0)).is_some());
 }
 
 /// Three wires and a protective conductor from the terminals to a motor, on a generated cable.

@@ -1975,6 +1975,8 @@ No bus system {}	Kein Bussystem {}	Pas de système de bus {}	No hay sistema de b
 No cable duct {}	Kein Kabelkanal {}	Aucune goulotte {}	No hay ninguna canaleta {}
 No cable duct, routing path or door crossing {}	Kein Kabelkanal, Verlegeweg oder Türübergang {}	Aucune goulotte, aucun chemin de routage ni passage de porte {}	Ninguna canaleta, ruta de tendido ni paso de puerta {}
 No cable part of the list has {} cores	Kein Kabelartikel der Liste hat {} Adern	Aucun article de câble de la liste n'a {} conducteurs	Ningún artículo de cable de la lista tiene {} conductores
+No cable part of the list with {} cores and enough cross-section is for {} V	Kein Kabelartikel der Liste mit {} Adern und ausreichendem Querschnitt ist für {} V	Aucun article de câble de la liste à {} conducteurs et de section suffisante n'est prévu pour {} V	Ningún artículo de cable de la lista con {} conductores y sección suficiente es para {} V
+No cable part of the list with {} cores has at least {} mm²	Kein Kabelartikel der Liste mit {} Adern hat mindestens {} mm²	Aucun article de câble de la liste à {} conducteurs n'a au moins {} mm²	Ningún artículo de cable de la lista con {} conductores tiene al menos {} mm²
 No check scheme is named {}	Kein Prüfschema heißt {}	Aucun schéma de vérification ne s'appelle {}	Ningún esquema de comprobación se llama {}
 No checkpoint {}	Kein Zwischenstand {}	Aucun point de contrôle {}	No hay punto de control {}
 No comparison scheme {}	Kein Vergleichsschema {}	Aucun schéma de comparaison {}	No hay esquema de comparación {}
