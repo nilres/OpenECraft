@@ -140,7 +140,7 @@ mod srgb;
 
 /// What the file is to be besides a drawing.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct Options {
+pub struct Options<'a> {
     /// PDF/A-3b: embedded fonts, XMP metadata, sRGB output intent.
     pub pdfa: bool,
     /// Optional content groups (layers) a viewer can switch.
@@ -152,6 +152,8 @@ pub struct Options {
     /// What a viewer shows of a page a link to a place on it opens.
     pub zoom: LinkZoom,
     pub bookmarks: Bookmarks,
+    /// The text of the bookmark of a page, with the placeholders of title blocks; empty: its full name and description.
+    pub bookmark_text: &'a str,
 }
 
 /// The zoom of links that lead to a place on a page.
@@ -898,6 +900,15 @@ fn outline_nodes(prj: &Project, sel: &[usize]) -> Vec<Outline> {
         .collect()
 }
 
+/// The text of the bookmark of page `i`, in one line: what `pattern` gives, without a value the full name and the description.
+fn page_title(prj: &Project, i: usize, pattern: &str) -> String {
+    let own = openecraft_core::forms::fill(pattern, prj, i).split_whitespace().collect::<Vec<_>>().join(" ");
+    if own.is_empty() {
+        return format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string();
+    }
+    own
+}
+
 /// The bookmarks of the pages `sel` in a group per page type.
 fn outline_by_type(prj: &Project, sel: &[usize]) -> Vec<Outline> {
     let mut groups: Vec<(String, String, Vec<Outline>)> = Vec::new();
@@ -1077,7 +1088,7 @@ fn page_ids(prj: &Project, sel: &[usize]) -> Vec<u64> {
 }
 
 fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> String {
-    let Options { pdfa, layers, output, paper, zoom, bookmarks } = options;
+    let Options { pdfa, layers, output, paper, zoom, bookmarks, bookmark_text } = options;
     let idx = &an.index;
     let pages: Vec<PdfDraw> = sel
         .iter()
@@ -1101,7 +1112,8 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
         ids: page_ids(prj, sel),
         paper,
-        titles: sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
+        // A pattern can name the columns of the pages: counted once.
+        titles: openecraft_core::frame::with_column_offsets(prj, || sel.iter().map(|&i| page_title(prj, i, bookmark_text)).collect()),
         nodes: match bookmarks {
             Bookmarks::Structure => outline_nodes(prj, sel),
             Bookmarks::PageType => outline_by_type(prj, sel),
