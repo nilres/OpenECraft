@@ -47,7 +47,7 @@ fn check_numbers(prj: &Project) -> Vec<Issue> {
 /// languages, settings), else the trade of what it checks.
 pub fn trade_of(check: &str) -> &'static str {
     match check {
-        "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags"
+        "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags" | "tag_adoption"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "bill_numbers" | "monitored_parts" | "symbol_inputs" | "macro_values" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_data" => "mechanical",
@@ -152,6 +152,7 @@ pub fn builtin() -> Vec<Check> {
             },
         )
         .explained(tr_const!("The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.")),
+        reading("tag_adoption", tr_const!("Adopted tags"), &[Area::Pages, Area::Rest, Area::Info], |prj, _| openecraft_core::adoption::problems(prj)).explained(tr_const!("A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.")).comparing(|prj| openecraft_core::settings::resolve(prj, openecraft_core::settings::SEARCH_DIRECTION).0),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
         reading("bill_numbers", tr_const!("Position numbers of the bill of materials"), &[Area::PagesRead, Area::Rest, Area::Layout, Area::Parts, Area::IndexRead, Area::Connections, Area::Ends, Area::Wiring, Area::Routing], |prj, rd| {
             // Most projects have none: nothing is counted for them.
@@ -1341,8 +1342,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, a connection on a core of another pair than its
-/// definition point names, and what does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, a connection
+/// on a core of another pair than its definition point names, and what does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1386,6 +1387,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
         }
     }
+    v.extend(openecraft_core::shield_symbol::problems(prj, connections));
     for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }

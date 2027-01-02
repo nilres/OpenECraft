@@ -1698,7 +1698,7 @@ pub enum LinkProblem {
 
 /// The kinds of jumper connection point `point` of `s` takes (attribute `jumper_kinds`): those set
 /// on it, for point 0 (the terminal as a whole) those of all its points; empty: any.
-fn accepted_kinds(prj: &Project, s: &SymbolInst, point: u32) -> Vec<String> {
+pub(crate) fn accepted_kinds(prj: &Project, s: &SymbolInst, point: u32) -> Vec<String> {
     let Some(def) = prj.symbol(&s.sym) else { return Vec::new() };
     let pins: Vec<usize> = match point {
         0 => (0..def.pins.len()).collect(),

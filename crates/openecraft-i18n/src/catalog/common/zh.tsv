@@ -58,6 +58,7 @@ Bold	粗体
 Bottom	底板
 Bottom with removable gland plate	带可拆卸法兰板的底板
 Brake	制动器
+Break point	断开点
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
@@ -137,6 +138,7 @@ Connected to	连接到
 Connecting…	正在连接…
 Connection class	连接类别
 Connection class {} already exists	连接类别 {} 已存在
+Connection definition point	连接定义点
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
@@ -289,6 +291,7 @@ Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Fluid power	流体动力
 Format	格式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
 Frame	外框
 Frequency	频率
@@ -347,6 +350,7 @@ Inch	英寸
 Incomplete	不完整
 Info	信息
 Input	输入
+Input bytes	输入字节
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
 Inspector	检验员
@@ -581,6 +585,7 @@ Not a title block file: {}	不是标题栏文件：{}
 Not a valid part: {}	不是有效的部件：{}
 Not a valid rule set file: {}	不是有效的规则集文件：{}
 Not applicable	不适用
+Not imported	未导入
 Not in the schematic	不在原理图中
 Not passed	未通过
 Not placed	未放置
@@ -622,6 +627,7 @@ Other aspect	其他方面
 Outer diameter	外径
 Outline	轮廓
 Output	输出
+Output bytes	输出字节
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
@@ -900,6 +906,7 @@ Site	场地
 Site plan	场地平面图
 Size	大小
 Slot	槽
+Slot number	插槽编号
 Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
@@ -1013,6 +1020,7 @@ To check	待检查
 Tools	刀具
 Top	顶部
 Total	合计
+Total quantity	总数量
 Total weight	总重量
 Transformer	变压器
 Tutorial	教程
@@ -1069,6 +1077,8 @@ User name	用户名
 Users	用户
 VAT ID	增值税号
 Value	值
+Value set	值集
+Values	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本
