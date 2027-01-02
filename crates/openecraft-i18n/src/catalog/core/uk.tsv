@@ -73,6 +73,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
 A template writes programs of sheets, not of copper bars	Шаблон записує програми для листів, а не для мідних шин
+A terminal has at most {} levels	Клема має щонайбільше {} рівнів
 A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
 A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
@@ -194,6 +195,7 @@ Beacon, rotating	Проблисковий маяк
 Bedroom	Спальня
 Belongs to	Належить до
 Bends	Згини
+Between 1 and {} terminals can be generated at once	За один раз можна створити від 1 до {} клем
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Між розділом і номером сторінки: нічого або один символ, що не є літерою, цифрою, пробілом чи /
 Bimetal switch NC	Біметалевий вимикач, розмикальний
 Bimetal switch NO	Біметалевий вимикач, замикальний
@@ -878,6 +880,8 @@ Generic digital module 8 inputs / 8 outputs	Універсальний диск�
 Generic digital output module 16 channels	Універсальний модуль дискретних виходів, 16 каналів
 Generic digital output module 8 channels	Універсальний модуль дискретних виходів, 8 каналів
 Generic function	Загальна функція
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Вкажіть принаймні одне позначення, наприклад 1 або 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Вкажіть або діапазон, або кількість клем
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню понад 1,5 m², більшу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню менше 0,005 m², меншу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire lights the room by way of the ceiling	Засліплення не оцінюється: світильник освітлює приміщення через стелю
@@ -2457,6 +2461,7 @@ The netlist has no component {} with connected pins	Список з’єднан
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
 The number of the simulation step is too large: {}	Завелике число в кроці симуляції: {}
+The number of {} is too large to count up	Номер у {} завеликий для збільшення
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
@@ -2960,6 +2965,7 @@ yellow	жовтий
 {} % on half of the working plane	{} % на половині робочої площини
 {} % on half of the working plane: {} lx at {} lx outside	{} % на половині робочої площини: {} lx за {} lx зовні
 {} (multi-line)	{} (багатолінійна)
+{} (not placed)	{} (не розміщено)
 {} (rear)	{} (ззаду)
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
@@ -3004,6 +3010,7 @@ yellow	жовтий
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
+{} has no number to count up	У {} немає номера для збільшення
 {} has no part {}	У {} немає виробу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
@@ -3262,6 +3269,7 @@ yellow	жовтий
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
+{}: terminal {} would be there twice	{}: клема {} була б там двічі
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} має розмір {} мм, корпус {} мм: вона не використовується, 3D-вигляд показує прості стінки
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система збірних шин з {} шинами з'єднує {} провідники ({}): коротке замикання
@@ -3291,6 +3299,7 @@ yellow	жовтий
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: історію проєкту не вдається прочитати повністю, і проєкт міг видалити цей елемент. Його буде взято, лише якщо ви його виберете
 {}: the labels of the two symbols differ	{}: мітки двох символів різняться
 {}: the layer has no name	{}: шар не має назви
+{}: the level comes from the place in the pattern, not from the designation	{}: рівень визначається місцем у шаблоні, а не позначенням
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних
@@ -3375,12 +3384,3 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
-A terminal has at most {} levels	Клема має щонайбільше {} рівнів
-Between 1 and {} terminals can be generated at once	За один раз можна створити від 1 до {} клем
-Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Вкажіть принаймні одне позначення, наприклад 1 або 1, 1a, 1b, 1PE
-The number of {} is too large to count up	Номер у {} завеликий для збільшення
-{} (not placed)	{} (не розміщено)
-{} has no number to count up	У {} немає номера для збільшення
-{}: terminal {} would be there twice	{}: клема {} була б там двічі
-{}: the level comes from the place in the pattern, not from the designation	{}: рівень визначається місцем у шаблоні, а не позначенням
-Give either a range or the number of terminals	Вкажіть або діапазон, або кількість клем
