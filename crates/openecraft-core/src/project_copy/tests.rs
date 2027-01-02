@@ -64,6 +64,15 @@ fn a_header_copy_keeps_the_standards_of_the_project() {
     assert_eq!(header.standards, prj.standards);
 }
 
+/// Its parts would stand in the report without a position, as no number was given for them.
+#[test]
+fn a_header_copy_leaves_the_position_numbers_of_the_bill_behind() {
+    let mut prj = project();
+    prj.bill_numbers.numbers.insert("A.1".into(), 7);
+    assert!(copy(&prj, Scope::HeaderOnly).bill_numbers.is_empty());
+    assert_eq!(copy(&prj, Scope::WithoutReports).bill_numbers, prj.bill_numbers);
+}
+
 #[test]
 fn a_copy_without_any_page_left_has_an_empty_one() {
     let mut prj = Project::new_default();
