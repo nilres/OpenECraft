@@ -55,7 +55,7 @@ pub fn of_device(prj: &Project, tag: &str) -> Vec<FunctionText> {
             representation: representation::placed_type(prj, p, s).key,
             label: s.label.clone(),
             pins: s.pins.iter().filter(|p| !p.is_empty()).cloned().collect(),
-            position: format!("{}{}", structure::page_designation(&prj.pages[p]), frame::cross_reference_in(prj, at, p, &prj.pages[p].name, s.pos)),
+            position: format!("{}{}", structure::page_designation(&prj.pages[p]), frame::cross_reference_in(prj, at, p, &prj.pages[p].name, s.pos, false)),
             inherited: if text.is_empty() { properties::shown_function_text(prj, p, s).to_string() } else { String::new() },
             text,
             released: released.contains_key(&s.id),
