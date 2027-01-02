@@ -217,11 +217,11 @@ pub struct App {
     function_texts: Option<function_texts_ui::Draft>,
     rename_cable: Option<cable_rename::Draft>,
     /// The Generate cables dialog.
-    cable_gen: cablegen_ui::CableGen,
+    cable_gen: Box<cablegen_ui::CableGen>,
     /// The Select cable parts dialog.
-    cable_selection: cable_selection_ui::CablePartSelection,
+    cable_selection: Box<cable_selection_ui::CablePartSelection>,
     /// The Number cables dialog.
-    cable_numbering: cable_numbering_ui::CableNumbering,
+    cable_numbering: Box<cable_numbering_ui::CableNumbering>,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
     /// The pane Bulk replace symbols.

@@ -165,6 +165,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The terminal types *Switching* and *Diode* (`terminal.type`, F08.2); 0.1.8 keeps the value and does not offer it.
 - The PLC address and the type of a terminal in a report definition (`plc_address`, F08.14; `type`, F08.2) and as columns a report form names; 0.1.8 keeps the names, shows an error in such a column of a definition and leaves those of a form out.
 - The terminals drawn open (`SymbolInst::opened`, F08.8).
+- The terminals with swapped sides (`SymbolInst::sides_swapped`, F08.3).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
 - The numbering scheme pasted terminals and pins take (`DeviceTags::member_scheme`, F08.13), left out without one.
@@ -182,6 +183,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
 - The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
 - The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
+- The core pair a connection definition point asks for (`ConnDef::pair`, F06.6).
 
 **Cables and routes**
 
