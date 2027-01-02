@@ -747,6 +747,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Kaçış yolu {}: acil durum işletiminde orta şeridinin en karanlık noktasında {} lx, istenen {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Kaçış yolu {}: {} m'si seviyesinin odalarının dışında veya mobilya içinde kalır ve hesaplanmaz
 Estimated	Tahmini
+Evenly spaced	Eşit aralıklı
 Every page and all data of the project	Projenin tüm sayfaları ve tüm verileri
 Every page but the report pages; the report blocks stay to generate them again	Rapor sayfaları dışındaki tüm sayfalar; rapor blokları onları yeniden oluşturmak için kalır
 Every wire of the list was exported already and has not changed since	Listedeki her tel zaten dışa aktarıldı ve o zamandan beri değişmedi
@@ -831,6 +832,8 @@ Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
 Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
+Form of the report {}: nothing fills in the placeholder {}	Rapor formu {}: {} yer tutucusunu hiçbir şey doldurmuyor
+Form of the report {}: the report has no column {}	Rapor formu {}: raporda {} sütunu yok
 Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
 Forms documentation	Form dokümantasyonu
@@ -1224,6 +1227,7 @@ Machine number	Makine numarası
 Macro {} comes from standard {}, further down the list than {}	Makro {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
 Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {} sürümü var (sayfa {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: birden çok sayfalı bir makronun parametreleri veya bileşenleri olamaz
 Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
@@ -1536,6 +1540,7 @@ Observer {}	Gözlemci {}
 Octagon	Sekizgen
 Of the free space	Boş alanın
 Of the nearest rail or duct	En yakın rayın veya kanalın
+Of the whole face	Tüm yüzeyin
 Office	Ofis
 Ohm	Ohm
 Ohmmeter	Ohmmetre
@@ -1757,6 +1762,7 @@ Pipe	Boru
 Piston diameter	Piston çapı
 Piston rod diameter	Piston kolu çapı
 Placed macros	Yerleştirilen makrolar
+Placeholders and columns of the forms	Formların yer tutucuları ve sütunları
 Planned	Planlandı
 Plant	Tesis
 Plant number	Tesis numarası
@@ -1768,6 +1774,7 @@ Plate {}	Plaka {}
 Plot frame documentation	Çizim çerçevesi dokümantasyonu
 Plot frame of the page	Sayfanın çizim çerçevesi
 Plot frame {} comes from standard {}, further down the list than {}	Çizim çerçevesi {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
+Plot frame {}: nothing fills in the placeholder {}	Çizim çerçevesi {}: {} yer tutucusunu hiçbir şey doldurmuyor
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
@@ -1874,7 +1881,9 @@ Project property of the property database (by key)	Özellik veritabanının proj
 Project revision	Proje revizyonu
 Project symbols	Proje sembolleri
 Proof test interval	Periyodik test aralığı
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Bir cihazın sayfasındaki özellikleri sırasıyla, ; ile ayrılmış, ad veya özellik anahtarıyla, her biri = sonrasında kendi adıyla, örn. device.description=Amaç (varsayılan: cihazda ayarlananlar)
 Properties of an IFC file (.ifc)	Bir IFC dosyasının özellikleri (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Bir cihazın sayfasındaki her parçanın özellikleri (device_properties gibi), örn. part.manufacturer; part.price (varsayılan: teknik veriler, fiyatlar ve tedarikçiler olmadan)
 Prospective short-circuit current	Beklenen kısa devre akımı
 Protection against electric shock: the measures and their components	Elektrik çarpmasına karşı koruma: önlemler ve bileşenleri
 Protection class	Koruma sınıfı
@@ -2115,11 +2124,14 @@ Scenario	Senaryo
 Scenario step	Senaryo adımı
 Schematic (multi-line)	Şema (çok hatlı)
 Schematic A4 portrait	Şema A4 dikey
+Scheme {} of the report {}: nothing fills in the placeholder {}	Şema {}, rapor {}: {} yer tutucusunu hiçbir şey doldurmuyor
+Scheme {} of the report {}: the report has no column {}	Şema {}, rapor {}: raporda {} sütunu yok
 Screen fabric, 5 % open	Screen kumaş, % 5 açık
 Search direction of tag adoption	Etiket alma için arama yönü
 Second	Saniye
 Second end only	Yalnızca ikinci uç
 Secondary voltage	Sekonder gerilim
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sırasıyla cihaz sayfalarının bölümleri, virgülle ayrılmış: properties, parts, placements (varsayılan: tümü)
 Segment definitions	Segment tanımları
 Segregation: {} run together with power conductors over {} mm	Ayırma: {}, {} mm boyunca güç iletkenleriyle birlikte geçiyor
 Selective up to (A)	Şu değere kadar seçici (A)
@@ -2192,6 +2204,7 @@ Short circuit between {} and {}	{} ile {} arasında kısa devre
 Short circuit between {} and {} through {}	{} ile {} arasında {} üzerinden kısa devre
 Shut-off valve	Kesme vanası
 Side of the connection point designations	Bağlantı noktası tanımlarının tarafı
+Side panel	Yan panel
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinyal
 Signal and operating devices	Sinyal ve kumanda cihazları
@@ -2266,6 +2279,7 @@ Square metre	Metrekare
 Square millimetre	Milimetrekare
 Stainless steel	Paslanmaz çelik
 Stainless steel V4A	Paslanmaz çelik V4A
+Stamp: nothing fills in the placeholder {}	Damga: {} yer tutucusunu hiçbir şey doldurmuyor
 Star	Yıldız
 Star contactor	Yıldız kontaktörü
 Star time	Yıldız süresi
@@ -2329,6 +2343,9 @@ Suitable for drag chains	Enerji zincirine uygun
 Sum	Toplam
 Sun {} h a year, {} h where it shines longest	Güneş yılda {} sa, en uzun parladığı yerde {} sa
 Supplementary bonding	Tamamlayıcı eş potansiyel kuşaklama
+Supplementary field of the page's document kind (structure management)	Sayfanın belge türünün ek alanı (yapı yönetimi)
+Supplementary field of the page's function (structure management)	Sayfanın fonksiyonunun ek alanı (yapı yönetimi)
+Supplementary field of the page's location (structure management)	Sayfanın konumunun ek alanı (yapı yönetimi)
 Supplementary fields	Ek alanlar
 Suppliers	Tedarikçiler
 Supply and metering	Besleme ve ölçüm
@@ -2420,6 +2437,9 @@ Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaik
 Text file	Metin dosyası
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Her sayfanın yer imi metni, antet yer tutucularıyla, örn. {sheet} {page.description}; {prop:…} sayfanın veya projenin herhangi bir özelliği için (varsayılan: tam sayfa adı ve açıklama)
 Text sizes are heights of the capitals (ISO 3098)	Metin boyutları büyük harf yükseklikleridir (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Makinenin her telin sonuna bastığı metin (text_from gibi)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Makinenin her telin başına bastığı metin, örn. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} ve {section} telin değerlerini temsil eder
+Text the machine prints between the ends of every wire (as text_from)	Makinenin her telin uçları arasına bastığı metin (text_from gibi)
 Texts of further placements dropped, as their functions have others: {}	Fonksiyonlarında başka metinler olduğundan ek yerleştirmelerin metinleri silindi: {}
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2468,6 +2488,7 @@ The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fa
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
+The device pages have the property {} twice	Cihaz sayfalarında {} özelliği iki kez var
 The drawing has more than one symbol (block OEC_SYMBOL)	Çizimde birden fazla sembol var (OEC_SYMBOL bloğu)
 The drawing has more than {} MB	Çizim {} MB'den büyük
 The drawing has more than {} points	Çizimde {} noktadan fazlası var
@@ -2533,6 +2554,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} m
 The machine cannot be read: {}	Makine okunamıyor: {}
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The macro {} holds several pages: it can only be inserted as pages	{} makrosu birden çok sayfa içeriyor: yalnızca sayfalar olarak eklenebilir
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Parçanın {} makrosu, {} standardındaki başka bir makroyla aynı adı taşıyor: makro kutularını güncellemek çizimini değiştirir
 The maintenance factor is above 0 and at most 1	Bakım faktörü 0'ın üzerinde ve en çok 1'dir
 The matching key {} cannot be computed for {}: {}	{} eşleştirme anahtarı {} için hesaplanamıyor: {}
@@ -2640,6 +2662,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The section needs a name	Bölümün bir ada ihtiyacı var
 The segment {} has no length to split there	Bölüm {} orada ayrılacak uzunluğa sahip değil
+The selection has no hole or cutout to make	Seçimde yapılacak delik veya kesim yok
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin
@@ -2701,6 +2724,7 @@ This project is not a subproject	Bu proje bir alt proje değil
 This quantity is counted by the program: change what it counts	Bu miktarı program sayar: saydığı şeyi değiştirin
 Thousand circular mils	Bin dairesel mil
 Threads	Dişler
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Her sembolde üç bağlantı: solda cihazının sonraki yerine, sağda öncekine, ortada ana fonksiyona, oradan cihazın sayfasına (device_pages ile)
 Through hole	Geçiş deliği
 Through hole with nut	Somunlu geçiş deliği
 Through-beam receiver, 3-wire	Karşılıklı tip alıcı, 3 telli
@@ -2728,6 +2752,7 @@ Timer coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Timer relay coil, off-delay	Zaman rölesi bobini, düşmede gecikmeli
 Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
+Title block {}: nothing fills in the placeholder {}	Antet {}: {} yer tutucusunu hiçbir şey doldurmuyor
 Title blocks and report forms	Antetler ve rapor formları
 Title page	Başlık sayfası
 To order	Sipariş edilecek
@@ -2822,9 +2847,11 @@ Unknown object: {}	Bilinmeyen nesne: {}
 Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown page aspect: {}	Bilinmeyen sayfa yönü: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
+Unknown placeholder {} in the text of a wire, use {}	Bir telin metninde bilinmeyen yer tutucu {}, kullanılabilecekler: {}
 Unknown placeholder {} in the text of the bookmarks	Yer imi metninde bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown scope {}, use all or new	Bilinmeyen kapsam {}, all veya new kullanın
+Unknown section of the device pages: {}, use properties, parts or placements	Cihaz sayfalarının bilinmeyen bölümü: {}, properties, parts veya placements kullanın
 Unknown separator {}, use semicolon, comma or tab	Bilinmeyen ayırıcı {}, semicolon, comma veya tab kullanın
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown source {}, use panel, harness or all	Bilinmeyen kaynak {}, panel, harness veya all kullanın
@@ -3359,6 +3386,7 @@ yellow	sarı
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
+{}: no report has a scheme {}, so its pages take that of the report block	{}: hiçbir raporda {} şeması yok, bu yüzden sayfaları rapor bloğunun şemasını alır
 {}: no second program can cut the holding tabs, its program format names no path	{}: hiçbir ikinci program tutma köprülerini kesemez, program biçimi yol belirtmiyor
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: hiçbir ikinci program tutma köprülerini kesemez, şablonda makineyi durduran bir satırı olan [rework] bölümü yok
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} önünde {1} mm servis alanı yok (kapı çok yakın)
