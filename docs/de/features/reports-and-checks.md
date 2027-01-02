@@ -48,6 +48,24 @@ diese Angabe hat keine Stückzahl, und die Stückliste nennt seine Meter. Berich
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
+**Klemmenplan nach Anschlüssen**: *Klemmenplan nach Anschlüssen* (`terminal_points`) hat eine Zeile für jedes Paar aus
+einem externen und einem internen Anschluss einer Klemme, eine Klemme mit vier Anschlüssen also zwei. Jede Zeile nennt beide
+Anschlüsse, was dort angeschlossen ist, und das Kabel mit der Ader. Ein Anschluss ohne Bezeichnung heißt nach seiner Nummer,
+einer ohne Verbindung hat kein Ziel. Eine Brücke ist kein Ziel: Ihre Nummer steht in der ersten Zeile der Klemme. Eine
+verteilt gezeichnete Klemme hat die Anschlüsse aller ihrer Teile. Eine Leiste, die aus dem Klemmenplan herausgelassen ist,
+fehlt auch hier.
+
+**Artikelstückliste, Stecker-, Firmen-, Symbol-, Formular-, Rahmen- und Optionenübersicht**:
+Die *Artikelstückliste (je Betriebsmittel)* (`device_parts_list`) hat eine Zeile für jeden Artikel
+bei dem Betriebsmittel, das ihn verwendet, darunter die Bestandteile einer Baugruppe: die
+Zeilen, die die Stückliste summiert. Die *Steckerübersicht* (`plug_overview`) listet die
+Stecker mit ihren Pins, den angeschlossenen und unbenutzten, Gegenstück und Artikeln.
+*Hersteller und Lieferanten* (`part_companies`) nennt die Firmen der verwendeten Artikel mit
+ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
+*Symbolübersicht* (`symbol_overview`), *Formulardokumentation* (`forms_overview`),
+*Plotrahmendokumentation* (`frame_overview`) und *Projektoptionenübersicht*
+(`options_overview`) listen, womit das Projekt gezeichnet ist und auf welchen Seiten.
+
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
 in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
 (offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede
@@ -156,6 +174,26 @@ eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Sei
 nehmen die Seiten dieses Betriebsmittels es statt des Schemas des Blocks, mit seinen Spalten, Zeilen je Seite und seinem
 Titel. Beim Schema des Blocks bleibt es, wenn der Bericht kein Schema dieses Namens hat oder jenes die Zeilen nach einer
 anderen Spalte gruppiert.
+
+**Namen, Beschreibungen und Struktur der Seiten eines Blocks**: *Seiten bei jedem Erzeugen
+nummerieren* zählt die Seiten ab der letzten Seite vor dem Block weiter: *Versatz* ist der
+Abstand zu ihr und *Nächstes Vielfaches von* rundet auf (Seite 12 mit 5 und 10 ergibt
+20), für die erste Seite oder mit *Versatz für jede Gruppe* für jede Leiste, jeden Stecker
+oder jedes Kabel; weitere Seiten einer Gruppe bekommen die nächsten Nummern oder werden
+Unterseiten (`20.1`). Ohne sie behalten die Seiten ihre Namen. Die *Seitenbeschreibung*
+nimmt die Platzhalter `{report}`, `{group}`, `{from}` und `{to}` (die Gruppe der ersten und
+letzten Zeile der Seite), `{page}`, `{pages}` und die Spalten der Auswertung mit ihrer
+Überschrift, wie in der ersten Zeile: `{report} {from} – {to}`. *Seiten in der Struktur
+ihrer Gruppe* legt den Klemmenplan von `=A1+CAB1-X1` nach `=A1+CAB1`; ein Kennzeichen ohne
+Struktur bleibt bei der des Blocks. Der Befehl ist `set_report_block` mit `description`,
+`own_structure` und `numbering`.
+**Blöcke, die für manche Projekte gelten**: Die *Bedingung* eines Auswertungsblocks ist ein
+Format des Projekts (`project.name = "Line 1"`, jede Eigenschaft des Projekts). Ein Block,
+dessen Bedingung nicht wahr ist, hat keine Seiten; so kann ein Vorlagenprojekt zwei
+Deckblätter oder Stücklisten enthalten, und jedes Projekt erzeugt die für seinen Kunden oder
+seine Norm. Eine Bedingung, die scheitert, hält das Erzeugen mit ihrem Grund an und lässt
+die Seiten, wie sie sind. `generate_report_blocks kind=terminal_diagram` erzeugt alle Blöcke
+einer Auswertung neu.
 
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
