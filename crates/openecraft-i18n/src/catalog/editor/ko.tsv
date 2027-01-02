@@ -152,7 +152,9 @@ Active: a filter that is not active stays in the form and keeps every row	활성
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
 Add a command	명령 추가
+Add a fixing here	여기에 고정 추가
 Add a level	수준 추가
+Add a protection	보호 추가
 Add a spare terminal	예비 단자 추가
 Add a standard	표준 추가
 Add a target language to translate the project texts.	프로젝트 텍스트를 번역하려면 대상 언어를 추가하세요.
@@ -821,6 +823,7 @@ Delete template	템플릿 삭제
 Delete the group	그룹 삭제
 Delete the layer; its items move to the default layer	레이어 삭제. 레이어의 항목은 기본 레이어로 이동합니다
 Delete the property and all its values	속성 및 모든 값 삭제
+Delete the segment	세그먼트 삭제
 Delete the symbol {}?	심볼 {}을(를) 삭제하시겠습니까?
 Delete this view	이 보기 삭제
 Delete this workspace	이 작업 공간 삭제
@@ -1180,6 +1183,7 @@ Fit page	페이지 맞춤
 Fits {}	{}에 호환
 Fitted	장착됨
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	가로세로 비율을 유지하며 사각형에 맞춤(PNG, JPEG)
+Fixing {} added	고정 {} 추가됨
 Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
@@ -1333,6 +1337,7 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide harnesses	하네스 숨기기
 Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
@@ -1504,6 +1509,7 @@ Its pages replace the pages taken out	해당 페이지가 반출된 페이지를
 Its wires take their values from the potential or the project default again	해당 전선은 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Join collinear wires	동일 선상의 전선 결합
 Join identifiers that get the same text	같은 텍스트가 되는 식별자 합치기
+Join the segments here	여기서 세그먼트 연결
 Joins the identifier that exists	기존 식별자와 합쳐집니다
 Joins wire pieces in a line where nothing else connects (current page)	다른 연결이 없는 곳에서 일직선상의 전선 조각을 결합합니다(현재 페이지)
 Jumper {}	점퍼 {}
@@ -1511,6 +1517,7 @@ Jumps over the other:	다른 전선을 넘음:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	정션 박스, 고정 기기용 연결 박스 및 연기 감지기
 K, Q, MM …	K, Q, MM …
 Keep	유지
+Keep a wire out of it	전선이 지나지 않게 함
 Keep connections	연결 유지
 Keep its content	내용 유지
 Keep on this page	이 페이지에 유지
@@ -1566,7 +1573,9 @@ Layout checks	레이아웃 검사
 Layout properties	레이아웃 속성
 Layout space	레이아웃 공간
 Layout spaces	레이아웃 공간
+Lead a wire through it	전선 통과
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	여기의 점을 지나도록 경로를 지정: 끌어서 굽힘 반경을 유지하고 모든 것을 피해 전선, 케이블 또는 튜브를 다시 배선하십시오
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	3D 보기에서 설계된 하네스의 묶음을 표시하지 않음: 세그먼트, 보호 및 고정
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D 보기에서 방의 천장과 지붕 생략
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D 보기에서 모든 케이블 덕트의 덮개를 생략합니다: 안의 전선이 보입니다
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
@@ -1875,6 +1884,7 @@ New scenario	새 시나리오
 New schematic page	새 회로도 페이지
 New scheme	새 스키마
 New section	새 구역
+New segment to	새 세그먼트 대상
 New stair	새 계단
 New standard, e.g. acme	새 표준, 예: acme
 New sub-page	새 하위 페이지
@@ -1976,6 +1986,7 @@ No terminal strips: place terminals in a schematic first.	단자대 없음: 먼�
 No user symbols yet. Create one or copy a built-in symbol.	아직 사용자 심볼이 없습니다. 새로 만들거나 기본 제공 심볼을 복사하세요.
 No voltage: no source reaches this wire	전압 없음: 이 전선에 도달하는 전원이 없습니다
 Node	노드
+Node {} and segment {} added	노드 {} 및 세그먼트 {} 추가됨
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 None: it stays dark	없음: 어두운 상태로 남습니다
@@ -2431,6 +2442,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	속성 그룹
 Property placement	속성 배치
 Property removed with {} values	값 {}개와 함께 속성을 제거했습니다
+Protection {} added	보호 {} 추가됨
 Publish	게시
 Punch of the size, else contour	크기에 맞는 펀치, 없으면 윤곽
 Punching code	펀칭 코드
@@ -2679,6 +2691,7 @@ Routing around symbols	심볼 우회 경로 설정
 Routing path	배선 경로
 Routing path {} – double-click or Enter to finish	배선 경로 {} – 두 번 클릭하거나 Enter로 완료
 Routing paths	배선 경로
+Routing rule set for the wire {}	전선 {}에 대한 배선 규칙 설정됨
 Routing the cables and wires again… the routes shown are from before the last change	케이블과 전선을 다시 배선하는 중… 표시된 경로는 마지막 변경 이전의 것입니다
 Row	행
 Row distance	열 간격
@@ -2806,8 +2819,11 @@ Sector	부채꼴
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
+Segment {} added	세그먼트 {} 추가됨
+Segment {} deleted	세그먼트 {} 삭제됨
 Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
 Segments	구간
+Segments joined to {}	세그먼트를 {}(으)로 연결함
 Segregation	분리
 Segregation factor	분리 계수
 Select / move (Esc)	선택 / 이동(Esc)
@@ -3018,6 +3034,7 @@ Spline	스플라인
 Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
+Split the segment here	여기서 세그먼트 분할
 Stamp	도장
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기

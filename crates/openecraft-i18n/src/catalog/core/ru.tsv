@@ -2099,6 +2099,7 @@ Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
 Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
 Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
+Several copper bars are named {}: use the id	Несколько медных шин имеют имя {}: используйте ID
 Several pages would have the same full name: {}. Rename or renumber them first	У нескольких листов было бы одинаковое полное имя: {}. Сначала переименуйте или перенумеруйте их
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
@@ -2343,6 +2344,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2462,6 +2464,8 @@ The mounting plate of {} does not fit into {}	Монтажная панель и
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
+The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
@@ -2503,9 +2507,11 @@ The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no ID yet, by which its wires are recognised: save it first	У проекта ещё нет ID, по которому узнаются его провода: сначала сохраните его
+The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
+The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
@@ -2540,6 +2546,7 @@ The scale must be greater than 0	Масштаб должен быть больш
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
 The section needs a name	Разделу нужно имя
+The segment {} has no length to split there	У сегмента {} там нет длины для разделения
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК
@@ -2713,6 +2720,7 @@ Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
 Unknown settings level: {}	Неизвестный уровень настроек: {}
@@ -3012,6 +3020,7 @@ yellow	жёлтый
 {} has an unknown placeholder. Known are: {}	{} содержит неизвестный заполнитель. Известны: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
+{} has no copper bars	{}: нет медных шин
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}

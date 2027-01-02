@@ -2103,6 +2103,7 @@ Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
 Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
+Several copper bars are named {}: use the id	Flere kobberskinner hedder {}: brug ID'et
 Several pages would have the same full name: {}. Rename or renumber them first	Flere sider ville få samme fulde navn: {}. Omdøb eller omnummerér dem først
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
@@ -2348,6 +2349,7 @@ Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Tessellation quality of imported 3D models	Tesselleringskvalitet for importerede 3D-modeller
 Text file	Tekstfil
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst på bogmærket for hver side med tegningshovedernes pladsholdere, f.eks. {sheet} {page.description}; {prop:…} for enhver egenskab ved siden eller projektet (standard: sidens fulde navn og beskrivelsen)
 Text sizes are heights of the capitals (ISO 3098)	Tekststørrelser er versalhøjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Tekster fra yderligere placeringer kasseret, da deres funktioner har andre: {}
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
@@ -2467,6 +2469,8 @@ The mounting plate of {} does not fit into {}	Monteringspladen fra {} passer ikk
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
+The node {} does not lie between two segments	Knuden {} ligger ikke mellem to segmenter
+The node {} has connectors: its segments end there	Knuden {} har stik: dens segmenter ender der
 The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
@@ -2508,9 +2512,11 @@ The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
 The project has no ID yet, by which its wires are recognised: save it first	Projektet har endnu intet ID, som dets ledninger genkendes på: gem det først
+The project has no copper bars	Projektet har ingen kobberskinner
 The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
+The project has several copper bars: name one	Projektet har flere kobberskinner: angiv en
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
@@ -2545,6 +2551,7 @@ The scale must be greater than 0	Målestokken skal være større end 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
 The section needs a name	Afsnittet skal have et navn
+The segment {} has no length to split there	Segmentet {} har ingen længde at dele der
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
@@ -2717,6 +2724,7 @@ Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
 Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
+Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
@@ -3016,6 +3024,7 @@ yellow	gul
 {} has an unknown placeholder. Known are: {}	{} har en ukendt pladsholder. Kendte er: {}
 {} has neither a light distribution nor a luminous flux	{} har hverken lysfordeling eller lysstrøm
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
+{} has no copper bars	{} har ingen kobberskinner
 {} has no door or window {}	{} har ingen dør eller vindue {}
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}

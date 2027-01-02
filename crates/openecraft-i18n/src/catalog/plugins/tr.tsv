@@ -475,6 +475,8 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Hataları düzelt
 Fixes the errors of the project check one after the other	Proje kontrolünün hatalarını birbiri ardına düzeltir
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Virgülle ayrılmış işaretler: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Bir bakır baranın açınımı (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Tüm bakır baraların açınımları (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Düz çatılar ve arazi tipi: modüllerin baktığı yön, derece, yukarıdan bakıldığında saat yönünün tersine (0: +z yönüne)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Bir sembol için: yerine çizildiği, programla gelen sembolün anahtarı, ör. coil; ikisinin de aynı bağlantı noktalarına sahip olması gerekir
 Forgets the manual order of the pins of a plug: they follow their designations	Bir fişin pinlerinin elle verilen sırasını unutur: pinler tanımlarına göre sıralanır
@@ -949,6 +951,7 @@ Name of the segment	Segmentin adı
 Name of the title block (with page_type: empty removes the choice)	Antedin adı (page_type ile: boş seçimi kaldırır)
 Name of the view definition	Görünüm tanımının adı
 Name of the work area	Çalışma alanının adı
+Name or id of the copper bar (default: the only one of the project)	Bakır baranın adı veya kimliği (varsayılan: projedeki tek bara)
 Name or id; the tag for places	Ad veya kimlik; yerleşimler için etiket
 Name placed by hand: X offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden X uzaklığı
 Name placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden Y uzaklığı
@@ -988,7 +991,6 @@ No connection class {}	{} bağlantı sınıfı yok
 No connection point {} on this page	Bu sayfada {} bağlantı noktası yok
 No connection symbol with id {}	{} kimlikli bağlantı sembolü yok
 No control point {}	Ara nokta yok: {}
-No copper bar {}	{} bakır barası yok
 No device description {}	{} cihaz tanımı yok
 No device group {}	{} cihaz grubu yok
 No dimension x1,y1,x2,y2 in mm: {}	mm olarak x1,y1,x2,y2 ölçüsü değil: {}

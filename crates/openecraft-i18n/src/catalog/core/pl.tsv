@@ -2114,6 +2114,7 @@ Setting range	Zakres nastawy
 Setting range of the motor protection switch	Zakres nastawy wyłącznika silnikowego
 Setting {} takes a single value, not a list or an object: its value is left out	Ustawienie {} przyjmuje jedną wartość, nie listę ani obiekt: jego wartość jest pomijana
 Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
+Several copper bars are named {}: use the id	Kilka szyn miedzianych ma nazwę {}: użyj ID
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
 Several pages would have the same full name: {}. Rename or renumber them first	Kilka stron miałoby tę samą pełną nazwę: {}. Najpierw zmień ich nazwy lub numery
@@ -2362,6 +2363,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst zakładki każdej strony z symbolami zastępczymi tabliczek rysunkowych, np. {sheet} {page.description}; {prop:…} dla dowolnej właściwości strony lub projektu (domyślnie: pełna nazwa strony i opis)
 Text sizes are heights of the capitals (ISO 3098)	Rozmiary tekstów są wysokościami wielkich liter (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
@@ -2483,6 +2485,8 @@ The mounting plate of {} does not fit into {}	Płyta montażowa z {} nie mieści
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
+The node {} does not lie between two segments	Węzeł {} nie leży między dwoma odcinkami
+The node {} has connectors: its segments end there	Węzeł {} ma złącza: jego odcinki tam się kończą
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
@@ -2524,9 +2528,11 @@ The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
 The project has no ID yet, by which its wires are recognised: save it first	Projekt nie ma jeszcze ID, po którym rozpoznaje się jego przewody: najpierw go zapisz
+The project has no copper bars	Projekt nie ma szyn miedzianych
 The project has no device of this tag	Projekt nie ma urządzenia o tym oznaczeniu
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
+The project has several copper bars: name one	Projekt ma kilka szyn miedzianych: podaj jedną
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
@@ -2561,6 +2567,7 @@ The scale must be greater than 0	Skala musi być większa od 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekcja [mill_lift] musi podnieść narzędzie w wierszu przed {x} i {y} oraz opuścić je w wierszu po nich
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The section needs a name	Sekcja musi mieć nazwę
+The segment {} has no length to split there	Odcinek {} nie ma tam długości do podziału
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2735,6 +2742,7 @@ Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
 Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
+Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
 Unknown scope {}, use all or new	Nieznany zakres {}, użyj all lub new
 Unknown settings level: {}	Nieznany poziom ustawień: {}
@@ -3034,6 +3042,7 @@ yellow	żółty
 {} has an unknown placeholder. Known are: {}	{} ma nieznany symbol zastępczy. Znane są: {}
 {} has neither a light distribution nor a luminous flux	{} nie ma ani rozsyłu światła, ani strumienia świetlnego
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
+{} has no copper bars	{} nie ma szyn miedzianych
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}

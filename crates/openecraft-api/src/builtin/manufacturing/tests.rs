@@ -413,6 +413,28 @@ fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
     assert_eq!(text(&prj, "nc_dxf", json!({})), before);
 }
 
+/// One bar or all of them as DXF, of the command line and every other front end.
+#[test]
+fn copper_bars_are_exported_flat() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let export = |prj: &Project, name: &str, args: Value| (p.exporter(name).unwrap().run)(prj, &an, &Args(args.as_object().unwrap())).map(|x| x.into_bytes());
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err(), "The project has no copper bars");
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1 -Q1", "segments": "100, 200", "bends": "90", "end_holes": 9 })).unwrap();
+    let one = export(&prj, "copper_bar_dxf", json!({})).unwrap();
+    let text = String::from_utf8(one.clone()).unwrap();
+    assert!(text.contains("\nHOLE_D9.0\n") && text.contains("\nBEND\n"));
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L2", "segments": "300" })).unwrap();
+    assert!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err().contains("several"));
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({ "bar": "L1 -Q1" })).unwrap(), one);
+    assert!(export(&prj, "copper_bar_dxf", json!({ "bar": "L9" })).is_err());
+    let files = openecraft_core::zip::read_zip(&export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB1" })).unwrap()).unwrap();
+    assert_eq!(files.iter().map(|f| f.0.as_str()).collect::<Vec<_>>(), ["L1__Q1_CAB1.dxf", "L2_CAB1.dxf"]);
+    assert_eq!(files[0].1, one);
+    assert!(export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB9" })).is_err());
+}
+
 #[test]
 fn the_next_tool_and_the_exceptions_are_set_by_commands() {
     let p = Plugins::new(Vec::<String>::new());

@@ -25,6 +25,19 @@ gaines et gaines thermorétractables sur (des parties de) segments, clips, colli
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
 
+La vue 3D de l'implantation d'armoire montre les torons des faisceaux dont la topologie est
+enregistrée : leurs segments à l'épaisseur de leur toron, avec leurs protections et
+fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y trouve et
+ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
+faisceaux* omet les torons.
+
+Le segment choisi montre des poignées : un nœud ou un point de sa courbe se déplace à la
+souris, aussi sur les points de montage d'une platine ou d'un élément ; un nœud sur un
+appareil suit l'appareil. Le menu contextuel divise le segment sous le pointeur, en joint
+deux à un nœud, en trace un nouveau depuis un nœud, ajoute une fixation ou une
+protection, ferme ou supprime le segment et y fait passer un fil ou l'en écarte (une
+règle de routage).
+
 Dans un faisceau placé dans une armoire, un câble passe dans le faisceau comme un tout : il
 compte avec son diamètre extérieur, ses conducteurs ont une seule longueur et les exports
 indiquent son blindage.

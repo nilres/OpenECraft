@@ -2948,6 +2948,7 @@ Setting {} takes a single value, not a list or an object: its value is left out	
 Setting {} takes a whole number from {} to {}: {} is read as {}	Asetus {} ottaa kokonaisluvun {} ja {} väliltä: {} luetaan arvona {}
 Several cables have the same tag, so the lists cannot tell which one a wire belongs to. Fix: give each its own tag, or delete the one that is left over.	Usealla kaapelilla on sama tunnus, joten luetteloista ei näe, mihin kaapeliin johto kuuluu. Korjaus: anna jokaiselle oma tunnus tai poista ylimääräinen.
 Several combinations fit: give a value for {}	Usea yhdistelmä sopii: anna arvo kohteelle {}
+Several copper bars are named {}: use the id	Usean kuparikiskon nimi on {}: käytä ID:tä
 Several pages are named {}, give the full name: {}	Usean sivun nimi on {}, anna koko nimi: {}
 Several pages are named {}, rename one of them	Usean sivun nimi on {}, nimeä yksi niistä uudelleen
 Several pages would have the same full name: {}. Rename or renumber them first	Usealla sivulla olisi sama koko nimi: {}. Nimeä tai numeroi ne ensin uudelleen
@@ -3255,6 +3256,7 @@ Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Test or derivation (10.10.2, 10.10.3)	Testaus tai johtaminen (10.10.2, 10.10.3)
 Text file	Tekstitiedosto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Jokaisen sivun kirjanmerkin teksti otsikkotaulujen paikkamerkeillä, esim. {sheet} {page.description}; {prop:…} mille tahansa sivun tai projektin ominaisuudelle (oletus: sivun koko nimi ja kuvaus)
 Text of the connected device	Kytketyn laitteen teksti
 Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
@@ -3588,6 +3590,8 @@ The netlist has no component {} with connected pins	Netlistassa ei ole komponent
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The new folder needs a name without / and \\	Uusi kansio tarvitsee nimen ilman merkkejä / ja \\
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
+The node {} does not lie between two segments	Solmu {} ei ole kahden osuuden välissä
+The node {} has connectors: its segments end there	Solmussa {} on liittimiä: sen osuudet päättyvät siihen
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
@@ -3684,10 +3688,12 @@ The project folder is too large for the daily backup (more than {} MB)	Projektik
 The project has another symbol of this name: this one is added beside it	Projektissa on jo toinen samanniminen symboli: tämä lisätään sen rinnalle
 The project has changes that are not committed: commit them first, then pull	Projektissa on muutoksia, joita ei ole commitoitu: tee commit ensin ja tee sitten pull
 The project has no ID yet, by which its wires are recognised: save it first	Projektilla ei ole vielä tunnusta, josta sen johdot tunnistetaan: tallenna se ensin
+The project has no copper bars	Projektissa ei ole kuparikiskoja
 The project has no device of this tag	Projektissa ei ole laitetta tällä tunnuksella
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
+The project has several copper bars: name one	Projektissa on useita kuparikiskoja: nimeä yksi
 The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}
 The project holds a number that is infinite or no number, from a file with one too large for its field or from another program. What is calculated from it cannot be right, and other checks may pass over it in silence; the project cannot be saved with it either. Fix: correct the value at the place named, or save a copy without it (Rescue copy).	Projekti sisältää luvun, joka on ääretön tai ei ole luku, kenttäänsä liian suuren luvun sisältävästä tiedostosta tai toisesta ohjelmasta. Siitä lasketut arvot eivät voi olla oikein, ja muut tarkistukset saattavat ohittaa sen hiljaisesti; projektia ei myöskään voi tallentaa sen kanssa. Korjaus: korjaa arvo mainitussa paikassa tai tallenna kopio ilman sitä (Pelastuskopio).
@@ -3766,6 +3772,7 @@ The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan o
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
 The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
 The section needs a name	Osio tarvitsee nimen
+The segment {} has no length to split there	Osuudella {} ei ole siinä jaettavaa pituutta
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
@@ -4056,6 +4063,7 @@ Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown paper format {}	Tuntematon paperikoko {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
+Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} kirjanmerkkien tekstissä
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
@@ -4523,6 +4531,7 @@ yellow	keltainen
 {} has neither a light distribution nor a luminous flux	{} ei ole valonjakoa eikä valovirtaa
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no accessory {}	Kohteella {} ei ole lisävarustetta {}
+{} has no copper bars	Kohteella {} ei ole kuparikiskoja
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
 {} has no expression	Kohteella {} ei ole lauseketta
 {} has no ferrule	Kohteella {} ei ole pääteholkkia
