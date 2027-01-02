@@ -56,7 +56,7 @@ fn fix(_: &Project, _: &Args) -> Result<String, String> {
 
 fn explain(prj: &Project, a: &Args) -> Result<String, String> {
     let page = a.req("page").trim();
-    let known = prj.pages.iter().any(|p| p.name == page || openecraft_core::structure::page_full_name(p) == page);
+    let known = prj.pages.iter().any(|p| p.name == page || prj.page_full_name(p) == page);
     if !known {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown page: {}", page)));
     }

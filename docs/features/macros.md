@@ -359,11 +359,13 @@ large tables draw only the visible rows. Sorting changes the view, not the proje
 description, part), connections (wire number, colour, cross-section, cable, core),
 terminals (strip, number, function text) and the inspection and test report (the
 results, one row per circuit; its data and visual inspection, one row per value) as
-rows; filter, edit cells in place, fill a
+rows; filter, edit cells in place (with the
+editors plugins have for the property of a column, see [Property editors](../plugins.md#property-editors)), fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
 spreadsheet (rows by key, only changed cells are applied; rows added without a key are not taken
 and are named); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
+The project parts are a table of their own: texts, numbers, price, electrical values, size and weight.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);

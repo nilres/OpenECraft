@@ -167,6 +167,7 @@ pub fn field_title(f: &str) -> String {
         "part" => tr("Part").into(),
         "tag" => tr("Device tag").into(),
         "id" => tr("ID of the other system").into(),
+        "position" => tr("Position number").into(),
         f => openecraft_core::schema::builtin_by_name(f).map(|d| d.title()).or_else(|| Field::from_code(f).map(|f| f.title().to_string())).unwrap_or_else(|| f.to_string()),
     }
 }

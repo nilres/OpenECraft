@@ -38,7 +38,14 @@ ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos d
 DC; se aceptan allí donde se indica un color de hilo (hilos, potenciales, valor por
 defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilos y el
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
-se puede eliminar.
+se puede eliminar. Los formatos de informe leen el nombre del color como `connection.color_name` (`list_connections` también lo da): los de
+IEC 60757 los traduce el programa, los del proyecto su diccionario.
+
+En un proyecto nuevo los valores por defecto del proyecto pasan a través de los potenciales: una conexión de un potencial definido toma
+del proyecto cada valor (color, sección, tipo de conductor, artículo) que no definen ni su hilo, ni su clase, ni el potencial. Un conductor
+de protección no toma ningún color por defecto. Un proyecto anterior sigue mostrando lo mismo hasta que se activa *Transmitir a través de
+los potenciales* en el panel Potenciales, que indica antes cuántas conexiones reciben otros valores; el comando `set_wire_defaults` admite
+`through_potentials`, y `dry_run` solo cuenta.
 
 ## Clases de conexión
 
@@ -58,6 +65,12 @@ en páginas publicadas pide la siguiente revisión. Las páginas copiadas a otro
 traen las clases que le faltan al destino. La comprobación señala los cables de una
 clase que el proyecto no tiene.
 
+El **tipo de conductor** y el **artículo** (referencia) de un hilo tienen valores por defecto en el mismo orden que el
+color: una clase de conexión, la definición del potencial y, para conexiones sin potencial definido, el proyecto
+(*Conexiones › Potenciales*, comandos `set_connection_class`, `set_potential` y `set_wire_defaults`) pueden nombrarlos. Un
+campo vacío de un hilo o de un punto de definición muestra el valor vigente y su procedencia. Los conductores de una manguera no toman
+ningún valor por defecto, porque su material es la manguera.
+
 ## Cables
 
 Definiciones de cable (identificador, tipo, conductores, sección, longitud, artículo del
@@ -74,6 +87,19 @@ seleccionado se pueden arrastrar a su sitio y conservan su desplazamiento desde 
 cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
+
+*Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
+extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
+que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
+extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
+
+**Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
+conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
+pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
+un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
+conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
+toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+conductores de reserva quedan libres.
 
 ## Definiciones de conexión y de cable
 
@@ -212,14 +238,21 @@ antiguo pasan a esos puntos al abrirlo. Cuando dos puntos de una conexión dan v
 distintos, como tras unir dos hilos, cuenta el punto más cercano al origen de la conexión;
 la comprobación *Puntos de definición contradictorios* (`conflicting_definition_points`)
 notifica la conexión una vez. Las propiedades del hilo muestran de dónde vienen el número y los valores
-de los puntos. Un
+de los puntos. La *Descripción* de un punto es una observación sobre su conexión, que los formatos de informe pueden mostrar. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
-los valores del punto. Una vez dibujada la conexión, la comprobación
-notifica el punto planificado, que ya no lee. La
+los valores del punto. La conexión dibujada entre ellos toma
+el punto con sus valores; la comprobación notifica un punto planificado que no pudo tomar, como en una página liberada. La
 comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
+
+Un punto de definición fija también el **tipo de conductor**, el **artículo** (la referencia del hilo) y la **longitud**
+en metros de su conexión. El tipo de conductor pasa a los hilos como el color; el artículo y la longitud se leen del
+punto. La longitud vale para una sola conexión: en hilos que comparten varias conexiones no se usa, y las listas
+dejan la longitud vacía. Los comandos que colocan o cambian puntos de definición y `update_connections` admiten
+`wire_type`, `part` y `length`; `list_connections` y los formatos de informe `connection.wire_type`,
+`connection.part` y `connection.length` los dan.
 
 Arrastrar la herramienta *Punto de definición de conexión* a través de varios hilos coloca un
 punto en cada uno. Los puntos quedan seleccionados: el color, la sección y la clase de conexión
@@ -314,6 +347,13 @@ hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
 
+## Cortar una sección
+
+*Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
+punto de interrupción con el siguiente número libre, y la sección se lleva un punto del mismo número en un hilo corto. Pegada en
+otra página está conectada como antes, y cada punto remite a su contraparte. El comando `move_circuit_section` hace ambas cosas en
+un paso, con un `prefix` para los números.
+
 ## Origen y destino
 
 Cada conexión va de un origen a un destino: el *De* y el *A* de la lista de
@@ -356,6 +396,25 @@ tampoco los puntos de interrupción (el hilo sigue en otra página). La lista de
 toma el número del hilo entre sus dos puntos de conexión, y un número escrito en las
 propiedades de un hilo o fijado por un punto de definición de conexión vale solo para
 ese hilo.
+
+El botón detrás del campo *Número de hilo* da el siguiente número libre: las últimas cifras del número contadas en adelante más allá de
+todos los números en uso, o con el campo vacío el primero libre de la numeración (comando `next_wire_number`). El panel *Conexiones* lista las
+conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen y destino, potencial, clase, cable o página.
+Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
+lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
+recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
+`add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
+puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
+la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
+puntos de conexión se rechazan.
+*Colocar en un hilo* en el menú de una conexión, o debajo de los valores de las elegidas, lleva sus datos a otro hilo del dibujo: haga clic en el
+hilo, y con varias conexiones elegidas en uno tras otro. Un punto de definición de conexión da allí a la conexión del hilo lo que
+está fijado en la colocada. Una conexión sin colocar queda entonces dibujada y ya no está entre las sin colocar; una dibujada conserva su número y su
+longitud (`place_connection`).
+Al revés, *Datos de una conexión existente* en las propiedades de un hilo o de un punto de definición de conexión lista las conexiones cuyos datos se
+pueden tomar: primero las que van entre los mismos puntos de conexión, luego las que tienen uno en común, luego las demás sin colocar. El punto de
+definición que hay allí los toma.
 
 ## Numeración
 
