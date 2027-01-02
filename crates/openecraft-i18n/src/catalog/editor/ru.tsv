@@ -1695,6 +1695,7 @@ Linked to this request	Связано с этим запросом
 Links between buildings	Связи между зданиями
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций
 List for	Список для
+List only these pages	Показать в списке только эти листы
 List projects	Список проектов
 Listening on {}	Прослушивание {}
 Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
@@ -2313,6 +2314,7 @@ Page list, devices, parts, panel layout and settings	Список листов, 
 Page name / number	Имя / номер листа
 Page numbers count	Нумерация листов
 Page of the target	Страница цели
+Page preview	Предпросмотр листов
 Page properties…	Свойства листа…
 Page template {} saved	Шаблон листа {} сохранён
 Page templates (JSON) from another project	Шаблоны листов (JSON) из другого проекта
@@ -2498,6 +2500,7 @@ Prefix by the kind of the target page	Префикс по виду целево�
 Press a key…	Нажмите клавишу…
 Pressure: {} bar	Давление: {} bar
 Preview	Предпросмотр
+Preview these pages	Предпросмотр этих листов
 Previous item	Предыдущий элемент
 Previous open pane	Предыдущая открытая панель
 Previous page tab	Предыдущая вкладка листа
@@ -2978,10 +2981,12 @@ Select device	Выбрать устройство
 Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
 Select on this page	Выделить на этом листе
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Выберите листы на панели «Листы» щелчком с Ctrl или Shift либо выберите «Предпросмотр этих листов» в меню листа или группы
 Select same type	Выделить тот же тип
 Select the devices to number on the page.	Выберите на листе устройства для нумерации.
 Select wire	Выбрать провод
 Select wires on this page	Выделить провода на этом листе
+Selected pages: {}	Выбрано листов: {}
 Selection ({})	Выделение ({})
 Selection: {}	Выделение: {}
 Selective up to (kA)	Селективно до (kA)
@@ -3036,6 +3041,7 @@ Shortest profile	Минимальная длина профиля
 Show	Показать
 Show a row of buttons for the view settings at the top of the 3D view	Показывать ряд кнопок настроек вида вверху 3D-вида
 Show all enclosures side by side at their places in the room	Показать все корпуса рядом на их местах в помещении
+Show all pages	Показать все листы
 Show all sections	Показать все разделы
 Show as list	Показать списком
 Show as tiles	Показать плитками
@@ -3136,6 +3142,7 @@ Slat distance	Расстояние между ламелями
 Slat width	Ширина ламелей
 Slot depth	Глубина штробы
 Slots	Слоты
+Small pictures of the pages selected in the Pages pane; a double click opens one	Небольшие изображения листов, выбранных на панели «Листы»; двойной щелчок открывает лист
 Small points	Мелкие точки
 Smallest	Наименьшее
 Smallest cross-section of control circuits	Наименьшее сечение цепей управления

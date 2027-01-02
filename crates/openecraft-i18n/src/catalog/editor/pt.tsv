@@ -1696,6 +1696,7 @@ Linked to this request	Vinculado a esta solicitação
 Links between buildings	Ligações entre edifícios
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Vincula as válvulas solenoides à bobina de mesmo número (-QM3 › -MB3) e copia os textos de função
 List for	Lista para
+List only these pages	Listar apenas estas páginas
 List projects	Listar projetos
 Listening on {}	Escutando em {}
 Lists and turns only the pages of a working section; the page open is always listed	Lista e percorre apenas as páginas de uma seção de trabalho; a página aberta sempre aparece
@@ -2314,6 +2315,7 @@ Page list, devices, parts, panel layout and settings	Lista de páginas, disposit
 Page name / number	Nome / número da página
 Page numbers count	Numeração das páginas
 Page of the target	Página do destino
+Page preview	Pré-visualização de páginas
 Page properties…	Propriedades da página…
 Page template {} saved	Modelo de página {} salvo
 Page templates (JSON) from another project	Modelos de página (JSON) de outro projeto
@@ -2499,6 +2501,7 @@ Prefix by the kind of the target page	Prefixo conforme o tipo da página de dest
 Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
 Preview	Pré-visualização
+Preview these pages	Pré-visualizar estas páginas
 Previous item	Item anterior
 Previous open pane	Painel aberto anterior
 Previous page tab	Guia de página anterior
@@ -2979,10 +2982,12 @@ Select device	Selecionar dispositivo
 Select none	Não selecionar nada
 Select objects on the page first	Selecione primeiro objetos na página
 Select on this page	Selecionar nesta página
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Selecione páginas no painel Páginas com Ctrl+clique ou Shift+clique, ou escolha Pré-visualizar estas páginas no menu de uma página ou grupo
 Select same type	Selecionar o mesmo tipo
 Select the devices to number on the page.	Selecione na página os dispositivos a numerar.
 Select wire	Selecionar fio
 Select wires on this page	Selecionar fios nesta página
+Selected pages: {}	Páginas selecionadas: {}
 Selection ({})	Seleção ({})
 Selection: {}	Seleção: {}
 Selective up to (kA)	Seletivo até (kA)
@@ -3037,6 +3042,7 @@ Shortest profile	Perfil mais curto
 Show	Mostrar
 Show a row of buttons for the view settings at the top of the 3D view	Mostrar uma fileira de botões para as configurações de visualização no topo da vista 3D
 Show all enclosures side by side at their places in the room	Mostrar todos os gabinetes lado a lado em seus locais no ambiente
+Show all pages	Mostrar todas as páginas
 Show all sections	Mostrar todas as seções
 Show as list	Mostrar como lista
 Show as tiles	Mostrar como blocos
@@ -3137,6 +3143,7 @@ Slat distance	Distância das lamelas
 Slat width	Largura das lamelas
 Slot depth	Profundidade do rasgo
 Slots	Slots
+Small pictures of the pages selected in the Pages pane; a double click opens one	Imagens pequenas das páginas selecionadas no painel Páginas; um clique duplo abre uma
 Small points	Pontos pequenos
 Smallest	Menor
 Smallest cross-section of control circuits	Menor seção transversal dos circuitos de comando

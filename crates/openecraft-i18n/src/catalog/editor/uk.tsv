@@ -1695,6 +1695,7 @@ Linked to this request	Пов’язано з цим запитом
 Links between buildings	Зв'язки між будівлями
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Пов’язує електромагнітні клапани з котушкою з тим самим номером (-QM3 › -MB3) і копіює тексти функцій
 List for	Список для
+List only these pages	Показати у списку лише ці сторінки
 List projects	Показати проєкти
 Listening on {}	Прослуховування {}
 Lists and turns only the pages of a working section; the page open is always listed	Показує та гортає лише сторінки робочого розділу; відкрита сторінка завжди у списку
@@ -2313,6 +2314,7 @@ Page list, devices, parts, panel layout and settings	Список сторіно
 Page name / number	Назва / номер сторінки
 Page numbers count	Нумерація сторінок
 Page of the target	Сторінка цілі
+Page preview	Попередній перегляд сторінок
 Page properties…	Властивості сторінки…
 Page template {} saved	Шаблон сторінки {} збережено
 Page templates (JSON) from another project	Шаблони сторінок (JSON) з іншого проєкту
@@ -2498,6 +2500,7 @@ Prefix by the kind of the target page	Префікс за видом цільо�
 Press a key…	Натисніть клавішу…
 Pressure: {} bar	Тиск: {} bar
 Preview	Попередній перегляд
+Preview these pages	Переглянути ці сторінки
 Previous item	Попередній елемент
 Previous open pane	Попередня відкрита панель
 Previous page tab	Попередня вкладка сторінки
@@ -2978,10 +2981,12 @@ Select device	Вибрати пристрій
 Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
 Select on this page	Вибрати на цій сторінці
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Виберіть сторінки на панелі «Сторінки» клацанням із Ctrl або Shift чи виберіть «Переглянути ці сторінки» в меню сторінки або групи
 Select same type	Вибрати той самий тип
 Select the devices to number on the page.	Виберіть на сторінці пристрої для нумерації.
 Select wire	Вибрати провід
 Select wires on this page	Вибрати проводи на цій сторінці
+Selected pages: {}	Вибрано сторінок: {}
 Selection ({})	Виділення ({})
 Selection: {}	Вибір: {}
 Selective up to (kA)	Селективний до (kA)
@@ -3036,6 +3041,7 @@ Shortest profile	Найкоротший профіль
 Show	Показати
 Show a row of buttons for the view settings at the top of the 3D view	Показувати ряд кнопок налаштувань вигляду вгорі 3D-вигляду
 Show all enclosures side by side at their places in the room	Показати всі корпуси поруч на їхніх місцях у приміщенні
+Show all pages	Показати всі сторінки
 Show all sections	Показати всі розділи
 Show as list	Показати списком
 Show as tiles	Показати плитками
@@ -3136,6 +3142,7 @@ Slat distance	Відстань між ламелями
 Slat width	Ширина ламелей
 Slot depth	Глибина штроби
 Slots	Слоти
+Small pictures of the pages selected in the Pages pane; a double click opens one	Невеликі зображення сторінок, вибраних на панелі «Сторінки»; подвійне клацання відкриває сторінку
 Small points	Малі точки
 Smallest	Найменше
 Smallest cross-section of control circuits	Найменший переріз кіл керування

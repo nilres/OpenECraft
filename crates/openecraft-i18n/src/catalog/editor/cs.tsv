@@ -1696,6 +1696,7 @@ Linked to this request	Propojeno s tímto požadavkem
 Links between buildings	Propojení mezi budovami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Propojí elektromagnetické ventily s cívkou stejného čísla (-QM3 › -MB3) a zkopíruje texty funkcí
 List for	Seznam pro
+List only these pages	Zobrazit v seznamu jen tyto stránky
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
 Lists and turns only the pages of a working section; the page open is always listed	Zobrazuje a listuje jen stránky pracovní sekce; otevřená stránka je v seznamu vždy
@@ -2314,6 +2315,7 @@ Page list, devices, parts, panel layout and settings	Seznam stránek, přístroj
 Page name / number	Název / číslo stránky
 Page numbers count	Číslování stránek
 Page of the target	Stránka cíle
+Page preview	Náhled stránek
 Page properties…	Vlastnosti stránky…
 Page template {} saved	Šablona stránky {} uložena
 Page templates (JSON) from another project	Šablony stránek (JSON) z jiného projektu
@@ -2499,6 +2501,7 @@ Prefix by the kind of the target page	Předpona podle druhu cílové stránky
 Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
 Preview	Náhled
+Preview these pages	Náhled těchto stránek
 Previous item	Předchozí prvek
 Previous open pane	Předchozí otevřený panel
 Previous page tab	Předchozí karta stránky
@@ -2979,10 +2982,12 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Vyberte stránky v panelu Stránky pomocí Ctrl+kliknutí nebo Shift+kliknutí, nebo zvolte Náhled těchto stránek v nabídce stránky či skupiny
 Select same type	Vybrat stejný typ
 Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
 Select wire	Vybrat vodič
 Select wires on this page	Vybrat vodiče na této stránce
+Selected pages: {}	Vybrané stránky: {}
 Selection ({})	Výběr ({})
 Selection: {}	Výběr: {}
 Selective up to (kA)	Selektivní do (kA)
@@ -3037,6 +3042,7 @@ Shortest profile	Nejkratší profil
 Show	Zobrazit
 Show a row of buttons for the view settings at the top of the 3D view	Zobrazit řadu tlačítek pro nastavení zobrazení nahoře ve 3D pohledu
 Show all enclosures side by side at their places in the room	Zobrazit všechny skříně vedle sebe na jejich místech v místnosti
+Show all pages	Zobrazit všechny stránky
 Show all sections	Zobrazit všechny oddíly
 Show as list	Zobrazit jako seznam
 Show as tiles	Zobrazit jako dlaždice
@@ -3137,6 +3143,7 @@ Slat distance	Vzdálenost lamel
 Slat width	Šířka lamel
 Slot depth	Hloubka drážky
 Slots	Sloty
+Small pictures of the pages selected in the Pages pane; a double click opens one	Malé obrázky stránek vybraných v panelu Stránky; dvojklik stránku otevře
 Small points	Malé body
 Smallest	Nejmenší
 Smallest cross-section of control circuits	Nejmenší průřez řídicích obvodů

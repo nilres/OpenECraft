@@ -1648,6 +1648,7 @@ Linked file	연결된 파일
 Linked to this request	이 요청에 연결됨
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 기능 텍스트를 복사합니다
 List for	목록:
+List only these pages	이 페이지만 목록에 표시
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
@@ -2249,6 +2250,7 @@ Page in new window	새 창에서 페이지
 Page list, devices, parts, panel layout and settings	페이지 목록, 장치, 부품, 패널 레이아웃 및 설정
 Page name / number	페이지 이름 / 번호
 Page numbers count	페이지 번호 매기기
+Page preview	페이지 미리 보기
 Page properties…	페이지 속성…
 Page template {} saved	페이지 템플릿 {} 저장됨
 Page templates (JSON) from another project	다른 프로젝트의 페이지 템플릿(JSON)
@@ -2427,6 +2429,7 @@ Prefix by the kind of the target page	대상 페이지 종류별 접두사
 Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
+Preview these pages	이 페이지 미리 보기
 Previous item	이전 항목
 Previous open pane	이전 열린 창
 Previous page tab	이전 페이지 탭
@@ -2889,10 +2892,12 @@ Select device	장치 선택
 Select none	선택 안 함
 Select objects on the page first	먼저 페이지에서 개체를 선택하십시오
 Select on this page	이 페이지에서 선택
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	페이지 창에서 Ctrl+클릭 또는 Shift+클릭으로 페이지를 선택하거나 페이지 또는 그룹의 메뉴에서 이 페이지 미리 보기를 선택하십시오
 Select same type	같은 유형 선택
 Select the devices to number on the page.	번호를 매길 장치를 페이지에서 선택하세요.
 Select wire	전선 선택
 Select wires on this page	이 페이지에서 전선 선택
+Selected pages: {}	선택한 페이지: {}
 Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
@@ -2946,6 +2951,7 @@ Shortest profile	최단 프로파일
 Show	표시
 Show a row of buttons for the view settings at the top of the 3D view	3D 보기 위쪽에 보기 설정 버튼 줄 표시
 Show all enclosures side by side at their places in the room	모든 외함을 공간 내 해당 위치에 나란히 표시
+Show all pages	모든 페이지 표시
 Show all sections	모든 영역 표시
 Show as list	목록으로 표시
 Show as tiles	타일로 표시
@@ -3043,6 +3049,7 @@ Slat distance	슬랫 간격
 Slat width	슬랫 너비
 Slot depth	홈 깊이
 Slots	슬롯
+Small pictures of the pages selected in the Pages pane; a double click opens one	페이지 창에서 선택한 페이지의 작은 그림. 두 번 클릭하면 열립니다
 Small points	작은 점
 Smallest	최소
 Smallest cross-section of control circuits	제어 회로의 최소 단면적

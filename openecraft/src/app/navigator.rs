@@ -10,9 +10,13 @@ impl App {
         match tab {
             LeftTab::Pages => {
                 self.page_filter.follow(&self.session, ui.ctx());
+                let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
+                if !pane_views::is_page_list(&def) {
+                    // Back in the tree all pages are there again.
+                    self.page_list.list_only(None);
+                }
                 let stamp = self.page_stamp();
                 self.page_marks.follow(stamp);
-                let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
                 self.pages_toolbar(ui, &def);
                 let env = PagesEnv {
                     area: self.session.prj.structures.work_area(&self.work_area).cloned(),
@@ -165,6 +169,17 @@ impl App {
                 self.goto_page(i, 0);
                 self.run(ctx, cmd);
             }
+            PageAction::ListOnly(pages) => {
+                self.page_list.list_only(Some(self.page_ids(&pages).into_iter().collect()));
+                if !pane_views::is_page_list(&self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page)) {
+                    self.shell.pane_views.switch_page_list(&self.plugins, &self.session.prj);
+                }
+                ctx.request_repaint();
+            }
+            PageAction::Preview(pages) => {
+                self.page_preview.show(self.page_ids(&pages), &self.page_marks);
+                self.show_pane(Pane::Tool(ToolPane::PagePreview));
+            }
             PageAction::CopyTo(i, to) => {
                 if let Some(id) = self.session.prj.pages.get(i).map(|p| p.id) {
                     self.copy_pages_to(ctx, &[id], to);
@@ -173,6 +188,10 @@ impl App {
             // The marks are the pane's own.
             PageAction::Mark(..) | PageAction::None => {}
         }
+    }
+
+    fn page_ids(&self, pages: &[usize]) -> Vec<u64> {
+        pages.iter().filter_map(|&i| self.session.prj.pages.get(i)).map(|p| p.id).collect()
     }
 }
 

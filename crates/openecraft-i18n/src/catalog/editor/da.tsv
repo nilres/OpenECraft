@@ -1697,6 +1697,7 @@ Linked to this request	Knyttet til denne anmodning
 Links between buildings	Forbindelser mellem bygninger
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Tilknytter magnetventiler til spolen med samme nummer (-QM3 › -MB3) og kopierer funktionstekster
 List for	Liste for
+List only these pages	Vis kun disse sider på listen
 List projects	Vis projekter
 Listening on {}	Lytter på {}
 Lists and turns only the pages of a working section; the page open is always listed	Viser og bladrer kun i siderne i en arbejdssektion; den åbne side er altid på listen
@@ -2315,6 +2316,7 @@ Page list, devices, parts, panel layout and settings	Sideliste, enheder, artikle
 Page name / number	Sidenavn / -nummer
 Page numbers count	Sidenummerering
 Page of the target	Målets side
+Page preview	Sideforhåndsvisning
 Page properties…	Sideegenskaber…
 Page template {} saved	Sideskabelonen {} er gemt
 Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet projekt
@@ -2500,6 +2502,7 @@ Prefix by the kind of the target page	Præfiks efter målsidens type
 Press a key…	Tryk på en tast…
 Pressure: {} bar	Tryk: {} bar
 Preview	Forhåndsvisning
+Preview these pages	Forhåndsvis disse sider
 Previous item	Forrige element
 Previous open pane	Forrige åbne panel
 Previous page tab	Forrige sidefane
@@ -2980,10 +2983,12 @@ Select device	Vælg enhed
 Select none	Vælg ingen
 Select objects on the page first	Markér først objekter på siden
 Select on this page	Markér på denne side
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Vælg sider i panelet Sider med Ctrl+klik eller Shift+klik, eller vælg Forhåndsvis disse sider i menuen for en side eller gruppe
 Select same type	Markér samme type
 Select the devices to number on the page.	Vælg de enheder på siden, der skal nummereres.
 Select wire	Vælg leder
 Select wires on this page	Markér ledninger på denne side
+Selected pages: {}	Valgte sider: {}
 Selection ({})	Markering ({})
 Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv op til (kA)
@@ -3038,6 +3043,7 @@ Shortest profile	Korteste profil
 Show	Vis
 Show a row of buttons for the view settings at the top of the 3D view	Vis en række knapper til visningsindstillingerne øverst i 3D-visningen
 Show all enclosures side by side at their places in the room	Vis alle kapslinger side om side på deres pladser i rummet
+Show all pages	Vis alle sider
 Show all sections	Vis alle afsnit
 Show as list	Vis som liste
 Show as tiles	Vis som felter
@@ -3138,6 +3144,7 @@ Slat distance	Lamelafstand
 Slat width	Lamelbredde
 Slot depth	Rilledybde
 Slots	Slots
+Small pictures of the pages selected in the Pages pane; a double click opens one	Små billeder af de sider, der er valgt i panelet Sider; et dobbeltklik åbner en
 Small points	Små punkter
 Smallest	Mindste
 Smallest cross-section of control circuits	Mindste tværsnit for styrekredse
