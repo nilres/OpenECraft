@@ -209,8 +209,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
-/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6), left out when it is of
-/// none, which 0.1.8 would drop on a save.
+/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
+/// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
 /// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
 /// macro ([`macro_box::MacroBox::data`], roadmap F12.4), left out where there are none, which 0.1.8 would drop on a save.
 /// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
@@ -876,6 +876,7 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    ConnectionTracking,
     /// The assemblies the project uses with their components.
     AssemblyOverview,
     /// The PLC cards with their place, the points used and the addresses they take.
@@ -887,7 +888,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 62] = [
+    pub const ALL: [ReportKind; 63] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -946,6 +947,7 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::ConnectionTracking,
         ReportKind::AssemblyOverview,
         ReportKind::PlcCardOverview,
         ReportKind::TitlePage,
@@ -1013,6 +1015,7 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
             ReportKind::AssemblyOverview => tr_const!("Assembly overview"),
             ReportKind::PlcCardOverview => tr_const!("PLC card overview"),
             ReportKind::TitlePage => tr_const!("Title page"),
@@ -1086,6 +1089,7 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::ConnectionTracking => "connection_tracking",
             ReportKind::AssemblyOverview => "assembly_overview",
             ReportKind::PlcCardOverview => "plc_card_overview",
             ReportKind::TitlePage => "title_page",

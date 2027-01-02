@@ -23,6 +23,15 @@ tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, gromme
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
 
+## Material
+
+The material of a harness is the terminals, seals and cavity plugs of its ends, its protections by the length they
+cover (in metres when the part is sold by the metre), its fixings and its further parts. The bill of materials has the
+part of a harness, or the material of one without a part; the choice *Harnesses in the bill of materials* in the harness
+window (setting `project.harness_material`) makes it the material always, or both. A ferrule of a harness wire is counted
+with the harness and not with the panel wiring again. The harness window and the command `harness_material` list the
+material.
+
 ## KBL
 
 VDA 4964, schema KBL 2.4 SR-1, checked against the schema in the tests: one container
@@ -51,3 +60,10 @@ as long as the wire lengths require and as thick as its bundle, with nails, bran
 lengths and the pin table of every connector, on A3 at the smallest standard scale that
 fits (harness window › *Nailboard (SVG)…*, exporter `nailboard`, command
 `harness_nailboard`).
+
+A harness whose topology is stored is drawn with that topology: every segment in its set
+length and as thick as the wires through it, the branches where they leave the bundle, a
+nail at every node, protections and fixings at their place and listed with their parts
+below. Branches keep apart, so directions are those of the board and not of the
+cabinet. A segment that closes a loop is a dashed line, one too short for the scale has
+a break mark. A large bundle gets a larger sheet, up to A0.

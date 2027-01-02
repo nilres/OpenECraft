@@ -3,6 +3,7 @@
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
 (part not in project – synchronize parts)	(artiklen er ikke i projektet – synkroniser artikler)
+- - closes a loop, not to scale	- - lukker en sløjfe, ikke i mål
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
 10 · Pump room	10 · Pumperum
@@ -132,6 +133,7 @@ Ampere-hour meter	Amperetimetæller
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Et ID for klient {}, som ikke har filen {} ({} ID'er for denne klient i filerne)
 An accessory list needs a name	En tilbehørsliste skal have et navn
 An address expected instead of {}	Der forventes en adresse i stedet for {}
+An enclosure cannot be its own template	En kapsling kan ikke være sin egen skabelon
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller et layoutelement viser en anden betegnelse end navnet på sin enhed
 An escape route has at least two points	En flugtvej har mindst to punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En flugtvej er {} til {} mm bred; en bredere er et antipanikområde eller flere veje
@@ -386,12 +388,14 @@ Conduit	Installationsrør
 Connected	Tilsluttet
 Connection definition point on page {} is not on a wire	Forbindelsesdefinitionspunktet på side {} ligger ikke på en ledning
 Connection list	Forbindelsesliste
+Connection path	Forbindelsesvej
 Connection point descriptions	Beskrivelser af tilslutningspunkter
 Connection point {} is in more than one pair the current passes through	Tilslutningspunktet {} indgår i mere end ét par, som strømmen løber igennem
 Connection point {} is not on the {} mm grid.	Tilslutningspunkt {} ligger ikke på {} mm-gitteret.
 Connection point {} lies on another one.	Tilslutningspunkt {} ligger oven på et andet.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Forbindelsessymbolet på side {} forbinder sin forbindelse i en løkke: forbindelsens symboler giver den flere ledere, end dens enheder behøver
 Connection symbols	Forbindelsessymboler
+Connection tracking	Sporing af forbindelser
 Connection type	Tilslutningstype
 Connection {}	Forbindelse {}
 Connection {} has contradicting connection definition points	Forbindelsen {} har modstridende forbindelsesdefinitionspunkter
@@ -822,6 +826,7 @@ Functional assignment (==)	Funktionel tilordning (==)
 Functional bonding	Funktionel udligning
 Furniture is at least 10 mm wide, deep and high	Møbler er mindst 10 mm brede, dybe og høje
 Furniture stands between the floor and the ceiling at {} mm	Møbler står mellem gulvet og loftet i {} mm højde
+Further part	Øvrig artikel
 Further placement of	Yderligere placering af
 Further reference designations	Yderligere referencebetegnelser
 Fuse (NFPA)	Sikring (NFPA)
@@ -1063,6 +1068,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Element
 Item number {} of symbol {} names {} connection points, the symbol has {}	Elementnummer {} for symbol {} angiver {} tilslutningspunkter, symbolet har {}
 Item numbers of the project's symbols and function definitions	Elementnumre for projektets symboler og funktionsdefinitioner
 Items from standards further down the list	Elementer fra standarder længere nede i listen
+Items that no longer fit on their face: {}	Elementer, der ikke længere passer på deres flade: {}
+Items without a counterpart in {}: {}	Elementer uden modstykke i {}: {}
+Its material	Deres materiale
+Its part and its material	Deres artikel og deres materiale
+Its part, without one its material	Deres artikel, uden artikel deres materiale
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
@@ -1309,6 +1319,8 @@ Mounting diameter	Monteringsdiameter
 Mounting layout pages	Sider med monteringslayout
 Mounting marks	Monteringsmarkeringer
 Mounting plane	Monteringsplan
+Mounting plane {} does not fit into {}	Monteringsplanet {} passer ikke i {}
+Mounting plane {} has another size than in {}: choose its part	Monteringsplanet {} har en anden størrelse end i {}: vælg dets del
 Mounting position	Monteringsposition
 Mounting rails go on the walls and the ceiling	Monteringsskinner sidder på væggene og loftet
 Mounting site	Monteringssted
@@ -1385,6 +1397,7 @@ No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
 No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ingen egenskab i filen har samme navn som en egenskab i projektet: definer en med det navn, eller tildel dem med map
 No reference drawing {} on the page	Ingen referencetegning {} på siden
 No report block at or below {}	Ingen rapportblok på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
@@ -1500,6 +1513,7 @@ Operator panel	Betjeningspanel
 Option content {} is kept without a page: its page {} no longer exists	Optionsindhold {} bevares uden side: dets side {} findes ikke længere
 Option content {} is kept without a page: the project holds another state of it	Optionsindhold {} bevares uden side: projektet har en anden tilstand af det
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optionsgruppe {}: {} er aktive samtidig, men kun én option i en gruppe kan være det. Slå en af dem til igen for at slå de andre fra
+Option {} has no section {}	Optionen {} har intet afsnit {}
 Option {} is inactive: its content is hidden	Option {} er inaktiv: dens indhold er skjult
 Option {}: {}	Option {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} tildelte objekter findes ikke længere
@@ -1790,6 +1804,7 @@ Project property of the property database (by key)	Projektegenskab i egenskabsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Prøvningsinterval
+Properties of an IFC file (.ifc)	Egenskaber i en IFC-fil (.ifc)
 Prospective short-circuit current	Prospektiv kortslutningsstrøm
 Protection against electric shock: the measures and their components	Beskyttelse mod elektrisk stød: foranstaltningerne og deres dele
 Protection class	Beskyttelsesklasse
@@ -2064,6 +2079,7 @@ Semiconductor contactor 3-pole	Halvlederkontaktor 3-polet
 Sending stopped and the master library was changed: {} cannot be written ({})	Afsendelsen stoppede, og masterbiblioteket blev ændret: {} kan ikke skrives ({})
 Sensing distance	Koblingsafstand
 Sensing principle	Registreringsprincip
+Sensor	Sensor
 Sensor and measurement	Sensorer og måling
 Sensor, measuring transducer	Sensor, måletransducer
 Sensors	Sensorer
@@ -2190,6 +2206,7 @@ Station {} is not connected to bus {}	Stationen {} er ikke forbundet med bussen 
 Station {}: bus system {} does not exist	Station {}: Bussystemet {} findes ikke
 Steam	Damp
 Steel, hot-dip galvanised	Varmforzinket stål
+Step no.	Trin nr.
 Stock	Lager
 Stock length (mm)	Lagerlængde (mm)
 Stop category	Stopkategori
@@ -2432,6 +2449,7 @@ The middle of the furniture has to lie in the floor plan of {}	Møblets midte sk
 The middle of the item would not be on its support	Midten af elementet ville ikke ligge på dets underlag
 The middle of the task area has to lie in the floor plan of {}	Synsopgaveområdets midte skal ligge i plantegningen for {}
 The missing history of {} library items was added to the master library	Den manglende historik for {} bibliotekselementer blev føjet til masterbiblioteket
+The mounting plate of {} does not fit into {}	Monteringspladen fra {} passer ikke i {}
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
@@ -2464,6 +2482,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnavnet {} er ikke et nummer som det første programs: angiv cifre som slutning (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project cannot send its library items to its own folder	Projektet kan ikke sende sine bibliotekselementer til sin egen mappe
@@ -2472,6 +2491,7 @@ The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
+The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
@@ -2482,6 +2502,7 @@ The project name must not end in a dot or a space	Projektnavnet må ikke ende me
 The project name must not start with a dot	Projektnavnet må ikke begynde med et punktum
 The project was written by a newer version (file layout {})	Projektet er skrevet af en nyere version (fillayout {})
 The property needs a name	Egenskaben skal have et navn
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Filens egenskab, der indeholder enhedens betegnelse, som Sæt.Navn (standard: den i en eksport fra OpenECraft, ellers elementets betegnelse eller navn)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpestationen bygget ind i to sammenbyggede gulvskabe: skinnesystem, skinner og kabelkanaler, dørkomponenter og greb, filterventilator, lys, PE-skinne, kabelforskruninger, en kabelgennemføring, klimaberegning, kanalfyldning og 3D-føring.
 The record of the key {} has the ID {}	Posten for nøglen {} har ID {}
@@ -2505,6 +2526,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Målestokken skal være større end 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
+The section needs a name	Afsnittet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
@@ -2527,6 +2549,7 @@ The view {} has no input named {}	Visningen {} har intet input med navnet {}
 The wall zone and the distance of the points cannot be negative	Vægzonen og afstanden mellem punkterne kan ikke være negative
 The weather file has {} of the 8760 hours of a year	Vejrfilen har {} af et års 8760 timer
 The weather file states no latitude and longitude	Vejrfilen angiver ingen breddegrad og længdegrad
+The wire {} – {} is locked: unlock it first	Ledningen {} – {} er låst: lås den op først
 The workbook has no sheet	Projektmappen har intet ark
 The working plane has to lie between the floor and the ceiling at {} mm	Arbejdsplanet skal ligge mellem gulvet og loftet i {} mm højde
 The year of weather does not hold the 8760 hours of a year	Vejråret indeholder ikke et års 8760 timer
@@ -2553,6 +2576,7 @@ This computer keeps no record of its working copies	Denne computer fører intet 
 This format needs a page	Dette format kræver en side
 This is no file of a CNC machine	Dette er ikke en fil for en CNC-maskine
 This is subproject {} of {}	Dette er delprojekt {} af {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dette program skærer holdetapperne: et stykke, der stadig sidder i pladen, løsner sig. Bryd stykkerne ud, eller hold dem fast først
 This project is not a subproject	Dette projekt er ikke et delprojekt
 Thousand circular mils	Tusind circular mils
 Threads	Gevind
@@ -2746,6 +2770,7 @@ Wetted material	Medieberørt materiale
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Det, snavs efterlader af dagslyset på glasset, er over 0 og højst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det, som plantegningsarkene tegner ved siden af deres rum, f.eks. signaturforklaringer og bemærkninger
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Hvilken egenskab i filen der udfylder hvilken egenskab i projektet: Sæt.Navn=egenskabens nøgle, adskilt af semikolon (standard: egenskaberne med samme navn, der er defineret i projektet)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
 Whole drawing	Hele tegningen
@@ -2756,6 +2781,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE 
 Wire colours and cross-sections	Ledningsfarver og tværsnit
 Wire crossings and connections	Ledningskrydsninger og -forbindelser
 Wire defaults	Ledningsstandarder
+Wire end terminal	Ledningsendekontakt
 Wire jumper	Ledningsbro
 Wire list (panel routing)	Ledningsliste (føring i tavlen)
 Wire marker	Ledningsmærkat
@@ -2763,6 +2789,7 @@ Wire no.	Ledningsnr.
 Wire number {} is used for {} different potentials	Ledningsnummeret {} bruges til {} forskellige potentialer
 Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte forbindelsesklasse {}
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
+Wire {} – {} changed after one end of it was connected	Ledningen {} – {} blev ændret, efter at den ene ende blev tilsluttet
 Wires at connection points	Ledninger ved tilslutningspunkter
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
@@ -2775,6 +2802,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Inde i en række, fritstående
 Within a suite, wall mounted	Inde i en række, vægmonteret
 Within a suite, wall mounted, roof covered	Inde i en række, vægmonteret, tag tildækket
+Without a node: {}	Uden knude: {}
 Word document	Word-dokument
 Working line	Arbejdsledning
 Workshop, fine work	Værksted, fint arbejde
@@ -2786,6 +2814,7 @@ Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
 Zener diode	Zenerdiode
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" kan ikke være slutningen på et programnavn: det tager 1 til {} bogstaver fra A til Z, cifre, - og _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" er ikke en undtagelse: en diameter og et værktøj, f.eks. 4.1 T4
 \"{}\" is no setting	\"{}\" er ikke en indstilling
 \"{}\" is no value of {}	\"{}\" er ikke en værdi for {}
@@ -2897,6 +2926,7 @@ suction	suge
 supply	forsyning
 terminals {} – {}	klemmer {} – {}
 the definition of the library symbol has other connection points	definitionen af bibliotekssymbolet har andre tilslutningspunkter
+the file does not state its unit, or one that is not read	filen angiver ingen måleenhed eller en, der ikke læses
 the library symbol is not in the file	bibliotekssymbolet findes ikke i filen
 the line has a control character	linjen indeholder et styretegn
 the macro names no library symbol for it	makroen angiver intet bibliotekssymbol for det
@@ -2940,6 +2970,7 @@ yellow	gul
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
+{} elements have such properties and neither an ID nor a tag of a device	{} elementer har sådanne egenskaber, men hverken ID eller betegnelse for en enhed
 {} exists already: nothing was written over	{} findes allerede: intet blev overskrevet
 {} expected at the end of the program	Der forventes {} i slutningen af programmet
 {} expected instead of {}	Der forventes {} i stedet for {}
@@ -2953,6 +2984,7 @@ yellow	gul
 {} from the right	{} fra højre
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
 {} further placements repaired	{} yderligere placeringer repareret
+{} further values could not be taken	{} yderligere værdier kunne ikke overtages
 {} has an unknown placeholder. Known are: {}	{} har en ukendt pladsholder. Kendte er: {}
 {} has neither a light distribution nor a luminous flux	{} har hverken lysfordeling eller lysstrøm
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
@@ -2991,6 +3023,7 @@ yellow	gul
 {} is joined with {}: the supply is grounded	{} er forbundet med {}: forsyningen er jordet
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
+{} is no assignment of the form Set.Name=property	{} er ingen tildeling af formen Sæt.Navn=egenskab
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no input of the symbol	{} er ikke en indgang i symbolet
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} er der ikke længere, et andet program har omdøbt, flyttet eller fjernet det: intet blev skrevet
@@ -3041,6 +3074,7 @@ yellow	gul
 {} placed properties converted to property keys	{} placerede egenskaber konverteret til egenskabsnøgler
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet
 {} poles	{} poler
+{} properties are lists, tables or other kinds that are not read	{} egenskaber er lister, tabeller eller andre typer, der ikke læses
 {} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionslinjer for bibliotekselementer kunne ikke skrives til projektmappens historik og blev opgivet
@@ -3169,6 +3203,8 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
+{}: no second program can cut the holding tabs, its program format names no path	{}: intet andet program kan skære holdetapperne, programformatet angiver ingen bane
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: intet andet program kan skære holdetapperne, skabelonen har intet afsnit [rework] med en linje, der stopper maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: intet serviceområde på {} mm foran {} (døren er for tæt på)
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet

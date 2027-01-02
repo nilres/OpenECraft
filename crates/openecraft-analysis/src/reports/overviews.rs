@@ -3,8 +3,6 @@
 use openecraft_core::index::{DeviceEntry, Index};
 use openecraft_core::model::plc_hw::{AddressArea, Scheme};
 use openecraft_core::model::*;
-use openecraft_core::netlist::Connection;
-use openecraft_core::panel::RoutedWire;
 use openecraft_core::parts;
 use openecraft_core::properties::{self, Object};
 use openecraft_core::table::Table;
@@ -22,7 +20,7 @@ fn place(e: &DeviceEntry) -> Option<&openecraft_core::index::Loc> {
 
 /// The assemblies among the lines of the bill of materials, each with its number in the project and below it its
 /// components at any depth: how many one assembly has and how many the project needs with it.
-pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core::production::Ends, conns: &[Connection]) -> Table {
+pub(super) fn assembly_overview(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Assembly part"), 1.8),
         (tr_const!("Nesting level"), 0.6),
@@ -34,7 +32,7 @@ pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire
         (tr_const!("Order number"), 1.4),
         (tr_const!("Devices"), 1.8),
     ]);
-    for (assembly, super::BomGroup { qty: total, used, .. }) in super::bom_groups(prj, idx, wiring, ends, conns) {
+    for (assembly, super::BomGroup { qty: total, open, used, .. }) in super::bom_groups(prj, idx, an, ends) {
         let components = parts::assembly_rows(prj, &assembly, 1.0);
         if components.is_empty() {
             continue;
@@ -50,8 +48,8 @@ pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire
             let part = parts::shown_part(prj, number);
             let text = |f: fn(&parts::Part) -> &String| part.as_deref().map(f).cloned().unwrap_or_default();
             let description = if part.is_some() { text(|p| &p.description) } else { tr("(part not in project – synchronize parts)").to_string() };
-            // Metered cable without a length: its quantity is not known.
-            let all = if total == 0.0 { "?".to_string() } else { amount(all) };
+            // Metered cable and material of a harness without a length: the quantity is not known, or only in part.
+            let all = if total == 0.0 { "?".to_string() } else if open { format!("{} + ?", amount(all)) } else { amount(all) };
             t.push(vec![assembly.clone(), level.to_string(), number.into(), one, all, description, text(|p| &p.manufacturer), text(|p| &p.order_number), devices], target);
         };
         row(0, &assembly, String::new(), total, tags.join(", "));
