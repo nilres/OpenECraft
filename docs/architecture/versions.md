@@ -223,6 +223,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 - An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
+- The clearances of an item given by hand (`PanelItem::clearances`, F16.2), left out without one; 0.1.8 would check those of the part and drop them on a save.
 
 **Manufacturing and wiring**
 

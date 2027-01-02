@@ -473,9 +473,13 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Uziom fundamentowy: jak daleko wewnątrz ścian zewnętrznych (domyślnie 100), otokowy: jak daleko na zewnątrz (domyślnie 1000), mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	Uziom fundamentowy: jego największe oczko, mm (domyślnie 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Ramka wyjściowa dla nowej ramki (domyślnie: A3 landscape)
+Free space above it in mm, before that of its part	Wolna przestrzeń powyżej w mm, przed wartością artykułu
+Free space below it in mm, before that of its part	Wolna przestrzeń poniżej w mm, przed wartością artykułu
 Free space between two devices in mm (0 by default)	Wolna przestrzeń między dwoma urządzeniami w mm (domyślnie 0)
 Free space between two of them in mm (0 by default)	Wolna przestrzeń między dwoma z nich w mm (domyślnie 0)
 Free space in front of every device on the plate	Wolna przestrzeń przed każdym urządzeniem na płycie
+Free space to its left in mm, before that of its part	Wolna przestrzeń po lewej w mm, przed wartością artykułu
+Free space to its right in mm, before that of its part	Wolna przestrzeń po prawej w mm, przed wartością artykułu
 Freestanding PV arrays stand on posts (mounting ground)	Naziemne pola PV stoją na słupach (montaż ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Pole naziemne: wysokość dolnej krawędzi modułów nad gruntem w mm (domyślnie 800)
 Freestanding: modules on top of each other on a table (default 2)	Pole naziemne: moduły jeden nad drugim na stole (domyślnie 2)
@@ -528,6 +532,7 @@ Give x and z together	Podaj x i z razem
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Podaj x i z wraz z numerem jednego punktu: punktu, który jest przesuwany, lub punktu, po którym dodawany jest nowy
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Nadaje budynkowi ochronę odgromową lub ją zmienia: klasę, liczbę przewodów odprowadzających i część przewodów; zwody na kalenicach i narożach (siatka na dachach płaskich), przewody odprowadzające ze złączami kontrolnymi do uziomów; albo ją usuwa
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Nadaje szafie płaszczyzny montażowe, obszar płyty montażowej i ustawienia elementów (mocowanie, wzór wierceń, klasa kolizji, zamknięte i preferowane kanały), które ma inna szafa, a których jej brakuje; żaden element nie jest dodawany, a to, co trzeba zrobić ręcznie, jest podane w open
+Gives a device or accessory the width, height and depth of its part again	Przywraca urządzeniu lub akcesorium szerokość, wysokość i głębokość jego artykułu
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Nadaje stronie typ oparty na wbudowanym typie jej rodzaju; typ graficzny jest odrzucany dla strony z funkcjami
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Nadaje artykułowi projektu rozsył światła jego producenta z tekstu pliku EULUMDAT (.ldt) lub IES (.ies) albo go odbiera; obliczenia oświetlenia używają go dla każdej oprawy z tym artykułem
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Nadaje oknu w ścianie lub oknu dachowemu – albo każdemu oknu pomieszczenia – osłonę dla światła dziennego w danym momencie albo zmienia tę, którą ma: tkaninę z udziałem światła, który przepuszcza, i udziałem stanowiącym otwory, albo lamele z ich szerokością, odstępem, nachyleniem i współczynnikiem odbicia, oraz to, jak nisko jest opuszczona. Nowa osłona jest całkowicie opuszczona. Część okna, którą zakrywa osłona, przepuszcza słońce i niebo tylko tak, jak robi to osłona, i rozprasza do pomieszczenia resztę tego, co osłona przepuszcza; współczynnik światła dziennego jest obliczany bez osłon
@@ -832,6 +837,7 @@ Machine {} is in use	Maszyna {} jest w użyciu
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Makro z biblioteki (domyślnie: jej jedyne makro) lub projektu; makro o tej nazwie z norm projektu ma pierwszeństwo
 Macro that generates its schematic	Makro, które generuje jego schemat
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Współczynnik utrzymania: udział światła, który pozostaje przy zestarzałych lampach i zabrudzonych powierzchniach, powyżej 0 do 1 (domyślnie 0,8)
+Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Tworzy urządzenie z artykułu bez symbolu na schemacie i umieszcza je w szafie: ma definicję funkcji grupy produktów swojego artykułu, a bez podanego oznaczenia następne wolne oznaczenie swoich liter
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Ustawia funkcję jako funkcję główną jej urządzenia: pozostałe jego symbole funkcji głównej stają się pomocnicze
 Makes pages or page items content of a project option	Dodaje strony lub elementy stron do zawartości opcji projektu
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Czyni przewody na pinach złącza żyłami kabla płaskiego (taśmy): pin n dostaje żyłę n, jak w złączach IDC
@@ -1050,6 +1056,7 @@ One name per line; * stands for any characters, ? for one. Empty: all	Jedna nazw
 One row per printed label instead of a count	Jeden wiersz na drukowaną etykietę zamiast liczby
 Only a cable duct can be closed or preferred	Tylko kanał kablowy można zamknąć lub oznaczyć jako preferowane
 Only a cutout has a shape, a diameter, a turn and a corner radius	Kształt, średnicę, obrót i promień narożnika ma tylko wycięcie
+Only a device or accessory has clearances	Tylko urządzenie lub akcesorium ma odstępy
 Only a round cutout, a hexagon and an octagon have a diameter	Średnicę mają tylko okrągłe wycięcie, sześciokąt i ośmiokąt
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Pod innym kluczem, kluczem dostarczonego symbolu, można skopiować tylko symbol: {}
 Only devices on these pages (names separated by commas)	Tylko urządzenia na tych stronach (nazwy rozdzielone przecinkami)
@@ -1571,6 +1578,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Przejmuje obudowę skonfigurowaną w konfiguratorze producenta obudów (JSON): system, rozmiar, komponenty, akcesoria i wycięcia
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Przejmuje informację zwrotną z produkcji (CSV lub JSON): zlecenie, program, operacja, element, status, odchyłki, czas, komunikat
 Takes pages or page items out of their project option (hidden content is shown again)	Wyjmuje strony lub elementy stron z ich opcji projektu (ukryta zawartość jest ponownie wyświetlana)
+Takes the clearances given by hand away: those of the part apply again	Usuwa odstępy podane ręcznie: znów obowiązują odstępy artykułu
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Zdejmuje usunięte i zmienione przewody z listy do usunięcia, gdy warsztat je wyjął
 Takes the pin back: a sync offers newer copies of the item again	Cofa przypięcie: synchronizacja znów oferuje nowsze kopie elementu
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Przejmuje rozmiary tekstów projektu utworzonego, zanim były one wysokościami wielkich liter (ISO 3098): scale zachowuje wysokość wydruku, scale_round zaokrągla ją do 0,1 mm, keep pozostawia liczby (teksty drukują się o około 11 % większe)
@@ -1656,6 +1664,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Uporządkowane normy projektu, w których szuka się elementów biblioteki, od pierwszego trafienia aż do General
 The pages do not use the aspect {}	Strony nie używają aspektu {}
 The pages to move (names separated by commas)	Strony do przeniesienia (nazwy oddzielone przecinkami)
+The part of item {} has no size	Artykuł elementu {} nie ma rozmiaru
 The plinth height must not be negative	Wysokość cokołu nie może być ujemna
 The plot frame {} is in use	Ramka rysunku {} jest używana
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Ramka rysunku {} jest używana przez strony {}: po tej zmianie żadna norma projektu by jej nie miała

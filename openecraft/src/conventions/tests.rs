@@ -698,6 +698,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // symlib: the names a parameter can have (2.24)
     ("config", &["line", "macro_boxes", "macro_class", "macros", "model", "ops", "sections", "structure", "symlib"]),
     ("macro_class", &["geom", "macros", "model", "ops", "placements", "properties", "schema", "symbol_inputs", "symlib"]),
+    // letter_codes: the letters of a device made from a part (F16.2)
+    ("part_devices", &["functions", "letter_codes", "model", "parts", "structure"]),
     ("part_macros", &["macros", "model", "ops", "panel", "parts"]),
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),

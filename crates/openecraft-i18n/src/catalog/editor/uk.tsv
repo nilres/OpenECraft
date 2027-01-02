@@ -543,6 +543,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Очистити
 Clear the search	Очистити пошук
 Clearance	Відступ
+Clearances of the part	Відстані виробу
 Click	Клацання
 Click a text or a cross reference: follow its link	Клацання по тексту або перехресному посиланню: перейти за його посиланням
 Click an element in the drawing to edit it.	Клацніть елемент на кресленні, щоб редагувати його.
@@ -893,6 +894,7 @@ Device selection	Вибір пристрою
 Device tags ({} of {} change)	Позначення пристроїв (змінюється {} з {})
 Device tags, separated by commas	Позначення пристроїв через кому
 Device {} exists: {} joins it with its functions, parts and places.	Пристрій {} існує: {} об'єднується з ним разом із функціями, виробами й місцями.
+Device {} with part {} placed in {}	Пристрій {} з виробом {} розміщено в {}
 Device, terminal, wire and cable markers for marking software	Маркери пристроїв, клем, проводів і кабелів для програм маркування
 Devices ({})	Пристрої ({})
 Devices are not copied: a device is placed once.	Пристрої не копіюються: пристрій розміщується один раз.
@@ -1040,6 +1042,7 @@ Drop between two buildings to move it there	Відпустіть між двом
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Відпустіть між двома рядками, щоб перемістити туди корпус; корпус у ряду переміщується в межах ряду або разом із ним
 Drop between two rows to move the room there, onto a level to put it on that level	Відпустіть між двома рядками, щоб перемістити туди приміщення, на поверсі — щоб поставити його на цей поверх
 Drop {} here	Відпустіть {} тут
+Drop {} here as a new device	Відпустіть {} тут як новий пристрій
 Drop {} onto one of the highlighted places	Відпустіть {} на одне з виділених місць
 Drop {} onto {} to add it to the device	Відпустіть {} на {}, щоб додати до пристрою
 Duct fill	Заповнення каналу
@@ -1258,6 +1261,7 @@ Frame of all pages that do not choose one	Рамка всіх сторінок, 
 Free air	Вільне прокладання
 Free air factor	Коефіцієнт вільного прокладання
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Вільний простір перед кожним пристроєм на панелі до дверцят; вироби додають власний (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Вільне місце навколо елемента, якого дотримуються перевірки й те, що розміщується поруч: за виробом або задане вручну
 Freestanding	Наземне
 Freestanding PV array {}	Наземне фотоелектричне поле {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Наземне фотоелектричне поле {} розміщено; клацніть для наступного · Esc: стоп
@@ -1357,7 +1361,7 @@ Half down	Наполовину опущено
 Hand off as a job	Передати як завдання
 Handed off as job {}	Передано як завдання {}
 Handle	Точка захоплення
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, відстані, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
 Harness navigator	Навігатор джгутів
@@ -3126,6 +3130,7 @@ Single step	Один крок
 Single-line	Однолінійна
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолінійні символи для силових пристроїв схеми, які їх ще не мають, на новій оглядовій сторінці
 Site plan, building {}	Ситуаційний план, будівля {}
+Size of the part	Розмір виробу
 Size {} × {} mm	Розмір {} × {} мм
 Sizes at the scale of the page, {}	Розміри в масштабі сторінки, {}
 Skip	Пропустити
@@ -3893,6 +3898,7 @@ Width × depth	Ширина × глибина
 Width × height	Ширина × висота
 Width × height (mm)	Ширина × висота (мм)
 Width × height × depth	Ширина × висота × глибина
+Width, height and depth of its part again	Знову ширина, висота й глибина виробу
 Window {}	Вікно {}
 Windows	Вікна
 Windows of the room	Вікна приміщення

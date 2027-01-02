@@ -544,6 +544,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Cancella
 Clear the search	Cancella la ricerca
 Clearance	Distanza minima
+Clearances of the part	Distanze dell'articolo
 Click	Clic
 Click a text or a cross reference: follow its link	Clic su un testo o un riferimento incrociato: seguire il suo link
 Click an element in the drawing to edit it.	Fai clic su un elemento del disegno per modificarlo.
@@ -895,6 +896,7 @@ Device selection	Selezione dispositivi
 Device tags ({} of {} change)	Sigle dei dispositivi ({} su {} cambiano)
 Device tags, separated by commas	Sigle dispositivo, separate da virgole
 Device {} exists: {} joins it with its functions, parts and places.	Il dispositivo {} esiste: {} viene unito ad esso con funzioni, articoli e posizioni.
+Device {} with part {} placed in {}	Dispositivo {} con l'articolo {} posizionato in {}
 Device, terminal, wire and cable markers for marking software	Marcatori per dispositivi, morsetti, conduttori e cavi per software di marcatura
 Devices ({})	Dispositivi ({})
 Devices are not copied: a device is placed once.	I dispositivi non vengono copiati: un dispositivo viene posizionato una sola volta.
@@ -1042,6 +1044,7 @@ Drop between two buildings to move it there	Rilascia tra due edifici per spostar
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Rilascia tra due righe per spostarvi l'armadio; uno affiancato si sposta nel suo affiancamento o con esso
 Drop between two rows to move the room there, onto a level to put it on that level	Rilascia tra due righe per spostarvi il locale, su un piano per metterlo su quel piano
 Drop {} here	Rilascia {} qui
+Drop {} here as a new device	Rilascia {} qui come nuovo dispositivo
 Drop {} onto one of the highlighted places	Rilascia {} su uno dei punti evidenziati
 Drop {} onto {} to add it to the device	Rilascia {} su {} per aggiungerlo all'apparecchio
 Duct fill	Riempimento canalina
@@ -1260,6 +1263,7 @@ Frame of all pages that do not choose one	Cornice di tutte le pagine che non ne 
 Free air	In aria libera
 Free air factor	Fattore aria libera
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Spazio libero davanti a ogni dispositivo sulla piastra fino alla porta; gli articoli aggiungono il proprio (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Spazio libero attorno all'elemento, rispettato dai controlli e da ciò che viene posizionato accanto: quello dell'articolo o indicato a mano
 Freestanding	A terra
 Freestanding PV array {}	Campo FV a terra {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Campo FV a terra {} posizionato; fare clic per il successivo · Esc: fine
@@ -1359,7 +1363,7 @@ Half down	A metà abbassata
 Hand off as a job	Consegna come commessa
 Handed off as job {}	Consegnato come commessa {}
 Handle	Punto di presa
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punto di presa, spostamento, centratura, ripetizione e lunghezza di ciò che viene posizionato. L'anteprima mostra l'effetto del clic.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punto di presa, spostamento, distanze, centratura, ripetizione e lunghezza di ciò che viene posizionato. L'anteprima mostra l'effetto del clic.
 Handle: {} · {}: next handle	Punto di presa: {} · {}: punto successivo
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
 Harness navigator	Navigatore cablaggi
@@ -3128,6 +3132,7 @@ Single step	Passo singolo
 Single-line	Unifilare
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboli unifilari per i dispositivi di potenza dello schema che non ne hanno ancora, su una nuova pagina panoramica
 Site plan, building {}	Planimetria, edificio {}
+Size of the part	Dimensioni dell'articolo
 Size {} × {} mm	Dimensioni {} × {} mm
 Sizes at the scale of the page, {}	Dimensioni nella scala della pagina, {}
 Skip	Salta
@@ -3898,6 +3903,7 @@ Width × depth	Larghezza × profondità
 Width × height	Larghezza × altezza
 Width × height (mm)	Larghezza × altezza (mm)
 Width × height × depth	Larghezza × altezza × profondità
+Width, height and depth of its part again	Di nuovo larghezza, altezza e profondità dell'articolo
 Window {}	Finestra {}
 Windows	Finestre
 Windows of the room	Finestre del locale

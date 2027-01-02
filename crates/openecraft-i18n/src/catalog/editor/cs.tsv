@@ -543,6 +543,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Vymazat
 Clear the search	Vymazat hledání
 Clearance	Odstup
+Clearances of the part	Odstupy dílu
 Click	Klepnutí
 Click a text or a cross reference: follow its link	Klepnutí na text nebo křížový odkaz: přejít na jeho odkaz
 Click an element in the drawing to edit it.	Klikněte na prvek ve výkresu, chcete-li jej upravit.
@@ -894,6 +895,7 @@ Device selection	Výběr přístroje
 Device tags ({} of {} change)	Označení přístrojů (změní se {} z {})
 Device tags, separated by commas	Označení přístrojů oddělená čárkami
 Device {} exists: {} joins it with its functions, parts and places.	Přístroj {} existuje: {} se s ním sloučí včetně funkcí, dílů a umístění.
+Device {} with part {} placed in {}	Přístroj {} s dílem {} umístěn do {}
 Device, terminal, wire and cable markers for marking software	Štítky přístrojů, svorek, vodičů a kabelů pro software pro značení
 Devices ({})	Přístroje ({})
 Devices are not copied: a device is placed once.	Přístroje se nekopírují: přístroj se umisťuje jen jednou.
@@ -1041,6 +1043,7 @@ Drop between two buildings to move it there	Pusťte mezi dvě budovy a budova se
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Pusťte mezi dva řádky a skříň se tam přesune; skříň v řadě se přesune v rámci své řady nebo s ní
 Drop between two rows to move the room there, onto a level to put it on that level	Pusťte mezi dva řádky a místnost se tam přesune, na podlaží a bude stát na něm
 Drop {} here	Pustit {} sem
+Drop {} here as a new device	Pustit {} sem jako nový přístroj
 Drop {} onto one of the highlighted places	Pusťte {} na jedno ze zvýrazněných míst
 Drop {} onto {} to add it to the device	Pusťte {} na {} a přidejte jej k přístroji
 Duct fill	Zaplnění kanálu
@@ -1259,6 +1262,7 @@ Frame of all pages that do not choose one	Rámeček všech stránek, které si n
 Free air	Volné vedení
 Free air factor	Faktor volného vedení
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Volný prostor před každým přístrojem na desce až ke dveřím; artikly přidávají svůj vlastní (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Volný prostor kolem prvku, který dodržují kontroly a to, co se umístí vedle: podle dílu, nebo zadaný ručně
 Freestanding	Pozemní
 Freestanding PV array {}	Pozemní FV pole {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Pozemní FV pole {} umístěno; klikněte pro další · Esc: konec
@@ -1358,7 +1362,7 @@ Half down	Napůl dole
 Hand off as a job	Předat jako zakázku
 Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, odstupy, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness navigator	Navigátor kabelových svazků
@@ -3127,6 +3131,7 @@ Single step	Jednotlivý krok
 Single-line	Jednopólové
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Jednopólové symboly pro silové přístroje schématu zapojení, které je ještě nemají, na nové přehledové stránce
 Site plan, building {}	Situační plán, budova {}
+Size of the part	Velikost dílu
 Size {} × {} mm	Velikost {} × {} mm
 Sizes at the scale of the page, {}	Velikosti v měřítku stránky, {}
 Skip	Přeskočit
@@ -3894,6 +3899,7 @@ Width × depth	Šířka × hloubka
 Width × height	Šířka × výška
 Width × height (mm)	Šířka × výška (mm)
 Width × height × depth	Šířka × výška × hloubka
+Width, height and depth of its part again	Znovu šířka, výška a hloubka dílu
 Window {}	Okno {}
 Windows	Okna
 Windows of the room	Okna místnosti

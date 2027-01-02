@@ -856,6 +856,7 @@ Clear the search	Suche leeren	Effacer la recherche	Borrar la búsqueda
 Clear the value for the project	Wert des Projekts entfernen	Effacer la valeur du projet	Borrar el valor del proyecto
 Clearance	Abstand	Distance	Distancia
 Clearance (mm)	Abstand (mm)	Dégagement (mm)	Separación (mm)
+Clearances of the part	Abstände des Artikels	Distances de l'article	Distancias del artículo
 Click	Klicken	Clic	Clic
 Click a cable duct or routing path on the mounting plate (Esc: cancel)	Einen Kabelkanal oder Verlegeweg auf der Montageplatte anklicken (Esc: abbrechen)	Cliquer sur une goulotte ou un chemin de routage de la plaque de montage (Échap : annuler)	Hacer clic en una canaleta o ruta de tendido de la placa de montaje (Esc: cancelar)
 Click a text or a cross reference: follow its link	Klick auf einen Text oder Querverweis: seinem Link folgen	Clic sur un texte ou un renvoi : suivre son lien	Clic en un texto o una referencia cruzada: seguir su enlace
@@ -1413,6 +1414,7 @@ Device tags ({} of {} change)	BMK ({} von {} ändern sich)	Repères des appareil
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
+Device {} with part {} placed in {}	Betriebsmittel {} mit Artikel {} in {} platziert	Appareil {} avec l'article {} placé dans {}	Equipo {} con el artículo {} colocado en {}
 Device, terminal, wire and cable markers for marking software	Betriebsmittel-, Klemmen-, Leitungs- und Kabelmarkierer für Beschriftungssoftware	Repères d'appareils, de bornes, de fils et de câbles pour logiciel de marquage	Marcadores de equipos, bornas, cables y mangueras para software de marcado
 Device: the box is the device. Extension: more connection points of a device placed elsewhere. Pin view: shows connection points the device already has; wires drawn here connect to them	Betriebsmittel: Die Box ist das Betriebsmittel. Erweiterung: weitere Anschlusspunkte eines anderswo platzierten Betriebsmittels. Anschlussansicht: zeigt vorhandene Anschlusspunkte des Betriebsmittels; hier gezeichnete Leitungen sind mit ihnen verbunden	Appareil : la boîte est l'appareil. Extension : autres points de connexion d'un appareil placé ailleurs. Vue de connexions : montre des points de connexion existants de l'appareil ; les fils dessinés ici y sont reliés	Dispositivo: la caja es el dispositivo. Extensión: más puntos de conexión de un dispositivo colocado en otro lugar. Vista de conexiones: muestra puntos de conexión existentes del dispositivo; los cables dibujados aquí se conectan a ellos
 Devices ({})	Betriebsmittel ({})	Appareils ({})	Dispositivos ({})
@@ -1622,6 +1624,7 @@ Drop between two rows to move the enclosure there; a bayed one moves within its 
 Drop between two rows to move the room there, onto a level to put it on that level	Zwischen zwei Zeilen ablegen, um den Raum dorthin zu verschieben, auf eine Ebene, um ihn auf diese Ebene zu stellen	Déposez entre deux lignes pour y déplacer la salle, sur un niveau pour la placer sur ce niveau	Suelte entre dos filas para mover la sala allí, sobre un nivel para ponerla en ese nivel
 Drop here to move to the top level	Hier ablegen, um auf die oberste Ebene zu verschieben	Déposer ici pour déplacer au premier niveau	Soltar aquí para mover al nivel superior
 Drop {} here	{} hier ablegen	Déposer {} ici	Soltar {} aquí
+Drop {} here as a new device	{} hier als neues Betriebsmittel ablegen	Déposer {} ici comme nouvel appareil	Soltar {} aquí como equipo nuevo
 Drop {} onto one of the highlighted places	{} auf einer der hervorgehobenen Stellen ablegen	Déposez {} sur l'un des emplacements mis en évidence	Suelte {} sobre uno de los lugares resaltados
 Drop {} onto {} to add it to the device	{} auf {} ablegen, um es dem Betriebsmittel hinzuzufügen	Déposez {} sur {} pour l'ajouter à l'appareil	Suelte {} sobre {} para añadirlo al dispositivo
 Drops every part of the database and restores the example catalog, e.g. after importing a huge database	Verwirft alle Artikel der Datenbank und stellt den Beispielkatalog wieder her, z. B. nach dem Import einer riesigen Datenbank	Supprime tous les articles de la base et restaure le catalogue d'exemple, p. ex. après l'import d'une énorme base	Descarta todos los artículos de la base y restaura el catálogo de ejemplo, p. ej. tras importar una base enorme
@@ -1953,6 +1956,7 @@ Frames the region with this letter in the other views of the face; empty: no fra
 Free air	Freie Verlegung	Air libre	Aire libre
 Free air factor	Faktor freie Verlegung	Facteur air libre	Factor aire libre
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Freiraum vor jedem Gerät auf der Platte bis zur Tür; Artikel ergänzen ihren eigenen (Service space)	Espace libre devant chaque appareil de la plaque jusqu'à la porte ; les articles ajoutent le leur (Service space)	Espacio libre delante de cada aparato de la placa hasta la puerta; los artículos añaden el suyo (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Freiraum um das Element, den die Prüfungen und das daneben Platzierte einhalten: der des Artikels oder von Hand angegeben	Espace libre autour de l'élément, respecté par les contrôles et par ce qui est placé à côté : celui de l'article ou saisi à la main	Espacio libre alrededor del elemento, que respetan las comprobaciones y lo que se coloca al lado: el del artículo o dado a mano
 Freestanding	Freifläche	Au sol	Sobre suelo
 Freestanding PV array {}	Freiflächenanlage {}	Champ au sol {}	Campo sobre suelo {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Freiflächenanlage {} gesetzt; für die nächste klicken · Esc: beenden	Champ au sol {} placé ; cliquer pour le suivant · Échap : arrêter	Campo sobre suelo {} colocado; haga clic para el siguiente · Esc: terminar
@@ -2101,7 +2105,7 @@ Halfway up the front or right slope; move it to its place	Auf halber Höhe der v
 Hand off as a job	Als Auftrag übergeben	Transmettre comme ordre	Entregar como orden
 Handed off as job {}	Als Auftrag {} übergeben	Transmis comme ordre {}	Entregado como orden {}
 Handle	Anfasspunkt	Point d'accroche	Punto de agarre
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Anfasspunkt, Versatz, Zentrieren, Wiederholen und Länge dessen, was platziert wird. Die Vorschau zeigt, was der Klick bewirkt.	Point d'accroche, décalage, centrage, répétition et longueur de ce qui est placé. L'aperçu montre ce que fait le clic.	Punto de agarre, desplazamiento, centrado, repetición y longitud de lo que se coloca. La vista previa muestra lo que hace el clic.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Anfasspunkt, Versatz, Abstände, Zentrieren, Wiederholen und Länge dessen, was platziert wird. Die Vorschau zeigt, was der Klick bewirkt.	Point d'accroche, décalage, distances, centrage, répétition et longueur de ce qui est placé. L'aperçu montre ce que fait le clic.	Punto de agarre, desplazamiento, distancias, centrado, repetición y longitud de lo que se coloca. La vista previa muestra lo que hace el clic.
 Handle: {} · {}: next handle	Anfasspunkt: {} · {}: nächster Anfasspunkt	Point d'accroche : {} · {} : point suivant	Punto de agarre: {} · {}: siguiente punto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
 Harness interface (JSON)…	Kabelbaum-Schnittstelle (JSON)…	Interface faisceau (JSON)…	Interfaz del mazo (JSON)…
@@ -4639,6 +4643,7 @@ Single-line	Einpolig	Unifilaire	Unifilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Einpolige Symbole für die Leistungsgeräte des Stromlaufplans, die noch keine haben, auf einer neuen Übersichtsseite	Symboles unifilaires pour les appareils de puissance du schéma développé qui n'en ont pas encore, sur une nouvelle page de synoptique	Símbolos unifilares para los equipos de potencia del esquema desarrollado que aún no los tienen, en una nueva página de vista general
 Single-phase circuits of a unit	Einphasige Stromkreise einer Einheit	Circuits monophasés d'un logement	Circuitos monofásicos de una unidad
 Site plan, building {}	Lageplan, Gebäude {}	Plan de masse, bâtiment {}	Plano de situación, edificio {}
+Size of the part	Größe des Artikels	Taille de l'article	Tamaño del artículo
 Size {} × {} mm	Größe {} × {} mm	Taille {} × {} mm	Tamaño {} × {} mm
 Sizes at the scale of the page, {}	Größen im Maßstab der Seite, {}	Tailles à l'échelle de la page, {}	Tamaños a la escala de la página, {}
 Sizing tables	Bemessungstabellen	Tables de dimensionnement	Tablas de dimensionado
@@ -5894,6 +5899,7 @@ Width × depth	Breite × Tiefe	Largeur × profondeur	Ancho × profundidad
 Width × height	Breite × Höhe	Largeur × hauteur	Ancho × alto
 Width × height (mm)	Breite × Höhe (mm)	Largeur × hauteur (mm)	Ancho × alto (mm)
 Width × height × depth	Breite × Höhe × Tiefe	Largeur × hauteur × profondeur	Ancho × alto × profundidad
+Width, height and depth of its part again	Wieder Breite, Höhe und Tiefe seines Artikels	De nouveau la largeur, la hauteur et la profondeur de l'article	De nuevo el ancho, el alto y la profundidad de su artículo
 Wildcards	Platzhalter * und ?	Caractères génériques	Comodines
 Window in a wall of the room: click on the wall in the floor plan or in the view of the wall	Fenster in einer Wand des Raums: im Grundriss oder in der Ansicht der Wand auf die Wand klicken	Fenêtre dans un mur de la salle : cliquez sur le mur dans le plan ou dans la vue du mur	Ventana en una pared de la sala: haga clic en la pared en el plano o en la vista de la pared
 Window {}	Programmfenster {}	Fenêtre {}	Ventana {}

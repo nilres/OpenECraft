@@ -1729,11 +1729,15 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
 }
 
 /// The function definition that decides which properties an object shows and gives
-/// their defaults: the symbol's own, a device's main function's.
+/// their defaults: the symbol's own, a device's main function's. A device without a symbol, as one added
+/// in the panel layout, has the one of the product group of its part.
 pub fn function_def<'a>(prj: &'a Project, obj: &Object) -> Option<&'a FunctionDef> {
     match obj {
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| functions::of_symbol(prj, s)),
-        Object::Device(tag) => device_symbols(prj, tag).first().and_then(|(_, s)| functions::of_symbol(prj, s)),
+        Object::Device(tag) => match device_symbols(prj, tag).first() {
+            Some((_, s)) => functions::of_symbol(prj, s),
+            None => crate::parts::main_part(prj, None, tag).and_then(|n| crate::parts::find_part(prj, None, n)).and_then(|p| functions::of_part(&p)),
+        },
         _ => None,
     }
 }

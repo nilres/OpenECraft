@@ -544,6 +544,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Wyczyść
 Clear the search	Wyczyść wyszukiwanie
 Clearance	Odstęp
+Clearances of the part	Odstępy artykułu
 Click	Kliknięcie
 Click a text or a cross reference: follow its link	Kliknięcie tekstu lub odsyłacza: przejście do jego łącza
 Click an element in the drawing to edit it.	Kliknij element na rysunku, aby go edytować.
@@ -895,6 +896,7 @@ Device selection	Wybór urządzenia
 Device tags ({} of {} change)	Oznaczenia urządzeń (zmienia się {} z {})
 Device tags, separated by commas	Oznaczenia urządzeń oddzielone przecinkami
 Device {} exists: {} joins it with its functions, parts and places.	Urządzenie {} istnieje: {} zostanie z nim połączone wraz z funkcjami, artykułami i miejscami.
+Device {} with part {} placed in {}	Urządzenie {} z artykułem {} umieszczono w {}
 Device, terminal, wire and cable markers for marking software	Oznaczniki urządzeń, zacisków, przewodów i kabli dla oprogramowania do opisywania
 Devices ({})	Urządzenia ({})
 Devices are not copied: a device is placed once.	Urządzenia nie są kopiowane: urządzenie jest umieszczane jeden raz.
@@ -1042,6 +1044,7 @@ Drop between two buildings to move it there	Upuść między dwa budynki, aby go 
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Upuść między dwa wiersze, aby przenieść tam obudowę; obudowa w szeregu przesuwa się w obrębie szeregu lub razem z nim
 Drop between two rows to move the room there, onto a level to put it on that level	Upuść między dwa wiersze, aby przenieść tam pomieszczenie, na kondygnację, aby umieścić je na tej kondygnacji
 Drop {} here	Upuść {} tutaj
+Drop {} here as a new device	Upuść {} tutaj jako nowe urządzenie
 Drop {} onto one of the highlighted places	Upuść {} na jedno z wyróżnionych miejsc
 Drop {} onto {} to add it to the device	Upuść {} na {}, aby dodać go do urządzenia
 Duct fill	Wypełnienie kanału
@@ -1260,6 +1263,7 @@ Frame of all pages that do not choose one	Ramka wszystkich stron, które nie wyb
 Free air	Swobodnie w powietrzu
 Free air factor	Współczynnik swobodnego prowadzenia
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Wolna przestrzeń przed każdym urządzeniem na płycie aż do drzwi; artykuły dodają własną (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Wolna przestrzeń wokół elementu, zachowywana przez kontrole i to, co umieszcza się obok: według artykułu lub podana ręcznie
 Freestanding	Naziemne
 Freestanding PV array {}	Naziemne pole PV {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Naziemne pole PV {} umieszczone; kliknij dla następnego · Esc: zakończ
@@ -1359,7 +1363,7 @@ Half down	Do połowy opuszczona
 Hand off as a job	Przekaż jako zlecenie
 Handed off as job {}	Przekazano jako zlecenie {}
 Handle	Punkt chwytu
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, odstępy, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
 Handle: {} · {}: next handle	Punkt chwytu: {} · {}: następny punkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
 Harness navigator	Nawigator wiązek
@@ -3129,6 +3133,7 @@ Single step	Pojedynczy krok
 Single-line	Jednokreskowy
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Symbole jednokreskowe dla urządzeń mocy schematu elektrycznego, które jeszcze ich nie mają, na nowej stronie przeglądowej
 Site plan, building {}	Plan sytuacyjny, budynek {}
+Size of the part	Rozmiar artykułu
 Size {} × {} mm	Rozmiar {} × {} mm
 Sizes at the scale of the page, {}	Rozmiary w skali strony, {}
 Skip	Pomiń
@@ -3900,6 +3905,7 @@ Width × depth	Szerokość × głębokość
 Width × height	Szerokość × wysokość
 Width × height (mm)	Szerokość × wysokość (mm)
 Width × height × depth	Szerokość × wysokość × głębokość
+Width, height and depth of its part again	Ponownie szerokość, wysokość i głębokość artykułu
 Window {}	Okno {}
 Windows	Okna
 Windows of the room	Okna pomieszczenia

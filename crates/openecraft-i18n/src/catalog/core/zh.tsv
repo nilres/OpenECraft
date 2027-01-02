@@ -2979,6 +2979,7 @@ yellow	黄色
 {} lx, at most {} : 1	{} lx，至多 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx，均匀度 {}，UGR 至多 {}
 {} lx, uniformity {}, UGR {}	{} lx，均匀度 {}，UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} 不能成为设备：它是附件，或其产品组未说明其功能
 {} min {} s	{} min {} s
 {} mm above the floor	距地面 {} mm
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件

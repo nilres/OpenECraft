@@ -4724,6 +4724,7 @@ yellow	keltainen
 {} lx, at most {} : 1	{} lx, enintään {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, tasaisuus {}, UGR enintään {}
 {} lx, uniformity {}, UGR {}	{} lx, tasaisuus {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} ei ole laite: se on tarvike, tai sen tuoteryhmä ei kerro sen toimintoa
 {} meter places but {} selective main circuit breakers ({})	{} mittaripaikkaa, mutta {} selektiivistä pääjohdonsuojakatkaisijaa ({})
 {} meter places need a main switch after the meter, there are {} ({})	{} mittaripaikkaa tarvitsee pääkytkimen mittarin jälkeen, niitä on {} ({})
 {} min {} s	{} min {} s

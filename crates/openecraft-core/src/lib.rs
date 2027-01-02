@@ -38,6 +38,7 @@ pub use openecraft_design::{
     netlist,
     ops,
     panel,
+    part_devices,
     part_macros,
     placement_ops,
     placing,

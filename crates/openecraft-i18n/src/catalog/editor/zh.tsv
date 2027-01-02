@@ -528,6 +528,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	清除
 Clear the search	清除搜索
 Clearance	间距
+Clearances of the part	部件的间距
 Click	单击
 Click a text or a cross reference: follow its link	单击文本或交叉引用：打开其链接
 Click an element in the drawing to edit it.	单击图形中的元素以对其进行编辑。
@@ -868,6 +869,7 @@ Device selection	设备选择
 Device tags ({} of {} change)	设备标识（{} / {} 个更改）
 Device tags, separated by commas	设备标识符，以逗号分隔
 Device {} exists: {} joins it with its functions, parts and places.	设备 {} 已存在：{} 将连同其功能、部件和位置并入该设备。
+Device {} with part {} placed in {}	设备 {0}（部件 {1}）已放入 {2}
 Device, terminal, wire and cable markers for marking software	用于标记软件的设备、端子、导线和电缆标记
 Devices ({})	设备 ({})
 Devices are not copied: a device is placed once.	不复制设备：一个设备只放置一次。
@@ -1013,6 +1015,7 @@ Drop between two buildings to move it there	拖放到两个建筑之间可将其
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	拖放到两行之间可将机柜移到那里；并柜的机柜在其并柜排列内移动，或随排列一起移动
 Drop between two rows to move the room there, onto a level to put it on that level	拖放到两行之间可将房间移到那里，拖放到楼层上可将其放在该楼层
 Drop {} here	将 {} 放到此处
+Drop {} here as a new device	将 {} 作为新设备放到此处
 Drop {} onto one of the highlighted places	将 {} 放到某个突出显示的位置上
 Drop {} onto {} to add it to the device	将 {0} 放到 {1} 上以添加到该设备
 Duct fill	线槽填充
@@ -1224,6 +1227,7 @@ Frame of all pages that do not choose one	所有未选择图框的页使用的�
 Free air	自由布线
 Free air factor	自由布线系数
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	安装板上每个设备前方至柜门的空闲空间；部件可添加各自的值 (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	对象周围的空间，检查和旁边放置的对象都会保持：部件的值或手动指定的值
 Freestanding	地面安装
 Freestanding PV array {}	地面光伏阵列 {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	已放置地面光伏阵列 {}；单击放置下一个 · Esc：结束
@@ -1322,7 +1326,7 @@ Half down	降一半
 Hand off as a job	作为作业移交
 Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、居中、重复和长度。预览显示单击的结果。
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、间距、居中、重复和长度。预览显示单击的结果。
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
 Harness navigator	线束导航器
@@ -3030,6 +3034,7 @@ Single step	单步
 Single-line	单线
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	为原理图中尚无单线符号的动力设备生成单线符号，放在新概览页上
 Site plan, building {}	总平面图，建筑物 {}
+Size of the part	部件的尺寸
 Size {} × {} mm	尺寸 {} × {} mm
 Sizes at the scale of the page, {}	按页面比例的尺寸，{}
 Skip	跳过
@@ -3775,6 +3780,7 @@ Width × depth	宽度 × 深度
 Width × height	宽 × 高
 Width × height (mm)	宽 × 高 (mm)
 Width × height × depth	宽 × 高 × 深
+Width, height and depth of its part again	恢复部件的宽度、高度和深度
 Window {}	窗口 {}
 Windows	窗口
 Windows of the room	房间的窗
