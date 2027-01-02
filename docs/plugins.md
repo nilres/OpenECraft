@@ -132,6 +132,8 @@ profiles are library items (`import_scheme`, `export_profile`; `library/general/
 sync takes them from the company's master library (`set_library_master`, `sync_library`), and on
 the command line `import_into` and `export` also find one of the master library that the project lacks (the project's of the same name, its own or one of its standards, wins). A standard of the project can hold them too. A folder of an older layout keeps them in its index until
 the next save.
+An empty `style` or `since` of the profile counts (the built-in style, the last released revision), an empty `page` means
+all pages also in the editor, which otherwise gives the page open; other options without a value are dropped.
 
 The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
 `style` (a revision style of the project by its name; empty: the built-in one) and `since`
@@ -1013,7 +1015,9 @@ reads where its wires set none (empty: the colour its designation names and the 
 the cable). `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
-core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
+core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
+of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`; the protective conductor takes the core `GNYE`, and a cable definition line is drawn across the wires
@@ -1090,7 +1094,7 @@ PLC channels (F10.2): `set_plc_point` also sets the channel designation of a poi
 
 Safety channels, supply points and tag adoption (F10.2): the fail-safe points of a card (signal type `F-DI` or `F-DO`, or the property `plc.fail_safe`) that share a channel designation are a safety channel pair, of which one is the active point (`set_plc_point` `active`, the property `plc.active_channel`); `get_plc_points` gives `fail_safe` and `active`. `terminal_strips_and_plc` reports a pair without an active point or with several; the points of a pair share their symbolic address, which another point or pair may not use. A supply point (`power_supply`) without a channel designation of its own lists the channel of the nearest I/O point of its card above it on its page. A single PLC point that is placed takes the card of the device box it sits in, then that of the PLC symbol in the search direction of the page (`page.search_direction`, `project.search_direction`), then the card placed last.
 
-Symbolic addresses (F10.6): a PLC point has three symbolic addresses. The one entered (`symbolic` of `set_plc_point`, the property `plc.symbolic`) beats the one determined; the one shown is the one entered, else the one determined, and the symbol table exports, the PLC reports and the check of symbolic addresses used twice take the one shown. With the project setting `project.plc_symbolic_automatic` (`set_setting`) target tracking determines it: the tag of the device the point's connection leads to through terminals and plugs, else the terminal or plug reached last. With `project.plc_symbolic_fallback` a point whose search finds nothing is determined its address. `target_search: false` (the property `plc.no_target_search`) skips the search, so the fallback applies. `get_plc_points` gives `symbolic` (the one shown), `symbolic_entered` and `symbolic_determined`.
+Symbolic addresses (F10.6): a PLC point has three symbolic addresses. The one entered (`symbolic` of `set_plc_point`, the property `plc.symbolic`) beats the one determined; the one shown is the one entered, else the one determined, and the symbol table exports, the PLC reports and the check of symbolic addresses used twice take the one shown. With the project setting `project.plc_symbolic_automatic` (`set_setting`) target tracking determines it: the tag of the device the point's connection leads to through terminals and plugs, else the terminal or plug reached last. With `project.plc_symbolic_fallback` a point whose search finds nothing is determined its address. `target_search: false` (the property `plc.no_target_search`) skips the search, so the fallback applies. `get_plc_points` gives `symbolic` (the one shown), `symbolic_entered` and `symbolic_determined`. An input looks for a sensor, switch or contact and passes by actuators, an output the other way round, unless `project.plc_targets_alike` is on. A new station gets the address scheme of `project.plc_scheme` (`siemens`, `iec` or `rockwell`) when none is given (F10.9). The editor shows these settings in *Settings › PLC*.
 
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
@@ -1380,6 +1384,12 @@ JSON of a macro they are in `data` (`version`, `source_project`, `reference`), l
 another `version`, if both have one. `update_macro` lists in `data_replaced` what had been entered at the boxes (`macro_box` with the values
 it had) and is that of the macro now.
 
+`set_macro_update_scheme` keeps a scheme of the macro boxes an update takes (`macros`, `pages`: lists of names with `*` and `?`, empty: all;
+`new_version`: only macros that state another version than the box), a library item of the kind `macro_update_scheme`;
+`list_macro_update_schemes` lists them with `boxes`, how many boxes their names fit, and `unmatched`, the names nothing in the project
+has. `update_macro` with `scheme` updates only those of its boxes the scheme takes. The project keeps one macro with parameters of a
+name: where the scheme takes only some of its boxes, none is updated and `refused` says so.
+
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
 library with their macros, unless the project keeps them. `show_component_tree` resolves
@@ -1654,7 +1664,8 @@ Hosts advertising `form_customization` accept these further fields of
 - Report forms take `totals` (columns summed below the last row), `hide_sums` (leaves
   out the sums the report makes itself, the prices of the parts list per currency; a
   form otherwise adds them to its total row in place of the report's own sum rows),
-  `shade_rows` and `align` (`{column: "Left" | "Center" | "Right"}`); frozen report pages keep them in
+  `new_page` (columns whose value starts a new page when it changes), `shade_rows` and `align`
+  (`{column: "Left" | "Center" | "Right"}`); frozen report pages keep them in
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
@@ -1780,7 +1791,7 @@ The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`,
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `standard` (`general`, or the
 standard of the project that holds it), `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
