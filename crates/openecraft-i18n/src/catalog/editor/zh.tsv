@@ -544,6 +544,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	在页上单击以再次绘制该功能，例如在单线页或概览页上 · {} 旋转 · {} 镜像 · Esc 或右键单击取消
 Click on a roof of building {}	请单击建筑物 {} 的屋顶
 Click on a wall	请点击墙
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	单击一根导线或拖过多根导线：每个点定义其连接的编号、颜色、截面积和电缆芯线 · 按 Esc 或右键单击结束
 Click on a wire to place the connection definition point	单击导线以放置连接定义点
 Click on the 4 mm grid	在 4 mm 栅格上单击
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	单击机柜的安装板、侧壁、顶板或底板

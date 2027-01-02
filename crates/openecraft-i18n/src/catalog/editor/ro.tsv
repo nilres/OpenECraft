@@ -559,6 +559,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Faceți clic pe o pagină pentru a desena funcția încă o dată, de ex. pe o pagină monofilară sau de ansamblu · {} rotire · {} oglindire · Esc sau clic dreapta anulează
 Click on a roof of building {}	Faceți clic pe un acoperiș al clădirii {}
 Click on a wall	Faceți clic pe un perete
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Faceți clic pe un conductor sau trageți peste mai multe: fiecare punct definește numărul, culoarea, secțiunea și firul de cablu ale conexiunii sale · Esc sau clic dreapta pentru a termina
 Click on a wire to place the connection definition point	Faceți clic pe un conductor pentru a plasa punctul de definire a conexiunii
 Click on the 4 mm grid	Faceți clic pe grila de 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Faceți clic pe placa de montaj, pe un perete, pe plafon sau pe baza dulapului

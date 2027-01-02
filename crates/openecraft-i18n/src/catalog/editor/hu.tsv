@@ -560,6 +560,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kattintson egy oldalra a funkció újbóli megrajzolásához, pl. egyvonalas vagy áttekintő oldalon · {} forgatás · {} tükrözés · Esc vagy jobb kattintás: mégse
 Click on a roof of building {}	Kattintson a(z) {} épület egyik tetejére
 Click on a wall	Kattintson egy falra
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Kattintson egy vezetékre, vagy húzza végig többön: minden pont meghatározza az összeköttetése számát, színét, keresztmetszetét és kábelerét · Esc vagy jobb kattintás a befejezéshez
 Click on a wire to place the connection definition point	Kattintson egy vezetékre az összeköttetés-definíciós pont elhelyezéséhez
 Click on the 4 mm grid	Kattintson a 4 mm-es rácsra
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kattintson a szerelőlapra, egy falra, a tetőre vagy a szekrény fenekére

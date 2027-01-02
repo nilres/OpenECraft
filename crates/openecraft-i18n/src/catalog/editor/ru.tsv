@@ -559,6 +559,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Щёлкните на листе, чтобы начертить функцию ещё раз, например на однолинейном или обзорном листе · {} повернуть · {} отразить · Esc или правый щелчок отменяет
 Click on a roof of building {}	Щёлкните по крыше здания {}
 Click on a wall	Щёлкните по стене
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Щёлкните провод или протяните через несколько: каждая точка задаёт номер, цвет, сечение и жилу кабеля своего соединения · Esc или щелчок правой кнопкой завершает
 Click on a wire to place the connection definition point	Щёлкните провод, чтобы разместить точку определения соединения
 Click on the 4 mm grid	Щёлкните по сетке 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Щёлкните по монтажной панели, стенке, крыше или дну шкафа

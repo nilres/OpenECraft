@@ -560,6 +560,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik op een pagina om de functie nog een keer te tekenen, bijv. op een eenlijnige of overzichtspagina · {} draaien · {} spiegelen · Esc of rechtsklik om te annuleren
 Click on a roof of building {}	Klik op een dak van gebouw {}
 Click on a wall	Klik op een wand
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klik op een draad of sleep over meerdere: elk punt bepaalt nummer, kleur, doorsnede en kabelader van zijn verbinding · Esc of rechtsklik om te stoppen
 Click on a wire to place the connection definition point	Klik op een draad om het verbindingsdefinitiepunt te plaatsen
 Click on the 4 mm grid	Klik op het raster van 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik op de montageplaat, een wand, het dak of de bodem van de kast

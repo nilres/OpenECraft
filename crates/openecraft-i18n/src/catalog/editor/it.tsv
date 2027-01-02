@@ -560,6 +560,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Fai clic su una pagina per disegnare ancora una volta la funzione, ad es. su una pagina unifilare o di panoramica · {} ruota · {} specchia · Esc o clic destro per annullare
 Click on a roof of building {}	Fare clic su un tetto dell'edificio {}
 Click on a wall	Fare clic su una parete
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Fai clic su un conduttore o trascina attraverso più conduttori: ogni punto definisce numero, colore, sezione e anima del cavo del suo collegamento · Esc o clic destro per terminare
 Click on a wire to place the connection definition point	Fai clic su un conduttore per posizionare il punto di definizione collegamento
 Click on the 4 mm grid	Fai clic sulla griglia da 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo dell'armadio

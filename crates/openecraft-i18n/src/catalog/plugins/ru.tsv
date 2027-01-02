@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Изменяет имя, положение, размер, вид или артикулы монтажной плоскости; всё, что на ней смонтировано, перемещается вместе с ней
 Changes the properties of a wire	Изменяет свойства провода
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Изменяет систему, размер и компоненты корпуса (цоколь, пристыкованные стороны, фланцевая панель); привязанные элементы следуют за ним
+Changes the values given of connection definition points; their connections take them	Изменяет указанные значения точек определения соединения; их соединения получают эти значения
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Изменяет версию, источник и описание рамки макроса; что не указано, остаётся. Макрос, созданный или сохранённый из рамки, получает их; обновление рамки заменяет их данными её макроса и сообщает, что заменено
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Изменяет значения размещённого макроса на месте: его символы сохраняют обозначения устройств и провода. Перечисляет, что добавлено, удалено и записано поверх ручных изменений. Отклоняется, если провод вне макроса потерял бы свою точку подключения
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Проверить только сообщения, принятые как проверенные: найденные снова остаются, остальные перечисляются как устранённые
@@ -259,7 +260,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Создаёт или изменяет движение симуляции: то, что перемещает схема (цилиндр, каретку, деталь на конвейере, уровень), устройства, которые его двигают, и позиционные выключатели, задействованные на участке пути; движение с обозначением цилиндра заменяет созданное для него
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Создаёт или изменяет параметр шаблона: значение, запрашиваемое при создании проекта из шаблона и заполняющее {NAME} в текстах проекта
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Создаёт или изменяет рамку листа проекта (встроенные рамки копируются под новым именем)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Создаёт или изменяет определение потенциала; его провода получают цвет и сечение, если они не заданы на проводе
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Создаёт или изменяет определение потенциала; его провода получают цвет, сечение, тип провода и изделие, если они не заданы на проводе или в его классе соединения
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Создаёт или изменяет сценарий симуляции: шаги, которые приводят устройства в действие, выжидают время и задают, что ожидается; проверка проекта воспроизводит сценарии и сообщает о том, что не соответствует ожиданиям
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Создаёт или изменяет основную надпись проекта (встроенные копируются под новым именем)
@@ -600,6 +601,7 @@ Identifier, e.g. A1 or CAB1	Идентификатор, например A1 ил
 Ids of interruption points	ID точек разрыва
 Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
+Ids of the connection definition points	Идентификаторы точек определения соединения
 Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
 Ids of the pages to move, instead of or beside their names	ID перемещаемых страниц, вместо имён или вместе с ними
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
@@ -964,6 +966,7 @@ No cable duct, routing path or door crossing {}	Нет кабельного ка
 No checkpoint {}	Нет контрольной точки {}
 No comparison scheme {}	Нет схемы сравнения {}
 No connection class {}	Нет класса соединения {}
+No connection definition point {}	Нет точки определения соединения {}
 No connection point {} on this page	На этом листе нет точки подключения {}
 No connection symbol with id {}	Нет символа соединения с id {}
 No control point {}	Нет опорной точки {}
@@ -1178,6 +1181,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения з�
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставит мост, где сходятся четыре провода: соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной, затем к левой / верхней, затем к правой / нижней
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе по его ID и доле его длины от начала; соединение получает её номер, цвет, сечение и класс соединения
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе; соединение получает её номер, цвет, сечение и класс соединения
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Размещает точку определения соединения на каждом проводе, который пересекает линия, по порядку от её начала; их соединения получают указанные цвет, сечение и класс соединения
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Ставит угол: там сходятся два провода под прямым углом, и точки подключения напротив его плеч соединяются с ним
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставит направленный Т-образный узел, где сходятся три провода: он задаёт устройство, от которого идут два провода соединения (источник), и порядок их целей вместо порядка на схеме
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставит направленное пересечение, где пересекаются два провода: оно соединяет их, и каждый конец его линии соединяется сначала прямо, затем с одним плечом поперёк
@@ -1432,7 +1436,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задаёт основную надпись всех листов, которые не выбирают свою, или листов одного типа
 Sets the translation of a line of the project texts (empty removes it)	Задаёт перевод строки текстов проекта (пустое значение удаляет его)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Задаёт единицы, в которых компоновка показывает размеры; все значения по-прежнему хранятся и вводятся в мм
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задаёт цвет и сечение проводов цепей без определённого потенциала (пусто = нет)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Задаёт цвет, сечение, тип и изделие проводов цепей без определённого потенциала (пусто = нет)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Задаёт, что стоит в именах листов между разделом и номером листа (C.1, C1, C-1); имена листов меняются вместе с этим
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Задаёт, что расчёт освещения знает о помещении: его назначение или требуемую освещённость, рабочую плоскость, коэффициенты отражения потолка, стен и пола и коэффициент эксплуатации
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задаёт, получает ли кабель, выходящий из шкафа и не находящий свободного ввода, ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене (по умолчанию включено)
@@ -1644,6 +1648,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	Длина не может быть отрицательной
 The lengths for one, two and three holding tabs must not fall	Длины для одной, двух и трёх удерживающих перемычек не должны уменьшаться
 The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого
+The line needs a start and an end point	Линии нужны начальная и конечная точки
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Светильники на потолке помещения остаются и светят вместе с полем; без указания: поле занимает их место
