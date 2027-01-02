@@ -3403,7 +3403,6 @@ Symbols using it keep their placed properties	Symboly, které ho používají, s
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboly, makra, přístroje a neumístěné funkce: hledání, oblíbené, naposledy použité
 Synchronize	Synchronizovat
 Synchronize function texts	Synchronizovat texty funkcí
-Synchronize project parts from database	Synchronizovat artikly projektu z databáze
 T-connections	Spojení T
 Tab	Tabulátor
 Table import failed: {}	Import tabulky se nezdařil: {}
@@ -3916,7 +3915,6 @@ Update scheme	Schéma aktualizace
 Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
 Updates are looked for at every start of this installation ({})	Aktualizace se hledají při každém spuštění této instalace ({})
-Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
 Upgrade	Převést
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.

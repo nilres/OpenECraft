@@ -3402,7 +3402,6 @@ Symbols using it keep their placed properties	Использующие её си
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Символы, макросы, устройства и неразмещённые функции: поиск, избранное, недавние
 Synchronize	Синхронизировать
 Synchronize function texts	Синхронизировать тексты функций
-Synchronize project parts from database	Синхронизировать изделия проекта из базы данных
 T-connections	T-соединения
 Tab	Табуляция
 Table import failed: {}	Ошибка импорта таблицы: {}
@@ -3915,7 +3914,6 @@ Update scheme	Схема обновления
 Update {} changed macros	Обновить изменённые макросы ({})
 Updates	Обновления
 Updates are looked for at every start of this installation ({})	Обновления проверяются при каждом запуске этой установки ({})
-Updates the project parts with the current database data	Обновляет изделия проекта текущими данными из базы данных
 Updating the 3D routing	Обновление 3D-прокладки
 Upgrade	Преобразовать
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Преобразовать {} из формата файла {} в {}? Сохранение перезапишет оригинал: резервная копия не создаётся.

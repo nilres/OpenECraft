@@ -4770,7 +4770,6 @@ Synchronize	Synkronoi
 Synchronize function texts	Synkronoi toimintotekstit
 Synchronize library	Synkronoi kirjasto
 Synchronize library…	Synkronoi kirjasto…
-Synchronize project parts from database	Synkronoi projektin osat tietokannasta
 Synchronize with the master library	Synkronoi pääkirjaston kanssa
 Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)	Synkronoi projektin kirjastokohteet pääkirjastosta tai toisesta projektikansiosta tiivisteiden ja historian perusteella muuttuvine kenttineen: uudemmat otetaan käyttöön ja vanhemmat säilytetään (vain työpöytäversio)
 System {}: {} new, {} changed, {} unchanged, {} ambiguous	Järjestelmä {}: {} uutta, {} muuttunutta, {} muuttumatonta, {} moniselitteistä
@@ -5606,7 +5605,6 @@ Update to {}	Päivitä versioon {}
 Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
 Updates are looked for at every start of this installation ({})	Päivityksiä haetaan tämän asennuksen jokaisella käynnistyksellä ({})
-Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
 Upgrade	Muunna
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.

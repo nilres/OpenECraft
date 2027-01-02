@@ -1816,6 +1816,7 @@ impl App {
         *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.copy_between.take_if(|c| c.uses(self.current));
+        self.parts_ui.forget_comparison();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();

@@ -211,8 +211,7 @@ used, so a large database opens quickly.
   project has it, that is after the variant was placed; the change shows on every placement in the project, the part
   itself keeps the imported drawing. The default and the removals stay when the part is imported again or updated from
   the parts server. To get a removed variant back, delete the part from the parts database and import it again, then
-  synchronize the project parts from the database (menu *Extras*), which replaces the project's copies of all parts
-  with the database's. Commands: `list_part_variants`, `set_part_variant_default`, `remove_part_variant`.
+  compare the project parts with the database (menu *Extras*) and take over what differs in this part. Commands: `list_part_variants`, `set_part_variant_default`, `remove_part_variant`.
 - **Connection points** per part (designation, position in the front view, the
   direction the wire leaves); parts without their own get them from the function
   templates by the IEC convention (odd designations at the top, even at the bottom, door
@@ -290,8 +289,10 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 ## Parts in the project
 
-- **Project parts**: parts are copied into the project when assigned; synchronize
-  project ← database, transfer project → database, remove unused project parts.
+- **Project parts**: parts are copied into the project when assigned;
+  *Extras › Compare project parts with the database…* lists what differs field by field and
+  takes over the fields you tick (commands `list_project_part_differences`,
+  `sync_project_parts`); transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block). *Compare parts*
   sets the parts checked in its tree side by side; the one chosen there goes to the device.
