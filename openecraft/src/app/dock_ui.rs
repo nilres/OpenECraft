@@ -489,6 +489,9 @@ impl App {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let sections = self.sections();
                 let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, &sections, ui);
+                if let Some(optimize) = &mut self.eng.optimize {
+                    optimize.project.get_or_insert(self.current);
+                }
                 let ctx = ui.ctx().clone();
                 for e in out.errors {
                     self.notify_error(&ctx, e);

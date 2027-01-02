@@ -1650,6 +1650,8 @@ Part differs	部品が異なります
 Part note	部品の備考
 Part {} has no position number in the bill of materials	部品 {} には部品表の位置番号がありません
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
+Part {} names no connection points of a single terminal	部品 {} には単一の端子の接続ポイントの指定がありません
+Part {} names the designation of its terminal; all terminals that get it would be one	部品 {} は端子の名称を指定しています。この部品を割り当てた端子はすべて 1 つの端子になります
 Partial	部分的
 Partition {}	仕切り板 {}
 Partly cloudy sky	薄曇り
@@ -2750,6 +2752,7 @@ User symbols	ユーザーシンボル
 Utilisation (%)	使用率 (%)
 Utilization category	使用カテゴリ
 Vacuum	真空
+Values set for the whole project	プロジェクト全体に設定された値
 Valve function	バルブ機能
 Valve terminal	バルブターミナル
 Valve, solenoid valve	バルブ、電磁弁
@@ -2927,6 +2930,12 @@ is none of	のいずれでもない
 is not	と等しくない
 is not empty	が空でない
 is one of	のいずれか
+it has the part of its area	領域の部品を使用しています
+it is a level of a multi-level terminal	多段端子の段です
+it is open	開放されています
+it is placed by itself in the panel layout	盤レイアウトに単独で配置されています
+its page is not evaluated	そのページは評価されません
+its part names no connection points; give a part or their number	部品に接続ポイントの指定がありません。部品または接続ポイントの数を指定してください
 leakage	ドレン
 low	低
 measuring	測定
@@ -2945,6 +2954,7 @@ on page {}	ページ {} 上
 on the door	扉上
 on the left	左
 on the right	右
+one drawing has {} connected connection points, the part has {}	1 つの図形に接続済みの接続ポイントが {} 個ありますが、部品には {} 個です
 orange	橙
 over the door hinge, direct	扉ヒンジ経由、直接
 over the door hinge, via cable ducts	扉ヒンジ経由、配線ダクト経由
@@ -3011,6 +3021,7 @@ yellow	黄
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} は送信できません: マスターライブラリの別の項目がこのキーを使用しています (その項目も送信するか、この項目の名前を変更してください)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} は送信できません: プロジェクトはこれを専用のファイルに保存していません (キーまたはファイル名が一意ではありません)
 {} cannot exchange its tag with itself	{} は自分自身とタグを交換できません
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	接続ポイントが {} 個接続されていますが、部品には {} 個です。名称を新しく付ける場合にのみ分割されます
 {} differences taken over	{} 件の相違点を反映しました
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
@@ -3255,6 +3266,8 @@ yellow	黄
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} の前面に {1} mm のサービススペースがありません (扉が近すぎます)
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
+{}: not optimized, nothing is changed: a potential would be parted	{}: 最適化されず、何も変更されていません: 電位が分断されます
+{}: not optimized, nothing is changed: two potentials would be connected	{}: 最適化されず、何も変更されていません: 2 つの電位が接続されます
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 未検証、後方のブスバー {} の部品データに定格電流またはバーの寸法がありません
 {}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです

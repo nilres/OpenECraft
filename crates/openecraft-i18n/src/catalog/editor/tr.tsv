@@ -256,6 +256,7 @@ All pages in the simulated state (PDF)	Simüle edilen durumdaki tüm sayfalar (P
 All report pages	Tüm rapor sayfaları
 All rows are numbered; mark rows to number only these.	Tüm satırlar numaralandırılır; yalnızca belirli satırları numaralandırmak için onları işaretleyin.
 All states	Tüm durumlar
+All terminals of {} that are drawn in pieces	{} şeridinin bölümler halinde çizilmiş tüm klemensleri
 All the way down	Tamamen aşağıda
 All user symbols as library file	Kütüphane dosyası olarak tüm kullanıcı sembolleri
 All wires of this potential are highlighted.	Bu potansiyelin tüm telleri vurgulanır.
@@ -267,6 +268,7 @@ Also copy revisions, checkpoints and review records	Revizyonları, kontrol nokta
 Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
 Also for: {}	Ayrıca şunun için: {}
 Also taken back, as they were made after it: {}	Sonrasında yapıldıkları için bunlar da geri alındı: {}
+Also the PE terminals	PE klemensleri de
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
 Also written: {}	Şöyle de yazılmış: {}
 Alt+click follows this value in the timing diagram	Alt+tıklama bu değeri zaman diyagramında izler
@@ -671,6 +673,7 @@ Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Bölümler halinde çizilmiş klemenslerin çizimlerini tam klemenslerde toplar; işaretli satırlar veya şeridin tümü
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
 Colour codes of the project	Projenin renk kodları
@@ -913,7 +916,7 @@ Delete string	Diziyi sil
 Delete template	Şablonu sil
 Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
-Delete the property and all its values	Özelliği ve tüm değerlerini sil
+Delete the property	Özelliği sil
 Delete the segment	Bölümü sil
 Delete the symbol {}?	{} sembolü silinsin mi?
 Delete this view	Bu görünümü sil
@@ -931,6 +934,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Seçili cihazları tüm projeden siler: tüm sayfalardaki fonksiyonlarını, pano yerleşimindeki ve 3D görünümdeki yerlerini, cihaz verilerini; seçili bir klemens tek başına silinir
 Deletes this copy of your changes for good	Değişikliklerinizin bu kopyasını kalıcı olarak siler
 Demo and example projects	Tanıtım ve örnek projeler
+Deprecated	Kullanımdan kalkmış
 Depth / mounted at	Derinlik / montaj konumu
 Depth below the ground	Zeminin altındaki derinlik
 Depth from / to	Derinlik başlangıç / bitiş
@@ -1215,6 +1219,7 @@ Every project without a value of its own takes this one	Kendi değeri olmayan he
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
 Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
+Every user property is in use	Tüm kullanıcı özellikleri kullanımda
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
 Everything solid	Her şey opak
@@ -1303,6 +1308,7 @@ Find and replace in the whole project	Tüm projede bul ve değiştir
 Find results	Arama sonuçları
 Find similar enclosures	Benzer panoları bul
 Find unused library items	Kullanılmayan kitaplık öğelerini bul
+Find where used	Kullanıldığı yerleri bul
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Proje parçalarının Vault öğelerini öğe numarasına veya Part Number özelliğine göre bulur ve öğe kimliği, revizyon ve yaşam döngüsü durumundaki değişiklikleri inceleme için gösterir
 Find…	Bul…
 Fine	İnce
@@ -1705,12 +1711,15 @@ Keep existing cable tags	Mevcut kablo etiketlerini koru
 Keep its content	İçeriğini koru
 Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
+Keep the connection point designations	Bağlantı noktası tanımlarını koru
 Keep the degree of protection	Koruma derecesini koru
 Keep the identifying letters of each cable	Her kablonun tanım harflerini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep the numbers given	Verilen numaraları koru
+Keep the terminal designations	Klemens tanımlarını koru
 Keep the values	Değerleri koru
+Keep their part	Parçalarını koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Keeps the rows that do not match the filter	Filtreye uymayan satırları korur
@@ -2031,6 +2040,7 @@ Multiple copy…	Çoklu kopyala…
 Must be connected to the equipotential bonding	Eş potansiyel kuşaklamaya bağlanmalıdır
 My locks	Kilitlerim
 My page	Sayfam
+N terminals	N klemensleri
 NC data	NC verileri
 NC data (DWG)	NC verileri (DWG)
 NC data (DXF)	NC verileri (DXF)
@@ -2078,6 +2088,7 @@ New exception	Yeni istisna
 New graphics page	Yeni grafik sayfası
 New harness	Yeni kablo demeti
 New items go onto this layer	Yeni öğeler bu katmana eklenir
+New jumpers: {}	Yeni köprüler: {}
 New motion	Yeni hareket
 New mounting layout page	Yeni montaj planı sayfası
 New mounting layout pages get these defaults; pages that exist keep theirs, so that a project is drawn the same on every computer.	Yeni montaj planı sayfaları bu varsayılanları alır; var olan sayfalar kendilerininkini korur, böylece proje her bilgisayarda aynı çizilir.
@@ -2247,6 +2258,7 @@ Not counted, cables without a weight or a route: {}	Sayılmadı, ağırlığı v
 Not counted, single wires: {} ({} m routed)	Sayılmadı, tekil teller: {} ({} m döşendi)
 Not declared	Belirtilmedi
 Not every setting of the settings files of this computer could be read	Bu bilgisayarın ayar dosyalarındaki ayarların hepsi okunamadı
+Not for new use	Yeni kullanım için değil
 Not found: {}	Bulunamadı: {}
 Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not imported, as the project has newer revisions of them: {}	İçe aktarılmadı, çünkü projede daha yeni revizyonları var: {}
@@ -2256,6 +2268,7 @@ Not in the project parts – synchronize in parts management	Proje parçalarınd
 Not known until the project is checked again	Proje yeniden kontrol edilene kadar bilinmiyor
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
 Not on a wire	Bir tel üzerinde değil
+Not optimized: {}	Optimize edilmedi: {}
 Not paired, the matching key is not unique ({})	Eşleştirilmedi, anahtar benzersiz değil ({})
 Not saved yet	Henüz kaydedilmedi
 Not saved, locked or changed by another user	Kaydedilmedi, başka bir kullanıcı tarafından kilitlendi veya değiştirildi
@@ -2266,6 +2279,7 @@ Not this time	Bu sefer değil
 Not to be wired for now; say why in the note	Şimdilik kablolanmayacak; nedenini notta belirtin
 Not working	Çalışmıyor
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Proje klasörüne hiçbir şey yazılamıyor: değişiklikler yalnızca bu programın belleğinde. Programı açık tutun ve sürücüde yer açın, klasöre yazmaya izin verin ya da bağlantıyı yeniden kurun: program kendiliğinden yeniden dener. Veya projeyi Farklı kaydet ile başka bir yere kaydedin; bunun için bir çizim okunamıyorsa klasör yeniden kullanılabilir olana kadar programı açık tutun.
+Nothing changes	Hiçbir şey değişmiyor
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Henüz hiçbir şey değişmedi. Bir cihaza kumanda edin veya gerilimini ya da akımını izlemek için sayfadaki bir tele veya sembole Alt+tıklayın.
 Nothing has the code {}	{} koduna sahip bir şey yok
@@ -2281,6 +2295,7 @@ Nothing to send: the target has every library item of the project as it is.	Gön
 Nothing to show	Gösterilecek bir şey yok
 Nothing to show.	Gösterilecek bir şey yok.
 Nothing to show: the other sections are hidden.	Gösterilecek bir şey yok: diğer bölümler gizli.
+Nothing uses it	Hiçbir şey kullanmıyor
 Nothing was taken over	Hiçbir şey devralınmadı
 Number by rule…	Kurala göre numaralandır…
 Number cables	Kabloları numaralandır
@@ -2291,6 +2306,7 @@ Number devices	Cihazları numaralandır
 Number of points	Nokta sayısı
 Number of recently used entries	Son kullanılan girdi sayısı
 Number of rungs	Basamak sayısı
+Number of uses	Kullanım sayısı
 Number pins	Pinleri numaralandır
 Number prefix	Numara öneki
 Number terminals	Klemensleri numaralandır
@@ -2304,6 +2320,7 @@ Numbers the cables per structure and identifying letters in the order of the dra
 Numeric	Sayısal
 Oblique stroke	Eğik çizgi
 Observer	Gözlemci
+Of a terminal whose part names none; 0: not given	Parçası bağlantı noktası belirtmeyen bir klemens için; 0: verilmedi
 Of an identifier only the text of its own level is searched	Bir tanımlayıcıda yalnızca kendi seviyesinin metni aranır
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
@@ -2336,6 +2353,7 @@ One row per label	Etiket başına bir satır
 One, two and three per edge from	Kenar başına bir, iki ve üç için başlangıç
 Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır
+Only connected points without a designation get one; otherwise all are given anew	Yalnızca tanımı olmayan bağlı noktalar tanım alır; aksi halde tümü yeniden verilir
 Only describe the page	Yalnızca sayfayı açıklar
 Only designations with ?	Yalnızca ? içeren tanımlar
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
@@ -2350,6 +2368,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Yalnızca düz
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
 Only terminal parts whose function templates fit the terminals of the area	Yalnızca fonksiyon şablonları alanın klemenslerine uyan klemens parçaları
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Yalnızca aynı tanıma sahip klemensler birleştirilir; aksi halde bağlı olanların tümü yeniden toplanır ve numaralandırılır
 Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the differing aspects of another page	Başka bir sayfanın yalnızca farklı yönleri
 Only the largest body	Yalnızca en büyük gövde
@@ -2427,6 +2446,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Aç…
 Operate	Kumanda et
 Operations / year	Çalışma / yıl
+Optimize	Optimize et
+Optimize pieces…	Bölümleri optimize et…
+Optimize terminals drawn in pieces	Bölümler halinde çizilmiş klemensleri optimize et
 Option {}	Seçenek {}
 Optional	İsteğe bağlı
 Options	Seçenekler
@@ -2474,6 +2496,7 @@ P&I diagram	P&I diyagramı
 PCT loops (pre-planning)	PCT döngüleri (ön planlama)
 PDF with comments	Yorumlu PDF
 PDF {}	PDF {}
+PE terminals	PE klemensleri
 PLC hardware and bus topology	PLC donanımı ve bus topolojisi
 PLC overview	PLC genel bakışı
 PLC program	PLC programı
@@ -2629,7 +2652,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Yer tutucular: {n} sayaç (metnin geri kalanının her değeri için ayrı sayılır), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} olmadan aynı metne sahip bağlantılar aynı numarayı paylaşır.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Yer tutucular: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Yerleştirme seçenekleri
-Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Listelenen tüm cihazları bir kerede, her birini öncekinin yanına yerleştirir. Listede Ctrl+tıklama veya Shift+tıklama bazılarını seçer.
@@ -2752,7 +2774,6 @@ Property definitions	Özellik tanımları
 Property definitions, function definitions, placement schemes and the values of all objects	Özellik tanımları, fonksiyon tanımları, yerleştirme şemaları ve tüm nesnelerin değerleri
 Property groups	Özellik grupları
 Property placement	Özellik yerleşimi
-Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
 Protection {} added	Koruma {} eklendi
 Protections	Korumalar
 Protective conductor (PE)	Koruma iletkeni (PE)
@@ -2760,6 +2781,7 @@ Publish	Yayımla
 Punch of the size, else contour	Boyuta uygun zımba, yoksa kontur
 Punching code	Zımbalama kodu
 Put a room here	Buraya oda koy
+Put connected terminals side by side	Bağlı klemensleri yan yana yerleştir
 Put in	Ekle
 Put into the schematic	Şemaya ekle
 Put into the vault	Kasaya koy
@@ -2886,6 +2908,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Removes the section; its objects stay in the option	Bölümü kaldırır; nesneleri seçenekte kalır
+Removes the user properties nothing in the project uses, in one undo step: {}	Projede hiçbir şeyin kullanmadığı kullanıcı özelliklerini tek geri alma adımında kaldırır: {}
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
 Rename devices	Cihazları yeniden adlandır
@@ -3248,6 +3271,7 @@ Share of the capacity kept free for later additions	Sonraki eklemeler için boş
 Share of the working plane that has it	Bunu sağlayan çalışma düzlemi payı
 Shared project {} – revision {}, user {}	Paylaşılan proje {} – revizyon {}, kullanıcı {}
 Shield pigtail	Ekran pigtail
+Shield terminals	Ekran klemensleri
 Shielded	Ekranlı
 Shielded analogue cables	Ekranlı analog kabloları
 Shielded drive cables	Ekranlı sürücü kabloları
@@ -3489,7 +3513,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Döner çerçeveleri açık panodan dışarı veya geri döndür: çerçeveye monte edilenler onunla, telleri menteşeye kadar döner
 Switch off the check \"{}\"	\"{}\" kontrolünü kapat
 Switch the option on	Seçeneği aç
-Switched off	Kapalı
 Switched off for this installation ({})	Bu kurulum için kapatıldı ({})
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
 Switched on	Açık
@@ -3751,6 +3774,7 @@ The next point is placed with this type; placed points keep theirs · {} other t
 The number at the end of the tag is counted on	Etiketin sonundaki numara sayılarak devam eder
 The object belongs to option {}, which is switched off.	Nesne, kapalı olan {} seçeneğine ait.
 The object has changed in the meantime	Nesne bu arada değişti
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Değeri olan nesneler ve onu adlandıran biçimler, kitaplık öğeleri, ayarlar ve revizyonlar
 The open project already has your version	Açık projede zaten sizin sürümünüz var
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Açık projede henüz proje sunucusuna kaydedilmemiş değişiklikler var. Önce kaydedilip kaydedilmeyeceği sorulur; kopyaya yalnızca kaydedilmiş değişiklikler dahildir.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
@@ -3758,6 +3782,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Açık proje kendi geri alma adımı sayısını tutar: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Açık sembolde nesneler var: çizim yeni bir sembol olarak mı içe aktarılsın, yoksa açık sembole mi eklensin?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projenin işlem günlüğü yazılamıyor ve projenin dosyaları bekliyor: en yeni dosya biçimiyle ilgili yanıtınızı ya da klasördeki bir işin veya birleştirmenin bitmesini. O zamana kadar değişiklikler yalnızca bu programın belleğinde. Programı açık tutun; Kaydet, dosyaların neyi beklediğini söyler.
+The order of the terminals on the strip changes	Şeritteki klemenslerin sırası değişiyor
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Projenin kütüphane öğelerinin arandığı sıralı standartlar, tek tek türlerin listeleri ve standardı ile sabitlemesiyle her öğe
 The page belongs to a switched-off option – read only	Sayfa kapalı bir seçeneğe ait – salt okunur
 The page has changed	Sayfa değişti
@@ -3840,6 +3865,7 @@ The project's own title blocks and report schemes	Projenin kendi antetleri ve ra
 The properties of the open project; changing them locks the project data	Açık projenin özellikleri; bunları değiştirmek proje verilerini kilitler
 The properties of the selection in a window beside the page	Seçimin özellikleri sayfanın yanındaki bir pencerede
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Özellikler bu arada proje sunucusunda değiştirildi. Yeniden yükle bunları gösterir; girdikleriniz değiştirilir.
+The property is in use; Find where used lists the places	Özellik kullanımda; Kullanıldığı yerleri bul yerleri listeler
 The quantity of every device as a table to edit in a spreadsheet and import again	Bir elektronik tabloda düzenlenip yeniden içe aktarılacak tablo olarak her cihazın miktarı
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Ray veya montaj tabanı; aksesuarları kancalar, kelepçeler ve balasttır
 The recalculation keeps frozen routes as long as they are still possible	Yeniden hesaplama, mümkün olduğu sürece dondurulmuş güzergâhları korur
@@ -3918,6 +3944,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Gözlemcinin gördüğü armatürlerin birleşik kamaşma değerlendirmesi (UGR), yeni durumda
 The update failed	Güncelleme başarısız oldu
 The values are texts in the source language: the dictionary translates them and the missing words list them	Değerler kaynak dildeki metinlerdir: sözlük bunları çevirir ve eksik sözcükler listesi gösterir
+The values stay and show; the property is no longer offered where it has none	Değerler kalır ve gösterilir; özellik değeri olmayan yerde artık sunulmaz
 The vertical wire	Dikey tel
 The view keeps its angle, zoom and place while you go from one to the next	Birinden diğerine geçerken görünüm açısını, yakınlaştırmasını ve yerini korur
 The view shows the whole face again	Görünüm yeniden yüzün tamamını gösterir
@@ -3933,6 +3960,7 @@ The workspace file holds no workspace	Çalışma alanı dosyasında çalışma a
 The workspace of the command line could not be opened: {}	Komut satırının çalışma alanı açılamadı: {}
 The year of the room is calculated sky patch by sky patch	Odanın yılı gökyüzü parçası parçası hesaplanır
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Arsanın hava durumu yılı: bir hava durumu dosyasından (EPW) okunur, yeri için tipik günlerden oluşturulur veya yeniden kaldırılır
+The {} marked terminals of {}	{1} şeridinin işaretli {0} klemensi
 Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçüleri ve baraları Binalar bölmesinde ayarlanır.
 Theme	Tema
 Then by…	Sonra şuna göre…
@@ -4078,12 +4106,14 @@ Use main terminals	Ana klemensleri kullan
 Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
+Used and unused	Kullanılan ve kullanılmayan
 Used by {} pages	{} sayfa tarafından kullanılıyor
 Used on {} of {} pages	{} / {} sayfada kullanılıyor
 User / group	Kullanıcı / grup
 User defined property	Kullanıcı tanımlı özellik
 User names, separated by commas	Virgülle ayrılmış kullanıcı adları
 User setting: the page of the target in projects created with New project	Kullanıcı ayarı: Yeni proje ile oluşturulan projelerde hedefin sayfası
+Uses of the properties	Özelliklerin kullanımı
 Value sets	Değer kümeleri
 Values (KEY=value; …)	Değerler (KEY=değer; …)
 Values separated by commas	Virgülle ayrılmış değerler
@@ -4176,6 +4206,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3B görünümde çatıya tıklanan yer
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Cihazın yapısının kaynağı: sembolün çevresindeki yapıya eşit olan yönler devralınır ve sembol bir yapı kutusuna girdiğinde veya çıktığında değişir; diğer yönler cihazın kendisine aittir ve korunur.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Telin başladığı ve bittiği yer: parça verilerinden bir bağlantı noktası, fonksiyon şablonundan oluşturulan bir nokta veya eşleşen bağlantı noktası yoksa cihaz merkezi
+Where {} is used	{} nerede kullanılıyor
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Sütunların her sayfada yeniden mi başladığı yoksa projenin veya aynı yapının sayfaları boyunca mı devam ettiği
 Which representation types refer to each other	Hangi gösterim türleri birbirine başvurur
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Bir araç nokta beklerken: mm cinsinden temel noktadan x y, son noktadan @dx dy veya @uzunluk<açı ya da sayfada !x y yazın; tıklama gibi davranır
@@ -4427,6 +4458,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopya {})
 {} (copy)	{} (kopya)
 {} (default)	{} (varsayılan)
+{} (deprecated)	{} (kullanımdan kalktı)
 {} (first column)	{} (ilk sütun)
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
@@ -4542,6 +4574,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} sa, en fazla {} sa
 {} has no function with a symbol; assign it to a device in its properties	{} parçasının sembollü işlevi yok; bir cihaza, cihazın özelliklerinde atayın
 {} has no page to copy the objects onto.	{} projesinde nesnelerin kopyalanacağı bir sayfa yok.
+{} has no place on a page	{} hiçbir sayfada yer almıyor
 {} has tripped at {} A	{}, {} A'de açtı
 {} has unsaved changes. Discard them?	{} kaydedilmemiş değişiklikler içeriyor. Atılsın mı?
 {} identifiers changed, on {} pages and devices	{} tanımlayıcı değiştirildi, {} sayfa ve cihazda
@@ -4703,6 +4736,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} sayfa)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sayfa, {} dondurulmuş)
 {} – {} here (Esc cancels)	{} – burada {} (Esc iptal eder)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: çizimler {}, bağlantı noktaları {}, parça {}
 {}, freestanding	{}, arazi tipi
 {}, {} (copy of {}, revision {})	{}, {} ({} kopyası, revizyon {})
 {}: a year made up of typical days	{}: tipik günlerden oluşan bir yıl

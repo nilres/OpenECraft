@@ -1628,6 +1628,8 @@ Part differs	部件不同
 Part note	部件备注
 Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
+Part {} names no connection points of a single terminal	部件 {} 没有给出单个端子的连接点
+Part {} names the designation of its terminal; all terminals that get it would be one	部件 {} 给出了其端子的标识；所有获得该部件的端子将成为同一个端子
 Partial	部分
 Partition {}	隔板 {}
 Partly cloudy sky	多云天空
@@ -2722,6 +2724,7 @@ User symbols	用户符号
 Utilisation (%)	利用率 (%)
 Utilization category	使用类别
 Vacuum	真空
+Values set for the whole project	为整个项目设置的值
 Valve function	阀门功能
 Valve terminal	阀岛
 Valve, solenoid valve	阀、电磁阀
@@ -2897,6 +2900,12 @@ is none of	不属于
 is not	不等于
 is not empty	不为空
 is one of	属于
+it has the part of its area	它使用其区域的部件
+it is a level of a multi-level terminal	它是多层端子的一层
+it is open	它是开放的
+it is placed by itself in the panel layout	它在安装板布局中单独放置
+its page is not evaluated	它所在的页不被评估
+its part names no connection points; give a part or their number	它的部件没有给出连接点；请指定部件或连接点数量
 leakage	泄漏
 low	低
 measuring	测量
@@ -2915,6 +2924,7 @@ on page {}	在页 {} 上
 on the door	在柜门上
 on the left	左侧
 on the right	右侧
+one drawing has {} connected connection points, the part has {}	一个图形有 {} 个已连接的连接点，部件有 {} 个
 orange	橙色
 over the door hinge, direct	经过门铰链，直接
 over the door hinge, via cable ducts	经过门铰链，经由线槽
@@ -2981,6 +2991,7 @@ yellow	黄色
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	无法发送 {}：主库的另一个条目具有此键（请同时发送该条目，或重命名此条目）
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	无法发送 {}：项目没有将其保存在单独的文件中（其键或文件名重复）
 {} cannot exchange its tag with itself	{} 不能与自身交换标识符
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	已连接 {} 个连接点，部件有 {} 个；只有重新分配标识时才会拆分它
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
@@ -3225,6 +3236,8 @@ yellow	黄色
 {}: no service space of {} mm in front of {} (the door is too close)	{0}：{2} 前方没有 {1} mm 的维护空间（柜门太近）
 {}: none for this cross-section	{}：无此截面规格
 {}: not in the single-line diagram	{}：不在单线图中
+{}: not optimized, nothing is changed: a potential would be parted	{}：未优化，未作任何更改：一个电位会被断开
+{}: not optimized, nothing is changed: two potentials would be connected	{}：未优化，未作任何更改：两个电位会被连接
 {}: not placed in the panel layout	{}：未在安装板布局中放置
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}：未验证，其后母线 {} 的部件数据缺少额定电流或母线尺寸
 {}: only a single-line or overview symbol can be a further placement	{}: 只有单线符号或概览符号可以作为附加放置
