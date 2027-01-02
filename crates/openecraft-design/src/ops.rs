@@ -1682,7 +1682,9 @@ pub fn paste_moved(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTre
 }
 
 fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool) -> Pasted {
-    let clip = &*with_main_functions(prj, clip);
+    // A moved device is no copy: its main function may be among what stays.
+    let own = if moved { std::borrow::Cow::Borrowed(clip) } else { with_main_functions(prj, clip) };
+    let clip = &*own;
     // An older clip or macro holds the order of its strips and plugs by designation, or the older keys of imported symbols.
     let upgraded;
     let clip = if clip.has_legacy_order() || clip.has_old_dxf_keys() {
