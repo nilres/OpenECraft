@@ -95,6 +95,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	コピーの保存先フォルダー
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	BMEcat カタログの場合: 開いているプロジェクトの部品のインポートスキームの名前 (既定: 仕入先用のスキーム)
 Further parameters of the export as name=value, separated by commas	エクスポートの追加パラメーター (名前=値、カンマ区切り)
 GSDML or ESI file	GSDML または ESI ファイル
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	マクロを持ち、まだ回路図にない計画済みデバイスごとに回路図ページを生成します

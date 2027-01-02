@@ -10,6 +10,7 @@
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
 (no category)	(カテゴリなし)
+(not in this project)	(このプロジェクトにありません)
 (project default)	(プロジェクトの既定値)
 (repairable)	(修復可能)
 (set, type to replace)	(設定済み、入力して置き換え)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
 A ? is the place of a number not given yet	? はまだ付けていない番号の位置を表します
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	分類システムを含む BMEcat カタログ、または列 code、name と parent か level を持つ CSV リスト
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	開いているページに選択した縮尺でグラフィックとして配置する DXF または DWG 図面
 A DXF or DWG drawing becomes a macro	DXF または DWG 図面がマクロになります
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
@@ -333,6 +335,7 @@ Aspects of the pages	ページのアスペクト
 Aspects, identifiers and work areas as a file for other projects	他のプロジェクト用のファイルとしてのアスペクト、識別子、作業領域
 Assembly {}	アセンブリ {}
 Assembly: {}	アセンブリ: {}
+Assign	割り当て
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	接続の割り当て: 回路図で 2 つのデバイス間の電線を選択 › ハーネスに割り当て。
 Assign crossed wires	横切った電線を割り当て
 Assign numbers	番号を割り当てる
@@ -554,7 +557,10 @@ Circle	円
 Circuits of a generic manifold	汎用ヘッダーの回路数
 Circuits of the schematic	回路図の回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	雷保護システムのクラス：引下げ導線の間隔、陸屋根の網目、保護角
+Class of the parts	部品のクラス
 Class {}	クラス {}
+Class {} assigned to {} parts	クラス {} を {} 個の部品に割り当てました
+Classes (CSV, BMEcat)	クラス (CSV、BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor などのエージェントは、Model Context Protocol を通じてエディターで開いているプロジェクトを使用できます。アクセスできるのは、トークンを持つこのコンピューター上のプログラムだけです。
 Clear	クリア
 Clear the search	検索をクリア
@@ -598,6 +604,7 @@ Click to add to the selected text.	クリックして選択したテキストに
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	クリックで次の部分を描画 · まだ描画されていない接続ポイント: {} · Esc で終了
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
 Click to place a comment	クリックしてコメントを配置します
+Click to place a copy, as often as needed · Esc or right click to finish	クリックしてコピーを配置します (繰り返し可能) · Esc または右クリックで終了
 Click to place the markup text	クリックしてマークアップテキストを配置します
 Click to place the text from the field below	クリックして下のフィールドのテキストを配置します
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	クリックで {} ({}) を配置、残り {} 個 · {} 回転 · {} 反転 · Esc または右クリックで終了
@@ -1084,6 +1091,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	ページをクリックするたびに次を配置します。Esc で終了
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	各グループは対象の接続にそれぞれの方法で番号を付け、残りにはここの設定で番号を付けます。グループを変更するには、スキームを保存し、編集して、もう一度使用します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -1367,6 +1375,7 @@ German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
 Give new ID	新しい ID を付ける
 Give these pages the next free numbers	これらのページに次の空き番号を付ける
+Gives all imported parts a class and, by the import scheme, its product group	インポートしたすべての部品にクラスを付け、インポートスキームに従って製品グループを付けます
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	プロジェクトフォルダーに新しいプロジェクト ID を付けます。例: 手作業でコピーし、独立したプロジェクトにするフォルダー
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	選んだ部屋の窓に一般的なブラインドを付け、ブラインドを下げ上げし、または取り除きます。ある時刻の昼光はそれらを含めて計算されます
@@ -1397,7 +1406,9 @@ Group as assembly	アセンブリとしてグループ化
 Group column	グループ列
 Group in the symbol list, e.g. your company	シンボルリストのグループ (例: 自社名)
 Group the devices by their type (%, the type number of their part)	デバイスをタイプでグループ化 (%、部品の型番)
+Groups by a device that is not in this project, which number nothing: {}	このプロジェクトにないデバイスのグループ。番号を付けません: {}
 Groups shown	表示するグループ
+Groups, in this order: {}	グループ (この順番): {}
 Guides (not imported)	ガイド（インポートされません）
 HEATER=yes	HEATER=yes
 Half down	半分まで下げる
@@ -1406,6 +1417,7 @@ Handed off as job {}	ジョブ {} として引き渡しました
 Handle	基準点
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	配置するものの基準点、オフセット、クリアランス、中央揃え、繰り返し、長さ。プレビューはクリックの結果を示します。
 Handle: {} · {}: next handle	基準点: {} · {}: 次の基準点
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	選択のコピーをカーソルに付けます: クリックするたびに新しいデバイスタグの付いたコピーを配置し、Esc または右クリックで終了します。クリップボードは変わりません
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
 Harness navigator	ハーネスナビゲータ
 Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
@@ -2072,6 +2084,7 @@ No changes since revision {}.	リビジョン {} 以降の変更はありませ�
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	ここにはケーブルのない接続がありません。設置場所間の接続には、両方の機器のタグに設置場所 (+) が必要です。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No designation changes.	名称の変更はありません。
+No device	デバイスなし
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
 No differences to {}.	{} との相違点はありません。
@@ -2276,6 +2289,7 @@ Open arrow	開いた矢印
 Open as copy	コピーとして開く
 Open as project	プロジェクトとして開く
 Open cable ducts	配線ダクトを開く
+Open classes…	クラスを開く…
 Open demo project	デモプロジェクトを開く
 Open door	扉を開く
 Open in a new page tab	新しいページタブで開く
@@ -2684,7 +2698,9 @@ Rails, ducts and busbars shorter than this are hard to cut	これより短いレ
 Raised	上げた
 Rated current of the supply	電源供給の定格電流
 Read a file of the other system (CSV or JSON) and review the changes	相手システムのファイル (CSV または JSON) を読み込んで変更を確認します
+Read with the import scheme {}	インポートスキーム {} で読み込みました
 Readdress card	カードのアドレスを再設定
+Reading the classes	クラスを読み込んでいます
 Reading the folder…	フォルダーを読み込んでいます…
 Reading the reference drawing failed: {}	参照図面の読み込みに失敗しました：{}
 Reading the reference drawings	参照図面を読み込んでいます
@@ -3648,6 +3664,7 @@ The point's coordinates in the coordinate reference system	座標参照系での
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
 The profile is not there any more	プロファイルはもう存在しません
+The program brings no classes: open a file with those of your classification system.	プログラムにクラスは含まれていません。お使いの分類システムのクラスのファイルを開いてください。
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	プロジェクトを開いているプログラムは、まだこのコンピューターを許可していません: 変更はこのウィンドウにのみあり、送信されていません。このコンピューターが許可されるまで開いたままにするか、保存形式で変更を別の場所に保存してください。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
@@ -3787,6 +3804,7 @@ This editor has the project open: close it, then try again	このエディター
 This end is connected; with the other end the wire is wired	この端は接続済みです。もう一方の端も接続すると配線済みになります
 This format is saved when the property is saved in the property database.	この書式は、プロパティデータベースでプロパティを保存したときに保存されます。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	このグラフィック ドライバーは、システムのタイトル バーのないウィンドウをマウス ポインターからずらして描画します。OpenECraft はタイトル バーを残します
+This group numbers nothing: choose its device in this project	このグループは番号を付けません: このプロジェクトのデバイスを選択してください
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	このインストールはパッケージマネージャーまたは手動で更新されます。OpenECraft は新しいリリースを知らせるだけです。
 This page	このページ
 This page contains schematic content which is not evaluated on non-schematic pages.	このページには回路図の内容が含まれていますが、回路図以外のページでは評価されません。
@@ -4017,7 +4035,6 @@ Whole building	建物全体
 Whole line-up	列全体
 Whole page	ページ全体
 Whole page: {}	ページ全体: {}
-Whole project	プロジェクト全体
 Whole words	単語単位
 Width / going	幅 / 踏面
 Width / height (mm)	幅 / 高さ (mm)
@@ -4406,6 +4423,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm、削除
 {} modules	{} 枚のモジュール
 {} modules, {} kWp	{} 枚のモジュール、{} kWp
+{} more: search for a code or a name	他 {} 個: コードまたは名前で検索してください
 {} moved	{} を移動しました
 {} names were taken there and were given new ones.	{} 個の名前がコピー先で使われていたため、新しい名前になりました。
 {} new texts in the dictionary	辞書に {} 件の新しいテキスト

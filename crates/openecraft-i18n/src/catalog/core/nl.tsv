@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
+A feature cannot go to the property {}	Een kenmerk kan niet naar de eigenschap {} gaan
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Een functie neemt haar codering over van de buur in de zoekrichting, maar daar ligt er geen, of de buur heeft nu een andere codering. De functie houdt de codering die ze had. Oplossing: verplaats haar naast haar apparaat, neem de codering over in haar eigenschappen of typ de codering, zodat het haar eigen is.
 A harness goes with the source harness, an enclosure with the source panel	Een kabelboom hoort bij de bron harness, een behuizing bij de bron panel
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
@@ -940,6 +941,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- en installatiebeveiligingsrelais (spanning en frequentie)
 Ground floor	Begane grond
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geaarde geleiders moeten wit of grijs zijn (NFPA 79, 13.2.3)
+Group {}	Groep {}
 HMI	HMI
 HTML document for printing	HTML-document om af te drukken
 Half landing (two flights)	Met halfbordes (twee trappen)
@@ -1504,7 +1506,6 @@ Not a valid JSON file: {}	Geen geldig JSON-bestand: {}
 Not a valid KiCad file (line {})	Geen geldig KiCad-bestand (regel {})
 Not a valid project file: {}	Geen geldig projectbestand: {}
 Not a valid property library: {}	Geen geldige eigenschappenbibliotheek: {}
-Not a voltage in V: {}	Geen spanning in V: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Geen draadkleurcode: {} (één tot zes letters, bijv. LBU)
 Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
@@ -2099,6 +2100,8 @@ Rule check {}	Regelcontrole {}
 Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
 Rule sets	Regelsets
+Rule {} of the features needs a feature and a property	Regel {} van de kenmerken heeft een kenmerk en een eigenschap nodig
+Rule {} of the product groups needs a class and a product group	Regel {} van de productgroepen heeft een klasse en een productgroep nodig
 Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: the macro {} does not hold a whole page	Regel {}: macro {} bevat geen hele pagina
 Rule {}: {}	Regel {}: {}
@@ -2357,7 +2360,6 @@ Supplementary field of the page's document kind (structure management)	Aanvullen
 Supplementary field of the page's function (structure management)	Aanvullend veld van de functie van de pagina (structuurbeheer)
 Supplementary field of the page's location (structure management)	Aanvullend veld van de locatie van de pagina (structuurbeheer)
 Supplementary fields	Aanvullende velden
-Suppliers	Leveranciers
 Supply and metering	Voeding en meting
 Supply network	Netvorm
 Supply voltage	Voedingsspanning
@@ -2613,7 +2615,9 @@ The part is {} terminals, the area has {}	Het artikel is {} klemmen, het gebied 
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	De artikelen geven de benaming {} meer dan eens, of een klem die niet wordt genummerd heeft die al; markeer de te nummeren rijen
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het importschema voor artikelen {} komt uit de standaard {}: om dat van het project te wijzigen, verwijdert u het uit de standaard of haalt u de standaard uit de lijst
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Het wachtwoord van een PDF heeft maximaal 127 letters, cijfers en tekens van het Engelse toetsenbord
+The pattern has an unknown placeholder {}	Het patroon heeft een onbekende plaatsaanduiding {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
@@ -2637,6 +2641,7 @@ The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
+The project has no project ID yet, which a group by device needs: save it as a new project first	Het project heeft nog geen project-ID, die een groep op apparaat nodig heeft: sla het eerst op als nieuw project
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
@@ -2674,6 +2679,7 @@ The row has no quantity	De rij heeft geen aantal
 The row is for the part {}, the project has {} there	De rij is voor het artikel {}, het project heeft daar {}
 The rows of the part have different position numbers: {}	De rijen van het artikel hebben verschillende positienummers: {}
 The scale must be greater than 0	De schaal moet groter zijn dan 0
+The scheme has too many rules or a text that is too long	Het schema heeft te veel regels of een te lange tekst
 The scheme {} holds no settings of wires or devices, only a filter	Het schema {} bevat geen instellingen voor draden of apparaten, alleen een filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
@@ -3342,6 +3348,8 @@ yellow	geel
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
 {}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
+{}: a group by device needs a device	{}: een groep op apparaat heeft een apparaat nodig
+{}: a group by grouping needs its value	{}: een groep op groepering heeft de waarde ervan nodig
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a new row cannot make a page of the type {}	{}: een nieuwe rij kan geen pagina van het type {} maken

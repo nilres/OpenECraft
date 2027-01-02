@@ -1,11 +1,11 @@
 //! The numbering schemes of wires and devices with the filters of a run (roadmap F25.3): a library kind whose items
 //! the project keeps by a name. A project numbers by its own copy of a scheme ([`Project::wire_numbering`],
 //! [`Project::device_tags`]), so a scheme changed later changes nothing until it is taken again. Which connections a
-//! filter keeps is `crate::wirenum` of `openecraft-design`.
+//! filter keeps, and how the groups of a numbering (roadmap F25.4) number, is `crate::wirenum` of `openecraft-design`.
 
 use super::allocation::DeviceTags;
 use super::potentials::PotentialKind;
-use super::{Project, WireNumbering};
+use super::{NumberPer, NumberScheme, Project, WireNumbering};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 
@@ -111,6 +111,255 @@ impl ConductorType {
     }
 }
 
+/// A group of a wire numbering: the connections it takes and how it numbers them, with counters of its own.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NumberGroup {
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    pub by: GroupBy,
+    /// Of a group by [`GroupBy::Device`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub device: Option<GroupDevice>,
+    /// Of a group by [`GroupBy::Property`]: the value of [`super::ConnDef::group`].
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub group: String,
+    /// Of what `by` names only these; all of a group by [`GroupBy::General`].
+    #[serde(flatten)]
+    pub filter: ConnectionFilter,
+    pub extent: Extent,
+    pub scheme: NumberScheme,
+    pub prefix: String,
+    pub start: u32,
+    /// As [`WireNumbering::format`].
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub format: String,
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub digits: u8,
+    #[serde(skip_serializing_if = "super::is_one", default = "super::one")]
+    pub step: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sub: Option<SubCounter>,
+}
+
+impl Default for NumberGroup {
+    fn default() -> Self {
+        WireNumbering::default().rest()
+    }
+}
+
+/// What a group takes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GroupBy {
+    /// The connections its filter keeps.
+    #[default]
+    General,
+    /// Those at a connection point of a PLC; its supply is none.
+    Plc,
+    /// Those at a connection point of one device.
+    Device,
+    /// Those with one value of the grouping property.
+    Property,
+}
+
+impl GroupBy {
+    pub const ALL: [GroupBy; 4] = [GroupBy::General, GroupBy::Plc, GroupBy::Device, GroupBy::Property];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            GroupBy::General => "general",
+            GroupBy::Plc => "plc",
+            GroupBy::Device => "device",
+            GroupBy::Property => "property",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        tr(match self {
+            GroupBy::General => tr_const!("All connections of the filter"),
+            GroupBy::Plc => tr_const!("PLC connection points"),
+            GroupBy::Device => tr_const!("Device"),
+            GroupBy::Property => tr_const!("Grouping"),
+        })
+    }
+}
+
+/// How far one number of a group goes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Extent {
+    /// A whole connection, as [`NumberPer::Connection`].
+    #[default]
+    Connection,
+    /// Every wire of a connection, as [`NumberPer::Wire`].
+    Wire,
+    /// All connections of a potential; one that the group takes brings the others.
+    Potential,
+}
+
+impl Extent {
+    pub const ALL: [Extent; 3] = [Extent::Connection, Extent::Wire, Extent::Potential];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            Extent::Connection => "connection",
+            Extent::Wire => "wire",
+            Extent::Potential => "potential",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        tr(match self {
+            Extent::Connection => tr_const!("Connection"),
+            Extent::Wire => tr_const!("Every wire"),
+            Extent::Potential => tr_const!("Potential"),
+        })
+    }
+}
+
+/// A counter behind the designation: connections (or wires) with the same one get `.1`, `.2` …
+#[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SubCounter {
+    pub scope: SubScope,
+    /// Between the two; empty: a full stop.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub separator: String,
+}
+
+impl SubCounter {
+    pub fn separator(&self) -> &str {
+        if self.separator.is_empty() { "." } else { &self.separator }
+    }
+}
+
+/// Where a subcounter starts again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SubScope {
+    #[default]
+    Potential,
+    /// The page a connection starts on.
+    Page,
+    Project,
+}
+
+impl SubScope {
+    pub const ALL: [SubScope; 3] = [SubScope::Potential, SubScope::Page, SubScope::Project];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            SubScope::Potential => "potential",
+            SubScope::Page => "page",
+            SubScope::Project => "project",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        tr(match self {
+            SubScope::Potential => tr_const!("Every potential"),
+            SubScope::Page => tr_const!("Every page"),
+            SubScope::Project => tr_const!("Whole project"),
+        })
+    }
+}
+
+/// The device of a group, by its ID, so that a new tag changes nothing. Another project can have another device under that ID:
+/// it holds in the project `project` only ([`Project::set_id`] keeps it there).
+#[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GroupDevice {
+    /// 0: none, of a scheme exported without its device.
+    pub id: u64,
+    /// [`super::ProjectInfo::id`] of the project that has the device.
+    pub project: String,
+}
+
+impl GroupDevice {
+    pub fn of(prj: &Project, tag: &str) -> Result<GroupDevice, String> {
+        let id = prj.device_id(tag).ok_or_else(|| tr_fmt!("No device {}", tag))?;
+        if prj.info.id.is_empty() {
+            return Err(tr("The project has no project ID yet, which a group by device needs: save it as a new project first").into());
+        }
+        Ok(GroupDevice { id, project: prj.info.id.clone() })
+    }
+
+    /// The tag the device has now; none where the project does not have it.
+    pub fn tag<'p>(&self, prj: &'p Project) -> Option<&'p str> {
+        let here = !self.project.is_empty() && self.project == prj.info.id;
+        prj.names.tag_of(self.id).filter(|_| here)
+    }
+}
+
+impl NumberGroup {
+    /// Its name, else its place among the groups (`at` from 0).
+    pub fn title(&self, at: usize) -> String {
+        if self.name.trim().is_empty() { tr_fmt!("Group {}", at + 1) } else { self.name.trim().to_string() }
+    }
+
+    /// Whether its format has no counter: all connections with the same text get one designation.
+    pub fn same_text(&self) -> bool {
+        self.scheme == NumberScheme::Format && !self.format.trim().is_empty() && !self.format.contains("{n}")
+    }
+
+    fn check(&self, at: usize) -> Result<(), String> {
+        match self.by {
+            GroupBy::Device if self.device.is_none() => Err(tr_fmt!("{}: a group by device needs a device", self.title(at))),
+            GroupBy::Property if self.group.trim().is_empty() => Err(tr_fmt!("{}: a group by grouping needs its value", self.title(at))),
+            _ => check_counter(self.step, self.digits),
+        }
+    }
+}
+
+fn check_counter(step: u32, digits: u8) -> Result<(), String> {
+    if step == 0 {
+        return Err(tr("The step must be 1 or more").into());
+    }
+    if digits > 9 {
+        return Err(tr("The counter has at most 9 digits").into());
+    }
+    Ok(())
+}
+
+impl WireNumbering {
+    /// Whether the wires of a connection can have a number each.
+    pub fn by_wire(&self) -> bool {
+        self.per == NumberPer::Wire || self.groups.iter().any(|g| g.extent == Extent::Wire)
+    }
+
+    /// How the connections no group takes are numbered, as a group: the filter of the settings counts for every group.
+    pub fn rest(&self) -> NumberGroup {
+        NumberGroup {
+            name: String::new(),
+            by: GroupBy::General,
+            device: None,
+            group: String::new(),
+            filter: ConnectionFilter::default(),
+            extent: if self.per == NumberPer::Wire { Extent::Wire } else { Extent::Connection },
+            scheme: self.scheme,
+            prefix: self.prefix.clone(),
+            start: self.start,
+            format: self.format.clone(),
+            digits: self.digits,
+            step: self.step,
+            sub: None,
+        }
+    }
+
+    /// Why it cannot number.
+    pub fn check(&self) -> Result<(), String> {
+        check_counter(self.step, self.digits)?;
+        self.groups.iter().enumerate().try_for_each(|(at, g)| g.check(at))
+    }
+
+    /// The groups by a device the project does not have: they take no connection.
+    pub fn without_device(&self, prj: &Project) -> Vec<String> {
+        let lost = |g: &NumberGroup| g.by == GroupBy::Device && g.device.as_ref().is_none_or(|d| d.tag(prj).is_none());
+        self.groups.iter().enumerate().filter(|(_, g)| lost(g)).map(|(at, g)| g.title(at)).collect()
+    }
+}
+
 impl DesignationScheme {
     /// The filter of a run by its name.
     pub fn run_filter(&self) -> Option<&ConnectionFilter> {
@@ -129,12 +378,7 @@ impl DesignationScheme {
             return Err(tr("The numbering scheme needs a name").into());
         }
         if let Some(w) = &self.wires {
-            if w.step == 0 {
-                return Err(tr("The step must be 1 or more").into());
-            }
-            if w.digits > 9 {
-                return Err(tr("The counter has at most 9 digits").into());
-            }
+            w.check()?;
         }
         self.devices.as_ref().map_or(Ok(()), DeviceTags::check)
     }
