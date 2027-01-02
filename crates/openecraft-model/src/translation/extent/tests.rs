@@ -122,7 +122,7 @@ fn every_text_of_the_project_has_a_kind_in_the_list() {
     let mut prj = project();
     let kinds: BTreeSet<String> = text_kinds(&prj).into_iter().map(|c| c.key).collect();
     prj.info.description = "Plant".into();
-    prj.wire_defaults.colors.push(crate::model::ColorCode { name: "light blue".into(), ..Default::default() });
+    prj.wire_defaults.colors.push(crate::model::potentials::ColorCode { name: "light blue".into(), ..Default::default() });
     super::super::visit(&mut prj.clone(), &mut |_, at| {
         let key = format!("{}.{}", at.kind, base_key(&at.field));
         assert!(kinds.contains(&key), "{key}");

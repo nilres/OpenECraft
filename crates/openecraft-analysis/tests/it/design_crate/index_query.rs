@@ -125,6 +125,32 @@ fn a_star_source_set_and_taken_back_is_patched_into_the_index() {
     assert!(idx.star_sources.is_empty() && db.merges() == merged);
 }
 
+/// F06.11: the index holds the keys of an order by hand, so that another order of the same points is another index.
+#[test]
+fn another_order_by_hand_is_patched_into_the_index() {
+    use openecraft_core::references::{clear_order, set_order};
+    let mut prj = sample::demo_project();
+    let mut db = IndexDb::default();
+    let idx = db.build(&prj);
+    assert!(idx.by_hand.is_empty());
+    let (name, ids) = idx.interruptions.iter().find(|(_, l)| l.len() > 1).map(|(n, l)| (n.clone(), l.iter().map(|l| l.sym_id).collect::<Vec<_>>())).unwrap();
+    let order = |idx: &Index, prj: &Project| idx.interruption_points(prj, &name).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    let merged = db.merges();
+    let mut seen = Vec::new();
+    for turned in [ids.clone(), ids.iter().rev().copied().collect()] {
+        set_order(&mut prj, &turned).unwrap();
+        let idx = db.build(&prj);
+        assert_same(&prj, &idx, "sorted");
+        assert_eq!(order(&idx, &prj), turned);
+        seen.push(idx);
+    }
+    assert!(seen[0] != seen[1], "the same points in another order");
+    clear_order(&mut prj, &name);
+    let idx = db.build(&prj);
+    assert_same(&prj, &idx, "schematic order");
+    assert!(idx.by_hand.is_empty() && db.merges() == merged);
+}
+
 /// Roadmap 1.4: a drag has an index built in every frame, which copies the one before only while it is held.
 #[test]
 fn an_edit_writes_into_the_index_given_up_and_leaves_one_still_held_alone() {

@@ -697,6 +697,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "units", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
+    // cable_selection: what the connections of a cable need of its part (F09.9)
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
     // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
     ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)

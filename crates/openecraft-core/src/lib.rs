@@ -12,6 +12,7 @@ pub use openecraft_design::{
     beyond,
     bill,
     cable_numbering,
+    cable_selection,
     cable_voltage,
     cabledef,
     cablegen,

@@ -201,6 +201,17 @@ Fragezeichen im Kennzeichen (`-W?`). Jedes Kabel behält seine Buchstaben, solan
 *Kennbuchstaben jedes Kabels behalten* an ist. Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
 werden genannt.
 
+**Kabelartikel wählen…** in *Verbindungen › Kabel* gibt den erzeugten Kabeln (oder allen) einen
+Artikel: den ersten der Vorauswahlliste mit genug Adern für die Verbindungen und die Reserveadern.
+Ein Schutzleiter braucht eine grün-gelbe Ader, und kein anderer Leiter kommt auf eine solche. Ein
+Artikel ist nie dünner als das geplante Kabel und nie für eine niedrigere Spannung, als seine
+Potenziale angeben; von mehreren Spannungen wird die niedrigste genommen, die reicht. Was wegen
+fehlender Daten nicht verglichen werden kann, steht unter *Nicht nachgewiesen*. Die Liste, die
+Reserveadern und die Spannung jedes Eintrags gehören zum Projekt; ohne Liste kommt jeder Kabelartikel
+in Frage. *Artikel nur von Hand wählen* im Kabel-Navigator nimmt ein Kabel von der Auswahl aus.
+*Kabel erzeugen…* kann die Kabel im selben Schritt nummerieren und ihre Artikel wählen.
+Kabel freigegebener Seiten behalten ihren Artikel und werden genannt.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
