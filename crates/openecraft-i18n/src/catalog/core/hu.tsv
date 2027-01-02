@@ -209,6 +209,7 @@ Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálki
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
 Bonding {}	Potenciálkiegyenlítés {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Könyvjelzők az oldalfa szerint (structure, alapértelmezés) vagy oldaltípusonként csoportban (page_type)
 Both ends	Mindkét vég
 Bounce time	Pergési idő
 Brake (electromagnetic)	Fék (elektromágneses)
@@ -732,6 +733,7 @@ Fail-safe	Hibabiztos
 Fan 1-phase	Ventilátor, egyfázisú
 Fan 3-phase	Ventilátor, háromfázisú
 Fan 3-phase, 6 terminals	Ventilátor, háromfázisú, 6 csatlakozós
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Gyors webes megjelenítés: a megjelenítő a webkiszolgálón lévő PDF oldalait a teljes fájl előzetes betöltése nélkül mutatja
 Feeder 1	1. leágazás
 Feeder 2	2. leágazás
 Ferrule from	Érvéghüvely kezdet
@@ -2335,6 +2337,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Minden oldal könyvjelzőjének szövege a szövegmezők helyőrzőivel, pl. {sheet} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve és a leírás)
 Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
@@ -2702,7 +2705,9 @@ Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
+Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
+Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
@@ -2710,6 +2715,7 @@ Unknown tool {}	Ismeretlen szerszám: {}
 Unknown type {}	Ismeretlen típus: {}
 Unknown use of a room: {}	A helyiség ismeretlen használata: {}
 Unknown variable {}	Ismeretlen változó: {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Ismeretlen nagyítás {}: keep, page vagy 10–1600 százalék
 Unused connection points	Nem használt csatlakozási pontok
 Upper limit of the setting range	A beállítási tartomány felső határa
 Upstream	Előtte kapcsolt
@@ -2775,6 +2781,7 @@ Wearing part	Kopóalkatrész
 Weld stud	Hegesztőcsap
 Weld studs	Hegesztőcsapok
 Wetted material	Közeggel érintkező anyag
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Mit mutat egy oldal egy helyére vezető hivatkozás: keep (a megjelenítő nagyítása, alapértelmezés), page (a teljes oldal) vagy a rajz méretének százaléka, pl. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Amit a szennyeződés a nappali fényből az üvegen meghagy, 0 fölött van és legfeljebb 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Amit az alaprajzlapok a helyiségeik mellé rajzolnak, például jelmagyarázatok és megjegyzések
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
