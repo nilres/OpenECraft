@@ -4,7 +4,7 @@
 
 use crate::analysis::Analysis;
 use crate::harness::HarnessWire;
-use crate::harness_export::{rows_if_any, rows_of, wire_id, Source};
+use crate::harness_export::{rows_if_any, rows_of, section, wire_id, Source};
 use crate::model::manufacturing::WireExport;
 use crate::model::Project;
 use openecraft_i18n::{tr, tr_fmt};
@@ -16,12 +16,71 @@ pub struct Wires<'a> {
     pub source: Source<'a>,
     /// Only the wires not exported yet, or changed since, that have a length.
     pub open: bool,
+    /// Only the wires named, separated by semicolons ([`named`]).
+    pub named: Option<&'a str>,
 }
 
 impl<'a> From<Source<'a>> for Wires<'a> {
     fn from(source: Source<'a>) -> Self {
-        Wires { source, open: false }
+        Wires { source, open: false, named: None }
     }
+}
+
+/// Of the rows of a list those `names` names, in the order of the list. A name is the ID of a wire, its number, or its
+/// two ends in either order (`-S1:13|-K1:A1`), which the fields number, cable, core, colour and cross-section may follow
+/// in this order to tell parallel wires apart (`-S1:13|-K1:A1|12`); those left out at the end fit every wire, an empty
+/// one only a wire without it. A name stands for every wire it fits; with `#2` behind it for the second of them only. An
+/// error if a name fits none.
+fn named(rows: Vec<Vec<String>>, names: &str) -> Result<Vec<Vec<String>>, String> {
+    let fits = |row: &[String], name: &str| {
+        let mut parts = name.split('|').map(str::trim);
+        let Some(first) = parts.next() else { return false };
+        match parts.next() {
+            None => first == row[17] || first == row[1],
+            Some(second) => {
+                let ends = (row[8].as_str(), row[12].as_str());
+                (ends == (first, second) || ends == (second, first)) && parts.enumerate().all(|(k, p)| k < 5 && row[1 + k] == p)
+            }
+        }
+    };
+    let all = |name: &str| -> Vec<usize> { (0..rows.len()).filter(|&i| fits(&rows[i], name)).collect() };
+    let mut wanted = vec![false; rows.len()];
+    for name in names.split(';').map(str::trim).filter(|n| !n.is_empty()) {
+        let mut found = all(name);
+        if let (true, Some((of, n))) = (found.is_empty(), name.rsplit_once('#')) {
+            let n = n.parse::<usize>().ok().and_then(|n| n.checked_sub(1));
+            found = n.and_then(|n| all(of.trim()).get(n).copied()).into_iter().collect();
+        }
+        if found.is_empty() {
+            return Err(tr_fmt!("No wire {} in the list", name));
+        }
+        found.into_iter().for_each(|i| wanted[i] = true);
+    }
+    Ok(rows.into_iter().zip(wanted).filter_map(|(row, wanted)| wanted.then_some(row)).collect())
+}
+
+/// The names ([`Wires::named`]) of the connections `of` (their places in `an.connections`). Wires alike in everything a
+/// name holds are counted: of two such wires one stands for one.
+pub fn names(prj: &Project, an: &Analysis, of: &[usize]) -> String {
+    let name = |i: usize| {
+        let c = &an.connections[i];
+        let ends = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
+        ends.into_iter().chain([c.number.clone(), c.cable.clone(), c.core.clone(), c.color.clone(), section(&c.cross_section)]).collect::<Vec<_>>().join("|")
+    };
+    let keys: HashSet<_> = of.iter().map(|&i| an.connections[i].key).collect();
+    let mut alike: HashMap<String, usize> = HashMap::new();
+    (0..an.connections.len()).filter(|&i| keys.contains(&an.connections[i].key)).for_each(|i| *alike.entry(name(i)).or_default() += 1);
+    let mut given: HashMap<String, usize> = HashMap::new();
+    let text = |i: &usize| {
+        let name = name(*i);
+        if alike.get(&name).is_none_or(|n| *n < 2) {
+            return name;
+        }
+        let n = given.entry(name.clone()).or_default();
+        *n += 1;
+        format!("{name}#{n}")
+    };
+    of.iter().map(text).collect::<Vec<_>>().join(";")
 }
 
 /// The rows of [`rows_of`] of `wires`; an error when only open ones are asked for and there is none.
@@ -29,7 +88,10 @@ pub fn rows(prj: &Project, an: &Analysis, wires: Wires) -> Result<Vec<Vec<String
     if wires.open {
         with_id(prj)?;
     }
-    let rows = rows_of(prj, an, wires.source)?;
+    let mut rows = rows_of(prj, an, wires.source)?;
+    if let Some(names) = wires.named {
+        rows = named(rows, names)?;
+    }
     if !wires.open {
         return Ok(rows);
     }

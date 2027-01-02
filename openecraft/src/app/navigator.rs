@@ -9,30 +9,41 @@ impl App {
         let sections = self.sections();
         match tab {
             LeftTab::Pages => {
+                self.page_filter.follow(&self.session, ui.ctx());
                 let stamp = self.page_stamp();
                 self.page_marks.follow(stamp);
                 let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
-                self.pages_toolbar(ui, def.name == "pages_by_structure");
+                self.pages_toolbar(ui, &def);
                 let env = PagesEnv {
                     area: self.session.prj.structures.work_area(&self.work_area).cloned(),
+                    filter: self.page_filter.kept(),
                     scroll: self.scroll_nav,
                     limits: openecraft_panes::app::remote_ui::PageLimits {
                         shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN),
                         sections,
                     },
+                    view_only: self.view_only(),
                     copy_targets: self.copy_targets(),
                     can_paste: self.page_clip.is_some(),
                     hide_switched_off: self.shell.hide_switched_off,
                     stamp,
                 };
-                let out = pages_pane(&mut self.session, &self.plugins, def, &mut self.page_marks, &mut self.switched_off_ui.rows, &env, ui);
+                let out = if pane_views::is_page_list(&def) {
+                    page_list_ui::page_list_pane(&mut self.session, &self.plugins, def, &mut self.page_marks, &mut self.page_list, &env, ui)
+                } else {
+                    pages_pane(&mut self.session, &self.plugins, def, &mut self.page_marks, &mut self.switched_off_ui.rows, &env, ui)
+                };
                 self.pages_asked(ui.ctx(), out);
             }
             LeftTab::Devices => {
                 let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
-                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections);
+                let can_create = self.cmd_enabled(Cmd::NewDevice);
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections, can_create);
                 if let Some((tag, a)) = out.menu {
-                    self.device_action(&tag, a);
+                    self.device_action(&ui.ctx().clone(), &tag, a);
+                }
+                if out.new_device {
+                    self.run(&ui.ctx().clone(), Cmd::NewDevice);
                 }
                 if let Some(view) = out.view {
                     self.shell.pane_views.choose(&ReportRoot::Device, view);
@@ -75,6 +86,10 @@ impl App {
                 let out = self.plc_pane.ui(ui, &self.session, &sections);
                 self.places_action(&ui.ctx().clone(), out);
             }
+            LeftTab::Harnesses => {
+                let out = self.harnesses_pane.ui(ui, &self.session, &self.editor.selection);
+                self.harnesses_asked(out);
+            }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let out = self.strips_pane.ui(ui, &self.session, can_add, &sections);
@@ -95,26 +110,45 @@ impl App {
         }
     }
 
-    /// The commands above the page list, run by the window; `by_structure`: the pages are grouped by it.
-    fn pages_toolbar(&mut self, ui: &mut egui::Ui, by_structure: bool) {
+    /// The commands above the page list, run by the window; `def`: the view it shows.
+    fn pages_toolbar(&mut self, ui: &mut egui::Ui, def: &openecraft_core::forms::ViewDef) {
+        let (by_structure, list) = (def.name == "pages_by_structure", pane_views::is_page_list(def));
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 self.icon_cmd(ui, Cmd::NewSchematicPage);
                 self.icon_cmd(ui, Cmd::NewSection);
                 self.icon_cmd(ui, Cmd::PageProperties);
-                if icons::toggle_button(ui, Icon::Tree, tr("Group the pages by structure"), by_structure).clicked() {
+                if icons::toggle_button(ui, Icon::List, tr("Show as list"), list).clicked() {
+                    self.shell.pane_views.switch_page_list(&self.plugins, &self.session.prj);
+                    ui.ctx().request_repaint();
+                }
+                if !list && icons::toggle_button(ui, Icon::Tree, tr("Group the pages by structure"), by_structure).clicked() {
                     self.shell.pane_views.choose(&ReportRoot::Page, if by_structure { "pages" } else { "pages_by_structure" });
                     ui.ctx().request_repaint();
                 }
                 self.icon_cmd(ui, Cmd::MovePageUp);
                 self.icon_cmd(ui, Cmd::MovePageDown);
                 self.icon_cmd(ui, Cmd::RenumberPages);
+                if let Some(name) = page_filter_ui::filter_choice(ui, &self.session.prj, &self.page_filter) {
+                    self.shell.page_filter.clone_from(&name);
+                    self.page_filter = page_filter_ui::PageFilter::new(name);
+                    ui.ctx().request_repaint();
+                }
             });
         });
     }
 
     /// Does what the Pages pane asked; the drop of a page or section, which may go to the window of another project.
     fn pages_asked(&mut self, ctx: &egui::Context, out: PagesOut) {
+        if let Some(e) = out.error {
+            self.notify_error(ctx, e);
+        }
+        if let Some((def, columns)) = out.columns {
+            match pane_views::set_columns(&mut self.session, &self.plugins, &def, columns) {
+                Ok(name) => self.shell.pane_views.choose(&def.root, &name),
+                Err(e) => self.notify_error(ctx, e),
+            }
+        }
         let dropped = self.page_drop(&out.painter, &out.probe);
         match out.action.or(dropped) {
             PageAction::Goto(i) => self.goto_page(i, 0),
