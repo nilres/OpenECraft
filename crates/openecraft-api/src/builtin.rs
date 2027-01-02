@@ -112,7 +112,7 @@ const READ: &[&str] = &[
     "integration_status", "preplanning", "refinement_diff", "find", "wiring_list", "find_by_code", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "fitting_places", "similar_enclosures", "enclosure_weight", "make_macro", "define_macro", "set_macro_representation", "generate_macros", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes", "track_connection",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
-    "eval_format", "check_format", "query_property", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming", "structure_notation",
+    "eval_format", "check_format", "query_property", "find_property_uses", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming", "structure_notation",
     "open_templates", "unpaired_functions", "unused_cores", "compare_parts",
 ];
 
@@ -376,7 +376,7 @@ pub const TYPED: &[&str] = &[
     "delete_generated_cables", "keep_generated_cables", "number_cables",
     "list_route_rules", "add_route_rule", "edit_route_rule", "move_route_rule", "remove_route_rule",
     "list_door_crossings", "add_door_crossing", "edit_door_crossing", "remove_door_crossing",
-    "freeze_routes", "show_route", "lay_route", "add_control_point", "move_control_point", "remove_control_point", "set_route_slant", "follow_route", "stack_route", "strip_cable", "set_cable_shield", "add_cable", "set_cable", "delete_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "show_shield", "remove_shield", "set_shield_point", "set_core_values", "unused_cores", "select_line", "generate_lines", "reassign_cores",
+    "freeze_routes", "show_route", "lay_route", "add_control_point", "move_control_point", "remove_control_point", "set_route_slant", "follow_route", "stack_route", "strip_cable", "set_cable_shield", "add_cable", "set_cable", "delete_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "show_shield", "remove_shield", "set_shield_point", "set_core_values", "set_core_pairs", "unused_cores", "select_line", "generate_lines", "reassign_cores",
     // process, rooms, harnesses, sheets, plc
     "get_plc_points", "get_plc_hardware", "get_drives", "list_device_descriptions", "list_hoses", "list_fluid_nets", "list_fluid_groups", "list_electro_fluid", "list_pct_loops", "list_rooms", "list_frames", "list_title_blocks", "list_page_templates", "list_reference_drawings",
     "set_fluid_port_role", "set_fluid_defaults", "configure_hose", "set_fluid_group", "delete_fluid_group", "link_fluid_device", "sync_electro_fluid",
@@ -387,18 +387,21 @@ pub const TYPED: &[&str] = &[
     "set_harness_end", "set_harness_part", "set_harness_line",
     "set_frame", "delete_frame", "set_reference_drawing", "delete_reference_drawing", "insert_reference_drawing", "update_reference_drawing", "set_default_frame", "set_title_block", "rename_title_block", "delete_title_block", "set_default_title_block", "set_cover_logo", "set_stamp",
     "save_page_template", "delete_page_template", "copy_page_template", "edit_cover_layout",
-    "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_plc_subdevice", "set_plc_point", "set_plc_card_point", "set_drive", "move_plc_card", "number_rack", "set_configuration_project", "set_rack", "remove_rack", "set_bus_system", "set_bus_port", "remove_bus_port", "connect_ports", "create_bus_cables",
+    "set_plc_channel", "configure_plc_hardware", "set_station", "remove_station", "set_plc_card", "set_plc_subdevice", "set_plc_point", "set_plc_card_point", "set_plc_free_address", "set_drive", "move_plc_card", "number_rack", "set_configuration_project", "set_rack", "remove_rack", "set_bus_system", "set_bus_port", "remove_bus_port", "connect_ports", "create_bus_cables",
     "disconnect_port", "import_automationml",
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",
     // terminals
-    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "jumpers_from_drawing", "set_strip", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "list_area_parts", "set_terminals_open", "number_terminals", "renumber_strip", "renumber_jumpers",
+    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "jumpers_from_drawing", "set_strip", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "optimize_terminals", "set_main_terminals", "set_area_part", "list_area_parts", "set_terminals_open", "number_terminals", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
+    "list_function_texts", "set_function_texts",
     "set_option", "delete_option", "add_rule", "delete_rule", "convert_configurator", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "generate_configuration", "detach_generated", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "exchange_device_tags",
     "create_devices", "rename_device", "delete_device", "rename_symbol_device", "adopt_device_tag", "list_monitored_parts", "set_monitored_part", "remove_monitored_part", "renumber_devices", "device_tags", "next_device_tag",
+    "list_merge_conflicts",
     "open_templates", "unpaired_functions", "place_open_template", "unplace_function", "place_unplaced_function", "create_unplaced_function", "delete_unplaced_function",
+    "place_open_functions",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
     "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_edit_segment", "field_place", "field_add_outline", "field_route",
@@ -424,7 +427,7 @@ pub const TYPED: &[&str] = &[
     // properties
     "list_function_parts", "list_property_definitions", "eval_format", "check_format", "query_property", "get_properties", "list_function_definitions",
     "list_property_schemes", "list_unused_property_schemes", "list_property_gallery", "add_gallery_property", "list_property_editors", "get_property_editor", "enter_automatic_function_texts",
-    "rename_cable", "define_property", "define_replacement_table", "remove_replacement_table", "rename_property", "remove_property_definition",
+    "rename_cable", "define_property", "define_replacement_table", "remove_replacement_table", "rename_property", "remove_property_definition", "find_property_uses", "deprecate_property", "remove_unused_properties",
     "set_properties", "reset_property", "freeze_property", "set_protection", "set_project_defaults", "remove_disallowed_values", "define_function", "remove_function_definition",
     "assign_function_definition", "save_property_scheme", "rename_property_scheme", "delete_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
     "set_default_property_scheme", "place_property", "place_list_property", "remove_placed_property", "reset_placed_property",

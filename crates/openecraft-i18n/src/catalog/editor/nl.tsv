@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Telt de prijzen per valuta op in de totaalregel onder de laatste regel van het rapport
 Adds user defined properties, function definitions and schemes of a property library file	Voegt door de gebruiker gedefinieerde eigenschappen, functiedefinities en schema's van een eigenschappenbibliotheekbestand toe
 Affected pages ({})	Betrokken pagina's ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Na het eerste symbool van een apparaat plaatst elke klik de volgende functie ervan (contacten, verdere polen); Esc beëindigt dit
 After the page (page 20: 2001)	Naar de pagina (pagina 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agents die met het oude token zijn ingesteld, verliezen de toegang
@@ -252,6 +253,7 @@ All pages in the simulated state (PDF)	Alle pagina's in de gesimuleerde toestand
 All report pages	Alle rapportpagina's
 All rows are numbered; mark rows to number only these.	Alle rijen worden genummerd; markeer rijen om alleen deze te nummeren.
 All states	Alle statussen
+All terminals of {} that are drawn in pieces	Alle klemmen van {} die in delen zijn getekend
 All the way down	Helemaal omlaag
 All user symbols as library file	Alle gebruikerssymbolen als bibliotheekbestand
 All wires of this potential are highlighted.	Alle draden van deze potentiaal zijn gemarkeerd.
@@ -263,6 +265,7 @@ Also copy revisions, checkpoints and review records	Ook revisies, controlepunten
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also for: {}	Ook voor: {}
 Also taken back, as they were made after it: {}	Ook teruggenomen, omdat ze daarna zijn gemaakt: {}
+Also the PE terminals	Ook de PE-klemmen
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Also written: {}	Ook geschreven: {}
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
@@ -473,6 +476,7 @@ Calling {}…	{} wordt aangeroepen…
 Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie opheffen
 Cannot be recovered	Kan niet worden hersteld
 Cards without station: {}	Kaarten zonder station: {}
+Carries this function text over to all other functions of the device	Neemt deze functietekst over voor alle andere functies van het apparaat
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
 Centre on horizontal axis	Centreren op horizontale as
@@ -603,6 +607,7 @@ Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
 Click to place a comment	Klik om een opmerking te plaatsen
 Click to place the markup text	Klik om de markeringstekst te plaatsen
 Click to place the text from the field below	Klik om de tekst uit het veld hieronder te plaatsen
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klik om {} van {} te plaatsen, daarna nog {} · {} draaien · {} spiegelen · Esc of rechtsklik om te stoppen
 Click to put new rooms on this level; drop rooms onto it to move them here	Klik om nieuwe ruimtes op deze verdieping te zetten; zet ruimtes hierop neer om ze hierheen te verplaatsen
 Click to show	Klik om weer te geven
 Click to show the building in the site plan; right-click for new levels	Klik om het gebouw in de situatietekening te tonen; rechtsklik voor nieuwe verdiepingen
@@ -652,6 +657,7 @@ Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Verzamelt de weergaven van in delen getekende klemmen tot volledige klemmen; de gemarkeerde rijen, of alle van de strook
 Collision classes	Botsingsklassen
 Colour / cross-section	Kleur / doorsnede
 Colour codes of the project	Kleurcodes van het project
@@ -698,6 +704,7 @@ Connection classes	Verbindingsklassen
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
+Connection points both have: {}	Aansluitpunten die beide hebben: {}
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
 Connections / harness	Verbindingen / kabelboom
@@ -882,7 +889,7 @@ Delete string	String verwijderen
 Delete template	Sjabloon verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
-Delete the property and all its values	Eigenschap met alle waarden verwijderen
+Delete the property	Eigenschap verwijderen
 Delete the segment	Segment verwijderen
 Delete the symbol {}?	Het symbool {} verwijderen?
 Delete this view	Deze weergave verwijderen
@@ -899,6 +906,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
 Demo and example projects	Demo- en voorbeeldprojecten
+Deprecated	Verouderd
 Depth / mounted at	Diepte / gemonteerd op
 Depth below the ground	Diepte onder maaiveld
 Depth from / to	Diepte van / tot
@@ -1086,6 +1094,7 @@ Duct fill	Gootvulling
 Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Bijv. een voor de motor en een voor de rem; anders één kabel per paar apparaten
+Each click into the page places the next one; Esc ends it	Elke klik in de pagina plaatst de volgende; Esc beëindigt dit
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
@@ -1165,6 +1174,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
+Every user property is in use	Elke gebruikerseigenschap is in gebruik
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
 Everything solid	Alles ondoorzichtig
@@ -1251,6 +1261,7 @@ Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
 Find similar enclosures	Vergelijkbare behuizingen zoeken
 Find unused library items	Ongebruikte bibliotheekitems zoeken
+Find where used	Zoeken waar gebruikt
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Zoekt de Vault-items van de projectartikelen op itemnummer of de eigenschap Part Number en toont de wijzigingen van item-ID, revisie en levenscyclusstatus ter beoordeling
 Find…	Zoeken…
 Fine	Fijn
@@ -1336,6 +1347,8 @@ Fullest stretch	Volste gedeelte
 Function properties	Functie-eigenschappen
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Functietekst van de functies in deze kolom die geen eigen functietekst hebben (apparatenlijst, klem-, stekker- en PLC-schema's)
 Function texts	Functieteksten
+Function texts of the device…	Functieteksten van het apparaat…
+Function texts of {}	Functieteksten van {}
 Function {}	Functie {}
 Functions of the parts	Functies van de artikelen
 Functions of the project data not placed yet	Functies van de projectgegevens die nog niet geplaatst zijn
@@ -1641,12 +1654,15 @@ Keep existing cable tags	Bestaande kabelaanduidingen behouden
 Keep its content	Inhoud behouden
 Keep on this page	Op deze pagina bewaren
 Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vorige pagina houden
+Keep the connection point designations	Aansluitbenamingen behouden
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the identifying letters of each cable	De kenletters van elke kabel behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep the luminaires on the ceiling	De armaturen op het plafond houden
 Keep the numbers given	Toegekende nummers behouden
+Keep the terminal designations	Klemaanduidingen behouden
 Keep the values	De waarden behouden
+Keep their part	Hun artikel behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Keeps the rows that do not match the filter	Behoudt de rijen die niet aan het filter voldoen
@@ -1715,6 +1731,7 @@ Left out when it is empty in every row	Weggelaten als ze in elke rij leeg is
 Legend plates (door devices)	Tekstplaatjes (deurapparaten)
 Length from the node to the device	Lengte van het knooppunt tot het apparaat
 Length inside an enclosure	Lengte in de behuizing
+Length known	Lengte bekend
 Length of a shield pigtail where there is no shield clamp	Lengte van een afschermingspigtail waar geen afschermingsklem is
 Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
@@ -1762,6 +1779,7 @@ List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
 Lists only the pages of a working section	Toont alleen de pagina's van een werksectie
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Toont de functieteksten van alle functies van het geselecteerde apparaat op de pagina's en neemt er één over voor de andere
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
@@ -1825,6 +1843,7 @@ Made by hand, as the machining strategy says: {}	Met de hand gemaakt, zoals de b
 Made by machine	Machinaal gemaakt
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
+Main part: {} stays, {} becomes a further part	Hoofdartikel: {} blijft, {} wordt een verder artikel
 Main working window	Hoofdwerkvenster
 Make main terminals	Tot hoofdklemmen maken
 Make ordinary terminals	Tot gewone klemmen maken
@@ -1955,6 +1974,7 @@ Multiple copy…	Meervoudig kopiëren…
 Must be connected to the equipotential bonding	Moet worden aangesloten op de potentiaalvereffening
 My locks	Mijn vergrendelingen
 My page	Mijn pagina
+N terminals	N-klemmen
 NC data	NC-gegevens
 NC data (DWG)	NC-gegevens (DWG)
 NC data (DXF)	NC-gegevens (DXF)
@@ -2001,6 +2021,7 @@ New exception	Nieuwe uitzondering
 New graphics page	Nieuwe grafiekpagina
 New harness	Nieuwe kabelboom
 New items go onto this layer	Nieuwe elementen komen op deze laag
+New jumpers: {}	Nieuwe bruggen: {}
 New motion	Nieuwe beweging
 New mounting layout page	Nieuwe montageplanpagina
 New option	Nieuwe optie
@@ -2166,6 +2187,7 @@ Not counted, cables without a weight or a route: {}	Niet meegeteld, kabels zonde
 Not counted, single wires: {} ({} m routed)	Niet meegeteld, losse draden: {} ({} m gelegd)
 Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
+Not for new use	Niet voor nieuw gebruik
 Not found: {}	Niet gevonden: {}
 Not imported, as a standard of the project has them: {}	Niet geïmporteerd, omdat een norm van het project ze heeft: {}
 Not imported, as the project has newer revisions of them: {}	Niet geïmporteerd, omdat het project er nieuwere revisies van heeft: {}
@@ -2176,6 +2198,7 @@ Not in the project parts – synchronize in parts management	Niet in de projecta
 Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen
 Not on a wire	Niet op een draad
+Not optimized: {}	Niet geoptimaliseerd: {}
 Not paired, the matching key is not unique ({})	Niet gekoppeld, de sleutel is niet uniek ({})
 Not saved yet	Nog niet opgeslagen
 Not saved, locked or changed by another user	Niet opgeslagen, vergrendeld of gewijzigd door een andere gebruiker
@@ -2186,6 +2209,7 @@ Not this time	Deze keer niet
 Not to be wired for now; say why in the note	Voorlopig niet bedraden; geef de reden in de opmerking
 Not working	Niet in bedrijf
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
+Nothing changes	Er verandert niets
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
 Nothing has the code {}	Niets heeft de code {}
@@ -2201,6 +2225,7 @@ Nothing to send: the target has every library item of the project as it is.	Niet
 Nothing to show	Niets weer te geven
 Nothing to show.	Niets om weer te geven.
 Nothing to show: the other sections are hidden.	Niets om te tonen: de andere secties zijn verborgen.
+Nothing uses it	Niets gebruikt ze
 Nothing was taken over	Er is niets overgenomen
 Number by rule…	Nummeren volgens regel…
 Number cables	Kabels nummeren
@@ -2211,6 +2236,7 @@ Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number of recently used entries	Aantal recent gebruikte items
 Number of rungs	Aantal rungen
+Number of uses	Aantal keer gebruikt
 Number pins	Pennen nummeren
 Number prefix	Nummervoorvoegsel
 Number terminals	Klemmen nummeren
@@ -2223,6 +2249,7 @@ Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numbers the cables per structure and identifying letters in the order of the drawing.	Nummert de kabels per structuur en kenletters in de volgorde van de tekening.
 Numeric	Numeriek
 Observer	Waarnemer
+Of a terminal whose part names none; 0: not given	Van een klem waarvan het artikel er geen noemt; 0: niet opgegeven
 Of an identifier only the text of its own level is searched	Van een aanduiding wordt alleen de tekst van het eigen niveau doorzocht
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
@@ -2255,6 +2282,7 @@ One row per label	Eén rij per label
 One, two and three per edge from	Een, twee en drie per rand vanaf
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
+Only connected points without a designation get one; otherwise all are given anew	Alleen verbonden aansluitpunten zonder benaming krijgen er een; anders worden alle opnieuw toegekend
 Only describe the page	Beschrijven alleen de pagina
 Only designations with ?	Alleen benamingen met ?
 Only devices on the current page	Alleen apparaten op de huidige pagina
@@ -2269,6 +2297,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Alleen gladde 
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
 Only terminal parts whose function templates fit the terminals of the area	Alleen klemartikelen waarvan de functiesjablonen bij de klemmen van het gebied passen
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Alleen klemmen met dezelfde aanduiding worden samengevoegd; anders worden alle verbonden klemmen opnieuw verzameld en genummerd
 Only the devices of a structure	Alleen de apparaten van een structuur
 Only the differing aspects of another page	Alleen de afwijkende aspecten van een andere pagina
 Only the largest body	Alleen het grootste lichaam
@@ -2346,6 +2375,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Openen…
 Operate	Bedienen
 Operations / year	Schakelcycli / jaar
+Optimize	Optimaliseren
+Optimize pieces…	Delen optimaliseren…
+Optimize terminals drawn in pieces	In delen getekende klemmen optimaliseren
 Option {}	Optie {}
 Optional	Optioneel
 Options	Opties
@@ -2390,6 +2422,7 @@ P&I diagram	P&ID-schema
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
+PE terminals	PE-klemmen
 PLC hardware and bus topology	PLC-hardware en bustopologie
 PLC overview	PLC-overzicht
 PLC program	PLC-programma
@@ -2478,6 +2511,7 @@ Paste and keep tags	Plakken en aanduidingen behouden
 Paste pages adapted	Pagina's aangepast plakken
 Paste pages adapted…	Pagina's aangepast plakken…
 Paste rows	Rijen plakken
+Paste to number later	Plakken om later te nummeren
 Patches of sunlight	Zonvlekken
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Pad voor kabels, slangen of draden boven de plaat: klik op de hoeken, dubbelklik of druk op Enter om te voltooien
 Path function text	Padfunctietekst
@@ -2508,6 +2542,9 @@ Pitch X / Y	Steek X / Y
 Place a comment on the page	Een opmerking op de pagina plaatsen
 Place again at all symbols using it	Opnieuw plaatsen bij alle symbolen die het gebruiken
 Place all	Alles plaatsen
+Place all functions of a device	Alle functies van een apparaat plaatsen
+Place all in sequence	Alle na elkaar plaatsen
+Place all open functions in sequence	Alle open functies na elkaar plaatsen
 Place an enclosure, device or machine location at this node	Behuizing, apparaat of machineplaats bij dit knooppunt plaatsen
 Place connection definition point	Verbindingsdefinitiepunt plaatsen
 Place connection points	Aansluitpunten plaatsen
@@ -2540,7 +2577,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Plaatsingsopties
-Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plaatst alle apparaten in de lijst in één keer, elk naast het vorige. Ctrl+klik of Shift+klik in de lijst kiest er enkele.
@@ -2659,7 +2695,6 @@ Property definitions	Eigenschapsdefinities
 Property definitions, function definitions, placement schemes and the values of all objects	Eigenschapsdefinities, functiedefinities, plaatsingsschema's en de waarden van alle objecten
 Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
-Property removed with {} values	Eigenschap met {} waarden verwijderd
 Protection {} added	Bescherming {} toegevoegd
 Protections	Beschermingen
 Protective conductor (PE)	Beschermingsgeleider (PE)
@@ -2667,6 +2702,7 @@ Publish	Publiceren
 Punch of the size, else contour	Stempel van de maat, anders contour
 Punching code	Ponscode
 Put a room here	Ruimte hier plaatsen
+Put connected terminals side by side	Verbonden klemmen naast elkaar zetten
 Put in	Plaatsen
 Put into the schematic	In het schema zetten
 Put into the vault	In de vault plaatsen
@@ -2791,6 +2827,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Removes the section; its objects stay in the option	Verwijdert de sectie; de objecten ervan blijven in de optie
+Removes the user properties nothing in the project uses, in one undo step: {}	Verwijdert in één stap voor ongedaan maken de gebruikerseigenschappen die niets in het project gebruikt: {}
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -2844,6 +2881,7 @@ Report designer	Rapportontwerper
 Report name (page heading)	Rapportnaam (paginakop)
 Report with all harness wires	Rapport met alle draden van de kabelboom
 Representation	Weergave
+Representation type	Weergavetype
 Representation type {}	Weergavetype {}
 Representation {} added to macro {}	Weergave {} toegevoegd aan macro {}
 Representation {} of macro {} replaced	Weergave {} van macro {} vervangen
@@ -3147,6 +3185,7 @@ Share of the capacity kept free for later additions	Deel van de capaciteit dat v
 Share of the working plane that has it	Aandeel van het werkvlak dat het haalt
 Shared project {} – revision {}, user {}	Gedeeld project {} – revisie {}, gebruiker {}
 Shield pigtail	Afschermingspigtail
+Shield terminals	Klemmen voor de afscherming
 Shielded	Afgeschermd
 Shielded analogue cables	Afgeschermde analoge kabels
 Shielded drive cables	Afgeschermde aandrijfkabels
@@ -3381,7 +3420,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
 Switch the option on	Optie inschakelen
-Switched off	Uitgeschakeld
 Switched off for this installation ({})	Uitgeschakeld voor deze installatie ({})
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switched on	Ingeschakeld
@@ -3526,6 +3564,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
 The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
 The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
+The device has {} main functions afterwards	Het apparaat heeft daarna {} hoofdfuncties
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of a page move along with its structure. An empty name takes the free name shown.	De componenten van een pagina gaan mee met de structuur. Een lege naam krijgt de getoonde vrije naam.
@@ -3554,6 +3593,7 @@ The folder holds several project folders: choose the folder of one of them.	De m
 The form comes from the standard {}: make a new scheme of it to change it	Het formulier komt uit norm {}: maak er een nieuw schema van om het te wijzigen
 The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
 The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
+The function is on a released page and keeps its text	De functie staat op een vrijgegeven pagina en behoudt haar tekst
 The glare rating of the luminaires at the seat where they glare most	De verblindingswaarde van de armaturen op de zitplaats waar ze het meest verblinden
 The history could not be read: {}	De geschiedenis kon niet worden gelezen: {}
 The horizontal wire	De horizontale draad
@@ -3576,6 +3616,7 @@ The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling
 The labeling scheme comes from the standard {}: copy it to change it	Het markeringsschema komt uit norm {}: kopieer het om het te wijzigen
 The largest closed outline of a DXF or DWG drawing becomes the cutout	De grootste gesloten contour van een DXF- of DWG-tekening wordt de uitsparing
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
+The length entered stays: planning the routes does not write over it	De ingevoerde lengte blijft: het plannen van de routes overschrijft die niet
 The level whose rooms the lighting view shows, or all levels beside each other	Het niveau waarvan de ruimtes de verlichtingsweergave toont, of alle niveaus naast elkaar
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
 The library in {} was read. It is shown once the open dialog is closed	De bibliotheek in {} is gelezen. Ze wordt getoond zodra het open dialoogvenster is gesloten
@@ -3620,6 +3661,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Het nummer aan het einde van de aanduiding wordt doorgeteld
 The object belongs to option {}, which is switched off.	Het object hoort bij optie {}, die is uitgeschakeld.
 The object has changed in the meantime	Het object is intussen gewijzigd
+The objects with a value of it, and the formats, library items, settings and revisions that name it	De objecten met een waarde ervan, en de formaten, bibliotheekitems, instellingen en revisies die haar noemen
 The open project already has your version	Het geopende project heeft je versie al
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Het geopende project heeft wijzigingen die nog niet op de projectserver zijn opgeslagen. Je krijgt de vraag of ze eerst moeten worden opgeslagen; alleen opgeslagen wijzigingen horen bij de kopie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Het geopende project is een lokale herstelkopie van dit project. De wijzigingen ervan staan niet op de projectserver en horen niet bij de kopie.
@@ -3627,6 +3669,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Het geopende project heeft een eigen aantal ongedaanmaakstappen: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Het geopende symbool bevat objecten: de tekening als nieuw symbool importeren of aan het geopende symbool toevoegen?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Het bewerkingsjournaal van het project kan niet worden geschreven en de bestanden van het project wachten: op uw antwoord over de nieuwste bestandsindeling, of op het einde van een taak of een samenvoeging in de map. Tot dan staan de wijzigingen alleen in het geheugen van dit programma. Houd het open; Opslaan zegt waarop de bestanden wachten.
+The order of the terminals on the strip changes	De volgorde van de klemmen op de strook verandert
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De geordende normen waarin de bibliotheekitems van het project worden gezocht, de lijsten van afzonderlijke soorten en elk item met zijn norm en vastzetting
 The page belongs to a switched-off option – read only	De pagina hoort bij een uitgeschakelde optie – alleen-lezen
 The page has changed	De pagina is gewijzigd
@@ -3641,7 +3684,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Het artikel van het geplaatste symbool kon niet worden toegewezen.
 The part picture is no longer in the symbol	De artikelafbeelding staat niet meer in het symbool
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
+The parts of {} have no open function to place	De artikelen van {} hebben geen open functie om te plaatsen
 The parts take the project symbols their functions name along, for projects that lack them	De artikelen nemen de projectsymbolen die hun functies noemen mee, voor projecten die ze niet hebben
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De geplakte apparaten krijgen aanduidingen met een vraagteken (-K1?); de apparaatnummering geeft ze hun nummers
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De geplakte functies behouden hun apparaataanduidingen: ze komen bij het apparaat met dezelfde aanduiding in plaats van een nieuw apparaat te worden
 The plane C0 of its light distribution turns with it	Het vlak C0 van zijn lichtverdeling draait mee
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
@@ -3706,6 +3751,7 @@ The project's own title blocks and report schemes	De eigen titelblokken en rappo
 The properties of the open project; changing them locks the project data	De eigenschappen van het geopende project; wijzigen vergrendelt de projectgegevens
 The properties of the selection in a window beside the page	De eigenschappen van de selectie in een venster naast de pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	De eigenschappen zijn intussen op de projectserver gewijzigd. Opnieuw laden toont ze; je invoer wordt vervangen.
+The property is in use; Find where used lists the places	De eigenschap is in gebruik; Zoeken waar gebruikt toont de plaatsen
 The quantity of every device as a table to edit in a spreadsheet and import again	Het aantal van elk apparaat als tabel om in een spreadsheet te bewerken en weer te importeren
 The rail or mounting base; its accessories are the hooks, clamps and ballast	De rail of montagevoet; zijn toebehoren zijn de haken, klemmen en ballast
 The recalculation keeps frozen routes as long as they are still possible	De herberekening behoudt bevroren routes zolang deze nog mogelijk zijn
@@ -3779,6 +3825,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	De verenigde verblindingswaarde (UGR) van de armaturen die de waarnemer ziet, zoals nieuw
 The update failed	De update is mislukt
 The values are texts in the source language: the dictionary translates them and the missing words list them	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en de lijst met ontbrekende woorden toont ze
+The values stay and show; the property is no longer offered where it has none	De waarden blijven en worden getoond; waar de eigenschap er geen heeft, wordt ze niet meer aangeboden
 The vertical wire	De verticale draad
 The view keeps its angle, zoom and place while you go from one to the next	De weergave houdt hoek, zoom en plaats terwijl u van de een naar de volgende gaat
 The web version is updated on its server.	De webversie wordt op haar server bijgewerkt.
@@ -3792,6 +3839,7 @@ The workspace file holds no workspace	Het werkruimtebestand bevat geen werkruimt
 The workspace of the command line could not be opened: {}	De werkruimte van de opdrachtregel kon niet worden geopend: {}
 The year of the room is calculated sky patch by sky patch	Het jaar van de ruimte wordt hemelvlak voor hemelvlak berekend
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Het weerjaar van het perceel: gelezen uit een weerbestand (EPW), samengesteld uit typische dagen voor zijn plaats, of weer weggehaald
+The {} marked terminals of {}	De {} gemarkeerde klemmen van {}
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
 Then by…	Daarna op…
@@ -3929,21 +3977,25 @@ Upper case	Hoofdletters
 Upstream part	Voorgeschakeld artikel
 Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
+Use for all	Voor alle gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
 Use main terminals	Hoofdklemmen gebruiken
 Use schemes	Schema's gebruiken
 Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
+Used and unused	Gebruikt en ongebruikt
 Used by {} pages	Gebruikt door {} pagina's
 Used on {} of {} pages	Gebruikt op {} van {} pagina's
 User / group	Gebruiker / groep
 User defined property	Door de gebruiker gedefinieerde eigenschap
 User names, separated by commas	Gebruikersnamen, gescheiden door komma's
 User setting: the page of the target in projects created with New project	Gebruikersinstelling: de pagina van het doel in projecten die met Nieuw project worden gemaakt
+Uses of the properties	Gebruik van de eigenschappen
 Value sets	Waardensets
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
+Values that differ: choose the one that stays	Verschillende waarden: kies welke blijft
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele
@@ -4027,6 +4079,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is geklikt
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
+Where {} is used	Waar {} wordt gebruikt
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
 Which representation types refer to each other	Welke weergavetypen naar elkaar verwijzen
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
@@ -4272,6 +4325,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopie {})
 {} (copy)	{} (kopie)
 {} (default)	{} (standaard)
+{} (deprecated)	{} (verouderd)
 {} (first column)	{} (eerste kolom)
 {} (fixed page from another project)	{} (vaste pagina uit een ander project)
 {} (in development)	{} (in ontwikkeling)
@@ -4388,6 +4442,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} uur, hoogstens {} uur
 {} has no function with a symbol; assign it to a device in its properties	{} heeft geen functie met symbool; wijs het toe aan een apparaat in de eigenschappen daarvan
 {} has no page to copy the objects onto.	{} heeft geen pagina om de objecten op te kopiëren.
+{} has no place on a page	{} heeft geen plaats op een pagina
 {} has tripped at {} A	{} is aangesproken bij {} A
 {} has unsaved changes. Discard them?	{} heeft niet-opgeslagen wijzigingen. Verwerpen?
 {} identifiers changed, on {} pages and devices	{} aanduidingen gewijzigd, op {} pagina's en apparaten
@@ -4548,6 +4603,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} pagina's)
 {} – {} ({} pages, {} frozen)	{} – {} ({} pagina's, {} bevroren)
 {} – {} here (Esc cancels)	{} – hier {} (Esc annuleert)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: weergaven {}, aansluitpunten {}, artikel {}
 {}, freestanding	{}, vrijstaand
 {}, {} (copy of {}, revision {})	{}, {} (kopie van {}, revisie {})
 {}: a year made up of typical days	{}: een jaar samengesteld uit typische dagen

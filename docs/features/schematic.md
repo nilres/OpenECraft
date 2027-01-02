@@ -525,6 +525,11 @@ all of it. Command: `set_properties` with `objects`.
 further main function of it as an auxiliary one; cables get tags of their own either way.
 Command: `copy_items` with `tags` and `to_page`.
 
+*Paste to number later* gives the pasted devices tags with a question mark (`-K1?`) and uses up
+no number. *Device numbering…* with *Only tags with a question mark* numbers them in one run and
+leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
+Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
@@ -550,6 +555,15 @@ connection points can each have a rule of their own. Command: `set_setting --key
 rotated selection; DXF / DWG import keeps text rotation, alignment and width factor. The texts of a symbol
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
+
+*Rename device…* onto a tag that is taken offers to merge the two devices and lists what does not go together: values
+that differ, with a choice of the one that stays, two main parts or main functions and connection points both have.
+Command line / MCP: `list_merge_conflicts`, `rename_device` with `merge` and `take`.
+
+*Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device on the
+pages with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
+enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:
+`list_function_texts`, `set_function_texts`.
 
 ## Schematic graphics
 
@@ -834,6 +848,12 @@ row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu
 the device with the function kept with its data, else with the symbol of its part, selects a part
 or deletes the device with its data.
 Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Place all open functions in sequence* (context menu of a device) and *Place all in sequence*
+(at a device of the *Unplaced* tab, also for the free channels of a PLC card) place one
+function with every click, those kept with their data first, each with its tag and designations; Esc ends it and the rest stays
+unplaced. With *Place all functions of a device* in the menu of the Insert center a device
+placed from there goes on with its other functions.
 
 *Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
 under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a

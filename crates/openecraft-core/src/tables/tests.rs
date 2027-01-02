@@ -1207,6 +1207,7 @@ fn new_rows_make_cables_pages_and_parts() {
     let new = prj.pages.iter().position(|p| p.name == "901").unwrap();
     assert_eq!((prj.pages[new].description.as_str(), prj.pages[new].kind, prj.pages[new].function.as_str()), ("Copied sheet", PageKind::Schematic, "A1"));
     assert_eq!(prj.pages.iter().find(|p| p.name == "902").unwrap().kind, PageKind::Cover);
+    assert_eq!(prj.pages[..3].iter().map(|p| p.name.as_str()).skip(1).collect::<Vec<_>>(), ["901", "902"], "in the order of the rows");
 
     let taken = prj.parts[0].number.clone();
     let done = with_lines(&mut prj, TableKind::Parts, &format!(";ACME.9;Relay;Acme;Shop;100;12.5;24 V DC;6 A;\n;{taken};;;;;;;\n"));

@@ -229,8 +229,31 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("tag", Kind::Str, tr_const!("Current device tag")),
             param("new_tag", Kind::Str, tr_const!("New device tag")),
             optional("merge", Kind::Bool, tr_const!("Join the device of the new tag when it exists: functions, parts and data go to it (default off)")),
+            optional("take", Kind::List, tr_const!("With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one")),
         ],
         run: rename_device,
+    },
+    CtxSpec {
+        name: "list_merge_conflicts",
+        help: tr_const!("Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing"),
+        params: &[param("tag", Kind::Str, tr_const!("Tag of the device that joins")), param("into", Kind::Str, tr_const!("Tag of the device it joins"))],
+        run: |c, a| list_merge_conflicts(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_function_texts",
+        help: tr_const!("Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| list_function_texts(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_function_texts",
+        help: tr_const!("Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("text", Kind::Str, tr_const!("The function text of all functions of the device; those on released pages keep theirs")),
+            optional("texts", Kind::List, tr_const!("The function texts of single functions: objects with id (list_function_texts) and text")),
+        ],
+        run: set_function_texts,
     },
     CtxSpec {
         name: "exchange_device_tags",
@@ -473,6 +496,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes a part from the project itself; refused while something in the project or one of its revisions names it"),
         params: &[param("part", Kind::Str, tr_const!("Part number, in the same upper and lower case"))],
         run: |c, a| c.edit(|p| delete_project_part(p, a)),
+    },
+    CtxSpec {
+        name: "place_open_functions",
+        help: tr_const!("Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("dx", Kind::Num, tr_const!("Step to the right from one function to the next in mm (default 24)")),
+            optional("dy", Kind::Num, tr_const!("Step downwards from one function to the next in mm (default 0)")),
+        ],
+        run: |c, a| c.edit(|p| place_open_functions(p, a)),
     },
     CtxSpec {
         name: "replace_part",
@@ -1418,6 +1454,35 @@ fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "deleted": number }))
 }
 
+fn place_open_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let start = [num_in(a, "x", -1e6, 1e6)?.unwrap_or_default(), num_in(a, "y", -1e6, 1e6)?.unwrap_or_default()];
+    let step = [num_in(a, "dx", -1e4, 1e4)?.unwrap_or(24.0), num_in(a, "dy", -1e4, 1e4)?.unwrap_or_default()];
+    if step == [0.0, 0.0] {
+        return Err(tr("dx and dy are both 0: the functions would lie on each other").into());
+    }
+    let db = accessory_db();
+    // The functions kept with their data, then those of the parts; the numbers of the templates stay while they are
+    // filled one after the other.
+    let kept: Vec<u64> = prj.unplaced_functions().filter(|s| s.tag == tag).map(|s| s.id).collect();
+    let templates: Vec<u32> = openecraft_core::unplaced::open_function_templates(prj, Some(&db), tag).into_iter().map(|(n, _)| n).collect();
+    if kept.is_empty() && templates.is_empty() {
+        return Err(tr_fmt!("{} has no open function template", tag));
+    }
+    let mut placed = Vec::new();
+    for (i, (kept, template)) in kept.into_iter().map(|id| (Some(id), None)).chain(templates.into_iter().map(|n| (None, Some(n)))).enumerate() {
+        let at = |axis: usize| start[axis] + step[axis] * i as f32;
+        let mut args = json!({ "tag": tag, "page": a.req("page"), "x": at(0), "y": at(1) });
+        args[if kept.is_some() { "id" } else { "template" }] = json!(kept.or(template.map(u64::from)));
+        let place = if kept.is_some() { super::drawing::place_unplaced_function } else { place_open_template };
+        let mut out = place(prj, &Args(args.as_object().expect("an object")))?;
+        out.as_object_mut().expect("an object").remove("open");
+        placed.push(out);
+    }
+    Ok(json!({ "tag": tag, "placed": placed, "open": open_json(&parts::open_templates(prj, Some(&db), tag)) }))
+}
+
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let (tag, old, number) = (a.req("tag").trim(), a.req("old").trim(), a.req("part").trim());
@@ -1659,7 +1724,32 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.collect()))
 }
 
+fn list_merge_conflicts(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::device_merge::{conflicts, Conflict};
+    let (tag, into) = (a.req("tag").trim(), a.req("into").trim());
+    if let Some(missing) = [tag, into].into_iter().find(|&t| !prj.all_tags().iter().any(|x| x == t) && !prj.unplaced_tags().any(|x| x == t)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", missing)));
+    }
+    if tag == into {
+        return Err(tr("A device cannot join itself").to_string());
+    }
+    let row = |c: Conflict| match c {
+        Conflict::Value { key, title, kept, dropped } => json!({ "kind": "value", "key": key, "title": title, "kept": kept, "dropped": dropped }),
+        Conflict::MainPart { kept, added } => json!({ "kind": "main_part", "kept": kept, "added": added }),
+        Conflict::MainFunctions { count } => json!({ "kind": "main_functions", "count": count }),
+        Conflict::ConnectionPoints { designations } => json!({ "kind": "connection_points", "designations": designations }),
+    };
+    // What stops the merge altogether comes first.
+    let problem = openecraft_core::placement_ops::merge_problem(prj, tag, into);
+    Ok(json!({ "problem": problem, "conflicts": conflicts(prj, tag, into).into_iter().map(row).collect::<Vec<_>>() }))
+}
+
 fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let malformed = || tr("take is a list of property keys").to_string();
+    let take: Vec<String> = a.value("take").map(|v| v.as_array().and_then(|l| l.iter().map(|k| k.as_str().map(String::from)).collect::<Option<_>>()).ok_or_else(malformed)).transpose()?.unwrap_or_default();
+    if !take.is_empty() && !a.flag("merge") {
+        return Err(tr("take needs merge").to_string());
+    }
     ctx.edit(|prj| {
     let (old, new) = (a.req("tag").trim(), a.req("new_tag").trim());
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
@@ -1675,7 +1765,7 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if !released.is_empty() {
             return Err(released.refuse());
         }
-        openecraft_core::placement_ops::merge_device(prj, old, new);
+        openecraft_core::device_merge::merge(prj, old, new, &take)?;
         openecraft_core::netlist::ends::align_routes(prj);
         return Ok(json!({ "old": old, "new": new, "merged": true }));
     }
@@ -1689,6 +1779,39 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // By tag order a renamed end may come first now: its route turns round with it.
     openecraft_core::netlist::ends::align_routes(prj);
     Ok(json!({ "old": old, "new": new }))
+    })
+}
+
+fn function_text_rows(prj: &Project, tag: &str) -> Result<Vec<openecraft_core::function_texts::FunctionText>, String> {
+    let rows = openecraft_core::function_texts::of_device(prj, tag);
+    if rows.is_empty() && !prj.all_tags().iter().any(|t| t == tag) && !prj.unplaced_tags().any(|t| t == tag) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
+    }
+    Ok(rows)
+}
+
+fn list_function_texts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let rows = function_text_rows(prj, a.req("tag").trim())?;
+    let row = |r: &openecraft_core::function_texts::FunctionText| {
+        json!({ "id": r.id, "definition": r.definition, "representation": r.representation, "label": r.label, "pins": r.pins, "position": r.position, "text": r.text, "inherited": r.inherited, "released": r.released })
+    };
+    Ok(rows.iter().map(row).collect())
+}
+
+fn set_function_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::function_texts::{set, set_all};
+    let malformed = || tr("The function texts are objects with id and text").to_string();
+    let one = |v: &Value| Some((v["id"].as_u64()?, v["text"].as_str()?.to_string()));
+    let texts = a.value("texts").map(|v| v.as_array().and_then(|l| l.iter().map(one).collect::<Option<Vec<_>>>()).ok_or_else(malformed)).transpose()?;
+    ctx.edit(|prj| {
+        let tag = a.req("tag").trim();
+        function_text_rows(prj, tag)?;
+        let (changed, kept) = match (a.str("text"), &texts) {
+            (Some(text), None) => set_all(prj, tag, text.trim_end())?,
+            (None, Some(texts)) => (set(prj, tag, texts)?, Vec::new()),
+            _ => return Err(tr("Give either text or texts").to_string()),
+        };
+        Ok(json!({ "tag": tag, "changed": changed, "released": kept }))
     })
 }
 
