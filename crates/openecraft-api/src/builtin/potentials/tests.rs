@@ -31,7 +31,7 @@ fn presets_and_defaults() {
     assert_eq!(s.project().unwrap().potential("L1").unwrap().color, "BN");
     assert!(run(&mut s, "load_potential_preset", json!({ "preset": "nec" })).is_err());
     let v = run(&mut s, "set_wire_defaults", json!({ "color": "", "cross_section": "1 mm²" })).unwrap();
-    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "", "through_potentials": false }));
+    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "", "through_potentials": false, "termination": "auto", "stripping_length": 0.0 }));
 }
 
 #[test]
@@ -454,4 +454,58 @@ fn a_potential_definition_point_is_placed_by_command() {
     }
     assert_eq!(place(&mut s, 40.0, None).unwrap()["label"], "P1");
     assert_eq!(place(&mut s, 60.0, Some("L1")).unwrap()["label"], "L1");
+}
+
+/// F06.4: a wire end nothing is chosen at takes termination and stripping length from its class, else its potential, else the
+/// project; a termination of a level brings its own stripping length, and one chosen at the end wins over all.
+#[test]
+fn wire_ends_take_the_default_of_class_potential_and_project() {
+    use openecraft_core::potentials::Source;
+    use openecraft_core::production::Termination;
+    let mut s = demo_session();
+    run(&mut s, "set_ferrules", json!({ "ferrules": true, "twin_ferrules": false })).unwrap();
+    s.project_mut().unwrap().layout.terminations.clear();
+    let prj = s.project().unwrap().clone();
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let c = an.connections.iter().find(|c| c.joint.is_empty() && c.cable.is_empty() && !c.wires.is_empty() && prj.potentials.iter().any(|p| p.name == c.potential && p.signal_of.is_empty())).unwrap().clone();
+    let [at, to] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(&prj, p));
+    let end = |s: &Session| {
+        let prj = s.project().unwrap();
+        let ends = openecraft_core::analysis::Analysis::build(prj).ends;
+        let e = ends.end(prj, &at, &to, "1.5 mm²").unwrap();
+        (e.kind, e.strip, ends.given(&at, &to).source)
+    };
+    let usual = end(&s);
+    assert_eq!((usual.0, &usual.2), (Termination::Ferrule, &Source::None));
+    // The project default passes a defined potential by unless the project says so.
+    run(&mut s, "set_wire_defaults", json!({ "termination": "pin", "stripping_length": 9, "through_potentials": false })).unwrap();
+    assert_eq!(end(&s), usual);
+    let changed = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap();
+    assert!(changed["connections_changed"].as_u64().unwrap() > 0, "{changed}");
+    assert_eq!((changed["wire_defaults"]["termination"].as_str(), changed["wire_defaults"]["stripping_length"].as_f64()), (Some("pin"), Some(9.0)));
+    assert_eq!(end(&s), (Termination::Pin, 9.0, Source::Default));
+    // A length of the potential goes with the termination of the project, a termination of its own does without its length.
+    run(&mut s, "set_potential", json!({ "name": c.potential, "stripping_length": 11 })).unwrap();
+    assert_eq!(end(&s), (Termination::Pin, 11.0, Source::Default));
+    let p = run(&mut s, "set_potential", json!({ "name": c.potential, "termination": "ring", "stripping_length": 0 })).unwrap();
+    assert_eq!((p["termination"].as_str(), p["stripping_length"].as_f64()), (Some("ring"), Some(0.0)));
+    let ring = end(&s);
+    assert_eq!((ring.0, &ring.2), (Termination::Ring, &Source::Potential(c.potential.clone())));
+    assert_ne!(ring.1, 9.0);
+    let class = run(&mut s, "set_connection_class", json!({ "name": "Bare ends", "termination": "bare", "stripping_length": 6 })).unwrap();
+    assert_eq!(class["termination"], "bare");
+    let prj = s.project_mut().unwrap();
+    for (page, wire) in c.wires.iter() {
+        prj.pages[*page].wires.iter_mut().find(|w| w.id == *wire).unwrap().class = "Bare ends".into();
+    }
+    assert_eq!(end(&s), (Termination::Bare, 6.0, Source::Class("Bare ends".into())));
+    run(&mut s, "set_termination", json!({ "at": at, "to": to, "kind": "fork" })).unwrap();
+    let chosen = end(&s);
+    assert_eq!(chosen.0, Termination::Fork);
+    assert_ne!(chosen.1, 6.0, "a chosen termination brings its own length");
+    for args in [json!({ "termination": "twin_ferrule" }), json!({ "termination": "glue" }), json!({ "stripping_length": 400 })] {
+        assert!(run(&mut s, "set_wire_defaults", args.clone()).is_err(), "{args}");
+    }
+    run(&mut s, "set_connection_class", json!({ "name": "Bare ends", "termination": "auto", "stripping_length": 0 })).unwrap();
+    assert!(s.project().unwrap().connection_class("Bare ends").unwrap().ends.is_unset());
 }

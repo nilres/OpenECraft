@@ -3,11 +3,12 @@
 //! classes (wire colour, cross-section and wire type that wires refer to by name).
 
 use crate::builtin::common::{cross_section, hex_color, line_layer_arg, wire_color, LINE_LAYER};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, MAX_FREQUENCY};
+use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, EndDefault, PotentialDef, PotentialKind, Preset, MAX_FREQUENCY};
+use openecraft_core::production::Termination;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -54,6 +55,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
             optional("part", Kind::Str, tr_const!("Part number of the wire")),
             LINE_LAYER,
+            TERMINATION,
+            STRIPPING_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_potential,
@@ -81,6 +84,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 0.75 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
             optional("part", Kind::Str, tr_const!("Part number of the wire")),
+            TERMINATION,
+            STRIPPING_LENGTH,
             optional("through_potentials", Kind::Bool, tr_const!("The defaults also reach the connections of a defined potential, for each value the potential does not set; the answer gives as connections_changed how many change")),
             optional("dry_run", Kind::Bool, tr_const!("Only count the connections through_potentials would change, change nothing")),
         ],
@@ -130,6 +135,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
             optional("part", Kind::Str, tr_const!("Part number of the wire")),
+            TERMINATION,
+            STRIPPING_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_connection_class,
@@ -141,6 +148,33 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: remove_connection_class,
     },
 ];
+
+const TERMINATION: Param = optional("termination", Kind::Str, tr_const!("How the wire ends are terminated where nothing is chosen at them: bare, ferrule, ring, fork, pin, blade, receptacle, or auto (the next default, at last as the layout sets ferrules)"));
+const STRIPPING_LENGTH: Param = optional("stripping_length", Kind::Num, tr_const!("Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)"));
+
+/// `ends` with the termination and the stripping length of the parameters.
+fn ends_arg(a: &Args, mut ends: EndDefault) -> Result<EndDefault, String> {
+    match a.str("termination").map(str::trim) {
+        None => {}
+        Some("auto" | "") => ends.kind = None,
+        Some(k) => {
+            let kind = Termination::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown termination: {}", k)))?;
+            if kind == Termination::TwinFerrule {
+                return Err(tr("A twin ferrule is no default: the layout sets it where two wires with ferrules share a connection point").into());
+            }
+            ends.kind = Some(kind);
+        }
+    }
+    if let Some(strip) = a.num("stripping_length") {
+        ends.strip = openecraft_core::production::strip_length(strip)?;
+    }
+    Ok(ends)
+}
+
+fn put_ends(row: &mut Value, ends: EndDefault) {
+    row["termination"] = json!(ends.kind.map_or("auto", |k| k.key()));
+    row["stripping_length"] = json!(ends.strip);
+}
 
 pub(super) const KINDS: [(&str, PotentialKind); 7] = [
     ("l", PotentialKind::L),
@@ -190,7 +224,7 @@ fn counters(prj: &Project, name: &str, v: &Value) -> Result<Vec<String>, String>
 }
 
 fn def_json(d: &PotentialDef) -> Value {
-    json!({
+    let mut row = json!({
         "name": d.name,
         "signal_of": d.signal_of,
         "kind": kind_name(d.kind),
@@ -203,12 +237,14 @@ fn def_json(d: &PotentialDef) -> Value {
         "part": d.part,
         "line_layer": d.layer,
         "description": d.description,
-    })
+    });
+    put_ends(&mut row, d.ends);
+    row
 }
 
 fn class_json(prj: &Project, c: &ConnectionClass) -> Value {
     let wires = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| w.class == c.name).count();
-    json!({
+    let mut row = json!({
         "name": c.name,
         "color": c.color,
         "cross_section": c.cross_section,
@@ -216,7 +252,9 @@ fn class_json(prj: &Project, c: &ConnectionClass) -> Value {
         "part": c.part,
         "description": c.description,
         "wires": wires,
-    })
+    });
+    put_ends(&mut row, c.ends);
+    row
 }
 
 fn classes(prj: &Project) -> Value {
@@ -224,13 +262,15 @@ fn classes(prj: &Project) -> Value {
 }
 
 fn list(prj: &Project) -> Result<Value, String> {
-    Ok(json!({
+    let mut all = json!({
         "potentials": prj.potentials.iter().map(def_json).collect::<Vec<_>>(),
         "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part, "through_potentials": prj.wire_defaults.through_potentials },
         "type_layers": type_layers(prj),
         "wire_colors": prj.wire_colors,
         "color_codes": prj.wire_defaults.colors.iter().map(code_json).collect::<Vec<_>>(),
-    }))
+    });
+    put_ends(&mut all["wire_defaults"], prj.wire_defaults.ends);
+    Ok(all)
 }
 
 fn code_json(c: &ColorCode) -> Value {
@@ -314,6 +354,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(l) = layer {
             d.layer = l;
         }
+        d.ends = ends_arg(a, d.ends)?;
         if let Some(k) = kind {
             d.kind = k;
         }
@@ -374,6 +415,7 @@ fn set_connection_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         };
         let c = &mut prj.connection_classes[i];
+        c.ends = ends_arg(a, c.ends)?;
         for (field, value) in [("wire_type", &mut c.wire_type), ("part", &mut c.part), ("description", &mut c.description)] {
             if let Some(v) = a.str(field) {
                 *value = v.trim().into();
@@ -435,6 +477,7 @@ fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 *value = v.trim().into();
             }
         }
+        prj.wire_defaults.ends = ends_arg(a, prj.wire_defaults.ends)?;
         if let Some(on) = through {
             prj.wire_defaults.through_potentials = on;
         }

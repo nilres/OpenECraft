@@ -475,6 +475,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             core: String::new(),
             harness: if designed.contains_key(&c.harness) { c.harness.clone() } else { String::new() },
             joint: c.joint,
+            ends: Default::default(),
             wires: Arc::new([]),
             route_traced: false,
             planned: false,
@@ -645,8 +646,10 @@ fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
 
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
     let (conns, texts, clamps) = (db.input::<(), Conns>("conns", &())?, all_wire_texts(db)?, db.get(&CLAMPS, ())?);
-    let wires = in_order(&texts).into_iter().map(|t| (t.from.clone(), t.to.clone(), conns[t.n].cross_section.clone()));
-    Ok(Ends::of(wires).with_clamps(HashMap::clone(&clamps)))
+    let texts = in_order(&texts);
+    let wires = texts.iter().map(|t| (t.from.clone(), t.to.clone(), conns[t.n].cross_section.clone()));
+    let given = texts.iter().filter(|t| !conns[t.n].ends.given.is_unset()).map(|t| (t.from.clone(), t.to.clone(), conns[t.n].ends.clone()));
+    Ok(Ends::of(wires).with_given(given).with_clamps(HashMap::clone(&clamps)))
 }
 
 /// [`panel::clamps`]: of the connection points of the parts of the devices.

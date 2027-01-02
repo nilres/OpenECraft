@@ -1,6 +1,6 @@
 //! The supply connections: connection points that only a potential symbol reaches.
 
-use super::{connection_key, Connection, Netlist, PinRef};
+use super::{connection_key, Connection, Netlist, PinRef, WireEnds};
 use crate::model::Project;
 use crate::symbols::Func;
 use std::collections::{HashMap, HashSet};
@@ -56,6 +56,7 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
             let data = if wire.is_some_and(|w| !w.cable.is_empty()) { data } else { data.or_defaults(prj, &props.potential) };
             Connection {
                 key: connection_key(prj, a, b),
+                ends: WireEnds::of(prj, wires.iter().map(|w| w.class.as_str()), &props.potential),
                 net: name.clone(),
                 potential: name,
                 a,

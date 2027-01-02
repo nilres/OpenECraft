@@ -27,6 +27,7 @@ use crate::geom::P;
 use crate::device_boxes;
 use crate::model::{MovedLine, Page, Project, SymbolInst};
 pub use crate::model::connection::ConnectionKey;
+pub use crate::potentials::WireEnds;
 use crate::model::connection::KeptPages;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -960,6 +961,8 @@ pub struct Connection {
     /// What joins its ends instead of a wire: the code of the jumper between two terminals
     /// ([`crate::model::JumperKind::code`], [`crate::model::JumperKind::RAIL`]); empty: a wire.
     pub joint: &'static str,
+    /// How its ends are terminated where nothing is chosen at them ([`crate::production::Ends`]).
+    pub ends: WireEnds,
     /// Native wire segments on this physical route (page index, wire ID).
     /// Shared by the connections of a net without traced routes.
     pub wires: Arc<[(usize,u64)]>,
@@ -1495,6 +1498,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
         } else {
             data = data.or_defaults(prj, &named);
         }
+        let wire_ends = if joint.is_empty() { WireEnds::of(prj, wires.iter().map(|w| w.class.as_str()), &named) } else { WireEnds::default() };
         let [a, b] = ends::orient(prj, *pair, stated);
         // Without a way of its own it has the wires at its point, not those of the cores of the net.
         let at_shield = shield.filter(|_| route.is_none() && ways.is_none() && net_core.is_some()).and_then(|p| Some((p.page, p.world(prj)?)));
@@ -1517,6 +1521,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             core,
             harness,
             joint,
+            ends: wire_ends,
             wires: route.or(at_shield.as_ref()).or_else(|| ways.as_ref().map(|w| &w[i])).map_or_else(|| net_list.clone(), |r| r.as_slice().into()),
             route_traced: traced.is_some(),
             planned: false,
@@ -1543,6 +1548,7 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
         let net = nl.pin_net.get(&(from.0, from.1)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default();
         out.push(Connection {
             key,
+            ends: WireEnds::of(prj, [cd.class.as_str()], &net),
             potential: net.clone(),
             net,
             a,

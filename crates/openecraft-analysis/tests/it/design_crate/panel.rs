@@ -1206,7 +1206,7 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     prj.pages[first.page].symbols.push(openecraft_core::model::SymbolInst { id, ..twin });
     let n = prj.pages[first.page].symbols.len();
     let pin = |sym, pin| openecraft_core::netlist::PinRef { page: first.page, sym, pin };
-    let wire = |b| Connection {
+    let wire = |b| Connection { ends: Default::default(),
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
         net: String::new(), potential: String::new(), feedthroughs: Vec::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
         number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", part: String::new(), length: 0.0, description: String::new(), wires: Default::default(), route_traced: false, planned: false,

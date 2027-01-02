@@ -118,6 +118,13 @@ libre (`P1`) ; un glissement sur plusieurs fils en place un sur chacun. La liais
 et de tout symbole de potentiel, définissent le potentiel : signal, type, tension, fréquence, contre-potentiels, couleur, section, type de
 conducteur, article et calque, pour tout le potentiel.
 
+Où rien n'est choisi à une extrémité, à son point de connexion ni à son appareil, les **valeurs par défaut** comptent : *Extrémités du fil* de la classe
+de liaison, puis du potentiel (un signal prend celles de son potentiel), puis du projet, avec une terminaison et une longueur de dénudage. Un niveau qui
+nomme une terminaison arrête la recherche ; sa longueur est celle à côté, sinon celle de la terminaison. Sans valeur par défaut, l'implantation décide
+(*Extrémités de fil avec embouts*). Où l'article du point de connexion indique une longueur de dénudage, une extrémité nue prend celle-ci avant toute valeur par défaut. Les propriétés du fil nomment le niveau d'où vient la valeur. Celle du projet n'atteint les liaisons d'un potentiel
+défini que si le projet transmet ses valeurs par défaut. `set_connection_class`, `set_potential` et `set_wire_defaults` prennent `termination` et
+`stripping_length`.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
