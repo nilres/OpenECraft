@@ -711,6 +711,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Oznaczenia punktów połączeń
 Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są połączone wewnętrznie
 Connection points both have: {}	Punkty przyłączeniowe występujące w obu: {}
+Connection preview	Podgląd połączeń
 Connection:	Połączenie:
 Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
@@ -748,11 +749,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Kopiuje zaznaczone projekty do folderu, każdy zapisany tak jak jego oryginał
 Copies the selection for the following I/O points of the card	Kopiuje zaznaczenie dla kolejnych punktów we/wy karty
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopiuje zaznaczenie strony, a bez zaznaczenia bieżącą stronę, do innego otwartego projektu z nowymi identyfikatorami, rysowane według normy tego projektu; zaznaczenie trafia na stronę wyświetlaną w oknie drugiego projektu (stronę schematu, przeglądu lub grafiki), w to samo miejsce co na swojej stronie; stronę można też przeciągnąć z listy stron na okno drugiego projektu. Wymaga drugiego projektu we własnym oknie (Widok › Okna › Otwórz projekt w nowym oknie…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Kopiuje zaznaczenie kilka razy; urządzenia otrzymują nowe oznaczenia, zaciski nowe numery.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopiuje symbole wtyczek do biblioteki projektu, gdzie oferuje je Centrum wstawiania; projekt rysuje je potem bez wtyczek
 Copies to {}	Kopiuje do {}
 Copper busbar system: click start and end point	Miedziany system szyn zbiorczych: kliknij punkt początkowy i końcowy
-Copy / cut / paste (devices get new tags)	Kopiuj / wytnij / wklej (urządzenia otrzymują nowe oznaczenia)
 Copy as a new machine	Kopiuj jako nową maszynę
 Copy as new	Kopiuj jako nowy
 Copy built-in…	Kopiuj wbudowany…
@@ -944,6 +943,7 @@ Device properties	Właściwości urządzenia
 Device selection	Wybór urządzenia
 Device tags ({} of {} change)	Oznaczenia urządzeń (zmienia się {} z {})
 Device tags, separated by commas	Oznaczenia urządzeń oddzielone przecinkami
+Device tags…	Oznaczenia urządzeń…
 Device {} exists: {} joins it with its functions, parts and places.	Urządzenie {} istnieje: {} zostanie z nim połączone wraz z funkcjami, artykułami i miejscami.
 Device {} with part {} placed in {}	Urządzenie {} z artykułem {} umieszczono w {}
 Device, terminal, wire and cable markers for marking software	Oznaczniki urządzeń, zacisków, przewodów i kabli dla oprogramowania do opisywania
@@ -1675,6 +1675,7 @@ Keep the identifying letters of each cable	Zachowaj litery identyfikacyjne każd
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
 Keep the numbers given	Zachowaj nadane numery
+Keep the tags	Zachowaj oznaczenia
 Keep the terminal designations	Zachowaj oznaczenia zacisków
 Keep the values	Zachowaj wartości
 Keep their part	Zachowaj ich artykuł
@@ -2079,6 +2080,7 @@ New subsection	Nowa podsekcja
 New swing frame	Nowa rama uchylna
 New symbol	Nowy symbol
 New tag for {}	Nowe oznaczenie dla {}
+New tags	Nowe oznaczenia
 New terminal strip	Nowa listwa zaciskowa
 New terminal strip…	Nowa listwa zaciskowa…
 New title block	Nowa tabliczka rysunkowa
@@ -2532,6 +2534,8 @@ Paste pages adapted	Wklej strony z dostosowaniem
 Paste pages adapted…	Wklej strony z dostosowaniem…
 Paste rows	Wklej wiersze
 Paste to number later	Wklej do późniejszej numeracji
+Paste with new tags	Wklej z nowymi oznaczeniami
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Wklejone urządzenia, które projekt już zawiera, otrzymują nowe oznaczenia albo to, co dla wklejania ustawiono w Oznaczenia urządzeń…
 Patches of sunlight	Plamy słońca
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Ścieżka dla kabli, węży lub przewodów nad płytą: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
 Path function text	Tekst funkcji ścieżki
@@ -3475,6 +3479,7 @@ Table import failed: {}	Import tabeli nie powiódł się: {}
 Tablet mode	Tryb tabletu
 Tag field	Pole oznaczenia
 Tag placed by hand	Oznaczenie umieszczone ręcznie
+Tags to be numbered later (-K1?)	Oznaczenia do późniejszej numeracji (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Bierz wolne numery od wartości początkowej; w przeciwnym razie kontynuuj po najwyższym numerze tego, co nie jest numerowane
 Take multi-line from the open page	Pobierz wielokreskowy z otwartej strony
 Take off all plastic covers	Zdejmij wszystkie osłony z tworzywa
@@ -3698,6 +3703,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Nie można zapisać dziennika operacji projektu, a pliki projektu czekają: na odpowiedź w sprawie najnowszego formatu pliku albo na koniec zadania lub scalania w folderze. Do tego czasu zmiany są tylko w pamięci tego programu. Pozostaw go otwarty; polecenie Zapisz podaje, na co czekają pliki.
 The order of the terminals on the strip changes	Kolejność zacisków na listwie się zmienia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Uporządkowane normy, w których szuka się elementów biblioteki projektu, listy pojedynczych rodzajów oraz każdy element z jego normą i przypięciem
+The other paste commands go before this setting.	Pozostałe polecenia wklejania mają pierwszeństwo przed tym ustawieniem.
 The page belongs to a switched-off option – read only	Strona należy do wyłączonej opcji – tylko do odczytu
 The page has changed	Strona uległa zmianie
 The page keeps this grid size; the other pages use yours	Strona zachowuje ten rozmiar siatki; pozostałe strony używają Twojego
@@ -3713,6 +3719,7 @@ The part picture is no longer in the symbol	Obrazu artykułu nie ma już w symbo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
 The parts of {} have no open function to place	Artykuły urządzenia {} nie mają wolnej funkcji do umieszczenia
 The parts take the project symbols their functions name along, for projects that lack them	Artykuły zabierają symbole projektu, które wskazują ich funkcje, dla projektów, które ich nie mają
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Wklejone urządzenia są nowe i otrzymują następne wolne oznaczenia, niezależnie od ustawień wklejania w projekcie
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Wklejone urządzenia otrzymują oznaczenia ze znakiem zapytania (-K1?); numery nadaje im numeracja urządzeń
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Wklejone funkcje zachowują oznaczenia urządzeń: dołączają do urządzenia o tym samym oznaczeniu, zamiast tworzyć nowe
 The plane C0 of its light distribution turns with it	Płaszczyzna C0 jej rozsyłu światła obraca się razem z nią
@@ -4103,6 +4110,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Kółko: powiększe
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kółko: zoom · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut · przeciągnij narożnik granicy działki
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kółko myszy: powiększenie · prawy przycisk: anuluj · grafika przyciąga do 0,5 mm, punkty połączeń do siatki 4 mm
 When a symbol is placed	Przy umieszczaniu symbolu
+When devices the project has already are pasted	Przy wklejaniu urządzeń, które projekt już zawiera
 When it differs from the page	Gdy różni się od strony
 Where	Położenie
 Where it is on its way; drag to put it there by hand	Gdzie znajduje się na swojej drodze; przeciągnij, aby ustawić go tam ręcznie
@@ -4116,6 +4124,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Gdzie używana jest {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Czy kolumny zaczynają się od nowa na każdej stronie, czy są kontynuowane na stronach projektu lub tej samej struktury
 Which representation types refer to each other	Które rodzaje przedstawienia odsyłają do siebie nawzajem
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Podczas przesuwania lub umieszczania urządzenia cienkie linie do urządzeń w szafie, z którymi jest połączone
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Gdy narzędzie czeka na punkt: wpisz go w mm jako x y od punktu bazowego, @dx dy lub @długość<kąt od ostatniego punktu albo !x y na stronie; działa jak kliknięcie
 Who created the project on the project server and when; not the drawing author below	Kto i kiedy utworzył projekt na serwerze projektów; nie jest to autor rysunku poniżej
 Who deleted an object is shown once the changes are saved	Kto usunął obiekt, widać po zapisaniu zmian

@@ -153,6 +153,10 @@ de câbles et du dimensionnement des câbles en pieds au lieu de mètres. Les c�
 enregistrées en mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La
 nomenclature, les tableaux, vos propres définitions de rapport et les commandes restent en mètres.
 
+Le champ de filtre du navigateur des câbles garde les câbles dont le repère, le type, l'article ou la
+description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
+*Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
+
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.

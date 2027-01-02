@@ -243,7 +243,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом вместе с данными их устройств (изделия, кабели, клеммники, платы ПЛК); устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Копирует переводы из системного словаря в словарь проекта для строк, которых нет в целевом языке
 Copper bar cutting list	Карта раскроя медных шин
@@ -357,7 +356,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями), keep (скопированные функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с обозначением вида -K1? для renumber_devices с only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Устройства, которые уже есть в проекте, при вставке или копировании: new (собственные обозначения, по умолчанию), keep (функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с -K1? для последующей нумерации)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Устройства, которые уже есть в проекте, по умолчанию согласно paste в device_tags: new (копии являются устройствами с собственными обозначениями), keep (скопированные функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с обозначением вида -K1? для renumber_devices с only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -1963,6 +1963,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Неизвестные единицы: {} (mm, in или fraction)
 Unknown usage {}: use used, unused or deprecated	Неизвестное использование {}: укажите used, unused или deprecated
 Unknown value for insertion: {} (number, later or empty)	Неизвестное значение insertion: {} (number, later или empty)
+Unknown value for paste: {} (new, keep or later)	Неизвестное значение paste: {} (new, keep или later)
 Unknown value for per: {} (connection or wire)	Неизвестное значение per: {} (connection или wire)
 Unknown vertical anchor: {}	Неизвестная вертикальная привязка: {}
 Unknown way of opening: {}	Неизвестный способ открывания: {}

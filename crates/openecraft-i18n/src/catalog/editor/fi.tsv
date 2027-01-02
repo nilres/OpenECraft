@@ -1067,6 +1067,7 @@ Connection points 1 and 2 are connected inside	Liitäntäpisteet 1 ja 2 on yhdis
 Connection points both have: {}	Molemmissa olevat liitäntäpisteet: {}
 Connection points not on the new symbol, their wires stay open: {}	Liitäntäpisteet, joita uudessa symbolissa ei ole; niiden johtimet jäävät avoimiksi: {}
 Connection points shown	Näytetyt liitäntäpisteet
+Connection preview	Yhteyksien esikatselu
 Connection to the project server restored	Yhteys projektipalvelimeen palautui
 Connection to the project server restored. The last save failed: save again.	Yhteys projektipalvelimeen palautui. Viimeisin tallennus epäonnistui: tallenna uudelleen.
 Connection:	Yhteys:
@@ -1123,12 +1124,10 @@ Copies the selected projects into a folder, each stored as its original	Kopioi v
 Copies the selection for the following I/O points of the card	Kopioi valinnan kortin seuraaville I/O-pisteille
 Copies the selection for the following entries of the list	Kopioi valinnan luettelon seuraaville riveille
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopioi sivun valinnan, tai ilman valintaa nykyisen sivun, toiseen avoimeen projektiin uusin tunnistein ja piirtää sen kyseisen projektin standardin mukaan; valinta sijoitetaan toisen projektin ikkunassa näkyvälle sivulle (piirikaavio-, yleiskatsaus- tai grafiikkasivulle) samaan kohtaan kuin omalla sivullaan; sivun voi myös vetää sivuluettelosta toisen projektin ikkunaan. Edellyttää toista projektia omassa ikkunassaan (Näytä › Ikkunat › Avaa projekti uudessa ikkunassa…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Kopioi valinnan useita kertoja; laitteet saavat uudet tunnukset, riviliittimet uudet numerot.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopioi laajennusten symbolit projektikirjastoon, jossa Lisäyskeskus tarjoaa ne; projekti piirtää ne sitten ilman laajennuksia
 Copies the view shown into the project, where the command define_view changes it, and shows the copy	Kopioi näytetyn näkymän projektiin, jossa komento define_view muuttaa sitä, ja näyttää kopion
 Copies to {}	Kopioi kohteeseen {}
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
-Copy / cut / paste (devices get new tags)	Kopioi / leikkaa / liitä (laitteet saavat uudet tunnukset)
 Copy as a new machine	Kopioi uudeksi koneeksi
 Copy as new	Kopioi uutena
 Copy built-in…	Kopioi sisäinen…
@@ -2378,6 +2377,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
 Keep the numbers given	Säilytä annetut numerot
 Keep the project's	Säilytä projektin
+Keep the tags	Säilytä tunnukset
 Keep the terminal designations	Säilytä riviliittimien nimitykset
 Keep the values	Säilytä arvot
 Keep their part	Säilytä niiden osa
@@ -2909,6 +2909,7 @@ New swing frame	Uusi kääntökehys
 New symbol	Uusi symboli
 New symbols of this kind get the properties of this scheme	Tämän lajin uudet symbolit saavat tämän mallin ominaisuudet
 New tag for {}	Uusi tunnus kohteelle {}
+New tags	Uudet tunnukset
 New terminal strip	Uusi riviliitinrima
 New terminal strip…	Uusi riviliitinrima…
 New title block	Uusi otsikkotaulu
@@ -3523,6 +3524,8 @@ Paste pages adapted	Liitä sivut mukautettuina
 Paste pages adapted…	Liitä sivut mukautettuina…
 Paste rows	Liitä rivejä
 Paste to number later	Liitä myöhemmin numeroitavaksi
+Paste with new tags	Liitä uusin tunnuksin
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Liitetyt laitteet, jotka ovat jo projektissa, saavat uudet tunnukset tai sen, mitä Laitetunnukset… määrittää liittämiselle
 Patches of sunlight	Auringonvalolaikut
 Path	Polku
 Path areas	Virtatiealueet
@@ -4843,6 +4846,7 @@ Tag field	Tunnuskenttä
 Tag new devices by format	Nimeä uudet laitteet muodon mukaan
 Tag placed by hand	Tunnus sijoitettu käsin
 Tags shown as	Laitetunnukset näytetään muodossa
+Tags to be numbered later (-K1?)	Myöhemmin numeroitavat tunnukset (-K1?)
 Take	Ota käyttöön
 Take a side for each conflict and finish the merge, or take it back. Until then your edits are kept and not written to the files	Valitse puoli jokaiselle ristiriidalle ja viimeistele yhdistäminen tai peruuta se. Siihen asti muokkauksesi säilytetään eikä niitä kirjoiteta tiedostoihin
 Take a side for each conflict and finish the merge, or take it back. Your edits are written to the files as always: after an edit of a file of the merge neither can be done here	Valitse puoli jokaiselle ristiriidalle ja viimeistele yhdistäminen tai peruuta se. Muokkauksesi kirjoitetaan tiedostoihin kuten tavallisesti: yhdistämisen tiedoston muokkaamisen jälkeen kumpaakaan ei voi enää tehdä tästä
@@ -5223,6 +5227,7 @@ The other branch deleted it, this one changed it	Toinen haara poisti sen, tämä
 The other branch: {}	Toinen haara: {}
 The other computer shows the same code. Comparing it is optional.	Toinen tietokone näyttää saman koodin. Sen vertaaminen on valinnaista.
 The other parts and the accessories are listed for the whole strip.	Muut osat ja lisävarusteet on lueteltu koko riviliitinriman yhteydessä.
+The other paste commands go before this setting.	Muut liittämiskomennot ohittavat tämän asetuksen.
 The page belongs to a switched-off option – read only	Sivu kuuluu pois kytkettyyn vaihtoehtoon – vain luku
 The page has changed	Sivu on muuttunut
 The page is centred on the rooms ticked; what does not fit is cut off at the edge. None ticked: the whole level.	Sivu keskitetään valittuihin tiloihin; reunan yli jäävä osa rajautuu pois. Ei valintoja: koko kerros.
@@ -5254,6 +5259,7 @@ The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
 The parts of {} have no open function to place	Laitteen {} osilla ei ole avointa toimintoa sijoitettavaksi
 The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Liitetyt laitteet ovat uusia ja saavat seuraavat vapaat tunnukset riippumatta siitä, mitä projekti määrittää liittämiselle
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Liitetyt laitteet saavat kysymysmerkilliset tunnukset (-K1?); laitteiden numerointi antaa niille numerot
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Liitetyt toiminnot säilyttävät laitetunnuksensa: ne liittyvät laitteeseen, jolla on sama tunnus, eivätkä muodosta uutta laitetta
 The picture cannot be read	Kuvaa ei voi lukea
@@ -5815,6 +5821,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
 When a symbol is placed	Kun symboli sijoitetaan
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
+When devices the project has already are pasted	Kun liitetään laitteita, jotka ovat jo projektissa
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
 Where it is on its way; drag to put it there by hand	Missä kohdassa matkaa se on; aseta se käsin vetämällä
@@ -5831,6 +5838,7 @@ Whether the chosen part is added to the device or replaces one of its parts	Lis�
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Alkavatko sarakkeet alusta jokaisella sivulla vai jatkuvatko ne projektin tai saman rakenteen sivuilla
 Which columns of the file hold the device tag, the ID and the fields, and what happens to devices the file no longer names	Mitkä tiedoston sarakkeet sisältävät laitetunnuksen, tunnisteen ja kentät, ja mitä tapahtuu laitteille, joita tiedosto ei enää mainitse
 Which representation types refer to each other	Mitkä esitystyypit viittaavat toisiinsa
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Kun laitetta siirretään tai sijoitetaan, ohuet viivat kotelon laitteisiin, joihin se on yhdistetty
 While a route is laid by hand the next stretches run straight at any angle instead of in right angles, otherwise the stretch to the control point selected does	Kun reittiä vedetään käsin, seuraavat osuudet kulkevat suorina missä tahansa kulmassa suorien kulmien sijaan; muuten osuus valittuun ohjauspisteeseen kulkee niin
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Kun työkalu odottaa pistettä: kirjoita se millimetreinä x y peruspisteestä, @dx dy tai @pituus<kulma viimeisestä pisteestä tai !x y sivulla; toimii kuin napsautus
 Who changed what and when: the history of the project folder by author, object, page and revision	Kuka muutti mitä ja milloin: projektikansion historia tekijän, kohteen, sivun ja revision mukaan
