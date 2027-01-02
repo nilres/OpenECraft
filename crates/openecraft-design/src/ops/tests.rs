@@ -395,3 +395,31 @@ fn an_angle_turned_with_the_selection_keeps_its_second_leg() {
     assert_eq!((d.a, d.b, d.leg), (pt(50.0, 50.0), pt(50.0, 90.0), pt(-40.0, 0.0)));
     assert!((crate::graphics::dim_length(&d) - 90.0).abs() < 1e-3);
 }
+
+#[test]
+fn the_same_type_is_the_symbol_the_form_of_a_shape_or_the_kind() {
+    let mut prj = Project::default();
+    let copy = crate::symlib::from_def(&prj.symbol("no").unwrap(), &prj.symbols);
+    prj.symbols.push(copy.clone());
+    let pg = &mut prj.pages[0];
+    pg.symbols = [(1, "no"), (2, "nc"), (3, "no"), (4, copy.key.as_str())].map(|(id, sym)| SymbolInst { id, sym: sym.into(), tag: format!("-K{id}"), ..Default::default() }).to_vec();
+    pg.wires = [10, 11].map(|id| Wire { id, a: pt(0.0, id as f32), b: pt(50.0, id as f32), ..Default::default() }).to_vec();
+    pg.texts = vec![TextItem { id: 20, text: "a".into(), ..Default::default() }];
+    pg.junctions = [(40, JunctionKind::Tee), (41, JunctionKind::Corner), (42, JunctionKind::Tee)].map(|(id, kind)| Junction { id, kind, ..Default::default() }).to_vec();
+    *pg.graphics_mut().shapes_mut() = [(30, ShapeKind::Rect), (31, ShapeKind::Line), (32, ShapeKind::Rect)].map(|(id, kind)| Shape { id, kind, ..Default::default() }).to_vec();
+    let of = |sel: &[u64]| same_type(&prj, 0, &sel.iter().copied().collect()).into_iter().collect::<Vec<_>>();
+    assert_eq!(of(&[1]), [1, 3, 4], "the copy of the symbol in the project is the same symbol");
+    assert_eq!(of(&[2, 10]), [2, 10, 11]);
+    assert_eq!(of(&[20]), [20]);
+    assert_eq!(of(&[30]), [30, 32]);
+    assert_eq!(of(&[40]), [40, 42]);
+    assert!(of(&[]).is_empty());
+}
+
+#[test]
+fn the_same_type_leaves_out_what_a_hidden_or_locked_layer_holds() {
+    let layer = |name: &str, visible, locked| crate::model::graphics::Layer { name: name.into(), visible, locked, ..Default::default() };
+    let mut prj = Project { layers: vec![layer("Off", false, false), layer("Shut", true, true)], ..Default::default() };
+    prj.pages[0].texts = [(1, ""), (2, "Off"), (3, "Shut"), (4, "")].map(|(id, layer)| TextItem { id, text: "a".into(), layer: layer.into(), ..Default::default() }).to_vec();
+    assert_eq!(same_type(&prj, 0, &BTreeSet::from([1])), BTreeSet::from([1, 4]));
+}

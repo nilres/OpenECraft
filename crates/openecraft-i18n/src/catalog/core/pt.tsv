@@ -211,6 +211,7 @@ Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipo
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
 Bonding {}	Equipotencialização {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Marcadores segundo a árvore de páginas (structure, predefinição) ou num grupo por tipo de página (page_type)
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
 Brake (electromagnetic)	Freio (eletromagnético)
@@ -734,6 +735,7 @@ Fail-safe	À prova de falhas
 Fan 1-phase	Ventilador monofásico
 Fan 3-phase	Ventilador trifásico
 Fan 3-phase, 6 terminals	Ventilador trifásico, 6 terminais
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualização rápida na web: um leitor mostra as páginas de um PDF em um servidor web sem carregar antes o arquivo inteiro
 Feeder 1	Alimentador 1
 Feeder 2	Alimentador 2
 Ferrule from	Ponteira de
@@ -1183,6 +1185,7 @@ Macro {} has version {} and version {} (page {})	A macro {} tem a versão {} e a
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: a macro mudou desde que esta caixa foi colocada. Atualize a caixa primeiro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualize primeiro a caixa
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualizar a caixa desenha em seu lugar a da norma {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: o esquema de atualização abrange apenas algumas de suas caixas, e o projeto guarda uma única macro por nome. Atualize todas as suas caixas
 Macros {} and {} have the same item number {}	As macros {} e {} têm o mesmo número de item {}
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
@@ -1378,7 +1381,6 @@ No connection between {} and {}	Nenhuma conexão entre {} e {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
 No document embedded - choose a file in the page properties	Nenhum documento incorporado - escolha um arquivo nas propriedades da página
 No enclosure has a hole or a cutout	Nenhum gabinete tem um furo ou um recorte
-No enclosure in the panel layout yet.	Ainda não há gabinete no layout do painel.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Não há lugar livre para um prensa-cabo nas faces por onde o cabo pode sair: abra espaço ou adicione uma flange de entrada de cabos
 No furniture and no task area {}	Nenhuma mobília e nenhuma área de tarefa {}
 No identifying letter for the device tag.	Nenhuma letra de identificação para o identificador de dispositivo.
@@ -1441,6 +1443,7 @@ Not actuated	Não acionado
 Not an Excel workbook (.xlsx)	Não é uma pasta de trabalho do Excel (.xlsx)
 Not connected	Não conectado
 Not found	Não encontrado
+Not grouped	Não agrupado
 Not in the single-line diagram	Fora do diagrama unifilar
 Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Not reached	Não atingido
@@ -1653,6 +1656,7 @@ Part note	Observação da peça
 Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} contains itself: {}	A peça {} contém a si mesma: {}
+Part {} has no position number in the bill of materials	A peça {} não tem número de posição na lista de materiais
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}
@@ -1664,6 +1668,8 @@ Passing NO contact, on actuation	Contato de passagem NA, ao acionar
 Passing NO contact, on release	Contato de passagem NA, ao liberar
 Passive components	Componentes passivos
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Senha que o leitor pede antes de abrir o PDF, com letras, dígitos e sinais do teclado inglês; o arquivo é criptografado com AES-256 (não com pdfa)
+Per manufacturer	Por fabricante
+Per product group	Por grupo de produtos
 Performance level (PL)	Nível de desempenho (PL)
 Permitted (s)	Permitido (s)
 Phase (L)	Fase (L)
@@ -1718,8 +1724,9 @@ Pollution degree	Grau de poluição
 Port size	Tamanho da conexão
 Port {} has more than {} cables	A porta {} tem mais de {} cabos
 Port {} is connected more than once	A porta {} está conectada mais de uma vez
-Pos	Pos.
 Position (mm)	Posição (mm)
+Position number {} of the bill of materials is given to several parts: {}	O número de posição {} da lista de materiais está atribuído a várias peças: {}
+Position numbers of the bill of materials	Números de posição da lista de materiais
 Position of the main function	Posição da função principal
 Position switch NC	Chave de posição NF
 Position switch NC LS (JIS)	Chave de posição NF LS (JIS)
@@ -1996,6 +2003,8 @@ Row without a key not taken: {}	Linha sem chave não aplicada: {}
 Row {} not found	Linha {} não encontrada
 Row {}: no job	Linha {}: nenhuma ordem
 Row {}: unknown status {}	Linha {}: status desconhecido {}
+Row {}: {}	Linha {}: {}
+Rows {} and {} have the same identifier {}	As linhas {} e {} têm o mesmo identificador {}
 Rule check {}	Verificação de regra {}
 Rule checks	Verificações de regras
 Rule set verification	Verificação de conjuntos de regras
@@ -2089,6 +2098,7 @@ Setting range	Faixa de ajuste
 Setting range of the motor protection switch	Faixa de ajuste do disjuntor-motor
 Setting {} takes a single value, not a list or an object: its value is left out	A configuração {} aceita um único valor, não uma lista nem um objeto: o valor é omitido
 Setting {} takes a whole number from {} to {}: {} is read as {}	A configuração {} aceita um número inteiro de {} a {}: {} é lido como {}
+Several pages would have the same full name: {}. Rename or renumber them first	Várias páginas teriam o mesmo nome completo: {}. Renomeie ou renumere-as primeiro
 Sheath colour	Cor da capa
 Sheath material	Material da capa
 Shed roof	Telhado de uma água
@@ -2483,6 +2493,7 @@ The plot boundary encloses no area	O limite do terreno não delimita nenhuma ár
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The position numbers would go beyond {}: choose a smaller start or step	Os números de posição passariam de {}: escolha um início ou um passo menor
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	O nome de programa {} não é um número como o do primeiro programa: defina dígitos como final (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
@@ -2499,6 +2510,7 @@ The project has no report blocks	O projeto não tem blocos de relatório
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	O projeto está no formato de arquivo {}, gravado por uma versão mais recente do OpenECraft; esta versão ({}) abre formatos de arquivo até {}. Atualize o OpenECraft para abri-lo.
 The project is in the older file format {}: upgrade it first	O projeto está no formato de arquivo antigo {}: converta-o primeiro
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	O projeto mantém números de posição para a lista de materiais, mas uma peça não tem nenhum ou várias peças têm o mesmo, de modo que uma lista que nomeia as peças pela posição é ambígua. Correção: numere as peças sem número no painel Lista de materiais, ou altere lá um dos números.
 The project name must not contain these characters: {}	O nome do projeto não pode conter estes caracteres: {}
 The project name must not end in a dot or a space	O nome do projeto não pode terminar em ponto nem em espaço
 The project name must not start with a dot	O nome do projeto não pode começar com um ponto
@@ -2543,10 +2555,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	O modelo não tem nenhuma seção
 The template is longer than {} characters	O modelo tem mais de {} caracteres
 The template of {} has no section [{}]	O modelo de {} não tem a seção [{}]
+The text to find must not be empty	O texto a localizar não pode estar vazio
 The time of day is 0 to 24 hours	A hora do dia é de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	O fuso horário é de -12 a 14 horas em relação ao UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O selo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The turn or the corner radius is not a number	A rotação ou o raio do canto não é um número
+The update scheme needs a name	O esquema de atualização precisa de um nome
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de atualização {} vem da norma {}: para alterar o do projeto, remova-o da norma ou retire a norma da lista
 The view {} has no input named {}	A vista {} não tem nenhuma entrada chamada {}
 The wall zone and the distance of the points cannot be negative	A zona da parede e a distância dos pontos não podem ser negativas
 The weather file has {} of the 8760 hours of a year	O arquivo de clima tem {} das 8760 horas de um ano
@@ -2698,6 +2713,7 @@ Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
+Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
@@ -2706,6 +2722,7 @@ Unknown tool {}	Ferramenta desconhecida {}
 Unknown type {}	Tipo desconhecido {}
 Unknown use of a room: {}	Uso desconhecido de uma sala: {}
 Unknown variable {}	Variável desconhecida {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom desconhecido {}: keep, page ou 10 a 1600 por cento
 Unused connection points	Pontos de conexão não utilizados
 Upper limit of the setting range	Limite superior da faixa de ajuste
 Upstream	A montante
@@ -2771,6 +2788,7 @@ Wearing part	Peça de desgaste
 Weld stud	Pino soldado
 Weld studs	Pinos soldados
 Wetted material	Material em contato com o meio
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	O que mostra uma ligação a um ponto de uma página: keep (o zoom do visualizador, predefinição), page (a página inteira) ou uma percentagem do tamanho do desenho, p. ex. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	O que a sujeira deixa da luz do dia no vidro é maior que 0 e no máximo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	O que as folhas de planta baixa desenham ao lado das suas salas, como legendas e notas
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta

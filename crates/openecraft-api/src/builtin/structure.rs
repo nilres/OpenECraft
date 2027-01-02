@@ -11,6 +11,7 @@ use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
+use openecraft_core::structure_edit::{self, Edit};
 use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -98,9 +99,40 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             ASPECT,
             param("id", Kind::Str, tr_const!("Identifier")),
             param("new_id", Kind::Str, tr_const!("New identifier")),
-            optional("merge", Kind::Bool, tr_const!("Allow renaming onto an identifier in use: both become one")),
+            MERGE,
+            optional("levels_below", Kind::Bool, tr_const!("Rename the levels below it too (A1.1 with A1), the default; false: they stay")),
         ],
         run: rename_structure,
+    },
+    CtxSpec {
+        name: "replace_in_structure",
+        help: tr_const!("Replaces a text in the structure identifiers and their descriptions, in the whole project"),
+        params: &[
+            ASPECT_OR_ALL,
+            param("find", Kind::Str, tr_const!("Text to find; of an identifier only the text of its own level is searched")),
+            param("replace", Kind::Str, tr_const!("New text; empty: the text found is removed")),
+            optional("match_case", Kind::Bool, tr_const!("Match case")),
+            optional("in", Kind::Str, tr_const!("identifiers, descriptions or both (default)")),
+            MERGE,
+            DRY_RUN,
+        ],
+        run: replace_in_structure,
+    },
+    CtxSpec {
+        name: "upper_case_structure",
+        help: tr_const!("Turns the structure identifiers into upper case, in the whole project"),
+        params: &[ASPECT_OR_ALL, MERGE, DRY_RUN],
+        run: |c, a| edit_structure(c, a, &Edit::UpperCase(aspect_or_all(a)?)),
+    },
+    CtxSpec {
+        name: "paste_structure",
+        help: tr_const!("Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description"),
+        params: &[
+            param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#) or product (-)")),
+            param("rows", Kind::Str, tr_const!("The rows, one identifier per line; without a second column a known description stays")),
+            DRY_RUN,
+        ],
+        run: |c, a| edit_structure(c, a, &Edit::Paste(aspect(a)?, a.req("rows").to_string())),
     },
     CtxSpec {
         name: "move_structure",
@@ -228,6 +260,9 @@ const BOX_PRODUCT: Param = optional("product", Kind::Str, tr_const!("Product (-)
 const BOX_LABEL: Param = optional("label", Kind::Str, tr_const!("Corner of the identifiers: top_left, top_right, bottom_left or bottom_right"));
 const BOX_LINE: Param = optional("line", Kind::Str, tr_const!("Outline: dash_dot, dashed or solid"));
 
+const MERGE: Param = optional("merge", Kind::Bool, tr_const!("Allow renaming onto an identifier in use: both become one"));
+const DRY_RUN: Param = optional("dry_run", Kind::Bool, tr_const!("Only list what would change"));
+const ASPECT_OR_ALL: Param = optional("aspect", Kind::Str, tr_const!("Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them"));
 const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)"));
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
@@ -431,7 +466,11 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if new != old && exists(&new) && !a.flag("merge") {
                 return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("{} exists already: pass merge to make both one identifier", aspect.format(&new))));
             }
-            let n = rename_levels(ctx, aspect, &old, &new)?;
+            let n = if a.value("levels_below").and_then(Value::as_bool).unwrap_or(true) {
+                rename_levels(ctx, aspect, &old, &new)?
+            } else {
+                ctx.edit(|prj| structure_edit::rename_alone(prj, aspect, &old, &new))?
+            };
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
         }
     }
@@ -458,13 +497,59 @@ fn rename_levels(ctx: &mut Ctx, aspect: Aspect, old: &str, new: &str) -> Result<
     if let Some(id) = row {
         if ctx.apply(TypedOp::RenameSegment { id, before: old.clone(), after: new.clone() }).is_ok() {
             ctx.edit(|prj| {
-                openecraft_core::ops::rename_level_devices(prj, aspect, &old, &new, &plan);
+                openecraft_core::ops::rename_level_devices(prj, &|a, id| if a == aspect { structure::renamed(a, id, &old, &new) } else { None }, &plan);
                 Ok(())
             })?;
             return Ok(plan.count());
         }
     }
     ctx.edit(|prj| openecraft_core::ops::rename_level(prj, aspect, &old, &new))
+}
+
+/// The aspect to edit, none: all of them.
+fn aspect_or_all(a: &Args) -> Result<Option<Aspect>, String> {
+    a.str("aspect").filter(|s| !s.trim().is_empty()).map(|_| aspect(a)).transpose()
+}
+
+fn replace_in_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (identifiers, descriptions) = match a.str("in").unwrap_or("both") {
+        "both" => (true, true),
+        "identifiers" => (true, false),
+        "descriptions" => (false, true),
+        other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", other))),
+    };
+    let edit = Edit::Replace { aspect: aspect_or_all(a)?, find: a.req("find").to_string(), with: a.req("replace").to_string(), match_case: a.flag("match_case"), identifiers, descriptions };
+    edit_structure(ctx, a, &edit)
+}
+
+/// Makes `edit` and lists its changes; with `dry_run` only the list.
+fn edit_structure(ctx: &mut Ctx, a: &Args, edit: &Edit) -> Result<Value, String> {
+    let changes = structure_edit::plan(ctx.project(), edit)?;
+    let rows: Vec<Value> = changes.iter().map(change_json).collect();
+    if a.flag("dry_run") {
+        return Ok(json!({ "changes": rows }));
+    }
+    let n = if changes.is_empty() { 0 } else { ctx.edit(|prj| structure_edit::apply(prj, &changes, a.flag("merge")))? };
+    Ok(json!({ "changes": rows, "renamed": n }))
+}
+
+fn change_json(c: &structure_edit::Change) -> Value {
+    let mut row = json!({ "aspect": c.aspect.key(), "identifier": c.aspect.format(&c.from) });
+    if c.to != c.from {
+        row["new_identifier"] = json!(c.aspect.format(&c.to));
+    }
+    if c.new_description != c.description {
+        row["description"] = json!(c.new_description);
+    }
+    for (key, on) in [("new", c.new), ("joins", c.joins)] {
+        if on {
+            row[key] = json!(true);
+        }
+    }
+    if let Some(e) = &c.error {
+        row["error"] = json!(e);
+    }
+    row
 }
 
 fn tidy_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
