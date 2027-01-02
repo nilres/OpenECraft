@@ -213,6 +213,11 @@ impl App {
                 self.editor.selection = self.session.prj.pages[self.session.page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             }
             DeviceAction::Place => self.place_device(ctx, tag),
+            DeviceAction::PlaceAll => {
+                if !self.place_open_functions(tag) {
+                    self.notify(ctx, tr_fmt!("The parts of {} have no open function to place", tag));
+                }
+            }
             DeviceAction::StopPlacing => self.editor.place_tag = None,
             DeviceAction::Rename => self.rename_device = Some((tag.to_string(), tag.to_string())),
             DeviceAction::SelectPart => self.parts_ui.select_for(tag),
@@ -260,6 +265,13 @@ impl App {
             }
         }
         self.editor.place_tag = Some(tag.to_string());
+    }
+
+    /// The next clicks place the open functions of the device `tag`, one each. Gives whether it has any.
+    pub(super) fn place_open_functions(&mut self, tag: &str) -> bool {
+        let open = openecraft_core::unplaced::open_functions(&self.session.prj, Some(&self.parts_db), tag);
+        self.editor.place_in_sequence(open.iter().map(openecraft_panes::app::unplaced_pane::payload).collect());
+        !open.is_empty()
     }
 
     /// Opens the dialog for new devices, with the next free tag in the structure of the page.

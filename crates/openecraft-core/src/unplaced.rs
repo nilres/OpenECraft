@@ -351,11 +351,18 @@ pub fn all_devices<'a>(prj: &'a Project, idx: &'a Index) -> Vec<&'a String> {
     tags
 }
 
-/// What to place first for the device `tag` without a symbol: a function kept with its data, then the first
-/// open function of its parts, else nothing (a device without a part, or whose functions belong to a strip, a plug or a card).
-pub fn first_function(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Option<Unplaced> {
-    let kept = stored(prj).into_iter().find(|u| u.tag == tag);
-    kept.or_else(|| parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind)).find_map(|(_, t)| of_template(prj, tag, &t)))
+/// The functions of the device `tag` to place: those kept with their data, then those of its parts that no symbol uses,
+/// in the order of the parts and their templates; those of a strip, a plug or a card have their own places.
+pub fn open_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<Unplaced> {
+    let kept = stored(prj).into_iter().filter(|u| u.tag == tag);
+    kept.chain(open_function_templates(prj, db, tag).into_iter().map(|(_, u)| u)).collect()
+}
+
+/// The functions of the parts in [`open_functions`] with the numbers of their templates among those of the parts.
+pub fn open_function_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(u32, Unplaced)> {
+    let mut kept = kept_pins(prj);
+    let open = parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind) && !is_kept(&mut kept, tag, t));
+    open.filter_map(|(n, t)| of_template(prj, tag, &t).map(|u| (n, u))).collect()
 }
 
 /// Most devices one call of [`create_devices`] makes.

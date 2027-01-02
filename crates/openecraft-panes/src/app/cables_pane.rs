@@ -266,9 +266,15 @@ impl CablesPane {
                                 out.command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
                                 ui.close();
                             }
+                            let mut known = c.length_known(prj);
+                            if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
+                                out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
+                                ui.close();
+                            }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
                             }
+                            ui.add_enabled_ui(cores, |ui| pairs_menu(ui, c, &mut out.command));
                         });
                     }
                 });
@@ -298,6 +304,10 @@ fn core_row(
     if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
         *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
     }
+    let pair = c.pair_of(core);
+    if !pair.is_empty() {
+        ui.weak(tr_fmt!("Pair {}", pair)).on_hover_text(tr("Twisted with the other cores of this pair"));
+    }
     if drawn.named.contains(&(c.tag.clone(), core.to_string())) {
         if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
             ui.weak(text).on_hover_text(tr("The wires of the drawing name this core: change it there"));
@@ -318,6 +328,22 @@ fn core_row(
         for (key, label) in choices.iter().flat_map(|c| &c.2) {
             if ui.selectable_label(carried == Some(*key), label.as_str()).clicked() {
                 *command = Some(assign(&c.tag, core, Some(*key)));
+            }
+        }
+    });
+}
+
+/// Which cores of `c` are twisted with each other, for its context menu.
+fn pairs_menu(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
+    ui.menu_button(tr("Core pairs"), |ui| {
+        for (args, text) in [
+            (json!({ "cable": c.tag, "size": 2 }), tr("In pairs, in the order of the cores")),
+            (json!({ "cable": c.tag, "size": 4 }), tr("In star quads, in the order of the cores")),
+            (json!({ "cable": c.tag, "pairs": "" }), tr("No pairs")),
+        ] {
+            if ui.button(text).clicked() {
+                *command = Some(("set_core_pairs", args));
+                ui.close();
             }
         }
     });

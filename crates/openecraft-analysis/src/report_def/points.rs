@@ -195,6 +195,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
                     text_value(potential),
                     text_value(if cross_section.is_empty() { &cable.cross_section } else { cross_section }),
                     Value::Bool(reserve),
+                    text_value(cable.pair_of(&core)),
                 ];
                 rows.push((cells, leads));
             };
