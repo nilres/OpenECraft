@@ -265,7 +265,9 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
         });
         let ids = st.ids();
         ui.label(if ids.is_empty() { tr("All rows are numbered; mark rows to number only these.").to_string() } else { tr_fmt!("Marked rows: {}", ids.len()) });
-        let changes = plan(&ids, &st.rule);
+        // A list with nothing in it yet: no numbers in its place.
+        let waits = !named && st.list.is_some() && st.rule.designations.is_empty();
+        let changes = if waits { Ok(Vec::new()) } else { plan(&ids, &st.rule) };
         match &changes {
             Err(e) => {
                 ui.colored_label(crate::style::error(), e);
@@ -286,7 +288,7 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
         }
         ui.horizontal(|ui| {
             // Sorting alone is something to do too.
-            let ready = off.is_none() && changes.as_ref().is_ok_and(|c| !c.is_empty() || st.rule.sort);
+            let ready = off.is_none() && !waits && changes.as_ref().is_ok_and(|c| !c.is_empty() || st.rule.sort);
             if ui.add_enabled(ready, egui::Button::new(tr("Assign numbers"))).on_disabled_hover_text(off.unwrap_or(tr("No designation changes."))).clicked() {
                 out = Some(CardOut::Assign);
             }

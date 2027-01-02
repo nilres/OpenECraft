@@ -27,7 +27,7 @@ pub struct Terminal {
     pub key: String,
 }
 
-fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
+pub(crate) fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
     prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal)
 }
 

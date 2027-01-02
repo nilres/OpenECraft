@@ -210,6 +210,9 @@ fn the_card_numbers_by_a_list() {
     let click = |session: &mut Session, st: &mut EngineeringUi, text: &'static str| crate::app::testkit::click(&ctx, text, Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui)).steps;
     assert!(click(&mut session, &mut st, tr("Designations from a list")).is_empty());
     assert_eq!(st.numbering.list.as_deref(), Some(""));
+    // With nothing in the list nothing is numbered, by numbers neither.
+    st.numbering.rule.start = 50;
+    assert!(click(&mut session, &mut st, tr("Assign numbers")).is_empty());
     st.numbering.rule = rule;
     let steps = click(&mut session, &mut st, tr("Assign numbers"));
     let [step] = steps.as_slice() else { panic!("{steps:?}") };

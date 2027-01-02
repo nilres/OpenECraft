@@ -249,9 +249,15 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
+    let made = c.prepare("list_cables", json!({})).as_array().unwrap().iter().find(|x| x["generated"] == true).unwrap()["cable"].clone();
+    c.step("keep_generated_cables", json!({ "cables": made }));
+    let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
+    c.step("generate_lines", json!({ "connections": bare }));
+    c.step("delete_generated_cables", json!({}));
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("number_cables", json!({ "start": 10 }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
 
     c.prj = coils_out_of_order().0;
@@ -1212,6 +1218,23 @@ fn the_values_of_a_core_are_read_by_its_connection() {
     assert!(run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": "XX", "color": "RD" })).unwrap_err().contains("No core"));
 }
 
+/// F09.10: which cores the part has, and those of the part the cable lacks; `null` where the part says nothing.
+#[test]
+fn the_cores_of_a_cable_are_listed_beside_those_of_its_part() {
+    let mut s = demo();
+    let list = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    let listed = list(&mut s);
+    assert!(listed["cores"].as_array().unwrap().iter().all(|c| c["in_part"] == true) && listed["missing"] == json!([]), "{listed}");
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "cores": "BN BK GY VT" })).unwrap();
+    let listed = list(&mut s);
+    let vt = listed["cores"].as_array().unwrap().iter().find(|c| c["core"] == "VT").unwrap();
+    assert_eq!((&vt["in_part"], &listed["missing"]), (&json!(false), &json!(["GNYE"])));
+    let mut prj = s.project().unwrap().clone();
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().part.clear();
+    let listed = list(&mut with_project(prj));
+    assert!(listed["missing"].is_null() && listed["cores"][0]["in_part"].is_null(), "{listed}");
+}
+
 /// Plan 2.29, PR 5: `generate_lines` puts connections without a cable on new cables, one core each, the
 /// cores are no longer unused, a dry run changes nothing and a second run finds nothing left.
 #[test]
@@ -1243,6 +1266,51 @@ fn lines_are_generated_for_connections_without_a_cable_and_their_cores_are_used(
         let place = |t: &Value| openecraft_core::model::structure::Dt::parse(t.as_str().unwrap()).location;
         assert_ne!(place(&c["from"]), place(&c["to"]), "{c}");
     }
+}
+
+/// F09.7: only generated cables are deleted or kept, and a run takes one kind of scope.
+#[test]
+fn generated_cables_are_told_from_those_made_by_hand() {
+    let mut s = demo();
+    let key = connections(&mut s).into_iter().find(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).unwrap()["key"].clone();
+    let made = run(&mut s, "generate_lines", json!({ "connections": key })).unwrap();
+    let tag = made["cables"][0]["cable"].as_str().unwrap().to_string();
+    let generated = |s: &mut Session| run(s, "list_cables", json!({})).unwrap().as_array().unwrap().iter().filter(|c| c["generated"] == true).map(|c| c["cable"].clone()).collect::<Vec<_>>();
+    assert_eq!(generated(&mut s), [json!(tag)]);
+    assert!(run(&mut s, "delete_generated_cables", json!({ "cables": "-W1" })).unwrap_err().contains("not generated"));
+    assert!(run(&mut s, "generate_lines", json!({ "connections": key, "devices": "-M1" })).unwrap_err().contains("not several"));
+    assert!(run(&mut s, "generate_lines", json!({ "devices": "-NOPE1" })).unwrap_err().contains("No device"));
+    assert_eq!(run(&mut s, "keep_generated_cables", json!({ "cables": tag })).unwrap()["kept"], json!([tag]));
+    assert_eq!(run(&mut s, "delete_generated_cables", json!({})).unwrap()["deleted"], json!([]));
+    assert!(s.project().unwrap().cable(&tag).is_some());
+}
+
+/// F09.7: a released page does not refuse a run over other pages: the connections that end on it are
+/// left out and counted, the generated cables it shows stay.
+#[test]
+fn cables_are_generated_beside_a_released_page() {
+    let mut s = demo();
+    let bare: Vec<Value> = connections(&mut s).into_iter().filter(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).collect();
+    let keys = bare.iter().map(|c| c["key"].as_str().unwrap()).collect::<Vec<_>>().join(" ");
+    let free = run(&mut s, "generate_lines", json!({ "connections": keys, "dry_run": true })).unwrap();
+    let prj = s.project_mut().unwrap();
+    let pages: BTreeSet<usize> = (0..prj.pages.len()).filter(|&i| bare.iter().any(|c| ["from", "to"].iter().any(|end| prj.pages[i].symbols.iter().any(|x| c[*end]["symbol"] == x.id)))).collect();
+    let locked = *pages.first().unwrap();
+    assert!(pages.len() > 1);
+    prj.pages[locked].locked = true;
+    let before = prj.pages[locked].clone();
+    let out = run(&mut s, "generate_lines", json!({ "connections": keys })).unwrap();
+    let carried = |v: &Value| v["cables"].as_array().unwrap().iter().map(|c| c["connections"].as_array().unwrap().len()).sum::<usize>();
+    let held = out["connections_on_released_pages"].as_u64().unwrap() as usize;
+    assert!(held > 0 && carried(&out) > 0);
+    assert!(held + carried(&out) >= carried(&free), "none is lost without a word");
+    assert!(s.project().unwrap().pages[locked] == before);
+    // Released after the run: its cables stay, also when all are to go.
+    let other = *pages.last().unwrap();
+    s.project_mut().unwrap().pages[other].locked = true;
+    let gone = run(&mut s, "delete_generated_cables", json!({})).unwrap();
+    assert!(!gone["released"].as_array().unwrap().is_empty(), "{gone}");
+    assert_eq!(run(&mut s, "keep_generated_cables", json!({})).unwrap()["released"], gone["released"]);
 }
 
 /// Plan 2.29, PR 5: `select_line` takes the first part of the list with enough cores for the used
