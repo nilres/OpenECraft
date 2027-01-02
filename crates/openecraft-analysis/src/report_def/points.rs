@@ -155,15 +155,17 @@ pub(super) fn connection_points(prj: &Project, conns: &[Connection]) -> DerivedR
 }
 
 /// The cores of the cables with both ends, `length` and `length_text` (as the report shows it) those of the cable. A
-/// core without a connection is a `reserve`; its `potential` says so in the language of the run, as in the report.
+/// core without a drawn connection is a `reserve`, with the ends of its spare terminals if it has some; its `potential` says so in the language of the run, as in the report.
 pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
     let mut of_cable: HashMap<&str, Vec<&Connection>> = HashMap::new();
     for c in conns {
         of_cable.entry(&c.cable).or_default().push(c);
     }
     let mut rows = Vec::new();
+    let unplaced = openecraft_core::line::unplaced(prj);
     for cable in sorted_cables(prj) {
         let used = cable_connections(prj, of_cable.get(cable.tag.as_str()).into_iter().flatten().copied(), &cable.tag);
+        let spares = openecraft_core::spare_ends::ends_of(prj, &unplaced, &cable.tag, &used);
         let length = measured(cable.length, UnitGroup::Length, "m");
         let length_text = if cable.length > 0.0 { cable.length.to_string() } else { String::new() };
         let mut cores = cable.core_list();
@@ -196,7 +198,8 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
                 push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
             }
             if reserve {
-                push("", "", "", tr("Reserve"), "", true, None);
+                let (source, target) = spares.iter().find(|s| s.0 == core).map_or(("", ""), |(_, [a, b])| (a, b));
+                push(source, target, "", tr("Reserve"), "", true, None);
             }
         }
     }

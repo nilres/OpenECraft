@@ -65,6 +65,7 @@ A section number must not be empty or contain a dot	分节号不能为空，也�
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
 A template writes programs of sheets, not of copper bars	模板为板材编写程序，不用于铜排
+A terminal has at most {} levels	一个端子最多有 {} 层
 A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
 A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
 A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
@@ -180,6 +181,7 @@ Beacon, rotating	旋转警示灯
 Bedroom	卧室
 Belongs to	属于
 Bends	弯曲
+Between 1 and {} terminals can be generated at once	一次可生成 1 到 {} 个端子
 Between section and page number: nothing or one character that is no letter, digit, blank or /	分节与页码之间：无，或一个非字母、数字、空格且非 / 的字符
 Bimetal switch NC	双金属开关，常闭
 Bimetal switch NO	双金属开关，常开
@@ -845,6 +847,8 @@ Generic digital module 8 inputs / 8 outputs	通用数字量模块 8 输入 / 8 �
 Generic digital output module 16 channels	通用数字量输出模块 16 通道
 Generic digital output module 8 channels	通用数字量输出模块 8 通道
 Generic function	通用功能
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	请至少输入一个名称，例如 1 或 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	请输入范围或端子数量，二者只能选一
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	不评定眩光：灯具的发光面积大于 1.5 m²，超出评级适用范围
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	不评定眩光：灯具的发光面积小于 0.005 m²，小于评级适用范围
 Glare is not rated: a luminaire lights the room by way of the ceiling	不评定眩光：灯具通过天花板照亮房间
@@ -2354,6 +2358,7 @@ The next free id is already in use	下一个空闲 ID 已被占用
 The node {} does not lie between two segments	节点{}不在两个分段之间
 The node {} has connectors: its segments end there	节点{}有连接器：其分段在此结束
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
+The number of {} is too large to count up	{} 中的编号过大，无法递增
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2856,6 +2861,7 @@ yellow	黄色
 {} % on half of the working plane	工作面一半为 {} %
 {} % on half of the working plane: {} lx at {} lx outside	工作面一半为 {} %：室外 {} lx 时为 {} lx
 {} (multi-line)	{}（多线）
+{} (not placed)	{}（未放置）
 {} (rear)	{}（后侧）
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
@@ -2898,6 +2904,7 @@ yellow	黄色
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
+{} has no number to count up	{} 中没有可递增的编号
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目
@@ -3038,6 +3045,7 @@ yellow	黄色
 {}: auxiliary function(s) without main function	{}：辅助功能没有主功能
 {}: block {} has no terminal on level {}	{}：端子块 {} 的第 {} 层没有端子
 {}: block {} has two terminals on level {}	{}：端子块 {} 的第 {} 层有两个端子
+{}: both ends are on the strip {}	{}：两端都在端子排 {} 上
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}：分断能力 {} kA 低于短路电流 {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}：位于 {} mm 处的线槽填充率为 {} %（限值 {} %）
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}：位于 {} mm 处的线槽太小：其中的 {} 根导线无法并排敷设
@@ -3075,6 +3083,7 @@ yellow	黄色
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}：{3} 上 {1} 和 {2} 的孔距离太近（筋宽 {4} mm，至少 {5} mm）
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{0}：安装板 x = {2} mm、y = {3} mm 处有约 {1} °C 的热点（内部温度最高 {4} °C）
 {}: invalid value \"{}\" ({})	{}：无效值 \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}：其线芯连接了多对端子排
 {}: jumper {} connects terminals of different parts	{}：跳线 {} 连接了不同部件的端子
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}：跳线 {} 连接了不同层上的端子；请使用导线跳线
 {}: jumper {} crosses an end plate or end bracket	{}：跳线 {} 跨越终端盖板或终端固定件
@@ -3095,6 +3104,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}：还没有线芯连接两个端子排；请先绘制该电缆的一个连接
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件
@@ -3146,6 +3156,7 @@ yellow	黄色
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} uses {} levels, its part {} has {}	{}：端子 {} 使用 {} 层，其部件 {} 有 {} 层
+{}: terminal {} would be there twice	{}：端子 {} 会出现两次
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
@@ -3172,6 +3183,7 @@ yellow	黄色
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}：无法完整读取项目的历史，项目可能已删除该条目。仅在您选择时才会获取
 {}: the labels of the two symbols differ	{}: 两个符号的标签不同
 {}: the layer has no name	{}：图层没有名称
+{}: the level comes from the place in the pattern, not from the designation	{}：层由在模式中的位置决定，而不是由名称决定
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据

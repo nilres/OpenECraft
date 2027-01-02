@@ -674,6 +674,8 @@ Conductive frame	Ledende ramme
 Conflicts	Konflikter
 Connect an AI service in the settings first.	Forbind først en AI-tjeneste i indstillingerne.
 Connect an AI service…	Forbind en AI-tjeneste…
+Connect free cores to free terminals	Tilslut frie ledere til frie klemmer
+Connect free cores to spare terminals	Tilslut frie ledere til reserveklemmer
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Forbind den AI-tjeneste, du vil: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en model på denne computer (Ollama, LM Studio) eller enhver tjeneste med OpenAI-grænsefladen.
 Connected to:	Forbundet med:
 Connection classes	Forbindelsesklasser
@@ -736,6 +738,8 @@ Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
+Cores connected to free terminals: {}.	Ledere tilsluttet frie klemmer: {}.
+Cores connected: {}, new spare terminals: {}.	Tilsluttede ledere: {}, nye reserveklemmer: {}.
 Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
 Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
@@ -854,6 +858,7 @@ Delete shaft	Slet skakt
 Delete stair	Slet trappe
 Delete string	Slet streng
 Delete template	Slet skabelon
+Delete terminal	Slet klemme
 Delete the group	Slet gruppen
 Delete the layer; its items move to the default layer	Slet laget; dets elementer flyttes til standardlaget
 Delete the property and all its values	Slet egenskaben og alle dens værdier
@@ -884,6 +889,7 @@ Description {}	Beskrivelse {}
 Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
+Designations	Betegnelser
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
 Device box with corners	Enhedsboks med hjørner
@@ -1053,6 +1059,8 @@ Duct fill limit	Grænse for kanalfyldning
 Duplicate	Dupliker
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Hver fri leder kommer på en klemme på begge rækker, som endnu ikke er på nogen side, og som intet er tilsluttet
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
@@ -1120,6 +1128,7 @@ Evenness	Største over mindste
 Every change of the assistant is an undo step of its own	Hver ændring fra assistenten er sit eget fortryd-trin
 Every command of the editor and of the plugins by name	Alle kommandoer i editoren og i plugins efter navn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Hver forbindelse får ét nummer for alle sine ledninger; de to sider af en klemme er separate forbindelser.
+Every designation is a terminal of its own	Hver betegnelse er en klemme for sig
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Hver fil, som reparationen ændrer, kopieres først ved siden af projektmappen. Alle andre filer forbliver, som de er.
 Every hole and cutout is made as drawn.	Alle huller og udskæringer laves som tegnet.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
@@ -1310,6 +1319,8 @@ Generate pages from macros by options and rules	Generer sider fra makroer efter 
 Generate report pages per strip, plug, cable or device	Generer rapportsider pr. klemrække, stik, kabel eller enhed
 Generate schematic from this page	Generer diagram fra denne side
 Generate single-line diagram	Generer enstregsdiagram
+Generate terminals	Opret klemmer
+Generate terminals…	Opret klemmer…
 Generated by the configurator	Genereret af konfiguratoren
 Generated page – edit via page properties	Genereret side – rediger via sideegenskaberne
 Generates the pages of all report blocks again	Genererer siderne for alle rapportblokke igen
@@ -1959,6 +1970,7 @@ New symbol	Nyt symbol
 New tag for {}	Ny mærkning for {}
 New terminal strip	Ny klemrække
 New terminal strip…	Ny klemrække…
+New terminals of {}, to be placed from the navigator later	Nye klemmer til {}, placeres senere fra navigatoren
 New title block	Nyt tegningshoved
 New token	Nyt token
 New tool	Nyt værktøj
@@ -2006,6 +2018,7 @@ No fault	Ingen fejl
 No field cables: place the enclosures and field devices at nodes of the route network.	Ingen feltkabler: placer kapslingerne og feltenhederne ved knuder i føringsnettet.
 No filter fans: an air/air heat exchanger or a cooling unit	Ingen filterventilatorer: en luft/luft-varmeveksler eller en køleenhed
 No free place is left for {} in this enclosure	Der er ingen ledig plads tilbage til {} i denne kapsling
+No free terminal of their kind on both strips for the cores {}	Ingen fri klemme af deres slags på begge rækker til lederne {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Endnu intet jordmonteret solcellefelt: rækker af skrå borde på rammede stolper på grunden.
 No gesture	Ingen bevægelse
 No harnesses defined.	Ingen ledningsnet defineret.
@@ -2118,6 +2131,7 @@ Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number of recently used entries	Antal senest brugte poster
 Number of rungs	Antal trin
+Number of terminals	Antal klemmer
 Number prefix	Nummerpræfiks
 Number the parts	Nummerer artiklerne
 Number wires	Nummerér ledninger
@@ -2257,6 +2271,7 @@ Origin z	Oprindelse z
 Other service (OpenAI compatible)	Anden tjeneste (OpenAI-kompatibel)
 Other values ({})	Andre værdier ({})
 Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlægslayoutet eller ved siden af de andre sammenbygninger
+Otherwise the designations are the levels of one terminal	Ellers er betegnelserne etagerne i én klemme
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
 Outer walls	Ydervægge
@@ -3008,6 +3023,7 @@ Shafts	Skakte
 Share of the capacity kept free for later additions	Andel af kapaciteten, der holdes fri til senere tilføjelser
 Share of the working plane that has it	Andel af arbejdsplanet, der har den
 Shared project {} – revision {}, user {}	Delt projekt {} – revision {}, bruger {}
+Shield cores left free: {}	Skærmledere, der forbliver frie: {}
 Shield pigtail	Skærmpigtail
 Shielded	Skærmet
 Shielded analogue cables	Skærmede analogkabler
@@ -3313,6 +3329,7 @@ Terminal number, PLC address, potential name …	Klemnummer, PLC-adresse, potent
 Terminal strips, plugs and PLC cards keep their tags	Klemrækker, stik og PLC-kort beholder deres betegnelser
 Terminals and pins	Klemmer og ben
 Terminals at least	Klemmer mindst
+Terminals by a numbering pattern, to be placed later	Klemmer efter et nummereringsmønster, placeres senere
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Klemmer med samme bronummer er forbundet (samme potentiale). Reserveklemmer medregnes i styklisten.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termer adskilt af ';': nøgle=værdi (lig med), nøgle~tekst (indeholder) eller tekst et vilkårligt sted
 Test connection	Test forbindelse
@@ -3340,6 +3357,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Browseren har ingen indstillingsfil: miljøet beholder programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
 The browser's file system cannot be used	Browserens filsystem kan ikke bruges
+The cable has no free core to connect.	Kablet har ingen fri leder at tilslutte.
 The cable whose shield this symbol connects	Kablet, hvis skærm dette symbol tilslutter
 The cables are still being routed: their weight may change	Kablerne føres stadig: deres vægt kan ændre sig
 The change request is gone	Ændringsanmodningen findes ikke mere
@@ -3657,6 +3675,7 @@ This representation has no drawing to place	Denne repræsentation har ingen tegn
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Den første klemmes betegnelser, adskilt med kommaer, den nederste etage først: 1, 1a, 1b, 1PE. Deres første nummer tælles op. Et interval til sidst siger hvor mange: 1, 1a, 1b, 1PE, 2-4PE eller 1-6.
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet
@@ -4163,6 +4182,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	{} kunne ikke importeres.
 {} could not be removed from the browser: {}	{} kunne ikke fjernes fra browseren: {}
 {} could not be repaired.	{} kunne ikke repareres.
+{} designations:	{} betegnelser:
 {} details	{} detaljer
 {} device descriptions imported	{} enhedsbeskrivelser importeret
 {} devices	{} enheder

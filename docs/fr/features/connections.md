@@ -106,6 +106,18 @@ qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteur
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
+**Raccorder les conducteurs libres à des bornes de réserve** dans le même menu sert à un câble entre deux
+borniers dont tous les conducteurs ne sont pas dessinés. Chaque conducteur libre reçoit une nouvelle borne de
+réserve à la fin des deux borniers, numérotée à la suite du numéro le plus élevé, et est raccordé entre elles ;
+un conducteur de protection reçoit des bornes de terre. Une liaison du câble doit être dessinée d'un bornier à
+l'autre : elle indique quels borniers et quel côté des bornes. Les nouvelles bornes ne sont encore sur aucune
+page. Les borniers et le schéma de câbles les montrent, et une borne placée plus tard garde son conducteur. Un
+conducteur de blindage libre reste libre et est nommé, car il n'y a pas de borne de blindage. Supprimer une de
+ces bornes libère son conducteur. *Raccorder les conducteurs libres à des bornes libres* prend des bornes que
+les borniers ont déjà au lieu d'en créer : celles qui ne sont encore sur aucune page, sans conducteur ni pont,
+dans l'ordre du bornier, un conducteur de protection seulement sur une borne de terre. Les conducteurs sans borne
+libre sur les deux borniers sont nommés.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

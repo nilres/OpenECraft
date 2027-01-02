@@ -56,10 +56,12 @@ pub use openecraft_design::{
     shortcircuit,
     shortest,
     sizing,
+    spare_ends,
     strips,
     structure_boxes,
     structure_edit,
     symbol_inputs,
+    terminal_gen,
     tracking,
     wirenum,
 };

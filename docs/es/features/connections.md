@@ -106,6 +106,17 @@ que les corresponden, con su sección; el cable nuevo solo tiene esos conductore
 conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
 nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
 
+**Conectar los conductores libres a bornes de reserva** en el mismo menú sirve para un cable entre dos regletas
+de bornes del que no todos los conductores están dibujados. Cada conductor libre recibe un nuevo borne de reserva
+al final de ambas regletas, numerado a partir del número más alto, y queda conectado entre ellos; un conductor de
+protección recibe bornes de tierra. Una conexión del cable tiene que estar dibujada de regleta a regleta: indica
+qué regletas y qué lado de los bornes. Los nuevos bornes no están todavía en ninguna página. Las regletas de bornes
+y el diagrama de cables los muestran, y un borne colocado más tarde conserva su conductor. Un conductor de pantalla
+libre queda libre y se indica, porque no hay borne de pantalla. Al borrar uno de los bornes, su conductor queda
+libre. *Conectar los conductores libres a bornes libres* toma bornes que las regletas ya tienen en lugar de crear
+nuevos: los que aún no están en ninguna página, sin conductor ni puente, en el orden de la regleta, un conductor de
+protección solo en un borne de tierra. Los conductores sin borne libre en ambas regletas se indican.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
 A template writes programs of sheets, not of copper bars	Een sjabloon schrijft programma's voor platen, niet voor koperrails
+A terminal has at most {} levels	Een klem heeft hoogstens {} niveaus
 A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
 A text of {} is {} mm high, less than the least height of {} mm	Een tekst van {} is {} mm hoog, minder dan de kleinste hoogte van {} mm
 A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
@@ -199,6 +200,7 @@ Beacon, rotating	Zwaailamp
 Bedroom	Slaapkamer
 Belongs to	Hoort bij
 Bends	Bochten
+Between 1 and {} terminals can be generated at once	Er kunnen 1 tot {} klemmen tegelijk worden gegenereerd
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Tussen sectie en paginanummer: niets of één teken dat geen letter, cijfer, spatie of / is
 Bimetal switch NC	Bimetaalschakelaar verbreekcontact
 Bimetal switch NO	Bimetaalschakelaar maakcontact
@@ -889,6 +891,8 @@ Generic digital module 8 inputs / 8 outputs	Generieke digitale module 8 ingangen
 Generic digital output module 16 channels	Generieke digitale uitgangsmodule 16 kanalen
 Generic digital output module 8 channels	Generieke digitale uitgangsmodule 8 kanalen
 Generic function	Generieke functie
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Geef minstens één aanduiding op, bijv. 1 of 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Geef een bereik of het aantal klemmen op, niet beide
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Verblinding wordt niet beoordeeld: een armatuur heeft een lichtgevend oppervlak boven 1,5 m², groter dan waarvoor de beoordeling is gemaakt
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Verblinding wordt niet beoordeeld: een armatuur heeft een lichtgevend oppervlak onder 0,005 m², kleiner dan waarvoor de beoordeling is gemaakt
 Glare is not rated: a luminaire lights the room by way of the ceiling	Verblinding wordt niet beoordeeld: een armatuur verlicht de ruimte via het plafond
@@ -2487,6 +2491,7 @@ The next free id is already in use	De volgende vrije ID is al in gebruik
 The node {} does not lie between two segments	Het knooppunt {} ligt niet tussen twee segmenten
 The node {} has connectors: its segments end there	Het knooppunt {} heeft connectoren: zijn segmenten eindigen daar
 The number of the simulation step is too large: {}	Het getal van de simulatiestap is te groot: {}
+The number of {} is too large to count up	Het nummer van {} is te groot om op te tellen
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
@@ -3004,6 +3009,7 @@ yellow	geel
 {} % on half of the working plane	{} % op de helft van het werkvlak
 {} % on half of the working plane: {} lx at {} lx outside	{} % op de helft van het werkvlak: {} lx bij {} lx buiten
 {} (multi-line)	{} (meerlijnig)
+{} (not placed)	{} (niet geplaatst)
 {} (rear)	{} (achter)
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
@@ -3049,6 +3055,7 @@ yellow	geel
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
+{} has no number to count up	{} heeft geen nummer om op te tellen
 {} has no part {}	{} heeft geen artikel {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} heeft het project geopend met OpenECraft {} (verbindingsversie {}), dit programma is OpenECraft {} (verbindingsversie {}): iedereen die de map deelt, moet dezelfde versie gebruiken
@@ -3201,6 +3208,7 @@ yellow	geel
 {}: auxiliary function(s) without main function	{}: hulpfunctie(s) zonder hoofdfunctie
 {}: block {} has no terminal on level {}	{}: blok {} heeft geen klem op etage {}
 {}: block {} has two terminals on level {}	{}: blok {} heeft twee klemmen op etage {}
+{}: both ends are on the strip {}	{}: beide uiteinden zitten op de strook {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: uitschakelvermogen {} kA lager dan de kortsluitstroom {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelgoot bij {} mm voor {} % gevuld (grenswaarde {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelgoot bij {} mm te klein: de {} draden kunnen niet naast elkaar worden gelegd
@@ -3238,6 +3246,7 @@ yellow	geel
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: boringen van {} en {} op {} liggen te dicht bij elkaar ({} mm brug, minimaal {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: hotspot van ongeveer {} °C bij x = {} mm, y = {} mm van de montageplaat (binnentemperatuur maximaal {} °C)
 {}: invalid value \"{}\" ({})	{}: ongeldige waarde \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: de aders lopen tussen meerdere paren klemmenstroken
 {}: jumper {} connects terminals of different parts	{}: brug {} verbindt klemmen van verschillende artikelen
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: brug {} verbindt klemmen op verschillende etages; gebruik een draadbrug
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
@@ -3258,6 +3267,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nog geen ader verbindt twee klemmenstroken; teken eerst één verbinding van de kabel
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen
@@ -3311,6 +3321,7 @@ yellow	geel
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klem {} staat op het blok van een klem die niet op de strook zit
 {}: terminal {} uses {} levels, its part {} has {}	{}: klem {} gebruikt {} etages, het artikel {} ervan heeft er {}
+{}: terminal {} would be there twice	{}: klem {} zou er twee keer zijn
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmen {} liggen {} mm boven de vloer, minimaal {} mm vereist
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: het 3D-model van {} is {} mm, de behuizing {} mm: het wordt niet gebruikt, de 3D-weergave toont eenvoudige wanden
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
@@ -3340,6 +3351,7 @@ yellow	geel
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: de geschiedenis van het project is niet volledig leesbaar en het project heeft het item mogelijk verwijderd. Het wordt alleen overgenomen als u het kiest
 {}: the labels of the two symbols differ	{}: de labels van de twee symbolen verschillen
 {}: the layer has no name	{}: de laag heeft geen naam
+{}: the level comes from the place in the pattern, not from the designation	{}: het niveau volgt uit de plaats in het patroon, niet uit de aanduiding
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens

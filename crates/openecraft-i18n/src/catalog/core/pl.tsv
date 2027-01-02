@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
 A template writes programs of sheets, not of copper bars	Szablon zapisuje programy dla blach, a nie dla szyn miedzianych
+A terminal has at most {} levels	Zacisk ma najwyżej {} poziomów
 A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
 A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
 A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
@@ -200,6 +201,7 @@ Bedroom	Sypialnia
 Belongs to	Należy do
 Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
+Between 1 and {} terminals can be generated at once	Naraz można wygenerować od 1 do {} zacisków
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Między sekcją a numerem strony: nic albo jeden znak, który nie jest literą, cyfrą, spacją ani /
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
@@ -896,6 +898,8 @@ Generic digital module 8 inputs / 8 outputs	Uniwersalny moduł cyfrowy 8 wejść
 Generic digital output module 16 channels	Uniwersalny moduł wyjść cyfrowych 16 kanałów
 Generic digital output module 8 channels	Uniwersalny moduł wyjść cyfrowych 8 kanałów
 Generic function	Funkcja ogólna
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Podaj co najmniej jedno oznaczenie, np. 1 lub 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Podaj zakres albo liczbę zacisków
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Olśnienie nie jest oceniane: oprawa ma powierzchnię świecącą powyżej 1,5 m², większą niż ta, dla której wskaźnik jest przewidziany
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Olśnienie nie jest oceniane: oprawa ma powierzchnię świecącą poniżej 0,005 m², mniejszą niż ta, dla której wskaźnik jest przewidziany
 Glare is not rated: a luminaire lights the room by way of the ceiling	Olśnienie nie jest oceniane: oprawa oświetla pomieszczenie przez sufit
@@ -2498,6 +2502,7 @@ The next free id is already in use	Następny wolny identyfikator jest już zaję
 The node {} does not lie between two segments	Węzeł {} nie leży między dwoma odcinkami
 The node {} has connectors: its segments end there	Węzeł {} ma złącza: jego odcinki tam się kończą
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
+The number of {} is too large to count up	Numer w {} jest za duży, aby go zwiększać
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat numeracji rodzaju {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
@@ -3016,6 +3021,7 @@ yellow	żółty
 {} % on half of the working plane	{} % na połowie płaszczyzny roboczej
 {} % on half of the working plane: {} lx at {} lx outside	{} % na połowie płaszczyzny roboczej: {} lx przy {} lx na zewnątrz
 {} (multi-line)	{} (wielokreskowy)
+{} (not placed)	{} (nieumieszczony)
 {} (rear)	{} (tył)
 {} (routed)	{} (poprowadzony)
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
@@ -3061,6 +3067,7 @@ yellow	żółty
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
+{} has no number to count up	{} nie ma numeru do zwiększania
 {} has no part {}	{} nie ma artykułu {}
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ma projekt otwarty w OpenECraft {} (wersja połączenia {}), ten program to OpenECraft {} (wersja połączenia {}): wszyscy, którzy współdzielą folder, muszą używać tej samej wersji
@@ -3212,6 +3219,7 @@ yellow	żółty
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has no terminal on level {}	{}: blok {} nie ma zacisku na piętrze {}
 {}: block {} has two terminals on level {}	{}: blok {} ma dwa zaciski na piętrze {}
+{}: both ends are on the strip {}	{}: oba końce są na listwie {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: zdolność wyłączania {} kA poniżej prądu zwarciowego {} kA
 {}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: szyna zbiorcza {} przechodzi nad zaciskami {}, które do niej nie należą: szyna zbiorcza styka się z każdym zaciskiem, na którym leży (dwie szyny zbiorcze albo zaciski w innym miejscu)
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kanał kablowy na {} mm wypełniony w {} % (wartość graniczna {} %)
@@ -3255,6 +3263,7 @@ yellow	żółty
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: otwory elementów {} i {} na {} są zbyt blisko siebie (mostek {} mm, co najmniej {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: gorący punkt ok. {} °C przy x = {} mm, y = {} mm płyty montażowej (temperatura wewnętrzna maks. {} °C)
 {}: invalid value \"{}\" ({})	{}: nieprawidłowa wartość \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: żyły łączą kilka par listew zaciskowych
 {}: jumper {} connects terminals of different parts	{}: mostek {} łączy zaciski różnych artykułów
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: mostek {} łączy zaciski na różnych piętrach; użyj mostka przewodowego
 {}: jumper {} crosses an end plate or end bracket	{}: mostek {} przechodzi przez pokrywę końcową lub uchwyt końcowy
@@ -3275,6 +3284,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: żadna żyła nie łączy jeszcze dwóch listew zaciskowych; najpierw narysuj jedno połączenie kabla
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu
@@ -3328,6 +3338,7 @@ yellow	żółty
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
 {}: terminal {} uses {} levels, its part {} has {}	{}: zacisk {} wykorzystuje {} pięter, jego artykuł {} ma {}
+{}: terminal {} would be there twice	{}: zacisk {} byłby podwójny
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: model 3D {} ma {} mm, obudowa {} mm: nie jest używany, widok 3D pokazuje proste ściany
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
@@ -3357,6 +3368,7 @@ yellow	żółty
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: historii projektu nie można odczytać w całości, a projekt mógł usunąć element. Zostanie przejęty tylko po wybraniu
 {}: the labels of the two symbols differ	{}: etykiety obu symboli są różne
 {}: the layer has no name	{}: warstwa nie ma nazwy
+{}: the level comes from the place in the pattern, not from the designation	{}: poziom wynika z miejsca we wzorcu, a nie z oznaczenia
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych

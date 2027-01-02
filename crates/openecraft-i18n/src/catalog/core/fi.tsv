@@ -184,6 +184,7 @@ A symbol was moved and one of its lines could not follow, so a connection point 
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
 A template writes programs of sheets, not of copper bars	Malli kirjoittaa ohjelmia levyille, ei kuparikiskoille
+A terminal has at most {} levels	Liittimessä on enintään {} kerrosta
 A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.	Sillassa olevalla riviliittimellä on liitäntäpiste ilman johtoa. Silta yhdistää riviliittimen, joten avoin piste on usein tarkoituksellinen. Korjaus: kytke piste, jos johto puuttuu; muuten mitään ei tarvitse tehdä.
 A text is hard to read in print: it overlaps another text, a symbol or a wire, runs into the title block or out of the drawing area, or is smaller than the least height set. Fix: move or turn the text, shorten it, or make it larger.	Tekstiä on vaikea lukea tulosteessa: se menee toisen tekstin, symbolin tai johdon päälle, ulottuu nimiöön tai piirustusalueen ulkopuolelle tai on asetettua vähimmäiskorkeutta pienempi. Korjaus: siirrä tai käännä tekstiä, lyhennä sitä tai suurenna sitä.
 A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
@@ -376,6 +377,7 @@ Bell	Soittokello
 Belongs to	Kuuluu kohteeseen
 Bending order: {}	Taivutusjärjestys: {}
 Bends	Taivutukset
+Between 1 and {} terminals can be generated at once	Kerralla voidaan luoda 1–{} liitintä
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Osion ja sivunumeron välissä: ei mitään tai yksi merkki, joka ei ole kirjain, numero, välilyönti eikä /
 Bimetal switch NC	Bimetallikytkin, avautuva
 Bimetal switch NO	Bimetallikytkin, sulkeutuva
@@ -1273,6 +1275,8 @@ Git took it for a renamed file	Git tulkitsi sen uudelleennimetyksi tiedostoksi
 Git would change files of {}, which is open here too: close that project first	Git muuttaisi kohteen {} tiedostoja, joka on auki myös täällä: sulje kyseinen projekti ensin
 GitHub does not know the repository, or your sign-in may not see it	GitHub ei tunne tietovarastoa, tai kirjautumisesi ei saa nähdä sitä
 GitHub or gh refused: {}	GitHub tai gh hylkäsi: {}
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Anna vähintään yksi tunnus, esim. 1 tai 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Anna joko alue tai liittimien määrä
 Give the page the next free page number	Anna sivulle seuraava vapaa sivunumero
 Give the property to compare	Anna verrattava ominaisuus
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Häikäisyä ei arvioida: valaisimen valoalue on yli 1,5 m², suurempi kuin mitä arviointi on tehty
@@ -3603,6 +3607,7 @@ The node {} does not lie between two segments	Solmu {} ei ole kahden osuuden vä
 The node {} has connectors: its segments end there	Solmussa {} on liittimiä: sen osuudet päättyvät siihen
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
+The number of {} is too large to count up	Kohteen {} numero on liian suuri kasvatettavaksi
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -4461,6 +4466,7 @@ yellow	keltainen
 {} (as the pull brings it: read it in the commit {})	{} (sellaisena kuin pull sen tuo: lue se commitista {})
 {} (at character {})	{} (merkin {} kohdalla)
 {} (multi-line)	{} (moninapainen)
+{} (not placed)	{} (ei sijoitettu)
 {} (protective device up to {} A)	{} (suojalaite enintään {} A)
 {} (rear)	{} (takana)
 {} (routed)	{} (reititetty)
@@ -4552,6 +4558,7 @@ yellow	keltainen
 {} has no input or output {}	Kohteessa {} ei ole tuloa eikä lähtöä {}
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	Valmistajalla {} ei ole tähän suunnitelmaan sopivaa kentällistä mittarikeskusta: käytetään yleistä keskuskaappijärjestelmää
+{} has no number to count up	Kohteessa {} ei ole kasvatettavaa numeroa
 {} has no part {}	Kohteella {} ei ole osaa {}
 {} has no unit	Kohteella {} ei ole yksikköä
 {} has no value to freeze	Kohteella {} ei ole jäädytettävää arvoa
@@ -4874,6 +4881,7 @@ yellow	keltainen
 {}: auxiliary function(s) without main function	{}: aputoiminto(ja) ilman päätoimintoa
 {}: block {} has no terminal on level {}	{}: lohkossa {} ei ole riviliitintä kerroksessa {}
 {}: block {} has two terminals on level {}	{}: lohkossa {} on kaksi riviliitintä kerroksessa {}
+{}: both ends are on the strip {}	{}: molemmat päät ovat riviliittimessä {}
 {}: both sides added a different object under this ID, the merge keeps ours	{}: molemmat puolet lisäsivät eri objektin tällä tunnisteella, yhdistäminen säilyttää omamme
 {}: both sides changed different properties of it, the merge takes both	{}: molemmat puolet muuttivat sen eri ominaisuuksia, yhdistäminen ottaa molemmat
 {}: both sides changed it differently, the merge keeps our value	{}: molemmat puolet muuttivat sitä eri tavalla, yhdistäminen säilyttää oman arvomme
@@ -4946,6 +4954,7 @@ yellow	keltainen
 {}: individual address {} is given to {} too	{}: yksilöllinen osoite {} on annettu myös kohteelle {}
 {}: inner wall {}: {}	{}: väliseinä {}: {}
 {}: invalid value \"{}\" ({})	{}: virheellinen arvo \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: johtimet kulkevat useiden riviliitinparien välillä
 {}: its devices together reach no performance level	{}: sen laitteet yhdessä eivät saavuta suoritustasoa
 {}: its socket outlets count once, with the largest, and at most with what the protective device in front leaves beside the other loads	{}: sen pistorasiat lasketaan kerran, suurimman mukaan, ja enintään sen verran mitä edeltävä suojalaite jättää muiden kuormien jälkeen
 {}: jumper {} connects terminals of different parts	{}: silta {} yhdistää eri osien riviliittimiä
@@ -4975,6 +4984,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: mikään johdin ei vielä yhdistä kahta riviliitintä; piirrä ensin yksi kaapelin liitäntä
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
 {}: no part assigned	{}: osaa ei ole määritetty
@@ -5145,6 +5155,7 @@ yellow	keltainen
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: liitin {} yhdistää toimintayksiköt {} osastossa {}: muoto {} erottaa niiden liittimet
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
+{}: terminal {} would be there twice	{}: liitin {} olisi siellä kahdesti
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: kohteen {} 3D-malli on {} mm, kotelo {} mm: sitä ei käytetä, 3D-näkymä näyttää pelkät seinät
 {}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.2)	{}: ilman lämpötila kohteessa {} saavuttaa {} °C, mikä ylittää sen rajan {} °C (IEC 61439-1, 10.10.4.2)
@@ -5186,6 +5197,7 @@ yellow	keltainen
 {}: the input {} of its symbol has no value	{}: sen symbolin syötteellä {} ei ole arvoa
 {}: the labels of the two symbols differ	{}: kahden symbolin tunnisteet eroavat
 {}: the layer has no name	{}: tasolla ei ole nimeä
+{}: the level comes from the place in the pattern, not from the designation	{}: kerros tulee paikasta mallissa, ei tunnuksesta
 {}: the level of the room no longer exists	{}: tilan kerrosta ei enää ole
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja

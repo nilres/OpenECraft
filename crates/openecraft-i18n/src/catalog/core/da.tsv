@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
 A template writes programs of sheets, not of copper bars	En skabelon skriver programmer til plader, ikke til kobberskinner
+A terminal has at most {} levels	En klemme har højst {} etager
 A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
 A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
 A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
@@ -199,6 +200,7 @@ Beacon, rotating	Roterende advarselslys
 Bedroom	Soveværelse
 Belongs to	Hører til
 Bends	Bøjninger
+Between 1 and {} terminals can be generated at once	Der kan oprettes mellem 1 og {} klemmer ad gangen
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellem afsnit og sidenummer: intet eller ét tegn, der ikke er bogstav, ciffer, mellemrum eller /
 Bimetal switch NC	Bimetalafbryder, bryde
 Bimetal switch NO	Bimetalafbryder, slutte
@@ -889,6 +891,8 @@ Generic digital module 8 inputs / 8 outputs	Generisk digitalt modul 8 indgange /
 Generic digital output module 16 channels	Generisk digitalt udgangsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digitalt udgangsmodul 8 kanaler
 Generic function	Generisk funktion
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Angiv mindst én betegnelse, f.eks. 1 eller 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Angiv enten et interval eller antallet af klemmer
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Blænding vurderes ikke: en armatur har en lysende flade over 1.5 m², større end vurderingen er lavet til
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Blænding vurderes ikke: en armatur har en lysende flade under 0.005 m², mindre end vurderingen er lavet til
 Glare is not rated: a luminaire lights the room by way of the ceiling	Blænding vurderes ikke: en armatur belyser rummet via loftet
@@ -2482,6 +2486,7 @@ The next free id is already in use	Det næste ledige id er allerede i brug
 The node {} does not lie between two segments	Knuden {} ligger ikke mellem to segmenter
 The node {} has connectors: its segments end there	Knuden {} har stik: dens segmenter ender der
 The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
+The number of {} is too large to count up	Nummeret i {} er for stort til at tælle op
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
@@ -2998,6 +3003,7 @@ yellow	gul
 {} % on half of the working plane	{} % på halvdelen af arbejdsplanet
 {} % on half of the working plane: {} lx at {} lx outside	{} % på halvdelen af arbejdsplanet: {} lx ved {} lx udenfor
 {} (multi-line)	{} (flerstreget)
+{} (not placed)	{} (ikke placeret)
 {} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
@@ -3043,6 +3049,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dør eller vindue {}
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}
+{} has no number to count up	{} har intet nummer at tælle op
 {} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har intet at producere
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet åbent med OpenECraft {} (forbindelsesversion {}), dette program er OpenECraft {} (forbindelsesversion {}): alle, der deler mappen, skal bruge samme version
@@ -3195,6 +3202,7 @@ yellow	gul
 {}: auxiliary function(s) without main function	{}: hjælpefunktion(er) uden hovedfunktion
 {}: block {} has no terminal on level {}	{}: blok {} har ingen klemme på etage {}
 {}: block {} has two terminals on level {}	{}: blok {} har to klemmer på etage {}
+{}: both ends are on the strip {}	{}: begge ender er på klemrækken {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: Brydeevnen {} kA er under kortslutningsstrømmen {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: Kabelkanal ved {} mm fyldt {} % (grænse {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelkanal ved {} mm for lille: dens {} ledere kan ikke trækkes side om side
@@ -3232,6 +3240,7 @@ yellow	gul
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: huller for {} og {} på {} er for tæt på hinanden ({} mm materiale, mindst {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: varmepunkt på ca. {} °C ved x = {} mm, y = {} mm på monteringspladen (indvendig temperatur højst {} °C)
 {}: invalid value \"{}\" ({})	{}: ugyldig værdi \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: lederne går mellem flere par klemrækker
 {}: jumper {} connects terminals of different parts	{}: Broen {} forbinder klemmer fra forskellige artikler
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: bro {} forbinder klemmer på forskellige etager; brug en ledningsbro
 {}: jumper {} crosses an end plate or end bracket	{}: Broen {} krydser en endeplade eller endeholder
@@ -3252,6 +3261,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ingen leder forbinder to klemrækker endnu; tegn først én af kablets forbindelser
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
@@ -3305,6 +3315,7 @@ yellow	gul
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
+{}: terminal {} would be there twice	{}: klemme {} ville være der to gange
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen af {} er {} mm, kapslingen {} mm: den bruges ikke, 3D-visningen viser enkle vægge
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skinnesystemet med {} skinner forbinder {} ledere ({}): kortslutning
@@ -3334,6 +3345,7 @@ yellow	gul
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektets historik kan ikke læses helt, og projektet kan have fjernet elementet. Det tages kun, når du vælger det
 {}: the labels of the two symbols differ	{}: de to symbolers etiketter er forskellige
 {}: the layer has no name	{}: laget har intet navn
+{}: the level comes from the place in the pattern, not from the designation	{}: etagen følger af pladsen i mønstret, ikke af betegnelsen
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data

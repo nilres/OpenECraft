@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
 A template writes programs of sheets, not of copper bars	Un șablon scrie programe pentru table, nu pentru bare de cupru
+A terminal has at most {} levels	O clemă are cel mult {} niveluri
 A text of {} is closer than {} mm to a text of {}	Un text al {} este la mai puțin de {} mm de un text al {}
 A text of {} is {} mm high, less than the least height of {} mm	Un text al {} are înălțimea de {} mm, mai mică decât înălțimea cea mai mică de {} mm
 A text of {} is {} mm high, less than {} mm	Un text al {} are înălțimea de {} mm, mai mică de {} mm
@@ -197,6 +198,7 @@ Beacon, rotating	Girofar
 Bedroom	Dormitor
 Belongs to	Aparține de
 Bends	Curburi
+Between 1 and {} terminals can be generated at once	Se pot genera între 1 și {} cleme odată
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Între secțiune și numărul paginii: nimic sau un caracter care nu este literă, cifră, spațiu sau /
 Bimetal switch NC	Comutator bimetalic NÎ
 Bimetal switch NO	Comutator bimetalic ND
@@ -887,6 +889,8 @@ Generic digital module 8 inputs / 8 outputs	Modul digital generic, 8 intrări / 
 Generic digital output module 16 channels	Modul de ieșiri digitale generic, 16 canale
 Generic digital output module 8 channels	Modul de ieșiri digitale generic, 8 canale
 Generic function	Funcție generică
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Indicați cel puțin o denumire, de ex. 1 sau 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Indicați fie un interval, fie numărul de cleme
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Orbirea nu este evaluată: un corp de iluminat are o suprafață luminoasă de peste 1,5 m², mai mare decât cele pentru care este făcut indicele
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Orbirea nu este evaluată: un corp de iluminat are o suprafață luminoasă sub 0,005 m², mai mică decât cele pentru care este făcut indicele
 Glare is not rated: a luminaire lights the room by way of the ceiling	Orbirea nu este evaluată: un corp de iluminat luminează încăperea prin intermediul tavanului
@@ -2477,6 +2481,7 @@ The next free id is already in use	Următorul ID liber este deja utilizat
 The node {} does not lie between two segments	Nodul {} nu se află între două segmente
 The node {} has connectors: its segments end there	Nodul {} are conectori: segmentele lui se termină acolo
 The number of the simulation step is too large: {}	Numărul din pasul de simulare este prea mare: {}
+The number of {} is too large to count up	Numărul din {} este prea mare pentru a fi incrementat
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de numerotare aleasă pentru indicele de revizie nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schema de numerotare a tipului {} provine din standardul {}, mai jos în listă decât {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de numerotare a tipului {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
@@ -2993,6 +2998,7 @@ yellow	galben
 {} % on half of the working plane	{} % pe jumătate din planul util
 {} % on half of the working plane: {} lx at {} lx outside	{} % pe jumătate din planul util: {} lx la {} lx în exterior
 {} (multi-line)	{} (multifilar)
+{} (not placed)	{} (neplasată)
 {} (rear)	{} (spate)
 {} (routed)	{} (pozat)
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
@@ -3038,6 +3044,7 @@ yellow	galben
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}
+{} has no number to count up	{} nu are un număr de incrementat
 {} has no part {}	{} nu are articolul {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
@@ -3187,6 +3194,7 @@ yellow	galben
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
 {}: block {} has no terminal on level {}	{}: blocul {} nu are bornă pe nivelul {}
 {}: block {} has two terminals on level {}	{}: blocul {} are două borne pe nivelul {}
+{}: both ends are on the strip {}	{}: ambele capete sunt pe șirul de cleme {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacitatea de rupere {} kA este sub curentul de scurtcircuit {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalul de cablu la {} mm este umplut {} % (limită {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canalul de cablu la {} mm este prea mic: cele {} fire ale sale nu pot fi pozate unul lângă altul
@@ -3224,6 +3232,7 @@ yellow	galben
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: găurile {} și {} pe {} sunt prea apropiate (punte de material de {} mm, cel puțin {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: punct fierbinte de aproximativ {} °C la x = {} mm, y = {} mm pe placa de montaj (temperatura interioară cel mult {} °C)
 {}: invalid value \"{}\" ({})	{}: valoare nevalidă \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: conductoarele leagă mai multe perechi de șiruri de cleme
 {}: jumper {} connects terminals of different parts	{}: puntea {} conectează borne ale unor articole diferite
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: puntea {} conectează borne de pe niveluri diferite; folosiți o punte din conductor
 {}: jumper {} crosses an end plate or end bracket	{}: puntea {} traversează o placă de capăt sau un opritor de capăt
@@ -3244,6 +3253,7 @@ yellow	galben
 {}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: niciun conductor nu leagă încă două șiruri de cleme; desenați mai întâi o conexiune a cablului
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit
@@ -3297,6 +3307,7 @@ yellow	galben
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: borna {} stă pe blocul unei borne care nu este pe șir
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
+{}: terminal {} would be there twice	{}: clema {} ar exista de două ori
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: modelul 3D al {} are {} mm, carcasa {} mm: nu este folosit, vederea 3D arată pereți simpli
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: sistemul de bare cu {} bare unește {} conductoare ({}): scurtcircuit
@@ -3326,6 +3337,7 @@ yellow	galben
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: istoricul proiectului nu poate fi citit în întregime, iar proiectul poate să fi eliminat elementul. Se preia numai când îl alegeți
 {}: the labels of the two symbols differ	{}: etichetele celor două simboluri diferă
 {}: the layer has no name	{}: stratul nu are nume
+{}: the level comes from the place in the pattern, not from the designation	{}: nivelul rezultă din locul în model, nu din denumire
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice

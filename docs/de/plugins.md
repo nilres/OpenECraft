@@ -1073,7 +1073,12 @@ ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegeb
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) legt eine freie Ader, die erste oder die genannte, auf
 die Verbindung der Leitung an einem Punkt und antwortet mit den noch freien Adern (`free`); `from` ist die Ader, die die
 Verbindung verlassen hat.
-`collect_cable_connections` (`cable`, `connections`, `dry_run`) legt die Verbindungen ohne Kabel, die zwischen denselben Geräten verlaufen wie die gezeichneten des Kabels, nach denselben Regeln auf seine freien Adern: `collected` mit der Ader jeder Verbindung, `not_fitting` wie oben. Die Prüfung
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) legt die Verbindungen ohne Kabel, die zwischen denselben Geräten verlaufen wie die gezeichneten des Kabels, nach denselben Regeln auf seine freien Adern: `collected` mit der Ader jeder Verbindung, `not_fitting` wie oben. `connect_spare_cores` (`cable`, `dry_run`) gibt jeder
+freien Ader eines Kabels zwischen zwei Klemmenleisten auf beiden eine neue Reserveklemme, noch auf keiner Seite; der Befehl listet
+sie in `connected` und die freien Schirmadern in `shields_left`, und `list_cable_cores` nennt die Klemmen in `spare_terminals`.
+Mit `free_terminals` legt der Befehl die Adern auf Klemmen der Leisten, die auf keiner Seite sind und an denen nichts
+angeschlossen ist, statt neue anzulegen; `without_terminal` nennt die übrigen Adern.
+Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,

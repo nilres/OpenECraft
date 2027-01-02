@@ -451,6 +451,29 @@ fn a_merge_on_released_pages_asks_for_the_next_revision_first() {
 }
 
 #[test]
+fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
+    let (ctx, mut app) = opened_demo();
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    let coil = |app: &App| app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil").map(|s| (i, s.clone())));
+    let (page, was) = coil(&app).unwrap();
+    app.goto_page(page, 0);
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(cmd), "nothing is selected");
+    app.editor.selection = [was.id].into();
+    assert!(app.cmd_enabled(cmd));
+    app.run(&ctx, cmd);
+    assert!(coil(&app).is_none() && app.session.prj.unplaced_functions().any(|s| s.id == was.id));
+    let item = openecraft_core::unplaced::stored(&app.session.prj).remove(0);
+    app.editor.place_item(openecraft_panes::app::unplaced_pane::payload(&item));
+    assert!(matches!(app.editor.tool, Tool::Place(_)));
+    app.place_stored(&ctx, crate::editor::PlaceFunction { function: item.id, page, symbol: item.symbol.to_string(), at: was.pos, rot: was.rot, mirror: was.mirror });
+    assert_eq!(coil(&app).unwrap().1, was, "the same function at its place");
+    app.undo(2);
+    assert_eq!(coil(&app).unwrap().1, was);
+    assert_eq!(app.session.prj.unplaced_functions().count(), 0);
+}
+
+#[test]
 fn cores_are_placed_one_by_one_from_the_cables_pane() {
     use openecraft_panes::app::cables_pane::CablesOut;
     let mut k = openecraft_core::testkit::Kit::new();
@@ -474,27 +497,4 @@ fn cores_are_placed_one_by_one_from_the_cables_pane() {
     assert_eq!((&app.editor.tool, carried(&app)), (&Tool::Select, 2));
     app.session.undo();
     assert_eq!(carried(&app), 1, "one step for each core");
-}
-
-#[test]
-fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
-    let (ctx, mut app) = opened_demo();
-    let cmd = crate::commands::Cmd::UnplaceFunction;
-    let coil = |app: &App| app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil").map(|s| (i, s.clone())));
-    let (page, was) = coil(&app).unwrap();
-    app.goto_page(page, 0);
-    app.editor.selection.clear();
-    assert!(!app.cmd_enabled(cmd), "nothing is selected");
-    app.editor.selection = [was.id].into();
-    assert!(app.cmd_enabled(cmd));
-    app.run(&ctx, cmd);
-    assert!(coil(&app).is_none() && app.session.prj.unplaced_functions().any(|s| s.id == was.id));
-    let item = openecraft_core::unplaced::stored(&app.session.prj).remove(0);
-    app.editor.place_item(openecraft_panes::app::unplaced_pane::payload(&item));
-    assert!(matches!(app.editor.tool, Tool::Place(_)));
-    app.place_stored(&ctx, crate::editor::PlaceFunction { function: item.id, page, symbol: item.symbol.to_string(), at: was.pos, rot: was.rot, mirror: was.mirror });
-    assert_eq!(coil(&app).unwrap().1, was, "the same function at its place");
-    app.undo(2);
-    assert_eq!(coil(&app).unwrap().1, was);
-    assert_eq!(app.session.prj.unplaced_functions().count(), 0);
 }

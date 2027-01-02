@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Bir görev alanı en az 100 mm genişlik ve derinliktedir
 A task area lies between the floor and the ceiling at {} mm	Bir görev alanı tabanla tavan arasında {} mm yükseklikte bulunur
 A template writes programs of sheets, not of copper bars	Bir şablon saclar için program yazar, bakır baralar için değil
+A terminal has at most {} levels	Bir klemensin en fazla {} katı vardır
 A text of {} is closer than {} mm to a text of {}	{} öğesinin bir metni {} mm'den daha yakın: {} öğesinin bir metni
 A text of {} is {} mm high, less than the least height of {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm olan alt sınır yüksekliğinden az
 A text of {} is {} mm high, less than {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm'den az
@@ -197,6 +198,7 @@ Beacon, rotating	Döner ikaz lambası
 Bedroom	Yatak odası
 Belongs to	Ait olduğu öğe
 Bends	Bükümler
+Between 1 and {} terminals can be generated at once	Bir seferde 1 ile {} arasında klemens oluşturulabilir
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Bölüm ile sayfa numarası arasında: hiçbir şey veya harf, rakam, boşluk ya da / olmayan tek bir karakter
 Bimetal switch NC	Bimetal şalter NK
 Bimetal switch NO	Bimetal şalter NA
@@ -891,6 +893,8 @@ Generic digital module 8 inputs / 8 outputs	Genel dijital modül 8 giriş / 8 ç
 Generic digital output module 16 channels	Genel dijital çıkış modülü 16 kanal
 Generic digital output module 8 channels	Genel dijital çıkış modülü 8 kanal
 Generic function	Genel fonksiyon
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	En az bir tanım girin, örn. 1 veya 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Ya bir aralık ya da klemens sayısını girin
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Kamaşma değerlendirilmez: bir armatürün ışıklı yüzeyi 1,5 m²'nin üzerindedir, değerlendirmenin öngördüğünden büyüktür
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Kamaşma değerlendirilmez: bir armatürün ışıklı yüzeyi 0,005 m²'nin altındadır, değerlendirmenin öngördüğünden küçüktür
 Glare is not rated: a luminaire lights the room by way of the ceiling	Kamaşma değerlendirilmez: bir armatür odayı tavan üzerinden aydınlatır
@@ -2486,6 +2490,7 @@ The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The node {} does not lie between two segments	Düğüm {} iki bölüm arasında değil
 The node {} has connectors: its segments end there	Düğüm {} konnektörlere sahip: bölümleri orada biter
 The number of the simulation step is too large: {}	Simülasyon adımının sayısı çok büyük: {}
+The number of {} is too large to count up	{} içindeki numara artırılamayacak kadar büyük
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} türünün numaralandırma şeması {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -3005,6 +3010,7 @@ yellow	sarı
 {} % on half of the working plane	Çalışma düzleminin yarısında {} %
 {} % on half of the working plane: {} lx at {} lx outside	Çalışma düzleminin yarısında {} %: dışarıda {} lx iken {} lx
 {} (multi-line)	{} (çok hatlı)
+{} (not placed)	{} (yerleştirilmedi)
 {} (rear)	{} (arka)
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
@@ -3050,6 +3056,7 @@ yellow	sarı
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
+{} has no number to count up	{} içinde artırılacak numara yok
 {} has no part {}	{} cihazında {} parçası yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
@@ -3203,6 +3210,7 @@ yellow	sarı
 {}: auxiliary function(s) without main function	{}: ana fonksiyonu olmayan yardımcı fonksiyon(lar)
 {}: block {} has no terminal on level {}	{}: {} bloğunun {}. katında klemens yok
 {}: block {} has two terminals on level {}	{}: {} bloğunun {}. katında iki klemens var
+{}: both ends are on the strip {}	{}: her iki uç da {} klemens dizisinde
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: kesme kapasitesi {} kA, kısa devre akımı {} kA değerinin altında
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm'deki kablo kanalı %{} dolu (sınır %{})
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm'deki kablo kanalı çok küçük: {} tel yan yana döşenemez
@@ -3242,6 +3250,7 @@ yellow	sarı
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}: {3} üzerindeki {1} ve {2} delikleri birbirine çok yakın ({4} mm ara, en az {5} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{0}: montaj plakasının x = {2} mm, y = {3} mm noktasında yaklaşık {1} °C sıcak nokta (iç sıcaklık en fazla {4} °C)
 {}: invalid value \"{}\" ({})	{}: geçersiz değer \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: damarlar birden fazla klemens dizisi çifti arasında
 {}: jumper {} connects terminals of different parts	{}: {} köprüsü farklı parçaların klemenslerini bağlıyor
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: {} köprüsü farklı katlardaki klemensleri bağlıyor; tel köprü kullanın
 {}: jumper {} crosses an end plate or end bracket	{}: {} köprüsü bir uç kapağını veya klemens stoperini geçiyor
@@ -3262,6 +3271,7 @@ yellow	sarı
 {}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: henüz hiçbir damar iki klemens dizisini bağlamıyor; önce kablonun bir bağlantısını çizin
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
@@ -3316,6 +3326,7 @@ yellow	sarı
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: {} klemensi, şeritte olmayan bir klemensin bloğunda duruyor
 {}: terminal {} uses {} levels, its part {} has {}	{}: {} klemensi {} kat kullanıyor, {} parçasında {} var
+{}: terminal {} would be there twice	{}: {} klemensi iki kez olurdu
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} için 3B model {} mm, pano {} mm: kullanılmıyor, 3B görünüm düz duvarlar gösteriyor
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
@@ -3345,6 +3356,7 @@ yellow	sarı
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projenin geçmişi tam olarak okunamıyor ve proje öğeyi kaldırmış olabilir. Yalnızca seçtiğinizde alınır
 {}: the labels of the two symbols differ	{}: iki sembolün etiketleri farklı
 {}: the layer has no name	{}: katmanın adı yok
+{}: the level comes from the place in the pattern, not from the designation	{}: kat, tanımdan değil desendeki yerden gelir
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok

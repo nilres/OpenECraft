@@ -1342,6 +1342,8 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
     let hoses: BTreeSet<connection::ConnectionKey> = if prj.cables.iter().any(|c| c.media.is_fluid()) { openecraft_core::fluid::hose_keys(prj, open).into_iter().collect() } else { BTreeSet::new() };
+    // To a terminal on no page yet: nothing to draw until it is placed.
+    let unplaced: BTreeSet<connection::ConnectionKey> = openecraft_core::line::unplaced(prj).into_iter().map(|u| u.key).collect();
     let mut carried: BTreeMap<connection::ConnectionKey, Vec<u64>> = BTreeMap::new();
     let mut v = Vec::new();
     for c in &prj.cables {
@@ -1354,7 +1356,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             let (own, other) = if c.media.is_fluid() { (&hoses, &drawn) } else { (&drawn, &hoses) };
             if other.contains(&key) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {} of another medium than the line", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
-            } else if !own.contains(&key) {
+            } else if !own.contains(&key) && !unplaced.contains(&key) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {}, which is not drawn", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
             }
             carried.entry(key).or_default().push(r.id);

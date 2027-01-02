@@ -66,6 +66,7 @@ A section number must not be empty or contain a dot	セクション番号は空�
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
 A template writes programs of sheets, not of copper bars	テンプレートは板のプログラムを書き出します。銅バーには使えません
+A terminal has at most {} levels	端子は最大 {} 段です
 A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
 A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
 A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
@@ -182,6 +183,7 @@ Beacon, rotating	回転灯
 Bedroom	寝室
 Belongs to	所属先
 Bends	曲げ
+Between 1 and {} terminals can be generated at once	一度に生成できる端子は 1 ～ {} 個です
 Between section and page number: nothing or one character that is no letter, digit, blank or /	セクションとページ番号の間：なし、または英字、数字、空白、/ 以外の 1 文字
 Bimetal switch NC	バイメタルスイッチ b接点
 Bimetal switch NO	バイメタルスイッチ a接点
@@ -850,6 +852,8 @@ Generic digital module 8 inputs / 8 outputs	汎用デジタルモジュール �
 Generic digital output module 16 channels	汎用デジタル出力モジュール 16 チャンネル
 Generic digital output module 8 channels	汎用デジタル出力モジュール 8 チャンネル
 Generic function	汎用機能
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	名称を 1 つ以上入力してください (例: 1 または 1, 1a, 1b, 1PE)
+Give either a range or the number of terminals	範囲または端子の数のどちらか一方を指定してください
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	グレアは評価されません: 照明器具の発光面が1.5 m²を超えており、評価の対象より大きいです
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	グレアは評価されません: 照明器具の発光面が0.005 m²未満で、評価の対象より小さいです
 Glare is not rated: a luminaire lights the room by way of the ceiling	グレアは評価されません: 照明器具が天井を介して部屋を照らしています
@@ -2380,6 +2384,7 @@ The next free id is already in use	次の空き ID はすでに使用されて�
 The node {} does not lie between two segments	ノード{}は2つのセグメントの間にありません
 The node {} has connectors: its segments end there	ノード{}にはコネクタがあり、セグメントはそこで終わります
 The number of the simulation step is too large: {}	シミュレーションのステップの数値が大きすぎます: {}
+The number of {} is too large to count up	{} の番号は大きすぎるため増やせません
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	種類 {} の番号体系は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2886,6 +2891,7 @@ yellow	黄
 {} % on half of the working plane	作業面の半分で {} %
 {} % on half of the working plane: {} lx at {} lx outside	作業面の半分で {} %: 屋外 {} lx で {} lx
 {} (multi-line)	{} (複線)
+{} (not placed)	{} (未配置)
 {} (rear)	{} (後ろ)
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
@@ -2928,6 +2934,7 @@ yellow	黄
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
+{} has no number to count up	{} には増やす番号がありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
@@ -3068,6 +3075,7 @@ yellow	黄
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
 {}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません
 {}: block {} has two terminals on level {}	{}: ブロック {} の段 {} に端子が2つあります
+{}: both ends are on the strip {}	{}: 両端が端子台 {} にあります
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: 遮断容量 {} kA が短絡電流 {} kA を下回っています
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm の位置の配線ダクトの充填率 {} % (上限 {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm の位置の配線ダクトが小さすぎます: {} 本の電線を並べて配線できません
@@ -3105,6 +3113,7 @@ yellow	黄
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}: {3} 上の {1} と {2} の穴が近すぎます (残し幅 {4} mm、最小 {5} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{0}: 取付板の x = {2} mm、y = {3} mm に約 {1} °C のホットスポットがあります (内部温度は最大 {4} °C)
 {}: invalid value \"{}\" ({})	{}: 無効な値「{}」({})
+{}: its cores run between several pairs of terminal strips	{}: 芯線が複数の端子台の組の間を通っています
 {}: jumper {} connects terminals of different parts	{}: ジャンパー {} が異なる部品の端子を接続しています
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: ジャンパー {} は異なる段の端子を接続しています。ワイヤージャンパーを使用してください
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
@@ -3125,6 +3134,7 @@ yellow	黄
 {}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: 2 つの端子台を接続する芯線がまだありません。先にケーブルの接続を 1 つ作図してください
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
 {}: no part assigned	{}: 部品が割り当てられていません
@@ -3176,6 +3186,7 @@ yellow	黄
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
+{}: terminal {} would be there twice	{}: 端子 {} が重複します
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
@@ -3202,6 +3213,7 @@ yellow	黄
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: プロジェクトの履歴をすべて読み取ることができず、プロジェクトがこの項目を削除した可能性があります。選択した場合のみ取り込まれます
 {}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
 {}: the layer has no name	{}: レイヤーに名前がありません
+{}: the level comes from the place in the pattern, not from the designation	{}: 段は名称ではなくパターン内の位置で決まります
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません

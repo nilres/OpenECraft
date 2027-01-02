@@ -8,6 +8,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::ext::{ReadsFn, Registry, Report, ReportSteps, StampFn};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
+pub(crate) use openecraft_core::line::cable_connections;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
 use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Connection, Net, Netlist, PinRef};
@@ -1194,21 +1195,6 @@ pub(crate) fn device_of(prj: &Project, pin: PinRef) -> String {
     prj.pages[pin.page].symbols[pin.sym].tag.clone()
 }
 
-/// Connections of a cable, oriented alike: the end at the device where the first
-/// connection starts comes first.
-pub(crate) fn cable_connections<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Connection>, cable: &str) -> Vec<Connection> {
-    let mut v: Vec<Connection> = conns.into_iter().filter(|c| c.cable == cable).cloned().collect();
-    if let Some(first) = v.first() {
-        let (from, to) = (device_of(prj, first.a), device_of(prj, first.b));
-        for c in &mut v {
-            if device_of(prj, c.b) == from || device_of(prj, c.a) == to {
-                std::mem::swap(&mut c.a, &mut c.b);
-            }
-        }
-    }
-    v
-}
-
 pub(crate) fn sorted_cables(prj: &Project) -> Vec<&Cable> {
     let mut v: Vec<&Cable> = prj.cables.iter().collect();
     v.sort_by(|a, b| natural_cmp(&a.tag, &b.tag));
@@ -1276,9 +1262,11 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire no."), 0.8),
         ("Cross-section", 0.9),
     ]);
+    let unplaced = openecraft_core::line::unplaced(prj);
     t.other_tag_columns = vec![0, 2, 3];
     for cable in sorted_cables(prj) {
         let used = cable_connections(prj, conns, &cable.tag);
+        let spares = openecraft_core::spare_ends::ends_of(prj, &unplaced, &cable.tag, &used);
         let mut cores = cable.core_list();
         // Cores in use that the cable does not list (shown by the project check).
         for c in &used {
@@ -1299,7 +1287,9 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
         for core in cores {
             let on_core: Vec<&Connection> = used.iter().filter(|c| c.core == core).collect();
             if on_core.is_empty() {
-                t.push(vec![cable.tag.clone(), core.clone(), "reserve".into(), String::new(), String::new(), String::new(), cable.cross_section.clone()], None);
+                // On spare terminals, or free.
+                let (from, to, potential) = spares.iter().find(|s| s.0 == core).map_or(("reserve", "", ""), |(_, [a, b])| (a, b, "reserve"));
+                t.push(vec![cable.tag.clone(), core.clone(), from.into(), to.into(), potential.into(), String::new(), cable.cross_section.clone()], None);
             }
             for c in on_core {
                 let cs = if c.cross_section.is_empty() { cable.cross_section.clone() } else { c.cross_section.clone() };

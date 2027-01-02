@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Uma área de tarefa tem pelo menos 100 mm de largura e profundidade
 A task area lies between the floor and the ceiling at {} mm	Uma área de tarefa fica entre o piso e o teto, a {} mm
 A template writes programs of sheets, not of copper bars	Um modelo escreve programas de chapas, não de barras de cobre
+A terminal has at most {} levels	Um borne tem no máximo {} níveis
 A text of {} is closer than {} mm to a text of {}	Um texto de {} está a menos de {} mm de um texto de {}
 A text of {} is {} mm high, less than the least height of {} mm	Um texto de {} tem {} mm de altura, menos que a menor altura de {} mm
 A text of {} is {} mm high, less than {} mm	Um texto de {} tem {} mm de altura, menos de {} mm
@@ -198,6 +199,7 @@ Beacon, rotating	Sinalizador rotativo
 Bedroom	Quarto
 Belongs to	Pertence a
 Bends	Curvas
+Between 1 and {} terminals can be generated at once	É possível gerar entre 1 e {} bornes de uma vez
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Entre seção e número da página: nada ou um caractere que não seja letra, dígito, espaço nem /
 Bimetal switch NC	Chave bimetálica NF
 Bimetal switch NO	Chave bimetálica NA
@@ -888,6 +890,8 @@ Generic digital module 8 inputs / 8 outputs	Módulo digital genérico 8 entradas
 Generic digital output module 16 channels	Módulo de saída digital genérico 16 canais
 Generic digital output module 8 channels	Módulo de saída digital genérico 8 canais
 Generic function	Função genérica
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Informe pelo menos uma designação, p. ex. 1 ou 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Informe um intervalo ou o número de bornes, não ambos
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa acima de 1,5 m², maior do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa abaixo de 0,005 m², menor do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire lights the room by way of the ceiling	O ofuscamento não é avaliado: uma luminária ilumina a sala por meio do teto
@@ -2483,6 +2487,7 @@ The next free id is already in use	O próximo ID livre já está em uso
 The node {} does not lie between two segments	O nó {} não fica entre dois segmentos
 The node {} has connectors: its segments end there	O nó {} tem conectores: seus segmentos terminam ali
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
+The number of {} is too large to count up	O número de {} é grande demais para ser incrementado
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
@@ -2999,6 +3004,7 @@ yellow	amarelo
 {} % on half of the working plane	{} % em metade do plano de trabalho
 {} % on half of the working plane: {} lx at {} lx outside	{} % em metade do plano de trabalho: {} lx a {} lx externos
 {} (multi-line)	{} (multifilar)
+{} (not placed)	{} (não posicionado)
 {} (rear)	{} (atrás)
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
@@ -3044,6 +3050,7 @@ yellow	amarelo
 {} has no door or window {}	{} não tem porta nem janela {}
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
+{} has no number to count up	{} não tem um número para incrementar
 {} has no part {}	{} não tem a peça {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} está com o projeto aberto no OpenECraft {} (versão de conexão {}), este programa é o OpenECraft {} (versão de conexão {}): todos os que compartilham a pasta precisam usar a mesma versão
@@ -3196,6 +3203,7 @@ yellow	amarelo
 {}: auxiliary function(s) without main function	{}: função(ões) auxiliar(es) sem função principal
 {}: block {} has no terminal on level {}	{}: o bloco {} não tem borne no nível {}
 {}: block {} has two terminals on level {}	{}: o bloco {} tem dois bornes no nível {}
+{}: both ends are on the strip {}	{}: ambas as extremidades estão na régua {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacidade de interrupção {} kA abaixo da corrente de curto-circuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canaleta em {} mm ocupada {} % (limite {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canaleta em {} mm pequena demais: seus {} fios não podem ser passados lado a lado
@@ -3233,6 +3241,7 @@ yellow	amarelo
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: os furos de {} e {} em {} estão muito próximos ({} mm de nervura, pelo menos {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: ponto quente de cerca de {} °C em x = {} mm, y = {} mm da placa de montagem (temperatura interna no máximo {} °C)
 {}: invalid value \"{}\" ({})	{}: valor inválido \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: os condutores ligam vários pares de réguas de bornes
 {}: jumper {} connects terminals of different parts	{}: a ponte {} interliga bornes de peças diferentes
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: a ponte {} conecta bornes em níveis diferentes; use uma ponte de fio
 {}: jumper {} crosses an end plate or end bracket	{}: a ponte {} cruza uma tampa final ou um suporte final
@@ -3253,6 +3262,7 @@ yellow	amarelo
 {}: mounting planes {} and {} run into each other	{}: os planos de montagem {} e {} atravessam-se
 {}: mounting problem {}: {}	{}: problema de montagem {}: {}
 {}: no consumption data for {}	{}: nenhum dado de consumo para {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nenhum condutor liga ainda duas réguas de bornes; desenhe primeiro uma conexão do cabo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nenhuma peça de ponte para a ponte {} (dados técnicos Jumper da peça de borne)
 {}: no light	{}: sem luz
 {}: no part assigned	{}: nenhuma peça atribuída
@@ -3306,6 +3316,7 @@ yellow	amarelo
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
+{}: terminal {} would be there twice	{}: o borne {} existiria duas vezes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: o sistema de barramentos com {} barras une {} condutores ({}): curto-circuito
@@ -3335,6 +3346,7 @@ yellow	amarelo
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: o histórico do projeto não pode ser lido por completo, e o projeto pode ter removido o item. Só é tomado quando o escolhe
 {}: the labels of the two symbols differ	{}: os rótulos dos dois símbolos são diferentes
 {}: the layer has no name	{}: a camada não tem nome
+{}: the level comes from the place in the pattern, not from the designation	{}: o nível resulta da posição no padrão, não da designação
 {}: the lightning protection has no earth electrode	{}: a proteção contra descargas atmosféricas não tem eletrodo de aterramento
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos

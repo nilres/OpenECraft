@@ -674,6 +674,8 @@ Conductive frame	Ledande stativ
 Conflicts	Konflikter
 Connect an AI service in the settings first.	Anslut först en AI-tjänst i inställningarna.
 Connect an AI service…	Anslut en AI-tjänst…
+Connect free cores to free terminals	Anslut lediga ledare till lediga plintar
+Connect free cores to spare terminals	Anslut lediga ledare till reservplintar
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected to:	Ansluten till:
 Connection classes	Förbindelseklasser
@@ -736,6 +738,8 @@ Copy…	Kopiera…
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
+Cores connected to free terminals: {}.	Ledare anslutna till lediga plintar: {}.
+Cores connected: {}, new spare terminals: {}.	Anslutna ledare: {}, nya reservplintar: {}.
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
 Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
@@ -854,6 +858,7 @@ Delete shaft	Ta bort schakt
 Delete stair	Ta bort trappa
 Delete string	Ta bort sträng
 Delete template	Ta bort mall
+Delete terminal	Ta bort plint
 Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
 Delete the property and all its values	Ta bort egenskapen och alla dess värden
@@ -884,6 +889,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations	Beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
 Device box with corners	Apparatbox med hörn
@@ -1053,6 +1059,8 @@ Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Varje ledig ledare får en ny reservplint på kabelns båda plintrader, att placera senare
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Varje ledig ledare hamnar på en plint på båda raderna som ännu inte är på någon sida och som inget är anslutet till
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
@@ -1120,6 +1128,7 @@ Evenness	Störst genom minst
 Every change of the assistant is an undo step of its own	Varje ändring från assistenten är ett eget ångringssteg
 Every command of the editor and of the plugins by name	Alla kommandon i redigeraren och i plugins efter namn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
+Every designation is a terminal of its own	Varje beteckning är en egen plint
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Varje fil som reparationen ändrar kopieras först bredvid projektmappen. Alla andra filer förblir som de är.
 Every hole and cutout is made as drawn.	Varje hål och urtag görs som det är ritat.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
@@ -1310,6 +1319,8 @@ Generate pages from macros by options and rules	Generera sidor från makron utif
 Generate report pages per strip, plug, cable or device	Generera rapportsidor per plintrad, kontaktdon, kabel eller apparat
 Generate schematic from this page	Generera kretsschema från den här sidan
 Generate single-line diagram	Generera enlinjeschema
+Generate terminals	Skapa plintar
+Generate terminals…	Skapa plintar…
 Generated by the configurator	Genererad av konfiguratorn
 Generated page – edit via page properties	Genererad sida – redigera via sidegenskaperna
 Generates the pages of all report blocks again	Genererar sidorna för alla rapportblock på nytt
@@ -1959,6 +1970,7 @@ New symbol	Ny symbol
 New tag for {}	Ny beteckning för {}
 New terminal strip	Ny plintrad
 New terminal strip…	Ny plintrad…
+New terminals of {}, to be placed from the navigator later	Nya plintar för {}, placeras senare från navigatorn
 New title block	Nytt ritningshuvud
 New token	Ny token
 New tool	Nytt verktyg
@@ -2006,6 +2018,7 @@ No fault	Inget fel
 No field cables: place the enclosures and field devices at nodes of the route network.	Inga fältkablar: placera kapslingarna och fältapparaterna vid noder i kabelvägsnätet.
 No filter fans: an air/air heat exchanger or a cooling unit	Inga filterfläktar: en luft/luft-värmeväxlare eller ett kylaggregat
 No free place is left for {} in this enclosure	Det finns ingen ledig plats kvar för {} i denna kapsling
+No free terminal of their kind on both strips for the cores {}	Ingen ledig plint av deras slag på båda raderna för ledarna {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Inget markmonterat solcellsfält ännu: rader av lutade bord på nedslagna stolpar på tomten.
 No gesture	Ingen gest
 No harnesses defined.	Inga kabelstammar definierade.
@@ -2118,6 +2131,7 @@ Number devices	Numrera apparater
 Number of points	Antal punkter
 Number of recently used entries	Antal senast använda poster
 Number of rungs	Antal stegpinnar
+Number of terminals	Antal plintar
 Number prefix	Nummerprefix
 Number the parts	Numrera artiklarna
 Number wires	Numrera ledningar
@@ -2257,6 +2271,7 @@ Origin z	Ursprung z
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
+Otherwise the designations are the levels of one terminal	Annars är beteckningarna våningarna i en plint
 Out since {} (pages locked)	Utlyft sedan {} (sidorna är låsta)
 Outer diameter (e.g. 8 mm) or DN	Ytterdiameter (t.ex. 8 mm) eller DN
 Outer walls	Ytterväggar
@@ -3008,6 +3023,7 @@ Shafts	Schakt
 Share of the capacity kept free for later additions	Andel av kapaciteten som hålls ledig för senare tillägg
 Share of the working plane that has it	Den andel av arbetsplanet som har det
 Shared project {} – revision {}, user {}	Delat projekt {} – revision {}, användare {}
+Shield cores left free: {}	Skärmledare som lämnats lediga: {}
 Shield pigtail	Skärm-pigtail
 Shielded	Skärmad
 Shielded analogue cables	Skärmade analogkablar
@@ -3313,6 +3329,7 @@ Terminal number, PLC address, potential name …	Plintnummer, PLC-adress, potent
 Terminal strips, plugs and PLC cards keep their tags	Plintrader, kontaktdon och PLC-kort behåller sina beteckningar
 Terminals and pins	Plintar och stift
 Terminals at least	Plintar minst
+Terminals by a numbering pattern, to be placed later	Plintar enligt ett numreringsmönster, placeras senare
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Plintar med samma bygelnummer är byglade (samma potential). Reservplintar räknas i stycklistan.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termer åtskilda med ';': nyckel=värde (lika med), nyckel~text (innehåller) eller text var som helst
 Test connection	Testa anslutning
@@ -3340,6 +3357,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
+The cable has no free core to connect.	Kabeln har ingen ledig ledare att ansluta.
 The cable whose shield this symbol connects	Kabeln vars skärm denna symbol ansluter
 The cables are still being routed: their weight may change	Kablarna dras fortfarande: deras vikt kan ändras
 The change request is gone	Ändringsbegäran finns inte längre
@@ -3657,6 +3675,7 @@ This representation has no drawing to place	Den här representationen har ingen 
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Den första plintens beteckningar, åtskilda med kommatecken, den nedersta våningen först: 1, 1a, 1b, 1PE. Deras första nummer räknas upp. Ett intervall i slutet säger hur många: 1, 1a, 1b, 1PE, 2-4PE eller 1-6.
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten
@@ -4163,6 +4182,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	{} kunde inte importeras.
 {} could not be removed from the browser: {}	{} kunde inte tas bort från webbläsaren: {}
 {} could not be repaired.	{} kunde inte repareras.
+{} designations:	{} beteckningar:
 {} details	{} detaljer
 {} device descriptions imported	{} enhetsbeskrivningar importerade
 {} devices	{} enheter

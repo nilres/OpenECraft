@@ -674,6 +674,8 @@ Conductive frame	Rama przewodząca
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Najpierw połącz usługę AI w ustawieniach.
 Connect an AI service…	Połącz usługę AI…
+Connect free cores to free terminals	Podłącz wolne żyły do wolnych zacisków
+Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
 Connection classes	Klasy połączeń
@@ -736,6 +738,8 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Cores connected to free terminals: {}.	Żyły podłączone do wolnych zacisków: {}.
+Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
@@ -854,6 +858,7 @@ Delete shaft	Usuń szyb
 Delete stair	Usuń schody
 Delete string	Usuń łańcuch
 Delete template	Usuń szablon
+Delete terminal	Usuń zacisk
 Delete the group	Usuń grupę
 Delete the layer; its items move to the default layer	Usuń warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Delete the property and all its values	Usuń właściwość wraz ze wszystkimi wartościami
@@ -884,6 +889,7 @@ Description {}	Opis {}
 Descriptions	Opisy
 Deselect	Usuń zaznaczenie
 Designation side	Strona oznaczenia
+Designations	Oznaczenia
 Designations separated by blanks; empty: those of the symbol	Oznaczenia rozdzielone spacjami; puste: oznaczenia symbolu
 Destination: each end shows the connection point at the other end	Cel: każdy koniec pokazuje punkt połączenia na drugim końcu
 Device box with corners	Skrzynka urządzenia z narożnikami
@@ -1053,6 +1059,8 @@ Duct fill limit	Graniczne wypełnienie kanału
 Duplicate	Duplikuj
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Każda wolna żyła trafia na obu listwach na zacisk, który nie jest jeszcze na żadnej stronie i do którego nic nie jest podłączone
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
@@ -1120,6 +1128,7 @@ Evenness	Stosunek największej do najmniejszej
 Every change of the assistant is an undo step of its own	Każda zmiana asystenta to osobny krok cofania
 Every command of the editor and of the plugins by name	Każde polecenie edytora i wtyczek według nazwy
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
+Every designation is a terminal of its own	Każde oznaczenie jest osobnym zaciskiem
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Każdy plik zmieniany przez naprawę jest najpierw kopiowany obok folderu projektu. Wszystkie inne pliki pozostają bez zmian.
 Every hole and cutout is made as drawn.	Każdy otwór i każde wycięcie jest wykonywane zgodnie z rysunkiem.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
@@ -1310,6 +1319,8 @@ Generate pages from macros by options and rules	Generuj strony z makr według op
 Generate report pages per strip, plug, cable or device	Generuj strony raportów dla każdej listwy, wtyku, kabla lub urządzenia
 Generate schematic from this page	Generuj schemat elektryczny z tej strony
 Generate single-line diagram	Generuj schemat jednokreskowy
+Generate terminals	Generuj zaciski
+Generate terminals…	Generuj zaciski…
 Generated by the configurator	Wygenerowane przez konfigurator
 Generated page – edit via page properties	Strona wygenerowana – edytuj we właściwościach strony
 Generates the pages of all report blocks again	Ponownie generuje strony wszystkich bloków raportów
@@ -1960,6 +1971,7 @@ New symbol	Nowy symbol
 New tag for {}	Nowe oznaczenie dla {}
 New terminal strip	Nowa listwa zaciskowa
 New terminal strip…	Nowa listwa zaciskowa…
+New terminals of {}, to be placed from the navigator later	Nowe zaciski {}, do późniejszego umieszczenia z nawigatora
 New title block	Nowa tabliczka rysunkowa
 New token	Nowy token
 New tool	Nowe narzędzie
@@ -2007,6 +2019,7 @@ No fault	Brak usterki
 No field cables: place the enclosures and field devices at nodes of the route network.	Brak kabli obiektowych: umieść obudowy i urządzenia obiektowe w węzłach sieci tras.
 No filter fans: an air/air heat exchanger or a cooling unit	Bez wentylatorów z filtrem: wymiennik ciepła powietrze/powietrze lub chłodziarka
 No free place is left for {} in this enclosure	W tej obudowie nie ma już wolnego miejsca na {}
+No free terminal of their kind on both strips for the cores {}	Brak wolnego zacisku ich rodzaju na obu listwach dla żył {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Jeszcze brak naziemnego pola PV: rzędy pochylonych stołów na wbijanych słupach na działce.
 No gesture	Brak gestu
 No harnesses defined.	Nie zdefiniowano wiązek.
@@ -2119,6 +2132,7 @@ Number devices	Numeruj urządzenia
 Number of points	Liczba punktów
 Number of recently used entries	Liczba ostatnio używanych wpisów
 Number of rungs	Liczba szczebli
+Number of terminals	Liczba zacisków
 Number prefix	Prefiks numeru
 Number the parts	Ponumeruj artykuły
 Number wires	Numeruj przewody
@@ -2258,6 +2272,7 @@ Origin z	Początek z
 Other service (OpenAI compatible)	Inna usługa (zgodna z OpenAI)
 Other values ({})	Inne wartości ({})
 Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razie z planu instalacji lub obok innych szeregów szaf
+Otherwise the designations are the levels of one terminal	W przeciwnym razie oznaczenia są poziomami jednego zacisku
 Out since {} (pages locked)	Wydzielony od {} (strony zablokowane)
 Outer diameter (e.g. 8 mm) or DN	Średnica zewnętrzna (np. 8 mm) lub DN
 Outer walls	Ściany zewnętrzne
@@ -3009,6 +3024,7 @@ Shafts	Szyby
 Share of the capacity kept free for later additions	Część pojemności pozostawiona wolna na późniejsze rozbudowy
 Share of the working plane that has it	Udział płaszczyzny roboczej, który je ma
 Shared project {} – revision {}, user {}	Projekt współdzielony {} – rewizja {}, użytkownik {}
+Shield cores left free: {}	Żyły ekranu pozostawione wolne: {}
 Shield pigtail	Pigtail ekranu
 Shielded	Ekranowany
 Shielded analogue cables	Ekranowane kable analogowe
@@ -3314,6 +3330,7 @@ Terminal number, PLC address, potential name …	Numer zacisku, adres PLC, nazwa
 Terminal strips, plugs and PLC cards keep their tags	Listwy zaciskowe, wtyki i karty PLC zachowują swoje oznaczenia
 Terminals and pins	Zaciski i piny
 Terminals at least	Zaciski co najmniej
+Terminals by a numbering pattern, to be placed later	Zaciski według wzorca numeracji, do późniejszego umieszczenia
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Zaciski o tym samym numerze mostka są zmostkowane (ten sam potencjał). Zaciski rezerwowe są liczone w zestawieniu materiałów.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Terminy rozdzielone znakiem ';': klucz=wartość (równe), klucz~tekst (zawiera) lub tekst w dowolnym miejscu
 Test connection	Testuj połączenie
@@ -3341,6 +3358,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Przeglądarka nie ma pliku ustawień: środowisko zachowuje ustawienie domyślne programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
 The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
+The cable has no free core to connect.	Kabel nie ma wolnej żyły do podłączenia.
 The cable whose shield this symbol connects	Kabel, którego ekran podłącza ten symbol
 The cables are still being routed: their weight may change	Trasy kabli są jeszcze wyznaczane: ich masa może się zmienić
 The change request is gone	Wniosek o zmianę już nie istnieje
@@ -3658,6 +3676,7 @@ This representation has no drawing to place	Ta reprezentacja nie ma rysunku do u
 This value is no longer followed	Ta wartość nie jest już śledzona
 This value is set by hand	Ta wartość jest ustawiona ręcznie
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	To okno pokazuje panele kilku projektów: upuść projekt na okno główne lub na okno projektu
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Oznaczenia pierwszego zacisku, rozdzielone przecinkami, najpierw dolny poziom: 1, 1a, 1b, 1PE. Ich pierwszy numer rośnie. Zakres na końcu mówi, ile ich jest: 1, 1a, 1b, 1PE, 2-4PE lub 1-6.
 Three fingers	Trzy palce
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tutaj muszą spotkać się trzy przewody: jeden w jego kierunku i dwa poprzeczne. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciowy w punkcie zasilania
@@ -4168,6 +4187,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	Nie udało się zaimportować {}.
 {} could not be removed from the browser: {}	Nie udało się usunąć {} z przeglądarki: {}
 {} could not be repaired.	Nie udało się naprawić {}.
+{} designations:	Oznaczenia ({}):
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}

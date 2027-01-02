@@ -254,6 +254,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("place_cable_core", json!({ "page": "1", "x": 100, "y": 100, "cable": "-W1" }));
     c.prj = a_wire_beside_the_cable();
     c.step("collect_cable_connections", json!({ "cable": "-W1" }));
+    c.prj = two_strips();
+    c.step("connect_spare_cores", json!({ "cable": "-W1" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1570,6 +1572,54 @@ fn a_shield_point_is_placed_and_bound() {
     assert!(s.project().unwrap().pages[1].symbols.iter().filter(|s| s.is_shield_point()).all(|s| s.pins == ["Braid"]));
 }
 
+/// The cable -W1 of four cores between -X1 and -X2, two of them drawn.
+fn two_strips() -> Project {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2 3 GNYE", "1.5 mm²", 5.0);
+    for (i, core) in ["1", "2"].into_iter().enumerate() {
+        let x = 60.0 + 20.0 * i as f32;
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", core), k.sym("term", x, 150.0, "-X2", core));
+        let id = k.wire_at((a, 1), (b, 0));
+        let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
+        w.set_cable("-W1");
+        w.core = core.into();
+    }
+    let mut prj = k.prj;
+    openecraft_core::line::migrate(&mut prj);
+    prj
+}
+
+#[test]
+fn free_cores_are_connected_to_spare_terminals_in_one_step() {
+    let mut s = crate::builtin::testing::with_project(two_strips());
+    let dry = run(&mut s, "connect_spare_cores", json!({ "cable": "-W1", "dry_run": true })).unwrap();
+    assert_eq!(dry["connected"], json!([{ "core": "3", "terminals": ["3", "3"], "pe": false }, { "core": "GNYE", "terminals": ["4", "4"], "pe": true }]));
+    assert_eq!(s.project().unwrap().unplaced_functions().count(), 0, "a dry run changes nothing");
+    assert_eq!(run(&mut s, "connect_spare_cores", json!({ "cable": "-W1" })).unwrap(), dry);
+    assert_eq!(s.project().unwrap().unplaced_functions().count(), 4);
+    let cores = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert!(cores["cores"][0]["spare_terminals"].is_null() && cores["cores"][3]["spare_terminals"][1].as_str().unwrap().starts_with("-X2:4"), "{cores}");
+    let back = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    assert_eq!(openecraft_core::line::unplaced(&back), openecraft_core::line::unplaced(s.project().unwrap()));
+    assert_eq!(run(&mut s, "connect_spare_cores", json!({ "cable": "-W1" })).unwrap()["connected"], json!([]));
+    assert!(run(&mut s, "connect_spare_cores", json!({ "cable": "-W9" })).unwrap_err().contains("No cable"));
+}
+
+#[test]
+fn free_cores_go_on_the_free_terminals_of_the_strips() {
+    let mut s = crate::builtin::testing::with_project(two_strips());
+    let free = json!({ "cable": "-W1", "free_terminals": true });
+    let none = run(&mut s, "connect_spare_cores", free.clone()).unwrap();
+    assert_eq!((&none["connected"], &none["without_terminal"]), (&json!([]), &json!(["3", "GNYE"])));
+    for strip in ["-X1", "-X2"] {
+        run(&mut s, "generate_terminals", json!({ "strip": strip, "designations": "8" })).unwrap();
+    }
+    let done = run(&mut s, "connect_spare_cores", free).unwrap();
+    assert_eq!(done["connected"], json!([{ "core": "3", "terminals": ["8", "8"], "pe": false }]));
+    assert_eq!(done["without_terminal"], json!(["GNYE"]));
+    assert_eq!(s.project().unwrap().unplaced_functions().count(), 2);
+}
+
 /// F09.10: a line drawn by hand takes the cores of the standard cable, not its part.
 #[test]
 fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
@@ -1595,23 +1645,6 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     let cable = s.project().unwrap().cable(done["cable"].as_str().unwrap()).unwrap().clone();
     assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
-}
-
-/// The cable -W1 of four cores between -X1 and -X2, two of them drawn.
-fn two_strips() -> Project {
-    let mut k = openecraft_core::testkit::Kit::new();
-    k.cable("-W1", "1 2 3 GNYE", "1.5 mm²", 5.0);
-    for (i, core) in ["1", "2"].into_iter().enumerate() {
-        let x = 60.0 + 20.0 * i as f32;
-        let (a, b) = (k.sym("term", x, 60.0, "-X1", core), k.sym("term", x, 150.0, "-X2", core));
-        let id = k.wire_at((a, 1), (b, 0));
-        let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
-        w.set_cable("-W1");
-        w.core = core.into();
-    }
-    let mut prj = k.prj;
-    openecraft_core::line::migrate(&mut prj);
-    prj
 }
 
 /// [`two_strips`] with a third wire between the strips that is on no cable.

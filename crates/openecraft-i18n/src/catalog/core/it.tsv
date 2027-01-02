@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
 A template writes programs of sheets, not of copper bars	Un modello scrive programmi per le lamiere, non per le barre di rame
+A terminal has at most {} levels	Un morsetto ha al massimo {} livelli
 A text of {} is closer than {} mm to a text of {}	Un testo di {} è a meno di {} mm da un testo di {}
 A text of {} is {} mm high, less than the least height of {} mm	Un testo di {} è alto {} mm, meno dell'altezza più piccola di {} mm
 A text of {} is {} mm high, less than {} mm	Un testo di {} è alto {} mm, meno di {} mm
@@ -199,6 +200,7 @@ Beacon, rotating	Lampeggiante rotante
 Bedroom	Camera da letto
 Belongs to	Appartiene a
 Bends	Curve
+Between 1 and {} terminals can be generated at once	Si possono generare da 1 a {} morsetti alla volta
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Tra sezione e numero di pagina: niente o un carattere che non sia lettera, cifra, spazio o /
 Bimetal switch NC	Interruttore bimetallico NC
 Bimetal switch NO	Interruttore bimetallico NA
@@ -889,6 +891,8 @@ Generic digital module 8 inputs / 8 outputs	Modulo digitale generico 8 ingressi 
 Generic digital output module 16 channels	Modulo di uscite digitali generico 16 canali
 Generic digital output module 8 channels	Modulo di uscite digitali generico 8 canali
 Generic function	Funzione generica
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Indicare almeno una designazione, ad es. 1 oppure 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Indicare un intervallo oppure il numero di morsetti
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	L'abbagliamento non viene valutato: un apparecchio di illuminazione ha una superficie luminosa superiore a 1,5 m², più grande di quelle per cui è previsto l'indice
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	L'abbagliamento non viene valutato: un apparecchio di illuminazione ha una superficie luminosa inferiore a 0,005 m², più piccola di quelle per cui è previsto l'indice
 Glare is not rated: a luminaire lights the room by way of the ceiling	L'abbagliamento non viene valutato: un apparecchio di illuminazione illumina il locale tramite il soffitto
@@ -2486,6 +2490,7 @@ The next free id is already in use	Il prossimo ID libero è già in uso
 The node {} does not lie between two segments	Il nodo {} non si trova tra due segmenti
 The node {} has connectors: its segments end there	Il nodo {} ha connettori: i suoi segmenti terminano lì
 The number of the simulation step is too large: {}	Il numero del passo di simulazione è troppo grande: {}
+The number of {} is too large to count up	Il numero di {} è troppo grande per essere incrementato
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di numerazione del tipo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
@@ -3003,6 +3008,7 @@ yellow	giallo
 {} % on half of the working plane	{} % su metà del piano di lavoro
 {} % on half of the working plane: {} lx at {} lx outside	{} % su metà del piano di lavoro: {} lx con {} lx all'esterno
 {} (multi-line)	{} (multifilare)
+{} (not placed)	{} (non posizionato)
 {} (rear)	{} (retro)
 {} (routed)	{} (instradato)
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
@@ -3048,6 +3054,7 @@ yellow	giallo
 {} has no door or window {}	{} non ha porta né finestra {}
 {} has no input or output {}	{} non ha alcun ingresso o uscita {}
 {} has no input {}	{} non ha alcun ingresso {}
+{} has no number to count up	{} non ha un numero da incrementare
 {} has no part {}	{} non ha l'articolo {}
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ha il progetto aperto con OpenECraft {} (versione di connessione {}), questo programma è OpenECraft {} (versione di connessione {}): tutti coloro che condividono la cartella devono usare la stessa versione
@@ -3200,6 +3207,7 @@ yellow	giallo
 {}: auxiliary function(s) without main function	{}: funzioni ausiliarie senza funzione principale
 {}: block {} has no terminal on level {}	{}: il blocco {} non ha morsetti al livello {}
 {}: block {} has two terminals on level {}	{}: il blocco {} ha due morsetti al livello {}
+{}: both ends are on the strip {}	{}: entrambe le estremità sono sulla morsettiera {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: potere di interruzione {} kA inferiore alla corrente di cortocircuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalina a {} mm riempita al {} % (limite {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canalina a {} mm troppo piccola: i suoi {} fili non possono essere posati uno accanto all'altro
@@ -3237,6 +3245,7 @@ yellow	giallo
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: i fori di {} e {} su {} sono troppo vicini ({} mm di nervatura, almeno {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: punto caldo di circa {} °C a x = {} mm, y = {} mm della piastra di montaggio (temperatura interna al massimo {} °C)
 {}: invalid value \"{}\" ({})	{}: valore non valido \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: i conduttori collegano più coppie di morsettiere
 {}: jumper {} connects terminals of different parts	{}: il ponticello {} collega morsetti di articoli diversi
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: il ponticello {} collega morsetti su livelli diversi; usa un ponticello a filo
 {}: jumper {} crosses an end plate or end bracket	{}: il ponticello {} attraversa un coperchio terminale o un supporto terminale
@@ -3257,6 +3266,7 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nessun conduttore collega ancora due morsettiere; disegnare prima un collegamento del cavo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato
@@ -3310,6 +3320,7 @@ yellow	giallo
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: il morsetto {} ha nel file del progetto un livello che non è da 1 a 9; conta come nessun livello
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: il morsetto {} è sul blocco di un morsetto che non è nella morsettiera
 {}: terminal {} uses {} levels, its part {} has {}	{}: il morsetto {} usa {} livelli, il suo articolo {} ne ha {}
+{}: terminal {} would be there twice	{}: il morsetto {} sarebbe presente due volte
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: i morsetti {} sono a {} mm dal pavimento, sono richiesti almeno {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: il modello 3D di {} misura {} mm, l'armadio {} mm: non viene usato, la vista 3D mostra pareti semplici
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: il sistema di sbarre con {} barre unisce {} conduttori ({}): cortocircuito
@@ -3339,6 +3350,7 @@ yellow	giallo
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: la cronologia del progetto non è leggibile per intero e il progetto potrebbe aver rimosso l'elemento. Viene preso solo se lo si sceglie
 {}: the labels of the two symbols differ	{}: le etichette dei due simboli sono diverse
 {}: the layer has no name	{}: il livello non ha nome
+{}: the level comes from the place in the pattern, not from the designation	{}: il livello deriva dal posto nello schema, non dalla designazione
 {}: the lightning protection has no earth electrode	{}: la protezione contro i fulmini non ha dispersore
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
 {}: the module {} of PV array {} has no electrical data	{}: il modulo {} del campo fotovoltaico {} non ha dati elettrici

@@ -296,6 +296,21 @@ impl App {
         }
     }
 
+    /// Generate terminals: the pattern with the designations it gives.
+    pub(super) fn generate_terminals_dialog(&mut self, ctx: &egui::Context) {
+        let Some(mut dialog) = self.eng.generate.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Generate terminals"), "generate_terminals", None);
+        let (mut args, mut cancel) = (None, false);
+        window.resizable(false).show(ctx, |ui| {
+            args = dialog.ui(ui, &self.session.prj);
+            cancel = ui.button(tr("Cancel")).clicked();
+        });
+        let made = args.and_then(|args| self.named_step(ctx, "generate_terminals", args)).is_some();
+        if !(made || cancel || esc) {
+            self.eng.generate = Some(dialog);
+        }
+    }
+
     /// A spare terminal at the end of `strip`, to be placed from the Strips / plugs navigator.
     pub(super) fn add_spare_terminal(&mut self, ctx: &egui::Context, strip: &str) {
         if let Some(out) = self.named_step(ctx, "add_spare_terminal", serde_json::json!({ "strip": strip })) {

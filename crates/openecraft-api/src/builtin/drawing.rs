@@ -1936,9 +1936,12 @@ fn create_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String
 
 fn delete_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
-    let gone = prj.take_unplaced(id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)))?;
-    prj.property_rows.remove_where(|o| o == id);
-    Ok(json!({ "deleted": id, "tag": gone.tag }))
+    let Some(tag) = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone()) else {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)));
+    };
+    // A strip placed whole in the panel layout takes the length without the terminal.
+    panel::refitting(prj, &tag, |prj| placement_ops::delete_unplaced(prj, id))?;
+    Ok(json!({ "deleted": id, "tag": tag }))
 }
 
 fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {

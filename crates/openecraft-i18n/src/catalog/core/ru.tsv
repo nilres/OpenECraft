@@ -74,6 +74,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
 A template writes programs of sheets, not of copper bars	Шаблон записывает программы для листов, а не для медных шин
+A terminal has at most {} levels	У клеммы не более {} уровней
 A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Высота текста {} равна {} мм, меньше наименьшей высоты {} мм
 A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
@@ -196,6 +197,7 @@ Beacon, rotating	Проблесковый маячок
 Bedroom	Спальня
 Belongs to	Относится к
 Bends	Изгибы
+Between 1 and {} terminals can be generated at once	За один раз можно создать от 1 до {} клемм
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Между разделом и номером листа: ничего или один символ, не являющийся буквой, цифрой, пробелом или /
 Bimetal switch NC	Биметаллический выключатель, размыкающий контакт
 Bimetal switch NO	Биметаллический выключатель, замыкающий контакт
@@ -886,6 +888,8 @@ Generic digital module 8 inputs / 8 outputs	Типовой дискретный 
 Generic digital output module 16 channels	Типовой модуль дискретных выходов, 16 каналов
 Generic digital output module 8 channels	Типовой модуль дискретных выходов, 8 каналов
 Generic function	Общая функция
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Укажите хотя бы одно обозначение, например 1 или 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Укажите либо диапазон, либо количество клемм
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Блескость не оценивается: светящаяся площадь светильника больше 1.5 m², больше, чем рассчитана оценка
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Блескость не оценивается: светящаяся площадь светильника меньше 0.005 m², меньше, чем рассчитана оценка
 Glare is not rated: a luminaire lights the room by way of the ceiling	Блескость не оценивается: светильник освещает помещение через потолок
@@ -2476,6 +2480,7 @@ The next free id is already in use	Следующий свободный иде�
 The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
 The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
+The number of {} is too large to count up	Номер в {} слишком велик для увеличения
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерации вида {} взята из стандарта {}: чтобы изменить схему проекта, удалите её из стандарта или уберите стандарт из списка
@@ -2992,6 +2997,7 @@ yellow	жёлтый
 {} % on half of the working plane	{} % на половине рабочей плоскости
 {} % on half of the working plane: {} lx at {} lx outside	{} % на половине рабочей плоскости: {} lx при {} lx снаружи
 {} (multi-line)	{} (многолинейная)
+{} (not placed)	{} (не размещена)
 {} (rear)	{} (сзади)
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
@@ -3037,6 +3043,7 @@ yellow	жёлтый
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
+{} has no number to count up	В {} нет номера для увеличения
 {} has no part {}	У {} нет изделия {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
@@ -3186,6 +3193,7 @@ yellow	жёлтый
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
 {}: block {} has no terminal on level {}	{}: в блоке {} нет клеммы на ярусе {}
 {}: block {} has two terminals on level {}	{}: в блоке {} две клеммы на ярусе {}
+{}: both ends are on the strip {}	{}: оба конца на клеммной колодке {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: отключающая способность {} kA ниже тока короткого замыкания {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельный канал на {} мм заполнен на {} % (предел {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: кабельный канал на {} мм слишком мал: его {} проводов нельзя проложить рядом друг с другом
@@ -3223,6 +3231,7 @@ yellow	жёлтый
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: отверстия {} и {} на {} расположены слишком близко (перемычка {} мм, требуется не менее {} мм)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: горячая точка около {} °C при x = {} мм, y = {} мм монтажной панели (внутренняя температура не более {} °C)
 {}: invalid value \"{}\" ({})	{}: недопустимое значение «{}» ({})
+{}: its cores run between several pairs of terminal strips	{}: жилы соединяют несколько пар клеммных колодок
 {}: jumper {} connects terminals of different parts	{}: перемычка {} соединяет клеммы разных изделий
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: перемычка {} соединяет клеммы на разных ярусах; используйте проволочную перемычку
 {}: jumper {} crosses an end plate or end bracket	{}: перемычка {} пересекает концевую крышку или концевой держатель
@@ -3243,6 +3252,7 @@ yellow	жёлтый
 {}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ни одна жила ещё не соединяет две клеммные колодки; сначала начертите одно соединение кабеля
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено
@@ -3296,6 +3306,7 @@ yellow	жёлтый
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клемма {} стоит на блоке клеммы, которой нет на колодке
 {}: terminal {} uses {} levels, its part {} has {}	{}: клемма {} занимает ярусов: {}, а у её изделия {}: {}
+{}: terminal {} would be there twice	{}: клемма {} была бы там дважды
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} имеет размер {} мм, корпус {} мм: она не используется, 3D-вид показывает простые стенки
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система сборных шин с {} шинами соединяет {} проводника ({}): короткое замыкание
@@ -3325,6 +3336,7 @@ yellow	жёлтый
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: историю проекта нельзя прочитать полностью, и проект мог удалить этот элемент. Он берётся, только если вы его выберете
 {}: the labels of the two symbols differ	{}: метки двух символов различаются
 {}: the layer has no name	{}: у слоя нет имени
+{}: the level comes from the place in the pattern, not from the designation	{}: уровень определяется местом в шаблоне, а не обозначением
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных

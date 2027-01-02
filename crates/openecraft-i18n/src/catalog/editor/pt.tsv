@@ -673,6 +673,8 @@ Conductive frame	Estrutura condutora
 Conflicts	Conflitos
 Connect an AI service in the settings first.	Primeiro conecte um serviço de IA nas configurações.
 Connect an AI service…	Conectar um serviço de IA…
+Connect free cores to free terminals	Conectar condutores livres a bornes livres
+Connect free cores to spare terminals	Conectar condutores livres a bornes de reserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected to:	Conectado a:
 Connection classes	Classes de conexão
@@ -735,6 +737,8 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
+Cores connected: {}, new spare terminals: {}.	Condutores conectados: {}, novos bornes de reserva: {}.
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
@@ -853,6 +857,7 @@ Delete shaft	Excluir shaft
 Delete stair	Excluir escada
 Delete string	Excluir string
 Delete template	Excluir modelo
+Delete terminal	Excluir borne
 Delete the group	Excluir o grupo
 Delete the layer; its items move to the default layer	Excluir a camada; seus itens passam para a camada padrão
 Delete the property and all its values	Excluir a propriedade e todos os seus valores
@@ -883,6 +888,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations	Designações
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Destination: each end shows the connection point at the other end	Destino: cada extremidade mostra o ponto de conexão da outra extremidade
 Device box with corners	Caixa de dispositivo com cantos
@@ -1052,6 +1058,8 @@ Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Cada condutor livre recebe um novo borne de reserva nas duas réguas de bornes do cabo, a posicionar mais tarde
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -1119,6 +1127,7 @@ Evenness	Uniformidade
 Every change of the assistant is an undo step of its own	Cada alteração do assistente é um passo de desfazer próprio
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
+Every designation is a terminal of its own	Cada designação é um borne próprio
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Cada arquivo que a reparação altera é primeiro copiado para junto da pasta do projeto. Todos os outros arquivos ficam como estão.
 Every hole and cutout is made as drawn.	Cada furo e cada recorte é feito como desenhado.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
@@ -1309,6 +1318,8 @@ Generate pages from macros by options and rules	Gerar páginas a partir de macro
 Generate report pages per strip, plug, cable or device	Gerar páginas de relatório por régua, plugue, cabo ou dispositivo
 Generate schematic from this page	Gerar esquema elétrico a partir desta página
 Generate single-line diagram	Gerar diagrama unifilar
+Generate terminals	Gerar bornes
+Generate terminals…	Gerar bornes…
 Generated by the configurator	Gerado pelo configurador
 Generated page – edit via page properties	Página gerada – edite pelas propriedades da página
 Generates the pages of all report blocks again	Gera novamente as páginas de todos os blocos de relatório
@@ -1958,6 +1969,7 @@ New symbol	Novo símbolo
 New tag for {}	Novo identificador para {}
 New terminal strip	Nova régua de bornes
 New terminal strip…	Nova régua de bornes…
+New terminals of {}, to be placed from the navigator later	Novos bornes de {}, a posicionar mais tarde pelo navegador
 New title block	Nova legenda
 New token	Novo token
 New tool	Nova ferramenta
@@ -2005,6 +2017,7 @@ No fault	Sem falha
 No field cables: place the enclosures and field devices at nodes of the route network.	Nenhum cabo de campo: posicione os gabinetes e dispositivos de campo em nós da rede de rotas.
 No filter fans: an air/air heat exchanger or a cooling unit	Sem ventiladores com filtro: um trocador de calor ar/ar ou uma unidade de resfriamento
 No free place is left for {} in this enclosure	Não resta nenhum lugar livre para {} neste gabinete
+No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ainda nenhum arranjo FV no solo: fileiras de mesas inclinadas sobre estacas cravadas no terreno.
 No gesture	Nenhum gesto
 No harnesses defined.	Nenhum chicote definido.
@@ -2117,6 +2130,7 @@ Number devices	Numerar dispositivos
 Number of points	Número de pontos
 Number of recently used entries	Número de entradas usadas recentemente
 Number of rungs	Número de degraus
+Number of terminals	Número de bornes
 Number prefix	Prefixo de número
 Number the parts	Numerar as peças
 Number wires	Numerar fios
@@ -2256,6 +2270,7 @@ Origin z	Origem z
 Other service (OpenAI compatible)	Outro serviço (compatível com OpenAI)
 Other values ({})	Outros valores ({})
 Otherwise from the plant layout, or next to the other line-ups	Caso contrário, a partir do layout da planta ou ao lado das outras fileiras
+Otherwise the designations are the levels of one terminal	Caso contrário, as designações são os níveis de um borne
 Out since {} (pages locked)	Retirado desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Diâmetro externo (por exemplo, 8 mm) ou DN
 Outer walls	Paredes externas
@@ -3007,6 +3022,7 @@ Shafts	Shafts
 Share of the capacity kept free for later additions	Parcela da capacidade mantida livre para futuras ampliações
 Share of the working plane that has it	Parcela do plano de trabalho que o atinge
 Shared project {} – revision {}, user {}	Projeto compartilhado {} – revisão {}, usuário {}
+Shield cores left free: {}	Condutores de blindagem que ficam livres: {}
 Shield pigtail	Rabicho da blindagem
 Shielded	Blindado
 Shielded analogue cables	Cabos analógicos blindados
@@ -3309,6 +3325,7 @@ Terminal number, PLC address, potential name …	Número do borne, endereço de 
 Terminal strips, plugs and PLC cards keep their tags	Réguas de bornes, plugues e cartões de CLP mantêm seus identificadores
 Terminals and pins	Bornes e pinos
 Terminals at least	Bornes no mínimo
+Terminals by a numbering pattern, to be placed later	Bornes segundo um padrão de numeração, a posicionar mais tarde
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Bornes com o mesmo número de ponte são interligados (mesmo potencial). Os bornes de reserva são contados na lista de materiais.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termos separados por ';': chave=valor (igual), chave~texto (contém) ou texto encontrado em qualquer lugar
 Test connection	Testar conexão
@@ -3336,6 +3353,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado
+The cable has no free core to connect.	O cabo não tem nenhum condutor livre para conectar.
 The cable whose shield this symbol connects	O cabo cuja blindagem este símbolo conecta
 The cables are still being routed: their weight may change	Os cabos ainda estão sendo roteados: o peso deles pode mudar
 The change request is gone	A solicitação de alteração não existe mais
@@ -3653,6 +3671,7 @@ This representation has no drawing to place	Esta representação não tem desenh
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	As do primeiro borne, separadas por vírgulas, o nível inferior primeiro: 1, 1a, 1b, 1PE. O primeiro número delas é incrementado. Um intervalo no fim indica quantos: 1, 1a, 1b, 1PE, 2-4PE ou 1-6.
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
@@ -4159,6 +4178,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	Não foi possível importar {}.
 {} could not be removed from the browser: {}	Não foi possível remover {} do navegador: {}
 {} could not be repaired.	Não foi possível reparar {}.
+{} designations:	{} designações:
 {} details	{} detalhes
 {} device descriptions imported	{} descrições de dispositivo importadas
 {} devices	{} dispositivos

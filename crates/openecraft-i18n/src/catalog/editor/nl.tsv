@@ -674,6 +674,8 @@ Conductive frame	Geleidend frame
 Conflicts	Conflicten
 Connect an AI service in the settings first.	Verbind eerst een AI-dienst in de instellingen.
 Connect an AI service…	AI-dienst verbinden…
+Connect free cores to free terminals	Vrije aders op vrije klemmen aansluiten
+Connect free cores to spare terminals	Vrije aders op reserveklemmen aansluiten
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected to:	Verbonden met:
 Connection classes	Verbindingsklassen
@@ -736,6 +738,8 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Cores connected to free terminals: {}.	Op vrije klemmen aangesloten aders: {}.
+Cores connected: {}, new spare terminals: {}.	Aangesloten aders: {}, nieuwe reserveklemmen: {}.
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
@@ -854,6 +858,7 @@ Delete shaft	Schacht verwijderen
 Delete stair	Trap verwijderen
 Delete string	String verwijderen
 Delete template	Sjabloon verwijderen
+Delete terminal	Klem verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
 Delete the property and all its values	Eigenschap met alle waarden verwijderen
@@ -884,6 +889,7 @@ Description {}	Beschrijving {}
 Descriptions	Beschrijvingen
 Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
+Designations	Aanduidingen
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
 Destination: each end shows the connection point at the other end	Bestemming: elk uiteinde toont het aansluitpunt aan het andere uiteinde
 Device box with corners	Apparaatbox met hoeken
@@ -1053,6 +1059,8 @@ Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Elke vrije ader komt op beide stroken op een klem die nog op geen pagina staat en waarop niets is aangesloten
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
@@ -1120,6 +1128,7 @@ Evenness	Gelijkmatigheid
 Every change of the assistant is an undo step of its own	Elke wijziging van de assistent is een eigen stap ongedaan maken
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
+Every designation is a terminal of its own	Elke aanduiding is een eigen klem
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Elk bestand dat de reparatie wijzigt, wordt eerst naast de projectmap gekopieerd. Alle andere bestanden blijven zoals ze zijn.
 Every hole and cutout is made as drawn.	Elk gat en elke uitsparing wordt gemaakt zoals getekend.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
@@ -1310,6 +1319,8 @@ Generate pages from macros by options and rules	Pagina's genereren uit macro's o
 Generate report pages per strip, plug, cable or device	Rapportpagina's genereren per klemmenstrook, stekker, kabel of apparaat
 Generate schematic from this page	Schema genereren uit deze pagina
 Generate single-line diagram	Eenlijnschema genereren
+Generate terminals	Klemmen genereren
+Generate terminals…	Klemmen genereren…
 Generated by the configurator	Gegenereerd door de configurator
 Generated page – edit via page properties	Gegenereerde pagina – bewerken via de pagina-eigenschappen
 Generates the pages of all report blocks again	Genereert de pagina's van alle rapportblokken opnieuw
@@ -1959,6 +1970,7 @@ New symbol	Nieuw symbool
 New tag for {}	Nieuwe aanduiding voor {}
 New terminal strip	Nieuwe klemmenstrook
 New terminal strip…	Nieuwe klemmenstrook…
+New terminals of {}, to be placed from the navigator later	Nieuwe klemmen van {}, later te plaatsen vanuit de navigator
 New title block	Nieuw titelblok
 New token	Nieuw token
 New tool	Nieuw gereedschap
@@ -2006,6 +2018,7 @@ No fault	Geen fout
 No field cables: place the enclosures and field devices at nodes of the route network.	Geen veldkabels: plaats de behuizingen en veldapparaten bij knooppunten van het tracénetwerk.
 No filter fans: an air/air heat exchanger or a cooling unit	Geen filterventilatoren: een lucht/lucht-warmtewisselaar of een koelaggregaat
 No free place is left for {} in this enclosure	Er is geen vrije plaats meer voor {} in deze behuizing
+No free terminal of their kind on both strips for the cores {}	Geen vrije klem van hun soort op beide stroken voor de aders {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Nog geen vrijstaand PV-veld: rijen schuine tafels op geheide palen op het perceel.
 No gesture	Geen gebaar
 No harnesses defined.	Geen kabelbomen gedefinieerd.
@@ -2118,6 +2131,7 @@ Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number of recently used entries	Aantal recent gebruikte items
 Number of rungs	Aantal rungen
+Number of terminals	Aantal klemmen
 Number prefix	Nummervoorvoegsel
 Number the parts	Artikelen nummeren
 Number wires	Draden nummeren
@@ -2257,6 +2271,7 @@ Origin z	Oorsprong z
 Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
+Otherwise the designations are the levels of one terminal	Anders zijn de aanduidingen de niveaus van één klem
 Out since {} (pages locked)	Afgesplitst sinds {} (pagina's vergrendeld)
 Outer diameter (e.g. 8 mm) or DN	Buitendiameter (bijv. 8 mm) of DN
 Outer walls	Buitenwanden
@@ -3008,6 +3023,7 @@ Shafts	Schachten
 Share of the capacity kept free for later additions	Deel van de capaciteit dat vrij blijft voor latere uitbreidingen
 Share of the working plane that has it	Aandeel van het werkvlak dat het haalt
 Shared project {} – revision {}, user {}	Gedeeld project {} – revisie {}, gebruiker {}
+Shield cores left free: {}	Vrij gebleven schermaders: {}
 Shield pigtail	Afschermingspigtail
 Shielded	Afgeschermd
 Shielded analogue cables	Afgeschermde analoge kabels
@@ -3313,6 +3329,7 @@ Terminal number, PLC address, potential name …	Klemnummer, PLC-adres, potentia
 Terminal strips, plugs and PLC cards keep their tags	Klemmenstroken, stekkers en PLC-kaarten behouden hun aanduidingen
 Terminals and pins	Klemmen en pinnen
 Terminals at least	Klemmen minimaal
+Terminals by a numbering pattern, to be placed later	Klemmen volgens een nummerpatroon, later te plaatsen
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Klemmen met hetzelfde brugnummer zijn doorverbonden (dezelfde potentiaal). Reserveklemmen worden in de stuklijst meegeteld.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termen gescheiden door ';': sleutel=waarde (gelijk), sleutel~tekst (bevat) of tekst op een willekeurige plaats
 Test connection	Verbinding testen
@@ -3340,6 +3357,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
+The cable has no free core to connect.	De kabel heeft geen vrije ader om aan te sluiten.
 The cable whose shield this symbol connects	De kabel waarvan dit symbool de afscherming aansluit
 The cables are still being routed: their weight may change	De kabels worden nog gelegd: hun gewicht kan veranderen
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
@@ -3657,6 +3675,7 @@ This representation has no drawing to place	Deze weergave heeft geen tekening om
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dit venster toont deelvensters van meerdere projecten: zet het project neer op het hoofdvenster of op het venster van een project
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Die van de eerste klem, gescheiden door komma's, het onderste niveau eerst: 1, 1a, 1b, 1PE. Hun eerste nummer telt op. Een bereik aan het eind zegt hoeveel: 1, 1a, 1b, 1PE, 2-4PE of 1-6.
 Three fingers	Drie vingers
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Hier moeten drie draden samenkomen: één in zijn richting en twee dwars. Tot dan wordt de verbinding in schemavolgorde geketend.
 Three-phase short-circuit current at the supply point	Driefasige kortsluitstroom op het voedingspunt
@@ -4163,6 +4182,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	{} kon niet worden geïmporteerd.
 {} could not be removed from the browser: {}	{} kon niet uit de browser worden verwijderd: {}
 {} could not be repaired.	{} kon niet worden gerepareerd.
+{} designations:	{} aanduidingen:
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten

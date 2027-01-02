@@ -674,6 +674,8 @@ Conductive frame	Telaio conduttivo
 Conflicts	Conflitti
 Connect an AI service in the settings first.	Collega prima un servizio IA nelle impostazioni.
 Connect an AI service…	Collega un servizio IA…
+Connect free cores to free terminals	Collega i conduttori liberi a morsetti liberi
+Connect free cores to spare terminals	Collega i conduttori liberi a morsetti di riserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected to:	Collegato a:
 Connection classes	Classi di collegamento
@@ -736,6 +738,8 @@ Copy…	Copia…
 Core designations separated by blanks	Designazioni delle anime separate da spazi
 Core labels placed by hand	Diciture delle anime posizionate manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Anime 1, 2, 3 … per i conduttori attraversati, più GNYE
+Cores connected to free terminals: {}.	Conduttori collegati a morsetti liberi: {}.
+Cores connected: {}, new spare terminals: {}.	Conduttori collegati: {}, nuovi morsetti di riserva: {}.
 Corner {}	Angolo {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
 Correct the element in its field, or switch to the Text tab to drop it.	Correggi l'elemento nel suo campo o passa alla scheda Testo per scartarlo.
@@ -854,6 +858,7 @@ Delete shaft	Elimina cavedio
 Delete stair	Elimina scala
 Delete string	Elimina stringa
 Delete template	Elimina modello
+Delete terminal	Elimina morsetto
 Delete the group	Elimina il gruppo
 Delete the layer; its items move to the default layer	Elimina il livello; i suoi elementi passano al livello predefinito
 Delete the property and all its values	Elimina la proprietà e tutti i suoi valori
@@ -884,6 +889,7 @@ Description {}	Descrizione {}
 Descriptions	Descrizioni
 Deselect	Deseleziona
 Designation side	Lato della designazione
+Designations	Designazioni
 Designations separated by blanks; empty: those of the symbol	Designazioni separate da spazi; vuoto: quelle del simbolo
 Destination: each end shows the connection point at the other end	Destinazione: ogni estremità mostra il punto di connessione dell'altra estremità
 Device box with corners	Box dispositivo con angoli
@@ -1053,6 +1059,8 @@ Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Ogni conduttore libero riceve un nuovo morsetto di riserva su entrambe le morsettiere del cavo, da posizionare in seguito
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Ogni conduttore libero va su un morsetto di entrambe le morsettiere che non è ancora su nessuna pagina e a cui non è collegato nulla
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
@@ -1120,6 +1128,7 @@ Evenness	Massimo su minimo
 Every change of the assistant is an undo step of its own	Ogni modifica dell'assistente è un passaggio di annullamento a sé
 Every command of the editor and of the plugins by name	Tutti i comandi dell'editor e dei plugin per nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
+Every designation is a terminal of its own	Ogni designazione è un morsetto a sé
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Ogni file modificato dalla riparazione viene prima copiato accanto alla cartella del progetto. Tutti gli altri file restano come sono.
 Every hole and cutout is made as drawn.	Ogni foro e ogni taglio è fatto come disegnato.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
@@ -1310,6 +1319,8 @@ Generate pages from macros by options and rules	Genera pagine da macro in base a
 Generate report pages per strip, plug, cable or device	Genera pagine di report per morsettiera, connettore, cavo o dispositivo
 Generate schematic from this page	Genera schema da questa pagina
 Generate single-line diagram	Genera schema unifilare
+Generate terminals	Genera morsetti
+Generate terminals…	Genera morsetti…
 Generated by the configurator	Generato dal configuratore
 Generated page – edit via page properties	Pagina generata – modificala tramite le proprietà della pagina
 Generates the pages of all report blocks again	Rigenera le pagine di tutti i blocchi di report
@@ -1959,6 +1970,7 @@ New symbol	Nuovo simbolo
 New tag for {}	Nuova sigla per {}
 New terminal strip	Nuova morsettiera
 New terminal strip…	Nuova morsettiera…
+New terminals of {}, to be placed from the navigator later	Nuovi morsetti di {}, da posizionare in seguito dal navigatore
 New title block	Nuovo cartiglio
 New token	Nuovo token
 New tool	Nuovo utensile
@@ -2006,6 +2018,7 @@ No fault	Nessun guasto
 No field cables: place the enclosures and field devices at nodes of the route network.	Nessun cavo di campo: posiziona gli armadi e i dispositivi di campo sui nodi della rete dei percorsi cavi.
 No filter fans: an air/air heat exchanger or a cooling unit	Nessun ventilatore con filtro: uno scambiatore di calore aria/aria o un condizionatore
 No free place is left for {} in this enclosure	Non è rimasto alcun posto libero per {} in questo armadio
+No free terminal of their kind on both strips for the cores {}	Nessun morsetto libero del loro tipo su entrambe le morsettiere per i conduttori {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ancora nessun campo FV a terra: file di tavoli inclinati su pali infissi sul lotto.
 No gesture	Nessun gesto
 No harnesses defined.	Nessun cablaggio definito.
@@ -2118,6 +2131,7 @@ Number devices	Numera dispositivi
 Number of points	Numero di punti
 Number of recently used entries	Numero di voci usate di recente
 Number of rungs	Numero di pioli
+Number of terminals	Numero di morsetti
 Number prefix	Prefisso numero
 Number the parts	Numera gli articoli
 Number wires	Numera conduttori
@@ -2257,6 +2271,7 @@ Origin z	Origine z
 Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
+Otherwise the designations are the levels of one terminal	Altrimenti le designazioni sono i livelli di un morsetto
 Out since {} (pages locked)	Estratto dal {} (pagine bloccate)
 Outer diameter (e.g. 8 mm) or DN	Diametro esterno (ad es. 8 mm) o DN
 Outer walls	Pareti esterne
@@ -3008,6 +3023,7 @@ Shafts	Cavedi
 Share of the capacity kept free for later additions	Quota della capacità lasciata libera per future aggiunte
 Share of the working plane that has it	Quota del piano di lavoro che lo raggiunge
 Shared project {} – revision {}, user {}	Progetto condiviso {} – revisione {}, utente {}
+Shield cores left free: {}	Conduttori di schermo rimasti liberi: {}
 Shield pigtail	Pigtail schermo
 Shielded	Schermato
 Shielded analogue cables	Cavi analogici schermati
@@ -3313,6 +3329,7 @@ Terminal number, PLC address, potential name …	Numero morsetto, indirizzo PLC,
 Terminal strips, plugs and PLC cards keep their tags	Morsettiere, connettori e schede PLC mantengono le loro sigle
 Terminals and pins	Morsetti e pin
 Terminals at least	Morsetti almeno
+Terminals by a numbering pattern, to be placed later	Morsetti secondo uno schema di numerazione, da posizionare in seguito
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	I morsetti con lo stesso numero di ponticello sono collegati tra loro (stesso potenziale). I morsetti di riserva sono conteggiati nella distinta base.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termini separati da ';': chiave=valore (uguale), chiave~testo (contiene) o testo in qualsiasi posizione
 Test connection	Verifica connessione
@@ -3340,6 +3357,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
+The cable has no free core to connect.	Il cavo non ha conduttori liberi da collegare.
 The cable whose shield this symbol connects	Il cavo il cui schermo è collegato da questo simbolo
 The cables are still being routed: their weight may change	I cavi sono ancora in fase di tracciamento: il loro peso può cambiare
 The change request is gone	La richiesta di modifica non esiste più
@@ -3657,6 +3675,7 @@ This representation has no drawing to place	Questa rappresentazione non ha un di
 This value is no longer followed	Questo valore non viene più seguito
 This value is set by hand	Questo valore è impostato a mano
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Questa finestra mostra riquadri di più progetti: rilasciare il progetto sulla finestra principale o sulla finestra di un progetto
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Quelle del primo morsetto, separate da virgole, prima il livello inferiore: 1, 1a, 1b, 1PE. Il loro primo numero viene incrementato. Un intervallo alla fine indica quanti: 1, 1a, 1b, 1PE, 2-4PE o 1-6.
 Three fingers	Tre dita
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Qui devono incontrarsi tre conduttori: uno nella sua direzione e due trasversali. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Three-phase short-circuit current at the supply point	Corrente di cortocircuito trifase nel punto di alimentazione
@@ -4163,6 +4182,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	Impossibile importare {}.
 {} could not be removed from the browser: {}	Impossibile rimuovere {} dal browser: {}
 {} could not be repaired.	Impossibile riparare {}.
+{} designations:	{} designazioni:
 {} details	{} dettagli
 {} device descriptions imported	{} descrizioni dispositivo importate
 {} devices	{} dispositivi

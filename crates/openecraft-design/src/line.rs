@@ -5,7 +5,7 @@
 //! ([`settle`], PR 3b-2), so that the rows are what the core of a connection is read from.
 
 use crate::model::connection::ConnectionKey;
-use crate::model::{Page, PageList, Project, Wire};
+use crate::model::{Page, PageList, Project, SymbolInst, Wire};
 use crate::netlist::{Connection, Netlist};
 use crate::potentials::WireProps;
 use std::borrow::Cow;
@@ -109,6 +109,59 @@ pub fn migrate_harnesses(prj: &mut Project) -> bool {
         h.connections = kept;
     }
     moved
+}
+
+/// Connections of a cable, oriented alike: the end at the device where the first
+/// connection starts comes first.
+pub fn cable_connections<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Connection>, cable: &str) -> Vec<Connection> {
+    let device = |at: crate::netlist::PinRef| prj.pages[at.page].symbols[at.sym].tag.as_str();
+    let mut v: Vec<Connection> = conns.into_iter().filter(|c| c.cable == cable).cloned().collect();
+    if let Some(first) = v.first() {
+        let (from, to) = (device(first.a), device(first.b));
+        for c in &mut v {
+            if device(c.b) == from || device(c.a) == to {
+                std::mem::swap(&mut c.a, &mut c.b);
+            }
+        }
+    }
+    v
+}
+
+/// A core whose connection runs to a terminal that is on no page yet, so that no netlist has it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Unplaced {
+    pub key: ConnectionKey,
+    pub cable: String,
+    pub core: String,
+    /// The two connection points: the symbol id and the pin.
+    pub ends: [(u64, usize); 2],
+    /// The device tags of the ends.
+    pub tags: [String; 2],
+    /// Their designations, as [`crate::netlist::pin_designation`] writes them.
+    pub names: [String; 2],
+}
+
+/// The cores on connections with an end that is on no page ([`Project::unplaced_functions`]), in the order of the
+/// cables; one with an end that is gone is not among them.
+pub fn unplaced(prj: &Project) -> Vec<Unplaced> {
+    let off: HashMap<u64, &SymbolInst> = prj.unplaced_functions().map(|s| (s.id, s)).collect();
+    if off.is_empty() {
+        return Vec::new();
+    }
+    let cores: Vec<_> = prj.cables.iter().flat_map(|c| c.core_rows.iter().filter_map(move |r| Some((c, r, r.connection?)))).filter(|(_, _, key)| key.ends().iter().any(|e| off.contains_key(&e.0))).collect();
+    // The ends on a page, found in one walk.
+    let wanted: HashSet<u64> = cores.iter().flat_map(|(_, _, key)| key.ends()).map(|e| e.0).filter(|id| !off.contains_key(id)).collect();
+    let placed: HashMap<u64, &SymbolInst> = if wanted.is_empty() { HashMap::new() } else { prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| wanted.contains(&s.id)).map(|s| (s.id, s)).collect() };
+    let keys = crate::model::terminal_blocks::Keys::new(prj);
+    let find = |id: u64| off.get(&id).or_else(|| placed.get(&id)).copied();
+    let mut out = Vec::new();
+    for (c, r, key) in cores {
+        let ends = key.ends();
+        let (Some(a), Some(b)) = (find(ends[0].0), find(ends[1].0)) else { continue };
+        let names = [(a, ends[0].1), (b, ends[1].1)].map(|(s, pin)| crate::netlist::pin_text(prj.symbol(&s.sym).as_deref(), s, pin, || keys.key(s)));
+        out.push(Unplaced { key, cable: c.tag.clone(), core: r.name.clone(), ends, tags: [a.tag.clone(), b.tag.clone()], names });
+    }
+    out
 }
 
 /// The wires of cable `tag` (page index, wire id, core) with the core each shows: that of the

@@ -100,6 +100,17 @@ fit them, with its cross-section; the new cable has only these cores and takes n
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 
+**Connect free cores to spare terminals** in the same menu is for a cable between two terminal strips
+of which not every core is drawn. Each free core gets a new spare terminal at the end of both strips,
+numbered on from the highest number, and is connected between them; a protective core gets protective
+earth terminals. One connection of the cable has to be drawn from strip to strip: it says which strips
+and which side of the terminals. The new terminals are on no page yet. The terminal strips and the cable
+diagram show them, and a terminal placed later keeps its core. A free shield core stays free and is
+named, as there is no shield terminal. Deleting one of the terminals frees its core. *Connect free cores to free terminals* takes terminals
+the strips have already instead of making new ones: those on no page yet with no core and no jumper, in the
+order of the strip, a protective core only on a protective earth terminal. Cores left without a terminal on
+both strips are named.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

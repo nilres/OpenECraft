@@ -1024,7 +1024,12 @@ next free tag and one core per connection for each pair of devices whose connect
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) puts a free core, the first or the one named, on the
 connection of the wire at a point and answers with the cores still `free`; `from` is the core the connection left.
-`collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. `connect_spare_cores` (`cable`, `dry_run`) gives every free
+core of a cable between two terminal strips a new spare terminal on both, on no page yet; it lists them in `connected`
+and the free shield cores in `shields_left`, and `list_cable_cores` names the terminals in `spare_terminals`.
+With `free_terminals` it puts the cores on terminals of the strips that are on no page and that nothing connects
+instead of making new ones; `without_terminal` names the cores left.
+The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
