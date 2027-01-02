@@ -399,7 +399,8 @@ Beschreibung, Artikel), Verbindungen (Verbindungsnummer, Farbe, Querschnitt, Kab
 Klemmen (Leiste, Nummer, Funktionstext) und das Prüfprotokoll (die
 Ergebnisse, eine Zeile je Stromkreis; seine Daten und die Besichtigung, eine Zeile je
 Wert) als
-Zeilen; filtern, Zellen direkt bearbeiten, eine
+Zeilen; filtern, Zellen direkt bearbeiten (mit den
+Editoren, die Plugins für die Eigenschaft einer Spalte haben, siehe [Eigenschaftseditoren](../plugins.md#eigenschaftseditoren)), eine
 Spalte füllen oder in den gefilterten Zeilen suchen und ersetzen; CSV-Export / -Import
 für Änderungen in einer
 Tabellenkalkulation (Zeilen nach Schlüssel, nur geänderte Zellen werden übernommen;
