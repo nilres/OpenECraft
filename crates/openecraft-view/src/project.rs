@@ -357,7 +357,7 @@ pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
         .map(|(i, pg)| PageView {
             id: pg.id,
             name: pg.name.clone(),
-            full_name: structure::page_full_name(pg),
+            full_name: prj.page_full_name(pg),
             description: pg.description.clone(),
             icon: page_icon(pg.kind).into(),
             section: sections::of_page(prj, i),

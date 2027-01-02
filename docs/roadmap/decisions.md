@@ -152,6 +152,12 @@ Proposed by the contributor on 2026-12-26, agreed by the maintainer on 2026-12-2
 | <a id="d-h10"></a>D-H10 | **Noise protocol between computers sharing a folder.** The connection between computers that share a project folder ([ADR 0008](../adr/0008-network-share-collaboration.md)) moves to the Noise protocol, after a trial that it keeps today's properties and builds for the browser target. |
 | <a id="d-h11"></a>D-H11 | **Whether AI agents may switch checks off or lower their level is a setting** with three choices: (a) for safety checks (functional safety, short circuit, SCCR) an agent can only suggest and a person confirms; (b) agents change no check settings; (c) agents may change all of them, and every change is recorded and shown before a release. The default is (c); a project can choose (a) or (b). This is a deliberate exception beside [D-H1](#d-h1): under (c) a program may switch off or lower a safety check too, which removes the finding. That is no acceptance. The change is recorded (what, when, by which program, the value before) and shown before the release to the person, who answers for the release. It relies on that person reading the list. Accepting a safety finding, releasing and signing stay with a person whatever the setting is. The setting, the record and the list come with [#1874](https://github.com/nilres/OpenECraft/pull/1874) and are not in force before it, so it is to follow directly. |
 
+## Connections (2026-12-27)
+
+| ID | Question | Decision | Date |
+| --- | --- | --- | --- |
+| <a id="d-06-1"></a>D-06-1 | Does the project default of a connection reach the connections of a defined potential? ([F06.4](phase-4-parity/06-connections.md#f06-4)) | **Yes, as in EPLAN**: colour, cross-section, wire type and part of the project pass on through the potential to every connection that sets nothing itself; what the potential, the class, the wire or its definition point sets wins ([help: order of inheritance](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2026/Content/htm/connectionbrowsergui_k_verbindungseigenschaften.htm)). A project setting, on in new projects and off in existing ones, so that no drawing or bill of materials changes on opening; switching it is one undoable step that says first how many connections change. A protective conductor takes no default colour | 2026-12-27 |
+
 ## Provisional defaults
 
 Chosen so that work can go on; each waits for the maintainer's confirmation and is changed if he decides otherwise.

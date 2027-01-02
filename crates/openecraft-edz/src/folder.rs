@@ -30,20 +30,78 @@ pub fn index(root: &Path) -> Result<Folder, String> {
             if t.is_dir() {
                 dirs.push(path);
             } else if t.is_file() {
-                match path.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
-                    e if MACRO_EXTENSIONS.contains(&e) => folder.macros.push(path),
-                    "xml" => folder.xml.push(path),
-                    "png" | "jpg" | "jpeg" => folder.pictures.push(path),
-                    _ => folder.documents.push(path),
-                }
+                folder.add(path);
             }
         }
     }
-    folder.documents.sort();
-    folder.macros.sort();
-    folder.xml.sort();
-    folder.pictures.sort();
+    folder.sort();
     Ok(folder)
+}
+
+/// Parts of a package read at once.
+const PIECE: usize = 64;
+
+/// The parts of an archive with macros ([`crate::zipped`]), a catalog in memory: often one parts XML for all and one beside
+/// each macro, of which the one with the fewest parts counts. The macros are attached up to [`crate::IN_MEMORY`]:
+/// the parts hold what was read of them.
+pub(crate) fn read_package(files: Vec<(String, Vec<u8>)>, mappings: &[openecraft_core::symlib::UserSymbol], makers: &Manufacturers) -> Result<Edz, String> {
+    let mut catalog = Folder::default();
+    let mut contents = HashMap::new();
+    for (name, data) in files {
+        let path = PathBuf::from(format!("/{name}"));
+        catalog.add(path.clone());
+        contents.insert(path, data);
+    }
+    catalog.sort();
+    let mut docs: Vec<(usize, String)> = catalog.xml.iter().map(|p| text(&contents[p])).filter(|t| openecraft_parts::is_eplan_xml(t) || t.contains("<partsmanagement")).map(|t| (t.matches("P_ARTICLE_PARTNR=").count(), t)).collect();
+    docs.sort_by_key(|d| d.0);
+    let mut parts: Vec<Part> = Vec::new();
+    let mut numbers: HashMap<String, usize> = HashMap::new();
+    let (mut pictures, mut models, mut documents) = (Vec::new(), Vec::new(), Vec::new());
+    for part in openecraft_parts::from_eplan_documents_with(&docs.iter().map(|d| d.1.as_str()).collect::<Vec<_>>(), makers)? {
+        match numbers.get(&part.number) {
+            Some(&i) if parts[i] != part => {
+                let note = serde_json::json!({ "source": part.number, "error": "The package holds this part several times with different data: the first one is taken" });
+                if !parts[i].eplan_variants.iter().any(|v| **v == note) {
+                    parts[i].eplan_variants.push(note.into());
+                }
+            }
+            Some(_) => {}
+            None => {
+                numbers.insert(part.number.clone(), parts.len());
+                parts.push(part);
+            }
+        }
+    }
+    for (_, doc) in &docs {
+        for (all, found) in [(&mut pictures, picture_refs(doc)), (&mut models, article_refs(doc, "P_ARTICLE_MACRO")), (&mut documents, document_refs(doc))] {
+            all.extend(found);
+        }
+    }
+    let mut seen = HashSet::new();
+    for all in [&mut pictures, &mut models] {
+        seen.clear();
+        all.retain(|r: &(String, String)| seen.insert(r.0.clone()));
+    }
+    for p in &mut parts {
+        p.migrate_tech_data();
+    }
+    let article = Article { path: PathBuf::from("/"), parts, catalog: catalog.into(), pictures, models, documents, macros: Default::default(), contents };
+    // Those that share a macro one after the other: it is read once.
+    let mut order: Vec<usize> = (0..article.parts.len()).collect();
+    order.sort_by_key(|&i| article.parts[i].eplan_macro.to_lowercase());
+    let mut read: Vec<(usize, Part)> = Vec::with_capacity(order.len());
+    let (mut attached, mut size) = (Vec::new(), 0);
+    for piece in order.chunks(PIECE) {
+        let edz = article.load(piece, mappings)?;
+        read.extend(piece.iter().copied().zip(edz.parts));
+        size += edz.files.iter().map(|f| f.data.len() as u64).sum::<u64>();
+        if size <= crate::IN_MEMORY {
+            attached.extend(edz.files);
+        }
+    }
+    read.sort_by_key(|r| r.0);
+    Ok(Edz { parts: read.into_iter().map(|r| r.1).collect(), files: attached })
 }
 
 /// The values of an attribute in an XML text (without unescaping).
@@ -304,6 +362,8 @@ pub struct Article {
     pictures: Vec<(String, String)>,
     models: Vec<(String, String)>,
     documents: Vec<(String, String)>,
+    /// The files of a catalog in memory; else they are read from the disk.
+    contents: HashMap<PathBuf, Vec<u8>>,
     /// Macros read and decoded by [`Article::load`], the last used at the end: the parts
     /// of a family that share one macro, loaded one number at a time, decode it once.
     macros: std::cell::RefCell<Macros>,
@@ -381,7 +441,7 @@ impl Article {
                 }
             }
         }
-        let article = Article { path: path.to_path_buf(), parts, catalog: catalog.into(), pictures, models, documents, macros: Default::default() };
+        let article = Article { path: path.to_path_buf(), parts, catalog: catalog.into(), pictures, models, documents, macros: Default::default(), contents: HashMap::new() };
         // The macros and models are read later: one too large to read fails now.
         let macros = article.parts.iter().map(|p| p.eplan_macro.as_str()).filter(|m| !m.is_empty());
         let models = article.models.iter().filter(|(n, _)| article.parts.iter().any(|p| &p.number == n)).map(|(_, r)| r.as_str());
@@ -397,6 +457,10 @@ impl Article {
         Ok(article)
     }
 
+    fn bytes(&self, path: &Path) -> Result<Vec<u8>, String> {
+        self.contents.get(path).map_or_else(|| bytes(path), |data| Ok(data.clone()))
+    }
+
     /// The parts `indices` of [`Article::parts`] (in this order, all parts of a number
     /// at once) with their pictures, 3D models and decoded macros, and their files.
     /// The decoded macros are kept between calls with the same `mappings`.
@@ -407,7 +471,7 @@ impl Article {
         for (number, reference) in &self.pictures {
             let Some(part) = parts.iter_mut().find(|p| &p.number == number) else { continue };
             let Ok(file) = Folder::pick(&catalog.pictures, reference, "$(md_img)/", path) else { continue };
-            let Ok(data) = bytes(file) else { continue };
+            let Ok(data) = self.bytes(file) else { continue };
             if let Some(picture) = crate::picture::thumbnail(&data) {
                 part.picture = picture;
             }
@@ -419,7 +483,7 @@ impl Article {
                 continue;
             }
             let Ok(file) = Folder::pick(&catalog.documents, reference, "$(md_documents)/", path) else { continue };
-            let Ok(data) = bytes(file) else { continue };
+            let Ok(data) = self.bytes(file) else { continue };
             let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
             if !files.iter().any(|f: &EdzFile| &f.part == number && f.name == name) {
                 files.push(EdzFile { part: number.clone(), kind: AttachmentKind::guess(&name), name, data });
@@ -429,7 +493,7 @@ impl Article {
         for (number, reference) in &self.models {
             let Some(part) = parts.iter_mut().find(|p| &p.number == number && p.model_3d.is_none()) else { continue };
             let Some(file) = catalog.model(reference, path, part) else { continue };
-            let data = match bytes(file) {
+            let data = match self.bytes(file) {
                 Ok(data) => data,
                 Err(error) => {
                     part.eplan_variants.push(serde_json::json!({"source": reference, "error": error}).into());
@@ -468,7 +532,7 @@ impl Article {
                 None => {
                     // A macro too large to read is noted on the part: the others of the
                     // catalog are read.
-                    let data = match bytes(source) {
+                    let data = match self.bytes(source) {
                         Ok(data) => data,
                         Err(error) => {
                             part.eplan_variants.push(serde_json::json!({"source":part.eplan_macro,"error":error}).into());
@@ -559,11 +623,26 @@ impl Unpacked {
             p.migrate_tech_data();
         }
         let path = paths.first().map_or_else(PathBuf::new, |p| p.to_path_buf());
-        Ok(Article { path, parts, catalog: self.catalog.clone(), pictures, models, documents, macros: Default::default() })
+        Ok(Article { path, parts, catalog: self.catalog.clone(), pictures, models, documents, macros: Default::default(), contents: HashMap::new() })
     }
 }
 
 impl Folder {
+    fn add(&mut self, path: PathBuf) {
+        match path.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
+            e if MACRO_EXTENSIONS.contains(&e) => self.macros.push(path),
+            "xml" => self.xml.push(path),
+            "png" | "jpg" | "jpeg" => self.pictures.push(path),
+            _ => self.documents.push(path),
+        }
+    }
+
+    fn sort(&mut self) {
+        for files in [&mut self.documents, &mut self.macros, &mut self.xml, &mut self.pictures] {
+            files.sort();
+        }
+    }
+
     fn resolve(&self, reference: &str, article: &Path) -> Result<&Path, String> {
         Self::pick(&self.macros, reference, "$(md_macros)/", article).map_err(|missing| if missing { format!("Missing EMA {reference}") } else { format!("Ambiguous EMA {reference}") })
     }
