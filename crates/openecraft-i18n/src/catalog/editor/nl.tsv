@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Betrokken pagina's ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Na het eerste symbool van een apparaat plaatst elke klik de volgende functie ervan (contacten, verdere polen); Esc beëindigt dit
 After the page (page 20: 2001)	Naar de pagina (pagina 20: 2001)
+After this row	Na deze rij
 Agent	Agent
 Agents set up with the old token lose access	Agents die met het oude token zijn ingesteld, verliezen de toegang
 Agents that start a program (Claude Desktop)	Agents die een programma starten (Claude Desktop)
@@ -1462,6 +1463,7 @@ Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header	Kop
 Header row	Koprij
 Heading in the file	Kop in het bestand
+Heading {}	Kop {}
 Headings	Koppen
 Heat map	Warmtekaart
 Heated to {} % of what trips it	Opgewarmd tot {} % van de uitschakelgrens
@@ -2875,6 +2877,7 @@ Removes the mounting plane with everything mounted on it	Verwijdert het montagev
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Removes the section; its objects stay in the option	Verwijdert de sectie; de objecten ervan blijven in de optie
 Removes the user properties nothing in the project uses, in one undo step: {}	Verwijdert in één stap voor ongedaan maken de gebruikerseigenschappen die niets in het project gebruikt: {}
+Removes this drawing and those of the levels below it	Verwijdert deze tekening en die van de niveaus eronder
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -3459,6 +3462,7 @@ Suffix	Achtervoegsel
 Suggested texts	Voorgestelde teksten
 Sum of the prices	Som van de prijzen
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
+Sums {}	Sommen {}
 Sun	Zon
 Sun in the room on this day	Zon in de ruimte op deze dag
 Sun on the working plane	Zon op het werkvlak
@@ -3560,6 +3564,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Verbinding testen
 Test joints	Meetverbindingen
 Text contrast	Tekstcontrast
+Text of the heading or of the sums	Tekst van de kop of van de sommen
 Text offset	Tekstverschuiving
 Text size	Tekstgrootte
 Texts in the page scale	Teksten in de schaal van de pagina
@@ -3631,6 +3636,8 @@ The disk image could not be opened	Het schijfkopiebestand kon niet worden geopen
 The distance must be a finite number	De afstand moet een eindig getal zijn
 The door seen from the front: door devices and cutouts	De deur gezien van voren: deurapparaten en uitsparingen
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	De deur gezien van binnen (gespiegeld): kabelgoten en de bedrading achter de deur
+The drawing of the headings of this level; {heading} is their text. The first click adds it	De tekening van de koppen van dit niveau; {heading} is hun tekst. De eerste klik voegt haar toe
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	De tekening van de subtotalen van dit niveau; de eerste is ook die van het totaal en de overgebrachte sommen. De eerste klik voegt haar toe
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	De tekening van deze pagina kan niet worden gelezen en wordt niet opgeslagen totdat het bestand is hersteld: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D

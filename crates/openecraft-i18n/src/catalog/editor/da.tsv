@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Berørte sider ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Efter det første symbol for en enhed placerer hvert klik dens næste funktion (kontakter, flere poler); Esc afslutter
 After the page (page 20: 2001)	Efter siden (side 20: 2001)
+After this row	Efter denne række
 Agent	Agent
 Agents set up with the old token lose access	Agenter, der er sat op med det gamle token, mister adgangen
 Agents that start a program (Claude Desktop)	Agenter, der starter et program (Claude Desktop)
@@ -1462,6 +1463,7 @@ Head (CPU / coupler)	Hoved (CPU / kobler)
 Header	Overskrift
 Header row	Overskriftsrække
 Heading in the file	Overskrift i filen
+Heading {}	Overskrift {}
 Headings	Overskrifter
 Heat map	Varmekort
 Heated to {} % of what trips it	Opvarmet til {} % af udløsegrænsen
@@ -2875,6 +2877,7 @@ Removes the mounting plane with everything mounted on it	Fjerner monteringsplane
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
 Removes the section; its objects stay in the option	Fjerner afsnittet; dets objekter bliver i optionen
 Removes the user properties nothing in the project uses, in one undo step: {}	Fjerner i ét fortryd-trin de brugeregenskaber, som intet i projektet bruger: {}
+Removes this drawing and those of the levels below it	Fjerner denne tegning og tegningerne for niveauerne under
 Rename	Omdøb
 Rename device	Omdøb enhed
 Rename devices	Omdøb enheder
@@ -3459,6 +3462,7 @@ Suffix	Suffiks
 Suggested texts	Foreslåede tekster
 Sum of the prices	Sum af priserne
 Sums the column in a row below the last row of the report	Summerer kolonnen i en række under rapportens sidste række
+Sums {}	Summer {}
 Sun	Sol
 Sun in the room on this day	Sol i rummet denne dag
 Sun on the working plane	Sol på arbejdsplanet
@@ -3560,6 +3564,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Test forbindelse
 Test joints	Målesamlinger
 Text contrast	Tekstkontrast
+Text of the heading or of the sums	Tekst for overskriften eller summerne
 Text offset	Tekstforskydning
 Text size	Tekststørrelse
 Texts in the page scale	Tekster i sidens målestok
@@ -3631,6 +3636,8 @@ The disk image could not be opened	Diskbilledet kunne ikke åbnes
 The distance must be a finite number	Afstanden skal være et endeligt tal
 The door seen from the front: door devices and cutouts	Døren set forfra: dørenheder og udskæringer
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Døren set indefra (spejlvendt): kabelkanaler og ledningsføringen bag døren
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Tegningen af overskrifterne på dette niveau; {heading} er deres tekst. Det første klik tilføjer den
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Tegningen af delsummerne på dette niveau; den første er også den for totalen og de overførte summer. Det første klik tilføjer den
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Tegningen på denne side kan ikke læses og gemmes ikke, før filen er repareret: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet tegnes kun, når denne tekst med sine pladsholdere ikke er tom, f.eks. rækkerne i en revisionstabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Det viste skab eller rum (dets navn) og visningen: en side, plantegningen eller 3D

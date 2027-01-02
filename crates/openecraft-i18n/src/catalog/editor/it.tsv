@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Pagine interessate ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Dopo il primo simbolo di un dispositivo, ogni clic posiziona la sua funzione successiva (contatti, altri poli); Esc termina
 After the page (page 20: 2001)	Secondo la pagina (pagina 20: 2001)
+After this row	Dopo questa riga
 Agent	Agente
 Agents set up with the old token lose access	Gli agenti configurati con il vecchio token perdono l'accesso
 Agents that start a program (Claude Desktop)	Agenti che avviano un programma (Claude Desktop)
@@ -1462,6 +1463,7 @@ Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header	Intestazione
 Header row	Riga di intestazione
 Heading in the file	Intestazione nel file
+Heading {}	Intestazione {}
 Headings	Intestazioni
 Heat map	Mappa termica
 Heated to {} % of what trips it	Riscaldato al {} % della soglia di intervento
@@ -2875,6 +2877,7 @@ Removes the mounting plane with everything mounted on it	Rimuove il piano di mon
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
 Removes the section; its objects stay in the option	Rimuove la sezione; i suoi oggetti restano nell'opzione
 Removes the user properties nothing in the project uses, in one undo step: {}	Rimuove in un solo passo di annullamento le proprietà utente che nulla nel progetto usa: {}
+Removes this drawing and those of the levels below it	Rimuove questo disegno e quelli dei livelli inferiori
 Rename	Rinomina
 Rename device	Rinomina dispositivo
 Rename devices	Rinomina dispositivi
@@ -3459,6 +3462,7 @@ Suffix	Suffisso
 Suggested texts	Testi suggeriti
 Sum of the prices	Somma dei prezzi
 Sums the column in a row below the last row of the report	Somma la colonna in una riga sotto l'ultima riga del report
+Sums {}	Somme {}
 Sun	Sole
 Sun in the room on this day	Sole nel locale in questo giorno
 Sun on the working plane	Sole sul piano di lavoro
@@ -3560,6 +3564,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Verifica connessione
 Test joints	Giunti di misura
 Text contrast	Contrasto del testo
+Text of the heading or of the sums	Testo dell'intestazione o delle somme
 Text offset	Spostamento del testo
 Text size	Dimensione testo
 Texts in the page scale	Testi nella scala della pagina
@@ -3631,6 +3636,8 @@ The disk image could not be opened	Impossibile aprire l'immagine disco
 The distance must be a finite number	La distanza deve essere un numero finito
 The door seen from the front: door devices and cutouts	La porta vista dal fronte: dispositivi sulla porta e aperture
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	La porta vista dall'interno (specchiata): canaline e cablatura dietro la porta
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Il disegno delle intestazioni di questo livello; {heading} è il loro testo. Il primo clic lo aggiunge
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Il disegno dei subtotali di questo livello; il primo è anche quello del totale e delle somme riportate. Il primo clic lo aggiunge
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Il disegno di questa pagina non può essere letto e non viene salvato finché il file non è riparato: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D

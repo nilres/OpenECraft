@@ -335,6 +335,7 @@ Affected pages ({})	Kohdesivut ({})
 After	Jälkeen
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Laitteen ensimmäisen symbolin jälkeen jokainen napsautus sijoittaa sen seuraavan toiminnon (koskettimet, muut navat); Esc lopettaa
 After the page (page 20: 2001)	Sivun mukaan (sivu 20: 2001)
+After this row	Tämän rivin jälkeen
 After: {}	Jälkeen: {}
 Agent	Agentti
 Agents set up with the old token lose access	Vanhalla tokenilla määritetyt agentit menettävät pääsyn
@@ -2095,6 +2096,7 @@ Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header	Otsikko
 Header row	Otsikkorivi
 Heading in the file	Otsikko tiedostossa
+Heading {}	Otsikko {}
 Headings	Otsikot
 Heat map	Lämpökartta
 Heated to {} % of what trips it	Lämmennyt {} % laukeamisrajasta
@@ -4011,6 +4013,7 @@ Removes the mounting plane with everything mounted on it	Poistaa asennustason ja
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
 Removes the section; its objects stay in the option	Poistaa osion; sen objektit jäävät vaihtoehtoon
 Removes the user properties nothing in the project uses, in one undo step: {}	Poistaa yhdessä kumottavassa vaiheessa käyttäjän ominaisuudet, joita mikään projektissa ei käytä: {}
+Removes this drawing and those of the levels below it	Poistaa tämän piirroksen ja alempien tasojen piirrokset
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Poistaa projektin käyttämättömät kohteet sekä hyväksytyt tarkistusviestit, joita vastaavaa havaintoa ei enää ole
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Removing the work tree	Poistetaan työhakemistoa
@@ -4807,6 +4810,7 @@ Suggested texts	Ehdotetut tekstit
 Suggestions ({})	Ehdotukset ({})
 Sum of the prices	Hintojen summa
 Sums the column in a row below the last row of the report	Laskee sarakkeen summan raportin viimeisen rivin alle
+Sums {}	Summat {}
 Sun	Aurinko
 Sun in the room on this day	Aurinko tilassa tänä päivänä
 Sun on the working plane	Aurinko työtasolla
@@ -4951,6 +4955,7 @@ Text contrast	Tekstin kontrasti
 Text mode	Tekstitila
 Text mode works in the front view of an enclosure and in the floor plan of a room	Tekstitila toimii kotelon etunäkymässä ja tilan pohjapiirroksessa
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Tekstitila: napsauta symbolia tai johdinta kehystääksesi sen tekstit, napsauta tekstiä vetääksesi, kääntääksesi tai muotoillaksesi sitä · Ctrl+napsautus lisää · Tab käy tekstit läpi · Esc tai {} lopettaa tekstitilan
+Text of the heading or of the sums	Otsikon tai summien teksti
 Text offset	Tekstin siirtymä
 Text size	Tekstin koko
 Texts in UTF-8 (AutoCAD 2007)	Tekstit UTF-8-muodossa (AutoCAD 2007)
@@ -5088,6 +5093,8 @@ The disk image could not be opened	Levykuvaa ei voitu avata
 The distance must be a finite number	Etäisyyden on oltava äärellinen luku
 The door seen from the front: door devices and cutouts	Ovi edestä katsottuna: ovilaitteet ja aukot
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Ovi sisältä katsottuna (peilattuna): johtokourut ja johdotus oven takana
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Tämän tason otsikoiden piirros; {heading} on niiden teksti. Ensimmäinen napsautus lisää sen
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Tämän tason välisummien piirros; ensimmäinen on myös kokonaissumman ja siirrettyjen summien piirros. Ensimmäinen napsautus lisää sen
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Tämän sivun piirustusta ei voi lukea eikä sitä tallenneta ennen kuin tiedosto on korjattu: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementti piirretään vain, kun tämä teksti paikkamerkkeineen ei ole tyhjä, esim. revisiotaulukon rivit
 The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always	Elementti on mukana, kun tämä ehto pätee symbolin syötteisiin, esim. usb tai outlets >= 2; tyhjä: aina

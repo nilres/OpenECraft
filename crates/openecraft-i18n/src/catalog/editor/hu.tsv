@@ -225,6 +225,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Érintett oldalak ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Egy készülék első szimbóluma után minden kattintás a következő funkcióját helyezi el (érintkezők, további pólusok); az Esc befejezi
 After the page (page 20: 2001)	Az oldal után (20. oldal: 2001)
+After this row	E sor után
 Agent	Ügynök
 Agents set up with the old token lose access	A régi tokennel beállított ügynökök elveszítik a hozzáférést
 Agents that start a program (Claude Desktop)	Programot indító ügynökök (Claude Desktop)
@@ -1463,6 +1464,7 @@ Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
 Header row	Fejlécsor
 Heading in the file	Fejléc a fájlban
+Heading {}	Fejléc {}
 Headings	Fejlécek
 Heat map	Hőtérkép
 Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett
@@ -2878,6 +2880,7 @@ Removes the mounting plane with everything mounted on it	Eltávolítja a szerel�
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
 Removes the section; its objects stay in the option	Eltávolítja a szakaszt; az objektumai az opcióban maradnak
 Removes the user properties nothing in the project uses, in one undo step: {}	Egyetlen visszavonási lépésben eltávolítja a projektben semmi által nem használt felhasználói tulajdonságokat: {}
+Removes this drawing and those of the levels below it	Eltávolítja ezt a rajzot és az alatta lévő szintekét
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -3460,6 +3463,7 @@ Suffix	Utótag
 Suggested texts	Javasolt szövegek
 Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
+Sums {}	Összegek {}
 Sun	Nap
 Sun in the room on this day	Nap a helyiségben ezen a napon
 Sun on the working plane	Nap a munkasíkon
@@ -3560,6 +3564,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
 Text contrast	Szövegkontraszt
+Text of the heading or of the sums	A fejléc vagy az összegek szövege
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 Texts in the page scale	Szövegek az oldal méretarányában
@@ -3632,6 +3637,8 @@ The disk image could not be opened	A lemezképet nem sikerült megnyitni
 The distance must be a finite number	A távolságnak véges számnak kell lennie
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
+The drawing of the headings of this level; {heading} is their text. The first click adds it	E szint fejléceinek rajza; {heading} a szövegük. Az első kattintás hozzáadja
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	E szint részösszegeinek rajza; az első a végösszegé és az átvitt összegeké is. Az első kattintás hozzáadja
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Ennek az oldalnak a rajza nem olvasható, és nem lesz mentve, amíg a fájl nincs kijavítva: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	A megjelenített szekrény vagy helyiség (a neve) és a nézete: egy oldal, az alaprajz vagy a 3D

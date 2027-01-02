@@ -425,6 +425,14 @@ lugar vinculado; o cada cable como una banda con sus conductores de extremo a ex
 conectores como una carcasa con una mitad hembra y una mitad macho por pin; la
 asignación PLC como un módulo por tarjeta con las entradas que llegan por la izquierda y
 las salidas que salen por la derecha.
+**Encabezados y sumas de formularios dibujados**: con *Encabezados* en el formulario de
+informe, un formulario dibujado toma un dibujo para los encabezados de cada nivel y uno para
+las sumas (*Encabezado 1*, *Sumas 1* … junto a los gráficos de página y el dibujo de fila; el
+primer clic añade uno para empezar), cada uno con su propia distancia a la fila siguiente.
+`{heading}` es el texto del encabezado o de las sumas, y las columnas representan la primera
+fila bajo un encabezado o las sumas. El primer dibujo de sumas es también el del total y de
+las sumas arrastradas. Una página toma tantas filas como caben con los encabezados y las
+sumas. Sin estos dibujos el formulario dibuja solo las filas.
 **Formularios dibujados**: cualquier informe (también los de los plugins) se puede
 dibujar con un formulario propio – gráficos dibujados una vez por página y un dibujo de
 fila repetido para cada fila, hacia abajo para las listas o hacia un lado (p. ej. un

@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Dotčené stránky ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Po prvním symbolu přístroje umístí každé kliknutí jeho další funkci (kontakty, další póly); Esc to ukončí
 After the page (page 20: 2001)	Podle stránky (stránka 20: 2001)
+After this row	Za tímto řádkem
 Agent	Agent
 Agents set up with the old token lose access	Agenti nastavení se starým tokenem ztratí přístup
 Agents that start a program (Claude Desktop)	Agenti, kteří spouštějí program (Claude Desktop)
@@ -1461,6 +1462,7 @@ Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
 Heading in the file	Nadpis v souboru
+Heading {}	Nadpis {}
 Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení
@@ -2874,6 +2876,7 @@ Removes the mounting plane with everything mounted on it	Odebere montážní rov
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
 Removes the section; its objects stay in the option	Odebere oddíl; jeho objekty zůstanou ve volbě
 Removes the user properties nothing in the project uses, in one undo step: {}	Odstraní v jednom kroku vrácení uživatelské vlastnosti, které nic v projektu nepoužívá: {}
+Removes this drawing and those of the levels below it	Odebere tuto kresbu a kresby nižších úrovní
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
 Rename devices	Přejmenovat přístroje
@@ -3456,6 +3459,7 @@ Suffix	Přípona
 Suggested texts	Navržené texty
 Sum of the prices	Součet cen
 Sums the column in a row below the last row of the report	Sečte sloupec v řádku pod posledním řádkem sestavy
+Sums {}	Součty {}
 Sun	Slunce
 Sun in the room on this day	Slunce v místnosti tento den
 Sun on the working plane	Slunce na pracovní rovině
@@ -3556,6 +3560,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Otestovat připojení
 Test joints	Zkušební svorky
 Text contrast	Kontrast textu
+Text of the heading or of the sums	Text nadpisu nebo součtů
 Text offset	Posun textu
 Text size	Velikost textu
 Texts in the page scale	Texty v měřítku stránky
@@ -3627,6 +3632,8 @@ The disk image could not be opened	Obraz disku se nepodařilo otevřít
 The distance must be a finite number	Vzdálenost musí být konečné číslo
 The door seen from the front: door devices and cutouts	Dveře zepředu: přístroje ve dveřích a výřezy
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Dveře zevnitř (zrcadlově): kabelové kanály a zapojení za dveřmi
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Kresba nadpisů této úrovně; {heading} je jejich text. První kliknutí ji přidá
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Kresba mezisoučtů této úrovně; první je i kresbou součtu a převedených součtů. První kliknutí ji přidá
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Výkres této stránky nelze přečíst a neukládá se, dokud soubor nebude opraven: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Prvek se kreslí jen tehdy, když tento text se zástupnými symboly není prázdný, např. řádky tabulky revizí
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D

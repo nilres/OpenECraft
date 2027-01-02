@@ -360,6 +360,7 @@ Affected pages ({})	Betroffene Seiten ({})	Pages concernées ({})	Páginas afect
 After	Nachher	Après	Después
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Nach dem ersten Symbol eines Betriebsmittels platziert jeder Klick seine nächste Funktion (Kontakte, weitere Pole); Esc beendet es	Après le premier symbole d'un appareil, chaque clic place sa fonction suivante (contacts, autres pôles) ; Échap y met fin	Tras el primer símbolo de un dispositivo, cada clic coloca su siguiente función (contactos, otros polos); Esc lo termina
 After the page (page 20: 2001)	Nach der Seite (Seite 20: 2001)	D'après la page (page 20 : 2001)	Según la página (página 20: 2001)
+After this row	Nach dieser Zeile	Après cette ligne	Después de esta fila
 After: {}	Nachher: {}	Après : {}	Después: {}
 Agent	Agent	Agent	Agente
 Agents set up with the old token lose access	Mit dem alten Token eingerichtete Agenten verlieren den Zugang	Les agents configurés avec l'ancien jeton perdent l'accès	Los agentes configurados con el token anterior pierden el acceso
@@ -2253,6 +2254,7 @@ Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU /
 Header	Überschrift	En-tête	Encabezado
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
 Heading in the file	Überschrift in der Datei	Titre dans le fichier	Encabezado en el archivo
+Heading {}	Überschrift {}	Titre {}	Encabezado {}
 Headings	Überschriften	Titres	Encabezados
 Heat map	Wärmebild	Carte thermique	Mapa térmico
 Heated to {} % of what trips it	Zu {} % bis zur Auslösung erwärmt	Échauffé à {} % du déclenchement	Calentado al {} % del disparo
@@ -4281,6 +4283,7 @@ Removes the mounting plane with everything mounted on it	Entfernt die Montageebe
 Removes the option; its content stays in the project	Entfernt die Option; ihr Inhalt bleibt im Projekt	Supprime l'option ; son contenu reste dans le projet	Quita la opción; su contenido permanece en el proyecto
 Removes the section; its objects stay in the option	Entfernt den Abschnitt; seine Objekte bleiben in der Option	Supprime la section ; ses objets restent dans l'option	Elimina la sección; sus objetos se quedan en la opción
 Removes the user properties nothing in the project uses, in one undo step: {}	Entfernt die Benutzereigenschaften, die nichts im Projekt verwendet, in einem Rückgängig-Schritt: {}	Supprime en une seule étape d'annulation les propriétés utilisateur que rien dans le projet n'utilise : {}	Elimina en un solo paso de deshacer las propiedades de usuario que nada en el proyecto usa: {}
+Removes this drawing and those of the levels below it	Entfernt diese Zeichnung und die der Ebenen darunter	Supprime ce dessin et ceux des niveaux inférieurs	Elimina este dibujo y los de los niveles inferiores
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Entfernt, was das Projekt nicht mehr verwendet, und die akzeptierten Prüfmeldungen, zu denen es keinen Befund mehr gibt	Supprime ce que le projet n'utilise plus et les messages de contrôle acceptés auxquels plus aucun résultat ne correspond	Elimina lo que el proyecto ya no usa y los mensajes de comprobación aceptados a los que ya no corresponde ningún hallazgo
 Removing the saved sign-in…	Gespeicherte Anmeldung wird entfernt…	Suppression de la connexion enregistrée…	Eliminando la sesión guardada…
 Removing the work tree	Arbeitsverzeichnis wird entfernt	Suppression du répertoire de travail	Eliminando el árbol de trabajo
@@ -5111,6 +5114,7 @@ Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
 Suggestions ({})	Vorschläge ({})	Propositions ({})	Propuestas ({})
 Sum of the prices	Summe der Preise	Somme des prix	Suma de los precios
 Sums the column in a row below the last row of the report	Summiert die Spalte in einer Zeile unter der letzten Zeile der Auswertung	Additionne la colonne dans une ligne sous la dernière ligne du rapport	Suma la columna en una fila bajo la última fila del informe
+Sums {}	Summen {}	Sommes {}	Sumas {}
 Sun	Sonne	Soleil	Sol
 Sun in the room on this day	Sonne im Raum an diesem Tag	Soleil dans la salle ce jour-là	Sol en la sala este día
 Sun on the working plane	Sonne auf der Nutzebene	Soleil sur le plan utile	Sol en el plano de trabajo
@@ -5277,6 +5281,7 @@ Text height on the page; Automatic: the usual one	Texthöhe auf der Seite; Autom
 Text mode	Textmodus	Mode texte	Modo de texto
 Text mode works in the front view of an enclosure and in the floor plan of a room	Der Textmodus arbeitet in der Frontansicht eines Gehäuses und im Grundriss eines Raums	Le mode texte fonctionne dans la vue de face d’une enveloppe et dans le plan d’une salle	El modo de texto funciona en la vista frontal de una envolvente y en el plano de una sala
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Textmodus: ein Symbol oder eine Verbindung anklicken rahmt ihre Texte, einen Text anklicken, um ihn zu ziehen, zu drehen oder zu formatieren · Strg+Klick fügt hinzu · Tab geht durch die Texte · Esc oder {} beendet den Textmodus	Mode texte : cliquez sur un symbole ou un fil pour encadrer ses textes, sur un texte pour le faire glisser, le tourner ou le mettre en forme · Ctrl+clic ajoute · Tab parcourt les textes · Échap ou {} termine le mode texte	Modo de texto: haga clic en un símbolo o una conexión para enmarcar sus textos, en un texto para arrastrarlo, girarlo o darle formato · Ctrl+clic añade · Tab recorre los textos · Esc o {} termina el modo de texto
+Text of the heading or of the sums	Text der Überschrift oder der Summen	Texte du titre ou des sommes	Texto del encabezado o de las sumas
 Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
 Texts in UTF-8 (AutoCAD 2007)	Texte in UTF-8 (AutoCAD 2007)	Textes en UTF-8 (AutoCAD 2007)	Textos en UTF-8 (AutoCAD 2007)
@@ -5425,6 +5430,8 @@ The disk image could not be opened	Das Disk-Image konnte nicht geöffnet werden	
 The distance must be a finite number	Der Abstand muss eine endliche Zahl sein	La distance doit être un nombre fini	La distancia debe ser un número finito
 The door seen from the front: door devices and cutouts	Die Tür von vorn: Türgeräte und Ausschnitte	La porte vue de face : appareils de porte et découpes	La puerta vista de frente: equipos de la puerta y recortes
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Die Tür von innen (gespiegelt): Kabelkanäle und die Verdrahtung hinter der Tür	La porte vue de l'intérieur (en miroir) : goulottes et câblage derrière la porte	La puerta vista desde dentro (reflejada): canaletas y cableado detrás de la puerta
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Die Zeichnung der Überschriften dieser Ebene; {heading} ist ihr Text. Der erste Klick legt sie an	Le dessin des titres de ce niveau ; {heading} est leur texte. Le premier clic l'ajoute	El dibujo de los encabezados de este nivel; {heading} es su texto. El primer clic lo añade
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Die Zeichnung der Zwischensummen dieser Ebene; die erste ist auch die der Gesamtsumme und des Übertrags. Der erste Klick legt sie an	Le dessin des sous-totaux de ce niveau ; le premier est aussi celui du total et des sommes reportées. Le premier clic l'ajoute	El dibujo de los subtotales de este nivel; el primero es también el del total y de las sumas arrastradas. El primer clic lo añade
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Die Zeichnung dieser Seite kann nicht gelesen werden und wird nicht gespeichert, bis die Datei repariert ist: {}	Le dessin de cette page ne peut pas être lu et n'est pas enregistré tant que le fichier n'est pas réparé : {}	El dibujo de esta página no se puede leer y no se guarda hasta que se repare el archivo: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Das Element wird nur gezeichnet, wenn dieser Text mit seinen Platzhaltern nicht leer ist, z. B. die Zeilen einer Revisionstabelle	L'élément n'est dessiné que si ce texte avec ses variables n'est pas vide, p. ex. les lignes d'un tableau des révisions	El elemento solo se dibuja si este texto con sus marcadores no está vacío, p. ej. las filas de una tabla de revisiones
 The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always	Das Element ist da, solange dies für die Eingaben des Symbols gilt, z. B. usb oder outlets >= 2; leer: immer	L'élément est présent tant que ceci est vrai pour les entrées du symbole, p. ex. usb ou outlets >= 2 ; vide : toujours	El elemento está presente mientras esto se cumple para las entradas del símbolo, p. ej. usb u outlets >= 2; vacío: siempre

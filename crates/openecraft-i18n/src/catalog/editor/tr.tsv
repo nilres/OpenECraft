@@ -228,6 +228,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Etkilenen sayfalar ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Bir cihazın ilk sembolünden sonra her tıklama bir sonraki fonksiyonunu yerleştirir (kontaklar, diğer kutuplar); Esc bitirir
 After the page (page 20: 2001)	Sayfaya göre (sayfa 20: 2001)
+After this row	Bu satırdan sonra
 Agent	Ajan
 Agents set up with the old token lose access	Eski belirteçle kurulan ajanlar erişimi kaybeder
 Agents that start a program (Claude Desktop)	Bir program başlatan ajanlar (Claude Desktop)
@@ -1520,6 +1521,7 @@ Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header	Başlık
 Header row	Başlık satırı
 Heading in the file	Dosyadaki başlık
+Heading {}	Başlık {}
 Headings	Başlıklar
 Heat map	Isı haritası
 Heated to {} % of what trips it	Açma eşiğinin %{} düzeyine kadar ısındı
@@ -2967,6 +2969,7 @@ Removes the mounting plane with everything mounted on it	Montaj düzlemini üzer
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Removes the section; its objects stay in the option	Bölümü kaldırır; nesneleri seçenekte kalır
 Removes the user properties nothing in the project uses, in one undo step: {}	Projede hiçbir şeyin kullanmadığı kullanıcı özelliklerini tek geri alma adımında kaldırır: {}
+Removes this drawing and those of the levels below it	Bu çizimi ve altındaki düzeylerin çizimlerini kaldırır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
 Rename devices	Cihazları yeniden adlandır
@@ -3563,6 +3566,7 @@ Suffix	Son ek
 Suggested texts	Önerilen metinler
 Sum of the prices	Fiyatların toplamı
 Sums the column in a row below the last row of the report	Sütunu raporun son satırının altındaki bir satırda toplar
+Sums {}	Toplamlar {}
 Sun	Güneş
 Sun in the room on this day	Bu gün odada güneş
 Sun on the working plane	Çalışma düzleminde güneş
@@ -3676,6 +3680,7 @@ Text height of the device tags on the page; Automatic: by the size of the device
 Text height of the legend plates under the devices on the page	Cihazların altındaki etiket plakalarının sayfadaki metin yüksekliği
 Text height of the name above the view on the page; Automatic: made to fit the view	Görünümün üstündeki adın sayfadaki metin yüksekliği; Otomatik: görünüme sığdırılır
 Text height on the page; Automatic: the usual one	Sayfadaki metin yüksekliği; Otomatik: olağan
+Text of the heading or of the sums	Başlığın veya toplamların metni
 Text offset	Metin kaydırması
 Text size	Metin boyutu
 Texts in UTF-8 (AutoCAD 2007)	UTF-8 metinler (AutoCAD 2007)
@@ -3749,6 +3754,8 @@ The disk image could not be opened	Disk görüntüsü açılamadı
 The distance must be a finite number	Mesafe sonlu bir sayı olmalıdır
 The door seen from the front: door devices and cutouts	Önden görülen kapı: kapı cihazları ve kesimler
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	İçeriden görülen kapı (aynalanmış): kablo kanalları ve kapının arkasındaki kablolama
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Bu düzeydeki başlıkların çizimi; {heading} metinleridir. İlk tıklama ekler
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Bu düzeydeki ara toplamların çizimi; ilki genel toplamın ve aktarılan toplamların da çizimidir. İlk tıklama ekler
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Bu sayfanın çizimi okunamıyor ve dosya onarılana kadar kaydedilmiyor: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Öğe yalnızca yer tutucularıyla bu metin boş değilse çizilir, ör. bir revizyon tablosunun satırları
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Gösterilen pano veya oda (adı) ve görünümü: bir yüz, kat planı veya 3B

@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Затронутые листы ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	После первого символа устройства каждый щелчок размещает его следующую функцию (контакты, другие полюса); Esc завершает
 After the page (page 20: 2001)	По листу (лист 20: 2001)
+After this row	После этой строки
 Agent	Агент
 Agents set up with the old token lose access	Агенты, настроенные со старым маркером, теряют доступ
 Agents that start a program (Claude Desktop)	Агенты, запускающие программу (Claude Desktop)
@@ -1460,6 +1461,7 @@ Head (CPU / coupler)	Головной модуль (CPU / соединитель
 Header	Заголовок
 Header row	Строка заголовка
 Heading in the file	Заголовок в файле
+Heading {}	Заголовок {}
 Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
@@ -2873,6 +2875,7 @@ Removes the mounting plane with everything mounted on it	Удаляет монт
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Removes the section; its objects stay in the option	Удаляет раздел; его объекты остаются в опции
 Removes the user properties nothing in the project uses, in one undo step: {}	Удаляет одним шагом отмены пользовательские свойства, которые ничто в проекте не использует: {}
+Removes this drawing and those of the levels below it	Удаляет этот чертёж и чертежи уровней ниже
 Rename	Переименовать
 Rename device	Переименовать устройство
 Rename devices	Переименовать устройства
@@ -3455,6 +3458,7 @@ Suffix	Суффикс
 Suggested texts	Предлагаемые тексты
 Sum of the prices	Сумма цен
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
+Sums {}	Суммы {}
 Sun	Солнце
 Sun in the room on this day	Солнце в помещении в этот день
 Sun on the working plane	Солнце на рабочей плоскости
@@ -3555,6 +3559,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Проверить подключение
 Test joints	Контрольные соединения
 Text contrast	Контраст текста
+Text of the heading or of the sums	Текст заголовка или сумм
 Text offset	Смещение текста
 Text size	Размер текста
 Texts in the page scale	Тексты в масштабе страницы
@@ -3626,6 +3631,8 @@ The disk image could not be opened	Не удалось открыть образ
 The distance must be a finite number	Расстояние должно быть конечным числом
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Дверь изнутри (зеркально): кабельные каналы и разводка за дверью
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Чертёж заголовков этого уровня; {heading} — их текст. Первый щелчок добавляет его
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Чертёж промежуточных сумм этого уровня; первый — также для итога и перенесённых сумм. Первый щелчок добавляет его
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Чертёж этой страницы не читается и не сохраняется, пока файл не будет исправлен: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показанный шкаф или помещение (его имя) и его вид: сторона, план или 3D

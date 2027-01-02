@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Pagini afectate ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	După primul simbol al unui dispozitiv, fiecare clic plasează următoarea lui funcție (contacte, alți poli); Esc încheie
 After the page (page 20: 2001)	După pagină (pagina 20: 2001)
+After this row	După acest rând
 Agent	Agent
 Agents set up with the old token lose access	Agenții configurați cu tokenul vechi pierd accesul
 Agents that start a program (Claude Desktop)	Agenți care pornesc un program (Claude Desktop)
@@ -1461,6 +1462,7 @@ Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
 Heading in the file	Titlu în fișier
+Heading {}	Titlu {}
 Headings	Titluri
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare
@@ -2874,6 +2876,7 @@ Removes the mounting plane with everything mounted on it	Elimină planul de mont
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Removes the section; its objects stay in the option	Elimină secțiunea; obiectele ei rămân în opțiune
 Removes the user properties nothing in the project uses, in one undo step: {}	Elimină într-un singur pas de anulare proprietățile de utilizator pe care nimic din proiect nu le folosește: {}
+Removes this drawing and those of the levels below it	Elimină acest desen și pe cele ale nivelurilor inferioare
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
 Rename devices	Redenumire dispozitive
@@ -3456,6 +3459,7 @@ Suffix	Sufix
 Suggested texts	Texte sugerate
 Sum of the prices	Suma prețurilor
 Sums the column in a row below the last row of the report	Însumează coloana într-un rând sub ultimul rând al raportului
+Sums {}	Sume {}
 Sun	Soare
 Sun in the room on this day	Soare în încăpere în această zi
 Sun on the working plane	Soare pe planul util
@@ -3556,6 +3560,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testare conexiune
 Test joints	Piese de separație
 Text contrast	Contrastul textului
+Text of the heading or of the sums	Textul titlului sau al sumelor
 Text offset	Decalaj text
 Text size	Dimensiune text
 Texts in the page scale	Texte la scara paginii
@@ -3627,6 +3632,8 @@ The disk image could not be opened	Imaginea de disc nu a putut fi deschisă
 The distance must be a finite number	Distanța trebuie să fie un număr finit
 The door seen from the front: door devices and cutouts	Ușa văzută din față: dispozitive de ușă și decupaje
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Ușa văzută din interior (în oglindă): canale de cablu și cablarea din spatele ușii
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Desenul titlurilor de la acest nivel; {heading} este textul lor. Primul clic îl adaugă
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Desenul subtotalurilor de la acest nivel; primul este și cel al totalului și al sumelor reportate. Primul clic îl adaugă
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Desenul acestei pagini nu poate fi citit și nu este salvat până când fișierul nu este reparat: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementul este desenat doar când acest text cu substituenții săi nu este gol, de ex. rândurile unui tabel de revizii
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Dulapul sau camera afișate (numele) și vederea: o față, planul sau 3D

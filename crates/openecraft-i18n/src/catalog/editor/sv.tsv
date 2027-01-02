@@ -224,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Berörda sidor ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Efter den första symbolen för en apparat placerar varje klick dess nästa funktion (kontakter, fler poler); Esc avslutar
 After the page (page 20: 2001)	Efter sidan (sida 20: 2001)
+After this row	Efter denna rad
 Agent	Agent
 Agents set up with the old token lose access	Agenter som konfigurerats med den gamla token förlorar åtkomsten
 Agents that start a program (Claude Desktop)	Agenter som startar ett program (Claude Desktop)
@@ -1462,6 +1463,7 @@ Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
 Header row	Rubrikrad
 Heading in the file	Rubrik i filen
+Heading {}	Rubrik {}
 Headings	Rubriker
 Heat map	Värmekarta
 Heated to {} % of what trips it	Uppvärmd till {} % av utlösningsgränsen
@@ -2875,6 +2877,7 @@ Removes the mounting plane with everything mounted on it	Tar bort monteringsplan
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Removes the section; its objects stay in the option	Tar bort avsnittet; dess objekt stannar i alternativet
 Removes the user properties nothing in the project uses, in one undo step: {}	Tar i ett ångra-steg bort de användaregenskaper som inget i projektet använder: {}
+Removes this drawing and those of the levels below it	Tar bort denna ritning och ritningarna för nivåerna under
 Rename	Byt namn
 Rename device	Byt namn på apparat
 Rename devices	Döp om apparater
@@ -3459,6 +3462,7 @@ Suffix	Suffix
 Suggested texts	Föreslagna texter
 Sum of the prices	Summa av priserna
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
+Sums {}	Summor {}
 Sun	Sol
 Sun in the room on this day	Sol i rummet den här dagen
 Sun on the working plane	Sol på arbetsplanet
@@ -3560,6 +3564,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testa anslutning
 Test joints	Provklämmor
 Text contrast	Textkontrast
+Text of the heading or of the sums	Text för rubriken eller summorna
 Text offset	Textförskjutning
 Text size	Textstorlek
 Texts in the page scale	Texter i sidans skala
@@ -3631,6 +3636,8 @@ The disk image could not be opened	Skivavbilden kunde inte öppnas
 The distance must be a finite number	Avståndet måste vara ett ändligt tal
 The door seen from the front: door devices and cutouts	Dörren sedd framifrån: dörrapparater och urtag
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Dörren sedd inifrån (speglad): kabelkanaler och ledningarna bakom dörren
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Ritningen för rubrikerna på denna nivå; {heading} är deras text. Första klicket lägger till den
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Ritningen för delsummorna på denna nivå; den första gäller även totalsumman och de överförda summorna. Första klicket lägger till den
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Ritningen på den här sidan kan inte läsas och sparas inte förrän filen har reparerats: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
