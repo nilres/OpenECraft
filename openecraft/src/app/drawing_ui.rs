@@ -212,9 +212,12 @@ impl App {
     }
 
     /// The symbols placed next are functions of the device `tag`; one without a symbol hangs at the
-    /// pointer with the symbol of its part.
+    /// pointer: the function kept with its data, else the symbol of its part.
     fn place_device(&mut self, ctx: &egui::Context, tag: &str) {
         if !self.session.index.devices.contains_key(tag) {
+            if let Some(kept) = openecraft_core::unplaced::stored(&self.session.prj).into_iter().find(|u| u.tag == tag) {
+                return self.editor.place_item(openecraft_panes::app::unplaced_pane::payload(&kept));
+            }
             let main = openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), tag).map(String::from);
             if let Some(number) = main {
                 self.editor.set_tool(Tool::Select);

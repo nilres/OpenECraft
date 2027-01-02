@@ -11,10 +11,10 @@ use crate::model::{Project, SymbolInst};
 use crate::placements::{self, can_be_placement, draws_main, main_candidates, may_be_main};
 use crate::properties::{self, find_symbol};
 use crate::representation;
-use crate::symbols::{Func, SymbolRef};
+use crate::symbols::{Func, SymbolDef, SymbolRef};
 use crate::panel::{self, Face};
 use crate::{ops, routing};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
 
 /// What [`place`] did.
@@ -378,6 +378,72 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
         }
     }
     prj.settle_part_refs();
+}
+
+/// Takes the function of the symbol `id` off its page and keeps it unplaced ([`Project::unplaced_functions`]): its id,
+/// tag, text, connection points and values stay, its wires end at nothing. Refuses a further placement, a function other
+/// placements show (one of them would take it over: [`remove`]), and what is no function of a device or has its own
+/// numbering.
+pub fn unplace(prj: &mut Project, id: u64) -> Result<(), String> {
+    let (page, s, def) = drawn(prj, id)?;
+    keepable(s, &def)?;
+    if s.is_placement() || placements::every(prj).any(|o| o.function == id) {
+        return Err(tr_fmt!("{}: the function is drawn more than once; remove_placement removes one of its drawings", s.tag));
+    }
+    released(prj, [page])?;
+    let s = s.clone();
+    ops::delete(&mut prj.pages[page], &BTreeSet::from([id]));
+    let from = prj.pages[page].id;
+    prj.keep_unplaced(s, from);
+    Ok(())
+}
+
+/// Why a symbol of the definition `def` is not kept unplaced.
+fn keepable(s: &SymbolInst, def: &SymbolDef) -> Result<(), String> {
+    match def.func {
+        Func::Terminal | Func::Plug(_) | Func::Plc => Err(tr_fmt!("{}: terminals, plug pins and PLC points stay with their strip, plug or card", s.tag)),
+        Func::Main { .. } | Func::Aux(_) | Func::Auxiliary if !s.tag.is_empty() && !s.is_cable_symbol() && !crate::device_boxes::is_box(s) => Ok(()),
+        _ => Err(tr("Only a function of a device can be kept unplaced").to_string()),
+    }
+}
+
+fn no_unplaced(id: u64) -> String {
+    tr_fmt!("No unplaced function with id {}", id)
+}
+
+/// Places the unplaced function `id` at `pos` of page `page` with its data and its id. Gives the number of wires it was
+/// put into.
+pub fn place_unplaced(prj: &mut Project, id: u64, page: usize, pos: P, rot: u8, mirror: bool) -> Result<usize, String> {
+    let s = prj.unplaced_functions().find(|s| s.id == id).ok_or_else(|| no_unplaced(id))?;
+    representation::check_place(prj, id, page, &s.sym, id)?;
+    released(prj, [page])?;
+    let s = prj.take_unplaced(id).ok_or_else(|| no_unplaced(id))?;
+    prj.pages[page].symbols.push(SymbolInst { pos, rot, mirror, ..s });
+    Ok(routing::insert_into_wires(prj, page, &BTreeSet::from([id])))
+}
+
+/// Creates a function of the device `tag` drawn by the symbol `sym` without placing it; the device is made when it is
+/// missing. `pins`: its connection point designations, empty: those of the symbol. Gives its id.
+pub fn create_unplaced(prj: &mut Project, tag: &str, sym: &str, pins: &[String], text: &str) -> Result<u64, String> {
+    ops::check_tag_in(&prj.structures.notation, tag)?;
+    if prj.cable(tag).is_some() || prj.harnesses.iter().any(|h| h.tag == tag) {
+        return Err(tr_fmt!("{} is a cable or a harness and has no functions to place", tag));
+    }
+    let def = prj.symbol(sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", sym))?;
+    if !pins.is_empty() && pins.len() != def.pins.len() {
+        return Err(tr_fmt!("The symbol {} has {} connection points, {} designations are given", sym, def.pins.len(), pins.len()));
+    }
+    let mut s = SymbolInst { id: prj.new_id(), function_text: text.to_string(), ..ops::symbol_preview(prj, &def) };
+    s.set_tag(tag);
+    if !pins.is_empty() {
+        s.pins = pins.to_vec();
+    }
+    keepable(&s, &def)?;
+    properties::apply_default_scheme(prj, &mut s);
+    let id = s.id;
+    prj.devices.entry(tag.to_string()).or_default();
+    prj.keep_unplaced(s, 0);
+    Ok(id)
 }
 
 fn only_main(tag: &str) -> String {

@@ -885,14 +885,21 @@ La pestaña *Dispositivos* lista también los dispositivos sin símbolo, marcado
 previstos de antemano y aquellos cuyos símbolos se eliminaron mientras sus datos quedaron.
 *Nuevo dispositivo…* (el botón de la pestaña y *Dispositivos › Dispositivos* de la cinta) los crea con identificador,
 artículo y descripción, uno o una serie cuyo último número se sigue contando (`-K08`, `-K09`, `-K10`). Su menú contextual
-coloca el dispositivo con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
+coloca el dispositivo con la función conservada con sus datos o, si no la hay, con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
 sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Colocar todas las funciones abiertas en secuencia* (menú contextual de un dispositivo) y *Colocar todos en
 secuencia* (en un dispositivo de la pestaña *No colocados*, también para los canales libres de una tarjeta
-de PLC) colocan una función con cada clic, con su identificador y sus designaciones; Esc lo termina y el
+de PLC) colocan una función con cada clic, primero las conservadas con sus datos, con su identificador y sus designaciones; Esc lo termina y el
 resto queda sin colocar. Con *Colocar todas las funciones de un dispositivo* en el menú del Centro de
 inserción, un dispositivo colocado desde allí continúa con sus demás funciones.
+
+*Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
+pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
+conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los
+bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Las propiedades de una función conservada se editan una vez colocada. Eliminar
+un símbolo sigue eliminando su función. Comandos: `unplace_function`, `place_unplaced_function`,
+`create_unplaced_function`, `delete_unplaced_function`.
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación

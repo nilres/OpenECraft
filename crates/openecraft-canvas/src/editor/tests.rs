@@ -1807,7 +1807,7 @@ fn a_dropped_symbol_is_placed_once_and_the_tool_stays() {
     let ctx = egui::Context::default();
     let mut prj = demo_project();
     let page = 1;
-    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let terminals = |prj: &Project| prj.pages[page].symbols.iter().filter(|s| s.sym == "term").count();
     // Regression: the snapping took the released payload, so the drop placed nothing.
     let mut ed = Editor::default();
@@ -4794,7 +4794,7 @@ fn a_click_asks_for_the_armed_function_in_another_representation() {
     ed.place_at(&mut prj, 1, "sl_cb", &[p(60.0, 60.0)], &mut out);
     assert!(out.place_function.is_none() && out.message.is_some_and(|m| m.contains("-K1")));
     assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Place("sl_cb"), Some(100)));
-    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let mut out = CanvasOutput::default();
     ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
     assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
@@ -5123,7 +5123,7 @@ fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them
     let mut prj = openecraft_core::sample::demo_project();
     let page = prj.pages.iter().position(|p| p.is_editable() && !p.symbols.is_empty()).unwrap();
     let mut ed = Editor { autoconnect: false, ..Default::default() };
-    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect() };
+    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect(), stored: 0 };
     ed.place_in_sequence(vec![of("coil", "A1-A2"), of("no", "13-14"), of("nc", "21-22")]);
     let mut placed = Vec::new();
     for n in 0..3 {
@@ -5133,7 +5133,7 @@ fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them
         placed.push(out.placed.unwrap());
         if n == 0 {
             // A symbol dropped in between is no part of the sequence.
-            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(40.0, 240.0), &mut CanvasOutput::default());
+            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(40.0, 240.0), &mut CanvasOutput::default());
             assert_eq!(ed.queued(), 1);
         }
     }
@@ -5141,6 +5141,14 @@ fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them
     let found: Vec<(String, String, String)> = placed.iter().map(|id| prj.pages[page].symbols.iter().find(|s| s.id == *id).unwrap()).map(|s| (s.tag.clone(), s.sym.clone(), s.pins.join("-"))).collect();
     let want = [("-K77", "coil", "A1-A2"), ("-K77", "no", "13-14"), ("-K77", "nc", "21-22")].map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()));
     assert_eq!(found, want);
+    // A function kept with its data is asked for, and the next one follows it.
+    ed.place_in_sequence(vec![PlacePayload { stored: 7, ..of("no", "33-34") }, of("nc", "41-42")]);
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, page, "no", &[p(120.0, 200.0)], &mut out);
+    assert_eq!((out.place_stored.map(|f| f.function), out.placed, ed.tool.clone()), (Some(7), None, Tool::Place("nc")));
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, page, "nc", &[p(140.0, 200.0)], &mut out);
+    assert!(out.place_stored.is_none() && out.placed.is_some());
 }
 
 #[test]
@@ -5442,7 +5450,7 @@ fn a_pump_dropped_on_a_pipe_turns_to_its_flow() {
     prj.pages[0].wires.push(Wire { id, a: p(68.0, 100.0), b: p(240.0, 100.0), ..Default::default() });
     let mut ed = Editor::default();
     let mut out = CanvasOutput::default();
-    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(160.0, 100.0), &mut out);
+    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(160.0, 100.0), &mut out);
     let s = prj.pages[0].symbols.last().unwrap();
     assert_eq!((Some(s.id), s.rot), (out.placed, 2));
     assert_eq!(prj.pages[0].wires.len(), 3, "cut, with the step to the outlet: {:?}", prj.pages[0].wires);

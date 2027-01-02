@@ -347,3 +347,19 @@ fn nothing_is_created_when_a_tag_or_the_part_does_not_fit() {
     assert!(create(&mut prj, "-K90", 1, "NO.SUCH.PART").is_err());
     assert_eq!(prj.to_json(), before);
 }
+
+#[test]
+fn a_function_kept_unplaced_stands_for_its_template_and_goes_with_its_device() {
+    let mut prj = demo_project();
+    let open = |prj: &Project| device_functions(prj, None).into_iter().filter(|u| u.tag == "-K1").count();
+    let before = (open(&prj), device_functions(&prj, None).len());
+    let first = device_functions(&prj, None).into_iter().find(|u| u.tag == "-K1").unwrap();
+    let id = crate::placement_ops::create_unplaced(&mut prj, "-K1", first.symbol, &first.pins, "").unwrap();
+    assert_eq!((open(&prj), device_functions(&prj, None).len()), (before.0 - 1, before.1 - 1), "listed once, not as a function of the part too");
+    assert_eq!(stored(&prj).iter().map(|u| (u.id, u.pins.clone())).collect::<Vec<_>>(), [(id, first.pins)]);
+    // The kept functions go with their device.
+    crate::placement_ops::create_unplaced(&mut prj, "-K90", "coil", &[], "").unwrap();
+    assert!(prj.unplaced_functions().any(|s| s.tag == "-K90"));
+    crate::cross_select::delete_device(&mut prj, "-K90");
+    assert!(prj.unplaced_functions().all(|s| s.tag != "-K90") && !prj.devices.contains_key("-K90"));
+}

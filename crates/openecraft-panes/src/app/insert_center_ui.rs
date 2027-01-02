@@ -405,7 +405,7 @@ impl Entries<'_> {
                                 let lbl = if let Entry::Part(number) = e {
                                     openecraft_ui::part_editor::drag_row(ui, true, number, label)
                                 } else if let Some(symbol) = e.symbol_key(self.prj) {
-                                    let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
                                     drag_source(ui, ui.make_persistent_id(("ic_drag", symbol)), payload, label)
                                 } else {
                                     label(ui)
@@ -530,7 +530,7 @@ impl Entries<'_> {
                     let r = match e {
                         Entry::Symbol(k) => match e.symbol_key(self.prj) {
                             Some(symbol) => {
-                                let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new() };
+                                let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
                                 drag_source(ui, ui.make_persistent_id(("ic_drag", symbol)), payload, |ui| symbol_icon(ui, self.prj, k, egui::vec2(56.0, 40.0)))
                             }
                             None => symbol_icon(ui, self.prj, k, egui::vec2(56.0, 40.0)),
@@ -723,8 +723,8 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                 ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
                 visible_rows(ui, ui.spacing().interact_size.y, unplaced.len(), |ui, index| {
                     let u = unplaced[index];
-                    let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                    let r = drag_source(ui, ui.make_persistent_id(("ic_unplaced", &u.tag, &u.title)), payload, |ui| ui.link(format!("{}  {}", u.tag, u.title)));
+                    let payload = super::unplaced_pane::payload(u);
+                    let r = drag_source(ui, ui.make_persistent_id(("ic_unplaced", &u.tag, &u.title, u.id)), payload, |ui| ui.link(format!("{}  {}", u.tag, u.title)));
                     if r.clicked() {
                         pick = Some(Pick::Unplaced(u.clone()));
                     }
