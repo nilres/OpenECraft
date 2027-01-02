@@ -1407,6 +1407,7 @@ yes	kyllä
 {} is no name of a parameter: lowercase letters, digits and _, not part and not a word of the format language	{} ei ole parametrin nimi: pienet kirjaimet, numerot ja _, ei part eikä muotoilukielen sana
 {} is no parameter of the macro	{} ei ole makron parametri
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a language of the project	{} ei ole projektin kieli
 {} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not a target language of the project	{} ei ole projektin kohdekieli

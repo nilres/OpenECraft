@@ -167,6 +167,11 @@ actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyect
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
 
+*Esquema de informe* en las propiedades de una regleta, un conector, un cable u otro aparato (`device.report_scheme`,
+`cable.report_scheme`) nombra un esquema de informe propio: en un bloque con páginas por grupo, las páginas de ese aparato
+lo toman en lugar del esquema del bloque, con sus columnas, filas por página y título. Queda el esquema del bloque cuando
+el informe no tiene un esquema de ese nombre o cuando este agrupa las filas por otra columna.
+
 **Nombres, descripciones y estructura de las páginas de un bloque**: *Numerar las páginas en
 cada generación* sigue contando desde la última página antes del bloque: *Desplazamiento* es
 la distancia a ella y *Siguiente múltiplo de* redondea hacia arriba (la página 12 con 5 y

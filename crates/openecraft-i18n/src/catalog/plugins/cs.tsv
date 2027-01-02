@@ -2080,7 +2080,6 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} není položka knihovny, která se liší od hlavní knihovny (názvy jsou <kind>:<key>, jak je vypisuje zkušební běh)
 {} is no pair from>to of representation types	{} není dvojice z>na typů zobrazení
 {} is not a connection point (TAG:PIN)	{} není přípojný bod (TAG:PIN)
-{} is not a language of the project	{} není jazykem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} není kód hlášení, jak jej zobrazuje check (např. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} není otisk hlášení, jak jej zobrazuje check (code:hash:item)
 {} is not in that section	{} není v tomto oddílu
