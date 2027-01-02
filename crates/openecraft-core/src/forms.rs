@@ -941,7 +941,7 @@ pub fn find_column(headers: &[Text], name: &str) -> Option<usize> {
     })
 }
 
-/// The names a form gives columns by: shown, filtered, sorted, grouped, summed, sized and aligned.
+/// The names a form gives columns by: shown, filtered, sorted, grouped, summed, sized, aligned and starting pages.
 pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     let mut out: Vec<&str> = form.columns.iter().map(String::as_str).collect();
     out.extend(form.filters.iter().map(|f| f.column.as_str()));
@@ -950,6 +950,7 @@ pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     out.extend(form.totals.iter().map(String::as_str));
     out.extend(form.widths.keys().map(String::as_str));
     out.extend(form.align.keys().map(String::as_str));
+    out.extend(form.new_page.iter().map(String::as_str));
     let mut seen = std::collections::BTreeSet::new();
     out.retain(|n| seen.insert(*n));
     out
