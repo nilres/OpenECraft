@@ -762,7 +762,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "graphics", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),

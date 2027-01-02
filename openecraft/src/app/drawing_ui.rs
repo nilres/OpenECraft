@@ -90,7 +90,7 @@ impl App {
                 if !drawing.skipped.is_empty() {
                     self.notify(ctx, tr_fmt!("Not imported: {}", drawing.skipped.join(", ")));
                 }
-                self.drawing_insert = Some(DrawingInsert { project: self.current, name, drawing, scale: 1.0, as_macro });
+                self.drawing_insert = Some(Box::new(DrawingInsert { project: self.current, name, drawing, scale: 1.0, as_macro }));
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Cannot read {}: {}", name, e)),
         }
@@ -129,7 +129,7 @@ impl App {
 
     /// The drawing hangs at the pointer at the scale chosen until the next click; as a macro it gets its name first.
     fn place_drawing(&mut self, ctx: &egui::Context) {
-        let Some(ask) = self.drawing_insert.take() else { return };
+        let Some(ask) = self.drawing_insert.take().map(|ask| *ask) else { return };
         if ask.as_macro {
             match ask.drawing.into_macro(ask.scale, &ask.name) {
                 Ok(m) => self.save_drawing_macro(m),
