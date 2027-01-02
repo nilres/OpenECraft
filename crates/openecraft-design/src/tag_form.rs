@@ -28,7 +28,13 @@ pub fn set(prj: &mut Project, id: u64, form: &TagForm) -> Result<bool, String> {
     let tag = tag_of(prj, id, form)?;
     let page = find_symbol(prj, id).expect("checked").0;
     placement_ops::released(prj, [page])?;
-    placement_ops::retag(prj, id, &tag)
+    let mut changed = placement_ops::retag(prj, id, &tag)?;
+    // A tag set here is the function's own, also when it is the one adopted from the neighbour.
+    if let Some(s) = prj.pages[page].symbols.iter_mut().find(|s| s.id == id && s.adopted) {
+        s.adopted = false;
+        changed = true;
+    }
+    Ok(changed)
 }
 
 #[cfg(test)]

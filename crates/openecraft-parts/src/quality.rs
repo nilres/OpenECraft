@@ -3,7 +3,8 @@
 //! the other ways parts come in (catalogs, imports, pull requests) are to run the same
 //! ones (#1071), so a new check belongs here and not at one of the callers. [`problems`] checks
 //! one part; [`check_parts`] a set of them (a catalog, a parts folder, an import) and adds the
-//! checks that need the others and the warnings.
+//! checks that need the others and the warnings; [`library::check_library`] is for all parts of a parts
+//! database.
 //!
 //! The licence is asked for the shared parts of OpenECraft only (`shared`): the catalogs shipped
 //! in its repository and what is offered to them. Whoever runs a server or keeps parts of their
@@ -17,6 +18,8 @@
 use crate::{Manufacturers, Part, BUILT_IN};
 use serde::Serialize;
 use std::collections::BTreeMap;
+
+pub mod library;
 
 /// The units a voltage, a current and a power may be given in: also the current of a switch
 /// for inductive loads (`10 AX`), the peak power of a PV module (`405 Wp`) and the energy of a

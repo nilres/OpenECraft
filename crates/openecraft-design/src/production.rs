@@ -256,10 +256,25 @@ pub const STANDOFF_THREAD: &str = "M6";
 
 /// Drilling pattern (and weld studs) of a face; of side 0 of a mounting plane the holes
 /// of both of its sides (its sheet is drilled once), those of its other side mirrored.
+/// Items that are not machined are left out ([`fixing_points`] has them).
 pub fn holes_on(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
-    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face).flat_map(|it| item_holes(it, parts)).collect();
+    points_on(e, parts, face, machined)
+}
+
+/// The fixing points of all items of a face as [`holes_on`], also of those whose holes the
+/// machine does not make: they are screwed on all the same.
+pub fn fixing_points(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
+    points_on(e, parts, face, |_| true)
+}
+
+fn machined(it: &PanelItem) -> bool {
+    !it.not_machined
+}
+
+fn points_on(e: &Enclosure, parts: &[Part], face: Face, of: fn(&PanelItem) -> bool) -> Vec<Hole> {
+    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face && of(it)).flat_map(|it| item_holes(it, parts)).collect();
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(e.items.iter().filter(|it| it.face == back).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
+        v.extend(e.items.iter().filter(|it| it.face == back && of(it)).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
     }
     v.extend(standoff_holes(e, face));
     v.sort_by(|a, b| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
@@ -606,17 +621,28 @@ fn front_cutouts(part: &Part) -> Vec<PlacedCutout> {
 /// Openings of a face: cutout items, one per door device on the door, the cutouts of
 /// accessories and devices whose parts have one (`Cutout: 177 x 177`, fans, cable
 /// glands), and in the door those of the devices on the mounting plate behind it whose
-/// parts have a front cutout.
+/// parts have a front cutout. Items that are not machined are left out ([`all_openings`]
+/// has them).
 pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
+    openings_of(e, parts, face, machined)
+}
+
+/// The openings of all items of a face as [`openings`], also of those whose cutouts the
+/// machine does not make.
+pub fn all_openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
+    openings_of(e, parts, face, |_| true)
+}
+
+fn openings_of(e: &Enclosure, parts: &[Part], face: Face, of: fn(&PanelItem) -> bool) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(openings(e, parts, back).into_iter().map(|o| {
+        v.extend(openings_of(e, parts, back, of).into_iter().map(|o| {
             let center = p(w - o.center.x, o.center.y);
             o.mirrored(center)
         }));
     }
-    for it in e.items.iter().filter(|i| i.face == face) {
+    for it in e.items.iter().filter(|i| i.face == face && of(i)) {
         if it.kind == ItemKind::Cutout {
             v.push(item_opening(it));
             continue;
@@ -631,7 +657,7 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     // An assembly has no door.
     if face == Face::Door && e.faces().contains(&Face::Door) {
         let (plate, door) = (e.face_offset(Face::Plate), e.face_offset(Face::Door));
-        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device) {
+        for it in e.items.iter().filter(|i| i.face == Face::Plate && i.kind == ItemKind::Device && of(i)) {
             let Some(part) = parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part) else { continue };
             // Where the device is, seen in the door.
             let front = PanelItem { x: it.x + plate.x - door.x, y: it.y + plate.y - door.y, ..it.clone() };
@@ -672,8 +698,13 @@ pub fn sheet_from_key(e: &Enclosure, key: &str) -> Option<Sheet> {
 /// is drilled in, measured from the leaf's left edge.
 pub fn sheet_holes(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Hole> {
     let s = s.into();
+    holes_within(e, s, holes_on(e, parts, s.face))
+}
+
+/// Those of the holes of a face that are on sheet `s`, in its coordinates.
+fn holes_within(e: &Enclosure, s: Sheet, all: Vec<Hole>) -> Vec<Hole> {
     let (x0, _, _) = s.area(e);
-    let mut v: Vec<Hole> = holes_on(e, parts, s.face).into_iter().filter(|h| s.holds(e, h.pos.x)).collect();
+    let mut v: Vec<Hole> = all.into_iter().filter(|h| s.holds(e, h.pos.x)).collect();
     for h in &mut v {
         h.pos.x -= x0;
     }
@@ -686,7 +717,11 @@ pub fn sheet_holes(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Ho
 /// its middle, reaching over its edge ([`over_edge`]).
 pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Opening> {
     let s = s.into();
-    let all = openings(e, parts, s.face);
+    openings_within(e, s, openings(e, parts, s.face))
+}
+
+/// Those of the openings of a face that are on sheet `s`, in its coordinates.
+fn openings_within(e: &Enclosure, s: Sheet, all: Vec<Opening>) -> Vec<Opening> {
     let Some((i, l)) = s.door_leaf(e) else { return all };
     let (a, z) = (l.x, l.x + l.w);
     let mut v = Vec::new();
@@ -709,6 +744,46 @@ pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec
         v.push(o);
     }
     v
+}
+
+/// The items of a sheet that the machine does not make as their maker says.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Unsure {
+    /// Without drilling data: their holes are assumed in two corners, their cutout in the
+    /// door by their kind or outline.
+    pub assumed: Vec<u64>,
+    /// Not machined, by their own switch.
+    pub left_out: Vec<u64>,
+}
+
+/// The items with a hole or cutout in a sheet that is assumed or left out.
+pub fn unsure(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Unsure {
+    let s = s.into();
+    let holes: HashSet<u64> = holes_within(e, s, fixing_points(e, parts, s.face)).iter().map(|h| h.item).collect();
+    let cuts: HashSet<u64> = openings_within(e, s, all_openings(e, parts, s.face)).iter().map(|o| o.item).collect();
+    let mut out = Unsure::default();
+    for it in &e.items {
+        let (drilled, cut) = (holes.contains(&it.id), cuts.contains(&it.id));
+        if it.not_machined && (drilled || cut) {
+            out.left_out.push(it.id);
+        } else if (drilled && holes_assumed(it, parts)) || (cut && cutout_assumed(it, parts)) {
+            out.assumed.push(it.id);
+        }
+    }
+    out
+}
+
+/// The holes of an item are those of [`DEVICE_HOLE_INSET`]: its part states none.
+fn holes_assumed(it: &PanelItem, parts: &[Part]) -> bool {
+    matches!(it.kind, ItemKind::Device | ItemKind::Accessory) && part_hole_places(it, parts).is_none()
+}
+
+/// The cutout of a device in the door is one [`door_cutouts`] assumes: neither its drilling
+/// pattern nor its part states one.
+fn cutout_assumed(it: &PanelItem, parts: &[Part]) -> bool {
+    let part = part_of(it, parts);
+    let pattern = part.and_then(|p| p.drilling_pattern(&it.pattern));
+    it.kind == ItemKind::Device && it.face == Face::Door && pattern.is_none_or(|dp| dp.cutouts.is_empty()) && part.is_none_or(|p| p.cutouts(true).is_empty())
 }
 
 /// True if opening `o` of a sheet `width` mm wide reaches over its left or right edge:
@@ -1483,9 +1558,8 @@ pub struct Twin {
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,
-    /// Depth of the openings of the connection points where known, mm
-    /// ([`crate::panel::opening_depths`]).
-    depths: HashMap<String, f32>,
+    /// The clamps of the connection points where their parts tell something about them ([`crate::panel::clamps`]).
+    clamps: HashMap<String, crate::panel::Clamp>,
 }
 
 impl Ends {
@@ -1502,23 +1576,30 @@ impl Ends {
         for v in at.values_mut() {
             v.sort_by(|a, b| natural_cmp(&a.0, &b.0));
         }
-        Ends { at, depths: HashMap::new() }
+        Ends { at, clamps: HashMap::new() }
     }
 
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
         let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
-        ends.with_depths(crate::panel::opening_depths(prj, conns))
+        ends.with_clamps(crate::panel::clamps(prj, conns))
     }
 
-    /// These ends with the depths of the openings of their connection points ([`crate::panel::opening_depths`]).
-    pub fn with_depths(self, depths: HashMap<String, f32>) -> Ends {
-        Ends { depths, ..self }
+    /// These ends with the clamps of their connection points ([`crate::panel::clamps`]).
+    pub fn with_clamps(self, clamps: HashMap<String, crate::panel::Clamp>) -> Ends {
+        Ends { clamps, ..self }
     }
 
-    /// Depth of the opening of the connection point `at`, mm (0: not known).
+    /// What is known of the clamp of the connection point `at`.
+    pub fn clamp(&self, at: &str) -> crate::panel::Clamp {
+        self.clamps.get(at).copied().unwrap_or_default()
+    }
+
+    /// Depth of the opening of the connection point `at`, mm (0: not known): where its part only tells how far a
+    /// conductor is stripped for it, that goes in.
     pub fn depth(&self, at: &str) -> f32 {
-        self.depths.get(at).copied().unwrap_or(0.0)
+        let clamp = self.clamp(at);
+        if clamp.depth > 0.0 { clamp.depth } else { clamp.strip }
     }
 
     /// The far ends and cross-sections of the wires at the connection point `at`.
@@ -1570,7 +1651,14 @@ impl Ends {
         let kind = self.kind(prj, at, to);
         let twin = if kind == Termination::TwinFerrule { self.twin(prj, at, to) } else { None };
         let code = prj.layout.ferrule_code;
-        let fitted = |e: EndTreatment| e.for_opening(self.depth(at), chosen_for(prj, at, to));
+        let clamp = self.clamp(at).strip;
+        let fitted = |e: EndTreatment| {
+            // A bare conductor is stripped as its clamp wants it, a ferrule or terminal says it itself.
+            if clamp > 0.0 && e.kind == Termination::Bare {
+                return EndTreatment { strip: clamp, ..e };
+            }
+            e.for_opening(self.depth(at), chosen_for(prj, at, to))
+        };
         let Some(t) = twin else { return treatment(cross_section, kind, code).map(fitted) };
         let mm2 = |cs: &str| cross_section_mm2(cs).unwrap_or(0.0);
         let larger = if mm2(&t.cross_section) > mm2(cross_section) { t.cross_section.as_str() } else { cross_section };

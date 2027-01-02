@@ -41,6 +41,15 @@ fn an_identifier_left_empty_comes_from_the_page() {
 }
 
 #[test]
+fn a_tag_set_by_its_parts_is_not_adopted_any_more() {
+    let mut prj = project();
+    prj.pages[0].symbols[1].adopted = true;
+    let form = TagForm::of(tag(&prj, 12));
+    assert!(set(&mut prj, 12, &form).unwrap(), "the same tag, now its own");
+    assert!(!prj.pages[0].symbols[1].adopted);
+}
+
+#[test]
 fn what_cannot_be_a_tag_changes_nothing() {
     let mut prj = project();
     let before = prj.to_json();

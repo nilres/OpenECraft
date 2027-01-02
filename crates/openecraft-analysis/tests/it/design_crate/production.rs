@@ -739,6 +739,31 @@ fn a_ferrule_is_chosen_for_the_opening_it_goes_into() {
     assert!(prj.layout.terminations.is_empty(), "{:?}", prj.layout.terminations);
 }
 
+/// F06.15: a part tells how far a conductor is stripped for its clamp and how the clamp is tightened. A bare conductor is
+/// stripped as it says, a ferrule as long as it fits in.
+#[test]
+fn a_clamp_says_how_far_a_conductor_is_stripped() {
+    use openecraft_core::production::choose_termination;
+    let mut prj = demo_project();
+    prj.layout.ferrules = false;
+    let w = Analysis::build(&prj).wiring.iter().find(|w| w.from.starts_with("-K1:")).unwrap().clone();
+    let mut p = openecraft_core::panel::part_by_number(&prj, &prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-K1").unwrap().part.clone()).unwrap().into_owned();
+    p.connection_points = openecraft_core::parts::default_connection_points(&p);
+    p.connection_points.iter_mut().for_each(|c| (c.strip, c.min_torque, c.max_torque) = (10.0, 0.8, 1.2));
+    prj.parts.retain(|x| x.number != p.number);
+    prj.parts.push(p);
+    let end = |prj: &openecraft_core::model::Project| Analysis::build(prj).ends.end(prj, &w.from, &w.to, "1.5 mm²").unwrap();
+    let ends = Analysis::build(&prj).ends;
+    assert_eq!((ends.clamp(&w.from).torque_text(), ends.clamp(&w.to).torque_text()), ("0.8 – 1.2".to_string(), String::new()));
+    assert_eq!((end(&prj).kind, end(&prj).strip), (Termination::Bare, 10.0));
+    assert_eq!(ends.end(&prj, &w.to, &w.from, "1.5 mm²").unwrap().strip, 8.0, "nothing is known of the other end");
+    // The ferrule that goes in as far.
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Ferrule));
+    assert_eq!((end(&prj).part(), end(&prj).strip), ("GEN.FER-1.5-10".to_string(), 10.0));
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Bare));
+    assert_eq!(end(&prj).strip, 10.0);
+}
+
 #[test]
 fn the_cutout_of_a_resized_accessory_follows_its_size() {
     let fan = |w, h| PanelItem { id: 1, kind: ItemKind::Accessory, part: "GEN.FAN-OUTLET-120".into(), face: Face::Door, x: 100.0, y: 100.0, w, h, ..Default::default() };
@@ -838,4 +863,75 @@ fn a_free_outline_is_cut_along_its_corners() {
     for bad in [&[(0.0, 0.0), (10.0, 0.0)][..], &[(0.0, 0.0), (10.0, 0.0), (20.0, 0.0)], &[(0.0, 0.0), (20.0, 20.0), (20.0, 0.0), (0.0, 20.0)], &[(0.0, 0.0), (40.0, 0.0), (40.0, 20.0), (20.0, 0.0), (0.0, 20.0)], &[(0.0, 0.0), (40.0, 0.0), (40.0, 40.0), (40.0, 20.0), (0.0, 20.0)]] {
         assert!(check_cutout(&cut(bad)).is_err(), "{bad:?}");
     }
+}
+
+#[test]
+fn an_item_that_is_not_machined_leaves_the_program_but_keeps_its_screws() {
+    use openecraft_core::panel::fastening::fastening_material;
+    let part = Part { number: "BOX".into(), width: 80.0, height: 80.0, tech_data: "Mounting holes: M4: 5,5; 75,75".into(), ..Default::default() };
+    let device = |id: u64, x: f32| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), ..item(id, ItemKind::Device, x, 100.0, 80.0, 80.0) };
+    let mut prj = Project::default();
+    prj.parts.push(part);
+    let items = vec![device(1, 100.0), device(2, 300.0), item(3, ItemKind::Cutout, 100.0, 300.0, 50.0, 50.0)];
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+    let made = |prj: &Project| {
+        let e = &prj.layout.enclosures[0];
+        (holes(e, &prj.parts).len(), openings(e, &prj.parts, Face::Plate).len())
+    };
+    let screws = fastening_material(&prj);
+    assert_eq!(made(&prj), (4, 1));
+    for i in [1, 2] {
+        prj.layout.enclosures[0].items[i].not_machined = true;
+    }
+    assert_eq!(made(&prj), (2, 0));
+    assert!(!screws.is_empty());
+    assert_eq!(fastening_material(&prj), screws);
+    let e = &prj.layout.enclosures[0];
+    assert_eq!(unsure(e, &prj.parts, Face::Plate), Unsure { assumed: vec![], left_out: vec![2, 3] });
+    assert!(drilling(e, &prj.parts)[0].features.iter().all(|f| f.item == 1));
+}
+
+/// The sheet has the holes all the same: a machined one too close to them is still found.
+#[test]
+fn holes_made_by_hand_still_keep_their_distance() {
+    let found = |not_machined: bool| {
+        let duct = |id: u64, y: f32| item(id, ItemKind::Duct, 100.0, y, 300.0, 40.0);
+        let mut prj = Project::default();
+        let items = vec![duct(1, 100.0), PanelItem { not_machined, ..duct(2, 105.0) }];
+        prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items, ..Default::default() });
+        let e = &prj.layout.enclosures[0];
+        openecraft_core::panel::validate(&prj, e).iter().filter(|f| f.kind == openecraft_core::panel::CheckKind::Manufacturing && f.items == [1, 2]).count()
+    };
+    assert_eq!((found(false), found(true)), (1, 1));
+}
+
+#[test]
+fn a_front_cutout_that_is_not_machined_is_named_at_the_door() {
+    let part = Part { number: "CLIP".into(), width: 80.0, height: 80.0, tech_data: "Fastening: clip\nFront cutout: 46 x 46".into(), ..Default::default() };
+    let device = PanelItem { part: "CLIP".into(), ..item(1, ItemKind::Device, 200.0, 200.0, 80.0, 80.0) };
+    let mut e = Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device], ..Default::default() };
+    let parts = [part];
+    assert_eq!((openings(&e, &parts, Face::Door).len(), unsure(&e, &parts, Face::Door)), (1, Unsure::default()));
+    e.items[0].not_machined = true;
+    assert_eq!((openings(&e, &parts, Face::Door).len(), unsure(&e, &parts, Face::Door).left_out), (0, vec![1]));
+    assert_eq!(unsure(&e, &parts, Face::Plate), Unsure::default());
+}
+
+#[test]
+fn items_without_drilling_data_are_reported() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "BOX".into(), width: 80.0, height: 80.0, ..Default::default() });
+    let device = |id: u64, face: Face| PanelItem { part: "BOX".into(), tag: format!("-T{id}"), face, ..item(id, ItemKind::Device, 100.0 * id as f32, 100.0, 80.0, 80.0) };
+    // Screwed onto the plate, in the door, and one on a rail, which needs no hole.
+    let rail = PanelItem { d: 7.5, ..item(9, ItemKind::Rail, 50.0, 400.0, 400.0, 35.0) };
+    let mut clipped = device(3, Face::Plate);
+    clipped.seat_on(&rail);
+    prj.layout.enclosures.push(Enclosure { name: "+CAB1".into(), width: 600.0, height: 800.0, items: vec![device(1, Face::Plate), device(2, Face::Door), rail, clipped], ..Default::default() });
+    let found: Vec<String> = openecraft_core::panel::drilling_problems(&prj).iter().map(|i| i.message()).collect();
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found.iter().any(|m| m.ends_with("-T1")) && found.iter().any(|m| m.ends_with("-T2")), "{found:?}");
+    // The maker's holes, or drilled by hand: nothing is assumed any more.
+    prj.parts[0].tech_data = "Mounting holes: M4: 5,5; 75,75".into();
+    prj.layout.enclosures[0].items[1].not_machined = true;
+    assert!(openecraft_core::panel::drilling_problems(&prj).is_empty());
 }

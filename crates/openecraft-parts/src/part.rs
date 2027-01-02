@@ -370,6 +370,10 @@ pub struct FunctionTemplate {
     /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub data_type: String,
+    /// Designation of a terminal (`U1`, `PE`), given to the one that fills the template (F08.13). A pin of a plug has it
+    /// in `pins`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub designation: String,
     /// Sizes of the ports of a fluid function (`G1/4`, `8 mm`, [`crate::port_size`]): one for all of `pins`, or one
     /// for each in their order, separated by `;`.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -422,6 +426,7 @@ struct StoredTemplate {
     signal_type: String,
     signal_range: String,
     data_type: String,
+    designation: String,
     sizes: String,
     symbol: String,
     default: bool,
@@ -429,8 +434,8 @@ struct StoredTemplate {
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, sizes, symbol, default } = t;
-        FunctionTemplate { description, channel, signal_type, signal_range, data_type, sizes, symbol, default, ..FunctionTemplate::new(kind, &pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, designation, sizes, symbol, default } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, designation, sizes, symbol, default, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 
@@ -859,6 +864,19 @@ impl Part {
     /// other way (`Siemens` for `SIE`, `SIE` for `Siemens`).
     pub fn searched_texts(&self) -> impl Iterator<Item = &str> {
         self.text_fields().into_iter().chain(crate::tidy::other_manufacturer(&self.manufacturer))
+    }
+
+    /// Whether a search finds the part: a word or quoted text as [`Part::matches_text_with`] looks for it, `*` and
+    /// `?` in a word as placeholders within one field.
+    pub fn matches_query(&self, q: &crate::search::Query, makers: &crate::Manufacturers) -> bool {
+        q.matches(|t| {
+            if t.quoted || !t.text.contains(['*', '?']) {
+                return self.matches_text_with(&t.text, makers);
+            }
+            let pattern = format!("*{}*", t.text.to_lowercase());
+            let maker = makers.shown(&self.manufacturer);
+            self.text_fields().into_iter().chain([maker]).chain(makers.other(maker)).any(|s| crate::text::wildcard(&pattern, &s.to_lowercase()))
+        })
     }
 
     /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named
