@@ -40,7 +40,7 @@ pub enum RefAction {
 /// The options of the commands that name `owner`.
 pub fn owner_args(prj: &Project, owner: Owner) -> Option<serde_json::Map<String, Value>> {
     let v = match owner {
-        Owner::Page(i) => json!({ "page": openecraft_core::structure::page_full_name(prj.pages.get(i)?) }),
+        Owner::Page(i) => json!({ "page": prj.page_full_name(prj.pages.get(i)?) }),
         Owner::Level(id) => {
             let (bi, li) = openecraft_core::panel::buildings::find_level(&prj.layout, id)?;
             json!({ "building": prj.layout.buildings[bi].name, "level": (li + 1).to_string() })

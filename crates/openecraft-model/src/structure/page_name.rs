@@ -3,7 +3,7 @@
 //! [`PageNameError`] that keeps its error kind when it becomes the text of a command's error.
 //! Names already in a project are not checked.
 
-use super::{page_full_name, taken_by, Aspect, PAGE_ASPECTS};
+use super::{taken_by, Aspect, PAGE_ASPECTS};
 use crate::model::Project;
 use openecraft_base::error_kind::{coded, ErrorKind};
 use openecraft_i18n::{tr, tr_fmt};
@@ -95,7 +95,7 @@ pub fn check(prj: &Project, except: Option<usize>, name: &str, designation: &str
         return Err(PageNameError::IncorrectSubcounter(name.into()));
     }
     if let Some(i) = taken_by(prj, except, name, designation) {
-        return Err(PageNameError::Taken { name: name.into(), page: page_full_name(&prj.pages[i]) });
+        return Err(PageNameError::Taken { name: name.into(), page: prj.page_full_name(&prj.pages[i]) });
     }
     Ok(name.into())
 }

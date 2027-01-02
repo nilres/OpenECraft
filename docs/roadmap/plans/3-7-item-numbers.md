@@ -100,7 +100,8 @@ tested.
 - **Slice 3, part 1 (built):** the plot frames in the Forms pane and in the page properties are listed by paper size and
   orientation (`item_numbers::plot_frames`), the number beside a shipped one. Title blocks and reports keep their order:
   their numbers (`title_block.1`, `<report kind>.1`) say no more than their names.
-- **Slice 3, part 2:** the device list by product group, once F04.13 (#2309) has built it.
+- **Slice 3, part 2 (built):** the list of monitored parts (F04.13) and the parts used that are not on it, by top group and
+  product group in the order of their item numbers (`openecraft_analysis::monitored::part_groups`), or as they were entered.
 - **Slice 4** ([#2822](https://github.com/nilres/OpenECraft/issues/2822)), designed in [Order of the tree](#order-of-the-tree):
   part 1 (built) the order of the symbol tree; part 2 (built) the same for the macro tree; part 3 (built) the item number as the
   key 3.6 resolves by, designed in [The number as key](#the-number-as-key).
