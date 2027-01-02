@@ -77,6 +77,11 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+*Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
+Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
+die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
+`extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
@@ -342,6 +347,13 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
+
+## Einen Ausschnitt trennen
+
+*Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
+Unterbrechungspunkt mit der nächsten freien Nummer, und der Ausschnitt nimmt einen Punkt derselben Nummer an einer kurzen Leitung mit. Auf einer
+anderen Seite eingefügt ist er verbunden wie zuvor, und jeder Punkt verweist auf sein Gegenstück. Der Befehl `move_circuit_section` erledigt beides in
+einem Schritt, mit einem `prefix` für die Nummern.
 
 ## Quelle und Ziel
 
