@@ -495,6 +495,9 @@ impl App {
                 if out.new_strip {
                     self.run(&ctx, Cmd::NewTerminalStrip);
                 }
+                if let Some((strip, id)) = out.area_part {
+                    self.parts_ui.select_for_area(&strip, id);
+                }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
                 }

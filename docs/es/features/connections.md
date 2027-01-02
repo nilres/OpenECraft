@@ -125,7 +125,7 @@ queda hasta *Restablecer* u otra terminación. Comandos: `set_termination`, `set
 Donde no se ha elegido nada en un extremo, su punto de conexión ni su aparato, cuentan los **valores predeterminados**: *Extremos del cable* de la clase
 de conexión, luego del potencial (una señal toma los de su potencial), luego del proyecto, con una terminación y una longitud de pelado. Un nivel que
 nombra una terminación acaba la búsqueda; su longitud es la que está al lado, si no la de la terminación. Sin valor predeterminado decide la
-disposición (*Extremos de hilo con punteras*). Las propiedades del hilo nombran el nivel del que viene el valor. El del proyecto solo llega a las conexiones
+disposición (*Extremos de hilo con punteras*). Donde el artículo del punto de conexión indica una longitud de pelado, un extremo desnudo toma esa antes que cualquier valor predeterminado. Las propiedades del hilo nombran el nivel del que viene el valor. El del proyecto solo llega a las conexiones
 de un potencial definido donde el proyecto transmite sus valores predeterminados. `set_connection_class`, `set_potential` y `set_wire_defaults` toman
 `termination` y `stripping_length`.
 
