@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
+A built-in machine is as it was again	A beépített gép ismét olyan lesz, mint volt
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
@@ -94,6 +95,7 @@ A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
 A local file or a project on the project server	Helyi fájl vagy projekt a projektkiszolgálón
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	A mozgás az, amit az áramkör mozgat: a henger kijár, amíg a szelepe be van kapcsolva, a munkadarab halad, amíg a motor jár. A helyzetkapcsolók az út egy szakaszán vannak működtetve.
+A mounting plane is made on the machine of the sheet metal faces	A szerelősík a lemezfelületek gépén készül
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Szerelősík távtartókon: kattintson a 3D nézetben a szerelőlapra vagy a szekrény egyik falára (vagy a megjelenített felületre), hogy elé kerüljön, majd a fogantyúk húzásával mozgassa
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	A projektkiszolgáló által ismert név (a bejelentkezett felhasználó vagy a hozzá beírt felhasználónév) írja alá a megjegyzéseket, jelöléseket, jóváhagyásokat és új revíziókat, és ezt a nevet hasonlítja össze a jóváhagyókkal. Enélkül a fenti név íródik be; anélkül a számítógép fiókneve vagy a projekt létrehozója.
 A new enclosure of the same part, bayed at this frame	Ugyanannak a cikknek egy új szekrénye, ehhez a kerethez sorolva
@@ -121,6 +123,7 @@ A scenario operates devices, lets time pass and says what is expected; the proje
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Egy 3.1, 3.2, … kapcsolásirajz-oldal az aktuális oldal után, amely újraszámozáskor aloldal marad
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Makróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként egy kapcsolásirajz-oldal (a kijelölt szegmens, különben mind)
 A search also finds the entries of hidden sections.	A keresés a rejtett szakaszok bejegyzéseit is megtalálja.
+A second program that cuts the holding tabs	Második program, amely levágja a tartóhidakat
 A set of each object, such as connection_points or device_parts; empty: a row per object	Minden objektum egy halmaza, például connection_points vagy device_parts; üres: egy sor objektumonként
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	A szekrényt felosztó lemez: kattintson a 3D nézetben egy falra, a tetőre vagy a fenékre (vagy a megjelenített felületre), hogy azzal párhuzamosan kerüljön be, majd a fogantyúk húzásával mozgassa
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	A felosztott projekt (.oecp) egy mappa, amely oldalanként, készülékenként, cikkenként és beágyazott fájlonként egy kis fájlt tartalmaz, verziókezeléshez, például githez: Fájl › Mentés felosztott projektként.
@@ -155,6 +158,7 @@ Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a standard	Szabvány hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
 Add an AI service	MI-szolgáltatás hozzáadása
+Add as a new machine	Hozzáadás új gépként
 Add control point	Támpont hozzáadása
 Add filter	Szűrő hozzáadása
 Add folder…	Mappa hozzáadása…
@@ -251,6 +255,7 @@ Altitude	Tengerszint feletti magasság
 Always	Mindig
 Always allow	Engedélyezés mindig
 Always allowed:	Mindig engedélyezett:
+Always the contour	Mindig a kontúr
 An AI agent asks to change the project: see the AI assistant.	Egy MI-ügynök a projekt módosítását kéri: lásd az MI-asszisztenst.
 An AI agent connected over MCP wants to change the project: {}	Egy MCP-n keresztül kapcsolódó MI-ügynök módosítani szeretné a projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Az archívum (.oecz) egy ZIP-fájl, amely a projektet, egy manifestet, valamint a beágyazott dokumentumokat és képeket külön fájlokként tartalmazza.
@@ -260,6 +265,7 @@ An interruption point can have its own in its property Cross reference text	Egy 
 An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	Egy elem az első szabványból származik, amelyben megvan, egészen a General-ig. Húzzon egy szabványt a lista átrendezéséhez.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Régi rajz grafikaként egy új kapcsolásirajz-oldalon (vonalak, ívek, szövegek, blokkok)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Nyílt elektrotechnikai CAE-szerkesztő az EPLAN Electric P8 szellemében.
+Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Egy másik szekrénynek vagy helyiségnek ugyanez a neve: nevezze át az egyiket a programok mentéséhez vagy átadásához
 Another gesture for the same function	Újabb kézmozdulat ugyanahhoz a funkcióhoz
 Another tab of the browser edits this project – read only	A böngésző egy másik lapja szerkeszti ezt a projektet – csak olvasható
 Another tab of the browser holds the folder	A mappát a böngésző egy másik lapja használja
@@ -291,6 +297,7 @@ Array	Mező
 Arrow at the end	Nyíl a végén
 Arrow at the start	Nyíl az elején
 As a click on the page: a switch changes over, a push button is pressed for a moment	Mint egy kattintás az oldalon: a kapcsoló átvált, a nyomógomb rövid időre lenyomódik
+As all sheet metal faces	Mint minden lemezfelület
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As files beside the drawing	Fájlokként a rajz mellett
 As in the project	Ahogy a projektben
@@ -412,6 +419,8 @@ Byte order mark	Bájtsorrendjel (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	A CAD-programok a kép helyén keretet mutatnak, az OpenECraft visszaolvassa a képet
 CAD programs show the pictures and can move them	A CAD-programok megjelenítik és áthelyezhetik a képeket
 CCF	CCF
+CNC machine (JSON)	CNC-gép (JSON)
+CNC programs	CNC-programok
 CSV or Excel	CSV vagy Excel
 CSV or JSON from another system; known numbers are updated	CSV vagy JSON egy másik rendszerből; az ismert számok frissülnek
 Cabinets in the room	Szekrények a helyiségben
@@ -693,6 +702,7 @@ Copies to {}	Átmásolja ide: {}
 Copper busbar system: click start and end point	Réz gyűjtősínrendszer: kattintson a kezdő- és a végpontra
 Copy	Másolás
 Copy / cut / paste (devices get new tags)	Másolás / kivágás / beillesztés (a készülékek új azonosítót kapnak)
+Copy as a new machine	Másolás új gépként
 Copy as new	Másolás újként
 Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
@@ -787,6 +797,7 @@ Default label	Alapértelmezett felirat
 Default medium	Alapértelmezett közeg
 Default of the definition	A definíció alapértelmezése
 Default rules	Alapértelmezett szabályok
+Default strategy	Alapértelmezett stratégia
 Default values	Alapértelmezett értékek
 Define	Definiálás
 Define all used	Az összes használt definiálása
@@ -1083,6 +1094,7 @@ Every change of the assistant is an undo step of its own	Az asszisztens minden m
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	A javítás minden fájlt, amelyet módosít, először a projektmappa mellé másol. Az összes többi fájl változatlan marad.
+Every hole and cutout is made as drawn.	Minden furat és kivágás a rajz szerint készül.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every library item that can be judged is used.	Minden megítélhető könyvtári elem használatban van.
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
@@ -1093,6 +1105,7 @@ Everything	Minden
 Everything solid	Minden átlátszatlan
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
+Exceptions	Kivételek
 Exchange log	Csereprotokoll
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Alkatrészek cseréje egy globális alkatrész-adatbázissal (openecraft-parts-server) vagy az EPLAN Data Portal olvasása
 Exchange source and target	Forrás és cél felcserélése
@@ -1137,6 +1150,7 @@ Fastening hardware in the bill of materials	Rögzítőelemek az anyagjegyzékben
 Fault	Hiba
 Favorite	Kedvenc
 Favorites (JSON)	Kedvencek (JSON)
+Feeds and times	Előtolások és idők
 Field (name, description, company, creator, date, revision) or project property	Mező (name, description, company, creator, date, revision) vagy projekttulajdonság
 Field length	Mezőhossz
 Field of luminaires	Lámpatestmező
@@ -1308,6 +1322,8 @@ Groups shown	Megjelenített csoportok
 Guides (not imported)	Segédvonalak (nem importálódnak)
 HEATER=yes	FUTES=igen
 Half down	Félig lent
+Hand off as a job	Átadás megbízásként
+Handed off as job {}	Átadva {} megbízásként
 Handle	Fogópont
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
@@ -1352,8 +1368,10 @@ Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
+Holding tabs	Tartóhidak
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes without a tool of their size	Furatok a méretüknek megfelelő szerszám nélkül
 Home	Kezdőlap
 Hook distance	Kampótávolság
 Horizontal	Vízszintes
@@ -1383,6 +1401,7 @@ I/O points	I/O pontok
 ID (states of one project)	Azonosító (egy projekt állapotai)
 IP / bus address	IP- / buszcím
 ISO 639-1 language code	ISO 639-1 szerinti nyelvkód
+ISO G-code	ISO G-kód
 Identifiers	Azonosítók
 Identifiers in use that are not defined are reported by the check.	A használt, de nem definiált azonosítókat az ellenőrzés jelenti.
 Identifiers of the structure management	A struktúrakezelés azonosítói
@@ -1503,6 +1522,7 @@ Items, devices, placements, connections, wires and documents in one JSON file fo
 Its label, function text and properties are those of the function; editing them here changes the function.	A felirat, a funkciószöveg és a tulajdonságok a funkcióé; itteni módosításuk a funkciót módosítja.
 Its middle band is half as wide; a wider route is an open area or several routes	Középső sávja feleakkora; a szélesebb útvonal nyílt terület vagy több útvonal
 Its middle in the floor plan of the room	Közepe a helyiség alaprajzán
+Its name ends with	Nevének vége
 Its pages and subsections go to the section above	Oldalai és alszakaszai a fölötte lévő szakaszba kerülnek
 Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
@@ -1632,6 +1652,7 @@ Listening on {}	Figyel: {}
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
+Load machine…	Gép betöltése…
 Load models	Modellek betöltése
 Load preset	Előbeállítás betöltése
 Load reserve	Terhelési tartalék
@@ -1668,6 +1689,11 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Lámp
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Lámpatestek: {} ({} × {}), átlagosan {} lx, egyenletesség {}
 Luminance of the background	A háttér luminanciája
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fényáram, amelyet ez a lámpatest biztonsági üzemben saját biztonsági egységgel ad, bármit is mond az alkatrésze; 0: ahogy az alkatrésze mondja
+Machine {} is in the project now	A(z) {} gép most már a projektben van
+Machined faces	Megmunkált felületek
+Machines and tools	Gépek és szerszámok
+Machining	Megmunkálás
+Machining strategy	Megmunkálási stratégia
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
@@ -1735,6 +1761,7 @@ Middle of the bottom edge	Az alsó él közepe
 Middle of the left edge	A bal él közepe
 Middle of the right edge	A jobb él közepe
 Middle of the top edge	A felső él közepe
+Mill, nibble or by hand	Marás, nibbelés vagy kézzel
 Millimetres of the drawing per millimetre of the page	A rajz milliméterei az oldal egy milliméterére
 Min. bend radius	Min. hajlítási sugár
 Minimize	Kis méret
@@ -1819,6 +1846,7 @@ Name, parameters, formulas and page conditions of the project as a template	A pr
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Név; Adattípus; Logikai cím; Megjegyzés – PLC-programozó eszközökhöz
 Named copy of this form, for report blocks	Az űrlap elnevezett másolata kimutatásblokkokhoz
 Names as its author	Szerzőjeként megadva
+Names of the programs	A programok nevei
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nevek: letter (azonosító betűk), n (számláló), page, column és row (ahová az eszköz kerül), & jellel összefűzve; pad_digits(page, 2) a 9. oldalt 09-ként írja. n nélkül egy második eszköz ugyanazon a helyen .2-t kap.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nevek: letter (azonosító betűk), n (számláló), page, column és row (a fő funkció helye), & jellel összefűzve
 Navigators	Navigátorok
@@ -1843,6 +1871,7 @@ New enclosure in this room…	Új szekrény ebben a helyiségben…
 New enclosure like this one	Új szekrény, mint ez
 New enclosure…	Új szekrény…
 New errors: open the session log	Új hibák: munkamenetnapló megnyitása
+New exception	Új kivétel
 New graphics page	Új grafikus oldal
 New harness	Új kábelköteg
 New items go onto this layer	Az új elemek erre a rétegre kerülnek
@@ -1889,12 +1918,14 @@ New terminal strip	Új sorkapocsléc
 New terminal strip…	Új sorkapocsléc…
 New title block	Új szövegmező
 New token	Új token
+New tool	Új szerszám
 New zone	Új zóna
 New, empty placement scheme	Új, üres elhelyezési séma
 Newer in the project	Újabb a projektben
 Newer in the target	Újabb a célban
 Newer version: {}	Újabb verzió: {}
 New…	Új…
+Next bigger tool	Következő nagyobb szerszám
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
 Next item	Következő elem
@@ -1902,6 +1933,7 @@ Next open pane	Következő nyitott panel
 Next page tab	Következő oldallap
 Next pane	Következő panel
 Next row	Következő sor
+Next smaller tool	Következő kisebb szerszám
 Next tab	Következő lap
 Next wire	Következő vezeték
 No EPLAN master data folder: symbols that macros only name stay unmapped.	Nincs EPLAN-törzsadat mappa: a makrók által csak megnevezett szimbólumok feloldatlanok maradnak.
@@ -2027,6 +2059,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Itt nincs mérés
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Semmi sem kerül kijelölésre vagy automatikus átvételre, amíg a projekt előzményei nem olvashatók újra teljesen: {}
 Nothing left in this list.	Ebben a listában nem maradt semmi.
+Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nincs mit megmunkálni: a szekrény egyik eleméhez sem kell furat vagy kivágás.
 Nothing to send: the target has every library item of the project as it is.	Nincs mit küldeni: a cél a projekt minden könyvtárelemét úgy tartalmazza, ahogy van.
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
@@ -2069,6 +2102,7 @@ One length for the rails, ducts and busbars selected	Egy hossz a kijelölt síne
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
+One, two and three per edge from	Egy, kettő és három élenként ettől
 Only a join has separators	Csak a join tartalmaz elválasztót
 Only a project folder (.oecproj) has a project ID	Csak projektmappának (.oecproj) van projektazonosítója
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
@@ -2079,6 +2113,7 @@ Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only one option of a group is active	Egy csoportból csak egy opció aktív
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
+Only plain holes: a thread keeps its tap drill, a cutout its size	Csak sima furatok: a menet megtartja a magfuratát, a kivágás a méretét
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
 Only the devices of a structure	Csak egy struktúra készülékei
@@ -2194,6 +2229,7 @@ Own drawn form	Saját rajzolt űrlap
 Own groups	Saját csoportok
 Own picture	Saját kép
 Own place	Saját hely
+Own template	Saját sablon
 PCT loops (pre-planning)	PCT-körök (előtervezés)
 PDF with comments	PDF megjegyzésekkel
 PDF {}	PDF {}
@@ -2407,6 +2443,7 @@ Production	Gyártás
 Production wire list and bill of materials	Gyártási vezetéklista és anyagjegyzék
 Profile name	Profilnév
 Profiles	Profilok
+Program format	Programformátum
 Project (stays unless chosen)	Projekt (marad, ha nincs kiválasztva)
 Project access	Projekthozzáférés
 Project and user settings in one dialog	Projekt- és felhasználói beállítások egy párbeszédablakban
@@ -2442,6 +2479,8 @@ Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
 Publish	Közzététel
+Punch of the size, else contour	Méretnek megfelelő lyukasztó, különben kontúr
+Punching code	Lyukasztókód
 Put a room here	Helyiség ide
 Put in	Beillesztés
 Put into the schematic	Kapcsolási rajzra
@@ -2493,6 +2532,7 @@ Recommended height of manual actuators (10.1.2)	Kézi kezelőelemek ajánlott ma
 Record	Rögzítés
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Rögzítés: végezze el a kézmozdulatot a megjelenő mezőben, igény szerint módosítóbillentyűt nyomva tartva (Esc megszakítja). A Hozzáadás megtartja a meglévő kézmozdulatokat. A kijelölőeszközben a jobb kattintás a helyi menüt nyitja meg.
 Recorded values (CSV)	Rögzített értékek (CSV)
+Records the programs as they are now as a job of the production; the check names programs that change afterwards	A programokat mostani állapotukban gyártási megbízásként rögzíti; az ellenőrzés megnevezi az ezután változó programokat
 Redline: to be changed · Greenline: changed as built	Redline: módosítandó · Greenline: kivitelezés szerint módosítva
 Reference drawing {} placed: {} drawing elements	{} referenciarajz elhelyezve: {} rajzelem
 Reference drawing {} placed: {} drawing elements (not shown: {})	{} referenciarajz elhelyezve: {} rajzelem (nem jelenik meg: {})
@@ -2530,6 +2570,7 @@ Remove from the browser	Eltávolítás a böngészőből
 Remove from the group	Eltávolítás a csoportból
 Remove from the harness	Eltávolítás a kábelkötegből
 Remove from the list	Eltávolítás a listából
+Remove from the project	Eltávolítás a projektből
 Remove from the station	Eltávolítás az állomásból
 Remove numbers	Számok eltávolítása
 Remove part	Alkatrész eltávolítása
@@ -2538,11 +2579,13 @@ Remove property	Tulajdonság eltávolítása
 Remove segment	Szegmens eltávolítása
 Remove station	Állomás eltávolítása
 Remove the definition (pages and devices keep the identifier)	A definíció eltávolítása (az oldalak és a készülékek megtartják az azonosítót)
+Remove the exception	Kivétel eltávolítása
 Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Eltávolítja a kikapcsolt {} opciót? {} objektuma van, ebből {} oldal.
+Remove the tool	Szerszám eltávolítása
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása
@@ -2581,6 +2624,7 @@ Replace	Csere
 Replace all	Az összes cseréje
 Replace part…	Alkatrész cseréje…
 Replace text	Szöveg cseréje
+Replace the machine	Gép cseréje
 Replace with	Csere erre
 Replace {}	{} cseréje
 Replace {} symbols	{} szimbólum cseréje
@@ -2682,6 +2726,7 @@ Rotate (selection or symbol being placed)	Elforgatás (kijelölés vagy az elhel
 Rotate what is being moved	A mozgatott elem forgatása
 Rotate what is being moved counter-clockwise	A mozgatott elem forgatása az óramutatóval ellentétesen
 Round cutouts facing each other in both side walls	Egymással szemben lévő kerek kivágások mindkét oldalfalban
+Round holes and cutouts of this diameter are made with this drill or round punch, whatever its size	Az ilyen átmérőjű kerek furatok és kivágások ezzel a fúróval vagy kerek lyukasztóval készülnek, bármilyen méretű is
 Route definition of {}	{} nyomvonal-definíciója
 Route network	Nyomvonalhálózat
 Route the connections of moved items anew	Az áthelyezett elemek kapcsolatainak újravezetése
@@ -2740,13 +2785,16 @@ Save file…	Fájl mentése…
 Save locally	Mentés helyben
 Save locally to {}	Mentés helyben ide: {}
 Save locally; {} on the project server stays unchanged	Mentés helyben; a projektkiszolgálón lévő {} változatlan marad
+Save machine…	Gép mentése…
 Save or cancel the changes to edit another property.	Mentse vagy vesse el a módosításokat egy másik tulajdonság szerkesztéséhez.
 Save page as macro…	Oldal mentése makróként…
 Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
+Save programs…	Programok mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
+Save this program	E program mentése
 Save to project server	Mentés a projektszerverre
 Save to project server: {}	Mentés a projektkiszolgálóra: {}
 Save to project server: {} – the connection is lost, saving tries again	Mentés a projektkiszolgálóra: {} – a kapcsolat megszakadt, a mentés újrapróbálkozik
@@ -2809,6 +2857,7 @@ Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
 Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
 Sections and favorites	Szakaszok és kedvencek
+Sections and placeholders	Szakaszok és helyőrzők
 Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
@@ -2876,6 +2925,7 @@ Sets the column of all filtered rows to the replacement	Az összes szűrt sor os
 Settings scheme	Beállításséma
 Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
+Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Beállítások, majd a program minden lépéséhez egy sorokból álló szakasz. A kapcsos zárójelben lévő neveket a program helyettesíti; nagybetűvel írva a szöveg is nagybetűs lesz.
 Settings…	Beállítások…
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az objektumokat el szeretné helyezni, és húzza át őket újra.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
@@ -3261,6 +3311,7 @@ The enclosures bayed with this one beside it, as they stand in the line-up	Az eh
 The endpoint cannot start: {}	A végpont nem tud elindulni: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A szekrény felülete, amellyel a lemez párhuzamos: helyét és távolságát ezen a felületen és ettől mérik
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
+The file has settings this version does not know, they are left out: {}	A fájlban olyan beállítások vannak, amelyeket ez a verzió nem ismer, ezek kimaradnak: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Az első főfunkció és eszközdoboz, nem az összes listája; a főfunkció segédérintkezői mindig szerepelnek
 The folder holds no project folder (.oecproj file).	A mappa nem tartalmaz projektmappát (.oecproj fájlt).
@@ -3307,6 +3358,8 @@ The lock was refused	A zárolást elutasították
 The logo is fitted into this area keeping its aspect ratio	A logó a méretarány megtartásával illeszkedik erre a területre
 The logo of the project properties, e.g. the customer's	A projekt tulajdonságaiban megadott logó, pl. az ügyfélé
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	A gyártói katalógusok logói az alkatrész-kiszolgálón, egy alkatrész részletei mellett
+The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save	A szekrény minden lemezének gépe a műveletekkel és az idővel, mi marad ki és miért, a gépek szerszámai és a menthető CNC-programok
+The machine with its tools, exceptions and program format as a file for other projects	A gép szerszámaival, kivételeivel és programformátumával, fájlként más projektekhez
 The macro library has no macro of a whole page (Macros › Save page as macro…).	A makrókönyvtárban nincs teljes oldalt tartalmazó makró (Makrók › Oldal mentése makróként…).
 The macro wrote over values changed by hand: {}	A makró felülírt kézzel módosított értékeket: {}
 The macro {} does not hold a whole page	A(z) {} makró nem tartalmaz teljes oldalt
@@ -3360,6 +3413,7 @@ The plugin Buildings is switched off	Az Épületek bővítmény ki van kapcsolva
 The plugin Devices is switched off	A Készülékek bővítmény ki van kapcsolva
 The plugin Field wiring is switched off	A Terepi huzalozás bővítmény ki van kapcsolva
 The plugin Harnesses is switched off	A Kábelkötegek bővítmény ki van kapcsolva
+The plugin Panel manufacturing is switched off	A Szekrénygyártás bővítmény ki van kapcsolva
 The plugin Properties is switched off	A Tulajdonságok bővítmény ki van kapcsolva
 The plugin of integration is switched off	Az integráció bővítménye ki van kapcsolva
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
@@ -3389,6 +3443,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	A projektmappát nem sikerült megnyitni a böngészőben.
 The project folder could not be written: {}	A projektmappát nem sikerült írni: {}
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott
+The project has another machine {}. Replace it with the one of the file, or add that one beside it?	A projektben egy másik {} gép van. Lecseréli a fájlban lévőre, vagy hozzáadja azt mellé?
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.
@@ -3781,6 +3836,7 @@ Work area {}	{} munkaterület
 Work areas	Munkaterületek
 Workbench	Munkapad
 Working	Üzemel
+Working area	Munkaterület
 Working plane with it in half of the hours	Munkasík, amely az órák felében rendelkezik vele
 Workspaces	Munkaterületek
 Workspaces (JSON)	Munkaterületek (JSON)
@@ -4060,6 +4116,7 @@ x {}, z {}	x {}, z {}
 {} in {}	{} itt: {}
 {} installation plan pages added	Hozzáadott telepítési terv oldalak: {}
 {} is edited in another tab of the browser: it is shown read only here.	{} szerkesztés alatt áll a böngésző egy másik lapján: itt csak olvasható.
+{} is in the project already as the file has it	{} már úgy van a projektben, ahogy a fájlban
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is kept in the browser and saved with every change.	{} a böngészőben tárolódik, és minden módosításkor mentésre kerül.
@@ -4211,12 +4268,16 @@ x {}, z {}	x {}, z {}
 {}, freestanding	{}, szabadföldi
 {}, {} (copy of {}, revision {})	{}, {} ({} másolata, {}. revízió)
 {}: a year made up of typical days	{}: a jellemző napokból összeállított év
+{}: changes not applied yet	{}: a módosítások még nincsenek alkalmazva
 {}: click to show its floor plan	{}: kattintson az alaprajz megjelenítéséhez
 {}: copied to {}	{}: átmásolva ide: {}
 {}: crimp together with the wire to {}	{}: a(z) {} felé menő vezetékkel együtt krimpelendő
 {}: drag to move it, R turns it, a double-click opens it	{}: húzással mozgatható, R elforgatja, dupla kattintás megnyitja
 {}: drag to move it, a double-click shows the floor	{}: húzással mozgatható, dupla kattintás megjeleníti a padlót
 {}: drag to move, R: turn by 90°	{}: húzás az áthelyezéshez, R: forgatás 90°-kal
+{}: holding tabs	{}: tartóhidak
+{}: made with a tool of another size: {}	{}: más méretű szerszámmal készül: {}
+{}: no program: {}	{}: nincs program: {}
 {}: nothing to change	{}: nincs mit módosítani
 {}: pin {}	{}: láb {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
@@ -4227,6 +4288,7 @@ x {}, z {}	x {}, z {}
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)
 {}: {} changes saved	{}: {} módosítás mentve
 {}: {} east, {} north, {}° from north	{}: {} kelet, {} észak, {}° északtól
+{}: {} holding tabs are left in the cutouts, to be removed by hand	{}: {} tartóhíd marad a kivágásokban, ezeket kézzel kell eltávolítani
 {}: {} holes, {} cutouts	{}: {} furat, {} kivágás
 {}: {} is on	{}: {} bekapcsolva
 {}: {} of {}, Enter for the next one	{}: {} / {}, Enter a következőhöz
