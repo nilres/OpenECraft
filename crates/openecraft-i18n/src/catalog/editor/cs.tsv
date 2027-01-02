@@ -2067,6 +2067,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	V technických datech dílu chybí rozložení pinů: piny jsou zobrazeny v řadě (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Není zaškrtnuto žádné umístění k nahrazení
 No plugin adds a pane.	Žádný plugin nepřidává panel.
+No potential symbol is placed yet	Zatím není umístěn žádný symbol potenciálu
 No problems found	Nebyly nalezeny žádné problémy
 No program: the outputs are what is set by hand.	Žádný program: výstupy jsou takové, jak jsou nastaveny ručně.
 No projects. Add a folder with project files.	Žádné projekty. Přidejte složku s projektovými soubory.
@@ -2475,6 +2476,7 @@ Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Umístí najednou všechny přístroje v seznamu, každý vedle předchozího. Ctrl+klik nebo Shift+klik v seznamu vybere některé z nich.
+Places in the drawing	Místa ve výkresu
 Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
 Placing {} devices in a row	Umísťování {} přístrojů v řadě
@@ -4172,6 +4174,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (uzamkl {})
 {} (missing)	{} (chybí)
 {} (no such device)	{} (zařízení neexistuje)
+{} (not defined)	{} (nedefinováno)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (open)	{} (otevřená)
 {} (own list)	{} (vlastní seznam)

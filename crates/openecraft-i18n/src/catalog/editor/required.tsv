@@ -3115,6 +3115,7 @@ No plugins besides those of the program.	Keine Plugins außer denen des Programm
 No plugs: define one here or place plug pins (symbol group Plugs) in a schematic.	Keine Stecker: hier einen definieren oder Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : définissez-en un ici ou placez des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: defina uno aquí o coloque pines (grupo de símbolos Conectores) en un esquema.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Keine Stecker: zuerst Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : placez d'abord des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: coloque primero pines (grupo de símbolos Conectores) en un esquema.
 No points without symbol: a card keeps one made with the command set_plc_card_point.	Keine Anschlüsse ohne Symbol: Eine Karte behält einen, der mit dem Befehl set_plc_card_point angelegt wurde.	Aucun point sans symbole : une carte garde celui créé avec la commande set_plc_card_point.	Ningún punto sin símbolo: una tarjeta conserva el creado con el comando set_plc_card_point.
+No potential symbol is placed yet	Es ist noch kein Potenzialsymbol platziert	Aucun symbole de potentiel n'est encore placé	Todavía no hay ningún símbolo de potencial colocado
 No problems found	Keine Probleme gefunden	Aucun problème trouvé	No se encontraron problemas
 No program: the outputs are what is set by hand.	Kein Programm: Die Ausgänge sind, was von Hand gesetzt wird.	Pas de programme : les sorties sont ce qui est réglé à la main.	Sin programa: las salidas son lo que se fija a mano.
 No project is open	Kein Projekt geöffnet	Aucun projet n'est ouvert	No hay ningún proyecto abierto
@@ -3687,6 +3688,7 @@ Placement schemes	Platzierungsschemata	Schémas de placement	Esquemas de colocac
 Placements: {} of {} checked	Platzierungen: {} von {} angehakt	Placements : {} sur {} cochés	Colocaciones: {} de {} marcadas
 Places	Plätze	Emplacements	Posiciones
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Platziert alle aufgeführten Geräte auf einmal, jedes neben dem vorigen. Strg+Klick oder Umschalt+Klick in der Liste wählt einige davon.	Place en une fois tous les appareils de la liste, chacun à côté du précédent. Ctrl+clic ou Maj+clic dans la liste en choisit quelques-uns.	Coloca de una vez todos los aparatos de la lista, cada uno junto al anterior. Ctrl+clic o Mayús+clic en la lista elige algunos de ellos.
+Places in the drawing	Stellen im Schaltplan	Emplacements dans le schéma	Lugares en el esquema
 Places the devices not placed yet one after the other: a click in the site plan below for each	Platziert die noch nicht platzierten Betriebsmittel nacheinander: ein Klick in den Lageplan unten für jedes	Place les appareils pas encore placés l'un après l'autre : un clic dans le plan de masse ci-dessous pour chacun	Coloca uno tras otro los dispositivos aún no colocados: un clic en el plano de situación de abajo para cada uno
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Platziert die Texte jedes Eintrags der Liste, eine Zeile je Eintrag; bereits platzierte Texte bleiben, wo sie sind	Place les textes de chaque entrée de la liste, une ligne par entrée ; les textes déjà placés restent où ils sont	Coloca los textos de cada entrada de la lista, una fila por entrada; los textos ya colocados se quedan donde están
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
@@ -6339,6 +6341,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
+{} (not defined)	{} (nicht definiert)	{} (non défini)	{} (no definido)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)
 {} (older link)	{} (älterer Link)	{} (lien plus ancien)	{} (vínculo anterior)
 {} (open)	{} (offen)	{} (ouvert)	{} (abierto)

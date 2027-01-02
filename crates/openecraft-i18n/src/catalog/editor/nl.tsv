@@ -2068,6 +2068,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Geen pinindeling in de technische gegevens van het artikel: de pinnen worden in een rij getoond (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Er is geen te vervangen plaatsing aangevinkt
 No plugin adds a pane.	Geen plug-in voegt een paneel toe.
+No potential symbol is placed yet	Er is nog geen potentiaalsymbool geplaatst
 No problems found	Geen problemen gevonden
 No program: the outputs are what is set by hand.	Geen programma: de uitgangen zijn wat handmatig is ingesteld.
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
@@ -2476,6 +2477,7 @@ Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plaatst alle apparaten in de lijst in één keer, elk naast het vorige. Ctrl+klik of Shift+klik in de lijst kiest er enkele.
+Places in the drawing	Plaatsen in de tekening
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
 Placing {} devices in a row	{} apparaten op een rij plaatsen
@@ -4176,6 +4178,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (vergrendeld door {})
 {} (missing)	{} (ontbreekt)
 {} (no such device)	{} (apparaat bestaat niet)
+{} (not defined)	{} (niet gedefinieerd)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (open)	{} (open)
 {} (own list)	{} (eigen lijst)
