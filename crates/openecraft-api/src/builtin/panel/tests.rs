@@ -544,6 +544,8 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
     c.step("place_devices_in_row", json!({ "enclosure": "+CAB2", "tags": ["-K1"], "x": 200, "y": 300, "direction": "bottom" }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
+    c.prj.parts.push(openecraft_core::parts::Part { number: "X.VFD".into(), group: "Drives".into(), width: 90.0, height: 180.0, depth: 120.0, ..Default::default() });
+    c.step("place_part_device", json!({ "enclosure": "+CAB2", "part": "X.VFD", "x": 400, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
     let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
     c.step("copy_panel_items", json!({ "enclosure": "+CAB1", "ids": [rail, device], "x": 10, "y": 20, "face": "door" }));
