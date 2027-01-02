@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Сегмент нельзя переме�
 A segment needs two different nodes	Для участка требуются два разных узла
 A standard cannot hold {} yet: only {}	Стандарт пока не может содержать {}: только {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Стандарт не может содержать {}: элементы этого вида относятся к установке или к этому проекту независимо от стандарта. К стандарту могут относиться только {}
+A target on the same page is named by its place alone: .4 (default false)	Цель на том же листе указывается только своим местом: .4 (по умолчанию false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Определение представления в формате JSON вместо view, как его принимает define_view; оно не сохраняется
 A wire needs at least two points	Проводу нужны как минимум две точки
 A year without a file, made up of clear, partly cloudy and overcast days	Год без файла, составленный из ясных, переменно облачных и пасмурных дней
@@ -267,6 +268,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Пере
 Cross reference placed by hand: Y offset from the insertion point in mm	Перекрёстная ссылка размещена вручную: смещение по Y от точки вставки в мм
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Текст перекрёстной ссылки точек разрыва с заполнителями: {ref} (по умолчанию), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Перекрёстная ссылка: поворот в градусах против часовой стрелки (90 читается снизу вверх); без смещений 90 или 270 у вертикальной точки размещает текст вдоль проводника, другой угол поворачивает его вокруг якоря
+Cross references in parentheses: (/3.4) (default false)	Перекрёстные ссылки в скобках: (/3.4) (по умолчанию false)
 Cross section, e.g. 0.75 mm²	Сечение, например 0.75 mm²
 Cross section, e.g. 1.5 mm²	Сечение, например 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Сечение, например 1.5 mm² (пусто = из определения потенциала)
@@ -451,9 +453,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Исправить ошибки
 Fixes the errors of the project check one after the other	Исправляет ошибки проверки проекта одну за другой
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Признаки через запятую: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Развертка медной шины (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Развертки всех медных шин (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Плоские крыши и наземные поля: направление, куда обращены модули, в градусах, против часовой стрелки при виде сверху (0: к +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символа: ключ поставляемого символа, вместо которого он рисуется, например coil; у обоих должны быть одинаковые точки подключения
 Forgets the manual order of the pins of a plug: they follow their designations	Забывает ручной порядок контактов штекера: они следуют своим обозначениям
+Forgets the whole record instead: every wire is new again	Вместо этого забывает всю запись: каждый провод снова новый
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат имени устройства, выражение языка форматов: letter, n (счётчик, отдельно или как pad(n, width)), page, column и row, соединённые знаком &; по умолчанию формат обозначений проекта (device_tags), иначе letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат имени устройства, выражение языка форматов: letter, n (счётчик, отдельно или как pad(n, width)), page, column и row, соединённые знаком &; например, letter & pad_digits(page, 2) & \".\" & column & row даёт -Q09.2B
@@ -462,6 +467,7 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Фундаментный заземлитель: насколько внутри наружных стен (по умолчанию 100), кольцевой: насколько снаружи (по умолчанию 1000), мм
 Foundation earth electrode: its largest mesh, mm (default 20000)	Фундаментный заземлитель: его наибольшая ячейка, мм (по умолчанию 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Исходная рамка для новой рамки (по умолчанию: A3 landscape)
+Free space between two devices in mm (0 by default)	Свободное место между двумя устройствами в мм (по умолчанию 0)
 Free space in front of every device on the plate	Свободное пространство перед каждым устройством на панели
 Freestanding PV arrays stand on posts (mounting ground)	Наземные фотоэлектрические поля стоят на стойках (монтаж ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Наземное поле: высота нижнего края модулей над землёй в мм (по умолчанию 800)
@@ -910,6 +916,7 @@ Name of the segment	Имя сегмента
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
 Name of the view definition	Имя определения представления
 Name of the work area	Имя рабочей области
+Name or id of the copper bar (default: the only one of the project)	Имя или ID медной шины (по умолчанию: единственная в проекте)
 Name or id; the tag for places	Имя или идентификатор; для размещений – обозначение
 Name placed by hand: X offset from the insertion point in mm	Имя размещено вручную: смещение по X от точки вставки в мм
 Name placed by hand: Y offset from the insertion point in mm	Имя размещено вручную: смещение по Y от точки вставки в мм
@@ -947,7 +954,6 @@ No connection class {}	Нет класса соединения {}
 No connection point {} on this page	На этом листе нет точки подключения {}
 No connection symbol with id {}	Нет символа соединения с id {}
 No control point {}	Нет опорной точки {}
-No copper bar {}	Нет медной шины {}
 No device description {}	Нет описания устройства {}
 No device group {}	Нет группы устройств {}
 No dimension {}	Нет размера {}
@@ -1208,6 +1214,7 @@ Potential name, e.g. L1 or +24V	Имя потенциала, например L1
 Potential {} already exists	Потенциал {} уже существует
 Pre-planning (CSV)	Предварительное планирование (CSV)
 Pre-planning (Excel)	Предварительное планирование (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Префикс ссылок по классу целевого листа: {schematic, overview, graphic, report, panel}; null или отсутствует: обычный префикс
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Задаёт точку подключения размещённой функции как источник или цель её соединений; имеет приоритет над параметром проекта
 Product (-) the region gives; empty = inherited	Изделие (-), задаваемое областью; пусто = наследуется
 Product filter (-)	Фильтр продукта (-)
@@ -1238,6 +1245,7 @@ Puts a piece of furniture into a room for the lighting calculation: a box that s
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Помещает розетку, выключатель, светильник, нагревательный элемент, распределительную коробку или коробку для подключения прибора для защитного устройства в помещение в точке установки (потолочный светильник там на потолок, всё остальное на ближайшую стену на его высоте монтажа; вне помещения на внешнюю сторону его ближайшей стены) и в схему: новое устройство на странице электроустановки цепи с кабелем от предыдущего устройства или от указанного устройства; без защитного устройства только в помещение (розетки передачи данных и антенные, дымовые извещатели)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Ставит в помещение наблюдателя: того, чья блескость от светильников оценивается (UGR), в месте, с высотой глаз и направлением взгляда; помещение без наблюдателей оценивается на предполагаемых местах на сетке, которые смотрят вдоль обеих осей помещения
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Помещает содержимое опций проекта, сохранённое без листа (его называет check_project_data), на лист, а сохранённый лист — после него; содержимое неактивной опции остаётся там отключённым
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Размещает сразу несколько устройств схемы в шкафу в порядке tags, каждое рядом с предыдущим: вдоль рейки, на которой стоит первое, иначе на поверхности. То, что мешает, пропускается, уже размещённые устройства перемещаются, а те, которым нет места, остаются как есть и перечисляются в left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставит на потолок помещения вместо висящих там светильников наименьшее правильное поле светильников изделия, достигающее требуемой освещённости (см. estimate_luminaires); выдаёт поле и размещённые позиции
 Quantity (default 1)	Количество (по умолчанию 1)
 Quantity per end (default 1)	Количество на конец (по умолчанию 1)
@@ -1249,6 +1257,7 @@ Rated current of the supply in A (0: not limited)	Номинальный ток 
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номинальная мощность трансформатора, питающего сеть, в kVA (0: нет, токи короткого замыкания заданы)
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Отмечает провода списка обработки как переданные станку обработки проводов, чтобы следующий список со scope=new содержал только новое и изменённое
 Redoes the last undone change	Повторяет последнее отменённое изменение
 Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
 Reflectance of its surfaces, 0 to 1	Коэффициент отражения его поверхностей, от 0 до 1
@@ -1319,6 +1328,7 @@ Report scheme; empty: the form of the report	Схема отчёта; пусто
 Report the form belongs to	Отчёт, к которому относится форма
 Report the scheme belongs to	Отчёт, к которому относится схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Типы представления, которые не ссылаются друг на друга: от>к, через запятую (single_line>multi_line, overview>multi_line; пусто: ссылаются все)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Требуемая освещённость на рабочей зоне в lx; 0: как у её назначения или помещения
 Required illuminance on the working plane in lx; 0: that of the use	Требуемая освещённость на рабочей плоскости в lx; 0: как у назначения
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Требуемая равномерность (наименьшая к средней освещённости), от 0 до 1; 0: как у назначения
@@ -1448,6 +1458,7 @@ Shows the rules of the field cable planning and changes those given	Показы
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Показывает настройки проверки проекта: отключённые проверки, изменённые уровни сообщений и принятые сообщения
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показывает стандарты проекта в их порядке, списки отдельных видов, закреплённые элементы и сколько элементов содержит каждый стандарт
 Shows which standard a key of a library item resolves from and which standards have it	Показывает, из какого стандарта находится ключ элемента библиотеки и в каких стандартах он есть
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Показывает, какие провода получили станки обработки проводов: сколько с тех пор новых или изменённых, и экспортированные провода, которые удалены или изменены
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
@@ -1544,6 +1555,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Принимает корпус, сконфигурированный в конфигураторе производителя корпусов (JSON): система, размер, компоненты, принадлежности и вырезы
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
 Takes pages or page items out of their project option (hidden content is shown again)	Исключает листы или элементы листов из их опции проекта (скрытое содержимое снова отображается)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Убирает удалённые и изменённые провода из списка на удаление, когда мастерская их извлекла
 Takes the pin back: a sync offers newer copies of the item again	Снимает закрепление: синхронизация снова предлагает более новые копии элемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводит размеры текстов проекта, созданного до того, как они стали высотами прописных букв (ISO 3098): scale сохраняет высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа (тексты печатаются примерно на 11 % крупнее)
 Target language code	Код целевого языка
@@ -1589,7 +1601,7 @@ The counters this computer kept for the project, by client number	Счётчик
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cross references (default: shown)	Перекрёстные ссылки (по умолчанию: показаны)
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load или assembly), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load или assembly), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
@@ -1654,6 +1666,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Схему отчёта {} используют {}: после этого изменения её не будет ни в одном стандарте проекта
 The report {} has no column with device tags	В отчёте {} нет столбца с обозначениями устройств
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
+The row before the column where both are shown: /3.B.4 (default false)	Строка перед столбцом, где показаны оба: /3.B.4 (по умолчанию false)
 The rows, one identifier per line; without a second column a known description stays	Строки, по одному идентификатору в строке; без второго столбца известное описание остаётся
 The rung numbers start with the page name (page 20: 2001)	Номера ступеней начинаются с имени листа (лист 20: 2001)
 The scanned or typed code	Отсканированный или введённый код
@@ -1686,6 +1699,7 @@ The value; empty removes the project's value	Значение; пустое уд
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Значения — тексты на исходном языке: словарь переводит их, а missing_words выводит их (только текстовые свойства; если не указано, переопределение сохраняет признак)
 The view {} has no group {}	В представлении {} нет группы {}
 The walls of a room have doors and windows, no cutouts	В стенах помещения двери и окна, а не вырезы
+The way the row goes: right (default), left, top or bottom	Направление ряда: right (по умолчанию), left, top или bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Вся форма, как её принимает set_report_scheme, с layout для чертёжной; без неё отчёт снова получает встроенную форму
 The width factor must be from 0.1 to 10	Коэффициент ширины должен быть от 0,1 до 10
 The wire has no length	У соединения нет длины
@@ -1855,6 +1869,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	При line 0: точка подключения, от которой идёт соединение, <id символа>:<индекс вывода>
 With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	С merge: ключи свойств (list_merge_conflicts), значения которых берутся у присоединяемого устройства вместо значений существующего
 With pages for every group: one page without rows while no group has any (default false)	С листами для каждой группы: один лист без строк, пока ни в одной группе их нет (по умолчанию false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	При structure different только отличающиеся аспекты целевого листа: +CAB2/3.4 (по умолчанию false)
 With the daylight factor of every point of the grid	С коэффициентом естественной освещённости каждой точки сетки
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Слова для поиска в названиях, именах и ключевых словах (стандартах, например VDE 0100-600) отчётов
 Working area in x, mm	Рабочая зона по x, мм
@@ -1954,6 +1969,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is an enclosure already	{} уже является корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не является элементом библиотеки, отличающимся от основной библиотеки (имена имеют вид <kind>:<key>, как их перечисляет пробный запуск)
+{} is no pair from>to of representation types	{} не является парой от>к типов представления
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
 {} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)

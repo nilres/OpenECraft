@@ -243,6 +243,7 @@ Device description	Laitekuvaus
 Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
+Device tags	Laitetunnukset
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
 Device {}	Laite {}
 Device {} already exists	Laite {} on jo olemassa
@@ -279,6 +280,7 @@ EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
 EPLAN symbol libraries	EPLAN-symbolikirjastot
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
+ERP and PDM numbers of several parts	Useiden osien ERP- ja PDM-numerot
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
@@ -611,6 +613,7 @@ No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No connection {}	Ei yhteyttä {}
+No copper bar {}	Kuparikiskoa {} ei ole
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No data folder on this computer to keep the answer in	Tällä tietokoneella ei ole datakansiota vastauksen tallentamiseen
 No device {}	Ei laitetta {}
@@ -788,6 +791,8 @@ Part data is maintained in the parts management	Osien tietoja ylläpidetään os
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
+Part numbers given twice	Kahdesti annetut osanumerot
+Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part picture	Osan kuva
 Part {}	Osa {}
 Partition	Väliseinä
@@ -1280,6 +1285,7 @@ Window	Ikkuna
 Wire	Johto
 Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen värikoodia {} käytetään {} kertaa (johtimet, potentiaalit, oletus)
 Wire colours	Johtovärit
+Wire list	Johtoluettelo
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi
 Wire type	Johdintyyppi
@@ -1345,6 +1351,7 @@ yes	kyllä
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} kumoa-toimintoa varten säilytettyä piirustusta ei voitu lukea kansiosta, johon projekti oli aiemmin tallennettu: säilytä kyseinen kansio
+{} errors, {} warnings	{} virhettä, {} varoitusta
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
 {} is laid by hand: its control points say where it lies in the cable ducts	{} on reititetty käsin: sen ohjauspisteet määräävät, missä se kulkee johtokouruissa
@@ -1370,6 +1377,7 @@ yes	kyllä
 {} parts	{} osaa
 {} projects	{} projektia
 {} users	{} käyttäjää
+{} wires have no length yet: they are not in the list of new wires	{} johdolla ei ole vielä pituutta: ne eivät ole uusien johtojen luettelossa
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: the project was read again from the program that has it open	{}: projekti luettiin uudelleen ohjelmasta, jossa se on auki
