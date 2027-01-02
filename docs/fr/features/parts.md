@@ -386,6 +386,30 @@ pièce.
   accepté comme contrôlé le reste à l'exécution suivante. L'arborescence des articles du projet marque ceux qui ont
   des messages ouverts, et un clic sur le message dans le volet Messages ouvre l'article.
 
+Le volet *Nomenclature* liste chaque article avec sa quantité telle que le rapport la compte,
+non groupé ou par fabricant, groupe de produits, structure ou emplacement des appareils. Un
+clic sur le titre d'une colonne la trie. Un clic sur un numéro d'article montre ses appareils
+sous la liste : on y change la quantité, on remplace l'article, et un clic sur le repère mène à
+l'appareil sur sa page ou dans l'implantation d'armoire. Les câbles, les enveloppes, le
+matériel de câblage et de repérage y sont nommés sans quantité modifiable ; un câble au mètre
+sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou les
+espaces se nomment entre eux. Commande : `list_bill_of_materials`.
+
+*Numéros de position* dans ce volet donne à chaque article un numéro qui reste quand des
+articles sont ajoutés ou supprimés : avec départ, pas, ordre et un comptage qui recommence par
+fabricant ou groupe de produits. Tant qu'il y a des numéros, *Conserver les numéros attribués* est
+coché et seuls les articles sans numéro reçoivent le suivant ; le numéro d'un article qui n'est
+plus utilisé n'est pas attribué de nouveau. Un numéro isolé se saisit à son article, sous le
+tableau, où il est indiqué si un autre article l'a déjà. Le rapport montre les numéros comme
+position. Un article sans numéro n'y a pas de position, et le contrôle `bill_numbers` le nomme,
+ainsi qu'un numéro attribué à plusieurs articles. Commandes : `number_bill_of_materials`,
+`set_bill_position`, `remove_bill_positions`.
+
+*Articles sans appareil* dans ce volet montre, à la place de la nomenclature, les articles du
+projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'implantation
+n'utilise. Glissé par son numéro sur une page de schéma, un article y devient un appareil.
+Commandes : `list_parts_without_device`, `place_part`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

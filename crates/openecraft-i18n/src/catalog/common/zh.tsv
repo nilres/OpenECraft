@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	名为 {} 的运动已存在
 A routing path needs {} points at least	布线路径至少需要 {} 个点
 A scenario named {} already exists	名为 {} 的场景已存在
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	为每个留下连接点的程序生成第二个程序：取出工件后，只切除这些连接点
 A section cannot be moved into itself	分节不能移到其自身中
 Above	上方
 Above {} V: no SELV or PELV	超过 {} V：不是 SELV 或 PELV
@@ -155,6 +156,7 @@ Core	芯线
 Cores	芯线
 Corner	角
 Corner radius	圆角半径
+Correction of the time estimate	时间估算修正
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
 Cover sheet	封面
@@ -167,6 +169,7 @@ Currency	货币
 Current	电流
 Current (A)	电流 (A)
 Custom	自定义
+Cut threads on the machine	在机器上攻丝
 Cutout	开孔
 Cutouts	开孔
 DCavg (%)	DCavg (%)
@@ -309,6 +312,7 @@ Glare rating	眩光评级
 Graphics	图形
 Grid	栅格
 Group	组
+Group by	分组依据
 Group the pages by structure	按结构对页分组
 Groups	组
 Harness	线束
@@ -325,6 +329,7 @@ Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
 How faint it is drawn, per cent towards the paper (0: in its own colours)	绘制的淡化程度，朝纸张颜色的百分比（0：保持自身颜色）
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	程序的命名方式（不含扩展名），可用占位符 {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 和 {number}；{number:4} 为四位数；留空：{enclosure}_{sheet}
 IT system	IT 系统
 Identifier	标识
 Identifying letter	标识字母
@@ -375,6 +380,9 @@ Label	标签
 Labeling scheme	标记方案
 Language	语言
 Languages	语言
+Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
+Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Largest difference of the next tool from the hole, mm	下一个刀具与孔之间的最大差值，mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
 Largest illuminance	最大照度
 Last change	上次更改
@@ -390,6 +398,9 @@ Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
 Length counted for what runs along it, in mm (0: as drawn)	沿此路径布设的所有线缆所计的长度，单位 mm（0：按绘制）
+Length from which an edge of a cutout gets one holding tab, mm	开孔的边达到此长度时有一个连接点，mm
+Length from which an edge of a cutout gets three holding tabs, mm	开孔的边达到此长度时有三个连接点，mm
+Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达到此长度时有两个连接点，mm
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
@@ -424,6 +435,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光通量
 MTTFd (years)	MTTFd（年）
 Machine	机器
+Machine of the copper bars	铜排的机器
+Machine of the sheet metal faces	钣金面的机器
 Macro	宏
 Macro name	宏名称
 Macro of the library (default: its only macro)	库中的宏（默认：库中仅有的宏）
@@ -450,6 +463,7 @@ Messages	消息
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
 Metre	米
 Millimetre	毫米
+Milling feed, mm/min	铣削进给，mm/min
 Minimum digits of the counter (leading zeros)	计数器最小位数（前导零）
 Missing parameter: {}	缺少参数：{}
 Missing value for --{}	缺少 --{} 的值
@@ -481,6 +495,7 @@ Net	网络
 Never	从不
 New	新建
 New group	新建组
+New identifier	新标识符
 New installation	新安装
 New name	新名称
 New part number	新部件编号
@@ -496,6 +511,7 @@ No connection point {}	没有连接点 {}
 No connection {}	没有连接 {}
 No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
+No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No enclosure named {}	没有名为 {} 的机柜
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
@@ -544,6 +560,7 @@ No terminal strip {}	端子排 {} 不存在
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏
+No update scheme {}	没有更新方案 {}
 No user defined property {}	用户定义属性 {} 不存在
 No wire with id {}	没有 ID 为 {} 的导线
 No workspace named {}	不存在名为 {} 的工作区
@@ -579,6 +596,7 @@ Off	关
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
+Only the boxes this update scheme takes	仅此更新方案选取的边框
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Only {} connected	仅 {} 已连接
 Open	待完成
@@ -588,6 +606,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Opening	开口
 Operating pressure	工作压力
+Operations	工序
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
@@ -599,6 +618,7 @@ Outline	轮廓
 Output	输出
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
+Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
 Overview	概览
 Own item of the visual inspection	目视检查的自定义项目
 PCT loop	PCT 回路
@@ -674,6 +694,7 @@ Plugs	插头
 Polarity	极性
 Poles	极数
 Ports	端口
+Pos	位
 Position	位置
 Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
@@ -731,6 +752,7 @@ RCD trip time at 5 × IΔn (ms)	5 × IΔn 时 RCD 动作时间 (ms)
 Rack	机架
 Rail	导轨
 Range	范围
+Rapid traverse, mm/min	快速移动，mm/min
 Rated current	额定电流
 Rated diversity factor	额定分散系数
 Rated power	额定功率
@@ -839,6 +861,7 @@ Sheets	图纸
 Shield	屏蔽
 Short-circuit current	短路电流
 Short-circuit voltage	短路电压
+Shortest path between the hits of a tool	刀具各冲程之间的最短路径
 Show history	显示历史记录
 Show the logos of the catalogs	显示目录的标志
 Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
@@ -960,10 +983,13 @@ The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 There is no room for the items side by side	没有足够空间并排放置这些元素
 Thermal	热
+Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
+Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
+Time per tool change, s	每次换刀时间，s
 Title block	标题栏
 Title blocks	标题栏
 To	到
@@ -1016,6 +1042,7 @@ Unknown symbol: {}	未知符号：{}
 Unknown view: {}	未知视图：{}
 Unplaced	未放置
 Update	更新
+Update schemes of macros	宏更新方案
 Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
@@ -1046,6 +1073,7 @@ White	白色
 Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	将铣削开孔的工件固定在板材中的连接点宽度，mm；0：无
 Window	窗
 Wire	导线
 Wire colour code {} is used {} times (wires, potentials, wire default)	导线颜色代码 {} 被使用 {} 次（导线、电位、默认值）

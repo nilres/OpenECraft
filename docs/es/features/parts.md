@@ -383,6 +383,31 @@ una sala.
   nivel, y un mensaje aceptado como comprobado sigue aceptado en la siguiente ejecución. El árbol de artículos del
   proyecto marca los que tienen mensajes abiertos, y un clic en el mensaje del panel Mensajes abre el artículo.
 
+El panel *Lista de materiales* lista cada artículo con su cantidad tal como la cuenta el
+informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicación de los
+dispositivos. Un clic en el título de una columna la ordena. Un clic en un número de artículo
+muestra sus dispositivos debajo de la lista: allí se cambia la cantidad, se reemplaza el
+artículo y un clic en el identificador lleva al dispositivo en su página o en la disposición
+del armario. Los cables, las envolventes y el material de cableado y de marcado se nombran allí
+sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`. Los números
+de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
+`list_bill_of_materials`.
+
+*Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
+o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
+de productos. Mientras haya números, *Conservar los números asignados* está marcado y solo los
+artículos sin número reciben el siguiente; el número de un artículo que ya no se usa no se asigna
+otra vez. Un número suelto se escribe en su artículo, debajo de la tabla, y allí se indica si otro
+artículo ya lo tiene. El informe muestra los números como posición. Un artículo sin número no
+tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un número asignado a
+varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
+`remove_bill_positions`.
+
+*Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
+artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
+nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
+se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y
