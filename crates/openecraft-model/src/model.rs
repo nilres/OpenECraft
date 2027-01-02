@@ -4600,7 +4600,7 @@ pub struct WireNumbering {
     /// the format), `{page}`, `{column}`, `{row}`, `{potential}` (name of a named
     /// potential), `{kind}` (L, N, PE … of its definition), `{color}`,
     /// `{cross_section}`. Without `{n}`, connections with the same text share it. Of the scheme
-    /// `Expression`: an expression (`openecraft_base::tag_format::wire`).
+    /// `Expression`: an expression in the format language.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub format: String,
     /// Minimum digits of the counter (leading zeros).
