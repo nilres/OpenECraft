@@ -1601,6 +1601,11 @@ impl Editor {
         self.tracking = None;
         self.coords.project_replaced();
         self.key_cursor.hide();
+        // What the next click places names a device, a potential or connections of the project before.
+        let named = self.place_tag.is_some() || self.place_stored.is_some() || self.place_once.as_ref().is_some_and(|(label, _)| !label.is_empty());
+        if named || !self.connection_queue.is_empty() {
+            self.set_tool(Tool::Select);
+        }
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
