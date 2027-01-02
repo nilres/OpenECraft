@@ -465,6 +465,12 @@ those of the last as coming in, whatever their arrows, unless that page has poin
 directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
+*Placeholders and columns of the forms* (check `form_contents`) looks into the forms
+themselves: it lists the placeholders of title blocks, plot frames, the stamp and drawn report forms
+that nothing fills in, the columns a report form or scheme names and its report does not have, and
+the devices and cables whose own report scheme no report has. Forms of reports a plugin makes are
+not judged.
+
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report
 forms, report schemes, report definitions, 3D macros, page templates, plot style table, global replacement tables, labeling schemes, import
 schemes and export profiles up in an ordered list of standards in front of General

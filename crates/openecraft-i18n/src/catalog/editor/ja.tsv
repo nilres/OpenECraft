@@ -70,6 +70,7 @@ A box that shades the light and reflects it	光を遮り反射する箱
 A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
 A built-in machine is as it was again	組み込みの機械は元の状態に戻ります
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手で描いたケーブル定義線は、交差する接続にこのケーブルの適合する芯線を割り当てます。新しいケーブルは部品も型式も引き継ぎません。ケーブルの電線上に描くと、そのケーブルの続きになります。
+A cable for each symbol of a device	機器のシンボルごとに 1 本のケーブル
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
@@ -227,6 +228,8 @@ Aligned	平行
 Alignment	整列
 All	すべて
 All aspects	すべてのアスペクト
+All cables are numbered already.	すべてのケーブルは番号付け済みです。
+All connections of the selected devices	選択した機器のすべての接続
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	すべてのデバイスをこの高さの範囲内に配置 (11.2.1)。0 … 0 でチェックをオフ
@@ -445,6 +448,8 @@ Cable from	ケーブルの接続元
 Cable markers	ケーブルマーカー
 Cable passage to {}	{} へのケーブル貫通口
 Cables and tubes	ケーブルとチューブ
+Cables between the same devices one after another	同じ機器間のケーブルを続けて番号付け
+Cables made by hand before the generated ones	手動で作成したケーブルを生成したケーブルより先に
 Cables…	ケーブル…
 Calculate in the Lighting tab starts the calculation again	照明タブの「計算」で計算をやり直します
 Calculating the daylight of a year	年間の昼光を計算中
@@ -676,6 +681,9 @@ Connection points 1 and 2 are connected inside	接続ポイント 1 と 2 は内
 Connection:	接続:
 Connections ({})	接続 ({})
 Connections / harness	接続 / ハーネス
+Connections between locations, current page	設置場所間の接続、現在のページ
+Connections between locations, whole project	設置場所間の接続、プロジェクト全体
+Connections left without a cable, as they end on released pages: {}	リリース済みページで終わるためケーブルなしのままの接続: {}
 Connections of four or more wires always have a dot.	4 本以上の配線の接続には常に点が付きます。
 Connections whose two ends are both on selected wires	両端が選択した電線上にある接続
 Connections without a defined potential	電位が定義されていない接続
@@ -825,6 +833,7 @@ Delete device	デバイスを削除
 Delete earth electrode	接地極を削除
 Delete enclosure	エンクロージャーを削除
 Delete enclosure {} with everything placed in it?	エンクロージャー {} を配置済みの内容ごと削除しますか?
+Delete generated cables	生成したケーブルを削除
 Delete group	グループを削除
 Delete harness (its wires are removed from it)	ハーネスを削除 (その電線はハーネスから外されます)
 Delete its content too	内容も削除
@@ -1002,6 +1011,7 @@ Draw	作図
 Draw a line across the wires that are cores of this cable	このケーブルの心線となる電線を横切る線を描画します
 Draw another line for this cable	このケーブルの線をもう 1 本描画
 Draw cable definition	ケーブル定義を描画
+Draw cable definition lines	ケーブル定義線を描画
 Draw connections	接続を描画
 Draw connections between facing connection points when symbols are placed or moved	シンボルを配置または移動したときに、向かい合う接続ポイント間に接続を描画します
 Draw inner walls	内壁を描く
@@ -1043,6 +1053,7 @@ Drop {} onto {} to add it to the device	{0} を {1} にドロップしてデバ�
 Duct fill	ダクト充填率
 Duct fill limit	ダクト充填率の上限
 Duplicate	複製
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例: モーター用に 1 本、そのブレーキ用に 1 本。それ以外は機器の組ごとに 1 本のケーブル
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
@@ -1300,6 +1311,8 @@ Gap	間隔
 Gap between devices	デバイス間の間隔
 Gather windows	ウィンドウを集める
 Generate all	すべて生成
+Generate cables	ケーブルを生成
+Generate cables…	ケーブルを生成…
 Generate pages	ページを生成
 Generate pages from macros by options and rules	オプションとルールに基づいてマクロからページを生成
 Generate report pages per strip, plug, cable or device	端子台、プラグ、ケーブル、またはデバイスごとにレポートページを生成
@@ -1573,11 +1586,15 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	ジ
 K, Q, MM …	K、Q、MM …
 Keep	保持
 Keep a wire out of it	電線を通さない
+Keep as manual cable	手動ケーブルとして残す
+Keep as manual cables	すべて手動ケーブルとして残す
 Keep connections	接続を保持
+Keep existing cable tags	既存のケーブルタグを維持
 Keep its content	内容を残す
 Keep on this page	このページに保持
 Keep sub-pages (3.a, 3.1) with the page before	サブページ (3.a、3.1) を前のページと一緒に維持
 Keep the degree of protection	保護等級を維持
+Keep the identifying letters of each cable	各ケーブルの識別文字を維持
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	キーをシステムの資格情報ストアに保存 (保存しない場合はエディターを閉じるまで有効)
 Keep the luminaires on the ceiling	照明器具を天井に残す
 Keep the numbers given	割り当て済みの番号を保持
@@ -1617,6 +1634,8 @@ Last released revision	最後にリリースされたリビジョン
 Last save confirmed by the project server: {}	プロジェクトサーバーが確認した最後の保存: {}
 Last {} s	直近 {} s
 Later in the order of the pages	ページの順序で後へ
+Later runs leave the cables generated so far alone	以後の実行では、これまでに生成したケーブルは変更されません
+Later runs of Generate cables leave it alone	以後の「ケーブルを生成」の実行では変更されません
 Latitude, longitude	緯度、経度
 Layer {}	レイヤー {}
 Layer: {}	レイヤー: {}
@@ -1753,6 +1772,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	敷地の場所について、晴れ、薄曇り、曇りの日で年を作ります: 部屋の比較には十分ですが、その場所の気象ではありません
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	ケーブルのない接続にケーブルを作成します。再実行するとここで作成したケーブルは置き換えられ、手動で作成したケーブルはそのまま残ります。
 Makes the current page content of the option	現在のページをオプションの内容にします
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	ダークテーマでは画面の文字を明るく、ライトテーマでは暗くします
 Manage plugins	プラグインの管理
@@ -1992,6 +2012,7 @@ No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
 No changes since revision {}.	リビジョン {} 以降の変更はありません。
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	ここにはケーブルのない接続がありません。設置場所間の接続には、両方の機器のタグに設置場所 (+) が必要です。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No designation changes.	名称の変更はありません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
@@ -2102,6 +2123,7 @@ Nothing is measured here	ここでは何も測定されていません
 Nothing is ticked or followed until the history of the project can be read whole again: {}	プロジェクトの履歴を再びすべて読み取ることができるまで、自動では何も選択も取り込みもされません: {}
 Nothing left in this list.	このリストには何も残っていません。
 Nothing to change	変更するものはありません
+Nothing to generate	生成するものがありません
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	加工するものはありません: エンクロージャーに穴や切り欠きが必要な要素がありません。
 Nothing to send: the target has every library item of the project as it is.	送信するものはありません: 送信先にはプロジェクトのすべてのライブラリ項目がそのままあります。
 Nothing to show	表示する項目がありません
@@ -2109,6 +2131,8 @@ Nothing to show.	表示する内容がありません。
 Nothing to show: the other sections are hidden.	表示するものがありません。他のセクションは非表示です。
 Nothing was taken over	何も適用されませんでした
 Number by rule…	ルールで番号付け…
+Number cables	ケーブルに番号付け
+Number cables…	ケーブルに番号付け…
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
 Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
@@ -2123,6 +2147,7 @@ Number the parts	部品に番号を付ける
 Number wires	電線に番号を付ける
 Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
+Numbers the cables per structure and identifying letters in the order of the drawing.	構造と識別文字ごとに、図面の順序でケーブルに番号を付けます。
 Numeric	数値
 Observer	観測者
 Of an identifier only the text of its own level is searched	識別子のうち、自身の階層のテキストだけを検索します
@@ -2663,6 +2688,7 @@ Remove {}	{} を削除
 Remove {} library items	{} 件のライブラリ項目を削除
 Remove {} old marks	{} 個の古いマークを削除
 Removed in the target	送信先で削除済み
+Removed: {}	削除: {}
 Removes the definitions no page or device uses	どのページやデバイスでも使用されていない定義を削除します
 Removes the device with its data, its parts and its place in the panel layout	デバイスをデータ、部品、盤レイアウトでの位置とともに削除します
 Removes the list of this kind: its items are looked up in the project's list again	この種類のリストを削除します。項目は再びプロジェクトのリストで検索されます
@@ -3523,6 +3549,7 @@ The project has no data of this part	プロジェクトにこの部品のデー�
 The project has no reference drawings	プロジェクトに参照図面はありません
 The project has no rooms	プロジェクトに部屋がありません
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。
+The project is being analysed…	プロジェクトを解析しています…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後は、場所を指すメッセージはプロジェクトが再度チェックされるまで非表示になります。
 The project keeps its revision of this item: unpin it to take the source's	プロジェクトはこの項目のリビジョンを保持します：ソースのものを取り込むには固定を解除してください
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
@@ -3723,6 +3750,7 @@ UGR {}, at most {}	UGR {}、最大 {}
 UI scale	UI の拡大率
 UTC {} h	UTC {} 時間
 UTC; first at {}	UTC、最初は {}
+Unchanged, on released pages: {}	変更なし、リリース済みページ上: {}
 Understood	了解
 Undo brings it back.	元に戻すで復元できます。
 Undo list	元に戻す一覧
@@ -3911,6 +3939,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	下位のすべて
 With its middle where the roof was clicked in the 3D view	中心を 3D ビューで屋根をクリックした位置に置く
 With the current pages; the approvals so far become void	現在のページで再提出します。これまでの承認は無効になります
 With the levels below	下の階層も含める
+With their definition lines, in the whole project	定義線とともに、プロジェクト全体で
 With values only	値があるもののみ
 Withdraw	取り下げ
 Without a part	部品なし
@@ -3969,6 +3998,8 @@ automatic, or e.g. {report} {from} – {to}	自動、または例: {report} {fro
 both ends	両端
 built-in	組み込み
 by hand	手動
+cable changes	ケーブルを変更
+cable stays as it is	ケーブルはそのまま
 changed in the library	ライブラリで変更済み
 computed	計算値
 connection point	接続ポイント
@@ -4023,6 +4054,7 @@ max. {} °C	最大 {} °C
 may overlap	重なり可
 model	モデル
 name	名前
+new cable	新しいケーブル
 no	いいえ
 no answer	応答がありません
 no electrical data of the module	モジュールの電気データなし

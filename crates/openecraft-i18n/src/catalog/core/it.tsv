@@ -827,6 +827,8 @@ Foot switch NO	Interruttore a pedale NA
 Foot switch NO (NFPA)	Interruttore a pedale NA (NFPA)
 Force	Forza
 Fork terminal	Capocorda a forcella
+Form of the report {}: nothing fills in the placeholder {}	Modulo del report {}: nulla riempie il segnaposto {}
+Form of the report {}: the report has no column {}	Modulo del report {}: il report non ha una colonna {}
 Form {}	Forma {}
 Format (placeholders)	Formato (segnaposto)
 Forms documentation	Documentazione dei moduli
@@ -1755,6 +1757,7 @@ Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
 Placed macros	Macro posizionate
+Placeholders and columns of the forms	Segnaposto e colonne dei moduli
 Planned	Pianificato
 Plant	Impianto
 Plant number	Numero impianto
@@ -1766,6 +1769,7 @@ Plate {}	Piastra {}
 Plot frame documentation	Documentazione delle cornici di stampa
 Plot frame of the page	Cornice della pagina
 Plot frame {} comes from standard {}, further down the list than {}	La cornice di stampa {} viene dalla norma {}, più in basso nell'elenco di {}
+Plot frame {}: nothing fills in the placeholder {}	Cornice {}: nulla riempie il segnaposto {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
@@ -2115,6 +2119,8 @@ Scenario	Scenario
 Scenario step	Passo dello scenario
 Schematic (multi-line)	Schema (multifilare)
 Schematic A4 portrait	Schema A4 verticale
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} del report {}: nulla riempie il segnaposto {}
+Scheme {} of the report {}: the report has no column {}	Schema {} del report {}: il report non ha una colonna {}
 Screen fabric, 5 % open	Tessuto screen, apertura 5 %
 Search direction of tag adoption	Direzione di ricerca per la ripresa della sigla
 Second	Secondo
@@ -2267,6 +2273,7 @@ Square metre	Metro quadrato
 Square millimetre	Millimetro quadrato
 Stainless steel	Acciaio inox
 Stainless steel V4A	Acciaio inox V4A
+Stamp: nothing fills in the placeholder {}	Timbro: nulla riempie il segnaposto {}
 Star	Stella
 Star contactor	Contattore di stella
 Star time	Tempo di stella
@@ -2731,6 +2738,7 @@ Timer coil, on-delay	Bobina temporizzatore, ritardata all'eccitazione
 Timer relay coil, off-delay	Bobina relè temporizzato, ritardata alla diseccitazione
 Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title block {} comes from standard {}, further down the list than {}	Il cartiglio {} viene dalla norma {}, più in basso nell'elenco di {}
+Title block {}: nothing fills in the placeholder {}	Cartiglio {}: nulla riempie il segnaposto {}
 Title blocks and report forms	Cartigli e moduli di report
 Title page	Frontespizio
 To order	Da ordinare
@@ -3361,6 +3369,7 @@ yellow	giallo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato
+{}: no report has a scheme {}, so its pages take that of the report block	{}: nessun report ha uno schema {}, quindi le sue pagine usano quello del blocco di report
 {}: no second program can cut the holding tabs, its program format names no path	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il formato del programma non indica alcun percorso
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il modello non ha una sezione [rework] con una riga che arresta la macchina
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nessuno spazio di servizio di {} mm davanti a {} (la porta è troppo vicina)

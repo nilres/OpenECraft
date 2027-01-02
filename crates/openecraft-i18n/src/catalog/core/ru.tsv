@@ -824,6 +824,8 @@ Foot switch NO	Ножной выключатель, замыкающий кон�
 Foot switch NO (NFPA)	Ножной выключатель, замыкающий контакт (NFPA)
 Force	Усилие
 Fork terminal	Вилочный наконечник
+Form of the report {}: nothing fills in the placeholder {}	Форма отчёта {}: заполнитель {} ничем не заполняется
+Form of the report {}: the report has no column {}	Форма отчёта {}: в отчёте нет столбца {}
 Form {}	Форма {}
 Format (placeholders)	Формат (заполнители)
 Forms documentation	Документация форм
@@ -1748,6 +1750,7 @@ Pipe	Труба
 Piston diameter	Диаметр поршня
 Piston rod diameter	Диаметр штока
 Placed macros	Размещённые макросы
+Placeholders and columns of the forms	Заполнители и столбцы форм
 Planned	Запланирован
 Plant	Установка
 Plant number	Номер установки
@@ -1759,6 +1762,7 @@ Plate {}	Панель {}
 Plot frame documentation	Документация рамок листа
 Plot frame of the page	Рамка листа страницы
 Plot frame {} comes from standard {}, further down the list than {}	Рамка листа {} взята из стандарта {}, ниже по списку, чем {}
+Plot frame {}: nothing fills in the placeholder {}	Рамка {}: заполнитель {} ничем не заполняется
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Разъёмы с их изделиями: датчик на M12 и клапан на M8, вентилятор и его термостат на авиационных разъёмах GX16 и GX12, зуммер на D-sub 9 и пульт оператора на плоском шлейфе между двумя разъёмами IDC; окно разъёмов показывает распиновку каждого разъёма на его сторонах сочленения с цветами проводов и жил.
 Plug data of {} without pins	Данные штекера {} без контактов
 Plug female socket	Гнездо штекера
@@ -2108,6 +2112,8 @@ Scenario	Сценарий
 Scenario step	Шаг сценария
 Schematic (multi-line)	Схема (многолинейное изображение)
 Schematic A4 portrait	Схема A4 книжная
+Scheme {} of the report {}: nothing fills in the placeholder {}	Схема {} отчёта {}: заполнитель {} ничем не заполняется
+Scheme {} of the report {}: the report has no column {}	Схема {} отчёта {}: в отчёте нет столбца {}
 Screen fabric, 5 % open	Экранная ткань, 5 % открыто
 Search direction of tag adoption	Направление поиска при перенятии обозначения
 Second	Секунда
@@ -2260,6 +2266,7 @@ Square metre	Квадратный метр
 Square millimetre	Квадратный миллиметр
 Stainless steel	Нержавеющая сталь
 Stainless steel V4A	Нержавеющая сталь V4A
+Stamp: nothing fills in the placeholder {}	Штамп: заполнитель {} ничем не заполняется
 Star	Звезда
 Star contactor	Контактор звезды
 Star time	Время работы в звезде
@@ -2720,6 +2727,7 @@ Timer coil, on-delay	Катушка реле времени, с задержко
 Timer relay coil, off-delay	Катушка реле времени, с задержкой отпускания
 Timer relay coil, on-delay	Катушка реле времени, с задержкой срабатывания
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
+Title block {}: nothing fills in the placeholder {}	Основная надпись {}: заполнитель {} ничем не заполняется
 Title blocks and report forms	Основные надписи и формы отчётов
 Title page	Титульный лист
 To order	Заказать
@@ -3346,6 +3354,7 @@ yellow	жёлтый
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ни в одном отчёте нет схемы {}, поэтому его страницы берут схему блока отчёта
 {}: no second program can cut the holding tabs, its program format names no path	{}: никакая вторая программа не может срезать удерживающие перемычки, формат программы не задаёт пути
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: никакая вторая программа не может срезать удерживающие перемычки, в шаблоне нет раздела [rework] со строкой, которая останавливает станок
 {}: no service space of {} mm in front of {} (the door is too close)	{}: нет зоны обслуживания {} мм перед {} (дверь слишком близко)

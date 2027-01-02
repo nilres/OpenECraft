@@ -516,6 +516,11 @@ après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 
+*Espaces réservés et colonnes des formulaires* (vérification `form_contents`) regarde dans les formulaires eux-mêmes : la
+vérification nomme les espaces réservés des cartouches, des cadres, du tampon et des formulaires de rapport dessinés que
+rien ne remplit, les colonnes qu'un formulaire ou un schéma nomme et que son rapport n'a pas, et les appareils et câbles
+dont aucun rapport n'a le schéma propre. Les formulaires des rapports d'un plugin ne sont pas jugés.
+
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, cartouches,
 formulaires, schémas et définitions de rapport, macros 3D, modèles de page, sa table de styles de tracé, ses tables de
 remplacement globales, schémas de repérage, schémas d'importation et profils d'exportation dans une liste ordonnée de normes placées

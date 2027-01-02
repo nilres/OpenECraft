@@ -184,6 +184,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Which cores of a cable are twisted with each other (built-in property 572, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
 - How the routes laid by hand lie (`RouteRule::way`).
+- Which cables the cable generation made (`Cable::generated`, F09.7).
+- Which cable definition lines it made (`CableDef::generated`, F09.7).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**

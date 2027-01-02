@@ -511,6 +511,11 @@ entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos se
 que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
+*Marcadores y columnas de los formularios* (comprobación `form_contents`) mira dentro de los propios formularios: nombra los
+marcadores de cajetines, marcos, sello y formularios de informe dibujados que nada rellena, las columnas que un
+formulario o esquema nombra y su informe no tiene, y los dispositivos y cables cuyo esquema propio no tiene
+ningún informe. Los formularios de los informes de un plugin no se juzgan.
+
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,
 formularios, esquemas y definiciones de informe, macros 3D, plantillas de página, su tabla de estilos de trazado, tablas de
 sustitución globales, esquemas de marcado, esquemas de importación y perfiles de exportación en una lista ordenada de normas

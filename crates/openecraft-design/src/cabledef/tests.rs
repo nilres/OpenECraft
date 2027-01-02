@@ -353,3 +353,15 @@ fn the_notation_of_the_cores_gives_their_pairs() {
     assert_eq!(pairs("WH BN GN"), "", "other cores");
     assert_eq!([pairs("2 x 4 x 0,75"), pairs("3x1x1.5"), pairs("2x2x14 AWG"), pairs("4G1.5"), pairs("4x1.5")], ["1 1 1 1 2 2 2 2", "", "1 1 2 2", "", ""]);
 }
+
+/// Cores added or left out, as the cables generated from the connections do, leave the others in their pairs.
+#[test]
+fn added_and_removed_cores_keep_the_pairs_of_the_others() {
+    let mut c = Cable { cores: "1 2 3 4 GNYE".into(), core_pairs: "1 1 2 2".into(), ..Default::default() };
+    let mut of = |names: &[&str]| {
+        c.order_cores(&names.iter().map(|n| n.to_string()).collect::<Vec<_>>());
+        (c.cores.clone(), c.core_pairs.clone())
+    };
+    assert_eq!(of(&["1", "2", "3", "4", "5", "GNYE"]), ("1 2 3 4 5 GNYE".into(), "1 1 2 2".into()));
+    assert_eq!(of(&["1", "3", "4", "GNYE"]), ("1 3 4 GNYE".into(), "1 2 2".into()));
+}

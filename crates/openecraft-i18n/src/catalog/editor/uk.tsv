@@ -71,6 +71,7 @@ A box that shades the light and reflects it	Паралелепіпед, який
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
 A built-in machine is as it was again	Вбудований верстат знову такий, яким був
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Накреслена вручну лінія визначення кабелю дає перетнутим з’єднанням відповідні жили цього кабелю. Новий кабель не отримує ні його виробу, ні типу. По проводах кабелю лінія продовжує цей кабель.
+A cable for each symbol of a device	Окремий кабель для кожного символу пристрою
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
@@ -231,6 +232,8 @@ Alignment	Вирівнювання
 All	Усі
 All aspects	Усі аспекти
 All bodies	Усі тіла
+All cables are numbered already.	Усі кабелі вже пронумеровано.
+All connections of the selected devices	Усі з’єднання вибраних пристроїв
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Усі пристрої між цими висотами (11.2.1); 0 … 0 вимикає перевірку
@@ -456,6 +459,8 @@ Cable markers	Маркери кабелів
 Cable passage to {}	Кабельний прохід до {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабелі та труби прокладаються заново у фоновому режимі; доти 3D-вигляд показує їхні попередні траси.
 Cables and tubes	Кабелі та шланги
+Cables between the same devices one after another	Кабелі між тими самими пристроями поспіль
+Cables made by hand before the generated ones	Кабелі, створені вручну, перед створеними автоматично
 Cables…	Кабелі…
 Calculate in the Lighting tab starts the calculation again	Обчислити у вкладці Освітлення — запускає розрахунок знову
 Calculating the daylight of a year	Розраховується денне світло за рік
@@ -691,6 +696,9 @@ Connection points 1 and 2 are connected inside	Точки підключення
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут
+Connections between locations, current page	З’єднання між місцями встановлення, поточна сторінка
+Connections between locations, whole project	З’єднання між місцями встановлення, увесь проєкт
+Connections left without a cable, as they end on released pages: {}	З’єднання, залишені без кабелю, бо вони закінчуються на затверджених сторінках: {}
 Connections of four or more wires always have a dot.	З'єднання чотирьох і більше проводів завжди позначаються крапкою.
 Connections whose two ends are both on selected wires	З’єднання, обидва кінці яких лежать на вибраних проводах
 Connections without a defined potential	З’єднання без визначеного потенціалу
@@ -845,6 +853,7 @@ Delete device	Видалити пристрій
 Delete earth electrode	Видалити заземлювач
 Delete enclosure	Видалити корпус
 Delete enclosure {} with everything placed in it?	Видалити корпус {} з усім, що в ньому розміщено?
+Delete generated cables	Видалити створені кабелі
 Delete group	Видалити групу
 Delete harness (its wires are removed from it)	Видалити джгут (його проводи буде вилучено з нього)
 Delete its content too	Видалити і її вміст
@@ -1026,6 +1035,7 @@ Draw	Малювати
 Draw a line across the wires that are cores of this cable	Проведіть лінію через проводи, які є жилами цього кабелю
 Draw another line for this cable	Провести ще одну лінію для цього кабелю
 Draw cable definition	Намалювати визначення кабелю
+Draw cable definition lines	Малювати лінії визначення кабелю
 Draw connections	Малювати з’єднання
 Draw connections between facing connection points when symbols are placed or moved	Малювати з’єднання між протилежними точками підключення під час розміщення або переміщення символів
 Draw inner walls	Малювати внутрішні стіни
@@ -1068,6 +1078,7 @@ Drop {} onto {} to add it to the device	Відпустіть {} на {}, щоб 
 Duct fill	Заповнення каналу
 Duct fill limit	Межа заповнення каналу
 Duplicate	Дублювати
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигуна й один для його гальма; інакше один кабель на пару пристроїв
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
@@ -1332,6 +1343,8 @@ Gap	Проміжок
 Gap between devices	Проміжок між пристроями
 Gather windows	Зібрати вікна
 Generate all	Згенерувати всі
+Generate cables	Створити кабелі
+Generate cables…	Створити кабелі…
 Generate pages	Генерувати сторінки
 Generate pages from macros by options and rules	Створювати сторінки з макросів за параметрами та правилами
 Generate report pages per strip, plug, cable or device	Генерувати сторінки звітів для кожної колодки, штекера, кабелю або пристрою
@@ -1611,11 +1624,15 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	В�
 K, Q, MM …	K, Q, MM …
 Keep	Залишити
 Keep a wire out of it	Не вести через нього провід
+Keep as manual cable	Залишити як ручний кабель
+Keep as manual cables	Залишити як ручні кабелі
 Keep connections	Зберігати з'єднання
+Keep existing cable tags	Зберегти наявні позначення кабелів
 Keep its content	Зберегти її вміст
 Keep on this page	Залишити на цій сторінці
 Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторінки (3.a, 3.1) з попередньою сторінкою
 Keep the degree of protection	Зберігати ступінь захисту
+Keep the identifying letters of each cable	Зберегти літерний код кожного кабелю
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
 Keep the luminaires on the ceiling	Залишити світильники на стелі
 Keep the numbers given	Зберегти надані номери
@@ -1658,6 +1675,8 @@ Last released revision	Остання випущена ревізія
 Last save confirmed by the project server: {}	Останнє збереження, підтверджене сервером проєктів: {}
 Last {} s	Останні {} s
 Later in the order of the pages	Пізніше в порядку сторінок
+Later runs leave the cables generated so far alone	Подальші запуски не чіпають уже створених кабелів
+Later runs of Generate cables leave it alone	Подальші запуски команди «Створити кабелі» його не чіпають
 Latitude, longitude	Широта, довгота
 Layer {}	Шар {}
 Layer: {}	Шар: {}
@@ -1798,6 +1817,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Зробити вибрані елементи цього проєкту такими самими, як порівнювані
 Maker	Виробник
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Складає для місця ділянки рік із ясних, частково хмарних і похмурих днів: достатньо, щоб порівнювати приміщення, але це не погода місця
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Створює кабелі для з’єднань, які їх не мають. Наступний запуск замінює створені тут кабелі; створені вручну залишаються.
 Makes the current page content of the option	Робить поточну сторінку вмістом опції
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Робить текст інтерфейсу світлішим у темній темі й темнішим у світлій
 Manage plugins	Керувати плагінами
@@ -2042,6 +2062,7 @@ No cables defined.	Кабелі не визначено.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелів ще немає. Намалюйте визначення кабелю через проводи або додайте кабель.
 No change requests yet.	Запитів на зміни ще немає.
 No changes since revision {}.	Немає змін з ревізії {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Тут немає з’єднань без кабелю. Для з’єднань між місцями встановлення потрібне місце (+) у позначеннях обох пристроїв.
 No data of other systems imported yet.	Дані інших систем ще не імпортовано.
 No designation changes.	Жодне позначення не змінюється.
 No device has its main function in the box.	Жоден пристрій не має головної функції в рамці.
@@ -2159,6 +2180,7 @@ Nothing is measured here	Тут нічого не вимірюється
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Нічого не позначається й не береться автоматично, доки історію проєкту не вдасться знову прочитати повністю: {}
 Nothing left in this list.	У цьому списку нічого не залишилося.
 Nothing to change	Немає чого змінювати
+Nothing to generate	Немає чого створювати
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Обробляти нічого: жодному елементу корпусу не потрібні отвір або виріз.
 Nothing to send: the target has every library item of the project as it is.	Немає чого надсилати: цільова папка має кожен елемент бібліотеки проєкту в його поточному вигляді.
 Nothing to show	Нічого показати
@@ -2166,6 +2188,8 @@ Nothing to show.	Немає даних для показу.
 Nothing to show: the other sections are hidden.	Нічого показати: решту розділів приховано.
 Nothing was taken over	Нічого не перейнято
 Number by rule…	Нумерувати за правилом…
+Number cables	Пронумерувати кабелі
+Number cables…	Пронумерувати кабелі…
 Number contacts automatically (13/14, 21/22 …)	Автоматично нумерувати контакти (13/14, 21/22 …)
 Number cores	Нумерувати жили
 Number devices	Нумерувати пристрої
@@ -2181,6 +2205,7 @@ Number wires	Нумерувати проводи
 Number within the section if the target is in the same section	Номер у розділі, якщо ціль у тому самому розділі
 Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
+Numbers the cables per structure and identifying letters in the order of the drawing.	Нумерує кабелі за структурою та літерним кодом у порядку креслення.
 Numeric	Числовий
 Observer	Спостерігач
 Of an identifier only the text of its own level is searched	У позначенні пошук іде лише в тексті його власного рівня
@@ -2740,6 +2765,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Вилучити елементи бібліотеки: {}
 Remove {} old marks	Вилучити старі позначки ({})
 Removed in the target	Видалено в цільовій папці
+Removed: {}	Видалено: {}
 Removes the definitions no page or device uses	Вилучає визначення, які не використовує жодна сторінка чи пристрій
 Removes the device with its data, its parts and its place in the panel layout	Видаляє пристрій з його даними, виробами та місцем у компонуванні шафи
 Removes the list of this kind: its items are looked up in the project's list again	Видаляє список цього виду: його елементи знову шукаються у списку проєкту
@@ -3628,6 +3654,7 @@ The project has no data of this part	У проєкті немає даних п�
 The project has no reference drawings	У проєкті немає опорних креслень
 The project has no rooms	Проєкт не має приміщень
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
+The project is being analysed…	Проєкт аналізується…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів повідомлення, що вказують на місце, приховані до повторної перевірки проєкту.
 The project keeps its revision of this item: unpin it to take the source's	Проєкт зберігає свою ревізію цього елемента: відкріпіть його, щоб прийняти ревізію джерела
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Не вдалося прочитати проєкт останнього сеансу з файлової системи браузера. Він залишається там і з'явиться знову під час наступного запуску, який зможе його прочитати; завантажте те, що накреслите до того часу.
@@ -3831,6 +3858,7 @@ UGR {}, at most {}	UGR {}, не більше {}
 UI scale	Масштаб інтерфейсу
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; уперше о {}
+Unchanged, on released pages: {}	Без змін, на затверджених сторінках: {}
 Understood	Зрозуміло
 Undo brings it back.	Скасування поверне його.
 Undo list	Список скасування
@@ -4022,6 +4050,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	З усім, що 
 With its middle where the roof was clicked in the 3D view	Серединою там, де у 3D-вигляді клацнули по даху
 With the current pages; the approvals so far become void	З поточними сторінками; наявні погодження втрачають чинність
 With the levels below	З рівнями нижче
+With their definition lines, in the whole project	З їхніми лініями визначення, в усьому проєкті
 With values only	Лише зі значеннями
 Withdraw	Відкликати
 Without a part	Без виробу
@@ -4084,6 +4113,8 @@ automatic, or e.g. {report} {from} – {to}	автоматично або, на�
 both ends	обидва кінці
 built-in	вбудований
 by hand	вручну
+cable changes	кабель змінюється
+cable stays as it is	кабель не змінюється
 changed in the library	змінено в бібліотеці
 computed	обчислено
 connection point	точка підключення
@@ -4139,6 +4170,7 @@ max. {} °C	макс. {} °C
 may overlap	можуть перекриватися
 model	модель
 name	назва
+new cable	новий кабель
 no	ні
 no answer	немає відповіді
 no electrical data of the module	немає електричних даних модуля

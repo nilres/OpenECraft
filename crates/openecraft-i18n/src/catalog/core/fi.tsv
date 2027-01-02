@@ -1183,6 +1183,8 @@ Force	Voima
 Foreign keys	Viiteavaimet
 Fork terminal	Haarukkakaapelikenkä
 Form of separation	Sisäisen erottelun muoto
+Form of the report {}: nothing fills in the placeholder {}	Raportin {} lomake: mikään ei täytä paikkamerkkiä {}
+Form of the report {}: the report has no column {}	Raportin {} lomake: raportissa ei ole saraketta {}
 Form {}	Muoto {}
 Format (placeholders)	Muoto (paikkamerkit)
 Format of the automatic function text	Automaattisen toimintotekstin muotoilu
@@ -2487,6 +2489,7 @@ Pipe runs go on the walls, the ceiling or the floor inside the room	Putkireitit 
 Piston diameter	Männän halkaisija
 Piston rod diameter	Männänvarren halkaisija
 Placed macros	Sijoitetut makrot
+Placeholders and columns of the forms	Lomakkeiden paikkamerkit ja sarakkeet
 Planned	Suunniteltu
 Planning container	Suunnittelusäilö
 Plant	Laitos
@@ -2502,6 +2505,7 @@ Plot frame {} comes from standard {}, further down the list than {}	Piirustuskeh
 Plot frame {}: column {} has no width	Piirustuskehys {}: sarakkeella {} ei ole leveyttä
 Plot frame {}: column {} lies outside the border	Piirustuskehys {}: sarake {} sijaitsee kehyksen ulkopuolella
 Plot frame {}: columns {} and {} overlap	Piirustuskehys {}: sarakkeet {} ja {} ovat päällekkäin
+Plot frame {}: nothing fills in the placeholder {}	Piirustuskehys {}: mikään ei täytä paikkamerkkiä {}
 Plot frame {}: row {} has no height	Piirustuskehys {}: rivillä {} ei ole korkeutta
 Plot frame {}: row {} lies outside the border	Piirustuskehys {}: rivi {} sijaitsee kehyksen ulkopuolella
 Plot frame {}: rows {} and {} overlap	Piirustuskehys {}: rivit {} ja {} ovat päällekkäin
@@ -2941,6 +2945,8 @@ Scenario	Skenaario
 Scenario step	Skenaarion askel
 Schematic (multi-line)	Piirikaavio (moninapainen)
 Schematic A4 portrait	Piirikaavio A4 pysty
+Scheme {} of the report {}: nothing fills in the placeholder {}	Malli {} raportissa {}: mikään ei täytä paikkamerkkiä {}
+Scheme {} of the report {}: the report has no column {}	Malli {} raportissa {}: raportissa ei ole saraketta {}
 Screen fabric, 5 % open	Kangaskaihdin, 5 % avoin
 Search direction of strip and tag adoption	Riviliitinriman ja tunnuksen periytymisen hakusuunta
 Search direction of tag adoption	Tunnuksen periytymisen hakusuunta
@@ -3137,6 +3143,7 @@ Stair {} of {}: its levels are missing or its upper level is not above the lower
 Stair {} of {}: rise of {} mm per step, aim for 160 - 190 mm	Porras {} ({}): askelman nousu on {} mm, tavoite on 160 - 190 mm
 Stair {} of {}: twice the rise and the going make {} mm, the step rule asks for 590 - 650 mm	Porras {} ({}): kaksi kertaa nousu plus etenemä on {} mm, askelmakaava edellyttää 590 - 650 mm
 Stairwell lighting	Porraskäytävän valaistus
+Stamp: nothing fills in the placeholder {}	Leima: mikään ei täytä paikkamerkkiä {}
 Star	Tähti
 Star contactor	Tähtikontaktori
 Star time	Tähtikytkennän aika
@@ -4026,6 +4033,7 @@ Timer coil, on-delay	Aikareleen kela, päällekytkentähidastettu
 Timer relay coil, off-delay	Aikareleen kela, poiskytkentäviive
 Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title block {} comes from standard {}, further down the list than {}	Nimiö {} tulee standardista {}, listassa alempana kuin {}
+Title block {}: nothing fills in the placeholder {}	Otsikkotaulu {}: mikään ei täytä paikkamerkkiä {}
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
 Title page	Otsikkosivu
 To order	Tilattava
@@ -5074,6 +5082,7 @@ yellow	keltainen
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
 {}: no part assigned	{}: osaa ei ole määritetty
+{}: no report has a scheme {}, so its pages take that of the report block	{}: missään raportissa ei ole mallia {}, joten sivut käyttävät raporttilohkon mallia
 {}: no second program can cut the holding tabs, its program format names no path	{}: mikään toinen ohjelma ei voi leikata pitokannaksia, ohjelmamuoto ei ilmoita rataa
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: mikään toinen ohjelma ei voi leikata pitokannaksia, mallissa ei ole osiota [rework], jossa on koneen pysäyttävä rivi
 {}: no service space of {} mm in front of {} (the door is too close)	{}: ei {} mm:n huoltotilaa kohteen {} edessä (ovi on liian lähellä)

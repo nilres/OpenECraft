@@ -827,6 +827,8 @@ Foot switch NO	Fodafbryder, slutte
 Foot switch NO (NFPA)	Fodafbryder, slutte (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form of the report {}: nothing fills in the placeholder {}	Formular for rapporten {}: intet udfylder pladsholderen {}
+Form of the report {}: the report has no column {}	Formular for rapporten {}: rapporten har ingen kolonne {}
 Form {}	Form {}
 Format (placeholders)	Format (pladsholdere)
 Forms documentation	Formulardokumentation
@@ -1754,6 +1756,7 @@ Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
 Placed macros	Placerede makroer
+Placeholders and columns of the forms	Pladsholdere og kolonner i formularerne
 Planned	Planlagt
 Plant	Anlæg
 Plant number	Anlægsnummer
@@ -1765,6 +1768,7 @@ Plate {}	Plade {}
 Plot frame documentation	Plotrammedokumentation
 Plot frame of the page	Sidens plotramme
 Plot frame {} comes from standard {}, further down the list than {}	Plotrammen {} kommer fra standarden {}, længere nede i listen end {}
+Plot frame {}: nothing fills in the placeholder {}	Tegningsramme {}: intet udfylder pladsholderen {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -2114,6 +2118,8 @@ Scenario	Scenarie
 Scenario step	Scenarietrin
 Schematic (multi-line)	Diagram (flerstreget)
 Schematic A4 portrait	Diagram A4 stående
+Scheme {} of the report {}: nothing fills in the placeholder {}	Skema {} for rapporten {}: intet udfylder pladsholderen {}
+Scheme {} of the report {}: the report has no column {}	Skema {} for rapporten {}: rapporten har ingen kolonne {}
 Screen fabric, 5 % open	Screenstof, 5 % åbent
 Search direction of tag adoption	Søgeretning for overtagelse af mærke
 Second	Sekund
@@ -2266,6 +2272,7 @@ Square metre	Kvadratmeter
 Square millimetre	Kvadratmillimeter
 Stainless steel	Rustfrit stål
 Stainless steel V4A	Rustfrit stål V4A
+Stamp: nothing fills in the placeholder {}	Stempel: intet udfylder pladsholderen {}
 Star	Stjerne
 Star contactor	Stjernekontaktor
 Star time	Tid i stjernekobling
@@ -2727,6 +2734,7 @@ Timer coil, on-delay	Tidsrelæspole, tiltrækningsforsinket
 Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
+Title block {}: nothing fills in the placeholder {}	Titelfelt {}: intet udfylder pladsholderen {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
 Title page	Titelside
 To order	Skal bestilles
@@ -3356,6 +3364,7 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ingen rapport har et skema {}, så siderne bruger rapportblokkens
 {}: no second program can cut the holding tabs, its program format names no path	{}: intet andet program kan skære holdetapperne, programformatet angiver ingen bane
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: intet andet program kan skære holdetapperne, skabelonen har intet afsnit [rework] med en linje, der stopper maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: intet serviceområde på {} mm foran {} (døren er for tæt på)

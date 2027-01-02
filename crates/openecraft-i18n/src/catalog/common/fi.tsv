@@ -740,6 +740,7 @@ Off	Pois
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia.
 On	Päällä
 On the head station	Pääasemalla
+Only cables with a question mark in their tag get a number	Vain kaapelit, joiden tunnuksessa on kysymysmerkki, saavat numeron
 Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
