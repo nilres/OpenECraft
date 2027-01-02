@@ -179,7 +179,7 @@ pub(crate) fn sequence(prj: &Project, conns: &[Connection], places: &[(usize, us
         Sequence::Order => {}
         Sequence::Level => order.sort_by_key(|&i| places[i].2),
         Sequence::Page => order.sort_by(|&a, &b| {
-            let at = |i: usize| (places[i].0, if places[i].0 == strips::OFF_PAGE { Pt::default() } else { prj.pages[places[i].0].symbols[places[i].1].pos });
+            let at = |i: usize| (places[i].0, prj.pages.get(places[i].0).map(|p| p.symbols[places[i].1].pos).unwrap_or_default());
             let ((pa, a), (pb, b)) = (at(a), at(b));
             pa.cmp(&pb).then(a.x.total_cmp(&b.x)).then(a.y.total_cmp(&b.y))
         }),
