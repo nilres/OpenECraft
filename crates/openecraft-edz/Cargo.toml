@@ -7,9 +7,12 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 openecraft-core = { path = "../openecraft-core" }
+openecraft-dxf = { path = "../openecraft-dxf" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 serde_json = { workspace = true }
+openecraft-import = { path = "../openecraft-import" }
 openecraft-parts = { path = "../openecraft-parts" }
+openecraft-wscad = { path = "../openecraft-wscad" }
 sevenz-rust2 = { workspace = true }
 image = { workspace = true, features = ["png", "jpeg"] }
 

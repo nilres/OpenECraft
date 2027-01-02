@@ -2,6 +2,7 @@
 (any)	(libovolné)
 (missing main function)	(chybí hlavní funkce)
 (no part)	(bez artiklu)
+(open)	(otevřená)
 - - closes a loop, not to scale	- - uzavírá smyčku, není v měřítku
 // branch not to scale	// větev není v měřítku
 1 · First circuit: push buttons and lamps	1 · První obvod: tlačítka a kontrolky
@@ -77,6 +78,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
 A template writes programs of sheets, not of copper bars	Šablona zapisuje programy pro plechy, ne pro měděné přípojnice
+A terminal has at most {} levels	Svorka má nejvýše {} pater
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
 A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
@@ -166,6 +168,7 @@ Arms {} and {}	Ramena {} a {}
 Assemblies that contain themselves	Sestavy, které obsahují samy sebe
 Asset number	Inventární číslo
 Assumed	Předpokládáno
+At most {} pieces can be drawn at once	Najednou lze nakreslit nejvýše tolik částí: {}
 Author of the last revision	Autor poslední revize
 Autotransformer 1-phase	Autotransformátor 1fázový
 Autotransformer 1-phase, adjustable	Autotransformátor 1fázový, nastavitelný
@@ -251,8 +254,11 @@ Busbar systems	Přípojnicové systémy
 Buzzer	Bzučák
 Buzzer BZ (JIS)	Bzučák BZ (JIS)
 By cross-section (thickest first)	Podle průřezu (nejsilnější první)
+By designation	Podle označení
 By device	Podle přístroje
 By external cables	Podle externích kabelů
+By jumpers	Podle propojek
+By number	Podle čísla
 By position (top left first)	Podle polohy (nejdříve vlevo nahoře)
 By wire number	Podle čísla vodiče
 CH (Switzerland)	CH (Švýcarsko)
@@ -290,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} je kabel typu {} na spojení 
 Cable {} is used for {} bus connections	Kabel {} je použit pro {} sběrnicových spojení
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} potřebuje poloměr ohybu {} mm, energetický řetěz {} má {} mm
 Cables and wire numbers	Kabely a čísla vodičů
+Calculated with these opened terminals closed: {}	Počítáno s těmito otevřenými svorkami jako sepnutými: {}
 Cam profile switch NC	Křivkový spínač, rozpínací
 Cam profile switch NO	Křivkový spínač, spínací
 Cam switch NC	Vačkový spínač, rozpínací
@@ -1242,6 +1249,8 @@ Manual switch NO	Ruční spínač, spínací
 Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
+Mark at least two terminals to join	Označte alespoň dvě svorky ke spojení
+Mark at least {} terminals for {} levels	Označte alespoň {} svorek pro {} pater
 Marker {}	Popis {}
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
@@ -1437,6 +1446,7 @@ No wire {} in the list	V seznamu není vodič {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
 Nominal discharge current	Jmenovitý výbojový proud
 Non-return valve	Zpětný ventil
+None of the marked terminals has several levels	Žádná z označených svorek nemá více pater
 Not a DWG file	Není soubor DWG
 Not a DXF file	Nejde o soubor DXF
 Not a DXF file (binary DXF is not supported)	Nejde o soubor DXF (binární DXF není podporováno)
@@ -2259,6 +2269,7 @@ Strip (mm)	Odizolování (mm)
 Strip element {}	Prvek svorkovnice {}
 Strip elements	Prvky svorkovnice
 Strip {} already has {} spare terminals	Svorkovnice {} už má {} rezervních svorek
+Strip {} does not use main terminals: its parts are those of the whole strip	Svorkovnice {} nepoužívá hlavní svorky: její artikly jsou artikly celé svorkovnice
 Stripping from (mm)	Odizolování od (mm)
 Stripping to (mm)	Odizolování do (mm)
 Stroke	Zdvih
@@ -2368,6 +2379,9 @@ Terminal strip overview	Přehled svorkovnic
 Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
+Terminal {} is drawn with {} connection points, its template has {}	Svorka {} je nakreslena s {} přípojnými body, její šablona funkce jich má {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Svorka {} je otevřená: její strany jsou samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
@@ -2420,7 +2434,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
 The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Výkres má více než {} MB
-The drawing has more than {} objects	Výkres má více než {} objektů
 The drawing has more than {} points	Výkres má více než {} bodů
 The drawing has no closed outline	Výkres nemá žádný uzavřený obrys
 The drawing of page {} cannot be read: {}	Výkres stránky {} nelze přečíst: {}
@@ -2519,8 +2532,11 @@ The page {} belongs in {}	Stránka {} patří do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
+The part is a PE terminal, the terminal is not	Artikl je svorka PE, svorka ne
+The part is {} terminals, the area has {}	Artikl je na {} svorek, oblast jich má {}
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artikly dávají označení {} vícekrát, nebo ho už má svorka, která se nečísluje; označte řádky, které se mají číslovat
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
@@ -2601,6 +2617,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Šablona nemá žádnou sekci
 The template is longer than {} characters	Šablona je delší než {} znaků
 The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
+The terminal is a PE terminal, the part is not	Svorka je svorka PE, artikl ne
 The text to find must not be empty	Hledaný text nesmí být prázdný
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
@@ -2652,7 +2669,6 @@ Through-beam sensor, 3-wire	Jednocestná závora, 3vodičová
 Through-beam sensor, 4-wire	Jednocestná závora, 4vodičová
 Through-beam transmitter	Vysílač jednocestné závory
 Thyristor	Tyristor
-Tightening torque	Utahovací moment
 Tilted on a flat roof	Skloněně na ploché střeše
 Time a key point stays marked after the pointer left it	Doba, po kterou zůstane klíčový bod označen poté, co jej ukazatel opustil
 Time function	Časová funkce
@@ -3112,6 +3128,7 @@ yellow	žlutá
 {} is no luminaire for the ceiling	{} není stropní svítidlo
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} není název vstupu: malá písmena, číslice a _, ne slovo jazyka formátů
 {} is no structure: enter it as =A1+CAB1	{} není struktura: zadejte ji jako =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} není svorka: po částech lze nakreslit jen svorku
 {} is no valid library item of the kind {}: it was not applied	{} není platná položka knihovny druhu {}: nebyla použita
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
@@ -3215,6 +3232,7 @@ yellow	žlutá
 {}: PV arrays {} and {} lie over each other	{}: FV pole {} a {} se překrývají
 {}: \"{}\" is not one of {}	{}: \"{}\" není jednou z hodnot {}
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
+{}: a cable has 1 to {} cores	{}: kabel má 1 až {} žil
 {}: a layer name has at most {} characters	{}: název vrstvy má nejvýše {} znaků
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: název vrstvy má jen písmena A až Z, číslice a znaky _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: stínění je nakresleno, ale kabel je nastaven bez stínění
@@ -3237,6 +3255,8 @@ yellow	žlutá
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
+{}: conductors of different cross-sections are entered as a list of cores	{}: vodiče různých průřezů se zadávají jako seznam žil
+{}: connection point {} of terminal {} is drawn {} times	{}: přípojný bod {} svorky {} je nakreslen {}krát
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
 {}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})
 {}: core {} is not a core of the cable ({})	{}: žíla {} není žílou kabelu ({})
@@ -3284,6 +3304,7 @@ yellow	žlutá
 {}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: chybí průřez, např. 4x1.5 nebo 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: žádná data vrtání, otvory nebo výřezy na {} jsou předpokládané: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo
@@ -3301,6 +3322,8 @@ yellow	žlutá
 {}: operations per year needed for the B10d of {}	{}: pro B10d {} je potřeba počet operací za rok
 {}: part {} is not in the project parts	{}: artikl {} není mezi artikly projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikl {} není mezi artikly projektu (Správa artiklů › synchronizovat)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikl {} hlavní svorky {} nemá šablonu funkce pro svorky {}, nemají žádný artikl
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikl {} hlavní svorky {} není znám, svorky {} nemají žádný artikl
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: nárazový zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým vrcholovým výdržným proudem {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} není pinem dílu {}
 {}: pin {} placed {} times	{}: kolík {} umístěn {}krát
@@ -3330,12 +3353,17 @@ yellow	žlutá
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: jeho volný okraj by narazil do boku rozváděče
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: {} na jeho zadní straně by narazil do boku rozváděče
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nekreslí hlavní funkci; nejprve symbol vyměňte
+{}: symbol {} has not as many connection points as the terminal	{}: symbol {} nemá tolik přípojných bodů jako svorka
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: počet přípojných bodů symbolu {} je {}, nakreslený symbol jich má {}
 {}: symbol {} is no function of this device	{}: symbol {} není funkcí tohoto přístroje
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: svorku {} nelze otevřít, její typ je {}; otevřít lze odpojovací, spínací a pojistkové svorky
 {}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
+{}: terminal {} shows connection points {}, which part {} does not have	{}: svorka {} zobrazuje přípojné body {}, které artikl {} nemá
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: svorka {} je na jednom bloku se svorkou {} před ní, hlavní svorkou může být jen první svorka bloku
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: svorka {} je na bloku svorky {}, ale v jiné oblasti
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D model {} má {} mm, skříň {} mm: nepoužije se, 3D pohled ukazuje jednoduché stěny
@@ -3370,6 +3398,7 @@ yellow	žlutá
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrana před bleskem nemá zdi, podél kterých by vedla: budova nemá místnosti ani střechy
 {}: the module {} of PV array {} has no electrical data	{}: modul {} FV pole {} nemá elektrická data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: páry, kterými prochází proud, neodpovídají přípojným bodům jeho definice funkce, výpočty tam končí
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artikl svorky {} neuvádí žádný přípojný bod, který ještě není nakreslen; zadejte počet částí
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projekt se vrátil ke svému stavu ({}), nebo historie neukazuje, že stav zdroje z něj vznikl. Nahradí se, jen když položku vyberete
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: jmenovitý proud \"{}\" nastavený u přístroje není číslo větší než 0, výpočty berou proud jeho artiklu
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: jmenovitý výkon \"{}\" nastavený u přístroje není číslo větší než 0, výpočty berou výkon jeho artiklu
@@ -3378,10 +3407,12 @@ yellow	žlutá
 {}: the station has no port {}	{}: stanice nemá port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: stringy FV pole {} spojují {} modulů, pole má {}
 {}: the symbol is the function of further placements	{}: symbol je funkcí dalších umístění
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: samotná svorka je na stránce {}, která se nevyhodnocuje; část vyžaduje, aby byla na stránce schématu
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) je větší než pracovní prostor {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dvě svorky by byly {}; nejprve je očíslujte, aby se každé označení vyskytovalo jen jednou
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %

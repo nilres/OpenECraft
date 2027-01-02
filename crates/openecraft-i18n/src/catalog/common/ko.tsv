@@ -137,6 +137,7 @@ Connected to	연결 대상
 Connecting…	연결 중…
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
+Connection definition point	연결 정의점
 Connection point	연결 지점
 Connection point {}	연결 지점 {}
 Connection points	연결 지점
@@ -485,6 +486,7 @@ Mounting layout	장착 레이아웃
 Mounting layout {}	장착 레이아웃 {}
 Mounting plate	장착 플레이트
 Mounting rail	장착 레일
+Multi-line	다선
 NC contact	b접점
 NO contact	a접점
 Name	이름
@@ -580,6 +582,7 @@ Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid part: {}	유효한 부품이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
 Not applicable	해당 없음
+Not imported	가져오지 않음
 Not in the schematic	회로도에 없음
 Not passed	불합격
 Not placed	배치 안 됨
@@ -673,7 +676,7 @@ Part picture	부품 이미지
 Part {}	부품 {}
 Partition	격벽
 Parts	부품
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	합격
 Password	암호
 Phase sequence	상순
@@ -892,6 +895,7 @@ Signed in with Cloudflare Access	Cloudflare Access(으)로 로그인했습니다
 Signed out	로그아웃됨
 Signing in…	로그인 중…
 Simulation	시뮬레이션
+Single-line	단선
 Single-line / multi-line	단선 / 복선
 Single-line diagram	단선도
 Site	부지
@@ -1000,6 +1004,7 @@ Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
+Tightening torque	조임 토크
 Time	시간
 Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
 Time per tool change, s	공구 교환당 시간(s)

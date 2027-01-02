@@ -142,6 +142,7 @@ Connected to	Соединено с
 Connecting…	Подключение…
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
+Connection definition point	Точка определения соединения
 Connection point	Точка подключения
 Connection point {}	Точка подключения {}
 Connection points	Точки подключения
@@ -493,6 +494,7 @@ Mounting layout	Монтажный план
 Mounting layout {}	Монтажный план {}
 Mounting plate	Монтажная панель
 Mounting rail	Монтажная рейка
+Multi-line	Многолинейная
 NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
@@ -589,6 +591,7 @@ Not a title block file: {}	Не файл основных надписей: {}
 Not a valid part: {}	Недопустимое изделие: {}
 Not a valid rule set file: {}	Недопустимый файл набора правил: {}
 Not applicable	Не применимо
+Not imported	Не импортировано
 Not in the schematic	Нет на схеме
 Not passed	Не пройдено
 Not placed	Не размещено
@@ -682,7 +685,7 @@ Part picture	Изображение изделия
 Part {}	Изделие {}
 Partition	Разделительная пластина
 Parts	Изделия
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
 Phase sequence	Чередование фаз
@@ -903,6 +906,7 @@ Signed in with Cloudflare Access	Выполнен вход через Cloudflare
 Signed out	Выход выполнен
 Signing in…	Вход…
 Simulation	Симуляция
+Single-line	Однолинейный
 Single-line / multi-line	Однолинейная / многолинейная
 Single-line diagram	Однолинейная схема
 Site	Участок
@@ -976,6 +980,7 @@ The changes are listed as files only: {}	Изменения показаны т�
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команды по порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Копии получают следующий номер после наибольшего в своей структуре или разделе
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The drawing has more than {} objects	В чертеже более {} объектов
 The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
@@ -1016,6 +1021,7 @@ Thickest sheet or bar, mm	Максимальная толщина листа и�
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
+Tightening torque	Момент затяжки
 Time	Время
 Time per drilling, punching or bending operation, s	Время на операцию сверления, пробивки или гибки, s
 Time per tool change, s	Время на смену инструмента, s
