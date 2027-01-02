@@ -158,9 +158,14 @@ dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne c
 ajoute le conducteur.
 Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
 ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
-conducteur de protection GNYE, `2x2x0.5` deux paires, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
+conducteur de protection GNYE, `2x2x0.5` deux paires torsadées, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
 seuls. Les fils restent sur les conducteurs à leur place. Entrée ou la sortie du champ prend les
 conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est refusée avec la raison. `add_cable` et `set_cable` prennent la même chose dans `cores`.
+
+**Paires de conducteurs** dans le menu contextuel d'un câble du navigateur des câbles dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
+l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
+de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
+répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
 
 *Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
 cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
@@ -203,6 +208,13 @@ alors de l'appareil placé avant à celui placé après, avec un numéro, une lo
 Les potentiels, le courant et la protection passent comme avant. `list_connections` et les formats de rapport nomment les transformateurs qu'une liaison
 traverse (`feedthroughs`), pour qui câble d'après la liste ; là où plusieurs liaisons partagent les fils d'un réseau, aucun n'est nommé. Sans ce réglage,
 les fils se terminent en P1 et P2.
+
+**Épissures et raccords de fil** (symboles *Épissure*, *Épissure, quatre raccordements* et *Raccord de fil* parmi les bornes) sont des appareils avec un
+repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tandis que le potentiel passe, contrairement à une pièce en T, qui dit seulement
+comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
+raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
+seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
+toujours à l'épissure.
 
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
@@ -605,3 +617,11 @@ fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
+
+*Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
+n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes, épissures,
+connecteurs, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole
+dont le repère a été saisi. *Numérotation des appareils…* avec *Aussi les appareils sans repère* numérote
+les fonctions principales sans repère sur les pages de schéma ; les contacts sans repère n'en reçoivent
+pas, car leur appareil n'est pas connu. D'ici là, le contrôle `open_tags` nomme ces appareils.
+Commandes : `device_tags` avec `insertion`, `renumber_devices` avec `untagged`.

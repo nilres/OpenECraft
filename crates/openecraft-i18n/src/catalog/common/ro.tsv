@@ -167,6 +167,7 @@ Controller	Controler
 Cooling	Răcire
 Copper	Cupru
 Copper bars	Bare de cupru
+Copy	Copiere
 Core	Fir
 Cores	Fire
 Corner	Colț
@@ -236,6 +237,7 @@ Documentation	Documentație
 Documents	Documente
 Done	Terminat
 Door	Ușă
+Door (inside)	Ușă (interior)
 Door cutout	Decupaj în ușă
 Download	Descărcare
 Download the report as an Excel workbook	Descarcă raportul ca registru Excel
@@ -318,6 +320,7 @@ Function definitions	Definiții de funcție
 Function template	Șablon de funcție
 Function test	Probă de funcționare
 Function text	Text de funcție
+Function texts	Texte de funcție
 Functional safety	Siguranță funcțională
 Functions	Funcții
 Fuse	Siguranță fuzibilă
@@ -697,11 +700,13 @@ Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Part {} exists already	Articolul {} există deja
 Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)
 Passed	Admis
 Password	Parolă
+Paste	Lipire
 Phase sequence	Succesiunea fazelor
 Phases	Faze
 Phone	Telefon
@@ -714,6 +719,7 @@ Place	Loc
 Placed	Plasat
 Placement	Plasare
 Placement scheme	Schemă de plasare
+Placement schemes	Scheme de plasare
 Plate on stand-offs	Placă pe distanțiere
 Plate standoff	Distanțier de placă
 Plinth	Soclu
@@ -961,6 +967,7 @@ Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
+Switched off	Dezactivate
 Symbol	Simbol
 Symbol key	Cheie simbol
 Symbol: {}	Simbol: {}
