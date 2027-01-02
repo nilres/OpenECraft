@@ -132,7 +132,7 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
     let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
-    Ok(Value::Array(openecraft_core::netlist::connections(prj, &potentials, &open).iter().map(|c| {
+    Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
                "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"part":c.part,"length":c.length,"description":c.description,"signal":openecraft_core::potentials::signal_name(prj,&c.potential),"cable":c.cable,"core":c.core,"pair":prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core)),"pair_asked":pairs.of(c),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
@@ -178,7 +178,9 @@ fn track_connection(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {
-    let netlist = Netlist::build(prj, a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true));
+    let bridged = a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true);
+    let netlist = Netlist::build(prj, bridged);
+    let netlist = if bridged { openecraft_core::netlist::as_drawn(prj, &netlist) } else { std::borrow::Cow::Borrowed(&netlist) };
     let on_page: Option<BTreeSet<usize>> = match a.str("page") {
         Some(name) => {
             let ids: BTreeSet<u64> = prj.pages[page_index(prj, name)?].symbols.iter().map(|s| s.id).collect();
