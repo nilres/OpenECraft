@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Kondygnacja nad najwyższą
 A local file opens locally, a server project is opened on the project server again	Plik lokalny otwiera się lokalnie, projekt z serwera jest ponownie otwierany na serwerze projektów
 A local file or a project on the project server	Plik lokalny lub projekt na serwerze projektów
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Zacisk główny rozpoczyna obszar listwy sięgający do następnego: urządzenie na szynie, które może mieć własny artykuł
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Ruch opisuje to, co obwód wprawia w ruch: siłownik wysuwa się, dopóki jego zawór jest włączony, element przesuwa się, dopóki pracuje silnik. Łączniki pozycyjne są przełączone na części drogi.
 A mounting plane is made on the machine of the sheet metal faces	Płaszczyzna montażowa jest wykonywana na maszynie dla powierzchni blaszanych
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Płaszczyzna montażowa na kołkach dystansowych: kliknij płytę montażową lub ścianę szafy w widoku 3D (albo pokazaną powierzchnię), aby umieścić ją przed nią, a potem przeciągnij uchwyty, aby ją przesunąć
@@ -305,6 +306,8 @@ Approving needs an approver; you are \"{}\".	Zatwierdzać może tylko zatwierdza
 Arc	Łuk
 Archive and version	Archiwum i wersja
 Archive project…	Archiwizuj projekt…
+Area {}	Obszar {}
+Area {} to {}	Obszar od {} do {}
 Arrange	Rozmieść
 Array	Pole
 Arrow at the end	Strzałka na końcu
@@ -1769,6 +1772,8 @@ Macro…	Makro…
 Main earthing busbar	Główna szyna uziemiająca
 Main part of the device	Główny artykuł urządzenia
 Main working window	Główne okno robocze
+Make main terminals	Zmień w zaciski główne
+Make ordinary terminals	Zmień w zwykłe zaciski
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Twórz własne raporty z formatów: obiekty, filtr, grupy, sortowania i kolumny, z podglądem
 Make the selected elements of this project equal to the compared ones	Ujednolić zaznaczone elementy tego projektu z porównywanymi
 Maker	Producent
@@ -2369,6 +2374,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Artykuł urządzenia według pozycji
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Tylko część oznaczenia strony (=A1+CAB1&EFS/3): urządzenia go nie dziedziczą. Wyłączenie usuwa jego kody
 Part of the profile: generic types or parts from the parts store	Artykuł profilu: typy ogólne lub artykuły z bazy artykułów
+Part of the strip	Artykuł listwy
 Part of this function	Artykuł tej funkcji
 Part prices	Ceny artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
@@ -3492,6 +3498,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro nadpisało wartości zmienione ręcznie: {}
 The macro {} does not hold a whole page	Makro {} nie zawiera całej strony
 The main project is closed: nothing can be copied into it.	Projekt główny jest zamknięty: nie można do niego nic skopiować.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Zaciski główne dzielą listwę na obszary z własnymi artykułami; bez tego listwa jest jednym urządzeniem z własnymi artykułami
 The merge or update of a branch of {} needs your answer in the Project branches pane	Scalanie lub aktualizacja gałęzi projektu {} wymaga odpowiedzi w panelu Project branches
 The messages are those of an earlier state: check the project again before exporting them	Komunikaty dotyczą wcześniejszego stanu: przed eksportem sprawdź projekt ponownie
 The messages of the project check go along with the request	Komunikaty kontroli projektu są dołączane do żądania
@@ -3810,6 +3817,7 @@ Use as my default	Użyj jako mojego domyślnego
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
+Use main terminals	Używaj zacisków głównych
 Use schemes	Użyj schematów
 Use the project's list	Użyj listy projektu
 Use the title bar of the system	Używaj paska tytułu systemu
@@ -4334,6 +4342,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	Pozostawione bez zmian na wydanych stronach: {}
 {} on {}	{} na {}
 {} on {}: {}	{} na {}: {}
+{} open templates	{} wolnych szablonów
 {} options switched	Przełączone opcje: {}
 {} pages copied to {}	Skopiowano strony ({}) do {}
 {} pages copied to {}, with 1 definition it lacked	Skopiowano strony ({}) do {} wraz z 1 definicją, której tam brakowało

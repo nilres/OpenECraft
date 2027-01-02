@@ -3138,6 +3138,7 @@ Strip (mm)	Kuorinta (mm)
 Strip element {}	Riviliitinriman osa {}
 Strip elements	Riviliitinriman osat
 Strip {} already has {} spare terminals	Riviliitinrimalla {} on jo {} varariviliitintä
+Strip {} does not use main terminals: its parts are those of the whole strip	Riviliitinrima {} ei käytä pääriviliittimiä: sen osat ovat koko riman osia
 Stripping from (mm)	Kuorinta alkaen (mm)
 Stripping to (mm)	Kuorinta päättyen (mm)
 Stroke	Isku
@@ -3272,6 +3273,7 @@ Terminal strips, plugs and PLC cards	Riviliitinrimat, pistokkeet ja PLC-kortit
 Terminal with four connection points	4-liitäntäinen riviliitin
 Terminal with four connection points, square (CH)	4-liitäntäinen riviliitin, neliö (CH)
 Terminal {}	Riviliitin {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Riviliittimellä {} riviliitinrimassa {} on alueensa osa {}: vaihda alueen osa sen pääriviliittimessä
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
@@ -5112,6 +5114,8 @@ yellow	keltainen
 {}: part {} lacks an accessory of the list {}	{}: osasta {} puuttuu luettelon {} lisävaruste
 {}: part {} lacks its required accessory {}	{}: osalta {} puuttuu sen vaatima tarvike {}
 {}: part {} of a busbar system names no bar size (technical data such as Bar: Cu 30 x 10 mm)	{}: virtakiskojärjestelmän osa {} ei ilmoita kiskon kokoa (tekniset tiedot kuten Bar: Cu 30 x 10 mm)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: osalla {} (pääriviliitin {}) ei ole toimintomallia riviliittimille {}, niillä ei ole osaa
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: osaa {} (pääriviliitin {}) ei tunneta, riviliittimillä {} ei ole osaa
 {}: peak short-circuit current {} kA above the rated peak withstand current of the assembly {} kA	{}: sysäysoikosulkuvirta {} kA ylittää kojeiston mitoitussysäyskestovirran {} kA
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: sysäysoikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen sysäyskestovirran {} kA
 {}: pin {} is not a pin of the part {}	{}: nasta {} ei ole osan {} nasta
@@ -5172,7 +5176,9 @@ yellow	keltainen
 {}: terminal {} is in compartment {} with the functional unit of {}: form {} separates them	{}: liitin {} on samassa osastossa {} kohteen {} toimintayksikön kanssa: muoto {} erottaa ne
 {}: terminal {} is not in the compartment of its functional unit {}: form {} keeps them together	{}: liitin {} ei ole toimintayksikkönsä {} osastossa: muoto {} pitää ne yhdessä
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: liitin {} yhdistää toimintayksiköt {} osastossa {}: muoto {} erottaa niiden liittimet
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: riviliitin {} on samassa lohkossa kuin sitä edeltävä riviliitin {}, vain lohkon ensimmäinen riviliitin voi olla pääriviliitin
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: riviliitin {} on riviliittimen {} lohkossa, mutta toisella alueella
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: kohteen {} 3D-malli on {} mm, kotelo {} mm: sitä ei käytetä, 3D-näkymä näyttää pelkät seinät
