@@ -263,7 +263,7 @@ impl CablesPane {
                             }
                             for (all, text, hint) in [
                                 (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
-                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
+                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order set in the project")),
                             ] {
                                 if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(text)).on_hover_text(hint).clicked() {
                                     out.command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));

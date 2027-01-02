@@ -74,6 +74,7 @@ fn the_rules_for_the_ends_of_cables_are_one_step() {
     s.cable_ends.0.swap(0, 3);
     open_wire_settings(&mut session, s.clone()).unwrap();
     s.cable_ends.0.pop();
+    s.core_order = CoreOrder::Source;
     open_wire_settings(&mut session, s.clone()).unwrap();
     session.commit(true);
     assert_eq!((session.history.rev, &session.prj.wire_settings.cable_ends), (rev + 1, &s.cable_ends));

@@ -217,8 +217,14 @@ passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf e
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
 auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort auf eine Verbindung,
 die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
-Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
+Reihenfolge der Zeichnung oder der unten eingestellten. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
+
+*Reihenfolge der Adern von Kabeln* unter *Verbindungen › Leitungskreuzungen…* (`cable_end_rules --core_order plug_pins`)
+sagt, in welcher Reihenfolge Verbindungen die Adern erhalten, wo diese nach Regel vergeben werden, auch bei generierten
+Kabeln. *Nach der Quelle* geht Gerät für Gerät vor, die Klemmen einer Leiste und die Pins eines Steckers in ihrer eigenen
+Reihenfolge; die letzte Wahl geht nach den Pins des Steckers, wenn nur das Ziel des Kabels einer ist.
+Kabeldefinitionslinien ohne Standardkabel nummerieren die Adern entlang der Linie.
 
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum

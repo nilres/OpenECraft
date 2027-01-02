@@ -3,6 +3,7 @@
 //! cross-section a connection asks for.
 
 pub use crate::cablegen::{core_kind, kind_of, Kind};
+use crate::core_order::Sorter;
 use crate::geom::P;
 use crate::model::connection::ConnectionKey;
 use crate::model::*;
@@ -99,7 +100,7 @@ fn misfit(a: &Asks, c: &Core) -> Option<Misfit> {
     None
 }
 
-/// Where the connections of the cable `tag` go, in the order of the drawing; `keep`: one on a core
+/// Where the connections of the cable `tag` go, in the order the project sets ([`Sorter`]); `keep`: one on a core
 /// that fits stays there. One that fits nowhere stays on its core and is named. `conns`: the
 /// connections of the project.
 pub fn plan(prj: &Project, conns: &[Connection], tag: &str, keep: bool) -> Vec<Place> {
@@ -122,10 +123,7 @@ fn places(prj: &Project, conns: &[Connection], tag: &str, keep: bool, new: Optio
     let joins = |c: &Connection| new.is_some_and(|n| n.contains(&c.key));
     let mut seen = HashSet::new();
     let mut on: Vec<&Connection> = conns.iter().filter(|c| (c.cable == tag || joins(c)) && c.joint.is_empty() && seen.insert(c.key)).collect();
-    on.sort_by_key(|c| {
-        let p = c.a.world(prj).unwrap_or_default();
-        (c.a.page, (p.x * 10.0) as i64, (p.y * 10.0) as i64)
-    });
+    Sorter::new(prj).sort(Some(cable), &mut on);
     let was: Vec<Option<usize>> = on.iter().map(|c| at(&c.core)).collect();
     // Reserved cores, those of rows whose connection is not drawn now, and cores a wire names by
     // itself (parallel cores) are left alone.

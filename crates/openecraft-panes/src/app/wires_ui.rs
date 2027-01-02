@@ -8,7 +8,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::potentials::PotentialKind;
 use openecraft_core::model::wiring_rules::{Shape, WiringRule, WiringRules};
-use openecraft_core::model::{ConnectionEnd, CoreColors, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{ConnectionEnd, CoreColors, CoreOrder, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
 use openecraft_core::render::jumps;
 use openecraft_ui::icons::{self, Icon};
@@ -85,6 +85,14 @@ pub fn core_colors_title(c: CoreColors) -> &'static str {
     match c {
         CoreColors::Cable => tr("By cable: the colour of the core"),
         CoreColors::Potential => tr("By potential: as wires of no cable"),
+    }
+}
+
+pub fn core_order_title(o: CoreOrder) -> &'static str {
+    match o {
+        CoreOrder::Drawing => tr("In the order of the drawing"),
+        CoreOrder::Source => tr("By the source: device by device, terminals and pins in the order of their strip or plug"),
+        CoreOrder::PlugPins => tr("By the source, or by the pins of the plug where only the target is one"),
     }
 }
 

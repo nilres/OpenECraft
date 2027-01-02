@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{CoreColors, JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CoreColors, CoreOrder, JumpStyle, JumpWire, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -58,6 +58,13 @@ impl App {
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Source and target of cables"));
             cable_end_rules(ui, &mut s.cable_ends);
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Order of the cores of cables"));
+            for v in CoreOrder::ALL {
+                ui.radio_value(&mut s.core_order, *v, core_order_title(*v));
+            }
+            ui.weak(tr("Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it."));
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Moving"));

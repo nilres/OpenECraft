@@ -1108,6 +1108,7 @@ des câbles générés (`cables`, `manual` : aussi ceux créés à la main, `dry
 pas été comparé faute de données. Un câble avec `manual_part` (`set_cable`) reste tel quel. `cable_end_rules` montre et définit les règles qui disent quelle
 extrémité d'un câble est sa source (`rules` : objets avec `by`, l'un de `terminal`, `structure`, `letters` et `tag`, `letters` et
 `end` ; `default`) ; `set_cable` avec `exchange_ends` retourne un câble, et `list_cables` donne les appareils à `source` et `target`.
+`core_order` de `cable_end_rules` (`drawing`, `source`, `plug_pins`) définit l'ordre dans lequel les liaisons prennent les conducteurs attribués par règle.
 `generate_lines` numérote et
 choisit dans la même étape avec `number` et `select`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.

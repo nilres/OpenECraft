@@ -1965,3 +1965,14 @@ fn nets_are_wired_by_the_rules_of_the_project() {
         run(&mut s, "wiring_rules", json!({ "rules": bad })).unwrap_err();
     }
 }
+
+/// F09.10: the order of the cores is a setting of the project beside the ends of its cables.
+#[test]
+fn the_order_of_the_cores_is_set_with_the_ends_of_cables() {
+    let mut s = demo();
+    assert_eq!(run(&mut s, "cable_end_rules", json!({})).unwrap()["core_order"], "drawing");
+    assert!(run(&mut s, "cable_end_rules", json!({ "core_order": "colour" })).unwrap_err().contains("colour"));
+    let set = run(&mut s, "cable_end_rules", json!({ "core_order": "plug_pins" })).unwrap();
+    assert_eq!((&set["core_order"], s.project().unwrap().wire_settings.core_order.key()), (&json!("plug_pins"), "plug_pins"));
+    assert_eq!(run(&mut s, "cable_end_rules", json!({ "default": true })).unwrap()["core_order"], "plug_pins", "the rules leave it");
+}
