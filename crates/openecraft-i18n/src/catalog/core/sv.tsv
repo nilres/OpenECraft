@@ -754,8 +754,8 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Utrymningsväg {}: {} lx i den mörkaste punkten i dess mittband vid nöddrift, {} lx krävs
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Utrymningsväg {}: {} m av den ligger utanför rummen på dess nivå eller i möbler och beräknas inte
 Estimated	Uppskattad
-Every label this often (default: as the scheme says)	Varje etikett så ofta (standard: enligt schemat)
 Evenly spaced	Jämnt fördelade
+Every label this often (default: as the scheme says)	Varje etikett så ofta (standard: enligt schemat)
 Every page and all data of the project	Alla sidor och alla data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
 Every wire of the list was exported already and has not changed since	Varje ledning i listan har redan exporterats och har inte ändrats sedan dess
