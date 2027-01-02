@@ -70,6 +70,9 @@ impl App {
         if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::Cut | Cmd::Copy | Cmd::Paste) {
             return if cmd == Cmd::Paste { self.panel_ui.can_paste() } else { !self.panel_ui.selection.is_empty() };
         }
+        if self.active_doc == Pane::LayoutView && cmd == Cmd::PasteKeepTags {
+            return false;
+        }
         if cmd == Cmd::Delete && self.deletes_of_views() {
             return true;
         }
@@ -91,11 +94,14 @@ impl App {
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
-            Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
+            Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             // The text mode selects texts of symbols and wires, not items.
             Cmd::SelectSameType => has_sel && !self.editor.text_mode,
+            // shortcut: asked in every frame, so a big selection is not looked at; without a frame around it the command keeps it as it is.
+            Cmd::SelectSameTypeInFrame => has_sel && !self.editor.text_mode && self.session.prj.pages.get(page).is_some_and(|pg| self.editor.selection.len() > 1000 || ops::frame_around(&self.session.prj, pg, &self.editor.selection).is_some()),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
             // The views of the page editor, while it is the document worked in.
@@ -353,6 +359,7 @@ impl App {
             Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -523,6 +530,7 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
         }
@@ -538,6 +546,19 @@ impl App {
                 self.editor.selection = [id].into();
             }
         }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
     }
 
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
@@ -862,11 +883,11 @@ impl App {
                     Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::Paste => {
+            Cmd::Paste | Cmd::PasteKeepTags => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
-                    self.editor.selection = self.paste_items(page, &clip, at);
+                    self.editor.selection = self.paste_items(page, &clip, at, if cmd == Cmd::PasteKeepTags { ops::PasteTags::Keep } else { ops::PasteTags::New });
                     self.editor.set_tool(Tool::Select);
                     let n = self.editor.selection.len();
                     self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
@@ -1006,6 +1027,7 @@ impl App {
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
             }
             Cmd::SelectSameType => self.editor.selection = ops::same_type(&self.session.prj, page, &self.editor.selection),
+            Cmd::SelectSameTypeInFrame => self.editor.selection = ops::same_type_in_frame(&self.session.prj, page, &self.editor.selection),
             Cmd::SelectTool => self.set_tool(Tool::Select),
             // ------------------------------------------------------------ insert
             Cmd::PathFunctionText => {
@@ -1236,6 +1258,7 @@ impl App {
                 }
             }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.follow_connection(ctx, cmd),
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -1542,8 +1565,8 @@ impl App {
     }
 
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
-    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P) -> std::collections::BTreeSet<u64> {
-        let Some((ids, ops)) = ops::paste_ops(&self.session.prj, page, clip, at) else { return Default::default() };
+    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteTags) -> std::collections::BTreeSet<u64> {
+        let Some((ids, ops)) = ops::paste_ops_as(&self.session.prj, page, clip, at, tags) else { return Default::default() };
         // A protected page refuses the paste (shown once): nothing new to select then.
         if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {
             self.session.refused.push(e.to_string());
@@ -2168,6 +2191,34 @@ impl App {
         }
     }
 
+    /// The first wire of the selection.
+    fn selected_wire(&self) -> Option<u64> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.wires.iter().map(|w| w.id).find(|id| self.editor.selection.contains(id))
+    }
+
+    /// Follows the connection of the selected wire over the pages, on every page pane, and says
+    /// where it runs; the same command again on it, or without a wire, ends it.
+    fn follow_connection(&mut self, ctx: &egui::Context, cmd: Cmd) {
+        let Some(extent) = tracked_extent(cmd) else { return };
+        let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
+        let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.follow_wire(ctx, wire, extent);
+    }
+
+    /// Follows the connection of `wire` as far as `extent` says on every page pane; without a wire ends it.
+    pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
+        self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
+        if let Some(t) = &self.editor.tracking {
+            let pages: Vec<String> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| self.session.prj.page_full_name(pg)).collect();
+            let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
+            self.notify(ctx, text);
+        }
+        for slot in &mut self.views.slots {
+            slot.editor.tracking.clone_from(&self.editor.tracking);
+        }
+    }
+
     pub(super) fn close_page_tab(&mut self, id: u64) {
         if self.page_tabs.len() < 2 {
             return;
@@ -2182,6 +2233,17 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
+    }
+}
+
+/// How far a tracking command follows a connection.
+fn tracked_extent(cmd: Cmd) -> Option<openecraft_core::potentials::Extent> {
+    use openecraft_core::potentials::Extent;
+    match cmd {
+        Cmd::TrackNet => Some(Extent::Net),
+        Cmd::TrackSignal => Some(Extent::Signal),
+        Cmd::TrackPotential => Some(Extent::Potential),
+        _ => None,
     }
 }
 

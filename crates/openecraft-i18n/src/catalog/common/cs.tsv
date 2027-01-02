@@ -41,6 +41,7 @@ Approve	Schválit
 Approvers	Schvalovatelé
 Archive	Archiv
 Area	Oblast
+As drawn	Jak nakresleno
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
 At rest	V klidu
@@ -109,6 +110,7 @@ Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
 Classes	Třídy
+Classification	Klasifikace
 Clear filters	Vymazat filtry
 Clearance bottom	Odstup dole
 Clearance top	Odstup nahoře
@@ -140,6 +142,7 @@ Connected to	Připojeno k
 Connecting…	Připojování…
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
+Connection definition point	Bod definice spojení
 Connection point	Přípojný bod
 Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
@@ -352,6 +355,7 @@ Inch	Palec
 Incomplete	Neúplné
 Info	Informace
 Input	Vstup
+Input bytes	Vstupní bajty
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
 Inspection and test report	Revizní zpráva
 Inspector	Revizní technik
@@ -491,6 +495,7 @@ Mounting layout	Montážní plán
 Mounting layout {}	Montážní plán {}
 Mounting plate	Montážní deska
 Mounting rail	Montážní lišta
+Multi-line	Vícepólové
 NC contact	Rozpínací kontakt
 NO contact	Spínací kontakt
 Name	Název
@@ -587,6 +592,7 @@ Not a title block file: {}	Nejde o soubor rohových razítek: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
 Not applicable	Nehodí se
+Not imported	Neimportováno
 Not in the schematic	Není ve schématu
 Not passed	Nevyhovuje
 Not placed	Neumístěno
@@ -601,6 +607,7 @@ Number of cables	Počet kabelů
 Number of down conductors (0: as many as the class needs for the walls)	Počet svodů (0: tolik, kolik třída vyžaduje pro zdi)
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbering schemes of the revision index	Schémata číslování indexu revize
+Numbers the slots of the cards of a rack in the order of its table	Očísluje pozice karet v racku v pořadí jeho tabulky
 OK	OK
 Object	Objekt
 Off	Vypnuto
@@ -627,6 +634,7 @@ Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
 Outline	Obrys
 Output	Výstup
+Output bytes	Výstupní bajty
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
 Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
@@ -673,12 +681,13 @@ Part data is maintained in the parts management	Data artiklů se spravují ve sp
 Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
+Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
 Partition	Přepážka
 Parts	Artikly
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Vyhovuje
 Password	Heslo
 Phase sequence	Sled fází
@@ -708,6 +717,7 @@ Poles	Póly
 Ports	Porty
 Pos	Poz.
 Position	Poloha
+Position number	Číslo pozice
 Position switch, proximity sensor	Polohový spínač, přibližovací snímač
 Position switches	Polohové spínače
 Potential	Potenciál
@@ -898,12 +908,14 @@ Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Simulation	Simulace
+Single-line	Jednopólové
 Single-line / multi-line	Jednopólové / vícepólové
 Single-line diagram	Jednopólové schéma
 Site	Pozemek
 Site plan	Situační plán
 Size	Velikost
 Slot	Drážka
+Slot number	Číslo slotu
 Smallest illuminance	Nejmenší osvětlenost
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
@@ -971,14 +983,17 @@ The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The drawing has more than {} objects	Výkres má více než {} objektů
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
 The glare rating UGR {} is above its limit of {}	Hodnocení oslnění UGR {} je nad svou mezní hodnotou {}
 The identifier must not be empty	Identifikátor nesmí být prázdný
+The line crosses no wire	Čára nekříží žádný vodič
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
+The numbering scheme needs a name	Schéma číslování potřebuje název
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
@@ -988,6 +1003,7 @@ The price refers to this many units	Cena se vztahuje na tento počet jednotek
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The project has no collected file {}	Projekt nemá shromážděný soubor {}
+The project has no numbering scheme {}	Projekt nemá schéma číslování {}
 The project is in no commit yet	Projekt zatím není v žádném commitu
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The project name is empty	Název projektu je prázdný
@@ -1008,6 +1024,7 @@ Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Závity nebo vnější průměry přípojů fluidního dílu, např. G1/4 nebo 8 mm: jeden pro všechny přípojné body, nebo pro každý jeden v jejich pořadí, oddělené středníky
 Thyristor, triac, transistor	Tyristor, triak, tranzistor
+Tightening torque	Utahovací moment
 Time	Čas
 Time per drilling, punching or bending operation, s	Čas na jednu operaci vrtání, děrování nebo ohybu, s
 Time per tool change, s	Čas na jednu výměnu nástroje, s
@@ -1018,6 +1035,7 @@ To check	Zkontrolovat
 Tools	Nástroje
 Top	Nahoře
 Total	Celkem
+Total quantity	Celkové množství
 Total weight	Celková hmotnost
 Transformer	Transformátor
 Tutorial	Výukový kurz
@@ -1039,6 +1057,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
@@ -1073,6 +1092,8 @@ User name	Uživatelské jméno
 Users	Uživatelé
 VAT ID	DIČ
 Value	Hodnota
+Value set	Sada hodnot
+Values	Hodnoty
 Variant	Varianta
 Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze

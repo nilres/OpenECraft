@@ -74,6 +74,17 @@ los muestran.
   el carril donde está el primero y termina con él; junto a un carril termina con la cara, y
   atravesada a su carril solo tiene un aparato. Los que no caben quedan para el siguiente
   clic. En una sala los aparatos se colocan uno a uno. Comando: `place_devices_in_row`.
+- Las *Opciones de colocación* sobre la vista indican cómo se coloca en un armario un aparato, una
+  fila, un accesorio, un carril, un canal o un sistema de barras, y la vista previa muestra lo que hace
+  el clic. *Punto de agarre*: el punto que cuelga del puntero, en una fila el de su primer aparato.
+  *Desplazamiento*: a qué distancia del punto pulsado va. *Centrado*: en el centro del espacio libre,
+  entre sus vecinos; si no, en su carril o cara: un aparato a lo largo de su carril, una fila entera, un
+  carril o canal a lo largo de su longitud. Lo que no cabe en medio va como sin la opción. *Cantidad*
+  (accesorios, carriles, canales, barras) lo repite en una dirección con una separación, tantas veces
+  como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre o la del carril o canal
+  más cercano de la misma dirección: los dos extremos del que está al lado, la longitud del que está en
+  línea. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
+  `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o

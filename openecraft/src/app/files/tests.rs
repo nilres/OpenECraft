@@ -1288,6 +1288,26 @@ fn a_dropped_device_list_opens_the_import_preview_of_the_open_project() {
 }
 
 #[test]
+fn a_file_for_the_open_project_is_told_from_a_project_of_the_same_ending() {
+    let (dir, _) = device_list_file("endings");
+    let words = openecraft_core::xlsx::write(&[("Words".into(), vec![vec!["de".into(), "en".into()], vec!["Pumpe".into(), "Pump".into()]])]);
+    for (name, bytes) in [("words.xlsx", words), ("plc.aml", b"<CAEXFile/>".to_vec())] {
+        let file = dir.join(name);
+        std::fs::write(&file, bytes).unwrap();
+        let (mut app, ctx) = app();
+        let before = app.session.prj.clone();
+        app.open_dropped(&ctx, vec![dropped(file.clone())], None);
+        app.poll_loaded(&ctx);
+        assert!(app.discard.pending().is_none() && app.import_preview.source.is_some(), "{name} dropped");
+        app.import_preview.discard();
+        app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+        assert!(app.import_preview.source.is_some(), "{name} opened");
+        assert_eq!(app.session.prj, before);
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn a_project_file_still_opens_as_a_project() {
     let (dir, file) = device_list_file("project");
     let (mut app, ctx) = app();
@@ -1295,6 +1315,9 @@ fn a_project_file_still_opens_as_a_project() {
         assert!(!app.imports_into(name), "{name}");
     }
     assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd"));
+    // A workbook may be tables of tags of TIA Portal, which are a project: the content tells, not the name.
+    let words = openecraft_core::xlsx::write(&[("Words".into(), vec![vec!["de".into(), "en".into()]])]);
+    assert!(!app.imports_into("words.xlsx") && app.holds_no_project("words.xlsx", &words));
     // A project dropped with a device list opens; the device list is not shown.
     let project = dir.join("dropped.oec");
     let mut prj = Project::new_default();
@@ -1351,6 +1374,17 @@ fn a_filled_list_of_missing_words_opens_the_preview_with_its_own_import() {
     app.io.open_path(file.to_str().unwrap(), Purpose::MissingWords).unwrap();
     app.poll_loaded(&ctx);
     assert_eq!(app.import_preview.merger_name(), Some("missing_words"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_edited_bill_of_materials_opens_the_preview_with_its_own_import() {
+    let (dir, file) = device_list_file("bill");
+    let (mut app, ctx) = app();
+    std::fs::write(&file, "id;part_number;quantity\n").unwrap();
+    app.io.open_path(file.to_str().unwrap(), Purpose::BillQuantities).unwrap();
+    app.poll_loaded(&ctx);
+    assert_eq!(app.import_preview.merger_name(), Some("bill_quantities"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

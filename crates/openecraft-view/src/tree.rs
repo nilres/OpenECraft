@@ -12,14 +12,14 @@ use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep,
 use openecraft_core::format_lang::{parse, paths, print, Expr, Kind, Span, Value};
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::{natural_cmp, ConnDef, Project, Wire};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::{keep_device_symbols, Object, ObjectClass};
 use openecraft_core::schema::path::naming;
 use openecraft_core::sections;
-use openecraft_core::netlist::pin_designation;
+use openecraft_core::netlist::{pin_designation, Connection, ConnectionKey, PinRef};
 use openecraft_core::structure::{self, Dt, WorkArea};
-use openecraft_core::{conndef, wirenum};
+use openecraft_core::{conndef, potentials, wirenum};
 use openecraft_i18n::{tr, tr_fmt};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -177,24 +177,42 @@ pub struct WireUnit {
     pub points: String,
     /// The name of its net.
     pub name: String,
-    /// Its wires as page and id; the first leads to it and keys its row ([`Object::Wire`]).
+    /// Its wires as page and id; the first leads to it and keys its row ([`Object::Wire`]). Of an
+    /// unplaced connection the symbol it starts from.
     pub wires: Vec<(usize, u64)>,
+    /// An unplaced connection: the id of its definition point; 0 for a drawn one.
+    pub plan: u64,
+    /// The tags of the devices its first connection starts from and leads to; empty when it joins
+    /// no two devices.
+    pub source: String,
+    pub target: String,
+    /// The potential, its own or the one passed on to it, with the colour and the cross-section
+    /// its first wire is made with.
+    pub potential: String,
+    pub color: String,
+    pub cross_section: String,
+    /// The connection class and the cable of the first of its wires that has one.
+    pub class: String,
+    pub cable: String,
+    /// The full name of the page of its first wire.
+    pub page: String,
 }
 
-/// The names a view of numbering units reads, without the interpreter: the number, the connection
-/// points and the name of the net of a unit.
-pub const WIRE_NAMES: [&str; 3] = ["wire.number", "wire.points", "wire.name"];
+/// The names a view of numbering units reads, without the interpreter ([`WireUnit`]).
+pub const WIRE_NAMES: [&str; 11] =
+    ["wire.number", "wire.points", "wire.name", "wire.source", "wire.target", "wire.potential", "wire.color", "wire.cross_section", "wire.class", "wire.cable", "wire.page"];
 
 impl WireUnit {
     /// The value of one of [`WIRE_NAMES`].
     fn value(&self, text: &str) -> Option<Value> {
-        let [number, points, name] = WIRE_NAMES;
-        Some(Value::Text(match text.trim() {
-            t if t == number => self.number.clone(),
-            t if t == points => self.points.clone(),
-            t if t == name => self.name.clone(),
-            _ => return None,
-        }))
+        let values = [&self.number, &self.points, &self.name, &self.source, &self.target, &self.potential, &self.color, &self.cross_section, &self.class, &self.cable, &self.page];
+        let at = WIRE_NAMES.iter().position(|n| *n == text.trim())?;
+        Some(Value::Text(values[at].clone()))
+    }
+
+    /// What names it to a command: its first wire, or the point of an unplaced one.
+    pub fn id(&self) -> u64 {
+        if self.plan != 0 { self.plan } else { self.wires[0].1 }
     }
 
     /// The title of its row: the number, `–` without one, and the connection points.
@@ -207,10 +225,23 @@ impl WireUnit {
     }
 }
 
-/// The numbering units of the analysis `an` of `prj` that have wires, in the order of the kind: by
+/// The numbering units of the analysis `an` of `prj` that have wires and the unplaced connections, in the order of the kind: by
 /// number, then by the connection points.
 pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
     let points = conndef::Index::all(prj);
+    let wires: HashMap<u64, &Wire> = prj.pages.iter().flat_map(|p| p.wires.iter()).map(|w| (w.id, w)).collect();
+    // The colour and cross-section each wire shows, and the first connection over it.
+    let mut passed = HashMap::new();
+    let made: HashMap<u64, potentials::WireProps> = an.open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|n| potentials::net_values(prj, &an.netlist, n, &mut passed)).collect();
+    let mut over: HashMap<u64, &Connection> = HashMap::new();
+    // The connections of a net share the list of its wires: gone through once.
+    let mut gone_through = std::collections::HashSet::new();
+    for c in an.connections.iter().filter(|c| gone_through.insert((c.wires.as_ptr(), c.wires.len()))) {
+        for w in c.wires.iter() {
+            over.entry(w.1).or_insert(c);
+        }
+    }
+    let tag = |q: PinRef| prj.pages.get(q.page).and_then(|p| p.symbols.get(q.sym)).map(|s| s.tag.clone()).unwrap_or_default();
     let mut units: Vec<WireUnit> = wirenum::units(prj, &an.open)
         .iter()
         .filter(|n| !n.wires.is_empty())
@@ -218,9 +249,51 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
             let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(prj, *p)).collect();
             pins.sort_by(|a, b| natural_cmp(a, b));
             pins.dedup();
-            WireUnit { number: wirenum::number_in(prj, &points, net), points: pins.join(" – "), name: net.name.clone(), wires: net.wires.clone() }
+            let first = net.wires[0];
+            let of = |f: fn(&Wire) -> &String| net.wires.iter().filter_map(|w| wires.get(&w.1)).map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+            let props = made.get(&first.1).cloned().unwrap_or_default();
+            let ends = net.wires.iter().find_map(|w| over.get(&w.1)).map(|c| (tag(c.a), tag(c.b)));
+            let (source, target) = ends.unwrap_or_default();
+            WireUnit {
+                number: wirenum::number_in(prj, &points, net),
+                points: pins.join(" – "),
+                name: net.name.clone(),
+                wires: net.wires.clone(),
+                source,
+                target,
+                potential: props.potential,
+                color: props.color,
+                cross_section: props.cross_section,
+                class: of(|w| &w.class),
+                cable: of(|w| &w.cable),
+                page: prj.page_full_name(&prj.pages[first.0]),
+                plan: 0,
+            }
         })
         .collect();
+    // The unplaced connections, by the points that plan them.
+    let mut plans: HashMap<ConnectionKey, (u64, &ConnDef)> = HashMap::new();
+    for cd in prj.pages.iter().flat_map(|p| &p.conn_defs) {
+        if let Some((a, b)) = cd.planned() {
+            plans.entry(ConnectionKey::new(a.into(), b.into())).or_insert((cd.id, cd));
+        }
+    }
+    let unplaced = an.connections.iter().filter(|c| !plans.is_empty() && c.wires.is_empty()).filter_map(|c| plans.get(&c.key).map(|p| (c, p)));
+    units.extend(unplaced.map(|(c, &(plan, cd))| WireUnit {
+        number: c.number.clone(),
+        points: format!("{} – {}", pin_designation(prj, c.a), pin_designation(prj, c.b)),
+        name: c.net.clone(),
+        wires: vec![(c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)],
+        source: tag(c.a),
+        target: tag(c.b),
+        potential: c.potential.clone(),
+        color: c.color.clone(),
+        cross_section: c.cross_section.clone(),
+        class: cd.class.clone(),
+        cable: c.cable.clone(),
+        page: String::new(),
+        plan,
+    }));
     units.sort_by(|a, b| natural_cmp(&a.number, &b.number).then_with(|| natural_cmp(&a.points, &b.points)));
     units
 }
@@ -422,7 +495,7 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
     let objects: Vec<(Object, Option<Box<Item>>)> = match def.root {
         ReportRoot::WireUnit => {
             let an = an.ok_or_else(|| tr("A view of numbering units needs the analysis of the project").to_string())?;
-            wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.wires[0].1), item(Item::Unit(u)))).collect()
+            wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.id()), item(Item::Unit(u)))).collect()
         }
         ReportRoot::Issue => {
             let an = an.ok_or_else(|| tr("A view of messages needs the check of the project").to_string())?;
@@ -750,6 +823,12 @@ pub fn object_title(prj: &Project, def: &ViewDef, object: &Object, structured: b
 /// The texts of a row in the columns of the view.
 pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
+}
+
+/// The text of the format `format` at `object`: a cell of a list whose rows are their objects alone, which reads only
+/// those on screen.
+pub fn object_cell(prj: &Project, object: &Object, format: &str) -> String {
+    if format.trim().is_empty() { String::new() } else { shown(value(prj, object, format, &mut true)) }
 }
 
 /// The value of a format at a row: the names of a numbering unit, a message, a comment or a place
