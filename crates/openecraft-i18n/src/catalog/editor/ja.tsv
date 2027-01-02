@@ -2114,8 +2114,8 @@ One row per label	ラベルごとに 1 行
 One, two and three per edge from	辺ごとに 1、2、3 個となる長さ
 Only a join has separators	区切りがあるのは join だけです
 Only a project folder (.oecproj) has a project ID	プロジェクト ID を持つのはプロジェクトフォルダー（.oecproj）だけです
-Only designations with ?	? を含む名称のみ
 Only describe the page	ページの説明のみ
+Only designations with ?	? を含む名称のみ
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
 Only in the project	プロジェクトのみ

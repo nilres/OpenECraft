@@ -2110,8 +2110,8 @@ One row per label	每个标签一行
 One, two and three per edge from	每条边一个、两个和三个的起始长度
 Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
-Only designations with ?	仅带 ? 的标识
 Only describe the page	仅描述页
+Only designations with ?	仅带 ? 的标识
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only in the project	仅在项目中
