@@ -85,6 +85,7 @@ pub enum Section {
     NumberingSchemes,
     ComparisonSchemes,
     WorkflowBundles,
+    MemberNumberings,
     CollectedFiles,
     Macros,
     MacroUpdateSchemes,
@@ -95,7 +96,7 @@ pub enum Section {
 }
 
 impl Section {
-    const ALL: [Section; 27] = [
+    const ALL: [Section; 28] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -116,6 +117,7 @@ impl Section {
         Section::NumberingSchemes,
         Section::ComparisonSchemes,
         Section::WorkflowBundles,
+        Section::MemberNumberings,
         Section::CollectedFiles,
         Section::Macros,
         Section::MacroUpdateSchemes,
@@ -147,6 +149,7 @@ impl Section {
             Section::NumberingSchemes => tr("Numbering schemes of the library items"),
             Section::ComparisonSchemes => tr("Comparison schemes"),
             Section::WorkflowBundles => tr("Workflow bundles"),
+            Section::MemberNumberings => tr("Numbering schemes of terminals and pins"),
             Section::CollectedFiles => tr("Collected files"),
             Section::Macros => tr("Macros"),
             Section::MacroUpdateSchemes => tr("Update schemes of macros"),
@@ -180,6 +183,7 @@ impl Section {
             Section::NumberingSchemes => a.numbering_schemes == b.numbering_schemes,
             Section::ComparisonSchemes => a.comparison_schemes == b.comparison_schemes,
             Section::WorkflowBundles => a.scheme_bundles == b.scheme_bundles,
+            Section::MemberNumberings => a.member_numberings == b.member_numberings,
             Section::CollectedFiles => a.collected_files == b.collected_files,
             Section::Macros => a.component_classes == b.component_classes,
             Section::MacroUpdateSchemes => a.macro_update_schemes == b.macro_update_schemes,
@@ -307,6 +311,7 @@ impl Section {
             Section::NumberingSchemes => to.numbering_schemes = from.numbering_schemes.clone(),
             Section::ComparisonSchemes => to.comparison_schemes = from.comparison_schemes.clone(),
             Section::WorkflowBundles => to.scheme_bundles = from.scheme_bundles.clone(),
+            Section::MemberNumberings => to.member_numberings = from.member_numberings.clone(),
             Section::CollectedFiles => to.collected_files = from.collected_files.clone(),
             Section::Macros => to.component_classes = from.component_classes.clone(),
             Section::MacroUpdateSchemes => to.macro_update_schemes = from.macro_update_schemes.clone(),
