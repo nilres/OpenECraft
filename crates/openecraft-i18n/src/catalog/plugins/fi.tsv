@@ -814,6 +814,8 @@ Fixed height in mm (0: as high as the text)	Kiinteä korkeus millimetreinä (0: 
 Fixed width in mm (0: as wide as the text)	Kiinteä leveys millimetreinä (0: tekstin levyinen)
 Fixes the errors of the project check one after the other	Korjaa projektin tarkistuksen virheet yksi kerrallaan
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Pilkuilla erotetut liput: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Kuparikiskon levityskuva (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Kaikkien kuparikiskojen levityskuvat (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
 Font: default or mono	Fontti: default tai mono
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Symbolille: sen ohjelman mukana tulevan symbolin avain, jonka tilalle se piirretään, esim. coil; molemmilla on oltava samat liitäntäpisteet
@@ -1681,6 +1683,7 @@ Name or ID of the check scheme	Tarkistuskaavion nimi tai ID
 Name or ID of the scheme	Kaavion nimi tai ID
 Name or id of a configuration, in place of macro, name and values	Kokoonpanon nimi tai tunniste arvojen macro, name ja values sijasta
 Name or id of the configuration	Kokoonpanon nimi tai tunniste
+Name or id of the copper bar (default: the only one of the project)	Kuparikiskon nimi tai ID (oletus: projektin ainoa)
 Name or id; the tag for places	Nimi tai ID; sijoituksille tunnus
 Name placed by hand: X offset from the insertion point in mm	Käsin sijoitettu nimi: X-siirtymä lisäyspisteestä mm
 Name placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu nimi: Y-siirtymä lisäyspisteestä mm
@@ -1746,7 +1749,6 @@ No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {
 No connection symbol with id {}	Ei liitossymbolia tunnuksella {}
 No constraint {}	Ei rajoitetta {}
 No control point {}	Ei ohjauspistettä {}
-No copper bar {}	Kuparikiskoa {} ei ole
 No device box with id {}	Laitelaatikkoa ID:llä {} ei ole
 No device connection point with id {}	Laitteen liitäntäpistettä ID:llä {} ei ole
 No device description {}	Ei laitekuvausta {}
