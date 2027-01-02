@@ -88,7 +88,6 @@ convierte en tales los generados, *Eliminar los cables generados* los quita. Los
 muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
 liberada se dejan sin cable; el diálogo indica su número.
 
-
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica

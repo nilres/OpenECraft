@@ -82,7 +82,6 @@ changed: *Keep as manual cables* turns generated ones into such cables, *Delete 
 removes them. Cables shown on released pages stay as they are, and connections that end on a released
 page are left without a cable; the dialog gives their number.
 
-
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that

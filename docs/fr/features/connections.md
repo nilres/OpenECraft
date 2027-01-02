@@ -88,7 +88,6 @@ câbles générés* les retire. Les câbles montrés sur des pages libérées re
 quels, et les liaisons qui aboutissent sur une page libérée restent sans câble ; la boîte de
 dialogue en donne le nombre.
 
-
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
 protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une

@@ -90,7 +90,6 @@ behalten* macht erzeugte zu solchen, *Erzeugte Kabel löschen* entfernt sie. Kab
 freigegebenen Seiten bleiben, wie sie sind, und Verbindungen, die auf einer freigegebenen Seite
 enden, bleiben ohne Kabel; der Dialog nennt ihre Anzahl.
 
-
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
