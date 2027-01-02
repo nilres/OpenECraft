@@ -116,7 +116,6 @@ pub enum Cmd {
     DiagonalTool,
     InterruptionPoint,
     PotentialPoint,
-    PotentialDefPoint,
     DeviceBoxTool,
     DeviceBoxOutlineTool,
     DeviceConnectionTool,
@@ -601,7 +600,6 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::DiagonalTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
-            | Cmd::PotentialDefPoint
             | Cmd::DeviceBoxTool
             | Cmd::DeviceBoxOutlineTool
             | Cmd::DeviceConnectionTool
@@ -914,8 +912,6 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("A connection straight between two points, also at an angle, e.g. where two phases change places")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
-    d(C::PotentialDefPoint, "potential_definition_point", tr_const!("Potential definition point"), I::Potential)
-        .tip(tr_const!("A point on a wire that names the potential of its net; type, voltage, colour and the other values are set in its properties")),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
         .tip(tr_const!("Device box: draw a box of any size as a device (power supply, measuring instrument, control module)")),
     d(C::DeviceBoxOutlineTool, "device_box_outline", tr_const!("Device box with corners"), I::DeviceBox)

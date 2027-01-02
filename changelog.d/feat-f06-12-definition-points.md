@@ -1,1 +1,0 @@
-- **Potential definition points:** a point on a wire names the potential of its net (*Insert › Potential definition point*, a drag places one on each wire crossed); its properties, and those of every potential symbol, define the potential.

@@ -872,7 +872,6 @@ Position number	Positionsnummer	Numéro de position	Número de posición
 Position switch, proximity sensor	Positionsschalter, Näherungssensor	Interrupteur de position, détecteur de proximité	Interruptor de posición, sensor de proximidad
 Position switches	Positionsschalter	Interrupteurs de position	Interruptores de posición
 Potential	Potenzial	Potentiel	Potencial
-Potential definition point	Potenzialdefinitionspunkt	Point de définition de potentiel	Punto de definición de potencial
 Potential name	Potenzialname	Nom du potentiel	Nombre del potencial
 Potential overview	Potenzialübersicht	Vue d'ensemble des potentiels	Resumen de potenciales
 Potentials	Potenziale	Potentiels	Potenciales
@@ -1117,7 +1116,6 @@ Stop	Aus	Arrêt	Paro
 Stored scripts	Gespeicherte Skripte	Scripts enregistrés	Scripts guardados
 String	String	Chaîne	String
 Strip	Klemmenleiste	Bornier	Regleta
-Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)	Abisolierlänge der Verbindungsenden in mm, an denen nichts gewählt ist (0: die der Endenbehandlung)	Longueur de dénudage en mm des extrémités où rien n'est choisi (0 : celle de la terminaison)	Longitud de pelado en mm de los extremos en los que no se ha elegido nada (0: la de la terminación)
 Structure	Struktur	Structure	Estructura
 Subproject name	Name des Teilprojekts	Nom du sous-projet	Nombre del subproyecto
 Subsystem	Teilsystem	Sous-système	Subsistema

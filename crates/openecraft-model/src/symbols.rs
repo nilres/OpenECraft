@@ -83,8 +83,6 @@ pub enum PinKind {
 pub const DEVICE_BOX: &str = "devbox";
 /// Symbol of a device connection point.
 pub const DEVICE_POINT: &str = "devconn";
-/// Symbol of a potential definition point: it sits on a wire and names the potential of its net.
-pub const POTENTIAL_POINT: &str = "pot_def";
 /// Symbol of the connection point of a cable shield ([`crate::model::SymbolInst::is_shield_point`]).
 pub const CABLE_SHIELD: &str = "cable_shield";
 

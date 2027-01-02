@@ -402,7 +402,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         .collect();
 
     // ------------------------------------------------------------ terminals, seals, plugs
-    let end_parts: Vec<(String, String, f32)> = ends.iter().map(|e| harness::end_parts(prj, h, (e.device, e.pin), &ws[e.wire].cross_section, &ws[e.wire].ends)).collect();
+    let end_parts: Vec<(String, String, f32)> = ends.iter().map(|e| harness::end_parts(prj, h, e.device, e.pin, &ws[e.wire].cross_section)).collect();
     let mut terminal_occ: Vec<X> = Vec::new();
     let mut seal_occ: Vec<X> = Vec::new();
     let mut plug_occ: Vec<X> = Vec::new();
@@ -529,16 +529,16 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
             for e in ends.iter().filter(|e| ws[e.wire].net == *net) {
                 add_unique(&mut cav, &cavity_occ_id(e.device, e.pin));
             }
-            let voltage = prj.potential(net).map(|p| p.voltage.clone()).unwrap_or_default();
-            cid("Schematic_connection", format!("SC{}", i + 1)).k(t("Id", *net)).k(t("Signal_name", *net)).opt("Nominal_voltage", &voltage).k(t("Cavities", cav.join(" ")))
+            let voltage = prj.potentials.iter().find(|p| p.name == *net).map(|p| p.voltage.as_str()).unwrap_or("");
+            cid("Schematic_connection", format!("SC{}", i + 1)).k(t("Id", *net)).k(t("Signal_name", *net)).opt("Nominal_voltage", voltage).k(t("Cavities", cav.join(" ")))
         })
         .collect();
     let connections: Vec<X> = ws
         .iter()
         .enumerate()
         .map(|(i, w)| {
-            let voltage = prj.potential(&w.net).map(|p| p.voltage.clone()).unwrap_or_default();
-            let mut x = cid("Connection", format!("CN{}", i + 1)).opt("Id", &w.number).opt("Signal_name", &w.net).opt("Nominal_voltage", &voltage).k(t("External_references", "ER1"));
+            let voltage = prj.potentials.iter().find(|p| p.name == w.net).map(|p| p.voltage.as_str()).unwrap_or("");
+            let mut x = cid("Connection", format!("CN{}", i + 1)).opt("Id", &w.number).opt("Signal_name", &w.net).opt("Nominal_voltage", voltage).k(t("External_references", "ER1"));
             if let Some(n) = nets.iter().position(|n| *n == w.net) {
                 x = x.k(t("Realized_schematic_connection", format!("SC{}", n + 1)));
             }

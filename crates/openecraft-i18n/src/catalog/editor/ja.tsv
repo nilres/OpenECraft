@@ -1460,6 +1460,7 @@ How far the blind is lowered from the upper edge of the window	窓の上端か�
 How far the enclosure door opens in the 3D view of the panel layout	パネルレイアウトの 3D ビューで筐体のドアが開く角度
 How fast the time of the simulation runs: slower to watch relays and timers	シミュレーションの時間が進む速さ: 遅くするとリレーやタイマーの動作を確認できます
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	扉の開き方：左または右の端に吊り元（室内から見て）、室内側または室外側へ開く、または壁に沿って引く
+How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	この端での電線の端末処理。既定では接続点またはその機器に選んだもの、なければレイアウトのフェルール設定に従います
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	部屋の外壁の厚さ: その窓の開口部も同じ深さで、空の一部を隠します
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	配線が交差する配線をどのように越えるか、T 接続をどのように示すか、接続のどちらの端をソースにするか、移動した項目の接続を再配線するか
 I/O points	I/O点

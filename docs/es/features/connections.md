@@ -50,9 +50,7 @@ los potenciales* en el panel Potenciales, que indica antes cuántas conexiones r
 Un potencial y un punto de definición de conexión pueden nombrar una **capa** (*Capa* en el panel Potenciales y en las propiedades del
 punto, `line_layer` de `set_potential` y de los comandos de los puntos de definición): las conexiones se dibujan con el tipo y el grosor de
 línea de la capa, y con su color donde no muestran un color de hilo, en pantalla, al imprimir y en las exportaciones. El punto va antes que el
-potencial, una señal toma la capa de su potencial. Ocultar la capa, o no imprimirla, no oculta las conexiones.
-Una capa para todo un **tipo de potencial** (*Capa por tipo de potencial* bajo las definiciones, `set_potential_type_layer`) vale donde ni el
-potencial ni un punto nombra una: todas las fases gruesas, el conductor de protección a trazos.
+potencial. Ocultar la capa, o no imprimirla, no oculta las conexiones.
 
 **Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
 páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los
@@ -64,13 +62,6 @@ también a través de los contactos e interruptores principales. El seguimiento 
 La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenciales*) lista cada potencial con un símbolo,
 también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
 *Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
-*Colocar símbolo* pone un símbolo de potencial con ese nombre en la página con el próximo clic; para ello la lista incluye también los potenciales definidos sin símbolo.
-
-Un nombre puede ser una **señal** de un potencial: `1L1` tras el interruptor automático de `L1`, elegido en *Señal de* del panel
-Potenciales o con `signal_of` de `set_potential`. La señal toma de su potencial el tipo, la tensión, el color, la sección, el tipo de
-conductor y el artículo que no define. *Seguir el potencial* recorre las señales de un potencial, *Seguir la señal* se queda en una.
-`list_connections` da la `signal`, los formatos de informe leen `connection.signal` y `connection.signal_potential`, y la comprobación de las
-definiciones de potencial notifica una señal cuyo potencial no está definido.
 
 **Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
 en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
@@ -110,19 +101,6 @@ Un potencial indica su **frecuencia** y sus **contrapotenciales**: aquellos a lo
 enchufe entre dos potenciales de los que uno indica sus contrapotenciales y ninguno nombra al otro; un conductor de protección va con todo
 potencial. Solo conoce los potenciales que llegan al consumidor por su nombre, a través de fusibles o de contactos principales: una bobina tras un
 contacto de mando no se comprueba, y un potencial sin contrapotenciales tampoco. `set_potential` toma `frequency` y `counter_potentials`.
-
-Un **punto de definición de potencial** (*Insertar › Punto de definición de potencial*, símbolo `pot_def`) está sobre un hilo y nombra el
-potencial de su red, también donde no hay ningún símbolo de potencial en un extremo. Un clic coloca uno con el nombre que la red ya tiene, o uno libre
-(`P1`); arrastrar sobre varios hilos coloca uno en cada uno. La conexión entre los aparatos sigue siendo una. Las propiedades del punto, y de todo
-símbolo de potencial, definen el potencial: señal, tipo, tensión, frecuencia, contrapotenciales, color, sección, tipo de conductor, artículo y
-capa, para todo el potencial.
-
-Donde no se ha elegido nada en un extremo, su punto de conexión ni su aparato, cuentan los **valores predeterminados**: *Extremos del cable* de la clase
-de conexión, luego del potencial (una señal toma los de su potencial), luego del proyecto, con una terminación y una longitud de pelado. Un nivel que
-nombra una terminación acaba la búsqueda; su longitud es la que está al lado, si no la de la terminación. Sin valor predeterminado decide la
-disposición (*Extremos de hilo con punteras*). Donde el artículo del punto de conexión indica una longitud de pelado, un extremo desnudo toma esa antes que cualquier valor predeterminado. Las propiedades del hilo nombran el nivel del que viene el valor. El del proyecto solo llega a las conexiones
-de un potencial definido donde el proyecto transmite sus valores predeterminados. `set_connection_class`, `set_potential` y `set_wire_defaults` toman
-`termination` y `stripping_length`.
 
 ## Clases de conexión
 
@@ -220,10 +198,6 @@ un color, solo en un conductor que también lo indica. Un conductor sin sección
 conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
-
-*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
-Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
-parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
 
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
@@ -563,8 +537,6 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
-Después de cambiar un número de hilo ahí, en las propiedades de un hilo o en las de un punto de definición, el editor ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
-`carry_over_wire_number`); las conexiones en páginas liberadas y las de un tipo de potencial que la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y

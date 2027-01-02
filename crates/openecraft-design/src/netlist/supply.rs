@@ -1,14 +1,9 @@
 //! The supply connections: connection points that only a potential symbol reaches.
 
-use super::{connection_key, Connection, Netlist, PinRef, WireEnds};
+use super::{connection_key, Connection, Netlist, PinRef};
 use crate::model::Project;
 use crate::symbols::Func;
 use std::collections::{HashMap, HashSet};
-
-/// Whether `p` is the point of a potential definition point, which lies on its wire.
-pub(crate) fn on_definition_point(prj: &Project, p: PinRef) -> bool {
-    prj.pages.get(p.page).and_then(|page| page.symbols.get(p.sym)).is_some_and(|s| s.sym == crate::symbols::POTENTIAL_POINT)
-}
 
 /// The name that the potential symbol or interruption point of the pin `q` gives its net, and
 /// whether it is a potential symbol; none for other symbols and without a label. `symbols`: those
@@ -56,7 +51,6 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
             let data = if wire.is_some_and(|w| !w.cable.is_empty()) { data } else { data.or_defaults(prj, &props.potential) };
             Connection {
                 key: connection_key(prj, a, b),
-                ends: WireEnds::of(prj, wires.iter().map(|w| w.class.as_str()), &props.potential),
                 net: name.clone(),
                 potential: name,
                 a,

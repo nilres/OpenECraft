@@ -50,9 +50,7 @@ Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbi
 Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
 des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
 der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
-vor, ein Signal übernimmt die Ebene seines Potenzials. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
-Eine Ebene für einen ganzen **Potenzialtyp** (*Ebene je Potenzialtyp* unter den Definitionen, `set_potential_type_layer`) gilt, wo weder das
-Potenzial noch ein Punkt eine nennt: alle Außenleiter dick, der Schutzleiter gestrichelt.
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
 
 **Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
 Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
@@ -64,13 +62,6 @@ durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung eine
 Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
 auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
 und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
-*Symbol platzieren* setzt mit dem nächsten Klick ein Potenzialsymbol mit dem Namen auf die Seite; dafür stehen auch die definierten Potenziale ohne Symbol in der Liste.
-
-Ein Name kann ein **Signal** eines Potenzials sein: `1L1` hinter dem Schutzschalter von `L1`, gewählt in *Signal von* im Bereich
-Potenziale oder mit `signal_of` von `set_potential`. Das Signal übernimmt Typ, Spannung, Farbe, Querschnitt, Leitertyp und Artikel von
-seinem Potenzial, wo es selbst nichts setzt. *Potenzial verfolgen* läuft durch die Signale eines Potenzials, *Signal verfolgen* bleibt auf
-einem. `list_connections` gibt das `signal` aus, Auswertungsformate lesen `connection.signal` und `connection.signal_potential`, und die Prüfung der
-Potenzialdefinitionen meldet ein Signal, dessen Potenzial nicht definiert ist.
 
 **Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
 Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
@@ -111,18 +102,6 @@ und `L3` für `L1`). Die Prüfung der Potenzialdefinitionen meldet einen Motor, 
 eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale nennt und keines das andere; ein Schutzleiter passt zu jedem
 Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
 Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
-
-Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
-ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
-Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes
-Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
-das ganze Potenzial.
-
-Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
-Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
-nennt, beendet die Suche; ihre Länge ist die daneben, sonst die der Endenbehandlung. Ohne Vorgabe entscheidet der Aufbau (*Leitungsenden mit Aderendhülsen*). Nennt der Artikel des Anschlusses eine Abisolierlänge, nimmt ein blankes Ende diese vor jeder Vorgabe. Die Eigenschaften der Leitung nennen die Stufe, von der die Vorgabe kommt. Die Vorgabe des Projekts erreicht die Verbindungen eines
-definierten Potenzials nur, wo das Projekt seine Vorgaben weitergibt. `set_connection_class`, `set_potential` und `set_wire_defaults` nehmen
-`termination` und `stripping_length`.
 
 ## Verbindungsklassen
 
@@ -222,10 +201,6 @@ auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort
 die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
-
-*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
-zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
-hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
 
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
@@ -591,8 +566,6 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
-Nachdem dort, in den Eigenschaften eines Leiters oder in denen eines Definitionspunkts eine Leitungsnummer geändert wurde, bietet der Editor an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
-(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die einer Potenzialart, die die Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und

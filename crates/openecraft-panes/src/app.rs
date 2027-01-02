@@ -30,7 +30,6 @@ pub mod cable_numbering_ui;
 pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
-pub mod carry_over;
 pub mod connections_pane;
 pub mod cable_rename;
 pub mod replace_symbol;

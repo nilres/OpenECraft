@@ -50,9 +50,6 @@ pub struct ConnectionsPane {
     /// What the view was last asked for, also when it could not be had: the error holds until
     /// something changes.
     asked: Option<Stamp>,
-    /// The number changed last by hand here, old and new, and for which analysis how many connections still have the old one.
-    renamed: Option<(String, String)>,
-    still: Option<(u64, usize)>,
     kept: Option<Vec<Line>>,
     error: Option<String>,
 }
@@ -119,8 +116,6 @@ pub struct ConnectionsOut {
     pub plan: Option<PlanStep>,
     /// New values for the connections of these wires.
     pub change: Option<(Vec<u64>, Change)>,
-    /// The connections that still have the first number take the second.
-    pub carry: Option<(String, String)>,
 }
 
 impl ConnectionsPane {
@@ -197,7 +192,6 @@ impl ConnectionsPane {
             });
         });
         self.values(ui, session, can_define, &mut out);
-        self.carry_over(ui, session, &mut out);
         let lines = self.kept.as_deref().unwrap_or(&[]);
         let mut clicked = None;
         let row_h = ui.spacing().interact_size.y.max(20.0);
@@ -252,24 +246,6 @@ impl ConnectionsPane {
             self.choose(wire, m);
         }
         out
-    }
-
-    /// After a number changed here: the offer to give it to the other connections that still have the old one.
-    fn carry_over(&mut self, ui: &mut egui::Ui, session: &Session, out: &mut ConnectionsOut) {
-        let Some((from, to)) = &self.renamed else { return };
-        // Not in the frame of the change: the project has it in the next one.
-        if out.change.is_some() {
-            return;
-        }
-        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| super::carry_over::still_numbered(session, from, to), |s| s.1);
-        self.still = Some((session.analysis.id, n));
-        if n == 0 {
-            return;
-        }
-        if let Some(yes) = super::carry_over::card(ui, n, from, to) {
-            out.carry = yes.then(|| (from.clone(), to.clone()));
-            self.renamed = None;
-        }
     }
 
     /// A click on the connection of `wire`: it alone, with Ctrl added or taken away, with Shift
@@ -338,10 +314,6 @@ impl ConnectionsPane {
         if change.is_empty() {
             self.typed = Some((stamp, session.analysis.id, typed));
         } else {
-            if let Some(number) = &change.number {
-                self.renamed = (!was.number.is_empty() && !number.is_empty()).then(|| (was.number.clone(), number.clone()));
-                self.still = None;
-            }
             out.change = Some((wires, change));
         }
         ui.add_space(6.0);

@@ -47,10 +47,7 @@ switched on in the Potentials pane, which says first how many connections get ot
 
 A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
-weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential, a
-signal takes the layer of its potential. Hiding the layer, or not printing it, does not hide the connections.
-A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
-the potential nor a point names one: all phases thick, the protective conductor dashed.
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
 
 **Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
 turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
@@ -62,13 +59,6 @@ main contacts and main switches too. Tracking stops where a wire has a potential
 The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
-*Place symbol* puts a potential symbol of the name on the page with the next click; the defined potentials without a symbol are listed for it too.
-
-A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
-`signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets
-none itself. *Track potential* runs through the signals of a potential, *Track signal* stays on one. `list_connections` gives the
-`signal`, report formats read `connection.signal` and `connection.signal_potential`, and the check of the potential definitions reports a
-signal whose potential is not defined.
 
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
@@ -105,18 +95,6 @@ A potential states its **frequency** and its **counter potentials**: those a con
 states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
 reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
 without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
-
-A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
-also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
-wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
-the potential: signal, type, voltage, frequency, counter potentials, colour, cross-section, wire type, part and layer, for the whole potential.
-
-Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
-potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
-the search; its length is the one beside it, else that of the termination. Without any default the layout decides (*Wire ends with ferrules*).
-Where the part of the connection point states a stripping length, a bare end takes that one before any default.
-The wire properties name the level the default comes from. The project default reaches the connections of a defined potential only where the
-project passes its defaults on. `set_connection_class`, `set_potential` and `set_wire_defaults` take `termination` and `stripping_length`.
 
 ## Connection classes
 
@@ -206,10 +184,6 @@ whose wire or potential states a cross-section, or whose wire states a colour, o
 states it too. A core without a cross-section is no answer to a connection that asks for one.
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
-
-*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores
-puts it on a core of that pair only, and `cable_cores` reports a core of another pair. `2`, `2.1` and `2.2` are one pair: the part behind the dot
-counts its cores. Left empty, any core will do.
 
 **Conductor through a current transformer**: with *The conductor passes through* in the properties of a current transformer (`function.conductor_passes`) the
 conductor of its primary runs through it in one piece, as in a ring or bar transformer. The connection then goes from the device before it to the device
@@ -522,8 +496,6 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
-After a wire number changed there, in the properties of a wire or in those of a definition point, the editor offers to give the new one to the other connections that still have the old one (command
-`carry_over_wire_number`); connections on released pages and those of a potential kind the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and

@@ -82,7 +82,7 @@ edit_connection_classes	command	set_connection_class remove_connection_class
 edit_inspection	command	inspection_report
 edit_languages	command	set_project_languages
 edit_marking_scheme	command	set_marking_scheme
-edit_potentials	command	set_potential delete_potential set_wire_defaults set_potential_type_layer
+edit_potentials	command	set_potential delete_potential set_wire_defaults
 edit_report_blocks	gap	set_report_block needs a report; the editor adds an empty block to fill in	crates/openecraft-panes/src/app/report_blocks_ui.rs
 edit_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 export_integration	command	integration_export
@@ -242,7 +242,6 @@ crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning sh
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror
 crates/openecraft-canvas/src/editor.rs::mouse	gap	the tools have commands (add_wire, place_symbol, add_text, add_shape, add_dimension) but comments and markups have none
-crates/openecraft-canvas/src/editor.rs::place_definition_point	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::place_queued	command	place_connection
 crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind

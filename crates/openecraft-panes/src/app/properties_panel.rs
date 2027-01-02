@@ -1052,13 +1052,6 @@ impl PropertiesState<'_> {
                     self.device_box_fields(ui, pi, &edited, box_points.len(), out);
                 } else if def.func == Func::Connection && !shield_point {
                     self.device_point_fields(ui, pi, &mut edited, out);
-                } else if def.func == Func::Potential && edited.label == s.label {
-                    ui_kit::hairline(ui);
-                    match potentials_ui::definition_at_symbol(ui, &self.session.prj, &s.label) {
-                        Some(potentials_ui::AtSymbol::Define(name)) => out.steps.push(Step::Command { name: "set_potential", args: serde_json::json!({ "name": name }) }),
-                        Some(potentials_ui::AtSymbol::Change(before, after)) => out.opens.push(Open::Potential { before, after }),
-                        None => {}
-                    }
                 }
             });
         }
@@ -1436,10 +1429,9 @@ impl PropertiesState<'_> {
             egui::Grid::new("wprops1").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Wire number"));
                 ui.horizontal(|ui| {
-                    let r = ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
+                    ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
                     next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut number);
-                    super::carry_over::follow(ui, id, &number_now, &number, &r);
                     if manual {
                         ui.weak(tr("manual"));
                     }
@@ -1527,9 +1519,6 @@ impl PropertiesState<'_> {
         let w_after = WireFields::of(w);
         if !w_after.same(&w_before) {
             out.opens.push(Open::Wire { page: page_id, wire: id, before: Box::new(w_before), after: Box::new(w_after) });
-        }
-        if let Some((name, args)) = super::carry_over::offer(ui, self.session, id, &number_now) {
-            out.steps.push(Step::Command { name, args });
         }
         if number != number_now {
             if let Some(net) = &numbered {

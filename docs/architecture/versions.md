@@ -170,15 +170,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
 - The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
 - Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
-- The default wire ends of a connection class, a potential and the project (`EndDefault`: `ConnectionClass::ends`, `PotentialDef::ends`, `WireDefaults::ends`, F06.4).
 - The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).
 - The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
 - The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
 - The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
-- The core pair a connection definition point asks for (`ConnDef::pair`, F06.6).
-- The potential a name is a signal of (`PotentialDef::signal_of`, F06.12).
-- The layer of each type of potential (`WireDefaults::type_layers`, F06.12).
-- Potential definition points, a symbol of the built-in library 0.1.8 does not have (`pot_def`, F06.12); 0.1.8 keeps them, does not draw them and reports an unknown symbol.
 
 **Cables and routes**
 

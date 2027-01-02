@@ -323,8 +323,6 @@ pub fn points_in<'a>(prj: &Project, index: &crate::model::connection::Index<'a>,
 /// to its ends `a` and `b` (infinite where not reached) and its own drawn length.
 fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, f32)>> {
     let mut pins = net.pins.clone();
-    // A potential definition point on the wire is no end of it.
-    pins.retain(|p| !crate::netlist::on_definition_point(prj, *p));
     pins.sort_by_key(|p| (p.page, p.sym, p.pin));
     pins.dedup();
     let [a, b] = pins[..] else { return None };
@@ -540,7 +538,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
     }
     let mut group_number: HashMap<usize, String> = HashMap::new();
     let points = crate::model::connection::Index::all(prj);
-    let def_of = |name: &str| prj.potential(name);
+    let def_of = |name: &str| prj.potentials.iter().find(|d| d.name == name);
     // The numbers of the connections planned and not drawn yet are taken.
     let mut used: HashSet<String> = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some() && !c.number.is_empty()).map(|c| c.number.clone()).collect();
     // The connections that stay out of it, with the numbers they have.
@@ -622,7 +620,6 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
             NumberScheme::Format => {
                 let pot = potential_of(prj, net, bridged).filter(|p| p.named);
                 let def = pot.and_then(|p| def_of(&p.name));
-                let def = def.as_deref();
                 let w = wires_of(prj, net);
                 let color = w.iter().map(|w| w.color.as_str()).find(|c| !c.is_empty()).or(def.map(|d| d.color.as_str())).unwrap_or("");
                 let cs = w.iter().map(|w| w.cross_section.as_str()).find(|c| !c.is_empty()).or(def.map(|d| d.cross_section.as_str())).unwrap_or("");
@@ -695,38 +692,6 @@ pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
         }
         n = n.saturating_add(step);
     }
-}
-
-/// The number of a connection before and after a run.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Change {
-    /// Its wires (page index, wire ID).
-    pub wires: Vec<(usize, u64)>,
-    pub old: String,
-    pub new: String,
-}
-
-/// The wires of the pages `pages`, for the scope of a run: a connection that goes on on another
-/// page belongs to both.
-pub fn wires_on_pages(prj: &Project, pages: &[usize]) -> HashSet<u64> {
-    pages.iter().filter_map(|&i| prj.pages.get(i)).flat_map(|pg| pg.wires.iter().map(|w| w.id)).collect()
-}
-
-/// The connections that have the number `from` and would take `to` when it is carried over after a change by hand
-/// (roadmap F06.7), those of the wires `wires` only when given; and how many keep it because a wire of theirs is on a
-/// released page. Connections the numbering gives no number by the kind of their potential are left alone.
-pub fn carried(prj: &Project, open: &Netlist, bridged: &Netlist, from: &str, to: &str, wires: Option<&HashSet<u64>>) -> (Vec<Change>, usize) {
-    let points = crate::model::connection::Index::all(prj);
-    let skipped = |net: &Net| {
-        // A loose wire has no connection point and so no potential.
-        let potential = (!net.pins.is_empty()).then(|| potential_of(prj, net, bridged)).flatten();
-        let kind = potential.filter(|p| p.named).and_then(|p| prj.potential(&p.name)).map(|d| d.kind);
-        !net.fluid && kind.is_some_and(|k| prj.wire_numbering.skip_kinds.contains(&k))
-    };
-    let units = units(prj, open);
-    let found = units.iter().filter(|u| wires.is_none_or(|ids| u.wires.iter().any(|w| ids.contains(&w.1))) && number_in(prj, &points, u) == from && !skipped(u));
-    let (released, free): (Vec<_>, Vec<_>) = found.partition(|u| u.wires.iter().any(|w| prj.pages[w.0].locked));
-    (free.into_iter().map(|u| Change { wires: u.wires.clone(), old: from.to_string(), new: to.to_string() }).collect(), released.len())
 }
 
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing

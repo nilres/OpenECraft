@@ -121,7 +121,7 @@ pub enum Step {
 pub const NEW_CODE_RGB: [u8; 3] = [90, 170, 230];
 
 /// What the window is to do for the pane.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Asked {
     /// Show the potential overview report.
     pub overview: bool,
@@ -129,8 +129,6 @@ pub struct Asked {
     pub jump: Option<(usize, u64)>,
     /// Track the potential from this wire over the pages.
     pub track: Option<u64>,
-    /// Place a potential symbol of this name with the next click on the page.
-    pub place: Option<String>,
 }
 
 /// Draws the pane and gives what is asked of the window. The fields edit a copy that
@@ -189,7 +187,6 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 }
                 let pot_cols = [
                     Column::new("name", tr("Potential")),
-                    Column::new("signal_of", tr("Signal of")),
                     Column::new("kind", tr("Type")),
                     Column::new("voltage", tr("Voltage")),
                     Column::new("frequency", tr("Frequency")),
@@ -198,14 +195,12 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     Column::new("cross_section", tr("Cross-section")),
                     Column::new("wire_type", tr("Wire type")),
                     Column::new("part", tr("Part")),
-                    Column::new("ends", tr("Wire ends")),
                     Column::new("layer", tr("Layer")),
                     Column::new("description", tr("Description")),
                     Column::new("wires", tr("Wires")),
                     Column::new("actions", "").fixed(32.0),
                 ];
                 let mut pot_table = Table::new(ui, "potentials", &pot_cols).max_height(280.0);
-                let pot_ends: Vec<String> = prj.potentials.iter().map(|d| end_default_text(d.ends)).collect();
                 let frequency = |d: &PotentialDef| if d.frequency > 0.0 { format!("{} Hz", d.frequency) } else { String::new() };
                 let pot_rates: Vec<(String, String)> = prj.potentials.iter().map(|d| (frequency(d), d.counters.join(", "))).collect();
                 let pot_wires: Vec<String> = prj.potentials.iter().map(|d| wires.get(d.name.as_str()).copied().unwrap_or(0).to_string()).collect();
@@ -213,38 +208,34 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     pot_table.fit_all_content(ui, |col| -> Vec<&str> {
                         match col {
                             0 => prj.potentials.iter().take(500).map(|d| d.name.as_str()).collect(),
-                            1 => prj.potentials.iter().take(500).map(|d| d.signal_of.as_str()).collect(),
-                            2 => prj.potentials.iter().take(500).map(|d| d.kind.title()).collect(),
-                            3 => prj.potentials.iter().take(500).map(|d| d.voltage.as_str()).collect(),
-                            4 => pot_rates.iter().take(500).map(|r| r.0.as_str()).collect(),
-                            5 => pot_rates.iter().take(500).map(|r| r.1.as_str()).collect(),
-                            6 => prj.potentials.iter().take(500).map(|d| d.color.as_str()).collect(),
-                            7 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
-                            8 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
-                            9 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
-                            10 => pot_ends.iter().take(500).map(String::as_str).collect(),
-                            11 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
-                            12 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
-                            13 => pot_wires.iter().take(500).map(String::as_str).collect(),
+                            1 => prj.potentials.iter().take(500).map(|d| d.kind.title()).collect(),
+                            2 => prj.potentials.iter().take(500).map(|d| d.voltage.as_str()).collect(),
+                            3 => pot_rates.iter().take(500).map(|r| r.0.as_str()).collect(),
+                            4 => pot_rates.iter().take(500).map(|r| r.1.as_str()).collect(),
+                            5 => prj.potentials.iter().take(500).map(|d| d.color.as_str()).collect(),
+                            6 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
+                            7 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
+                            8 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
+                            9 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
+                            10 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
+                            11 => pot_wires.iter().take(500).map(String::as_str).collect(),
                             _ => Vec::new(),
                         }
                     });
                 } else if let Some(col) = pot_table.auto_size_column() {
                     match col {
                         0 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.name.as_str())),
-                        1 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.signal_of.as_str())),
-                        2 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.kind.title())),
-                        3 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.voltage.as_str())),
-                        4 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.0.as_str())),
-                        5 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.1.as_str())),
-                        6 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.color.as_str())),
-                        7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
-                        8 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
-                        9 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
-                        10 => pot_table.fit_content(ui, col, pot_ends.iter().map(String::as_str)),
-                        11 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
-                        12 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
-                        13 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
+                        1 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.kind.title())),
+                        2 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.voltage.as_str())),
+                        3 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.0.as_str())),
+                        4 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.1.as_str())),
+                        5 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.color.as_str())),
+                        6 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
+                        7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
+                        8 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
+                        9 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
+                        10 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
+                        11 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
                         _ => {}
                     }
                 }
@@ -253,19 +244,17 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     pot_order.sort_by(|&a, &b| {
                         let cell = |i: usize| match sort.column {
                             0 => prj.potentials[i].name.as_str(),
-                            1 => prj.potentials[i].signal_of.as_str(),
-                            2 => prj.potentials[i].kind.title(),
-                            3 => prj.potentials[i].voltage.as_str(),
-                            4 => pot_rates[i].0.as_str(),
-                            5 => pot_rates[i].1.as_str(),
-                            6 => prj.potentials[i].color.as_str(),
-                            7 => prj.potentials[i].cross_section.as_str(),
-                            8 => prj.potentials[i].wire_type.as_str(),
-                            9 => prj.potentials[i].part.as_str(),
-                            10 => pot_ends[i].as_str(),
-                            11 => prj.potentials[i].layer.as_str(),
-                            12 => prj.potentials[i].description.as_str(),
-                            13 => pot_wires[i].as_str(),
+                            1 => prj.potentials[i].kind.title(),
+                            2 => prj.potentials[i].voltage.as_str(),
+                            3 => pot_rates[i].0.as_str(),
+                            4 => pot_rates[i].1.as_str(),
+                            5 => prj.potentials[i].color.as_str(),
+                            6 => prj.potentials[i].cross_section.as_str(),
+                            7 => prj.potentials[i].wire_type.as_str(),
+                            8 => prj.potentials[i].part.as_str(),
+                            9 => prj.potentials[i].layer.as_str(),
+                            10 => prj.potentials[i].description.as_str(),
+                            11 => pot_wires[i].as_str(),
                             _ => "",
                         };
                         sort.compare(cell(a), cell(b))
@@ -273,8 +262,6 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 }
                 pot_table.hold_order(ui, &mut pot_order);
                 let all: Vec<String> = prj.potentials.iter().map(|d| d.name.clone()).collect();
-                let roots: Vec<String> = prj.potentials.iter().filter(|d| d.signal_of.is_empty()).map(|d| d.name.clone()).collect();
-                let holds: Vec<String> = prj.potentials.iter().map(|d| d.signal_of.clone()).filter(|n| !n.is_empty()).collect();
                 pot_table.show(ui, pot_order.len(), |_, _| {}, |row_ui, mut row| {
                     let i = pot_order[row.index()];
                     let d = &mut prj.potentials[i];
@@ -284,20 +271,6 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             let w = ui.available_width().max(40.0);
                             let field = ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(w));
                             renamed = renamed.take().or_else(|| name_typed(ui, &field, &all, i, &d.name));
-                        });
-                    });
-                    row.col(|ui| {
-                        // A potential with signals is no signal itself.
-                        let w = ui.available_width().max(40.0);
-                        ui.add_enabled_ui(!holds.contains(&all[i]), |ui| {
-                            egui::ComboBox::from_id_salt(("potsignal", i)).width(w).selected_text(d.signal_of.as_str()).show_ui(ui, |ui| {
-                                ui.selectable_value(&mut d.signal_of, String::new(), tr("(none)"));
-                                for of in roots.iter().filter(|r| **r != all[i]) {
-                                    ui.selectable_value(&mut d.signal_of, of.clone(), of);
-                                }
-                            })
-                            .response
-                            .on_hover_text(tr("A signal takes the values it does not set from its potential; tracking the potential runs through its signals"));
                         });
                     });
                     row.col(|ui| {
@@ -346,9 +319,6 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                         });
                     });
                     row.col(|ui| {
-                        ui.push_id(i, |ui| ui.horizontal(|ui| end_default_field(ui, "row", &mut d.ends)));
-                    });
-                    row.col(|ui| {
                         line_layer_menu(ui, ("potlayer", i), &mut d.layer, &layers);
                     });
                     row.col(|ui| {
@@ -376,11 +346,19 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     ui.disable();
                 }
                 openecraft_ui::ui_kit::card_header(ui, tr(if prj.wire_defaults.through_potentials { "Defaults of the project" } else { "Connections without a defined potential" }));
-                default_fields(ui, palette, &mut prj.wire_defaults);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Colour"));
+                    color_field(ui, palette, &mut prj.wire_defaults.color, "", "", 60.0);
+                    ui.label(tr("Cross-section"));
+                    ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+                    ui.label(tr("Wire type"));
+                    ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
+                    ui.label(tr("Part"));
+                    ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+                });
                 if let Some(on) = through_potentials(ui, session) {
                     steps.push(Step::ThroughPotentials(on));
                 }
-                type_layers(ui, &mut prj.wire_defaults, &layers);
             });
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
@@ -478,7 +456,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         });
     });
     if let Some((old, new)) = renamed {
-        potentials::rename_references(&mut prj.potentials, &old, &new);
+        potentials::rename_counters(&mut prj.potentials, &old, &new);
     }
     let writes = session.prj.writes();
     let mut error = open_potentials(session, prj).err();
@@ -492,78 +470,19 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
     asked
 }
 
-/// The values of the project defaults in one line.
-fn default_fields(ui: &mut egui::Ui, palette: Palette, defaults: &mut potentials::WireDefaults) {
-    ui.horizontal_wrapped(|ui| {
-        ui.label(tr("Colour"));
-        color_field(ui, palette, &mut defaults.color, "", "", 60.0);
-        ui.label(tr("Cross-section"));
-        ui.add(egui::TextEdit::singleline(&mut defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
-        ui.label(tr("Wire type"));
-        ui.add(egui::TextEdit::singleline(&mut defaults.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
-        ui.label(tr("Part"));
-        ui.add(egui::TextEdit::singleline(&mut defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
-        ui.label(tr("Wire ends"));
-        end_default_field(ui, "project", &mut defaults.ends);
-    });
-}
-
-/// A default of wire ends as the tables show it: the termination and its stripping length.
-pub fn end_default_text(ends: potentials::EndDefault) -> String {
-    let strip = (ends.strip > 0.0).then(|| format!("{} mm", ends.strip));
-    ends.kind.map(|k| k.title().to_string()).into_iter().chain(strip).collect::<Vec<_>>().join(", ")
-}
-
-/// The termination and the stripping length a level of the defaults gives to the wire ends nothing is chosen at.
-pub fn end_default_field(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, ends: &mut potentials::EndDefault) {
-    use openecraft_core::production::{Termination, LONGEST_STRIP, SHORTEST_STRIP};
-    egui::ComboBox::from_id_salt(("end_default", id)).selected_text(ends.kind.map_or(tr("(none)"), |k| k.title())).width(110.0).show_ui(ui, |ui| {
-        ui.selectable_value(&mut ends.kind, None, tr("(none)"));
-        for k in Termination::ALL.into_iter().filter(|k| *k != Termination::TwinFerrule) {
-            ui.selectable_value(&mut ends.kind, Some(k), k.title());
-        }
-    })
-    .response
-    .on_hover_text(tr("How the wires are terminated where nothing is chosen at their end: first the connection class, then the potential, then the project, at last as the layout sets ferrules"));
-    let r = ui.add(egui::DragValue::new(&mut ends.strip).speed(0.2).range(0.0..=LONGEST_STRIP).clamp_existing_to_range(false).max_decimals(0).suffix(" mm"));
-    if r.changed() {
-        // Between none and the shortest there is no length.
-        ends.strip = if ends.strip.round() < 1.0 { 0.0 } else { ends.strip.round().max(SHORTEST_STRIP) };
-    }
-    r.on_hover_text(tr("Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)"));
-}
-
-/// The layer of each type of potential.
-fn type_layers(ui: &mut egui::Ui, defaults: &mut potentials::WireDefaults, names: &[String]) {
-    ui.horizontal_wrapped(|ui| {
-        ui.label(tr("Layer by type of potential:"));
-        for kind in PotentialKind::ALL.into_iter().filter(|k| *k != PotentialKind::Other) {
-            ui.label(kind.title());
-            let was = defaults.type_layer(kind).to_string();
-            let mut layer = was.clone();
-            line_layer_menu(ui, ("typelayer", kind.title()), &mut layer, names);
-            if layer != was {
-                defaults.set_type_layer(kind, &layer);
-            }
-        }
-    });
-}
-
 /// Where each potential is in the drawing: its symbols by page, each to show, and the potential to track.
 fn places_card(ui: &mut egui::Ui, session: &Session, asked: &mut Asked) {
     let prj = &session.prj;
     openecraft_ui::ui_kit::card_header(ui, tr("Places in the drawing"));
-    let all: Vec<potentials::Places> = potentials::places(prj, &session.analysis.netlist);
-    if all.iter().all(|p| p.symbols.is_empty()) {
+    let all: Vec<potentials::Places> = potentials::places(prj, &session.analysis.netlist).into_iter().filter(|p| !p.symbols.is_empty()).collect();
+    if all.is_empty() {
         ui.weak(tr("No potential symbol is placed yet"));
     }
     for p in &all {
         let title = if prj.potential(&p.name).is_some() { p.name.clone() } else { tr_fmt!("{} (not defined)", p.name) };
         egui::CollapsingHeader::new(title).id_salt(("potential_places", &p.name)).show(ui, |ui| {
             let pages: Vec<String> = p.pages().into_iter().filter_map(|i| prj.pages.get(i)).map(|pg| prj.page_full_name(pg)).collect();
-            if !pages.is_empty() {
-                ui.weak(tr_fmt!("Pages: {}", pages.join(", ")));
-            }
+            ui.weak(tr_fmt!("Pages: {}", pages.join(", ")));
             ui.horizontal_wrapped(|ui| {
                 for q in &p.symbols {
                     let s = &prj.pages[q.page].symbols[q.sym];
@@ -577,9 +496,6 @@ fn places_card(ui: &mut egui::Ui, session: &Session, asked: &mut Asked) {
                 if icons::text_button(ui, Icon::Potential, tr("Track potential")).clicked() {
                     asked.track = Some(w.1);
                 }
-            }
-            if icons::text_button(ui, Icon::Plus, tr("Place symbol")).on_hover_text(tr("Place a potential symbol of this name with the next click on the page")).clicked() {
-                asked.place = Some(p.name.clone());
             }
         });
     }
@@ -619,94 +535,6 @@ fn through_potentials(ui: &mut egui::Ui, session: &Session) -> Option<bool> {
         });
     }
     chosen
-}
-
-/// What the fields of a definition offer: the potentials that are no signals, those that have signals, all names, the
-/// wire colours and the layers.
-struct Known<'a> {
-    roots: &'a [String],
-    holds: &'a [String],
-    all: &'a [String],
-    palette: Palette<'a>,
-    layers: &'a [String],
-}
-
-/// The fields of the definition `d` (`i` in the project) of the potential `name`, each in a row with its title before it.
-fn definition_fields(ui: &mut egui::Ui, (i, name): (usize, &String), d: &mut PotentialDef, known: &Known) {
-    let title = |ui: &mut egui::Ui, text: &str| {
-        ui.end_row();
-        ui.label(text);
-    };
-    title(ui, tr("Signal of"));
-    // A potential with signals is no signal itself.
-    ui.add_enabled_ui(!known.holds.contains(name), |ui| {
-        egui::ComboBox::from_id_salt(("potsignal", i)).selected_text(d.signal_of.as_str()).width(60.0).show_ui(ui, |ui| {
-            ui.selectable_value(&mut d.signal_of, String::new(), tr("(none)"));
-            for of in known.roots.iter().filter(|r| *r != name) {
-                ui.selectable_value(&mut d.signal_of, of.clone(), of);
-            }
-        })
-        .response
-        .on_hover_text(tr("A signal takes the values it does not set from its potential; tracking the potential runs through its signals"));
-    });
-    title(ui, tr("Type"));
-    egui::ComboBox::from_id_salt(("potkind", i)).selected_text(d.kind.title()).show_ui(ui, |ui| {
-        for k in PotentialKind::ALL {
-            ui.selectable_value(&mut d.kind, k, k.title());
-        }
-    });
-    title(ui, tr("Voltage"));
-    ui.add(egui::TextEdit::singleline(&mut d.voltage).hint_text(tr("e.g. 400 V AC")).desired_width(110.0));
-    title(ui, tr("Frequency"));
-    ui.add(egui::DragValue::new(&mut d.frequency).speed(1.0).range(0.0..=potentials::MAX_FREQUENCY).clamp_existing_to_range(false).suffix(" Hz")).on_hover_text(tr("Frequency in Hz (0: not set)"));
-    title(ui, tr("Counter potentials"));
-    counter_menu(ui, i, name, &mut d.counters, known.all);
-    title(ui, tr("Colour"));
-    ui.horizontal(|ui| color_field(ui, known.palette, &mut d.color, "", "", 60.0));
-    title(ui, tr("Cross-section"));
-    ui.add(egui::TextEdit::singleline(&mut d.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
-    title(ui, tr("Wire type"));
-    ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
-    title(ui, tr("Part"));
-    ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
-    title(ui, tr("Wire ends"));
-    ui.horizontal(|ui| end_default_field(ui, ("potential", i), &mut d.ends));
-    title(ui, tr("Layer"));
-    line_layer_menu(ui, ("potlayer", i), &mut d.layer, known.layers);
-    title(ui, tr("Description"));
-    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, 180.0));
-}
-
-/// What the definition of a potential shown at its symbol asks for.
-pub enum AtSymbol {
-    /// The potential of this name is defined.
-    Define(String),
-    /// The definition goes from the first to the second.
-    Change(Box<PotentialDef>, Box<PotentialDef>),
-}
-
-/// The definition of the potential `name` below the name of its symbol, for the whole potential; a button makes one where
-/// there is none.
-pub fn definition_at_symbol(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &str) -> Option<AtSymbol> {
-    let i = prj.potentials.iter().position(|d| d.name == name);
-    let Some(i) = i else {
-        let define = icons::text_button(ui, Icon::Plus, tr("Define this potential")).on_hover_text(tr("Type, voltage, colour and the other values every connection of the potential takes")).clicked();
-        return (define && !name.trim().is_empty()).then(|| AtSymbol::Define(name.to_string()));
-    };
-    let list = |f: &dyn Fn(&PotentialDef) -> Option<String>| prj.potentials.iter().filter_map(f).collect::<Vec<_>>();
-    let roots = list(&|d| d.signal_of.is_empty().then(|| d.name.clone()));
-    let holds = list(&|d| (!d.signal_of.is_empty()).then(|| d.signal_of.clone()));
-    let all = list(&|d| Some(d.name.clone()));
-    let before = &prj.potentials[i];
-    let mut after = before.clone();
-    ui.weak(tr("These values are those of the whole potential."));
-    egui::Grid::new("potential_at_symbol").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-        ui.label(tr("Potential"));
-        ui.label(name);
-        definition_fields(ui, (i, &before.name), &mut after, &Known { roots: &roots, holds: &holds, all: &all, palette: Palette::of(prj), layers: &openecraft_core::graphics::layer_names(prj) });
-        ui.end_row();
-    });
-    (after != *before).then(|| AtSymbol::Change(Box::new(before.clone()), Box::new(after)))
 }
 
 /// The potentials a consumer may be connected to beside the potential `name`, each to tick.

@@ -68,13 +68,11 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
             Column::new("cross_section", tr("Cross-section")),
             Column::new("wire_type", tr("Wire type")),
             Column::new("part", tr("Part")),
-            Column::new("ends", tr("Wire ends")),
             Column::new("description", tr("Description")),
             Column::new("wires", tr("Wires")),
             Column::new("actions", "").fixed(32.0),
         ];
         let mut table = Table::new(ui, "connection_classes", &cols);
-        let end_texts: Vec<String> = classes.iter().map(|c| super::potentials_ui::end_default_text(c.ends)).collect();
         let wire_counts: Vec<String> = classes.iter().map(|c| wires.get(c.name.as_str()).copied().unwrap_or(0).to_string()).collect();
         if table.fit_all_requested() {
             table.fit_all_content(ui, |col| -> Vec<&str> {
@@ -84,9 +82,8 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                     2 => classes.iter().take(500).map(|c| c.cross_section.as_str()).collect(),
                     3 => classes.iter().take(500).map(|c| c.wire_type.as_str()).collect(),
                     4 => classes.iter().take(500).map(|c| c.part.as_str()).collect(),
-                    5 => end_texts.iter().take(500).map(String::as_str).collect(),
-                    6 => classes.iter().take(500).map(|c| c.description.as_str()).collect(),
-                    7 => wire_counts.iter().take(500).map(String::as_str).collect(),
+                    5 => classes.iter().take(500).map(|c| c.description.as_str()).collect(),
+                    6 => wire_counts.iter().take(500).map(String::as_str).collect(),
                     _ => Vec::new(),
                 }
             });
@@ -97,9 +94,8 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                 2 => table.fit_content(ui, col, classes.iter().map(|c| c.cross_section.as_str())),
                 3 => table.fit_content(ui, col, classes.iter().map(|c| c.wire_type.as_str())),
                 4 => table.fit_content(ui, col, classes.iter().map(|c| c.part.as_str())),
-                5 => table.fit_content(ui, col, end_texts.iter().map(String::as_str)),
-                6 => table.fit_content(ui, col, classes.iter().map(|c| c.description.as_str())),
-                7 => table.fit_content(ui, col, wire_counts.iter().map(String::as_str)),
+                5 => table.fit_content(ui, col, classes.iter().map(|c| c.description.as_str())),
+                6 => table.fit_content(ui, col, wire_counts.iter().map(String::as_str)),
                 _ => {}
             }
         }
@@ -112,9 +108,8 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                     2 => classes[i].cross_section.as_str(),
                     3 => classes[i].wire_type.as_str(),
                     4 => classes[i].part.as_str(),
-                    5 => end_texts[i].as_str(),
-                    6 => classes[i].description.as_str(),
-                    7 => wire_counts[i].as_str(),
+                    5 => classes[i].description.as_str(),
+                    6 => wire_counts[i].as_str(),
                     _ => "",
                 };
                 sort.compare(cell(a), cell(b))
@@ -157,9 +152,6 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                     let w = ui.available_width().max(40.0);
                     ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(w)).on_hover_text(tr("Part number of the wire"));
                 });
-            });
-            row.col(|ui| {
-                ui.push_id(i, |ui| ui.horizontal(|ui| super::potentials_ui::end_default_field(ui, "row", &mut c.ends)));
             });
             row.col(|ui| {
                 ui.push_id(i, |ui| {
