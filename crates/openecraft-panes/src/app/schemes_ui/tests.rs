@@ -1,4 +1,4 @@
-use super::super::testkit::{click, frame};
+use super::super::testkit::{click, frame, frame_of};
 use super::*;
 use openecraft_core::sample::demo_project;
 
@@ -77,7 +77,7 @@ fn every_kind_draws_and_drawing_changes_nothing() {
         }
         st.kind = i;
         st.draft = Some(Draft { chosen: Value::Null, scheme: scheme.clone(), of: None });
-        let texts = frame(&ctx, Vec::new(), &mut |ui| schemes_pane(&mut session, &plugins, &mut st, ui)).1;
+        let texts = frame_of(&ctx, egui::vec2(900.0, 2000.0), Vec::new(), &mut |ui| schemes_pane(&mut session, &plugins, &mut st, ui)).1;
         assert!(kind.fields.iter().all(|f| texts.iter().any(|(t, _)| t == f.title)), "{}: {texts:?}", kind.kind);
         assert_eq!(st.draft.as_ref().unwrap().scheme, scheme, "{}", kind.kind);
     }
