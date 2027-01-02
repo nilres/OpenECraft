@@ -398,7 +398,7 @@ fn electronic(prj: &Project, nl: &Netlist) -> BTreeSet<usize> {
         let only = net.pins.iter().all(|p| {
             let s = symbol(p);
             let Some(def) = prj.symbol(&s.sym) else { return false };
-            if s.func(&def).is_feedthrough() || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
+            if s.passes_on(&def) || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
                 return true;
             }
             let signal = matches!(kind(p), Some(K::Sensor | K::SensorNc | K::Transmitter | K::No | K::Nc | K::PushbuttonNo | K::PushbuttonNc | K::SwitchNo | K::SwitchNc));

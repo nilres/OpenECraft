@@ -1,0 +1,19 @@
+[package]
+name = "openecraft-eplan"
+version.workspace = true
+edition = "2021"
+description = "Import of EPLAN project backups (.zw1) for openecraft-core: the tables of the project, its symbol libraries, pages, connections, cables and parts"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+base64 = { workspace = true }
+flate2 = "1"
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde_json = { workspace = true }
+sevenz-rust2 = { workspace = true }
+
+[dev-dependencies]
+sevenz-rust2 = { workspace = true, features = ["compress"] }
