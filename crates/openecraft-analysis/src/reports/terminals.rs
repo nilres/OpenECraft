@@ -3,9 +3,10 @@
 use super::diagrams::{terminal_extras, ByPin, Phases, Wired};
 use super::kept::State;
 use super::{address_at, addresses_by_net, Addresses, Table};
+use openecraft_core::cable_ends::Shown;
 use openecraft_core::frame;
 use openecraft_core::model::{natural_cmp, Project, StripReport, SymbolInst};
-use openecraft_core::netlist::{as_drawn, opened_terminals, pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::netlist::{as_drawn, opened_terminals, Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_core::symbols::Func;
@@ -52,7 +53,7 @@ pub(super) fn terminal_diagram_kept(rd: &Reader) -> Table {
 pub(super) fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let nl = &*as_drawn(prj, nl);
     let (by_pin, phases, addresses) = (ByPin::new(conns), Phases::new(prj, nl), addresses_by_net(prj, nl));
-    table(&strip_rows(prj, (nl, open), &Wired { conns, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj)))
+    table(&strip_rows(prj, (nl, open), &Wired { conns, by_pin: &by_pin, shown: &Shown::new(prj, conns) }, (&phases, &addresses), strips::strip_tags(prj)))
 }
 
 impl Diagram {
@@ -60,7 +61,7 @@ impl Diagram {
         let State { prj, netlist, open, connections, .. } = &state;
         let nl = as_drawn(prj, netlist);
         let (by_pin, phases, addresses) = (ByPin::new(connections), Phases::new(prj, netlist), addresses_by_net(prj, &nl));
-        let made = || strip_rows(prj, (&nl, open), &Wired { conns: connections, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj));
+        let made = || strip_rows(prj, (&nl, open), &Wired { conns: connections, by_pin: &by_pin, shown: &Shown::new(prj, connections) }, (&phases, &addresses), strips::strip_tags(prj));
         let strips = frame::with_column_offsets(prj, made);
         drop(nl);
         Diagram { state, by_pin, phases, addresses, strips }
@@ -73,6 +74,10 @@ impl Diagram {
             return true;
         }
         let State { prj, netlist, open, connections, .. } = &self.state;
+        // The devices behind a plug are on no net of the terminal: a strip does not know whether it shows one.
+        if prj.cables.iter().any(|c| c.connected_devices) {
+            return false;
+        }
         // The nets of the state have every terminal closed.
         if opened_terminals(prj).next().is_some() {
             return false;
@@ -97,7 +102,8 @@ impl Diagram {
             return true;
         }
         self.strips.retain(|s| !again.contains(&s.strip));
-        let wired = Wired { conns: connections, by_pin: &self.by_pin };
+        let shown = Shown::new(prj, connections);
+        let wired = Wired { conns: connections, by_pin: &self.by_pin, shown: &shown };
         let made = frame::with_column_offsets(prj, || strip_rows(prj, (netlist, open), &wired, (&self.phases, &self.addresses), again.into_iter().collect()));
         self.strips.extend(made);
         self.strips.sort_by(|a, b| natural_cmp(&a.strip, &b.strip));
@@ -200,6 +206,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
     let mut targets = strips::NetTargets::new(prj, open);
     let addresses = addresses_by_net(prj, nl);
     let pieces = prj.pieces();
+    let shown = Shown::new(prj, conns);
     let mut at: HashMap<PinRef, Vec<(PinRef, &Connection)>> = HashMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         at.entry(c.a).or_default().push((c.b, c));
@@ -226,7 +233,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
             // Designation, targets and cables with their cores of a connection point.
             let point = |clamp: &Clamp| -> [String; 3] {
                 let ends = clamp.ends.iter().flat_map(|end| at.get(end).into_iter().flatten()).filter(|(other, _)| !drawn(other));
-                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (pin_designation(prj, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
+                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (shown.designation(&c.cable, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
                 let name = if clamp.name.is_empty() { (clamp.pin + 1).to_string() } else { clamp.name.clone() };
                 [name, targets.join(", "), cables.into_iter().filter(|c| !c.is_empty()).collect::<Vec<_>>().join(", ")]
             };
@@ -251,7 +258,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
 fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (phases, addresses): (&Phases, &Addresses), mut tags: Vec<String>) -> Vec<StripRows> {
     tags.retain(|strip| prj.strip_listed(strip, StripReport::TerminalDiagram));
     let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
-    let mut targets = strips::NetTargets::new(prj, open);
+    let mut targets = strips::NetTargets::new(prj, open).showing(wired.shown);
     let mut out = Vec::with_capacity(tags.len());
     for strip in tags {
         #[cfg(test)]

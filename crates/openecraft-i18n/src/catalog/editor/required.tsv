@@ -4794,6 +4794,7 @@ Show an enclosure or a room in 3D to save its view	Zeigen Sie ein Gehäuse oder 
 Show and equip this face	Diese Fläche zeigen und bestücken	Afficher et équiper cette face	Mostrar y equipar esta cara
 Show as list	Als Liste anzeigen	Afficher en liste	Mostrar como lista
 Show as tiles	Als Kacheln anzeigen	Afficher en vignettes	Mostrar como mosaico
+Show connected devices instead of plug pins	Angeschlossene Betriebsmittel statt der Steckerstifte zeigen	Montrer les appareils raccordés au lieu des broches	Mostrar los aparatos conectados en lugar de los pines
 Show connection point designations	Anschlussbezeichnungen anzeigen	Afficher les désignations de connexion	Mostrar designaciones de conexión
 Show connectors	Stecker anzeigen	Afficher les connecteurs	Mostrar conectores
 Show device tag and cross references	Betriebsmittelkennzeichen und Querverweise anzeigen	Afficher le repère d'appareil et les renvois	Mostrar designación de dispositivo y referencias cruzadas
@@ -5773,6 +5774,7 @@ The report definition comes from the standard {}: give it another name to store 
 The report has changed since its pages were generated	Die Auswertung hat sich geändert, seit ihre Seiten erzeugt wurden	Le rapport a changé depuis la génération de ses pages	El informe ha cambiado desde que se generaron sus páginas
 The report of this page is frozen	Die Auswertung dieser Seite ist eingefroren	Le rapport de cette page est figé	El informe de esta página está congelado
 The report that sums the parts of a project: one row per part with its quantity.	Die Auswertung, die die Artikel eines Projekts zusammenzählt: eine Zeile je Artikel mit seiner Menge.	Le rapport qui additionne les articles d'un projet : une ligne par article avec sa quantité.	El informe que suma los artículos de un proyecto: una fila por artículo con su cantidad.
+The reports of the cable name the devices behind the plugs at its ends	Die Auswertungen des Kabels nennen die Betriebsmittel hinter den Steckern an seinen Enden	Les rapports du câble nomment les appareils derrière les connecteurs à ses extrémités	Los informes del cable nombran los aparatos detrás de los conectores de sus extremos
 The reports that show this strip	Die Berichte, die diese Leiste zeigen	Les rapports qui montrent ce bornier	Los informes que muestran esta regleta
 The repository is set up	Das Repository ist eingerichtet	Le dépôt est configuré	El repositorio está configurado
 The repository is set up. The set-up can be run again, for example to add the workflow:	Das Repository ist eingerichtet. Die Einrichtung kann erneut ausgeführt werden, etwa um den Workflow hinzuzufügen:	Le dépôt est configuré. La configuration peut être relancée, par exemple pour ajouter le workflow :	El repositorio está configurado. La configuración se puede ejecutar de nuevo, por ejemplo para añadir el workflow:

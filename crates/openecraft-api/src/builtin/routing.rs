@@ -420,7 +420,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_cable",
         help: tr_const!("Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed"),
-        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, VOLTAGE, LENGTH, FIXED_LENGTH, DESCRIPTION, MEDIA, MANUAL_PART, EXCHANGE_ENDS],
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, VOLTAGE, LENGTH, FIXED_LENGTH, DESCRIPTION, MEDIA, MANUAL_PART, EXCHANGE_ENDS, CONNECTED_DEVICES],
         run: set_cable,
     },
     CtxSpec {
@@ -653,6 +653,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 
 const MANUAL_PART: Param = optional("manual_part", Kind::Bool, tr_const!("The part is chosen by hand only: the automatic selection leaves the cable alone"));
 const EXCHANGE_ENDS: Param = optional("exchange_ends", Kind::Bool, tr_const!("Source and target of the cable are the other way round than cable_end_rules says"));
+const CONNECTED_DEVICES: Param = optional("connected_devices", Kind::Bool, tr_const!("The reports of the cable show the devices behind the plugs at its ends instead of the plug pins"));
 const GENERATED: Param = optional("cables", Kind::Str, tr_const!("Only these cables (tags, separated by blanks)"));
 const MEDIA: Param = optional("media", Kind::Str, tr_const!("What the line bundles: cable, conduit, pipe, hose or busbar; the cores of a pipe or hose line carry hoses"));
 const CABLE_TYPE: Param = optional("cable_type", Kind::Str, tr_const!("Cable type, e.g. H07RN-F"));
@@ -1890,7 +1891,8 @@ fn cable_part(prj: &mut Project, number: &str) -> Result<Part, String> {
 fn cable_json(prj: &Project, c: &Cable) -> Value {
     let wires = prj.pages.iter().flat_map(|page| &page.wires).filter(|w| w.cable == c.tag).count();
     json!({ "cable": c.tag, "cable_type": c.cable_type, "cores": c.cores, "cross_section": c.cross_section, "rated_voltage": cable_voltage::rating(prj, c).0, "length_m": c.length, "fixed_length": c.length_known(prj),
-            "part": c.part, "description": c.description, "media": c.media.key(), "wires": wires, "generated": c.generated, "manual_part": c.manual_part, "exchange_ends": c.exchange_ends })
+            "part": c.part, "description": c.description, "media": c.media.key(), "wires": wires, "generated": c.generated, "manual_part": c.manual_part, "exchange_ends": c.exchange_ends,
+            "connected_devices": c.connected_devices })
 }
 
 fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
@@ -1899,10 +1901,11 @@ fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
     for c in &conns {
         of.entry(&c.cable).or_default().push(c);
     }
+    let shown = cable_ends::Shown::new(prj, &conns);
     Ok(prj.cables.iter().map(|c| {
         let mut out = cable_json(prj, c);
         let list = cable_ends::connections_of(prj, of.get(c.tag.as_str()).into_iter().flatten().copied(), &c.tag);
-        let [source, target] = cable_ends::devices(prj, &list);
+        let [source, target] = shown.devices(&c.tag, &list);
         (out["source"], out["target"]) = (json!(source), json!(target));
         out
     }).collect())
@@ -1915,6 +1918,9 @@ fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
     }
     if let Some(on) = a.value("exchange_ends").and_then(Value::as_bool) {
         prj.cables[index].exchange_ends = on;
+    }
+    if let Some(on) = a.value("connected_devices").and_then(Value::as_bool) {
+        prj.cables[index].connected_devices = on;
     }
     if let Some(on) = a.value("fixed_length").and_then(Value::as_bool) {
         let tag = prj.cables[index].tag.clone();

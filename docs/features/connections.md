@@ -532,6 +532,9 @@ first connection counts. A project from before these rules has none, so its repo
 *Default rules* (`cable_end_rules --default true`) takes those of a new project. The table belongs to the project and goes along with a settings scheme.
 *Exchange source and target* in the context menu of a cable in the cable navigator
 (`set_cable --exchange_ends true`) turns one cable round. The connections themselves keep their source.
+*Show connected devices instead of plug pins* there (`set_cable --connected_devices true`) makes the cable,
+terminal and plug reports name the devices behind the plugs at the ends of the cable, also through further plugs. A plug with
+nothing connected behind it, or only another cable, is shown as it is. Cable and connections stay unchanged.
 
 ## Wire numbers
 

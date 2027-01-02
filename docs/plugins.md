@@ -1057,6 +1057,7 @@ parts of the generated cables from it (`cables`, `manual`: those made by hand to
 `cable_end_rules` shows and sets the rules that say which end of a cable is its source (`rules`: objects with
 `by`, one of `terminal`, `structure`, `letters` and `tag`, `letters` and `end`; `default`); `set_cable` with
 `exchange_ends` turns one cable round, and `list_cables` gives the devices at its `source` and `target`.
+With `connected_devices` (`set_cable`) these and the cable, terminal and plug reports show the devices behind the plugs at its ends.
 `generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 `cable_length_unit` (`unit`: `m` or `ft`) shows and sets the unit the window *Cables* and the reports of cables show lengths in; commands take and give metres.

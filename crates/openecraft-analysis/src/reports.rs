@@ -2,7 +2,7 @@
 //! entries. The derived data they read is [`openecraft_core::analysis::Analysis`], the project
 //! checks are in [`crate::checks`].
 
-use openecraft_core::cable_ends::connections_of;
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -72,7 +72,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::DeviceList => device_list::device_list(prj, idx, &openecraft_core::tables::ViewUnits::new()),
         ReportKind::BillOfMaterials => bom(prj, idx, an, &an.ends),
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
-        ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
+        ReportKind::PlugDiagram => plug_diagram(prj, netlist, open, conns),
         ReportKind::ConnectionList => connection_list(prj, netlist, open, conns),
         ReportKind::RevisionOverview => revision_overview(prj),
         ReportKind::PotentialList => potential_list(prj, netlist),
@@ -301,10 +301,10 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         )),
         // The locations of the pins count the columns: a scope of its own, as for the connection list.
         ReportKind::PlugDiagram => Some((
-            vec![Pages, Rest, Netlist, Open],
+            vec![Pages, Rest, Netlist, Open, Connections],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
-                Ok(openecraft_core::frame::with_column_offsets(&prj, || plug_diagram(&prj, rd.netlist(), rd.open())))
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || plug_diagram(&prj, rd.netlist(), rd.open(), rd.connections())))
             }),
         )),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
@@ -1210,7 +1210,7 @@ fn address_at(addresses: &Addresses, nl: &Netlist, id: u64) -> String {
     nl.pin_net.get(&(id, 0)).and_then(|n| addresses.get(n)).cloned().unwrap_or_default()
 }
 
-fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
+fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let drawn = openecraft_core::netlist::as_drawn(prj, nl);
     let nl = &*drawn;
     let mut t = Table::with_widths(&[
@@ -1225,8 +1225,9 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
     ]);
     t.other_tag_columns = vec![0, 2, 3];
     let addresses = addresses_by_net(prj, nl);
+    let shown = Shown::new(prj, conns);
     for plug in openecraft_core::plugs::plug_tags(prj) {
-        for r in openecraft_core::plugs::rows(prj, &plug, nl, open) {
+        for r in openecraft_core::plugs::rows_showing(prj, &plug, nl, open, &shown) {
             let target = r.pins.first().map(|p| (p.page, p.id));
             let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
             t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text, address], target);
@@ -1351,14 +1352,13 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Description"), 2.0),
     ]);
     t.other_tag_columns = vec![0, 5, 6];
+    let shown = Shown::new(prj, conns);
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
-        let ends = |f: fn(&Connection) -> PinRef| {
-            let mut v: Vec<String> = used.iter().map(|c| device_of(prj, f(c))).collect();
+        let [from, to] = shown.devices(&cable.tag, &used).map(|mut v| {
             v.sort_by(|a, b| natural_cmp(a, b));
-            v.dedup();
             v.join(", ")
-        };
+        });
         let cores: BTreeSet<&str> = used.iter().map(|c| c.core.as_str()).collect();
         let target = used.first().map(|c| (c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
         // Bus cables: all cores, ends at the ports.
@@ -1369,7 +1369,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
         let (from, to, cores_used) = if used.is_empty() && !links.is_empty() {
             (port_ends(|c| &c.a), port_ends(|c| &c.b), cable.core_list().len())
         } else {
-            (ends(|c| c.a), ends(|c| c.b), cores.len())
+            (from, to, cores.len())
         };
         t.push(
             vec![
@@ -1399,6 +1399,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire no."), 0.8),
         ("Cross-section", 0.9),
     ]);
+    let shown = Shown::new(prj, conns);
     t.other_tag_columns = vec![0, 2, 3];
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
@@ -1430,8 +1431,8 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                     vec![
                         cable.tag.clone(),
                         core.clone(),
-                        pin_designation(prj, c.a),
-                        pin_designation(prj, c.b),
+                        shown.designation(&c.cable, c.a),
+                        shown.designation(&c.cable, c.b),
                         c.potential.clone(),
                         c.number.clone(),
                         cs,

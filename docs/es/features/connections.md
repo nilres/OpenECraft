@@ -573,6 +573,10 @@ conexión. Un proyecto anterior a estas reglas no tiene ninguna, así que sus in
 *Reglas predeterminadas* (`cable_end_rules --default true`) toma las de un proyecto nuevo. La tabla pertenece al proyecto y acompaña a un esquema de ajustes.
 *Intercambiar origen y destino* en el menú contextual de un cable en el navegador de cables
 (`set_cable --exchange_ends true`) da la vuelta a un solo cable. Las conexiones mismas conservan su origen.
+*Mostrar los aparatos conectados en lugar de los pines* en el mismo lugar (`set_cable --connected_devices true`)
+hace que los informes de cables, regleteros y conectores nombren los aparatos detrás de los conectores de los extremos del cable, también a
+través de otros conectores. Un conector sin nada conectado detrás, o solo con otro cable, se muestra tal cual. El
+cable y las conexiones no cambian.
 
 ## Números de hilo
 

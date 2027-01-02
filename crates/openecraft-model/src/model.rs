@@ -3813,6 +3813,9 @@ pub struct Cable {
     /// Source and target are the other way round than the rules say ([`WireSettings::cable_ends`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub exchange_ends: bool,
+    /// Its reports show the devices behind the plugs at its ends instead of the plug pins.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub connected_devices: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,

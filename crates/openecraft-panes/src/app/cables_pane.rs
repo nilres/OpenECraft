@@ -342,6 +342,7 @@ fn choice_boxes(ui: &mut egui::Ui, c: &Cable, why: Option<&str>, command: &mut O
     for (on, key, text, hint) in [
         (c.manual_part, "manual_part", tr("Choose the part by hand only"), tr("Select cable parts leaves this cable alone")),
         (c.exchange_ends, "exchange_ends", tr("Exchange source and target"), tr("The other way round than the rules for cables say; the reports of the cable follow")),
+        (c.connected_devices, "connected_devices", tr("Show connected devices instead of plug pins"), tr("The reports of the cable name the devices behind the plugs at its ends")),
     ] {
         let mut set = on;
         if ui.checkbox(&mut set, text).on_hover_text(hint).on_disabled_hover_text(why.unwrap_or_default()).clicked() {

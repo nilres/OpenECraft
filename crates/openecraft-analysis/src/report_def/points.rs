@@ -3,7 +3,7 @@
 
 use super::{measured, text_value, DerivedRows, Target};
 use crate::reports::{pin_place, sorted_cables};
-use openecraft_core::cable_ends::connections_of;
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::format_lang::Value;
 use openecraft_core::model::{natural_cmp, Project, StripReport};
 use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
@@ -22,6 +22,7 @@ struct Points<'a> {
     prj: &'a Project,
     /// The connections at each connection point with their other end, in the order of the connection list.
     at: HashMap<PinRef, Vec<(PinRef, &'a Connection)>>,
+    shown: Shown<'a>,
     rows: Vec<(Vec<Value>, Target)>,
 }
 
@@ -34,7 +35,7 @@ impl<'a> Points<'a> {
                 at.entry(c.b).or_default().push((c.a, c));
             }
         }
-        Points { kind, prj, at, rows: Vec::new() }
+        Points { kind, prj, at, shown: Shown::new(prj, conns), rows: Vec::new() }
     }
 
     /// The rows of one connection point with the cells `lead`; `sides` are its pins, each with its side if the kind
@@ -45,16 +46,22 @@ impl<'a> Points<'a> {
         let before = self.rows.len();
         for (pin, side) in sides {
             for (other, c) in self.at.get(pin).into_iter().flatten() {
+                let ends = self.shown.end(&c.cable, *other);
+                let joined = |name: fn(&Project, PinRef) -> String| {
+                    let mut v: Vec<String> = ends.iter().map(|at| name(prj, *at)).collect();
+                    v.dedup();
+                    v.join(", ")
+                };
                 let mut cells = lead.to_vec();
                 cells.extend(side.iter().flat_map(|(name, code)| [text_value(name), text_value(code)]));
                 cells.extend([
-                    text_value(&pin_designation(prj, *other)),
+                    text_value(&joined(pin_designation)),
                     text_value(&c.number),
                     text_value(&c.cable),
                     text_value(&c.core),
                     text_value(&c.color),
                     text_value(&c.cross_section),
-                    text_value(&pin_place(prj, *other)),
+                    text_value(&joined(pin_place)),
                 ]);
                 cells.extend_from_slice(tail);
                 self.rows.push((cells, target(*pin)));
@@ -169,6 +176,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
     for c in conns {
         of_cable.entry(&c.cable).or_default().push(c);
     }
+    let shown = Shown::new(prj, conns);
     let mut rows = Vec::new();
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, of_cable.get(cable.tag.as_str()).into_iter().flatten().copied(), &cable.tag);
@@ -202,7 +210,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
             for c in used.iter().filter(|c| c.core == core) {
                 reserve = false;
                 let leads = Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
-                push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
+                push(&shown.designation(&c.cable, c.a), &shown.designation(&c.cable, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
             }
             if reserve {
                 push("", "", "", tr("Reserve"), "", true, None);

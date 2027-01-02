@@ -5,6 +5,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
+use crate::cable_ends::Shown;
 use crate::netlist::{pin_designation, Netlist};
 use crate::parts::{self, FnKind, Part, PartRef, PartRole, PartsDb, PinSide};
 use crate::symbols::{Func, PinKind};
@@ -213,13 +214,14 @@ pub struct Row {
     pub function_text: String,
 }
 
-fn targets(prj: &Project, open: &Netlist, ends: &[(u64, usize)], own: &[(usize, usize)]) -> String {
+fn targets(prj: &Project, open: &Netlist, ends: &[(u64, usize)], own: &[(usize, usize)], shown: &Shown) -> String {
     let mut v: Vec<String> = ends
         .iter()
         .filter_map(|e| open.pin_net.get(e))
         .flat_map(|&n| open.nets[n].pins.iter())
         .filter(|p| !own.contains(&(p.page, p.sym)))
-        .map(|p| pin_designation(prj, *p))
+        .flat_map(|p| shown.on_net(*p, own))
+        .map(|p| pin_designation(prj, p))
         .collect();
     v.sort_by(|a, b| natural_cmp(a, b));
     v.dedup();
@@ -229,18 +231,24 @@ fn targets(prj: &Project, open: &Netlist, ends: &[(u64, usize)], own: &[(usize, 
 /// Plug diagram rows: one per pin designation in plug order, those of the definition no symbol
 /// shows among them; for a plug without defined pins then the unused pins of the plug parts. `nl`: potentials, `open`: plug sides apart.
 pub fn rows(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
+    rows_showing(prj, plug, nl, open, &Shown::new(prj, &[]))
+}
+
+/// [`rows`] with the ends of cables as `shown` has them, for the reports.
+pub fn rows_showing(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist, shown: &Shown) -> Vec<Row> {
     let mates = mating_plug(prj, plug).map(|o| pins(prj, &o)).unwrap_or_default();
-    rows_of(prj, plug, &pins(prj, plug), &mates, nl, open)
+    rows_of(prj, plug, &pins(prj, plug), &mates, [nl, open], shown)
 }
 
 /// The rows of every plug by tag, each as [`rows`] gives them: the pages are read once for all plugs.
 pub fn all_rows(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(String, Vec<Row>)> {
+    let shown = Shown::new(prj, &[]);
     let by_plug = pins_by_plug(prj);
     let of = |plug: &str| by_plug.get(plug).map(Vec::as_slice).unwrap_or_default();
     plug_tags(prj)
         .into_iter()
         .map(|plug| {
-            let rows = rows_of(prj, &plug, of(&plug), mating_plug(prj, &plug).as_deref().map(of).unwrap_or_default(), nl, open);
+            let rows = rows_of(prj, &plug, of(&plug), mating_plug(prj, &plug).as_deref().map(of).unwrap_or_default(), [nl, open], &shown);
             (plug, rows)
         })
         .collect()
@@ -289,6 +297,7 @@ pub struct SideRow {
 /// The sides of the pins of the plugs `keep` takes, plug by plug in plug order, the male side of a pin
 /// first; the unused pins of the plug parts among them. The pages are read once for all plugs.
 pub fn sides(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(&str) -> bool) -> Vec<SideRow> {
+    let shown = Shown::new(prj, &[]);
     let by_plug = pins_by_plug(prj);
     let of = |plug: &str| by_plug.get(plug).map(Vec::as_slice).unwrap_or_default();
     let mut out = Vec::new();
@@ -298,7 +307,7 @@ pub fn sides(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(&str) ->
         let own: Vec<(usize, usize)> = all.iter().chain(mates).map(|p| (p.page, p.sym)).collect();
         let kinds = PinKinds::of(prj, &plug, all);
         let housings = housings(prj, &plug);
-        for r in rows_of(prj, &plug, all, mates, nl, open) {
+        for r in rows_of(prj, &plug, all, mates, [nl, open], &shown) {
             let kind = kinds.get(&r.label);
             for side in PinSide::ALL.into_iter().filter(|s| kind == PinKind::Pair || kind == pin_kind_of(*s)) {
                 let pins: Vec<Pin> = r.pins.iter().filter(|p| shows(p.kind, side)).cloned().collect();
@@ -314,7 +323,7 @@ pub fn sides(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(&str) ->
                     open: r.open.filter(|k| shows(*k, side)),
                     housing: housings.iter().filter(|(_, g)| kind != PinKind::Pair || g.is_none_or(|g| g == side)).map(|(n, _)| n.clone()).collect(),
                     contacts: contacts_on(prj, &plug, &r.label).filter(|c| contact_side(prj, c, kind) == side).map(|c| c.number.clone()).collect(),
-                    connected: targets(prj, open, &ends, &own),
+                    connected: targets(prj, open, &ends, &own, &shown),
                     potential: ends.first().and_then(|e| nl.pin_net.get(e)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
                     text: first.map(|(page, s)| crate::text::function_text(prj, page, s).replace('\n', " ")).unwrap_or_default(),
                     location: locations.join(", "),
@@ -405,7 +414,7 @@ fn contact_side(prj: &Project, r: &PartRef, kind: PinKind) -> PinSide {
 }
 
 /// [`rows`] of a plug with the pins `all` and those of its counterpart (`mates`), both in plug order.
-fn rows_of(prj: &Project, plug: &str, all: &[Pin], mates: &[Pin], nl: &Netlist, open: &Netlist) -> Vec<Row> {
+fn rows_of(prj: &Project, plug: &str, all: &[Pin], mates: &[Pin], [nl, open]: [&Netlist; 2], shown: &Shown) -> Vec<Row> {
     let own: Vec<(usize, usize)> = all.iter().chain(mates).map(|p| (p.page, p.sym)).collect();
     let mut out = Vec::new();
     let open_pins = open_of(prj, plug, all);
@@ -427,8 +436,8 @@ fn rows_of(prj: &Project, plug: &str, all: &[Pin], mates: &[Pin], nl: &Netlist, 
         let mut locations: Vec<String> = pins.iter().map(|p| crate::frame::reference(prj, p.page, prj.pages[p.page].symbols[p.sym].pos)).collect();
         locations.dedup();
         out.push(Row {
-            socket: targets(prj, open, &socket, &own),
-            pin: targets(prj, open, &pin, &own),
+            socket: targets(prj, open, &socket, &own, shown),
+            pin: targets(prj, open, &pin, &own, shown),
             potential: first.and_then(|s| nl.pin_net.get(&(s.id, 0))).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: locations.join(", "),
             function_text: match first {

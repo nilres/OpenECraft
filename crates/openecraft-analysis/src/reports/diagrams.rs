@@ -5,7 +5,8 @@ use super::kept::Changed;
 use super::Table;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::cable_ends::Shown;
+use openecraft_core::netlist::{Connection, Netlist, PinRef};
 use openecraft_core::panel::ItemKind;
 use openecraft_core::sizing::{self, FeedSides};
 use openecraft_i18n::tr_const;
@@ -132,6 +133,8 @@ impl ByPin {
 pub(super) struct Wired<'a> {
     pub(super) conns: &'a [Connection],
     pub(super) by_pin: &'a ByPin,
+    /// The ends of cables as the reports show them.
+    pub(super) shown: &'a Shown<'a>,
 }
 
 impl<'a> Wired<'a> {
@@ -166,7 +169,7 @@ pub(super) fn terminal_extras(prj: &Project, conns: &Wired, strip: &str, r: &ope
             .into_iter()
             .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
             .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
-            .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+            .map(|(other, c)| [conns.shown.designation(&c.cable, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
             .collect::<Vec<_>>()
             .join(", ")
     };
