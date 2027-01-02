@@ -3,6 +3,7 @@
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
 (part not in project – synchronize parts)	(articolul nu este în proiect – sincronizați articolele)
+- - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -2802,6 +2803,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
+Without a node: {}	Fără nod: {}
 Word document	Document Word
 Working line	Conductă de lucru
 Workshop, fine work	Atelier, lucrări fine

@@ -3,6 +3,7 @@
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
 (part not in project – synchronize parts)	(brak artykułu w projekcie – zsynchronizuj artykuły)
+- - closes a loop, not to scale	- - zamyka pętlę, nie w skali
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
 10 · Pump room	10 · Pompownia
@@ -2821,6 +2822,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Wewnątrz szeregu, wolnostojąca
 Within a suite, wall mounted	Wewnątrz szeregu, montaż naścienny
 Within a suite, wall mounted, roof covered	Wewnątrz szeregu, montaż naścienny, dach zakryty
+Without a node: {}	Bez węzła: {}
 Word document	Dokument programu Word
 Working line	Przewód roboczy
 Workshop, fine work	Warsztat, prace precyzyjne

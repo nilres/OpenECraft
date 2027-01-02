@@ -3,6 +3,7 @@
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
 (part not in project – synchronize parts)	(parça projede yok – parçaları eşitleyin)
+- - closes a loop, not to scale	- - bir döngüyü kapatır, ölçekli değil
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
 10 · Pump room	10 · Pompa odası
@@ -2814,6 +2815,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Dizi içinde, serbest duran
 Within a suite, wall mounted	Dizi içinde, duvara monte
 Within a suite, wall mounted, roof covered	Dizi içinde, duvara monte, üstü kapalı
+Without a node: {}	Düğümsüz: {}
 Word document	Word belgesi
 Working line	Çalışma hattı
 Workshop, fine work	Atölye, hassas iş

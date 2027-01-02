@@ -3,6 +3,7 @@
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
 (part not in project – synchronize parts)	(osa ei ole projektissa – synkronoi osat)
+- - closes a loop, not to scale	- - sulkee silmukan, ei mittakaavassa
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
 10 · Pump room	10 · Pumppuhuone
@@ -4195,6 +4196,7 @@ Within a suite, wall mounted, roof covered	Rivin sisällä, seinäasennus, katto
 Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}	Ilman bittileveyttä aloitusbitti on jokin tavun biteistä 0–7, ei {}
 Without a branch a commit would belong to none and get lost: switch to a branch with git, then commit here	Ilman haaraa commit ei kuuluisi mihinkään ja katoaisi: vaihda haaraan gitillä ja commitoi sitten täällä
 Without a branch there is no pull request: create a branch first	Ilman haaraa ei voi luoda pull requestia: luo haara ensin
+Without a node: {}	Ilman solmua: {}
 Without sensor / actuator search	Ilman anturi-/toimilaitehakua
 Word document	Word-asiakirja
 Working line	Työlinja
