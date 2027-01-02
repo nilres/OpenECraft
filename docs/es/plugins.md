@@ -1224,6 +1224,8 @@ el ajuste `project.part_currency` elige la moneda que muestran los informes y la
 `components`, `graphics` y `lifecycle`. Un área se toma completa; los números y el fabricante se conservan. La
 respuesta da `changed` (`part`, `areas`). `compare_parts` da de 2 a 10 `parts` valor por valor como `rows` (`field`,
 `area`, `key` de un valor técnico, `values` en el orden de los artículos, `differs`), con `differences` solo los que difieren.
+`copy_project_part` hace del artículo `part` un artículo nuevo `to` y copia también sus `variants` (o `all_variants`):
+pertenecen a la copia, y la respuesta tiene sus números nuevos.
 
 `set_part_macro` da a un artículo del proyecto las macros de su fabricante (`native_macro` de los datos del
 artículo): `macro` es una macro de ventana en JSON, `panel_macro` el nombre de una macro 3D del proyecto con un
