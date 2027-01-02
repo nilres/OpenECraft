@@ -327,3 +327,46 @@ fn the_place_of_a_device_goes_by_the_types_of_its_pages() {
     prj.pages[1].symbols.push(coil);
     assert_eq!(device_place(&prj, "-K6").map(|(page, _)| page), Some(2));
 }
+
+/// Roadmap F07.4: each switch of the reference format changes every reference at once.
+#[test]
+fn the_format_of_cross_references_is_a_project_setting() {
+    let mut prj = Project::new_default();
+    (prj.pages[0].name, prj.pages[0].function, prj.pages[0].location) = ("3".into(), "A1".into(), "CAB1".into());
+    openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, 1);
+    (prj.pages[1].name, prj.pages[1].function, prj.pages[1].location) = ("7".into(), "A1".into(), "CAB2".into());
+    prj.xref.row = true;
+    let middle = openecraft_core::frame::page_frame(&prj, 0).area().center();
+    let to = |prj: &Project, page: usize, from: usize| openecraft_core::index::Loc { page, sym_id: 1, pos: middle }.reference_from(prj, from);
+    let plain = to(&prj, 0, 0);
+    let place = plain.strip_prefix("/3.").expect("page, then column and row").to_string();
+    let (column, row) = place.split_once('.').unwrap();
+    assert_eq!(to(&prj, 1, 0), format!("=A1+CAB2/7.{place}"));
+    let with = |set: &dyn Fn(&mut openecraft_core::model::CrossRefs)| {
+        let mut p = prj.clone();
+        set(&mut p.xref);
+        p
+    };
+    assert_eq!(to(&with(&|x| x.format.parentheses = true), 0, 0), format!("({plain})"));
+    assert_eq!(to(&with(&|x| x.format.row_first = true), 0, 0), format!("/3.{row}.{column}"));
+    let omit = with(&|x| x.format.omit_same_page = true);
+    assert_eq!((to(&omit, 0, 0), to(&omit, 1, 0)), (format!(".{place}"), format!("=A1+CAB2/7.{place}")));
+    let differing = with(&|x| x.format.differing_aspects = true);
+    assert_eq!(to(&differing, 1, 0), format!("+CAB2/7.{place}"));
+    // Without an aspect the page of the reference has, the rest would name another page.
+    let mut less = differing.clone();
+    less.pages[1].function.clear();
+    assert_eq!(to(&less, 1, 0), format!("+CAB2/7.{place}"));
+    less.pages[1].location = "CAB1".into();
+    assert_eq!(to(&less, 1, 0), format!("+CAB1/7.{place}"));
+    // A structure always shown is shown in full.
+    less.xref.structure = XrefStructure::Always;
+    assert_eq!(to(&less, 1, 0), format!("+CAB1/7.{place}"));
+    assert_eq!(to(&less, 0, 0), format!("=A1+CAB1{plain}"));
+    let mut prefixed = with(&|x| drop(x.format.prefixes.insert("overview".into(), "OV".into())));
+    assert_eq!(to(&prefixed, 0, 0), plain);
+    prefixed.pages[1].kind = PageKind::Overview;
+    assert_eq!(to(&prefixed, 1, 1), format!("OV7.{place}"));
+    // Lists keep the form that names the place without a page to stand on.
+    assert!(openecraft_core::index::Loc { page: 0, sym_id: 1, pos: middle }.reference(&with(&|x| x.format.omit_same_page = true)).starts_with("=A1+CAB1/3."));
+}
