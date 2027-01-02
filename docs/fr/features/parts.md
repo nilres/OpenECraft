@@ -397,10 +397,15 @@ Le volet *Nomenclature* liste chaque article avec sa quantité telle que le rapp
 non groupé ou par fabricant, groupe de produits, structure ou emplacement des appareils. Un
 clic sur le titre d'une colonne la trie. Un clic sur un numéro d'article montre ses appareils
 sous la liste : on y change la quantité, on remplace l'article, et un clic sur le repère mène à
-l'appareil sur sa page ou dans l'implantation d'armoire. Les câbles, les enveloppes, le
-matériel de câblage et de repérage y sont nommés sans quantité modifiable ; un câble au mètre
-sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou les
-espaces se nomment entre eux. Commande : `list_bill_of_materials`.
+l'appareil sur sa page ou dans l'implantation d'armoire. Les enveloppes, plans de montage,
+accessoires, rails, goulottes et jeux de barres de l'implantation et les câbles qui ont besoin de
+l'article y ont aussi des lignes : un clic mène à l'emplacement, et l'article y est remplacé. Leur
+quantité découle du projet et ne se modifie pas ; en la pointant, on voit de quoi. Les articles qui
+découlent du système et de la taille d'une enveloppe, comme les panneaux latéraux, se modifient sur
+l'enveloppe. Les faisceaux, le matériel de câblage et de repérage sont seulement nommés ; un câble
+au mètre sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou
+les espaces se nomment entre eux. Commandes : `list_bill_of_materials`, et pour les emplacements
+`set_panel_item`, `set_enclosure`, `set_mounting_plane` et `apply_cable_part`.
 
 *Grouper par* dans ce volet fait de la liste un arbre : choisissez fabricant, groupe de produits,
 structure ou emplacement, ajoutez des niveaux avec *Puis par…* (emplacement, puis fabricant), ou
@@ -434,7 +439,8 @@ comme les câbles, les armoires et le câblage. Exports : `bill_quantities_csv`,
 *Articles sans appareil* dans ce volet montre, à la place de la nomenclature, les articles du
 projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'implantation
 n'utilise. Glissé par son numéro sur une page de schéma, un article y devient un appareil.
-Commandes : `list_parts_without_device`, `place_part`.
+Le menu d'un article (clic droit) le montre dans la gestion des articles ou le retire du projet.
+Commandes : `list_parts_without_device`, `place_part`, `delete_project_part`.
 
 **Articles surveillés** (onglet *Appareils*, un volet) : les articles que le projet doit utiliser, saisis avant ou pendant
 le dessin du schéma, chacun avec le nombre autorisé, la partie de l'installation et une description. Un article peut avoir
