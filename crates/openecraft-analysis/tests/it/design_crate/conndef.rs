@@ -595,6 +595,30 @@ fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing()
     assert_eq!(conndef::orphans(&prj).len(), 1);
 }
 
+/// With one number per wire a net has several connections: each has a description of its own, the colour is that of all.
+#[test]
+fn numbered_per_wire_a_description_stays_with_its_connection() {
+    let mut prj = Project::default();
+    let at: Vec<P> = [60.0, 100.0, 140.0].map(|x| sym(&mut prj, "coil", p(x, 80.0))).map(|id| pins(&prj, id)[0]).to_vec();
+    let wires = [wire(&mut prj, at[0], at[1]), wire(&mut prj, at[1], at[2])];
+    prj.wire_numbering.per = NumberPer::Wire;
+    let set = |prj: &mut Project, line: u64, change: conndef::Change| {
+        let open = Netlist::build(prj, false);
+        assert!(conndef::set_values(prj, &open, line, &change));
+    };
+    let described = |text: &str| conndef::Change { description: Some(text.into()), ..Default::default() };
+    let of = |prj: &Project| wires.map(|w| prj.pages[0].conn_defs.iter().filter(|c| c.line == w).map(|c| format!("{} {}", c.description, c.color)).collect::<Vec<_>>());
+    set(&mut prj, wires[1], described("second"));
+    assert_eq!(of(&prj), [vec![], vec!["second ".to_string()]]);
+    set(&mut prj, wires[0], described("first"));
+    assert_eq!(of(&prj), [vec!["first ".to_string()], vec!["second ".to_string()]]);
+    set(&mut prj, wires[0], conndef::Change { color: Some("RD".into()), ..described("") });
+    assert_eq!(of(&prj), [vec![" RD".to_string()], vec!["second RD".to_string()]]);
+    set(&mut prj, wires[0], conndef::Change { length: Some(2.5), ..Default::default() });
+    let lengths = wires.map(|w| prj.pages[0].conn_defs.iter().filter(|c| c.line == w).map(|c| c.length).collect::<Vec<_>>());
+    assert_eq!(lengths, [vec![2.5], vec![0.0]], "the length too");
+}
+
 /// F06.6: the wire type goes onto the wires, the part and the length are read from the point; a second
 /// point that says something else is reported, and a save keeps them.
 #[test]
@@ -644,6 +668,61 @@ fn a_length_on_a_shared_wire_is_left_out() {
     assert!(all.iter().all(|c| c.length == 0.0 && c.part == "LAPP.4520"), "{all:?}");
 }
 
+/// A plan without a cable, taken over by its drawing, leaves the wire the core of its cable.
+#[test]
+fn a_plan_taken_over_keeps_the_cable_of_the_wire() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    wire(&mut prj, a, b);
+    prj.pages[0].wires[0].set_cable("-W1".to_string());
+    prj.pages[0].wires[0].core = "1".into();
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), color: "RD".into(), ..Default::default() });
+    assert_eq!(conndef::adopt_plans(&mut prj, None), 1);
+    let w = &prj.pages[0].wires[0];
+    assert_eq!((w.cable.as_str(), w.color.as_str()), ("-W1", "RD"));
+}
+
+/// An unplaced connection that is a core of a cable gives the wire it is placed on that core.
+#[test]
+fn a_plan_placed_on_a_wire_brings_its_cable_core() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let id = prj.new_id();
+    let mut plan = ConnDef { id, from: Some(conndef::PinKey(top, 0)), to: Some(conndef::PinKey(lamp, 1)), core: "2".into(), ..Default::default() };
+    plan.set_cable("-W1");
+    prj.pages[0].conn_defs.push(plan);
+    let open = Netlist::build(&prj, false);
+    let placed = conndef::place(&mut prj, &open, id, 0, line, p(40.0, 60.0)).unwrap();
+    let cd = the_point(&prj, placed);
+    assert_eq!((cd.cable.as_str(), cd.core.as_str()), ("-W1", "2"));
+    assert_eq!(prj.pages[0].wires.iter().find(|w| w.id == line).unwrap().cable, "-W1");
+    assert!(!prj.pages[0].conn_defs.iter().any(|c| c.id == id), "it is drawn now");
+}
+
+/// A point that takes an unplaced connection keeps its own length where that one has none.
+#[test]
+fn a_plan_without_a_length_leaves_that_of_the_point() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let there = point(&mut prj, p(40.0, 60.0), "");
+    prj.pages[0].conn_defs[0].length = 3.0;
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 0)), to: Some(conndef::PinKey(lamp, 1)), color: "RD".into(), ..Default::default() });
+    let open = Netlist::build(&prj, false);
+    assert_eq!(conndef::place(&mut prj, &open, id, 0, line, p(40.0, 60.0)), Ok(there), "the point there takes it");
+    let cd = the_point(&prj, there);
+    assert_eq!((cd.color.as_str(), cd.length), ("RD", 3.0));
+}
+
 /// Three horizontal wires, 10 mm apart, each between two coils' worth of nothing: three connections.
 fn three_wires() -> Project {
     let mut prj = Project::default();
@@ -683,4 +762,17 @@ fn a_line_through_a_joint_places_one_point() {
     let found = conndef::crossings(&prj.pages[0], &open, p(96.0, 36.0), p(104.0, 44.0));
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].1, p(100.0, 40.0));
+}
+
+/// A planned connection for the number only, placed on a point that gives more: that point takes the number and keeps the rest.
+#[test]
+fn a_planned_number_leaves_the_values_of_the_point_it_is_placed_on() {
+    let mut prj = three_wires();
+    let full = ConnDef { id: 50, line: 1, pos: p(60.0, 40.0), t: 0.5, color: "BU".into(), length: 2.0, ..Default::default() };
+    let plan = ConnDef { id: 51, from: Some(conndef::PinKey(70, 0)), to: Some(conndef::PinKey(71, 0)), number: "7".into(), number_only: true, ..Default::default() };
+    prj.pages[0].conn_defs.extend([full, plan]);
+    let open = Netlist::build(&prj, false);
+    assert_eq!(conndef::place(&mut prj, &open, 51, 0, 1, p(60.0, 40.0)), Ok(50));
+    let left: Vec<_> = prj.pages[0].conn_defs.iter().filter(|c| !c.hidden).map(|c| (c.id, c.number.as_str(), c.color.as_str(), c.length, c.number_only)).collect();
+    assert_eq!(left, [(50, "7", "BU", 2.0, false)]);
 }

@@ -62,7 +62,7 @@ one of its wires is named, and one with drawn targets, jumpers, cables or device
 **Rules for the wiring order**: *Wiring order of nets* in *Connections › Wire crossings…* (`wiring_rules`) says how a net without drawn targets is wired.
 The first rule for the type and the name of its potential counts: *One after the other* with the shortest wires, *All from the first*, or *As drawn*, which
 leaves the net alone, for example a safety circuit whose order is part of the design. *First device* names the device it starts from, such as the bar of the
-protective earth `-XPE*`; *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
+protective earth `-XPE*` (with or without its structure); *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
 them to one net, `order_wiring` to all. The check *Wiring order of nets* reports a net whose order cannot be worked out, for example because a device is not
 placed. An order once worked out stays when devices are moved, until it is worked out again; on a released page it does not change.
 
@@ -154,6 +154,11 @@ cores at their place. Enter or leaving the field takes the cores; a notation tha
 cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
 (`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
 navigator, and the check `cable_cores` reports a pair with a single core.
+
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
 
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
@@ -386,6 +391,13 @@ horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes fr
 with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
+
+## Cutting a section
+
+*Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
+interruption point with the next free number, and the section takes along a point of the same number on a short wire. Pasted on
+another page, it is connected as before, and each point refers to its counterpart. The command `move_circuit_section` does both in
+one step, with a `prefix` for the numbers.
 
 ## Source and target
 

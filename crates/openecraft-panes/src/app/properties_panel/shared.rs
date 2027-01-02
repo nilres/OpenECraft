@@ -2,6 +2,7 @@
 //! all of them in one undo step, or to none when one refuses it.
 
 use super::*;
+use super::super::property_editors_ui::{self, EditorState, Field};
 use crate::jobs::Job;
 use openecraft_core::letter_codes;
 use openecraft_core::properties::{DataType, Group, Object, PropDef};
@@ -15,6 +16,8 @@ pub struct SharedGrids {
     functions: SharedGrid,
     /// The text typed in a field of either card that is not written yet.
     typed: Option<Typed>,
+    /// The property editor of a plugin that is open.
+    editor: EditorState,
 }
 
 #[derive(Default)]
@@ -172,8 +175,16 @@ impl SharedGrid {
     }
 }
 
+/// The property editors of the plugins for the objects of a card.
+struct Editors<'a> {
+    plugins: &'a Plugins,
+    prj: &'a Project,
+    objects: &'a [Object],
+    state: &'a mut EditorState,
+}
+
 /// The list of the card `of` with its filter; the key and the value of an entry made.
-fn grid(ui: &mut egui::Ui, grid: &mut SharedGrid, typed: &mut Option<Typed>, made_of: &MadeOf, of: Of, held: bool) -> Option<(String, String)> {
+fn grid(ui: &mut egui::Ui, grid: &mut SharedGrid, typed: &mut Option<Typed>, made_of: &MadeOf, of: Of, held: bool, editors: &mut Editors) -> Option<(String, String)> {
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut grid.filter).hint_text(tr("Filter")).desired_width(110.0));
         ui.checkbox(&mut grid.filled, tr("With values only"));
@@ -197,7 +208,7 @@ fn grid(ui: &mut egui::Ui, grid: &mut SharedGrid, typed: &mut Option<Typed>, mad
         header.open(all_open.then_some(true)).default_open(matches!(g, Group::General)).show(ui, |ui| {
             ui.add_enabled_ui(!held, |ui| {
                 for row in rows {
-                    if let Some(value) = row_ui(ui, row, &made_of.0, of, typed) {
+                    if let Some(value) = row_ui(ui, row, &made_of.0, of, typed, editors) {
                         made = Some((row.key.clone(), value));
                     }
                 }
@@ -211,7 +222,7 @@ fn grid(ui: &mut egui::Ui, grid: &mut SharedGrid, typed: &mut Option<Typed>, mad
 }
 
 /// The name of a property above its field, so that neither is cut off in a narrow pane; the value entered.
-fn row_ui(ui: &mut egui::Ui, row: &Row, at: &At, of: Of, typed: &mut Option<Typed>) -> Option<String> {
+fn row_ui(ui: &mut egui::Ui, row: &Row, at: &At, of: Of, typed: &mut Option<Typed>, editors: &mut Editors) -> Option<String> {
     let d = &row.def;
     let mut made = None;
     ui.add(egui::Label::new(&row.title).wrap()).on_hover_text(format!("{}\n{}", row.key, d.ty.title()));
@@ -221,6 +232,8 @@ fn row_ui(ui: &mut egui::Ui, row: &Row, at: &At, of: Of, typed: &mut Option<Type
             if row.any && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
                 made = Some(String::new());
             }
+            let field = Field { plugins: editors.plugins, prj: editors.prj, objects: editors.objects, key: &row.key, def: d, value: row.own.as_deref().unwrap_or_default() };
+            made = made.take().or(property_editors_ui::buttons(ui, editors.state, &field));
             if !row.options.is_empty() {
                 made = made.take().or_else(|| choice(ui, row));
                 return;
@@ -329,7 +342,7 @@ impl PropertiesState<'_> {
                 continue;
             }
             let held = self.shared_held(pi, &symbols, of);
-            let SharedGrids { devices, functions, typed } = &mut self.grids.shared;
+            let SharedGrids { devices, functions, typed, editor } = &mut self.grids.shared;
             let (state, title, id) = match of {
                 Of::Devices => (devices, tr_fmt!("Properties of {} devices", count), "shared_devices"),
                 Of::Functions => (functions, tr_fmt!("Properties of {} functions", count), "shared_functions"),
@@ -337,6 +350,7 @@ impl PropertiesState<'_> {
             let objects = of.objects(&symbols);
             state.refresh(ui.ctx(), prj, &made_of, objects.clone());
             ui.add_space(6.0);
+            let mut editors = Editors { plugins: self.plugins, prj, objects: &objects, state: editor };
             let made = ui.push_id(id, |ui| {
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header(ui, &title);
@@ -344,7 +358,7 @@ impl PropertiesState<'_> {
                     if let Some(why) = held.as_deref().filter(|_| ui.is_enabled()) {
                         lock_note(ui, why);
                     }
-                    grid(ui, state, typed, &made_of, of, held.is_some())
+                    grid(ui, state, typed, &made_of, of, held.is_some(), &mut editors)
                 })
             });
             if let Some((key, value)) = made.inner.filter(|_| held.is_none() && ui.is_enabled()) {

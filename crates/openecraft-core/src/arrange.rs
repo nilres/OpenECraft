@@ -101,6 +101,7 @@ pub fn align(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, how: Align) ->
     let before = routing::Before::of(&prj.pages[page], sel);
     let moved = align_items(&prj.symbol_table(), &mut prj.pages[page], sel, how);
     routing::square_wires(prj, page, &before);
+    crate::adoption::after_move(prj, page, sel);
     moved
 }
 
@@ -150,6 +151,7 @@ pub fn distribute(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, horizonta
     let before = routing::Before::of(&prj.pages[page], sel);
     let moved = distribute_items(&prj.symbol_table(), &mut prj.pages[page], sel, horizontal);
     routing::square_wires(prj, page, &before);
+    crate::adoption::after_move(prj, page, sel);
     moved
 }
 
@@ -187,6 +189,11 @@ fn distribute_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, hor
 /// before (devices get new tags, terminals and plug pins new numbers, as when
 /// pasting). Returns the ids of all new items.
 pub fn multiple_copy(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, count: usize, offset: P) -> BTreeSet<u64> {
+    copy_to(prj, page_i, sel, page_i, count, offset, ops::PasteTags::New)
+}
+
+/// [`multiple_copy`] onto the page `to`, with the tags of the devices there already as `tags` says.
+pub fn copy_to(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, to: usize, count: usize, offset: P, tags: ops::PasteTags) -> BTreeSet<u64> {
     let clip = ops::copy_with_data(prj, page_i, sel);
     let b = clip.bounds();
     if !b.is_valid() {
@@ -194,7 +201,7 @@ pub fn multiple_copy(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, coun
     }
     let mut out = BTreeSet::new();
     for k in 1..=count {
-        out.extend(ops::paste(prj, page_i, &clip, b.min + offset * k as f32));
+        out.extend(ops::paste_as(prj, to, &clip, b.min + offset * k as f32, tags).items);
     }
     out
 }
