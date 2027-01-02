@@ -82,6 +82,7 @@ changed: *Keep as manual cables* turns generated ones into such cables, *Delete 
 removes them. Cables shown on released pages stay as they are, and connections that end on a released
 page are left without a cable; the dialog gives their number.
 
+
 **Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
 drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
 existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
@@ -96,6 +97,13 @@ listed as *Not verified*. The list, the spare cores and the voltage of each entr
 project; without a list every cable part is a candidate. *Choose the part by hand only* in the cable
 navigator keeps a cable out of the selection. *Generate cables…* can number the cables and choose
 their parts in the same step. Cables of released pages keep the part they have and are named.
+
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
 
 ## Connection and cable definitions
 

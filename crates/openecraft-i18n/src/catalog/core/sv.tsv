@@ -2,6 +2,7 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+- - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
 10 · Pump room	10 · Pumprum
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Ett PDF/A-dokument tillåter varken lösenord eller skrivskyddad utmatning
 A blind is lowered by 0 to 1 of its window	Ett solskydd är neddraget 0 till 1 av sitt fönster
 A checkpoint needs a name	En kontrollpunkt behöver ett namn
 A column of a view has only a header, a format and a width	En kolumn i en vy har bara en rubrik, ett format och en bredd
@@ -108,6 +110,7 @@ Actuator type	Manöverdonstyp
 Additional page description	Ytterligare sidbeskrivning
 Additional protection by RCDs of at most 30 mA where required	Kompletterande skydd med jordfelsbrytare om högst 30 mA där det krävs
 Address ranges of {} and {} overlap	Adressområdena för {} och {} överlappar
+Address scheme of new PLC stations	Adresschema för nya PLC-stationer
 Address {} is used by {} and {}	Adress {} används av {} och {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar utspänning
@@ -135,6 +138,7 @@ An enclosure cannot be its own template	En kapsling kan inte vara sin egen mall
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An escape route has at least two points	En utrymningsväg har minst två punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En utrymningsväg är {} till {} mm bred; en bredare är en öppen yta eller flera vägar
+An export profile cannot keep a password: everyone who opens the project could read it	En exportprofil kan inte spara ett lösenord: alla som öppnar projektet skulle kunna läsa det
 An observer has to stand in the floor plan of {}	En observatör måste stå i planritningen för {}
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
 An outline has 3 to {} corners, not {}	En kontur har 3 till {} hörn, inte {}
@@ -208,6 +212,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämnings
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
 Bonding {}	Potentialutjämning {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bokmärken efter sidträdet (structure, standard) eller i en grupp per sidtyp (page_type)
 Both ends	Båda ändar
 Bounce time	Studstid
 Brake (electromagnetic)	Broms (elektromagnetisk)
@@ -731,6 +736,7 @@ Fail-safe	Felsäker
 Fan 1-phase	Fläkt 1-fas
 Fan 3-phase	Fläkt 3-fas
 Fan 3-phase, 6 terminals	Fläkt 3-fas, 6 anslutningar
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snabb webbvisning: ett visningsprogram visar sidorna i en PDF på en webbserver utan att först läsa in hela filen
 Feeder 1	Avgång 1
 Feeder 2	Avgång 2
 Ferrule from	Ändhylsa från
@@ -1180,6 +1186,7 @@ Macro {} has version {} and version {} (page {})	Makrot {} har version {} och ve
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: uppdateringsschemat tar bara några av dess rutor, och projektet behåller ett makro per namn. Uppdatera alla dess rutor
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
@@ -1351,6 +1358,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Namn på varje fil med ritningshuvudenas platshållare, / mellan mappar, t.ex. {page.function}/{page.name} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn)
 Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
@@ -1374,7 +1382,6 @@ No connection between {} and {}	Ingen förbindelse mellan {} och {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
 No document embedded - choose a file in the page properties	Inget dokument inbäddat - välj en fil i sidegenskaperna
 No enclosure has a hole or a cutout	Ingen kapsling har ett hål eller ett urtag
-No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayouten.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No furniture and no task area {}	Ingen möbel och inget synuppgiftsområde {}
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
@@ -1437,6 +1444,7 @@ Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
 Not found	Hittades inte
+Not grouped	Inte grupperat
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
@@ -1622,6 +1630,7 @@ Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längr
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
 Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
+Pages as PDF documents (ZIP)	Sidor som PDF-dokument (ZIP)
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Panel 1	Skåp 1
 Panel 2	Skåp 2
@@ -1647,6 +1656,7 @@ Part note	Artikelanmärkning
 Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
+Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
 Partition {}	Skiljevägg {}
@@ -1657,6 +1667,9 @@ Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
 Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
 Passing NO contact, on release	Impulskontakt slutande, vid återgång
 Passive components	Passiva komponenter
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Lösenord som läsprogrammet frågar efter innan PDF-filen öppnas, med bokstäver, siffror och tecken från det engelska tangentbordet; filen krypteras med AES-256 (inte med pdfa)
+Per manufacturer	Per tillverkare
+Per product group	Per produktgrupp
 Performance level (PL)	Prestandanivå (PL)
 Permitted (s)	Tillåten (s)
 Phase (L)	Fasledare (L)
@@ -1711,8 +1724,9 @@ Pollution degree	Föroreningsgrad
 Port size	Anslutningsstorlek
 Port {} has more than {} cables	Port {} har fler än {} kablar
 Port {} is connected more than once	Port {} är ansluten mer än en gång
-Pos	Pos
 Position (mm)	Position (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positionsnummer {} i stycklistan är tilldelat flera artiklar: {}
+Position numbers of the bill of materials	Positionsnummer i stycklistan
 Position of the main function	Huvudfunktionens position
 Position switch NC	Gränslägesbrytare brytande
 Position switch NC LS (JIS)	Lägesbrytare, brytande LS (JIS)
@@ -1989,6 +2003,8 @@ Row without a key not taken: {}	Rad utan nyckel togs inte med: {}
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Row {}: {}	Rad {}: {}
+Rows {} and {} have the same identifier {}	Raderna {} och {} har samma beteckning {}
 Rule check {}	Regelkontroll {}
 Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
@@ -2082,6 +2098,7 @@ Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
 Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
+Several pages would have the same full name: {}. Rename or renumber them first	Flera sidor skulle få samma fullständiga namn: {}. Byt namn på dem eller numrera om dem först
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2291,6 +2308,7 @@ Tank	Tank
 Tanks	Tankar
 Tap	Gängtapp
 Tapped hole	Gängat hål
+Target tracking treats sensors and actuators alike	Målsökningen behandlar givare och ställdon lika
 Task area {}	Synuppgiftsområde {}
 Task areas	Synuppgiftsområden
 Task areas that do not reach their values: {}	Synuppgiftsområden som inte når sina värden: {}
@@ -2334,6 +2352,7 @@ The DXF file is incomplete: its end is missing	DXF-filen är ofullständig: dess
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-filen kan läsas, skrivas ut och kopieras men inte ändras eller kommenteras; läsprogrammen följer regeln, den är inget lås (inte med pdfa)
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
 The PLC has no input or output {}	PLC:n har ingen ingång eller utgång {}
 The SolidCraft design has no bodies	SolidCraft-designen har inga kroppar
@@ -2465,12 +2484,14 @@ The pages were changed after the submission; submit the revision again	Sidorna �
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Lösenordet till en PDF har upp till 127 bokstäver, siffror och tecken från det engelska tangentbordet
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The position numbers would go beyond {}: choose a smaller start or step	Positionsnumren skulle överskrida {}: välj en mindre start eller ett mindre steg
 The program name is longer than {} characters	Programnamnet är längre än {} tecken
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnamnet {} är inget nummer som det första programmets: ange siffror som slut (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
@@ -2487,6 +2508,7 @@ The project has no report blocks	Projektet har inga rapportblock
 The project has several enclosures: name one	Projektet har flera kapslingar: ange en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projektet har positionsnummer för stycklistan, men en artikel saknar nummer eller flera artiklar har samma, så en lista som anger artiklar med deras position är tvetydig. Åtgärd: numrera artiklarna utan nummer i panelen Stycklista, eller ändra ett av numren där.
 The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
 The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
 The project name must not start with a dot	Projektnamnet får inte börja med en punkt
@@ -2531,10 +2553,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Mallen har inget avsnitt
 The template is longer than {} characters	Mallen är längre än {} tecken
 The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
+The text to find must not be empty	Söktexten får inte vara tom
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The turn or the corner radius is not a number	Vridningen eller hörnradien är inget tal
+The update scheme needs a name	Uppdateringsschemat behöver ett namn
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Uppdateringsschemat {} kommer från standarden {}: för att ändra projektets eget tar du bort det från standarden eller tar standarden ur listan
 The view {} has no input named {}	Vyn {} har ingen inmatning med namnet {}
 The wall zone and the distance of the points cannot be negative	Väggzonen och avståndet mellan punkterna kan inte vara negativa
 The weather file has {} of the 8760 hours of a year	Väderfilen har {} av årets 8760 timmar
@@ -2685,6 +2710,8 @@ Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
+Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
+Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2692,6 +2719,7 @@ Unknown tool {}	Okänt verktyg {}
 Unknown type {}	Okänd typ {}
 Unknown use of a room: {}	Okänd användning av ett rum: {}
 Unknown variable {}	Okänd variabel {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Okänd zoom {}: keep, page eller 10 till 1600 procent
 Unused connection points	Oanvända anslutningspunkter
 Upper limit of the setting range	Inställningsområdets övre gräns
 Upstream	Före
@@ -2757,6 +2785,7 @@ Wearing part	Slitdel
 Weld stud	Svetsbult
 Weld studs	Svetsbultar
 Wetted material	Medieberört material
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Vad en länk till en plats på en sida visar: keep (visarens zoom, standard), page (hela sidan) eller en procentsats av ritningens storlek, t.ex. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Vad smutsen lämnar av dagsljuset på glaset är över 0 och högst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det som planritningsbladen ritar bredvid sina rum, t.ex. teckenförklaringar och anmärkningar
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Var {} ledningar som slutar på en hänvisning fortsätter: ingen hänvisning på det andra bladet pekar tillbaka
@@ -2792,6 +2821,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Inom en skåprad, fristående
 Within a suite, wall mounted	Inom en skåprad, väggmonterad
 Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täckt tak
+Without a node: {}	Utan nod: {}
 Word document	Word-dokument
 Working line	Arbetsledning
 Workshop, fine work	Verkstad, finarbete

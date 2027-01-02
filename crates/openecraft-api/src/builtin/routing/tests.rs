@@ -255,6 +255,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("cable_end_rules", json!({ "rules": [{ "by": "letters", "letters": "M", "end": "source" }] }));
     c.step("select_cable_parts", json!({ "manual": true }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
+    c.step("reassign_cores", json!({ "cable": "-W1" }));
     c.step("number_cables", json!({ "start": 10 }));
     c.covers(CTX_COMMANDS);
 }
