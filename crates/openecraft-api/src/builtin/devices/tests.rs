@@ -1513,3 +1513,57 @@ fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
     let bill = run(&mut s, "list_bill_of_materials", json!({ "part": "zz.lamp" })).unwrap();
     assert_eq!(bill[0]["parts"][0]["quantity"].as_f64(), Some(1.0));
 }
+
+#[test]
+fn parts_are_monitored_changed_and_taken_off_the_list() {
+    let mut s = demo_session();
+    let part = s.project().unwrap().devices["-K1"].parts[0].number.clone();
+    assert_eq!(run(&mut s, "set_monitored_part", json!({ "part": part, "section": "Paint shop" })).unwrap()["allowed"], 1);
+    run(&mut s, "set_monitored_part", json!({ "part": part, "allowed": 4 })).unwrap();
+    let list = |s: &mut Session| run(s, "list_monitored_parts", json!({})).unwrap();
+    let found = list(&mut s);
+    let first = &found["entries"][0];
+    assert_eq!((&first["total_allowed"], &first["section"]), (&json!(5), &json!("Paint shop")));
+    assert_eq!(first["spare"].as_f64().unwrap(), 5.0 - first["used"].as_f64().unwrap());
+    assert!(!found["unlisted"].as_array().unwrap().iter().any(|u| u["part"] == part.as_str()));
+    let set = run(&mut s, "set_monitored_part", json!({ "index": 1, "allowed": 0 })).unwrap();
+    assert_eq!((&set["part"], &set["allowed"], &set["section"]), (&json!(part), &json!(0), &json!("Paint shop")), "what is left out stays");
+    let before = s.project().unwrap().to_json();
+    for (name, args) in [("set_monitored_part", json!({})), ("set_monitored_part", json!({ "index": 1, "part": " " })), ("set_monitored_part", json!({ "index": 3, "allowed": 1 })), ("set_monitored_part", json!({ "part": "A", "allowed": -1 })), ("remove_monitored_part", json!({ "index": 0 }))] {
+        assert!(run(&mut s, name, args.clone()).is_err(), "{name} {args}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    run(&mut s, "remove_monitored_part", json!({ "index": 1 })).unwrap();
+    assert_eq!(list(&mut s)["entries"].as_array().unwrap().len(), 1);
+}
+
+/// The table of the export bill_quantities_csv with another quantity of one device that shares its part with a second.
+#[test]
+fn an_edited_quantity_of_the_exported_bill_comes_back_as_one_step() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::DeviceData;
+    use openecraft_core::parts::{Part, PartRef};
+    let (p, mut prj) = setup();
+    prj.parts.push(Part { number: "ZZ-1".into(), ..Default::default() });
+    for (tag, count) in [("-Z81", 2), ("-Z82", 3)] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: "ZZ-1".into(), count, total: true, ..Default::default() }], ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let export = p.exporter("bill_quantities_csv").unwrap();
+    let Export::Text(csv) = (export.run)(&prj, &openecraft_analysis::builtin_analysis(&prj), &Args(&Default::default())).unwrap().content else { panic!("a text") };
+    let row = csv.lines().find(|l| l.contains("-Z82")).unwrap();
+    assert!(row.ends_with(";3;3;yes"), "{row}");
+    let edited = csv.replace(row, &row.replace(";3;3;yes", ";8;3;yes"));
+    let after = step(&p, &prj, "import_bill_quantities", json!({ "text": edited, "dry_run": false }), true, &[]);
+    assert_eq!((after.devices["-Z81"].parts[0].count, after.devices["-Z82"].parts[0].count), (2, 8));
+
+    let mut s = with_project(prj);
+    let before = s.project().unwrap().clone();
+    let dry = run(&mut s, "import_bill_quantities", json!({ "text": edited })).unwrap();
+    assert_eq!((&dry["applied"], &dry["changed"], &dry["ambiguous"]), (&json!(false), &json!(1), &json!(0)));
+    let change = dry["rows"].as_array().unwrap().iter().find(|r| r["key"] == "-Z82 ZZ-1").unwrap();
+    assert_eq!((&change["changes"][0]["old"], &change["changes"][0]["new"]), (&json!("3"), &json!("8")));
+    let same = run(&mut s, "import_bill_quantities", json!({ "text": csv, "dry_run": false })).unwrap();
+    assert_eq!((&same["applied"], &same["changed"]), (&json!(false), &json!(0)));
+    assert!(*s.project().unwrap() == before);
+}
