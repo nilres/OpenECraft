@@ -307,8 +307,10 @@ The parts server has no form library yet	Server dílů zatím nemá knihovnu for
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
 The project server has no project {} for this user	Projektový server nemá pro tohoto uživatele projekt {}
+The scheme {} is of the table {}	Schéma {} patří k tabulce {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabulka, kterou panel pluginu zobrazuje z otevřeného projektu (panely: plugins)
+The table scheme (export profile) the file was written with	Schéma tabulky (profil exportu), se kterým byl soubor zapsán
 The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tento projekt pochází z doby, kdy velikosti textů ještě nebyly výšky velkých písmen (ISO 3098): jeho texty se tisknou asi o 11 % větší. upgrade_text_heights --mode scale zachová jejich tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla

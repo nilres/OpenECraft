@@ -1830,7 +1830,6 @@ Unknown side: {}	Onbekende zijde: {}
 Unknown source rule: {}	Onbekende bronregel: {}
 Unknown state: {}	Onbekende status: {}
 Unknown station kind: {}	Onbekend stationstype: {}
-Unknown table: {}	Onbekende tabel: {}
 Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)
 Unknown units: {} (mm, in or fraction)	Onbekende eenheden: {} (mm, in of fraction)

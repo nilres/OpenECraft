@@ -349,6 +349,8 @@ Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
 Column of the main function	主機能の列
 Column {} cannot be changed	列 {} は変更できません
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	順序どおりの列。; で区切り、名前またはプロパティキーで指定、= の後に独自の見出し（既定: すべての列）
+Columns that only inform, separated by ;: a change of them in the file is not applied	情報のみの列。; で区切り、ファイルでの変更は適用されません
 Commercial kitchen	業務用厨房
 Commissioning date	試運転日
 Communication	通信
@@ -1331,6 +1333,7 @@ Neutral and protective conductors identified	中性線と保護導体に表示�
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性線は水色である必要があります (IEC 60204-1、13.2.3)
 New own item of the visual inspection	目視点検の新しい独自項目
 No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
+No column of the file belongs to the table: read a file written with a scheme with that scheme	ファイルに表の列がありません。スキームで書き出したファイルは同じスキームで読み込んでください
 No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
@@ -2243,6 +2246,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
 T fitting	T 継手
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
+Table to edit in a spreadsheet (CSV), columns by a scheme	表計算で編集する表（CSV）、列はスキームに従う
+Table to edit in a spreadsheet (Excel), columns by a scheme	表計算で編集する表（Excel）、列はスキームに従う
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
 Tank	タンク
@@ -2465,6 +2470,7 @@ The row has no quantity	行に数量がありません
 The row is for the part {}, the project has {} there	行は部品 {} のものですが、プロジェクトのその場所には {} があります
 The rows of the part have different position numbers: {}	部品の行の位置番号が異なります: {}
 The scale must be greater than 0	尺度は 0 より大きくしてください
+The scheme has the column {} twice	スキームに列 {} が 2 回あります
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です
@@ -2606,6 +2612,7 @@ Twin ferrule with (from)	ツインフェルールの相手（始点）
 Twin ferrule with (to)	ツインフェルールの相手（終点）
 Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
+Two columns of the scheme have the heading {}	スキームの 2 つの列の見出しが {} です
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
 Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
@@ -2800,6 +2807,7 @@ coding key	コーディングキー
 contains	を含む
 cooling unit {} W	クーラー {} W
 cut from {} to {} poles	{} 極から {} 極にカット
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (既定), connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
 direct (no ducts)	直接 (ダクトなし)
 disturbing	気になる
 does not contain	を含まない
@@ -3098,6 +3106,7 @@ yellow	黄
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: この名前のうちコメントや行を終わらせる可能性のある文字は、プログラムでは _ と書かれます
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: 列 {} は翻訳です。プロジェクトの辞書で変更してください
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})

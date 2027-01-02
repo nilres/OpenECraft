@@ -1830,7 +1830,6 @@ Unknown side: {}	Ukendt side: {}
 Unknown source rule: {}	Ukendt kilderegel: {}
 Unknown state: {}	Ukendt tilstand: {}
 Unknown station kind: {}	Ukendt stationstype: {}
-Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ukendt tekstfelt: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
 Unknown units: {} (mm, in or fraction)	Ukendte enheder: {} (mm, in eller fraction)

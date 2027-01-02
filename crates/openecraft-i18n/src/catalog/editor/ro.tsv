@@ -72,6 +72,7 @@ A built-in machine is as it was again	O mașină încorporată este din nou cum 
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
+A change of this column in the file is not applied	O modificare a acestei coloane în fișier nu se aplică
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punct de control păstrează întregul proiect (pagini, dispozitive, articole, setări) fără a aproba o revizie. Aprobarea unei revizii îl păstrează și ea.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	O schemă de comparare asociază obiectele proiectelor fără istoric comun după nume și proprietăți. Atunci nu se poate prelua nimic.
@@ -90,6 +91,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	O funcție desenată în {} își arată referințele încrucișate către {}
 A further view of the model beside the others, at the same scale	O altă vedere a modelului lângă celelalte, la aceeași scară
 A grid size the page keeps as its own; (your grid size): the page uses yours	O dimensiune a grilei pe care pagina o păstrează ca proprie; (dimensiunea grilei dumneavoastră): pagina o folosește pe a dumneavoastră
+A heading cannot contain {}: {}	Un titlu nu poate conține {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un text mare peste fiecare pagină, de ex. CIORNĂ cât timp se pregătește o revizie; textele acceptă substituenți, gol: fără ștampilă.
 A level on top of the highest one	Un nivel deasupra celui mai înalt
 A local file opens locally, a server project is opened on the project server again	Un fișier local se deschide local, un proiect de pe server este redeschis pe serverul de proiecte
@@ -1368,6 +1370,7 @@ Harness {} has blanks around its tag: remove them	Cablajul {} are spații în ju
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
+Heading in the file	Titlu în fișier
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare
 Heating elements, heating circuit manifolds and control boxes	Elemente de încălzire, distribuitoare de încălzire și cutii de reglare
@@ -2165,6 +2168,7 @@ Only describe the page	Doar descriu pagina
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only in the project	Numai în proiect
+Only informs	Doar informativ
 Only messages of the current page	Numai mesajele paginii curente
 Only of the same function category	Doar din aceeași categorie de funcții
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
@@ -3370,6 +3374,7 @@ The check warns about cable ducts filled above this level	Verificarea avertizeaz
 The checkpoints changed meanwhile	Punctele de control s-au schimbat între timp
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The column holds device tags	Coloana conține identificatori de dispozitiv
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Coloanele afișate și scrise într-un fișier, ordinea lor și limba fișierului; un fișier se recitește cu schema cu care a fost scris
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
@@ -3583,6 +3588,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
 The same position number: {}	Același număr de poziție: {}
+The scheme needs a column	Schema are nevoie de o coloană
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng

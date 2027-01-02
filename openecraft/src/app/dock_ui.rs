@@ -416,6 +416,10 @@ impl App {
                 if let Some((name, bytes)) = out.xlsx {
                     self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
                 }
+                if let Some(p) = out.profile {
+                    let e = self.plugins.exporter(&p.exporter).cloned();
+                    self.run_profile(&ctx, &p, e.as_ref());
+                }
                 if let Some(kind) = out.import {
                     self.io.open(&ctx, Purpose::Table(kind));
                 }

@@ -979,6 +979,7 @@ The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki:
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The export profile {} is no scheme of a table	Profil eksportu {} nie jest schematem tabeli
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
@@ -1069,6 +1070,7 @@ Unknown segment: {}	Nieznany odcinek: {}
 Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
+Unknown table: {}	Nieznana tabela: {}
 Unknown view: {}	Nieznany widok: {}
 Unplaced	Nieumieszczone
 Update	Aktualizuj

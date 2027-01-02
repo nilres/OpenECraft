@@ -373,6 +373,8 @@ Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
 Column of the main function	Столбец главной функции
 Column {} cannot be changed	Столбец {} нельзя изменить
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Столбцы по порядку, через ;, по имени или ключу свойства, каждый со своим заголовком после = (по умолчанию: все столбцы)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Столбцы только для сведения, через ;: их изменение в файле не применяется
 Commercial kitchen	Профессиональная кухня
 Commissioning date	Дата ввода в эксплуатацию
 Communication	Связь
@@ -1387,6 +1389,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральны
 New own item of the visual inspection	Новый собственный пункт осмотра
 No blind is \"{}\": {}	Жалюзи не бывает \"{}\": {}
 No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Ни один столбец файла не относится к таблице: файл, записанный по схеме, читайте с этой схемой
 No connection between {} and {}	Нет соединения между {} и {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
@@ -2318,6 +2321,8 @@ Symbols {} and {} have the same item number {}	Символы {} и {} имею�
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T fitting	Тройник
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
+Table to edit in a spreadsheet (CSV), columns by a scheme	Таблица для правки в электронной таблице (CSV), столбцы по схеме
+Table to edit in a spreadsheet (Excel), columns by a scheme	Таблица для правки в электронной таблице (Excel), столбцы по схеме
 Tabloid landscape	Tabloid альбомная
 Tachometer	Тахометр
 Tank	Бак
@@ -2565,6 +2570,7 @@ The row has no quantity	В строке нет количества
 The row is for the part {}, the project has {} there	Строка относится к изделию {}, а в проекте там {}
 The rows of the part have different position numbers: {}	В строках изделия указаны разные номера позиций: {}
 The scale must be greater than 0	Масштаб должен быть больше 0
+The scheme has the column {} twice	Схема содержит столбец {} дважды
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
 The section needs a name	Разделу нужно имя
@@ -2710,6 +2716,7 @@ Twin ferrule with (from)	Двойной наконечник с (от)
 Twin ferrule with (to)	Двойной наконечник с (до)
 Twin ferrule {} mm² {}	Двойной наконечник-гильза {} мм² {}
 Twin ferrules	Двойные наконечники-гильзы
+Two columns of the scheme have the heading {}	Два столбца схемы имеют заголовок {}
 Two connection points are named {}.	Две точки подключения называются {}.
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
@@ -2905,6 +2912,7 @@ coding key	кодирующий ключ
 contains	содержит
 cooling unit {} W	холодильный агрегат {} W
 cut from {} to {} poles	укорочено с {} до {} полюсов
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (по умолчанию), connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
 direct (no ducts)	напрямую (без каналов)
 disturbing	мешающая
 does not contain	не содержит
@@ -3216,6 +3224,7 @@ yellow	жёлтый
 {}: category {} needs measures against common cause failure	{}: для категории {} нужны меры против отказов по общей причине
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символы этого имени, которые могли бы завершить комментарий или строку, записаны в программе как _
 {}: column {} holds a formula without a value: {}	{}: столбец {} содержит формулу без значения: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: столбец {} — перевод: измените его в словаре проекта
 {}: compression method not supported	{}: метод сжатия не поддерживается
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки подключения {} символа подключены; парной перекрёстной ссылкой может быть только изображение без проводов
 {}: connection points {} used by {} functions (pages {})	{}: точки подключения {} используются {} функциями (страницы {})

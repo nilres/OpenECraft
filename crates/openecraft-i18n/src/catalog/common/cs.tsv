@@ -975,6 +975,7 @@ The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The export profile {} is no scheme of a table	Profil exportu {} není schématem tabulky
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
@@ -1065,6 +1066,7 @@ Unknown segment: {}	Neznámý úsek: {}
 Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
+Unknown table: {}	Neznámá tabulka: {}
 Unknown view: {}	Neznámý pohled: {}
 Unplaced	Neumístěné
 Update	Aktualizovat

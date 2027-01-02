@@ -1829,7 +1829,6 @@ Unknown side: {}	Неизвестная сторона: {}
 Unknown source rule: {}	Неизвестное правило источника: {}
 Unknown state: {}	Неизвестное состояние: {}
 Unknown station kind: {}	Неизвестный вид станции: {}
-Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Неизвестное текстовое поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition)
 Unknown units: {} (mm, in or fraction)	Неизвестные единицы: {} (mm, in или fraction)

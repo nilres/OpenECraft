@@ -350,6 +350,8 @@ Colour of selected objects	선택한 개체의 색
 Column Segment is missing	Segment 열이 없습니다
 Column of the main function	주 기능의 열
 Column {} cannot be changed	열 {}은(는) 변경할 수 없습니다
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	순서대로 나열한 열, ;로 구분, 이름 또는 속성 키로 지정, 각 열은 = 뒤에 자체 제목 (기본값: 모든 열)
+Columns that only inform, separated by ;: a change of them in the file is not applied	정보용 열, ;로 구분: 파일에서 변경해도 적용되지 않습니다
 Commercial kitchen	업소용 주방
 Commissioning date	시운전 날짜
 Communication	통신
@@ -1317,6 +1319,7 @@ Neutral and protective conductors identified	중성선과 보호 도체 표시�
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘색이어야 합니다(IEC 60204-1, 13.2.3)
 New own item of the visual inspection	외관 검사의 새 자체 항목
 No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
+No column of the file belongs to the table: read a file written with a scheme with that scheme	파일에 표의 열이 없습니다. 구성표로 저장한 파일은 같은 구성표로 읽으십시오
 No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
@@ -2224,6 +2227,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Syntax error in the formula at {}	수식의 {}에 구문 오류가 있습니다
 T fitting	T 피팅
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	페이지 {}의 T분기점이 연결선과 맞지 않습니다: 그 방향으로 하나, 가로로 둘의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
+Table to edit in a spreadsheet (CSV), columns by a scheme	스프레드시트에서 편집할 표(CSV), 열은 구성표에 따름
+Table to edit in a spreadsheet (Excel), columns by a scheme	스프레드시트에서 편집할 표(Excel), 열은 구성표에 따름
 Tabloid landscape	Tabloid 가로
 Tachometer	회전계
 Tank	탱크
@@ -2446,6 +2451,7 @@ The row has no quantity	행에 수량이 없습니다
 The row is for the part {}, the project has {} there	행은 부품 {}에 대한 것이지만 프로젝트의 그 위치에는 {}이(가) 있습니다
 The rows of the part have different position numbers: {}	부품의 행마다 위치 번호가 다릅니다: {}
 The scale must be greater than 0	축척은 0보다 커야 합니다
+The scheme has the column {} twice	구성표에 열 {}이(가) 두 번 있습니다
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	구역 [mill_lift]은(는) {x} 및 {y} 앞의 행에서 공구를 올리고 뒤의 행에서 내려야 합니다
 The section [{}] needs the placeholders {}	구역 [{}]에는 자리 표시자 {}이(가) 필요합니다
 The section needs a name	구역에는 이름이 필요합니다
@@ -2587,6 +2593,7 @@ Twin ferrule with (from)	이중 페룰 상대(시작)
 Twin ferrule with (to)	이중 페룰 상대(끝)
 Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
+Two columns of the scheme have the heading {}	구성표의 두 열 제목이 {}입니다
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
 Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
@@ -2781,6 +2788,7 @@ coding key	코딩 키
 contains	포함
 cooling unit {} W	냉각 장치 {} W
 cut from {} to {} poles	{}극에서 {}극으로 절단
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (기본값), connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
 direct (no ducts)	직접(덕트 없음)
 disturbing	방해됨
 does not contain	포함하지 않음
@@ -3079,6 +3087,7 @@ yellow	노랑
 {}: category {} needs measures against common cause failure	{0}: 카테고리 {1}에는 공통 원인 고장에 대한 대책이 필요합니다
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: 이 이름에서 주석이나 행을 끝낼 수 있는 문자는 프로그램에서 _로 기록됩니다
 {}: column {} holds a formula without a value: {}	{}: 열 {}에 값이 없는 수식이 있습니다: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: 열 {}은(는) 번역입니다. 프로젝트 사전에서 변경하십시오
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
 {}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})

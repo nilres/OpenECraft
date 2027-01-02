@@ -77,7 +77,8 @@ fn every_output_is_that_of_a_project_without_the_switched_off_content() {
     let p = Plugins::new(Vec::<String>::new());
     let (mut different, mut pages) = (Vec::new(), 0);
     // The exporters still to be seen writing a file: many refuse a project without what they export.
-    let mut waiting: Vec<String> = p.exporters().map(|e| e.name.clone()).collect();
+    // A table lists a device that lost its only symbol as unplaced, one whose symbol is switched off not.
+    let mut waiting: Vec<String> = p.exporters().map(|e| e.name.clone()).filter(|n| n != "table" && n != "table_csv").collect();
     for (n, e) in sample::EXAMPLES.iter().enumerate() {
         let mut on = (e.build)();
         on.normalize();

@@ -419,6 +419,12 @@ Zeile mit neuem Kennzeichen, Namen oder neuer Nummer wird ein Betriebsmittel ohn
 Tabelle und kann später platziert werden), ein Kabel, eine Seite nach der Seite der Zeile
 davor oder ein Artikel, mit den Werten ihrer Zellen; eine Zeile, deren Objekt inzwischen
 gelöscht wurde, wird gemeldet und nicht übernommen. Alles zusammen ist ein Schritt für Rückgängig.
+Ein **Schema** (*Schema* in der Tabelle) wählt die angezeigten und in eine Datei geschriebenen Spalten, ihre
+Reihenfolge, eigene Überschriften, einen Filter und die Sprache der Datei; Spalten *nur zur Information* werden
+geschrieben, eine Änderung in der Datei wird aber nicht übernommen. Die Datei wird mit dem Schema eingelesen, mit dem sie
+geschrieben wurde. Einen Text, den die Datei in einer Übersetzung enthält, ändert sie nicht: das geschieht im Wörterbuch.
+Ein Schema ist ein Exportprofil der Exporte `table` (Excel) und `table_csv`: `export --profile List --path list.xlsx`,
+dann `table_import --table devices --path list.xlsx --scheme List`.
 Berichtstabellen werden aus dem Fenster Berichte und mit `report
 --format xlsx --path …` als Excel-Arbeitsmappen exportiert (fette, fixierte Kopfzeile mit
 Filter, Zahlen als Zahlen,

@@ -307,8 +307,10 @@ The parts server has no form library yet	Serwer części nie ma jeszcze bibliote
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
 The project server has no project {} for this user	Serwer projektów nie ma projektu {} dla tego użytkownika
+The scheme {} is of the table {}	Schemat {} należy do tabeli {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stan działającej symulacji: urządzenia z napięciem, prądem i mocą, potencjały oraz dotychczasowe zmiany stanu
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabela, którą panel wtyczki pokazuje dla otwartego projektu (panele: plugins)
+The table scheme (export profile) the file was written with	Schemat tabeli (profil eksportu), z którym zapisano plik
 The value; empty removes the value of the level	Wartość; pusta usuwa wartość poziomu
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Ten projekt pochodzi z czasów, zanim rozmiary tekstów stały się wysokościami wielkich liter (ISO 3098): jego teksty drukują się o około 11 % większe. upgrade_text_heights --mode scale zachowuje ich wysokość wydruku, scale_round zaokrągla ją do 0,1 mm, keep pozostawia liczby

@@ -978,6 +978,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
+The export profile {} is no scheme of a table	Dışa aktarma profili {} bir tablo şeması değil
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak
@@ -1069,6 +1070,7 @@ Unknown segment: {}	Bilinmeyen segment: {}
 Unknown setting: {}	Bilinmeyen ayar: {}
 Unknown symbol {}	Bilinmeyen sembol {}
 Unknown symbol: {}	Bilinmeyen sembol: {}
+Unknown table: {}	Bilinmeyen tablo: {}
 Unknown view: {}	Bilinmeyen görünüm: {}
 Unplaced	Yerleştirilmemiş
 Update	Güncelle

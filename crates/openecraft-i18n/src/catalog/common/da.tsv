@@ -975,6 +975,7 @@ The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandoerne i deres rækkefølge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopierne får det næste nummer efter det højeste i deres struktur eller afsnit
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The export profile {} is no scheme of a table	Eksportprofilen {} er ikke et skema for en tabel
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
@@ -1064,6 +1065,7 @@ Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
+Unknown table: {}	Ukendt tabel: {}
 Unknown view: {}	Ukendt visning: {}
 Unplaced	Ikke placeret
 Update	Opdater

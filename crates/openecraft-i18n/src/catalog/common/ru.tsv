@@ -975,6 +975,7 @@ The changes are listed as files only: {}	Изменения показаны т�
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команды по порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Копии получают следующий номер после наибольшего в своей структуре или разделе
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The export profile {} is no scheme of a table	Профиль экспорта {} не является схемой таблицы
 The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
@@ -1065,6 +1066,7 @@ Unknown segment: {}	Неизвестный участок: {}
 Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
+Unknown table: {}	Неизвестная таблица: {}
 Unknown view: {}	Неизвестное представление: {}
 Unplaced	Неразмещённые
 Update	Обновить

@@ -203,6 +203,8 @@ impl TableKind {
 }
 
 mod registry;
+pub mod scheme;
+use scheme::Reading;
 pub use registry::{cell_object, class_of, column_count, column_index, column_property, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -971,12 +973,28 @@ pub fn to_xlsx(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<u8> {
 ///
 /// [`ReadOnly::entry`]: crate::collab::ReadOnly::entry
 pub fn apply_file(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, bytes: &[u8], keeps: &Keeps) -> Result<Imported, String> {
+    apply_bytes(prj, nl, open, kind, bytes, None, keeps)
+}
+
+/// Applies a file `scheme` has written, as [`apply_file`] does: its columns are found by the headings of the scheme,
+/// those that only inform are left out.
+pub fn apply_scheme(prj: &mut Project, nl: &Netlist, open: &Netlist, scheme: &scheme::Scheme, bytes: &[u8], keeps: &Keeps) -> Result<Imported, String> {
+    let reading = scheme.reading(prj, nl, open)?;
+    apply_bytes(prj, nl, open, scheme.kind, bytes, Some(&reading), keeps)
+}
+
+fn apply_bytes(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, bytes: &[u8], reading: Option<&Reading>, keeps: &Keeps) -> Result<Imported, String> {
     if bytes.starts_with(b"PK") {
-        let rows = table_sheet(prj, kind, xlsx::read_cells(bytes)?)?;
-        return apply_rows(prj, nl, open, kind, &rows, true, keeps);
+        let rows = table_sheet(prj, kind, xlsx::read_cells(bytes)?, reading)?;
+        return apply_rows(prj, nl, open, kind, &rows, true, reading, keeps);
     }
     let text = std::str::from_utf8(bytes).map_err(|_| tr("Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8").to_string())?;
-    apply_rows(prj, nl, open, kind, &csv_cells(text), false, keeps)
+    apply_rows(prj, nl, open, kind, &csv_cells(text), false, reading, keeps)
+}
+
+/// The column of the table under the heading of a file.
+fn file_column(prj: &Project, kind: TableKind, heading: &str, reading: Option<&Reading>) -> Option<usize> {
+    reading.map_or_else(|| column_index(prj, kind, heading), |r| r.column(prj, kind, heading))
 }
 
 /// Why the cell of a row in a column may not get a value, in the project as it is then.
@@ -1001,7 +1019,7 @@ fn is_key(cell: Option<&Cell>) -> bool {
 
 /// The rows of the sheet that holds the table `kind`, whichever place it has in the workbook:
 /// it starts with the key column and has the most columns of the table.
-fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -> Result<Vec<Vec<Cell>>, String> {
+fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>, reading: Option<&Reading>) -> Result<Vec<Vec<Cell>>, String> {
     if sheets.is_empty() {
         return Err(tr("The workbook has no sheet").to_string());
     }
@@ -1009,7 +1027,7 @@ fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -
     for (_, mut rows) in sheets {
         rows.retain(|r| r.iter().any(|c| *c != Cell::Text(String::new())));
         let Some(header) = rows.first().filter(|h| is_key(h.first())) else { continue };
-        let known = header.iter().filter(|c| matches!(c, Cell::Text(h) if column_index(prj, kind, h).is_some())).count();
+        let known = header.iter().filter(|c| matches!(c, Cell::Text(h) if file_column(prj, kind, h, reading).is_some())).count();
         if best.as_ref().is_none_or(|(most, _)| known > *most) {
             best = Some((known, rows));
         }
@@ -1022,7 +1040,7 @@ fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -
 /// another row and a designation of its own (a copied row), makes a new device, cable, page or part
 /// ([`creates`]). Returns the number of changed cells and new objects and the problems of single rows.
 pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, text: &str) -> Result<(usize, Vec<String>), String> {
-    let done = apply_rows(prj, nl, open, kind, &csv_cells(text), false, &|_, _, _, _| None)?;
+    let done = apply_rows(prj, nl, open, kind, &csv_cells(text), false, None, &|_, _, _, _| None)?;
     Ok((done.changed + done.created.len(), done.problems))
 }
 
@@ -1031,7 +1049,8 @@ fn csv_cells(text: &str) -> Vec<Vec<Cell>> {
 }
 
 /// `cleared`: the cells a row ends before are empty (a workbook leaves them out), not missing.
-fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>], cleared: bool, keeps: &Keeps) -> Result<Imported, String> {
+#[allow(clippy::too_many_arguments)]
+fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>], cleared: bool, reading: Option<&Reading>, keeps: &Keeps) -> Result<Imported, String> {
     let Some((header, data)) = records.split_first() else { return Err(tr("The file is empty").to_string()) };
     if !is_key(header.first()) {
         return Err(tr("The first column must be Key").to_string());
@@ -1040,15 +1059,19 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
         Cell::Text(v) | Cell::Error(v) | Cell::Formula(v) => v.trim().to_string(),
     };
     // In the order of the table, whatever the file has: a cable before its core.
-    let mut columns: Vec<(usize, usize)> = header.iter().enumerate().skip(1).filter_map(|(i, h)| Some((i, column_index(prj, kind, &shown(h))?))).collect();
+    let mut columns: Vec<(usize, usize)> = header.iter().enumerate().skip(1).filter_map(|(i, h)| Some((i, file_column(prj, kind, &shown(h), reading)?))).collect();
     columns.sort_by_key(|(_, c)| *c);
+    if columns.is_empty() && header.len() > 1 {
+        return Err(tr("No column of the file belongs to the table: read a file written with a scheme with that scheme").to_string());
+    }
+    let informs = |c: usize| reading.is_some_and(|r| r.informs(c));
     let current = rows_in(prj, nl, open, kind, &ViewUnits::new());
     // Of two rows with one key the first is the one found.
     let by_key: HashMap<&str, &Row> = current.iter().rev().map(|x| (x.key.trim(), x)).collect();
     let empty = Cell::Text(String::new());
     let built_in = kind.columns().len();
     let mut problems = Vec::new();
-    let designation = columns.iter().find(|(_, c)| *c == 0).map(|(i, _)| *i).filter(|_| creates(kind));
+    let designation = columns.iter().find(|(_, c)| *c == 0).map(|(i, _)| *i).filter(|_| creates(kind) && !informs(0));
     let own = |r: &Vec<Cell>| designation.and_then(|i| r.get(i)).map(shown).unwrap_or_default();
     // The key of each row that stands for its object: of several the one with its designation, else the first.
     let mut stands: HashMap<String, usize> = HashMap::new();
@@ -1088,10 +1111,16 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
             let Some(entered) = r.get(*i).or(cleared.then_some(&empty)) else { continue };
             let value = &shown(entered);
             // As exported: a text with a space at its end or a `\n` of its own is no change.
-            if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| exported(cell).trim() == exported(value).trim()) {
+            if informs(*c) || (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| exported(cell).trim() == exported(value).trim()) {
                 continue;
             }
             if c.checked_sub(built_in).is_some_and(|c| registry::shows_property(prj, kind, key, c, value)) {
+                continue;
+            }
+            if let Some(written) = reading.and_then(|r| r.translated(row, *c)) {
+                if exported(written).trim() != exported(value).trim() {
+                    problems.push(tr_fmt!("{}: column {} is a translation: change it in the dictionary of the project", key, shown(&header[*i])));
+                }
                 continue;
             }
             if !matches!(entered, Cell::Text(_)) {
@@ -1128,7 +1157,7 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
         for (i, c) in &columns {
             let Some(entered) = data[at].get(*i) else { continue };
             let value = shown(entered);
-            if *c == 0 || value.is_empty() || *c < built_in && !kind.columns()[*c].editable {
+            if *c == 0 || value.is_empty() || informs(*c) || *c < built_in && !kind.columns()[*c].editable {
                 continue;
             }
             if !matches!(entered, Cell::Text(_)) {

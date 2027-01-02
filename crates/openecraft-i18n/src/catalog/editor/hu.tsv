@@ -72,6 +72,7 @@ A built-in machine is as it was again	A beépített gép ismét olyan lesz, mint
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
+A change of this column in the file is not applied	Az oszlop fájlbeli módosítása nem érvényesül
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Az ellenőrzőpont a teljes projektet megőrzi (oldalak, készülékek, alkatrészek, beállítások) revízió kiadása nélkül. Egy revízió kiadása is megőrzi.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Az összehasonlítási séma a közös előzmény nélküli projektek objektumait név és tulajdonságok szerint párosítja. Ilyenkor semmi sem vehető át.
@@ -91,6 +92,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	A(z) {} ábrázolású funkció mutatja a kereszthivatkozásait ide: {}
 A further view of the model beside the others, at the same scale	A modell egy további nézete a többi mellett, azonos léptékben
 A grid size the page keeps as its own; (your grid size): the page uses yours	Az oldal által sajátként megtartott rácsméret; (az Ön rácsmérete): az oldal az Önét használja
+A heading cannot contain {}: {}	A fejléc nem tartalmazhat ilyet: {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Nagy szöveg minden oldalon keresztben, pl. TERVEZET, amíg egy revízió készül; a szövegek helyőrzőket fogadnak, üres: nincs bélyegző.
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
@@ -1370,6 +1372,7 @@ Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölés
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
 Header row	Fejlécsor
+Heading in the file	Fejléc a fájlban
 Heat map	Hőtérkép
 Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett
 Heating elements, heating circuit manifolds and control boxes	Fűtőelemek, fűtőköri osztók és szabályozódobozok
@@ -2169,6 +2172,7 @@ Only describe the page	Csak leírják az oldalt
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
 Only in the project	Csak a projektben
+Only informs	Csak tájékoztató
 Only messages of the current page	Csak az aktuális oldal üzenetei
 Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
@@ -3375,6 +3379,7 @@ The check warns about cable ducts filled above this level	Az ellenőrzés figyel
 The checkpoints changed meanwhile	Az ellenőrzőpontok időközben megváltoztak
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The column holds device tags	Az oszlop készülékazonosítókat tartalmaz
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	A megjelenített és fájlba írt oszlopok, sorrendjük és a fájl nyelve; a fájl azzal a sémával olvasható vissza, amellyel készült
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
 The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
@@ -3588,6 +3593,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	A helyiségek az előírt és elért megvilágítással és egyenletességgel; egy kattintás megmutatja a helyiséget
 The same position number: {}	Azonos pozíciószám: {}
+The scheme needs a column	A sémához kell egy oszlop
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől

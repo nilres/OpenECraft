@@ -44,6 +44,7 @@ Administrator	Järjestelmänvalvoja
 Advanced	Lisäasetukset
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
+An export profile needs a name	Vientiprofiililla on oltava nimi
 Angle	Kulma
 Another accessory list has the name {}	Toisella lisävarusteluettelolla on nimi {}
 Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Toinen ohjelma muuttaa jatkuvasti projektin tiedostoja: täällä tehdyt muutokset ovat toimintolokissa ja siirtyvät tiedostoihin, kun se lopettaa
@@ -725,6 +726,7 @@ On	Päällä
 On the head station	Pääasemalla
 Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Vain rivit, jotka sisältävät tämän tekstin tai joiden ominaisuus toteuttaa vertailun, kuten power > 2 kW
 Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Only {} connected	Vain {} kytketty
@@ -1132,6 +1134,7 @@ The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: 
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
+The export profile {} is no scheme of a table	Vientiprofiili {} ei ole taulukon kaavio
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
@@ -1251,6 +1254,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown table: {}	Tuntematon taulukko: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat

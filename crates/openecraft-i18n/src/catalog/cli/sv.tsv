@@ -307,8 +307,10 @@ The parts server has no form library yet	Artikelservern har inget formulärbibli
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The project server has no project {} for this user	Projektservern har inget projekt {} för den här användaren
+The scheme {} is of the table {}	Schemat {} hör till tabellen {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen som en panel i ett plugin visar för det öppna projektet (panelerna: plugins)
+The table scheme (export profile) the file was written with	Tabellschemat (exportprofilen) som filen skrevs med
 The value; empty removes the value of the level	Värdet; tomt tar bort nivåns värde
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Det här projektet är från tiden innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs ut cirka 11 % större. upgrade_text_heights --mode scale behåller deras utskrivna höjd, scale_round avrundar den till 0,1 mm, keep lämnar talen

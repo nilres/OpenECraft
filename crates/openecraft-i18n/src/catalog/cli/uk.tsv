@@ -307,8 +307,10 @@ The parts server has no form library yet	На сервері виробів ще
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
 The project server has no project {} for this user	На сервері проєктів немає проєкту {} для цього користувача
+The scheme {} is of the table {}	Схема {} належить до таблиці {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
 The table a pane of a plugin shows of the open project (the panes: plugins)	Таблиця, яку панель плагіна показує для відкритого проєкту (панелі: plugins)
+The table scheme (export profile) the file was written with	Схема таблиці (профіль експорту), з якою записано файл
 The value; empty removes the value of the level	Значення; порожнє видаляє значення рівня
 This command needs a project: --project <file>	Ця команда потребує проєкту: --project <файл>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Цей проєкт створено до того, як розміри текстів стали висотами великих літер (ISO 3098): його тексти друкуються приблизно на 11 % більшими. upgrade_text_heights --mode scale зберігає їхню висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа

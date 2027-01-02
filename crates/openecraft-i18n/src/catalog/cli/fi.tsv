@@ -507,9 +507,11 @@ The project is not in a project folder and keeps no history of its operations.	P
 The project server has no project {} for this user	Projektipalvelimella ei ole projektia {} tälle käyttäjälle
 The repair would bring an earlier state of the project back, which is left to a person: in the editor or with repair_project at a terminal	Korjaus palauttaisi projektin aiemman tilan, mikä jätetään ihmisen tehtäväksi: editorissa tai komennolla repair_project päätteessä
 The repository has a hook post-merge of its own, which was kept: add the line in call to it, so that every merge is checked	Tietovarastolla on oma post-merge-koukkunsa, joka säilytettiin: lisää siihen call-kohdan rivi, jotta jokainen yhdistäminen tarkistetaan
+The scheme {} is of the table {}	Kaavio {} kuuluu taulukkoon {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Käynnissä olevan simulaation tila: laitteet jännitteineen, virtoineen ja tehoineen, potentiaalit ja tähänastiset tilanmuutokset
 The steps are a list: [{\"command\": …, \"args\": {…}}, …]	Vaiheet ovat luettelo: [{\"command\": …, \"args\": {…}}, …]
 The table a pane of a plugin shows of the open project (the panes: plugins)	Taulukko, jonka laajennuksen ruutu näyttää avoimesta projektista (ruudut: plugins)
+The table scheme (export profile) the file was written with	Taulukkokaavio (vientiprofiili), jolla tiedosto kirjoitettiin
 The tools work on the branch {}; switch back to the project first	Työkalut työskentelevät haarassa {}; palaa ensin projektiin
 The value of {} is no number	Kohteen {} arvo ei ole numero
 The value; empty removes the value of the level	Arvo; tyhjä poistaa tason arvon

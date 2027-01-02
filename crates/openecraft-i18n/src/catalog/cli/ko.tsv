@@ -294,8 +294,10 @@ The parts server has no form library yet	부품 서버에 아직 양식 라이�
 The project has no file yet: pass a path	프로젝트에 아직 파일이 없습니다. 경로를 지정하세요
 The project has no title blocks, report schemes or plot frames of its own	프로젝트에 자체 표제란, 보고서 체계, 플롯 프레임이 없습니다
 The project server has no project {} for this user	프로젝트 서버에 이 사용자의 프로젝트 {}이(가) 없습니다
+The scheme {} is of the table {}	구성표 {}은(는) 표 {}의 것입니다
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	실행 중인 시뮬레이션의 상태: 장치(전압, 전류, 전력), 전위 및 지금까지의 상태 변화
 The table a pane of a plugin shows of the open project (the panes: plugins)	플러그인의 창이 열린 프로젝트에 대해 보여 주는 표(창: plugins)
+The table scheme (export profile) the file was written with	파일을 쓸 때 사용한 표 구성표(내보내기 프로필)
 The value; empty removes the value of the level	값. 비워 두면 수준의 값을 제거합니다
 This command needs a project: --project <file>	이 명령에는 프로젝트가 필요합니다: --project <파일>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전의 것입니다. 텍스트가 약 11 % 더 크게 인쇄됩니다. upgrade_text_heights --mode scale은 인쇄 높이를 유지하고, scale_round는 0.1 mm로 반올림하며, keep은 숫자를 그대로 둡니다

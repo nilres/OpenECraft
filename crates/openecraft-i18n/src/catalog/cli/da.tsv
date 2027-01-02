@@ -307,8 +307,10 @@ The parts server has no form library yet	Komponentserveren har endnu intet formu
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti
 The project has no title blocks, report schemes or plot frames of its own	Projektet har ingen egne tegningshoveder, rapportskemaer eller tegningsrammer
 The project server has no project {} for this user	Projektserveren har intet projekt {} til denne bruger
+The scheme {} is of the table {}	Skemaet {} hører til tabellen {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen, som et panel i et plugin viser for det åbne projekt (panelerne: plugins)
+The table scheme (export profile) the file was written with	Tabelskemaet (eksportprofilen), filen er skrevet med
 The value; empty removes the value of the level	Værdien; tom fjerner niveauets værdi
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Dette projekt er fra før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives ca. 11 % større. upgrade_text_heights --mode scale beholder deres udskrevne højde, scale_round afrunder den til 0,1 mm, keep lader tallene stå

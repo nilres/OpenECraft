@@ -346,6 +346,8 @@ Colour of selected objects	所选对象的颜色
 Column Segment is missing	缺少 Segment 列
 Column of the main function	主功能的列
 Column {} cannot be changed	列 {} 无法更改
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	按顺序排列的列，以 ; 分隔，按名称或属性键，每列可在 = 后给出自己的标题（默认：所有列）
+Columns that only inform, separated by ;: a change of them in the file is not applied	仅供参考的列，以 ; 分隔：文件中的更改不会应用
 Commercial kitchen	商用厨房
 Commissioning date	调试日期
 Communication	通信
@@ -1309,6 +1311,7 @@ Neutral and protective conductors identified	中性线和保护导体已标识
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须为浅蓝色 (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	目视检查的新自定义项目
 No blind is \"{}\": {}	没有名为 \"{}\" 的遮阳帘：{}
+No column of the file belongs to the table: read a file written with a scheme with that scheme	文件中没有属于该表的列：用方案写出的文件请用同一方案读取
 No connection between {} and {}	{} 和 {} 之间没有连接
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
@@ -2217,6 +2220,8 @@ Symbols as single lines and texts instead of blocks with their device tags and c
 Syntax error in the formula at {}	公式在 {} 处有语法错误
 T fitting	T 型接头
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
+Table to edit in a spreadsheet (CSV), columns by a scheme	在电子表格中编辑的表（CSV），列按方案
+Table to edit in a spreadsheet (Excel), columns by a scheme	在电子表格中编辑的表（Excel），列按方案
 Tabloid landscape	Tabloid 横向
 Tachometer	转速表
 Tank	油箱
@@ -2439,6 +2444,7 @@ The row has no quantity	该行没有数量
 The row is for the part {}, the project has {} there	该行对应部件 {}，而项目中该处为 {}
 The rows of the part have different position numbers: {}	该部件的各行具有不同的位置编号：{}
 The scale must be greater than 0	比例必须大于 0
+The scheme has the column {} twice	方案中列 {} 出现两次
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
 The section needs a name	分节需要名称
@@ -2578,6 +2584,7 @@ Twin ferrule with (from)	共用双线管型端子（起点）
 Twin ferrule with (to)	共用双线管型端子（终点）
 Twin ferrule {} mm² {}	双线管型端子 {} mm² {}
 Twin ferrules	双线管型端子
+Two columns of the scheme have the heading {}	方案的两列标题均为 {}
 Two connection points are named {}.	有两个连接点名为 {}。
 Two connection symbols on page {} lie on the same point	第 {} 页上有两个连接符号位于同一点
 Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
@@ -2770,6 +2777,7 @@ coding key	编码键
 contains	包含
 cooling unit {} W	冷却装置 {} W
 cut from {} to {} poles	从 {} 极截短为 {} 极
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 direct (no ducts)	直接（无线槽）
 disturbing	干扰
 does not contain	不包含
@@ -3068,6 +3076,7 @@ yellow	黄色
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}：此名称中可能结束注释或行的字符在程序中写为 _
 {}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
+{}: column {} is a translation: change it in the dictionary of the project	{}：列 {} 是译文：请在项目词典中修改
 {}: compression method not supported	{}：不支持该压缩方法
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）

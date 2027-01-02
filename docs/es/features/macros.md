@@ -406,6 +406,12 @@ con un identificador, nombre o número nuevo, se convierte en un aparato sin sí
 la tabla y se puede colocar más tarde), un cable, una página después de la página de la fila
 anterior o un artículo, con los valores de sus celdas; una fila cuyo objeto se borró entre
 tanto se notifica y no se aplica. Todo es un solo paso de deshacer.
+Un **esquema** (*Esquema* en la tabla) elige las columnas mostradas y escritas en un archivo, su orden, encabezados
+propios, un filtro y el idioma del archivo; las columnas *solo informativas* se escriben, pero un cambio en el archivo no
+se aplica. El archivo se lee con el esquema con el que se escribió. Un texto que el archivo tiene en una traducción no lo
+cambia el archivo: eso se hace en el diccionario. Un esquema es un perfil de exportación de las exportaciones `table`
+(Excel) y `table_csv`: `export --profile List --path list.xlsx`, y después
+`table_import --table devices --path list.xlsx --scheme List`.
 Las tablas de informe se exportan como libros de Excel desde la
 ventana Informes y con `report --format xlsx --path …` (negrita, fila de encabezado
 inmovilizada con filtro, los números como números, los códigos como `007` conservados

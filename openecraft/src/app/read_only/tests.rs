@@ -437,7 +437,7 @@ fn a_file_read_into_a_table_leaves_out_the_kept_cells_after_asking() {
     let steps = app.session.history.undo_steps();
     let description = |app: &App, tag: &str| app.session.prj.devices.get(tag).map_or(String::new(), |d| d.description.clone());
     app.import_table(&ctx, TableKind::Devices, file.as_bytes());
-    let told = app.import_kept.as_ref().map(|(_, _, told)| told.clone()).expect("a question");
+    let told = app.import_kept.as_ref().map(|k| k.told.clone()).expect("a question");
     assert!(told.starts_with("1 cells are read only") && told.contains("Cabinet A"), "{told}");
     assert_eq!((app.session.history.undo_steps(), description(&app, "-K1")), (steps, String::new()));
     crate::app::test_steps::click(&ctx, "Import the other cells", |ui| app.import_kept_window(ui.ctx()));
