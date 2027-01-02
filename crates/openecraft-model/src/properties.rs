@@ -730,6 +730,14 @@ pub fn all_defs(prj: &Project) -> impl Iterator<Item = &PropDef> {
     crate::schema::Schema::of(prj).iter()
 }
 
+/// Marks a user defined property as deprecated, or takes the mark back: its values stay and show, but it is not offered
+/// for new use.
+pub fn set_deprecated(prj: &mut Project, key: &str, deprecated: bool) -> Result<(), String> {
+    let d = prj.property_db.properties.iter_mut().find(|d| d.key == key).ok_or_else(|| tr_fmt!("No user defined property {}", key))?;
+    d.deprecated = deprecated;
+    Ok(())
+}
+
 /// Adds or replaces a user defined property.
 pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     check_user_key(&d.key)?;
@@ -2386,7 +2394,8 @@ pub fn keys_at(prj: &Project, obj: &Object, d: &PropDef) -> Vec<String> {
 /// Property keys of an object with their definitions: all value keys of the
 /// definitions of its classes (`relevant`: only groups that fit its function
 /// definition; `filled`: only keys with a value). The entries of a list are only counted:
-/// all parts of those it has are given, also an empty one.
+/// all parts of those it has are given, also an empty one. A deprecated property is there only where it has a value
+/// other than its own default.
 pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool) -> Vec<(String, &'a PropDef)> {
     let classes = obj.classes(prj);
     let groups = function_def(prj, obj).map(|f| f.category.groups());
@@ -2404,6 +2413,9 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
         }
         let keys=if d.key.starts_with("function.plc_") {(1..=channels.min(usize::from(d.indices))).map(|i|format!("{}[{i}]",d.key)).collect()} else {keys_at(prj,obj,d)};
         for k in keys {
+            if d.deprecated && !d.is_list() && matches!(origin(prj, obj, &k), Origin::None | Origin::Default) {
+                continue;
+            }
             if !filled || d.is_list() || !get(prj, obj, &k).is_empty() {
                 out.push((k, d));
             }

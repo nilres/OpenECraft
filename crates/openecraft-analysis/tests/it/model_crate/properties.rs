@@ -284,6 +284,22 @@ fn user_properties_are_defined_and_removed() {
 }
 
 #[test]
+fn a_deprecated_property_shows_only_where_it_has_a_value() {
+    let mut prj = project();
+    prj.sync_device_ids();
+    define(&mut prj, PropDef { key: "user.old".into(), name: "Old".into(), default: "std".into(), ..Default::default() }).unwrap();
+    let shown = |prj: &Project, tag: &str| keys_of(prj, &Object::Device(tag.into()), false, false).iter().any(|(k, _)| k == "user.old");
+    assert!(shown(&prj, "-M1") && shown(&prj, "-X1"));
+    set(&mut prj, &Object::Device("-M1".into()), "user.old", "A").unwrap();
+    set_deprecated(&mut prj, "user.old", true).unwrap();
+    assert!(shown(&prj, "-M1") && !shown(&prj, "-X1"), "its default alone is no value");
+    assert_eq!(get(&prj, &Object::Device("-M1".into()), "user.old"), "A");
+    set_deprecated(&mut prj, "user.old", false).unwrap();
+    assert!(shown(&prj, "-X1"));
+    assert!(set_deprecated(&mut prj, "device.speed", true).is_err(), "a built-in property");
+}
+
+#[test]
 fn libraries_round_trip_and_merge() {
     let mut prj = project();
     define(&mut prj, PropDef { key: "user.x".into(), name: "X".into(), ..Default::default() }).unwrap();

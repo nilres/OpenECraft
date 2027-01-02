@@ -1727,6 +1727,8 @@ Part differs	Parça farklı
 Part note	Parça notu
 Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
+Part {} names no connection points of a single terminal	{} parçası tek bir klemensin bağlantı noktalarını belirtmiyor
+Part {} names the designation of its terminal; all terminals that get it would be one	{} parçası kendi klemensinin tanımını belirtiyor; onu alan tüm klemensler tek bir klemens olurdu
 Partial	Kısmi
 Partition {}	Bölme {}
 Partly cloudy sky	Parçalı bulutlu gökyüzü
@@ -2874,6 +2876,7 @@ User symbols	Kullanıcı sembolleri
 Utilisation (%)	Kullanım oranı (%)
 Utilization category	Kullanım kategorisi
 Vacuum	Vakum
+Values set for the whole project	Tüm proje için ayarlanan değerler
 Valve function	Valf fonksiyonu
 Valve terminal	Valf adası
 Valve, solenoid valve	Valf, solenoid valf
@@ -3052,6 +3055,12 @@ is none of	şunların hiçbiri değildir
 is not	eşit değildir
 is not empty	boş değildir
 is one of	şunlardan biridir
+it has the part of its area	alanının parçasına sahip
+it is a level of a multi-level terminal	çok katlı bir klemensin katı
+it is open	açık
+it is placed by itself in the panel layout	pano yerleşiminde tek başına yerleştirilmiş
+its page is not evaluated	sayfası değerlendirilmiyor
+its part names no connection points; give a part or their number	parçası bağlantı noktası belirtmiyor; bir parça veya bağlantı noktası sayısını verin
 leakage	kaçak
 low	düşük
 measuring	ölçüm
@@ -3071,6 +3080,7 @@ on page {}	{} sayfasında
 on the door	kapıda
 on the left	solda
 on the right	sağda
+one drawing has {} connected connection points, the part has {}	bir çizimde {} bağlı bağlantı noktası var, parçada {} var
 orange	turuncu
 over the door hinge, direct	kapı menteşesi üzerinden, doğrudan
 over the door hinge, via cable ducts	kapı menteşesi üzerinden, kablo kanalları aracılığıyla
@@ -3139,6 +3149,7 @@ yellow	sarı
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	İşlem günlüğünün {} değişikliği, bu arada dosyalarda yapılan değişikliklerle çakışıyor: dosyalar kendi değerlerini koruyor
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği, başka bir programın bu arada değiştirdiği dosyalara yeniden uygulandı
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	İşlem günlüğündeki tüm alanlara ait {} değişiklik yeniden uygulanamıyor: günlük değerlerini içermiyor
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} bağlantı noktası bağlı, parçada {} var; klemens yalnızca tanımlar yeniden verildiğinde bölünür
 {} differences taken over	{} fark aktarıldı
 {} does not take these values	{} bu değerleri kabul etmiyor
 {} does not take {} and {}	{} şunları kabul etmiyor: {} ve {}
@@ -3400,6 +3411,8 @@ yellow	sarı
 {}: no terminal uses part {}, it is missing from the bill of materials	{}: {} parçasını hiçbir klemens kullanmıyor, malzeme listesinde eksik
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
+{}: not optimized, nothing is changed: a potential would be parted	{}: optimize edilmedi, hiçbir şey değiştirilmedi: bir potansiyel ayrılırdı
+{}: not optimized, nothing is changed: two potentials would be connected	{}: optimize edilmedi, hiçbir şey değiştirilmedi: iki potansiyel birbirine bağlanırdı
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: doğrulanmadı, arkasındaki {} barasının parça verilerinde anma akımı veya bara boyutu eksik
 {}: only a single-line or overview symbol can be a further placement	{}: yalnızca tek hat veya genel bakış sembolü ek yerleştirme olabilir
