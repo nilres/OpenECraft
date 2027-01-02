@@ -634,6 +634,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN シンボルライブラリ (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 品目マスターと部品表 (CSV)
 ETIM class	ETIM クラス
+Each one in the project counts once	プロジェクト内でそれぞれ1回数えます
 Earth electrode	接地極
 Earth rod	接地棒
 East-west on a flat roof	陸屋根に東西向き
@@ -788,6 +789,9 @@ Fluid power and process	流体技術とプロセス
 Fluid power settings	流体動力の設定
 Flush-mounted in the floor	床内隠ぺい
 Flush-mounted in the wall	壁内隠ぺい
+Follows from the length of the cable	ケーブルの長さで決まります
+Follows from the length of the rail, duct or busbar in the panel layout	盤レイアウトのレール、ダクト、バスバーの長さで決まります
+Follows from the system, the size and the build of the enclosure	エンクロージャのシステム、サイズ、構成で決まります
 Foot switch NC	フットスイッチ b接点
 Foot switch NO	フットスイッチ a接点
 Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
