@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktivn
 Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
 Add a command	Přidat příkaz
+Add a fixing here	Přidat zde upevnění
 Add a level	Přidat úroveň
+Add a protection	Přidat ochranu
 Add a spare terminal	Přidat rezervní svorku
 Add a standard	Přidat normu
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
@@ -844,6 +846,7 @@ Delete template	Odstranit šablonu
 Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property and all its values	Odstranit vlastnost se všemi hodnotami
+Delete the segment	Smazat úsek
 Delete the symbol {}?	Smazat symbol {}?
 Delete this view	Odstranit tento pohled
 Delete this workspace	Odstranit tento pracovní prostor
@@ -1212,6 +1215,7 @@ Fit page	Přizpůsobit stránku
 Fits {}	Hodí se k {}
 Fitted	Nasazen
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Vepsáno do obdélníku se zachováním poměru stran (PNG, JPEG)
+Fixing {} added	Upevnění {} přidáno
 Float	Uvolnit
 Floor	Dno
 Floor above ground	Podlaha nad terénem
@@ -1367,6 +1371,7 @@ Heights above floor (IEC 60204-1)	Výšky nad podlahou (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Drží se při klepnutí, přesouvání nebo posouvání. Ctrl je v macOS Cmd.
 Help	Nápověda
 Hide PV modules	Skrýt FV moduly
+Hide harnesses	Skrýt kabelové svazky
 Hide pane to edge	Skrýt panel k okraji
 Hide the Discord button (shown again in Settings › Appearance)	Skrýt tlačítko Discordu (znovu zobrazíte v Nastavení › Vzhled)
 Hide the details, the buttons and the note	Skrýt podrobnosti, tlačítka a poznámku
@@ -1543,6 +1548,7 @@ Its pages replace the pages taken out	Jeho stránky nahradí vyčleněné strán
 Its wires take their values from the potential or the project default again	Její vodiče převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Join collinear wires	Sloučit souosé vodiče
 Join identifiers that get the same text	Spojit identifikátory, které dostanou stejný text
+Join the segments here	Spojit zde úseky
 Joins	Spojuje
 Joins the identifier that exists	Spojí se s existujícím identifikátorem
 Joins wire pieces in a line where nothing else connects (current page)	Sloučí úseky vodičů v přímce, kde se nic jiného nepřipojuje (aktuální stránka)
@@ -1551,6 +1557,7 @@ Jumps over the other:	Přeskakuje druhý:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odbočné krabice, přípojné krabice pro pevně připojené spotřebiče a hlásiče kouře
 K, Q, MM …	K, Q, MM …
 Keep	Ponechat
+Keep a wire out of it	Nevést jím vodič
 Keep connections	Zachovat propojení
 Keep its content	Ponechat její obsah
 Keep on this page	Ponechat na této stránce
@@ -1609,7 +1616,9 @@ Layout checks	Kontroly rozvržení
 Layout properties	Vlastnosti rozvržení
 Layout space	Montážní prostor
 Layout spaces	Montážní prostory
+Lead a wire through it	Vést jím vodič
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Vést trasu bodem zde: přetáhněte jej a vodič, kabel nebo trubka se povede znovu, s poloměrem ohybu a mimo vše ostatní
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Vynechat ve 3D zobrazení navržené kabelové svazky: jejich úseky, ochrany a upevnění
 Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy místností a střechy ve 3D zobrazení
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
@@ -1925,6 +1934,7 @@ New scenario	Nový scénář
 New schematic page	Nová stránka schématu
 New scheme	Nové schéma
 New section	Nový oddíl
+New segment to	Nový úsek do
 New shaft	Nová šachta
 New stair	Nové schodiště
 New standard, e.g. acme	Nová norma, např. acme
@@ -2032,6 +2042,7 @@ No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: 
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
 No voltage: no source reaches this wire	Bez napětí: k tomuto vodiči nedosáhne žádný zdroj
 Node	Uzel
+Node {} and segment {} added	Uzel {} a úsek {} přidány
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 None: it stays dark	Žádný: zůstává tmavé
@@ -2503,6 +2514,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Skupiny vlastností
 Property placement	Umístění vlastností
 Property removed with {} values	Vlastnost odebrána s {} hodnotami
+Protection {} added	Ochrana {} přidána
 Publish	Publikovat
 Punch of the size, else contour	Razník dané velikosti, jinak obrys
 Punching code	Děrovací kód
@@ -2762,6 +2774,7 @@ Routing around symbols	Vedení kolem symbolů
 Routing path	Trasa vedení
 Routing path {} – double-click or Enter to finish	Trasa vedení {} – poklikáním nebo Enter ukončíte
 Routing paths	Trasy vedení
+Routing rule set for the wire {}	Pravidlo vedení nastaveno pro vodič {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabely a vodiče se znovu trasují… zobrazené trasy jsou z doby před poslední změnou
 Row	Řádek
 Row distance	Vzdálenost řad
@@ -2890,8 +2903,11 @@ See-through PV modules	Průhledné FV moduly
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Pohled na čelní strany konektorů; barvy jsou barvy vodičů a žil kabelů na pinech.
 Segment table	Tabulka segmentů
 Segment {}	Segment {}
+Segment {} added	Úsek {} přidán
+Segment {} deleted	Úsek {} smazán
 Segment {} shares its id with another segment and cannot be changed here	Segment {} má stejné ID jako jiný segment a zde jej nelze změnit
 Segments	Úseky
+Segments joined to {}	Úseky spojeny do {}
 Segregation	Oddělení
 Segregation factor	Faktor oddělení
 Select / move (Esc)	Vybrat / přesunout (Esc)
@@ -3108,6 +3124,7 @@ Spline	Spline
 Split down	Rozdělit dolů
 Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
+Split the segment here	Rozdělit zde úsek
 Stamp	Razítko
 Standard form of the report	Standardní formulář výkazu
 Standard size	Standardní velikost
