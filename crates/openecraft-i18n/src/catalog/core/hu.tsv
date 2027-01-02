@@ -2337,6 +2337,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Minden oldal könyvjelzőjének szövege a szövegmezők helyőrzőivel, pl. {sheet} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve és a leírás)
 Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
@@ -2706,6 +2707,7 @@ Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
+Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
