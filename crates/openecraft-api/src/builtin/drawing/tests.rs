@@ -1101,6 +1101,30 @@ fn corners_are_wired_in_by_the_automatic_connections() {
     assert_eq!(again["arms"], json!(["down", "right"]));
 }
 
+/// F06.9: a T-junction takes the place of a corner and is wired in; a symbol without an arm for a wire there is refused.
+#[test]
+fn a_connection_symbol_takes_the_place_of_another() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "no", "x": 60, "y": 40, "tag": "-S1" })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 120, "y": 80, "rotation": 90, "tag": "-K1" })).unwrap();
+    let corner = run(&mut s, "add_corner", json!({ "page": "1", "x": 60, "y": 80, "arms": "up right", "autoconnect": true })).unwrap();
+    assert_eq!(corner["fits"], true);
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 60, "y": 120, "tag": "-K2" })).unwrap();
+    let tee = json!({ "page": "1", "x": 60, "y": 80, "autoconnect": true });
+    assert!(run(&mut s, "add_t_junction", tee.clone()).is_err(), "only when asked");
+    let with = |v: &Value, key: &str, value: Value| { let mut v = v.clone(); v[key] = value; v };
+    let tee = with(&tee, "replace", json!(true));
+    let j = run(&mut s, "add_t_junction", tee.clone()).unwrap();
+    assert_eq!((&j["id"], j["kind"].as_str(), j["direction"].as_str(), &j["wires_drawn"], &j["fits"]), (&corner["id"], Some("t_junction"), Some("right"), &json!(1), &json!(true)), "{j}");
+    assert_eq!(j["wires"].as_array().unwrap().len(), 2);
+    assert!(run(&mut s, "add_t_junction", tee).unwrap_err().contains("already"), "the same symbol");
+    let e = run(&mut s, "add_corner", json!({ "page": "1", "x": 60, "y": 80, "arms": "up right", "replace": true })).unwrap_err();
+    assert!(e.contains("do not fit"), "{e}");
+    assert_eq!(run(&mut s, "list_connection_symbols", json!({ "page": "1" })).unwrap().as_array().unwrap().len(), 1);
+    let bridge = run(&mut s, "add_bridge", json!({ "page": "1", "x": 60, "y": 80, "direction": "up", "replace": true })).unwrap();
+    assert_eq!((&bridge["id"], bridge["kind"].as_str()), (&corner["id"], Some("bridge")));
+}
+
 #[test]
 fn crossings_and_bridges_connect_four_wires() {
     let mut s = new_session();

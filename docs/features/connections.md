@@ -283,6 +283,11 @@ dot, keep their routing then, and turn with the drawing. Every symbol is a list 
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
 
+A connection symbol placed on another one **takes its place**: a T-junction on a corner keeps the two wires, turns to them and, with *Auto-connect* on, is
+wired to the connection point its new arm faces. A symbol without an arm for one of the wires there is refused.
+While a symbol tool is active, *Dot* in the Properties pane draws the next symbols as a dot, for all tools until it is switched off; *Settings › 2D and 3D
+environment* says with which the tools begin. Commands: `replace` of `add_t_junction`, `add_corner`, `add_crossing` and `add_bridge`.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all

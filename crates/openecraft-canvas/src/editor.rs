@@ -795,6 +795,8 @@ pub struct Editor {
     /// The connection symbol the junction tools place where the wires do not decide
     /// it (R turns it).
     pub symbol_proto: Junction,
+    /// Whether the connection symbol tools draw a dot, as chosen since the start; none: as the settings of the user say.
+    pub dots: Option<bool>,
     pub show_grid: bool,
     /// Draw a full-canvas crosshair at the current snapped working point.
     pub full_crosshair: bool,
@@ -1117,6 +1119,7 @@ impl Default for Editor {
             place_mirror: false,
             place_outgoing: true,
             symbol_proto: Junction::new(JunctionKind::Tee, P::default()),
+            dots: None,
             show_grid: true,
             full_crosshair: false,
             grid: GRID,
@@ -1391,6 +1394,8 @@ impl Editor {
             if self.symbol_proto.kind != kind {
                 self.symbol_proto = Junction::new(kind, P::default());
             }
+            let dots = matches!(kind, JunctionKind::Tee | JunctionKind::Crossing | JunctionKind::Bridge);
+            self.symbol_proto.dot = dots && self.dots.unwrap_or_else(openecraft_core::settings::junctions_as_dots);
         }
         // The arrow of an interruption point starts to the right, whatever was placed before it.
         if tool == Tool::Place(interruption::POINT) && self.tool != tool {
@@ -1810,6 +1815,7 @@ impl Editor {
         to.place_mirror = self.place_mirror;
         to.place_outgoing = self.place_outgoing;
         to.symbol_proto = self.symbol_proto.clone();
+        to.dots = self.dots;
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
@@ -3683,16 +3689,22 @@ impl Editor {
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
-        if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
-            out.message = Some(tr("There is a connection symbol at this point already").to_string());
-            return;
-        }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
-        j.id = prj.new_id();
-        let id = j.id;
-        prj.pages[page_i].junctions.push(j);
+        let id = match routing::replace_junction(prj, page_i, &j) {
+            Some(Ok(id)) => id,
+            Some(Err(e)) => {
+                out.message = Some(e);
+                return;
+            }
+            None => {
+                j.id = prj.new_id();
+                let id = j.id;
+                prj.pages[page_i].junctions.push(j);
+                id
+            }
+        };
         let drawn = if self.autoconnect { routing::apply_autoconnect(prj, page_i, &BTreeSet::from([id])) } else { 0 };
-        let j = prj.pages[page_i].junctions.last().cloned().unwrap_or_default();
+        let j = prj.pages[page_i].junctions.iter().find(|j| j.id == id).cloned().unwrap_or_default();
         out.message = Some(if drawn > 0 {
             if drawn == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", drawn) }
         } else if junctions::fits(prj, &prj.pages[page_i], &j) {

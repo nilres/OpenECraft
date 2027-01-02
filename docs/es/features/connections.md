@@ -313,6 +313,10 @@ punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbol
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
 
+Un símbolo de conexión colocado sobre otro **ocupa su lugar**: una pieza en T sobre una esquina conserva los dos hilos, se gira hacia ellos y, con
+*Autoconexión*, se une al punto de conexión frente a su nuevo brazo. Se rechaza un símbolo sin brazo para uno de los hilos. Mientras una herramienta de símbolo está activa, *Punto* en el panel Propiedades dibuja los siguientes símbolos como un punto, para todas las
+herramientas hasta que se desactive; *Ajustes › Entorno 2D y 3D* dice con qué empiezan las herramientas. Comandos: `replace` de `add_t_junction`, `add_corner`, `add_crossing` y `add_bridge`.
+
 Comandos: `add_t_junction` (la dirección se toma de los hilos que hay allí cuando no se
 indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left`),
 `add_crossing` (`line` vertical u horizontal, `variant` 1 o 2), `add_bridge`
