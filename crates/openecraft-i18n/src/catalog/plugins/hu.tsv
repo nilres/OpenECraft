@@ -244,7 +244,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Átmásolja a rendszerszótár fordításait a projektszótárba azokhoz a sorokhoz, amelyek egy célnyelven hiányoznak
 Copper bar cutting list	Rézsínek szabási listája
@@ -359,7 +358,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	A projektben már meglévő készülékek: new (alapértelmezett; a másolatok saját azonosítójú készülékek), keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek például -K1? azonosítóval, a renumber_devices parancshoz, only_open mellett)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	A projektben már meglévő készülékek beillesztéskor vagy másoláskor: new (saját azonosítók, alapértelmezett), keep (a funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek -K1? azonosítóval, későbbi számozásra)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	A projektben már meglévő készülékek, alapértelmezés szerint a device_tags paste értéke alapján: new (a másolatok saját azonosítójú készülékek), keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek például -K1? azonosítóval, a renumber_devices parancshoz, only_open mellett)
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -488,7 +488,7 @@ Flat roofs and freestanding: direction the modules face in degrees, counter-cloc
 Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Követi egy vezeték összeköttetését az összes oldalon: a hálózatát a következő csatlakozási pontokig, a jelét sorkapcsokon és védőkészülékeken keresztül, vagy a potenciálját kapcsolókészülékeken keresztül is
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; alapértelmezés a projekt jelölésformátuma (device_tags), különben letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; pl. letter & pad_digits(page, 2) & \".\" & column & row eredménye -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	A format séma formátuma: {n} (számláló), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -496,9 +496,13 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Alapföldelő: mennyivel a külső falakon belül (alapértelmezés 100), kör: mennyivel kívül (alapértelmezés 1000), mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	Alapföldelő: legnagyobb hálója, mm (alapértelmezés 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Kiinduló keret új keret esetén (alapértelmezés: A3 landscape)
+Free space above it in mm, before that of its part	Szabad tér felette mm-ben, a cikké előtt
+Free space below it in mm, before that of its part	Szabad tér alatta mm-ben, a cikké előtt
 Free space between two devices in mm (0 by default)	Szabad hely két készülék között mm-ben (alapértelmezés: 0)
 Free space between two of them in mm (0 by default)	Szabad hely kettő között mm-ben (alapértelmezés: 0)
 Free space in front of every device on the plate	Szabad hely a lapon lévő minden készülék előtt
+Free space to its left in mm, before that of its part	Szabad tér tőle balra mm-ben, a cikké előtt
+Free space to its right in mm, before that of its part	Szabad tér tőle jobbra mm-ben, a cikké előtt
 Freestanding PV arrays stand on posts (mounting ground)	A szabadföldi PV-mezők oszlopokon állnak (szerelés ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Szabadföldi: a modulok alsó élének magassága a talaj felett mm-ben (alapértelmezés 800)
 Freestanding: modules on top of each other on a table (default 2)	Szabadföldi: egymás fölötti modulok egy asztalon (alapértelmezés 2)
@@ -560,6 +564,7 @@ Give x and z together	Adja meg együtt az x és z értéket
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Adja meg az x és z értéket egy pont számával: az áthelyezendő pontét vagy azét, amely után új pont adódik hozzá
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Villámvédelmet ad egy épületnek vagy módosítja: osztály, a levezetők száma és a vezetők alkatrésze; felfogó vezetők a gerinceken és élgerinceken (háló a lapostetőkön), levezetők mérési csatlakozókkal a földelőkig; vagy eltávolítja
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Megadja egy szekrénynek azokat a szerelősíkokat, a szerelőlap területét és az elemek beállításait (rögzítés, fúrási minta, ütközési osztály, lezárt és előnyben részesített csatornák), amelyek egy másik szekrényben megvannak, belőle viszont hiányoznak; új elem nem kerül bele, és a kézi teendőket az open sorolja fel
+Gives a device or accessory the width, height and depth of its part again	Visszaadja a készüléknek vagy tartozéknak a cikke szélességét, magasságát és mélységét
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Az oldalnak a fajtája beépített típusán alapuló típust ad; funkciókat tartalmazó oldalhoz a grafikus típust elutasítja
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	A projekt egy oldalsablonjának a fajtája beépített típusán alapuló oldaltípust ad a belőle készülő oldalakhoz; funkciókat tartalmazó sablonhoz a grafikus típust elutasítja
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Egy alkatrésznek a projektben megadja a gyártója fényeloszlását egy EULUMDAT (.ldt) vagy IES (.ies) fájl szövegéből, vagy elveszi tőle; a világításszámítás ezt használja minden ilyen alkatrészű lámpatesthez
@@ -894,6 +899,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	A kapcsolási rajzát generáló makró
 Main terminals (default); false: ordinary ones	Fő sorkapcsok (alapértelmezett); false: közönségesek
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Karbantartási tényező: a fény azon hányada, amely elöregedett lámpákkal és szennyezett felületekkel megmarad, 0 fölött 1-ig (alapérték 0,8)
+Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Készüléket készít egy olyan cikkből, amelynek nincs szimbóluma a kapcsolási rajzon, és egy szekrénybe teszi: a cikke termékcsoportjának funkciódefinícióját kapja, megadott jelölés nélkül pedig a betűinek következő szabad jelölését
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Egy funkciót a készüléke főfunkciójává tesz: a készülék többi főfunkció-szimbóluma segédfunkcióvá válik
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Egy léc sorkapcsait fő sorkapcsokká vagy újra közönségessé teszi. A fő sorkapocs egy tartományt kezd, amely a következő fő sorkapocsig tart: a sínen lévő készülék, amelynek saját alkatrésze lehet (set_area_part); a közönséges sorkapocs lemond a tartománya alkatrészéről. Egy blokkban csak az első sorkapocs lehet ilyen
@@ -1127,6 +1133,7 @@ One name per line; * stands for any characters, ? for one. Empty: all	Soronként
 One row per printed label instead of a count	Nyomtatott címkénként egy sor darabszám helyett
 Only a cable duct can be closed or preferred	Csak kábelcsatorna zárható le vagy részesíthető előnyben
 Only a cutout has a shape, a diameter, a turn and a corner radius	Csak a kivágásnak van alakja, átmérője, elforgatása és sarokrádiusza
+Only a device or accessory has clearances	Csak készüléknek vagy tartozéknak van szabad tere
 Only a round cutout, a hexagon and an octagon have a diameter	Csak a kerek kivágásnak, a hatszögnek és a nyolcszögnek van átmérője
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Más kulccsal, egy a programmal szállított szimbóluméval, csak szimbólum másolható: {}
 Only devices on these pages (names separated by commas)	Csak az ezeken az oldalakon lévő készülékek (nevek vesszővel elválasztva)
@@ -1680,6 +1687,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
+Takes the clearances given by hand away: those of the part apply again	Törli a kézzel megadott szabad tereket: ismét a cikké érvényes
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Leveszi a törölt és módosult vezetékeket az eltávolítási listáról, miután a műhely kiszerelte őket
 Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Törli az elem saját megmunkálási beállítását: géppel vagy kézzel készül, mint a felülete (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Feloldja a rögzítést: a szinkronizálás ismét felajánlja az elem újabb másolatait
@@ -1783,6 +1791,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
 The pages do not use the aspect {}	Az oldalak nem használják a(z) {} aspektust
 The pages to move (names separated by commas)	Az áthelyezendő oldalak (nevek vesszővel elválasztva)
+The part of item {} has no size	A(z) {} elem cikkének nincs mérete
 The pieces would lie on one another: give dx or dy	A részek egymáson feküdnének: adja meg a dx vagy dy értékét
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
@@ -1961,6 +1970,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Ismeretlen mértékegység: {} (mm, in vagy fraction)
 Unknown usage {}: use used, unused or deprecated	Ismeretlen használat: {}; adjon meg used, unused vagy deprecated értéket
 Unknown value for insertion: {} (number, later or empty)	Ismeretlen insertion érték: {} (number, later vagy empty)
+Unknown value for paste: {} (new, keep or later)	Ismeretlen paste érték: {} (new, keep vagy later)
 Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}
