@@ -213,6 +213,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
 Bonding {}	Potentiaalvereffening {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bladwijzers volgens de paginaboom (structure, standaard) of in een groep per paginatype (page_type)
 Both ends	Beide uiteinden
 Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
@@ -737,6 +738,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilator 1-fasig
 Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snelle webweergave: een lezer toont de pagina's van een PDF op een webserver zonder eerst het hele bestand te laden
 Feeder 1	Uitgaand veld 1
 Feeder 2	Uitgaand veld 2
 Ferrule from	Adereindhuls van
@@ -2728,6 +2730,7 @@ Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
+Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}
@@ -2736,6 +2739,7 @@ Unknown tool {}	Onbekend gereedschap {}
 Unknown type {}	Onbekend type {}
 Unknown use of a room: {}	Onbekend gebruik van een ruimte: {}
 Unknown variable {}	Onbekende variabele {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Onbekende zoom {}: keep, page of 10 tot 1600 procent
 Unused connection points	Ongebruikte aansluitpunten
 Upper limit of the setting range	Bovengrens van het instelbereik
 Upstream	Voorgeschakeld
@@ -2801,6 +2805,7 @@ Wearing part	Slijtagedeel
 Weld stud	Lasbout
 Weld studs	Lasbouten
 Wetted material	Materiaal in contact met medium
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Wat een koppeling naar een plaats op een pagina toont: keep (de zoom van de viewer, standaard), page (de hele pagina) of een percentage van de tekeninggrootte, bijv. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Wat vuil van het daglicht op het glas overlaat is boven 0 en hoogstens 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Wat de plattegrondbladen naast hun ruimtes tekenen, zoals legenda's en opmerkingen
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
