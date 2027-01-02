@@ -686,4 +686,6 @@ pub(super) const ROWS: &[Row] = &[
     r("plc.udt_type", tr_const!("User-defined data type"), PlcPoint, Plc, Text, ""),
     // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
     r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
+    // A current transformer the conductor of its primary runs through in one piece (F06.10).
+    r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
 ];

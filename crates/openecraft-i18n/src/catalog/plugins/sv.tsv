@@ -215,12 +215,12 @@ Column and row strips	Kolumn- och radlister
 Column mapping {field code: column name}	Kolumnmappning {fältkod: kolumnnamn}
 Column name, e.g. Description	Kolumnnamn, t.ex. Description
 Column to move (its header)	Kolumn att flytta (dess rubrik)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolumn att flytta: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolumn att flytta: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Kolumn den ska placeras före; utan: sist
 Column {} is listed twice	Kolumnen {} anges två gånger
 Columns of the pattern	Mönstrets kolumner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolumner per sida (page), fortsatta över projektet (project) eller över sidorna i samma struktur (nyckeln för en aspekt: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolumner, kommaavgränsade: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolumner, kommaavgränsade: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Jämförelseschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Avslutade planeringsdata: planerade enheter som har förfinats till en enhet med deras värden, och de behållare och segment som inte innehåller något annat; deras planerade effekt och spänning försvinner också (standard: false)
 Conductive frame that needs equipotential bonding	Ledande stativ som måste ingå i potentialutjämningen
@@ -1218,6 +1218,7 @@ Part of the key or name	Del av nyckeln eller namnet
 Part of the rod (empty: the one of its material and diameter)	Artikel för staven (tom: den för dess material och diameter)
 Part {} has no function with a symbol	Artikeln {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {} som kan användas
+Part {} states no cores	Artikel {} anger inga ledare
 Parts phased out or discontinued	Artiklar som fasas ut eller har utgått
 Pass ids or pages	Ange ID:n eller sidor
 Path function text: function text of the functions in its column that have none	Strömvägens funktionstext: funktionstext för de funktioner i dess kolumn som saknar egen
@@ -1979,6 +1980,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Med sidor för varje grupp: en sida utan rader så länge ingen grupp har några (standard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different bara målsidans avvikande aspekter: +CAB2/3.4 (standard false)
 With the daylight factor of every point of the grid	Med dagsljusfaktorn för varje punkt i rutnätet
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Ord i nyckeln eller namnet, alla; även med AND, OR och NOT mellan dem och texter inom citattecken
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord att söka i rapporternas titlar, namn och söktermer (standarder som VDE 0100-600)
 Working area in x, mm	Arbetsområde i x, mm
 Working area in y, mm	Arbetsområde i y, mm

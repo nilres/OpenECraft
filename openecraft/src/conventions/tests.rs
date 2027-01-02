@@ -658,7 +658,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
     ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
-    ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
+    // a label shows the data of the part of what it marks (F14.12)
+    ("marking", &["index", "model", "netlist", "panel", "parts", "strips", "structure", "xlsx"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
     ("fluid", &["issue", "model", "netlist", "panel", "parts", "symbols", "wirenum"]),
     ("interruption", &["geom", "model", "properties", "references", "symbols"]),
@@ -696,12 +697,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // core_rules: what a connection asks of its cable core (F09.4)
-    ("core_rules", &["model", "netlist", "potentials", "production"]),
+    ("core_rules", &["cabledef", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
-    ("line", &["model", "netlist", "potentials"]),
+    ("line", &["model", "netlist", "parts", "potentials"]),
     ("wiring", &["model", "panel", "production"]),
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     // settings: the currency the prices are put out in (`parts::currency`, roadmap 4.4)

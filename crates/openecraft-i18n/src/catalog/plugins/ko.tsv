@@ -211,12 +211,12 @@ Column and row strips	열 및 행 눈금
 Column mapping {field code: column name}	열 매핑 {필드 코드: 열 이름}
 Column name, e.g. Description	열 이름(예: Description)
 Column to move (its header)	옮길 열(열 머리글)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	옮길 열: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	옮길 열: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	그 앞에 둘 열, 생략 시: 끝에
 Column {} is listed twice	열 {}이(가) 두 번 지정되었습니다
 Columns of the pattern	패턴의 열
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	페이지별 열(page), 프로젝트 전체에서 이어지는 열(project) 또는 같은 구조의 페이지에서 이어지는 열(측면의 키: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	열(쉼표로 구분): Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	열(쉼표로 구분): Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	비교 스키마
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	완료된 계획 데이터: 값을 가진 장치로 구체화된 계획 장치와 다른 내용이 없는 컨테이너 및 세그먼트. 계획된 전력과 전압도 제거됩니다(기본값: false)
 Conductive frame that needs equipotential bonding	등전위 본딩이 필요한 도전성 프레임
@@ -1201,6 +1201,7 @@ Part of the key or name	키 또는 이름의 일부
 Part of the rod (empty: the one of its material and diameter)	피뢰침의 부품 (비어 있음: 재질과 직경에 맞는 것)
 Part {} has no function with a symbol	부품 {}에는 기호가 있는 기능이 없습니다
 Part {} has no symbol variant {} that can be used	부품 {}에 사용할 수 있는 심볼 변형 {}이(가) 없습니다
+Part {} states no cores	부품 {}에 심선이 명시되어 있지 않습니다
 Parts phased out or discontinued	단종 예정 또는 단종된 부품
 Pass ids or pages	ID 또는 페이지를 지정하세요
 Path function text: function text of the functions in its column that have none	경로 기능 텍스트: 해당 열에서 기능 텍스트가 없는 기능의 기능 텍스트
@@ -1953,6 +1954,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	그룹마다 새 페이지일 때: 어느 그룹에도 행이 없는 동안 행 없는 페이지 하나(기본값 false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure가 different이면 대상 페이지의 다른 측면만: +CAB2/3.4(기본값 false)
 With the daylight factor of every point of the grid	그리드의 모든 점의 주광률 포함
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	키 또는 이름에 있는 단어(모두). 단어 사이의 AND, OR, NOT과 따옴표 안의 텍스트도 가능
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	보고서의 제목, 이름, 검색어 (VDE 0100-600 등 표준) 에서 찾을 단어
 Working area in x, mm	x 방향 작업 영역(mm)
 Working area in y, mm	y 방향 작업 영역(mm)

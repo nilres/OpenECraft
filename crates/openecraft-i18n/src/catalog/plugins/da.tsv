@@ -215,12 +215,12 @@ Column and row strips	Kolonne- og rækkelister
 Column mapping {field code: column name}	Kolonnetilknytning {feltkode: kolonnenavn}
 Column name, e.g. Description	Kolonnenavn, f.eks. Description
 Column to move (its header)	Kolonne, der skal flyttes (dens overskrift)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Kolonne, der skal flyttes: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolonne, der skal flyttes: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Kolonne, den skal placeres foran; uden: til sidst
 Column {} is listed twice	Kolonnen {} er angivet to gange
 Columns of the pattern	Mønstrets kolonner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolonner pr. side (page), fortsat over projektet (project) eller over siderne i samme struktur (nøglen for et aspekt: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Sammenligningsskema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Afsluttede planlægningsdata: planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet; deres planlagte effekt og spænding forsvinder også (standard: false)
 Conductive frame that needs equipotential bonding	Ledende ramme, der kræver potentialudligning
@@ -1218,6 +1218,7 @@ Part of the key or name	Del af nøglen eller navnet
 Part of the rod (empty: the one of its material and diameter)	Del til stangen (tom: den til dens materiale og diameter)
 Part {} has no function with a symbol	Artiklen {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {}, der kan bruges
+Part {} states no cores	Artikel {} angiver ingen ledere
 Parts phased out or discontinued	Artikler, der udfases eller er udgået
 Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
@@ -1979,6 +1980,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Med sider for hver gruppe: en side uden rækker, så længe ingen gruppe har nogen (standard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different kun målsidens afvigende aspekter: +CAB2/3.4 (standard false)
 With the daylight factor of every point of the grid	Med dagslysfaktoren for hvert punkt i gitteret
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Ord i nøglen eller navnet, alle; også med AND, OR og NOT imellem og tekster i anførselstegn
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Working area in x, mm	Arbejdsområde i x, mm
 Working area in y, mm	Arbejdsområde i y, mm

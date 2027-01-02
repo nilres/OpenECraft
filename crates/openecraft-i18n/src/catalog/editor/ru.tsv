@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Короб, который затеняет свет и отражает его
 A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
 A built-in machine is as it was again	Встроенный станок снова такой, каким был
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Нарисованная вручную линия определения кабеля даёт пересекаемым соединениям подходящие жилы этого кабеля. Новый кабель не получает ни его изделия, ни типа. По проводам кабеля линия продолжает этот кабель.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
@@ -151,7 +152,6 @@ Accept as checked	Принять как проверенное
 Accepted messages ({})	Принятые сообщения ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Принятые сообщения, которые больше не найдены, исчезают; остальные сообщения остаются как есть
 Across flats	Размер под ключ
-Active	Активна
 Active: a filter that is not active stays in the form and keeps every row	Активен: неактивный фильтр остаётся в форме и сохраняет все строки
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
@@ -531,6 +531,7 @@ Choices	Варианты выбора
 Choices (separated by commas)	Варианты выбора (через запятую)
 Choose	Выбрать
 Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
+Choose a cable part…	Выбрать кабельное изделие…
 Choose a fill first: a shape without a fill needs its outline	Сначала выберите заливку: фигуре без заливки нужен контур
 Choose a model of the service	Выберите модель службы
 Choose a part…	Выбрать изделие…
@@ -653,8 +654,6 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Цвета
 Column / row strips	Полосы столбцов / строк
 Column labels	Подписи столбцов
-Column numbering	Нумерация столбцов
-Columns	Столбцы
 Columns / rows	Столбцы / строки
 Columns × rows	Столбцы × строки
 Columns, filter, sort order and rows of the report pages	Столбцы, фильтр, порядок сортировки и строки листов отчётов
@@ -744,6 +743,8 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores against the part: not verified, the part is unknown or states none	Жилы относительно изделия: не проверено, изделие неизвестно или не указывает жил
+Cores of the part the cable does not have: {}	Жилы изделия, которых нет у кабеля: {}
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
@@ -1708,7 +1709,6 @@ Level {} added to building {}; new rooms go onto it	Этаж {} добавлен
 Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
 Levels of a block	Ярусы блока
-Library	Библиотека
 Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
 Light grey	Светло-серый
 Light grid	Светлая сетка
@@ -2104,6 +2104,7 @@ No segments yet: draw them in the plant layout.	Участков пока нет
 No shortcut	Нет сочетания клавиш
 No signature	Без подписи
 No single-line symbols and no power devices in the schematic.	Нет однолинейных символов и силовых устройств на схеме.
+No standard cable	Без стандартного кабеля
 No stations: add one or use the automatic configuration.	Станций нет: добавьте станцию или используйте автоматическую конфигурацию.
 No string yet: the modules are not connected.	Строк ещё нет: модули не соединены.
 No subprojects were taken out of this project.	Из этого проекта не выносилось подпроектов.
@@ -2119,6 +2120,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Нет – �
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 None: it stays dark	Нет: остаётся тёмным
 None: no daylight comes into the room	Нет: дневной свет в помещение не попадает
+None: the cores are numbered	Нет: жилы нумеруются
 None: the room is calculated empty	Нет: помещение рассчитывается пустым
 Normal	Обычное
 Not a page template file: {}	Не файл шаблонов листов: {}
@@ -2137,6 +2139,7 @@ Not imported, as a standard of the project has them: {}	Не импортиро�
 Not imported, as the project has newer revisions of them: {}	Не импортировано, так как в проекте есть их более новые ревизии: {}
 Not imported: {}	Не импортировано: {}
 Not imported: {} objects	Не импортировано объектов: {}
+Not in the project	Нет в проекте
 Not in the project parts – synchronize in parts management	Нет в изделиях проекта – синхронизируйте в управлении изделиями
 Not known until the project is checked again	Неизвестно, пока проект не будет проверен снова
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения
@@ -2306,7 +2309,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
-Option	Параметр
 Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
@@ -2418,6 +2420,7 @@ Part prices	Цены изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
 Part selection…	Выбор изделия…
+Part {} has no core of this designation	У изделия {} нет жилы с таким обозначением
 Partly saved	Сохранено частично
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Частично сохранено (ревизия {}). Не сохранено, заблокировано или изменено другим пользователем: {}. Ваша версия сохранена на панели «Сервер проектов».
 Partly saved to the project server (revision {})	Частично сохранено на сервере проектов (ревизия {})
@@ -2892,7 +2895,6 @@ Row before the column	Строка перед столбцом
 Row distance	Расстояние между рядами
 Row drawing	Чертёж строки
 Row labels	Подписи строк
-Rows	Ряды
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Строки, скопированные из электронной таблицы: идентификатор в первом столбце, его описание во втором
 Rows of tables behind each other	Ряды столов друг за другом
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряды наклонных столов на стойках перед тем, что стоит в установке, обращённые вперёд; переместите поле на его место
@@ -3247,6 +3249,7 @@ Split project	Разделённый проект
 Split right	Разделить вправо
 Split the segment here	Разделить сегмент здесь
 Stamp	Штамп
+Standard cable	Стандартный кабель
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер
 Standard symbols	Стандартные символы
@@ -3777,7 +3780,6 @@ Time zone	Часовой пояс
 Time: {} s	Время: {} s
 Timing diagram	Временная диаграмма
 Timing diagram (SVG)	Временная диаграмма (SVG)
-Title	Заголовок
 Title block by page type	Основная надпись по типу листа
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основная надпись листов с этой рамкой, которые не выбирают свою, например более узкая для A4 книжной
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основные надписи и схемы отчётов (JSON, DXF, DWG, SVG)
@@ -4154,6 +4156,7 @@ none (pinned to {})	нет (закреплён за {})
 not defined	не определено
 not in the P&ID	нет на P&ID
 not in the library	нет в библиотеке
+not in the part	нет в изделии
 not in the schematic	нет на схеме
 not numbered	не пронумеровано
 not on it any more	больше не на ней

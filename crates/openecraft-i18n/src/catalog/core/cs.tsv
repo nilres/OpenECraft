@@ -642,6 +642,7 @@ Downward shift of the connection point designations	Posun označení přípojný
 Downwards	Dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
+Drawn	Kresleno
 Drill	Vrták
 Drilling	Vrtání
 Drilling and milling centre	Vrtací a frézovací centrum
@@ -827,6 +828,7 @@ Force	Síla
 Fork terminal	Vidlicové oko
 Form {}	Forma {}
 Format (placeholders)	Formát (zástupné symboly)
+Forms documentation	Dokumentace formulářů
 Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost
 Free	Volné
@@ -1257,6 +1259,7 @@ Manual switch NC, latching	Ruční spínač, rozpínací, s aretací
 Manual switch NO	Ruční spínač, spínací
 Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manufacturer's table	Tabulka výrobce
+Manufacturers and suppliers	Výrobci a dodavatelé
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
 Mark at least two terminals to join	Označte alespoň dvě svorky ke spojení
 Mark at least {} terminals for {} levels	Označte alespoň {} svorek pro {} pater
@@ -1710,6 +1713,7 @@ Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stav
 Partial	Částečně
 Partition {}	Přepážka {}
 Partly cloudy sky	Polojasná obloha
+Parts list (per device)	Seznam artiklů (podle přístrojů)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikly potřebují údaje o ztrátovém výkonu pro ověření oteplení (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrech
@@ -1741,6 +1745,7 @@ Pin side	Strana kolíků
 Pin side (male)	Strana kolíků (samec)
 Pin terminal	Kolíkové oko
 Pin {} of plug {} has only the other side	Kolík {} konektoru {} má jen druhou stranu
+Pins	Piny
 Pipe	Potrubí
 Piston diameter	Průměr pístu
 Piston rod diameter	Průměr pístnice
@@ -1753,12 +1758,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastová skříň
 Plate {}	Deska {}
+Plot frame documentation	Dokumentace rámečků výkresu
 Plot frame of the page	Rámeček výkresu stránky
 Plot frame {} comes from standard {}, further down the list than {}	Rámeček výkresu {} pochází z normy {}, níže v seznamu než {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Konektory s jejich díly: senzor na M12 a ventil na M8, ventilátor a jeho termostat na leteckých konektorech GX16 a GX12, bzučák na D-sub 9 a ovládací panel na plochém kabelu mezi dvěma konektory IDC; okno konektorů ukazuje zapojení každého konektoru na jeho čelních stranách s barvami vodičů a žil.
 Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
 Plug male pin	Kolík konektoru
+Plug overview	Přehled konektorů
 Plug pin and socket	Kolík a zdířka konektoru
 Plug pin {}	Kolík konektoru {}
 Plug pins	Kolíky konektorů
@@ -1854,6 +1861,7 @@ Program default	Výchozí hodnota programu
 Project description	Popis projektu
 Project description on one line	Popis projektu na jednom řádku
 Project number	Číslo projektu
+Project options overview	Přehled voleb projektu
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Vlastnosti projektu, nastavení, formuláře, symboly a artikly; jedna prázdná stránka, žádné přístroje ani kabely
 Project property of the property database (by key)	Vlastnost projektu z databáze vlastností (podle klíče)
 Project revision	Revize projektu
@@ -1974,11 +1982,13 @@ Replacement part number	Číslo náhradního artiklu
 Replacement table {} comes from standard {}, further down the list than {}	Tabulka náhrad {} pochází z normy {}, níže v seznamu než {}
 Replacement tables	Tabulky náhrad
 Report block {} stays out of date: {}	Blok výkazů {} zůstává zastaralý: {}
+Report definition	Definice výkazu
 Report definition {} comes from standard {}, further down the list than {}	Definice výkazu {} pochází z normy {}, níže v seznamu než {}
 Report definitions	Definice sestav
 Report form	Formulář výkazu
 Report kind	Druh výkazu
 Report pages	Stránky výkazů
+Report scheme	Schéma výkazu
 Report scheme {} comes from standard {}, further down the list than {}	Schéma výkazu {} pochází z normy {}, níže v seznamu než {}
 Report schemes	Schémata sestav
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
@@ -2347,6 +2357,7 @@ Switches, pushbuttons	Spínače, tlačítka
 Switchgear assembly {}	Rozváděč {}
 Switching frequency	Četnost spínání
 Switching output	Spínací výstup
+Symbol overview	Přehled symbolů
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nepatří k žádnému přístroji: není umístěním funkce
 Symbol {} is no cable shield	Symbol {} není stínění kabelu
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbol {} normy {} má jinou funkci než dodávaný symbol, který nahrazuje: sítě jeho stran se mohou lišit
@@ -2402,6 +2413,9 @@ Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D mo
 Text file	Textový soubor
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Text, který stroj tiskne na konec každého vodiče (jako text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text, který stroj tiskne na začátek každého vodiče, např. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} a {section} zastupují hodnoty vodiče
+Text the machine prints between the ends of every wire (as text_from)	Text, který stroj tiskne mezi konce každého vodiče (jako text_from)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2797,6 +2811,7 @@ Unknown object: {}	Neznámý objekt: {}
 Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
 Unknown page aspect: {}	Neznámý aspekt stránky: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of a wire, use {}	Neznámý zástupný symbol {} v textu vodiče, použijte {}
 Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new

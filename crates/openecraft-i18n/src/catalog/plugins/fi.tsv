@@ -400,13 +400,13 @@ Column labels also below the drawing area	Sarakemerkinnät myös piirustusalueen
 Column mapping {field code: column name}	Sarakemääritys {kenttäkoodi: sarakkeen nimi}
 Column name, e.g. Description	Sarakkeen nimi, esim. Description
 Column to move (its header)	Siirrettävä sarake (sen otsikko)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Sarake, jonka eteen se sijoitetaan; ilman: loppuun
 Column {} is listed twice	Sarake {} on lueteltu kahdesti
 Columns not shown, comma separated (their headers); empty: all shown	Piilotetut sarakkeet pilkuin erotettuina (otsikot); tyhjä: kaikki näytetään
 Columns of the pattern	Kuvion sarakkeet
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Sarakkeet sivuittain (page), jatkuen projektissa (project) tai saman rakenteen sivuilla (aspektin avain: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comma-separated up, right, down, left, all, or none	Pilkuin erotettuina: up, right, down, left, all tai none
 Compare the project settings too (default: as in the scheme it replaces, else true)	Vertaa myös projektiasetuksia (oletus: kuten korvattavassa mallissa, muuten true)
 Comparison scheme	Vertailukaavio
@@ -1387,7 +1387,7 @@ Lists the connection points of a symbol's function with their stable ids and log
 Lists the constraints between the items of an enclosure with what is measured now and whether they hold	Luettelee kotelon kohteiden väliset rajoitteet, nyt mitatun arvon sekä sen, täyttyvätkö rajoitteet
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Luettelee kuparikiskot oikaistuina: pituus, taivutukset järjestyksessä, reiät, ongelmat sekä leikkaus varastopituuksista
 Lists the cores of a cable that carry no connection, with their spare marks	Luettelee kaapelin johtimet, joissa ei ole kytkentää, sekä niiden varamerkinnät
-Lists the cores of a cable with their ids, the connections they carry, spare marks and shields	Luettelee kaapelin johtimet ID:ineen, niiden kuljettamat yhteydet, varamerkinnät ja suojat
+Lists the cores of a cable with their ids, the connections they carry, spare marks and shields, and compares them with its part: in_part (null: the part states no cores) and missing, the cores of the part the cable does not have	Luettelee kaapelin johtimet ID:ineen, niiden kuljettamat yhteydet, varamerkinnät ja suojat sekä vertaa niitä sen tuotteeseen: in_part (null: tuote ei ilmoita johtimia) ja missing, tuotteen johtimet, joita kaapelissa ei ole
 Lists the countries with national rules and the grid operators of a country; with a postcode or a town those that serve it	Luettelee maat kansallisine sääntöineen ja maan verkkoyhtiöt; postinumeron tai paikkakunnan kanssa sitä palvelevat yhtiöt
 Lists the crossings of the door leaves, where wires, cables and tubes cross the hinge, and what is wrong with them	Luettelee ovilehtien ylitykset, joissa johdot, kaapelit ja putket ylittävät saranan, sekä niissä olevat virheet
 Lists the device boxes of a page with their outline and their device connection points	Luettelee sivun laitelaatikot ääriviivoineen ja laitteen liitäntäpisteineen
@@ -2154,6 +2154,7 @@ Part for a device without one (default: the generic part of its kind)	Osa laitte
 Part lifecycle	Osan elinkaari
 Part number assigned now	Tällä hetkellä määritetty osanumero
 Part number of a cable part, which gives type, cores and cross-section	Kaapeliosan osanumero, joka määrittää tyypin, johtimet ja poikkipinta-alan
+Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered	Kaapelin tuotenumero, joka tuodaan projektiin; tyhjä: ei vakiokaapelia, johtimet numeroidaan
 Part number of a housing, added to the parts of the plug	Kotelon osanumero, joka lisätään pistokkeen osiin
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
 Part number of a mounting rail, cable duct or busbar system, e.g. GEN.RAIL-TS35-1M	Asennuskiskon, johtokourun tai virtakiskojärjestelmän osanumero, esim. GEN.RAIL-TS35-1M
@@ -2197,6 +2198,7 @@ Part {} is not a cable	Osa {} ei ole kaapeli
 Part {} is not a mounting rail, cable duct or busbar system	Osa {} ei ole asennuskisko, johtokouru eikä virtakiskojärjestelmä
 Part {} is not in the project	Osa {} ei ole projektissa
 Part {} is still used in the project or shown by one of its revisions	Osa {} on yhä käytössä projektissa tai näkyy jossakin sen revisiossa
+Part {} states no cores	Tuote {} ei ilmoita johtimia
 Parts nothing in the project names (default: true)	Osat, joihin mikään projektissa ei viittaa (oletus: true)
 Parts of the entries to show, separated by commas (default: all)	Näytettävät merkintöjen osat pilkuilla erotettuina (oletus: kaikki)
 Parts phased out or discontinued	Poistumassa olevat tai valikoimasta poistuneet osat
@@ -2753,6 +2755,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves, how lines are laid in rooms and the depth of slots and of lines in the floor	Näyttää 3D-reitityksen säännöt ja muuttaa annetut asetukset: ruudukko, välys, vapaa-ilmakerroin, erottelu, taivutussäteet, katkaisupituudet, varat, linjojen asennustapa huoneissa sekä seinäurien ja lattialinjojen syvyys
 Shows the rules of the field cable planning and changes those given	Näyttää kenttäkaapelisuunnittelun säännöt ja muuttaa annetut
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Näyttää projektin tarkistuksen asetukset: käytöstä poistetut tarkistukset, muutetut ilmoitustasot ja hyväksytyt ilmoitukset
+Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type	Näyttää projektin vakiokaapelin tai asettaa sen: käsin piirretyn kaapelimäärityksen viivan ylittämät yhteydet saavat sen johtimista ne, jotka sopivat niiden lajiin, väriin ja poikkipinta-alaan. Uusi kaapeli ei saa tuotetta eikä sen tyyppiä
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Näyttää projektin standardit järjestyksessään, yksittäisten lajien listat, kiinnitetyt kohteet ja kuinka monta kohdetta kukin standardi sisältää
 Shows the tag a new device of the identifying letters would get, placed at a point of a page (nothing changes)	Näyttää tunnuksen, jonka annettujen tunnuskirjainten uusi laite saisi sivun pisteeseen sijoitettuna (mitään ei muuteta)
 Shows which standard a key of a library item resolves from and which standards have it	Näyttää, mistä standardista kirjaston kohteen avain löytyy ja missä standardeissa se on
@@ -3549,6 +3552,7 @@ With structure different, only the aspects of the target page that differ: +CAB2
 With the daylight factor of every point of the grid	Ruudukon jokaisen pisteen päivänvalokertoimen kanssa
 With the way of each corner by corner, as show_route gives it	Kunkin reitti kulma kulmalta siten kuin show_route sen antaa
 Without symbols: also read the project's definitions again, replacing them	Ilman symbols-parametria: lue myös projektin omat määritykset uudelleen ja korvaa ne
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Sanat avaimessa tai nimessä, kaikki; myös AND, OR ja NOT niiden välissä ja tekstit lainausmerkeissä
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Raporttien otsikoista, nimistä ja hakusanoista (standardeista kuten VDE 0100-600) haettavat sanat
 Work out the loop of the wires round the hinge of a door (otherwise it counts as 150 mm; wires led by hand always have it)	Laske johtojen lenkki oven saranan ympäri (muuten sen pituudeksi lasketaan 150 mm; käsin vedetyillä johdoilla se on aina)
 Working area in x, mm	Työalue x-suunnassa, mm

@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Uma caixa que faz sombra à luz e a reflete
 A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
 A built-in machine is as it was again	Uma máquina integrada volta a ser como era
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Uma linha de definição de cabo desenhada à mão dá às conexões que cruza os condutores deste cabo que lhes servem. O novo cabo não recebe nem a peça nem o tipo. Sobre fios de um cabo, a linha continua esse cabo.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Um prensa-cabo para cada cabo que sai de um invólucro e não encontra prensa-cabo livre que o aceite
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
@@ -151,7 +152,6 @@ Accept as checked	Aceitar como verificada
 Accepted messages ({})	Mensagens aceitas ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	As mensagens aceitas que não são mais encontradas desaparecem; as outras mensagens ficam como estão
 Across flats	Entre faces
-Active	Ativa
 Active: a filter that is not active stays in the form and keeps every row	Ativo: um filtro que não está ativo fica no formulário e mantém todas as linhas
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
@@ -531,6 +531,7 @@ Choices	Opções
 Choices (separated by commas)	Opções (separadas por vírgulas)
 Choose	Escolher
 Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
+Choose a cable part…	Escolher uma peça de cabo…
 Choose a fill first: a shape without a fill needs its outline	Escolha primeiro um preenchimento: uma forma sem preenchimento precisa do seu contorno
 Choose a model of the service	Escolha um modelo do serviço
 Choose a part…	Escolher uma peça…
@@ -653,9 +654,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Cores
 Column / row strips	Faixas de colunas / linhas
 Column labels	Rótulos de colunas
-Column numbering	Numeração das colunas
 Column {}  Row {}	Coluna {}  Linha {}
-Columns	Colunas
 Columns / rows	Colunas / linhas
 Columns × rows	Colunas × linhas
 Columns, filter, sort order and rows of the report pages	Colunas, filtro, ordem de classificação e linhas das páginas de relatório
@@ -745,6 +744,8 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores against the part: not verified, the part is unknown or states none	Condutores em relação à peça: não verificado, a peça é desconhecida ou não indica nenhum
+Cores of the part the cable does not have: {}	Condutores da peça que o cabo não tem: {}
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
@@ -1709,7 +1710,6 @@ Level {} added to building {}; new rooms go onto it	Piso {} adicionado ao edifí
 Level {} of building {}	Pavimento {} do edifício {}
 Levels	Pavimentos
 Levels of a block	Níveis de um bloco
-Library	Biblioteca
 Library files changed by another program were applied ({}): {}	Arquivos de biblioteca alterados por outro programa foram aplicados ({}): {}
 Light grey	Cinza-claro
 Light grid	Grade clara
@@ -2105,6 +2105,7 @@ No segments yet: draw them in the plant layout.	Ainda não há trechos: desenhe-
 No shortcut	Nenhum atalho
 No signature	Sem assinatura
 No single-line symbols and no power devices in the schematic.	Nenhum símbolo unifilar e nenhum dispositivo de potência no esquema elétrico.
+No standard cable	Nenhum cabo padrão
 No stations: add one or use the automatic configuration.	Nenhuma estação: adicione uma ou use a configuração automática.
 No string yet: the modules are not connected.	Ainda sem string: os módulos não estão conectados.
 No subprojects were taken out of this project.	Nenhum subprojeto foi retirado deste projeto.
@@ -2120,6 +2121,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – 
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 None: it stays dark	Nenhuma: permanece apagada
 None: no daylight comes into the room	Nenhuma: nenhuma luz do dia entra na sala
+None: the cores are numbered	Nenhum: os condutores são numerados
 None: the room is calculated empty	Nenhuma: a sala é calculada vazia
 Normal	Normal
 Not a page template file: {}	Não é um arquivo de modelos de página: {}
@@ -2138,6 +2140,7 @@ Not imported, as a standard of the project has them: {}	Não importados, pois um
 Not imported, as the project has newer revisions of them: {}	Não importados, pois o projeto tem revisões mais recentes deles: {}
 Not imported: {}	Não importado: {}
 Not imported: {} objects	Não importados: {} objetos
+Not in the project	Não está no projeto
 Not in the project parts – synchronize in parts management	Não está nas peças do projeto – sincronize no gerenciamento de peças
 Not known until the project is checked again	Desconhecido até o projeto ser verificado novamente
 Not led through its control points: see the messages	Não passa pelos seus pontos de passagem: veja as mensagens
@@ -2307,7 +2310,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Abrir…
 Operate	Acionar
 Operations / year	Manobras / ano
-Option	Opção
 Option {}	Opção {}
 Optional	Opcional
 Options	Opções
@@ -2419,6 +2421,7 @@ Part prices	Preços dos artigos
 Part selection from the parts database	Seleção de peças do banco de dados de peças
 Part selection – {}	Seleção de peças – {}
 Part selection…	Seleção de peça…
+Part {} has no core of this designation	A peça {} não tem condutor com esta designação
 Partly saved	Salvo em parte
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Salvo em parte (revisão {}). Não salvo, bloqueado ou alterado por outro usuário: {}. Sua versão fica guardada no painel Servidor de projetos.
 Partly saved to the project server (revision {})	Salvo em parte no servidor de projetos (revisão {})
@@ -2893,7 +2896,6 @@ Row before the column	Linha antes da coluna
 Row distance	Distância entre fileiras
 Row drawing	Desenho de linha
 Row labels	Rótulos de linhas
-Rows	Fileiras
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Linhas copiadas de uma planilha: o identificador na primeira coluna, sua descrição na segunda
 Rows of tables behind each other	Fileiras de mesas uma atrás da outra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Fileiras de mesas inclinadas sobre estacas à frente do que existe na instalação, voltadas para a frente; mova-o para o seu lugar
@@ -3248,6 +3250,7 @@ Split project	Projeto dividido
 Split right	Dividir à direita
 Split the segment here	Dividir o segmento aqui
 Stamp	Carimbo
+Standard cable	Cabo padrão
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão
 Standard symbols	Símbolos padrão
@@ -3778,7 +3781,6 @@ Time zone	Fuso horário
 Time: {} s	Tempo: {} s
 Timing diagram	Diagrama de tempo
 Timing diagram (SVG)	Diagrama de tempo (SVG)
-Title	Título
 Title block by page type	Selo por tipo de página
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Selo das páginas com esta moldura que não escolhem nenhum, p. ex. um mais estreito para A4 retrato
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Legendas e esquemas de relatório (JSON, DXF, DWG, SVG)
@@ -4155,6 +4157,7 @@ none (pinned to {})	nenhuma (fixado em {})
 not defined	não definido
 not in the P&ID	não está no P&ID
 not in the library	não está na biblioteca
+not in the part	não está na peça
 not in the schematic	não está no esquema elétrico
 not numbered	não numerado
 not on it any more	não está mais nele

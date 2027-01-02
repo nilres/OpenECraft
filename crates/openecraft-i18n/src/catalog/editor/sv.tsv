@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	En låda som skuggar ljuset och reflekterar det
 A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
 A built-in machine is as it was again	En inbyggd maskin blir åter som den var
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	En kabeldefinitionslinje som ritas för hand ger de korsade förbindelserna passande ledare i denna kabel. Den nya kabeln får varken dess artikel eller typ. Över ledningar i en kabel fortsätter linjen den kabeln.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
@@ -151,7 +152,6 @@ Accept as checked	Godkänn som kontrollerat
 Accepted messages ({})	Godkända meddelanden ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Godkända meddelanden som inte längre hittas försvinner; de andra meddelandena förblir som de är
 Across flats	Nyckelvidd
-Active	Aktiv
 Active: a filter that is not active stays in the form and keeps every row	Aktivt: ett filter som inte är aktivt finns kvar i formuläret och behåller alla rader
 Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
@@ -532,6 +532,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
+Choose a cable part…	Välj en kabelartikel…
 Choose a fill first: a shape without a fill needs its outline	Välj först en fyllning: en form utan fyllning behöver sin kontur
 Choose a model of the service	Välj en modell från tjänsten
 Choose a part…	Välj en artikel…
@@ -654,9 +655,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Färger
 Column / row strips	Kolumn- / radlister
 Column labels	Kolumnetiketter
-Column numbering	Kolumnnumrering
 Column {}  Row {}	Kolumn {}  Rad {}
-Columns	Kolumner
 Columns / rows	Kolumner / rader
 Columns × rows	Kolumner × rader
 Columns, filter, sort order and rows of the report pages	Kolumner, filter, sorteringsordning och rader på rapportsidorna
@@ -746,6 +745,8 @@ Copy…	Kopiera…
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Ledare mot artikeln: inte verifierat, artikeln är okänd eller anger inga
+Cores of the part the cable does not have: {}	Artikelns ledare som kabeln saknar: {}
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
 Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
@@ -1710,7 +1711,6 @@ Level {} added to building {}; new rooms go onto it	Våning {} tillagd i byggnad
 Level {} of building {}	Plan {} i byggnad {}
 Levels	Våningar
 Levels of a block	Våningar i ett block
-Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler som ändrats av ett annat program har tillämpats ({}): {}
 Light grey	Ljusgrå
 Light grid	Ljust rutnät
@@ -2106,6 +2106,7 @@ No segments yet: draw them in the plant layout.	Inga avsnitt ännu: rita dem i a
 No shortcut	Inget kortkommando
 No signature	Ingen signatur
 No single-line symbols and no power devices in the schematic.	Inga enlinjesymboler och inga kraftapparater i kretsschemat.
+No standard cable	Ingen standardkabel
 No stations: add one or use the automatic configuration.	Inga stationer: lägg till en eller använd den automatiska konfigurationen.
 No string yet: the modules are not connected.	Ingen sträng ännu: modulerna är inte anslutna.
 No subprojects were taken out of this project.	Inga delprojekt har lyfts ut ur det här projektet.
@@ -2121,6 +2122,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Inga – rit
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 None: it stays dark	Ingen: den förblir mörk
 None: no daylight comes into the room	Inget: inget dagsljus kommer in i rummet
+None: the cores are numbered	Ingen: ledarna numreras
 None: the room is calculated empty	Inga: rummet beräknas tomt
 Normal	Normal
 Not a page template file: {}	Inte en sidmallsfil: {}
@@ -2139,6 +2141,7 @@ Not imported, as a standard of the project has them: {}	Inte importerade, efters
 Not imported, as the project has newer revisions of them: {}	Inte importerade, eftersom projektet har nyare revisioner av dem: {}
 Not imported: {}	Inte importerat: {}
 Not imported: {} objects	Inte importerat: {} objekt
+Not in the project	Finns inte i projektet
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
 Not known until the project is checked again	Okänt tills projektet kontrolleras igen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena
@@ -2308,7 +2311,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Öppna…
 Operate	Manövrera
 Operations / year	Manövrer / år
-Option	Alternativ
 Option {}	Alternativ {}
 Optional	Valfri
 Options	Alternativ
@@ -2420,6 +2422,7 @@ Part prices	Artikelpriser
 Part selection from the parts database	Artikelval från artikeldatabasen
 Part selection – {}	Artikelval – {}
 Part selection…	Artikelval…
+Part {} has no core of this designation	Artikel {} har ingen ledare med denna beteckning
 Partly saved	Delvis sparat
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Delvis sparat (revision {}). Inte sparat, låst eller ändrat av en annan användare: {}. Din version sparas i fönstret Projektserver.
 Partly saved to the project server (revision {})	Delvis sparat på projektservern (revision {})
@@ -2894,7 +2897,6 @@ Row before the column	Rad före kolumn
 Row distance	Radavstånd
 Row drawing	Radritning
 Row labels	Radetiketter
-Rows	Rader
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Rader kopierade från ett kalkylblad: beteckningen i första kolumnen, dess beskrivning i den andra
 Rows of tables behind each other	Rader av bord bakom varandra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rader av lutade bord på stolpar framför det som står i anläggningen, vända framåt; flytta det till sin plats
@@ -3249,6 +3251,7 @@ Split project	Delat projekt
 Split right	Dela åt höger
 Split the segment here	Dela segmentet här
 Stamp	Stämpel
+Standard cable	Standardkabel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
 Standard symbols	Standardsymboler
@@ -3782,7 +3785,6 @@ Time zone	Tidszon
 Time: {} s	Tid: {} s
 Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
-Title	Rubrik
 Title block by page type	Namnruta per sidtyp
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Namnruta för sidor med denna ram som inte väljer någon, t.ex. en smalare för A4 stående
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Ritningshuvuden och rapportscheman (JSON, DXF, DWG, SVG)
@@ -4159,6 +4161,7 @@ none (pinned to {})	ingen (fäst vid {})
 not defined	inte definierad
 not in the P&ID	inte i P&ID
 not in the library	inte i biblioteket
+not in the part	finns inte i artikeln
 not in the schematic	inte i schemat
 not numbered	inte numrerad
 not on it any more	ligger inte längre på den

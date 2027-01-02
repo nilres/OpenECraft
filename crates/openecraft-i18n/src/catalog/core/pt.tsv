@@ -642,6 +642,7 @@ Downward shift of the connection point designations	Deslocamento das designaçõ
 Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
+Drawn	Desenhado
 Drill	Broca
 Drilling	Furação
 Drilling and milling centre	Centro de furação e fresamento
@@ -827,6 +828,7 @@ Force	Força
 Fork terminal	Terminal garfo
 Form {}	Forma {}
 Format (placeholders)	Formato (espaços reservados)
+Forms documentation	Documentação de formulários
 Foundation earth electrode	Eletrodo de fundação
 Frame size	Tamanho construtivo
 Free	Livre
@@ -1258,6 +1260,7 @@ Manual switch NC, latching	Chave manual NF, com retenção
 Manual switch NO	Chave manual NA
 Manual switch NO, latching	Chave manual NA, com retenção
 Manufacturer's table	Tabela do fabricante
+Manufacturers and suppliers	Fabricantes e fornecedores
 Manufacturing line (stations as levels)	Linha de produção (estações como níveis)
 Mark at least two terminals to join	Marque pelo menos dois bornes para unir
 Mark at least {} terminals for {} levels	Marque pelo menos {} bornes para {} níveis
@@ -1712,6 +1715,7 @@ Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM 
 Partial	Parcial
 Partition {}	Divisória {}
 Partly cloudy sky	Céu parcialmente nublado
+Parts list (per device)	Lista de artigos (por dispositivo)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	As peças precisam de dados de perda de potência para a verificação da elevação de temperatura (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Contato de passagem NA, em ambos os sentidos
@@ -1743,6 +1747,7 @@ Pin side	Lado do pino
 Pin side (male)	Lado dos pinos (macho)
 Pin terminal	Terminal pino
 Pin {} of plug {} has only the other side	O pino {} do plugue {} só tem o outro lado
+Pins	Pinos
 Pipe	Tubulação
 Piston diameter	Diâmetro do pistão
 Piston rod diameter	Diâmetro da haste do pistão
@@ -1755,12 +1760,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plástico
 Plastic enclosure	Caixa plástica
 Plate {}	Placa {}
+Plot frame documentation	Documentação de molduras de plotagem
 Plot frame of the page	Moldura de plotagem da página
 Plot frame {} comes from standard {}, further down the list than {}	A moldura de plotagem {} vem da norma {}, mais abaixo na lista que {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectores com suas peças: um sensor em M12 e uma válvula em M8, um ventilador e seu termostato em conectores aviação GX16 e GX12, uma campainha em um D-sub 9 e um painel de operação em um cabo flat entre dois soquetes IDC; a janela de conectores mostra a pinagem de cada conector em suas faces de acoplamento com as cores dos fios e condutores.
 Plug data of {} without pins	Dados de plugue de {} sem pinos
 Plug female socket	Soquete fêmea de plugue
 Plug male pin	Pino macho de plugue
+Plug overview	Visão geral de plugues
 Plug pin and socket	Pino e soquete de plugue
 Plug pin {}	Pino de plugue {}
 Plug pins	Pinos de plugue
@@ -1856,6 +1863,7 @@ Program default	Padrão do programa
 Project description	Descrição do projeto
 Project description on one line	Descrição do projeto em uma linha
 Project number	Número do projeto
+Project options overview	Visão geral das opções do projeto
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Propriedades do projeto, configurações, formulários, símbolos e peças; uma página vazia, sem dispositivos nem cabos
 Project property of the property database (by key)	Propriedade de projeto do banco de dados de propriedades (pela chave)
 Project revision	Revisão do projeto
@@ -1976,11 +1984,13 @@ Replacement part number	Número da peça substituta
 Replacement table {} comes from standard {}, further down the list than {}	A tabela de substituição {} vem da norma {}, mais abaixo na lista que {}
 Replacement tables	Tabelas de substituição
 Report block {} stays out of date: {}	O bloco de relatório {} continua desatualizado: {}
+Report definition	Definição de relatório
 Report definition {} comes from standard {}, further down the list than {}	A definição de relatório {} vem da norma {}, mais abaixo na lista que {}
 Report definitions	Definições de relatório
 Report form	Formulário de relatório
 Report kind	Tipo de relatório
 Report pages	Páginas de relatório
+Report scheme	Esquema de relatório
 Report scheme {} comes from standard {}, further down the list than {}	O esquema de relatório {} vem da norma {}, mais abaixo na lista que {}
 Report schemes	Esquemas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
@@ -2349,6 +2359,7 @@ Switches, pushbuttons	Chaves, botões
 Switchgear assembly {}	Conjunto de manobra {}
 Switching frequency	Frequência de manobras
 Switching output	Saída de comutação
+Symbol overview	Visão geral de símbolos
 Symbol {} belongs to no device: it is no placement of a function	O símbolo {} não pertence a nenhum dispositivo: não é um posicionamento de uma função
 Symbol {} is no cable shield	O símbolo {} não é uma blindagem de cabo
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	O símbolo {} da norma {} tem outra função que o fornecido que substitui: as redes das suas páginas podem ser diferentes
@@ -2404,6 +2415,9 @@ Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos
 Text file	Arquivo de texto
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Texto do marcador de cada página com os marcadores das legendas, p. ex. {sheet} {page.description}; {prop:…} para qualquer propriedade da página ou do projeto (padrão: o nome completo da página e a descrição)
 Text sizes are heights of the capitals (ISO 3098)	Os tamanhos dos textos são alturas das maiúsculas (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Texto que a máquina imprime no fim de cada fio (como text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Texto que a máquina imprime no início de cada fio, p. ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} e {section} representam os valores do fio
+Text the machine prints between the ends of every wire (as text_from)	Texto que a máquina imprime entre as extremidades de cada fio (como text_from)
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
@@ -2802,6 +2816,7 @@ Unknown object: {}	Objeto desconhecido: {}
 Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown page aspect: {}	Aspecto de página desconhecido: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
+Unknown placeholder {} in the text of a wire, use {}	Marcador desconhecido {} no texto de um fio, use {}
 Unknown placeholder {} in the text of the bookmarks	Marcador {} desconhecido no texto dos marcadores do PDF
 Unknown revision	Revisão desconhecida
 Unknown scope {}, use all or new	Escopo desconhecido {}, use all ou new
