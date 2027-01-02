@@ -2503,8 +2503,8 @@ The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
-The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
+The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin

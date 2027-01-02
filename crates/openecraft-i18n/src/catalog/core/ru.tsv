@@ -2493,8 +2493,8 @@ The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
-The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no device of this tag	В проекте нет устройства с этим обозначением
+The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один

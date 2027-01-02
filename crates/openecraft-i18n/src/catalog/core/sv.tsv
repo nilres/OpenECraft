@@ -2497,8 +2497,8 @@ The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
-The project has no linked files collected in it	Projektet har inga insamlade länkade filer
 The project has no device of this tag	Projektet har ingen apparat med denna beteckning
+The project has no linked files collected in it	Projektet har inga insamlade länkade filer
 The project has no panel layout	Projektet har ingen skåplayout
 The project has no report blocks	Projektet har inga rapportblock
 The project has several enclosures: name one	Projektet har flera kapslingar: ange en
