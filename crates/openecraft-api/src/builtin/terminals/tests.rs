@@ -745,7 +745,7 @@ fn generating_and_placing_terminals_are_typed_steps_that_undo() {
     for (command, args) in [
         ("number_terminals", json!({ "strip": "-X1", "ids": [id], "start": 50 })),
         ("move_terminals", json!({ "strip": "-X1", "ids": [id], "steps": -1 })),
-        ("sort_strip", json!({ "strip": "-X1", "by": "alphanumeric" })),
+        ("sort_strip", json!({ "strip": "-X1", "by": "numeric" })),
     ] {
         step(&p, &prj, command, args, true, &[]);
     }
