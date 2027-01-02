@@ -712,6 +712,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	避難経路 {}: 非常時、中央帯の最も暗い点で {} lx、求められる値は {} lx です
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	避難経路 {}: そのうち {} m はレベルの部屋の外か家具の中にあり、計算されません
 Estimated	推定
+Evenly spaced	等間隔
 Every page and all data of the project	プロジェクトのすべてのページとすべてのデータ
 Every page but the report pages; the report blocks stay to generate them again	レポートページ以外のすべてのページ。レポートブロックは再生成できるように残ります
 Every wire of the list was exported already and has not changed since	一覧の電線はすべて出力済みで、その後変更されていません
@@ -1167,6 +1168,7 @@ Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
+Macro {}: a macro of several pages cannot have parameters or components	マクロ {}: 複数ページのマクロにはパラメータやコンポーネントを設定できません
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
@@ -1467,6 +1469,7 @@ Observer {}	観測者 {}
 Octagon	8角形
 Of the free space	空きスペースに合わせる
 Of the nearest rail or duct	最も近いレールまたはダクトに合わせる
+Of the whole face	面全体に合わせる
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -1798,7 +1801,9 @@ Project property of the property database (by key)	プロパティデータベ�
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
 Properties of an IFC file (.ifc)	IFC ファイルのプロパティ (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -2041,6 +2046,7 @@ Search direction of tag adoption	記号の引き継ぎの検索方向
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	機器のページの項目を順序どおりにコンマで区切って指定：properties, parts, placements（既定: すべて）
 Segment definitions	セグメント定義
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
 Selective up to (A)	選択遮断の上限 (A)
@@ -2112,6 +2118,7 @@ Short circuit between {} and {}	{} と {} の間が短絡しています
 Short circuit between {} and {} through {}	{} と {} の間が {} を経て短絡しています
 Shut-off valve	遮断弁
 Side of the connection point designations	接続ポイントの名称の側
+Side panel	側板
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	表示機器と操作機器
@@ -2248,6 +2255,9 @@ Suitable for drag chains	ケーブルキャリア対応
 Sum	合計
 Sun {} h a year, {} h where it shines longest	日照 年間 {} 時間、最長で {} 時間
 Supplementary bonding	補助等電位ボンディング
+Supplementary field of the page's document kind (structure management)	ページの文書種別の補足フィールド (構造管理)
+Supplementary field of the page's function (structure management)	ページの機能の補足フィールド (構造管理)
+Supplementary field of the page's location (structure management)	ページの取付場所の補足フィールド (構造管理)
 Supplementary fields	補足フィールド
 Suppliers	仕入先
 Supply and metering	受電と計量
@@ -2376,6 +2386,7 @@ The corner radius is at most half the short side: {} mm	角の半径は短い辺
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
 The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
@@ -2431,6 +2442,7 @@ The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 
 The machine cannot be read: {}	機械を読み取れません: {}
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The macro {} holds several pages: it can only be inserted as pages	マクロ {} には複数のページが含まれています。ページとしてのみ挿入できます
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部品のマクロ {} は規格 {} の別のマクロと同じ名前です。マクロ枠を更新すると、その図面が置き換えられます
 The maintenance factor is above 0 and at most 1	保守率は0より大きく1以下です
 The matching key {} cannot be computed for {}: {}	照合キー {} を {} について計算できません: {}
@@ -2532,6 +2544,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です
 The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
+The selection has no hole or cutout to make	選択に加工する穴や開口がありません
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
@@ -2587,6 +2600,7 @@ This project is not a subproject	このプロジェクトはサブプロジェ�
 This quantity is counted by the program: change what it counts	この数量はプログラムが数えています: 数える対象を変更してください
 Thousand circular mils	1000サーキュラーミル
 Threads	ねじ
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	各シンボルに3つのリンク：左は機器の次の位置へ、右は前の位置へ、中央は主機能へ、主機能からは機器のページへ（device_pages 使用時）
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2711,6 +2725,7 @@ Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
+Unknown section of the device pages: {}, use properties, parts or placements	機器のページの不明な項目: {}、properties、parts、placements のいずれかを使用してください
 Unknown separator {}, use semicolon, comma or tab	不明な区切り: {}。semicolon、comma または tab を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください

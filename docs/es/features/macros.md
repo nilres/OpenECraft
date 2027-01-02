@@ -83,6 +83,20 @@ actualización sustituye lo introducido por lo que indica la macro, y lo comunic
 generar las macros. Comandos: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de
 `define_macro_box`, `make_macro`, `define_macro` y `save_macro`.
 
+**Punto de agarre**: al guardar una selección como macro, *Fijar con un clic* en el diálogo *Guardar como macro* toma el siguiente clic en la
+página como el punto por el que la macro cuelga del cursor al insertarla; sin él es la esquina superior izquierda de los elementos. El punto
+pertenece a la variante, se conserva al guardar de vuelta una caja de macro y es el que nombran `x` / `y` de `insert_macro`. Comandos:
+`handle_x` y `handle_y` (mm en la página) de `make_macro` y `save_macro`. El diálogo toma también la versión, el proyecto de origen
+(rellenado con el proyecto abierto) y el origen.
+
+**Macros de varias páginas**: con varias páginas marcadas en la lista de páginas, *Guardar página como macro…* las guarda como una sola
+macro, y *➕ Insertar como páginas nuevas* las inserta todas tras la página abierta en un paso de deshacer. Cada página conserva su
+estructura, su descripción y si es una página de vista general; un dispositivo, cable, regletero o conector dibujado en varias de ellas
+sigue siendo uno y recibe un identificador nuevo donde el proyecto ya tiene el suyo. Una macro así es para páginas de dibujo, no tiene
+parámetros ni componentes y no deja caja de macro, por lo que una actualización no llega a sus páginas. Las configuraciones, la
+preplanificación y los tipos de representación toman macros de una página y lo indican. Una versión de OpenECraft que no conoce estas
+macros rechaza un archivo de biblioteca que contenga una. Comandos: `pages` de `make_macro` y `save_macro`.
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos
