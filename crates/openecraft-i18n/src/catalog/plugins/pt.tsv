@@ -22,6 +22,7 @@ A segment cannot be moved below itself	Um segmento não pode ser movido para bai
 A segment needs two different nodes	Um trecho precisa de dois nós diferentes
 A standard cannot hold {} yet: only {}	Uma norma ainda não pode conter {}: apenas {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Uma norma não pode conter {}: os itens deste tipo pertencem à instalação ou a este projeto, qualquer que seja a norma. Só {} podem pertencer a uma norma
+A target on the same page is named by its place alone: .4 (default false)	Um destino na mesma página é indicado só pelo seu lugar: .4 (padrão false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Uma definição de vista como JSON em vez de view, como define_view a recebe; não é armazenada
 A wire needs at least two points	Um fio precisa de pelo menos dois pontos
 A year without a file, made up of clear, partly cloudy and overcast days	Um ano sem arquivo, composto de dias de céu limpo, parcialmente nublado e nublado
@@ -93,6 +94,7 @@ An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoragem ao longo do eixo: free, start:<mm>, center:<mm>, end:<mm> ou stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
 Another machine id (snake_case) than the one of the file, to have both	Outro id de máquina (snake_case) que não o do arquivo, para ter ambas
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Consulta um editor de propriedades sobre um objeto: os valores que oferece, os campos do seu diálogo ou o valor dos campos informados. Não altera nada: set_properties grava o valor
 Aspects separated by commas, e.g. function,location	Aspectos separados por vírgulas, por exemplo, function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspectos separados por vírgulas, por exemplo, function,location,document (document: o tipo de documento & da designação da página; omiti-lo remove seus códigos)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspectos separados por vírgulas, por exemplo, function,location,document; vazio: um nível por designação de página
@@ -121,6 +123,8 @@ Bend radius of tubes as a multiple of the diameter	Raio de curvatura dos tubos c
 Bend radius of wires as a multiple of the diameter	Raio de curvatura dos fios como múltiplo do diâmetro
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Dobras entre os trechos: ângulo, e para dobra de cutelo, r<raio>, por exemplo, 90; -90 e; 45 r10
 Between page and column (default .)	Entre a página e a coluna (padrão .)
+Bill of materials to edit (CSV)	Lista de materiais para editar (CSV)
+Bill of materials to edit (Excel)	Lista de materiais para editar (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Vincula um símbolo de blindagem do cabo a uma blindagem de um cabo: suas conexões são as da blindagem
 Black on white, as printed in black and white	Preto sobre branco, como impresso em preto e branco
 Bonding point	Ponto de equipotencialização
@@ -169,6 +173,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Muda os dispositivos com peças em descontinuação ou descontinuadas para as peças sucessoras (as sucessoras devem ser peças do projeto)
 Changes name, description or structure of a page	Altera o nome, a descrição ou a estrutura de uma página
 Changes name, description, function, location or parent of a segment	Altera nome, descrição, função, localização ou segmento pai de um segmento
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Alterações de cópias individuais: [{page, name, description, function, location, …, document}]; page é a página na origem. Os dispositivos de uma página acompanham a sua estrutura
 Changes position, face, fastening or anchors of a panel item	Altera a posição, a face, a fixação ou as ancoragens de um item do painel
 Changes project properties	Altera as propriedades do projeto
 Changes the device, connection and terminal tables	Altera as tabelas de dispositivos, conexões e bornes
@@ -266,6 +271,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Referên
 Cross reference placed by hand: Y offset from the insertion point in mm	Referência cruzada posicionada manualmente: deslocamento Y do ponto de inserção em mm
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Texto da referência cruzada dos pontos de interrupção com espaços reservados: {ref} (padrão), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Referência cruzada: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
+Cross references in parentheses: (/3.4) (default false)	Referências cruzadas entre parênteses: (/3.4) (padrão false)
 Cross section, e.g. 0.75 mm²	Seção transversal, por exemplo, 0.75 mm²
 Cross section, e.g. 1.5 mm²	Seção transversal, por exemplo, 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Seção transversal, por exemplo, 1.5 mm² (vazio = da definição do potencial)
@@ -334,9 +340,11 @@ Device tag within the segment, e.g. -M1	Identificador de dispositivo dentro do s
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Identificador de dispositivo, por exemplo, -K1; os identificadores de estrutura que faltam vêm da página ou de uma caixa de estrutura no ponto (-K1 em uma página em +MP é +MP-K1)
 Device tag: the accessories that can still be added to its parts	Identificação do dispositivo: os acessórios que ainda podem ser adicionados às suas peças
 Device tags (text)	Identificadores de dispositivo (texto)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Identificações dos dispositivos das cópias: {\"identificação na origem\": \"identificação da cópia\"}, completas com a sua estrutura
 Device tags of the members in slot order, separated by commas or blanks	Identificadores de dispositivo dos membros na ordem das posições, separados por vírgulas ou espaços
 Device {} already exists; with merge, {} joins it	O dispositivo {} já existe; com merge, {} é unido a ele
 Device {} is not numbered: it is on a released page or not among the devices to number	O dispositivo {} não é numerado: está em uma página liberada ou não está entre os dispositivos a numerar
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispositivos que o projeto já tem: new (padrão; as cópias são dispositivos com identificadores próprios) ou keep (as funções copiadas passam a fazer parte do dispositivo com o mesmo identificador)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivos com peças em descontinuação ou descontinuadas e sua mudança para as sucessoras
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivos, fios, potenciais, cabos, réguas de bornes, CLP, painel, fluidos, cálculos elétricos, estrutura e traduções
 Diameter in mm	Diâmetro em mm
@@ -365,6 +373,7 @@ Distance of two numbers (default 1)	Distância entre dois números (padrão 1)
 Distribute vertically (default horizontally)	Distribuir verticalmente (padrão: horizontalmente)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribui símbolos, textos e gráficos uniformemente entre o primeiro e o último
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fator de simultaneidade das cargas (0: IEC 61439-1, tabela 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Tipo de documento (&) de todas as cópias; vazio: nenhum; omitido: mantém-se
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Tipo de documento (&) da página, por exemplo, EFS (códigos: list_structure); vazio: nenhum
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Portas e janelas: left_in (padrão, dobradiças à esquerda vistas de dentro, abre para o ambiente), right_in, left_out, right_out, slide_left ou slide_right
 Draw a circuit	Desenhar um circuito
@@ -451,9 +460,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Corrigir os erros
 Fixes the errors of the project check one after the other	Corrige os erros da verificação do projeto um após o outro
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicadores separados por vírgulas: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Planificação de uma barra de cobre (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Planificações de todas as barras de cobre (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Telhados planos e no solo: direção para a qual os módulos estão voltados em graus, no sentido anti-horário visto de cima (0: para +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Para um símbolo: a chave do símbolo fornecido em cujo lugar é desenhado, p. ex. coil; ambos precisam dos mesmos pontos de conexão
 Forgets the manual order of the pins of a plug: they follow their designations	Esquece a ordem manual dos pinos de um plugue: eles seguem suas designações
+Forgets the whole record instead: every wire is new again	Em vez disso, esquece todo o registro: cada fio volta a ser novo
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulário: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (diagramas de bornes e de cabos como desenhos), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formato do nome do dispositivo, uma expressão da linguagem de formato: letter, n (contador, sozinho ou como pad(n, width)), page, column e row unidos com &; padrão o formato de identificação do projeto (device_tags), senão letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formato do nome do dispositivo, uma expressão da linguagem de formato: letter, n (contador, sozinho ou como pad(n, width)), page, column e row unidos com &; p. ex. letter & pad_digits(page, 2) & \".\" & column & row dá -Q09.2B
@@ -462,6 +474,8 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Eletrodo de fundação: quanto para dentro das paredes externas (padrão 100), anel: quanto para fora delas (padrão 1000), mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	Eletrodo de fundação: a sua maior malha, mm (padrão 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Moldura de partida quando a moldura é nova (padrão: A3 landscape)
+Free space between two devices in mm (0 by default)	Espaço livre entre dois aparelhos em mm (padrão 0)
+Free space between two of them in mm (0 by default)	Espaço livre entre dois deles em mm (padrão 0)
 Free space in front of every device on the plate	Espaço livre à frente de cada dispositivo na placa
 Freestanding PV arrays stand on posts (mounting ground)	Arranjos FV no solo ficam sobre estacas (montagem ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	No solo: altura da borda inferior dos módulos acima do solo em mm (padrão 800)
@@ -564,6 +578,7 @@ How far below the middle of the line the shield is drawn, in mm	Distância abaix
 How far it hangs below the ceiling in mm (0: on the ceiling)	Quanto ela fica suspensa abaixo do teto em mm (0: no teto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Quanto está abaixada a partir da borda superior da janela, 0 (levantada) a 1 (totalmente abaixada)
 How far right of the middle of the line the shield is drawn, in mm	Distância à direita do meio da linha em que a blindagem é desenhada, em mm
+How many are placed (1 by default); those that find no room are left out	Quantos são posicionados (padrão 1); os que não encontram espaço são omitidos
 Hyperlink (URL)	Hiperlink (URL)
 ID of the routing path	ID do caminho de roteamento
 IP address or bus address	Endereço IP ou endereço de barramento
@@ -593,6 +608,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Iluminância sob o céu aberto e nublado em lx, acima de 0 (padrão 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Iluminância sob o céu aberto e nublado em lx; sem: a do terreno
 In front of the page name (default /)	Antes do nome da página (padrão /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	No meio do espaço livre ali, entre os vizinhos, senão no seu trilho ou face: ao longo do trilho, da fila ou do próprio comprimento, senão da esquerda para a direita
 Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
@@ -729,6 +745,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Lista os dispositivos com referências cruzadas e peças atribuídas
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Lista os dispositivos com a sua classe de código de letras (definida para o dispositivo em device.letter_class, do seu símbolo ou do grupo de produtos do seu artigo) e se as suas letras correspondem ao esquema do projeto
 Lists the dimensions on the faces of an enclosure with what they measure	Lista as cotas nas faces de um armário com o que medem
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Lista os editores de valores de propriedades: as chaves das suas propriedades e se têm um diálogo ou oferecem valores
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Lista os gabinetes com seu sistema, componentes (conjunto), itens por face e conjuntos
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Lista as exportações (integradas e de plug-ins): nome para export, título, extensão de arquivo e parâmetros
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Lista os grupos de dispositivos de fluido (terminais de válvulas, unidades de conservação, blocos distribuidores) com seus dispositivos na ordem das posições
@@ -843,6 +860,7 @@ Mounting height above the floor in mm (default: that of the part)	Altura de mont
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plano de montagem: seu nome ou seu número no armário (1 é o primeiro)
 Mounting plate size as width and height; empty object restores the centred plate	Tamanho da placa de montagem como largura e altura; um objeto vazio restaura a placa centralizada
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Ponto de montagem: line (em qualquer lugar, padrão), start (extremidade esquerda ou superior), center ou end de um trilho; de top_left a bottom_right da face ou da frente de um elemento; hole1, hole2 … de um elemento
+Mounting sites the project uses	Pontos de montagem usados no projeto
 Mounting size must contain a positive width and height	O tamanho de montagem deve conter largura e altura positivas
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Monta um elemento por um par de pontos: o ponto de fixação dele fica sobre um ponto de montagem de um trilho, da face ou de outro elemento (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Move uma coluna de um esquema de etiquetagem para antes de outra coluna; a marcação exportada segue esta ordem
@@ -865,6 +883,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Move símbolos, fios e textos; as extremidades dos fios conectados acompanham
 Moves the page before this page of its section (or of the section given)	Move a página para antes desta página da sua seção (ou da seção indicada)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Move a seção para antes desta seção da seção superior (ou da indicada); ela mantém seu número, a menos que ele já esteja ocupado ali (renumerar com renumber_pages sections)
+Moves what is placed from there down, in mm	Desloca o que é posicionado para baixo, em mm
+Moves what is placed from there to the right, in mm	Desloca o que é posicionado para a direita, em mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Move, gira ou redimensiona uma mobília de uma sala, a levanta do piso (uma prateleira em uma parede) ou altera seu nome ou sua refletância
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Move, gira ou redimensiona uma área de tarefa de uma sala, ou altera seu nome, sua altura, seu uso ou os valores que ela precisa atingir
 NC data of a sheet (DWG)	Dados NC de uma chapa (DWG)
@@ -885,6 +905,7 @@ Name of the block	Nome do bloco
 Name of the check	Nome da verificação
 Name of the checkpoint	Nome do ponto de verificação
 Name of the customer rule set to remove	Nome do conjunto de regras do cliente a remover
+Name of the editor, see list_property_editors	Nome do editor, consulte list_property_editors
 Name of the file with its extension (.ldt or .ies)	Nome do arquivo com sua extensão (.ldt ou .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Nome dos arquivos sem extensão (marcadores {project}, {enclosure}, {face})
 Name of the frame	Nome da moldura
@@ -909,6 +930,7 @@ Name of the segment	Nome do segmento
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)
 Name of the view definition	Nome da definição de vista
 Name of the work area	Nome da área de trabalho
+Name or id of the copper bar (default: the only one of the project)	Nome ou ID da barra de cobre (padrão: a única do projeto)
 Name or id; the tag for places	Nome ou ID; o identificador para posicionamentos
 Name placed by hand: X offset from the insertion point in mm	Nome posicionado manualmente: deslocamento X do ponto de inserção em mm
 Name placed by hand: Y offset from the insertion point in mm	Nome posicionado manualmente: deslocamento Y do ponto de inserção em mm
@@ -946,7 +968,6 @@ No connection class {}	Nenhuma classe de conexão {}
 No connection point {} on this page	Nenhum ponto de conexão {} nesta página
 No connection symbol with id {}	Nenhum símbolo de conexão com id {}
 No control point {}	Nenhum ponto de passagem {}
-No copper bar {}	Nenhuma barra de cobre {}
 No device description {}	Nenhuma descrição de dispositivo {}
 No device group {}	Nenhum grupo de dispositivos {}
 No dimension {}	Nenhuma cota {}
@@ -968,6 +989,7 @@ No plot frame named {}	Nenhuma moldura de plotagem chamada {}
 No plugin offers a numbering scheme {} for the kind {}	Nenhum plugin oferece um esquema de numeração {} para o tipo {}
 No potential definition {}	Nenhuma definição de potencial {}
 No project function definition {}	Nenhuma definição de função de projeto {}
+No property editor {}	Nenhum editor de propriedades {}
 No reference drawing {}	Nenhum desenho de referência {}
 No region with id {}	Nenhuma região com o id {}
 No report definition named {}	Nenhuma definição de relatório com o nome {}
@@ -1051,6 +1073,7 @@ Only shows what would change	Somente mostra o que mudaria
 Only the area around the items, in the middle	Somente a área ao redor dos itens, no centro
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Somente os dispositivos desta estrutura e do que está abaixo dela, p. ex. =A1, +L1 ou =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Somente os dispositivos colados para numerar depois (-K1?); todos os outros mantêm seus identificadores
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Só os identificadores de um aspecto têm um campo complementar, não os códigos de um aspecto de página
 Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only the items whose number starts with these segments, e.g. 1.10	Somente os itens cujo número começa com estes segmentos, ex.: 1.10
 Only the objects of this work area	Somente os objetos desta área de trabalho
@@ -1105,9 +1128,11 @@ Page name (default: all pages)	Nome da página (padrão: todas as páginas)
 Page name (default: next number)	Nome da página (padrão: próximo número)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Página do destino: full (padrão) ou local (número na seção se ambas as páginas estiverem na mesma seção)
 Page template (list_page_templates) instead of kind	Modelo de página (list_page_templates) em vez de kind
+Page the copies go to (default: the same page)	Página para onde vão as cópias (padrão: a mesma página)
 Page to move it to (default: its page)	Página para a qual movê-lo (padrão: a sua página)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A página {} não pode receber o tipo de página {}: não se baseia no tipo do seu tipo ({})
 Page {} holds functions, which a graphic page type does not take: {}	A página {} contém funções, que um tipo de página gráfico não aceita: {}
+Page {} is not among the pages to copy	A página {} não está entre as páginas a copiar
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	As páginas cujo número é usado na nova estrutura recebem lá o próximo livre; sem isto a mudança é recusada (predefinição false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Páginas com sufixo (3.a) continuam subpáginas da página anterior (padrão true)
 Panel layout checks	Verificações do layout do painel
@@ -1190,6 +1215,7 @@ Plugin {}: unknown event {}	Plug-in {}: evento desconhecido {}
 Plugin {}: unknown kind of change or object {}	Plug-in {}: tipo de alteração ou de objeto desconhecido {}
 Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Ponto do (primeiro) item que vai para x / y, com os nomes de mount_panel_item; por padrão o canto superior esquerdo
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Ponto do elemento ou da face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Ponto do elemento: origin (seu canto superior esquerdo na superfície de montagem, padrão), start, center ou end do clipe de trilho de um dispositivo ou de um trilho, ou um ponto do verso ou um furo com o nome usado em mount_panel_item
 Points in between: [[x, y], …]	Pontos intermediários: [[x, y], …]
@@ -1207,6 +1233,7 @@ Potential name, e.g. L1 or +24V	Nome do potencial, por exemplo, L1 ou +24V
 Potential {} already exists	O potencial {} já existe
 Pre-planning (CSV)	Pré-planejamento (CSV)
 Pre-planning (Excel)	Pré-planejamento (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Prefixo das referências conforme a classe da página de destino: {schematic, overview, graphic, report, panel}; null ou ausente: o prefixo usual
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Define um ponto de conexão de uma função posicionada como origem ou destino das suas conexões; prevalece sobre a opção do projeto
 Product (-) the region gives; empty = inherited	Produto (-) dado pela região; vazio = herdado
 Product filter (-)	Filtro de produto (-)
@@ -1237,7 +1264,9 @@ Puts a piece of furniture into a room for the lighting calculation: a box that s
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Coloca uma tomada, um interruptor, uma luminária, um elemento de aquecimento, uma caixa de derivação ou uma caixa de ligação de aparelho para um dispositivo de proteção em uma sala em um ponto da instalação (uma luminária de teto no teto ali, todo o resto na parede mais próxima na sua altura de montagem; fora da sala no lado externo da sua parede mais próxima) e no esquema: um novo equipamento na página de instalação do circuito com um cabo do equipamento anterior ou do equipamento indicado; sem dispositivo de proteção apenas na sala (tomadas de dados e de antena, detectores de fumaça)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Coloca um observador em uma sala: alguém cujo ofuscamento causado pelas luminárias é avaliado (UGR), em um local, com a altura dos olhos e uma direção do olhar; uma sala sem observadores é avaliada em assentos presumidos em uma grade que olham ao longo dos dois eixos da sala
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Coloca o conteúdo de opções de projeto mantido sem página (check_project_data o indica) em uma página, e uma página mantida depois dela; o conteúdo de uma opção inativa permanece desativado ali
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Coloca de uma vez vários aparelhos do esquema em um armário, na ordem de tags, cada um ao lado do anterior: ao longo do trilho em que está o primeiro, senão na face. O que está no caminho é pulado, os aparelhos já posicionados mudam de lugar, e os que não têm espaço ficam como estão e são listados em left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Coloca o menor campo regular de luminárias de uma peça que atinge a iluminância exigida (veja estimate_luminaires) no teto de uma sala, no lugar das luminárias que estão ali; fornece o campo e os itens colocados
+Quantities of the bill of materials (.csv, .xlsx)	Quantidades da lista de materiais (.csv, .xlsx)
 Quantity (default 1)	Quantidade (padrão 1)
 Quantity per end (default 1)	Quantidade por extremidade (padrão 1)
 R/X ratio of the supply impedance	Relação R/X da impedância da alimentação
@@ -1246,8 +1275,10 @@ Rail id (action rail)	ID do trilho (ação rail)
 Rail id; the nearest rail on the face of the device by default	ID do trilho; por padrão, o trilho mais próximo na face do dispositivo
 Rated current of the supply in A (0: not limited)	Corrente nominal da alimentação em A (0: sem limite)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Potência nominal do transformador que alimenta a instalação em kVA (0: nenhum, as correntes de curto-circuito são informadas)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Lê de volta a tabela editada da exportação bill_quantities_csv: lista as quantidades e os números de posição que ela altera e as linhas que não pode aceitar, com o motivo; com dry_run false faz as alterações em uma única etapa de desfazer. import_into lê o próprio arquivo, também como pasta de trabalho do Excel
 Rear left corner of the line-up in mm, to the right	Canto traseiro esquerdo da fileira em mm, para a direita
 Rear left corner of the line-up in mm, towards the front	Canto traseiro esquerdo da fileira em mm, para a frente
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Registra os fios de uma lista de processamento como entregues à máquina de fios, para que a próxima lista com scope=new contenha só o que é novo ou foi alterado
 Redoes the last undone change	Refaz a última alteração desfeita
 Reference drawing: its id, or its name if no other has it	Desenho de referência: o seu id, ou o seu nome se nenhum outro o tiver
 Reflectance of its surfaces, 0 to 1	Refletância de suas superfícies, 0 a 1
@@ -1318,6 +1349,7 @@ Report scheme; empty: the form of the report	Esquema de relatório; vazio: o for
 Report the form belongs to	Relatório a que pertence o formulário
 Report the scheme belongs to	Relatório ao qual o esquema pertence
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Relatório, por exemplo, terminal_diagram, terminal_lineup, cable_connections (obrigatório para um novo bloco)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Tipos de representação que não se referem uns aos outros: de>para, separados por vírgulas (single_line>multi_line, overview>multi_line; vazio: todos se referem)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Iluminância exigida na área de tarefa em lx; 0: a de seu uso ou da sala
 Required illuminance on the working plane in lx; 0: that of the use	Iluminância exigida no plano de trabalho em lx; 0: a do uso
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Uniformidade exigida (menor sobre a iluminância média), 0 a 1; 0: a do uso
@@ -1376,7 +1408,7 @@ Sets how the terminals of a jumper are bridged	Define como os bornes de uma pont
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Define como as extremidades de fio sem terminação escolhida são terminadas: com ponteiras ou desencapadas, e com terminais tubulares duplos onde dois fios compartilham um ponto de conexão
 Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Define ou remove o número de posição de uma peça na lista de materiais e nomeia as peças que têm o mesmo. Assim que uma peça tem um número, o relatório não mostra posição para as peças sem número
 Sets property values of an object; an empty value removes it	Define valores de propriedades de um objeto; um valor vazio o remove
-Sets the aspects the pages use	Define os aspectos que as páginas usam
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Define os aspectos que as páginas usam e quais deles apenas descrevem uma página. Recusado se duas páginas tivessem então o mesmo nome completo
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Define o código que os novos dispositivos de uma classe do código de letras recebem (p. ex. relé KF, contator QA); o esquema passa a ser o próprio do projeto, partindo dos códigos do escolhido antes, e um modelo de projeto o transmite
 Sets the collision class of a panel item (empty: automatic)	Define a classe de colisão de um item do painel (vazio: automático)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Define a luz do dia do terreno para o cálculo de iluminação: a iluminância sob o céu aberto e nublado na qual as salas são calculadas com suas luminárias e a luz do dia juntas, e a iluminância externa que metade das horas de luz do dia de um ano atinge no local. Com a segunda, uma sala cujo uso exige luz do dia exige o fator de luz do dia que dá 300 lx nela; fornece os dois valores e esse fator de luz do dia
@@ -1447,6 +1479,7 @@ Shows the rules of the field cable planning and changes those given	Mostra as re
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Mostra as configurações da verificação do projeto: verificações desativadas, níveis de mensagem alterados e mensagens aceitas
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Mostra as normas do projeto na sua ordem, as listas de tipos individuais, os itens fixados e quantos itens cada norma contém
 Shows which standard a key of a library item resolves from and which standards have it	Mostra a partir de que norma a chave de um item de biblioteca é resolvida e que normas a têm
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Mostra quais fios as máquinas de fios receberam: quantos são novos ou foram alterados desde então, e os fios exportados que foram excluídos ou alterados
 Side of the plug the cable leaves: socket or pin (default: socket)	Lado do conector por onde sai o cabo: socket ou pin (padrão: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Lado do rack pelo qual a peça é montada: front (padrão) ou rear (nos perfis traseiros)
 Side the connection comes from: left, right, up or down (default up)	Lado de onde vem a conexão: left, right, up ou down (padrão up)
@@ -1479,6 +1512,7 @@ Smallest inner radius as a multiple of the thickness	Menor raio interno como mú
 Smallest room kept, m² (default 1; kept with the floor plan)	Menor sala mantida, m² (padrão 1; guardado com a planta baixa)
 Smallest web at cutouts	Menor nervura em recortes
 Smallest web between holes	Menor nervura entre furos
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Ordena os identificadores de um aspecto, nível por nível, ou os códigos de um aspecto de página; depois eles podem ser movidos à mão de novo, e nada é renumerado
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordena as páginas por sua designação dentro das seções: pelos níveis da árvore de páginas (sem eles, por todos os aspectos), pelos códigos de um aspecto de página na ordem de sua definição, depois pelo número da página
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Origem de uma conexão: placement (a extremidade posicionada primeiro) ou tag_order (a extremidade cuja identificação vem primeiro)
 Spare terminals at the end of the strip	Bornes de reserva no fim da régua
@@ -1509,6 +1543,7 @@ Structure of the target page: different (default), always or never	Estrutura da 
 Subprojects, model options and the project data check	Subprojetos, opções de modelo e a verificação dos dados do projeto
 Suggest parts	Sugerir peças
 Suggests parts for the devices that have none	Sugere peças para os dispositivos que não têm nenhuma
+Supplementary field: a second text beside the description; not for a code of a page aspect	Campo complementar: um segundo texto ao lado da descrição; não para um código de um aspecto de página
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentação (tensão, esquema de aterramento, correntes de curto-circuito) e condições de instalação dos condutores; altera os valores informados
 Switch checks off, change message levels, accept messages as checked	Desativar verificações, alterar níveis de mensagem, aceitar mensagens como verificadas
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Ativa ou desativa uma verificação, define o nível das suas mensagens ou a sua categoria no esquema de verificação que o projeto usa (nomes conforme mostrados por list_checks)
@@ -1541,6 +1576,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Adota um gabinete configurado no configurador do fabricante de gabinetes (JSON): sistema, tamanho, componentes, acessórios e recortes
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Adota o retorno da produção (CSV ou JSON): ordem, programa, operação, item, status, desvios, tempo, mensagem
 Takes pages or page items out of their project option (hidden content is shown again)	Retira páginas ou itens de página de sua opção de projeto (o conteúdo oculto é mostrado novamente)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Tira os fios excluídos e alterados da lista de remoção, depois que a oficina os retirou
 Takes the pin back: a sync offers newer copies of the item again	Remove a fixação: uma sincronização volta a oferecer cópias mais recentes do item
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Adota os tamanhos dos textos de um projeto criado antes de serem alturas das maiúsculas (ISO 3098): scale mantém a altura impressa, scale_round arredonda-a para 0,1 mm, keep deixa os números (os textos são impressos cerca de 11 % maiores)
 Target language code	Código do idioma de destino
@@ -1580,13 +1616,14 @@ The classes may overlap (no collision)	As classes podem se sobrepor (sem colisã
 The clocks run in the time zone of the longitude of the plot again	Os relógios voltam a seguir o fuso horário da longitude do terreno
 The configuration (JSON)	A configuração (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Os pontos de conexão do símbolo {} ({}) não são os de uma função da peça {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	O conteúdo do arquivo CSV com as colunas id, part_number, quantity e, para alterá-las também, position
 The content of the file (JSON)	O conteúdo do arquivo (JSON)
 The copies would leave the page	As cópias sairiam da página
 The counters this computer kept for the project, by client number	Os contadores que este computador guardou para o projeto, por número de cliente
 The counting step must be at least 1	O passo de contagem deve ser pelo menos 1
 The cross references (default: shown)	As referências cruzadas (padrão: exibidas)
 The cycle time has to be between 1 and 10000 ms	O tempo de ciclo deve estar entre 1 e 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definição como JSON com o seu nome (snake_case) e título: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout ou {\"format\": \"…\"}), leaf (o título de um objeto como formato), sorts (format, descending), columns (header, format, width) e inputs (name, label, of: os formatos pesquisados)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definição como JSON com o seu nome (snake_case) e título: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout ou {\"format\": \"…\"}), leaf (o título de um objeto como formato), sorts (format, descending), columns (header, format, width) e inputs (name, label, of: os formatos pesquisados)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	A definição em JSON com seu nome (snake_case) e título: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load ou assembly), filter, each, sorts (format, descending) e columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (uma etapa de list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	A definição em JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load ou assembly), filter, each, sorts (format, descending) e columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Os dispositivos não cabem no trilho {}
@@ -1594,6 +1631,7 @@ The devices on the pages get the new structure too (default true)	Os dispositivo
 The drawing as DXF text	O desenho como texto DXF
 The end: from or to	A extremidade: from ou to
 The feedback (CSV with header or JSON)	O retorno (CSV com cabeçalho ou JSON)
+The fields of its dialog with their values	Os campos do seu diálogo com os valores
 The file the new revision was read from, to link instead (default: the linked file stays)	O arquivo do qual a nova revisão foi lida, para vinculá-lo no lugar (padrão: o arquivo vinculado permanece)
 The first page number must not be negative	O primeiro número de página não pode ser negativo
 The format xlsx needs a path	O formato xlsx precisa de um caminho
@@ -1610,6 +1648,7 @@ The library items of the project with their IDs and content hashes	Os itens de b
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	As luminárias no teto da sala permanecem e brilham com o campo; sem: o campo toma o lugar delas
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	A máquina faz seus furos e recortes (false: são omitidos do padrão de furação e dos programas)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	A macro, ou uma biblioteca de macros com ela (JSON); necessária para uma macro sem parâmetros, que o projeto não guarda
 The message text, kept for the list of accepted messages	O texto da mensagem, mantido para a lista de mensagens aceitas
 The name must not be empty	O nome não pode ficar vazio
@@ -1621,6 +1660,7 @@ The number of cores must be from 1 to 60	O número de veias deve estar entre 1 e
 The number of the first rung of the ladder (default 1)	O número do primeiro degrau da escada (padrão 1)
 The numbers given begin again elsewhere: leave restart out, or number all parts anew	Os números atribuídos recomeçam noutro ponto: omita restart ou numere de novo todas as peças
 The ordered standards of the project that library items are looked up in, first match down to General	As normas ordenadas do projeto em que os itens de biblioteca são procurados, da primeira correspondência até General
+The pages do not use the aspect {}	As páginas não usam o aspecto {}
 The pages to move (names separated by commas)	As páginas a mover (nomes separados por vírgulas)
 The plinth height must not be negative	A altura da base não pode ser negativa
 The plot frame {} is in use	A moldura de plotagem {} está em uso
@@ -1643,6 +1683,7 @@ The project has no library item {} of the kind {}	O projeto não tem nenhum item
 The project has no numbering scheme of the kind {}	O projeto não tem esquema de numeração do tipo {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	O projeto da base de mesclagem, como o JSON de um arquivo de projeto (nenhum: nada foi compartilhado)
 The project of the other side, as the JSON of a project file	O projeto do outro lado, como o JSON de um arquivo de projeto
+The property editor {} is not for {} of {}	O editor de propriedades {} não é para {} de {}
 The reference drawing {} has no layer {}	O desenho de referência {} não tem a camada {}
 The reference point of the plot has no latitude and longitude: give both	O ponto de referência do terreno não tem latitude nem longitude: informe ambas
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	As regiões que contêm um ponto ou um símbolo, a mais interna primeiro, e a estrutura vigente ali
@@ -1651,6 +1692,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	O esquema de relatório {} é usado por {}: após esta alteração nenhuma norma do projeto o teria
 The report {} has no column with device tags	O relatório {} não tem coluna com identificadores de dispositivos
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
+The row before the column where both are shown: /3.B.4 (default false)	A linha antes da coluna onde ambas são mostradas: /3.B.4 (padrão false)
 The rows, one identifier per line; without a second column a known description stays	As linhas, um identificador por linha; sem segunda coluna, uma descrição conhecida é mantida
 The rung numbers start with the page name (page 20: 2001)	Os números dos degraus começam pelo nome da página (página 20: 2001)
 The scanned or typed code	O código lido ou digitado
@@ -1683,6 +1725,8 @@ The value; empty removes the project's value	O valor; vazio remove o valor do pr
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Os valores são textos no idioma de origem: o dicionário os traduz e missing_words os lista (somente propriedades de texto; omitido, uma redefinição mantém a marca)
 The view {} has no group {}	A vista {} não tem nenhum grupo {}
 The walls of a room have doors and windows, no cutouts	As paredes de uma sala têm portas e janelas, não recortes
+The way the row goes: right (default), left, top or bottom	Direção da fila: right (padrão), left, top ou bottom
+The way they go: right (default), left, top or bottom	Direção em que se seguem: right (padrão), left, top ou bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	O formulário completo como set_report_scheme o aceita, com layout para um desenhado; sem ele, o relatório volta ao formulário integrado
 The width factor must be from 0.1 to 10	O fator de largura deve estar entre 0,1 e 10
 The wire has no length	A ligação não tem comprimento
@@ -1692,6 +1736,7 @@ There is another machine {} already: replace it, or give the new one another id	
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulação térmica da placa de montagem: temperaturas do ar, ponto quente, fontes de calor e a temperatura em cada dispositivo
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Espessura das paredes externas em mm, 0 a 2000 (padrão 300): as aberturas das janelas têm a mesma profundidade
 This format needs an output file (path)	Este formato requer um arquivo de saída (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Os aspectos que apenas descrevem uma página, separados por vírgulas: permanecem na página e seus dispositivos os herdam, mas o nome completo os omite (vazio: todos os aspectos nomeiam a página)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinação dos módulos num telhado plano ou das mesas no solo em graus
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Hora desse momento nos relógios do local, em horas a partir da meia-noite (13,5 é 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Hora nos relógios do local, em horas a partir da meia-noite (13,5 é 13:30)
@@ -1851,6 +1896,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Com line 0: o ponto de conexão ao qual a conexão leva, <id do símbolo>:<índice do pino>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Com line 0: o ponto de conexão de onde a conexão parte, <id do símbolo>:<índice do pino>
 With pages for every group: one page without rows while no group has any (default false)	Com páginas para cada grupo: uma página sem linhas enquanto nenhum grupo tiver alguma (padrão false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Com structure different, somente os aspectos diferentes da página de destino: +CAB2/3.4 (padrão false)
 With the daylight factor of every point of the grid	Com o fator de luz do dia de cada ponto da grade
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Palavras a procurar nos títulos, nomes e termos de pesquisa (normas como VDE 0100-600) dos relatórios
 Working area in x, mm	Área de trabalho em x, mm
@@ -1876,6 +1922,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ou 
 copper or aluminium	copper ou aluminium
 device (default), position, cross_section or number	device (padrão), position, cross_section ou number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (padrão): o comprimento indicado; free: o do espaço livre onde está; neighbour: o do trilho, canaleta ou barramento mais próximo na mesma direção, com as duas extremidades se estiver ao lado
 error, warning, info, off, or default to take the change back	error, warning, info, off ou default para desfazer a alteração
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)
 foundation, ring or rod	foundation, ring ou rod
@@ -1884,6 +1931,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (um suporte de haste no telhado) ou concrete_base (em telhados planos)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical ou aligned (reta entre os pontos, padrão)
 hose, tube or pipe	hose, tube ou pipe
+identifier (default) or description (those without one last)	identifier (identificador, padrão) ou description (descrição; os que não têm por último)
 identifiers, descriptions or both (default)	identifiers, descriptions ou both (padrão)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (máquinas, fases BK) ou iec60445 (fases BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (padrão), csv ou xlsx (Excel, precisa de path)
@@ -1898,7 +1946,7 @@ main (default), supplementary or functional	main (padrão), supplementary ou fun
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (polegadas decimais) ou fraction (polegadas com frações até 1/16)
 mounted, problem or open	mounted, problem ou open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (padrão), manufacturer, product_group, structure ou location dos dispositivos
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (padrão), manufacturer, product_group, structure ou location dos dispositivos, ou a chave de uma propriedade do artigo ou do dispositivo (part.supplier); vários níveis separados por vírgulas, o mais externo primeiro (location,manufacturer)
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (padrão: um número uma vez por seção) ou per_designation (&EFS/1 e &EMA/1)
@@ -1948,6 +1996,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is an enclosure already	{} já é um gabinete
 {} is no EPLAN variant of part {} and no symbol of the project	{} não é uma variante EPLAN da peça {} nem um símbolo do projeto
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} não é um item de biblioteca que difere da biblioteca mestre (os nomes são <kind>:<key>, como a simulação os lista)
+{} is no pair from>to of representation types	{} não é um par de>para de tipos de representação
 {} is not a connection point (TAG:PIN)	{} não é um ponto de conexão (TAG:PIN)
 {} is not a language of the project	{} não é um idioma do projeto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} não é um código de mensagem como o mostrado por check (por exemplo, wires.3f9a1c)
@@ -1957,6 +2006,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is the name of a built-in view	{} é o nome de uma vista integrada
 {} is the source language	{} é o idioma de origem
 {} must be 0 or one of {}	{} deve ser 0 ou um de {}
+{} must be a list of objects	{} deve ser uma lista de objetos
 {} must be at least {}	{} deve ser pelo menos {}
 {} must be between {} and {}	{} deve estar entre {} e {}
 {} names several reference drawings; give its id	{} nomeia vários desenhos de referência; informe o seu id

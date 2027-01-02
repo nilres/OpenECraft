@@ -79,7 +79,7 @@ impl PageMoveUi {
     /// The contents of the window; true when the move is to be made.
     pub fn ui(&mut self, ui: &mut egui::Ui, prj: &Project) -> bool {
         ui.set_max_width(420.0);
-        let names = |pages: &[usize]| pages.iter().map(|&i| structure::page_full_name(&prj.pages[i])).collect::<Vec<_>>().join(", ");
+        let names = |pages: &[usize]| pages.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect::<Vec<_>>().join(", ");
         let pages: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| self.pages.contains(&pg.id)).map(|(i, _)| i).collect();
         egui::ScrollArea::vertical().id_salt("moved_pages").max_height(80.0).show(ui, |ui| ui.add(egui::Label::new(names(&pages)).wrap()));
         egui::Grid::new("page_move_to").num_columns(2).show(ui, |ui| {

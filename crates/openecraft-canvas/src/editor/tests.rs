@@ -1832,7 +1832,7 @@ fn a_dropped_symbol_is_placed_once_and_the_tool_stays() {
     let ctx = egui::Context::default();
     let mut prj = demo_project();
     let page = 1;
-    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = || PlacePayload { symbol: "term", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let terminals = |prj: &Project| prj.pages[page].symbols.iter().filter(|s| s.sym == "term").count();
     // Regression: the snapping took the released payload, so the drop placed nothing.
     let mut ed = Editor::default();
@@ -4819,7 +4819,7 @@ fn a_click_asks_for_the_armed_function_in_another_representation() {
     ed.place_at(&mut prj, 1, "sl_cb", &[p(60.0, 60.0)], &mut out);
     assert!(out.place_function.is_none() && out.message.is_some_and(|m| m.contains("-K1")));
     assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Place("sl_cb"), Some(100)));
-    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 };
     let mut out = CanvasOutput::default();
     ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
     assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
@@ -5442,7 +5442,7 @@ fn a_pump_dropped_on_a_pipe_turns_to_its_flow() {
     prj.pages[0].wires.push(Wire { id, a: p(68.0, 100.0), b: p(240.0, 100.0), ..Default::default() });
     let mut ed = Editor::default();
     let mut out = CanvasOutput::default();
-    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(160.0, 100.0), &mut out);
+    ed.drop_at(&mut prj, 0, &PlacePayload { symbol: "pid_pump", tag: String::new(), label: String::new(), pins: Vec::new(), stored: 0 }, None, p(160.0, 100.0), &mut out);
     let s = prj.pages[0].symbols.last().unwrap();
     assert_eq!((Some(s.id), s.rot), (out.placed, 2));
     assert_eq!(prj.pages[0].wires.len(), 3, "cut, with the step to the outlet: {:?}", prj.pages[0].wires);
@@ -5804,4 +5804,25 @@ fn a_moved_shield_is_dragged_by_its_grip_and_clicked_at_its_outline() {
     let at = def.shield_outline()[0];
     assert_eq!(ed.hit(&prj, 0, at), Some(def.id));
     assert_ne!(ed.hit(&before, 0, at), Some(def.id));
+}
+
+/// F04.4: only the place of the drop counts, not the rows passed on the way.
+#[test]
+fn a_dragged_terminal_adopts_the_strip_where_it_is_dropped() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 80.0), (3, "-X3", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let to_row = |ed: &mut Editor, prj: &mut Project, from: f32, to: f32| {
+        drag(ed, &ctx, prj, 0, p(100.0, from), p(100.0, to));
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+        (s.pos.y, s.tag.clone())
+    };
+    assert_eq!(to_row(&mut ed, &mut prj, 40.0, 160.0), (160.0, "-X1".into()), "no strip there: it keeps its own");
+    assert_eq!(to_row(&mut ed, &mut prj, 160.0, 120.0), (120.0, "-X3".into()));
 }
