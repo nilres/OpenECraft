@@ -146,6 +146,10 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
+descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
+*Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.
+
 En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
 marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
@@ -213,6 +217,10 @@ conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos lo
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
 
+*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
+Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
+parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
+
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
 que les corresponden, con su sección y los pares trenzados; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
@@ -230,6 +238,8 @@ artículos. Cada hilo termina en ellos y es una conexión propia, mientras que e
 cableada una red. *Conexiones continuas* en las propiedades de un empalme (`function.continuous_points`, p. ej. `1:2`, o `1:2 3:4` con cuatro conexiones)
 nombra los puntos de conexión entre los que un conductor pasa sin cortarse, como en una derivación apretada sobre un hilo: es una sola conexión con un número
 y una longitud, las listas nombran el empalme entre los que atraviesa (`feedthroughs`), y la derivación sigue terminando en el empalme.
+La comprobación *Conexiones continuas de los empalmes* (`continuous_connections`) notifica un par por el que no pasa ningún conductor, por ejemplo uno con un
+punto de conexión que el empalme no tiene.
 
 *Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
 conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
@@ -557,6 +567,8 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Después de cambiar ahí un número de hilo, el panel ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
+`carry_over_wire_number`); las conexiones en páginas liberadas y las que el filtro de la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
@@ -594,6 +606,24 @@ hilos recibe un esquema de *Formato* con marcadores de posición (`{page}`, `{co
 contado por cada valor del resto), dígitos y paso del contador, y tipos de potencial que
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
+
+**Los filtros de la numeración de hilos** dicen qué conexiones reciben un número: ninguna de ciertos tipos de
+potencial, solo las de ciertos oficios (electrotecnia, técnica de fluidos, ingeniería de procesos), solo las que están
+en una función con una de las definiciones de función elegidas, solo las que llevan hilos sueltos, conductores de cable
+o hilos de mazos. Una conexión excluida pierde un número automático; uno puesto a mano se conserva. *No mostrar los
+números en las páginas* deja los números solo en las listas; las etiquetas colocadas en un hilo los siguen mostrando.
+`set_wire_numbering` acepta `skip_kinds`, `trades`, `functions`, `conductors` y `hidden`.
+
+**Los esquemas de numeración de hilos y dispositivos** guardan estos ajustes con un nombre: *Guardar esquema* en la
+numeración de hilos y en *Identificadores de los equipos…* guarda según qué numera ahora el proyecto, y la lista de al
+lado toma un esquema. El proyecto numera según una copia: un esquema cambiado más tarde no cambia nada hasta que se
+toma de nuevo; los números e identificadores existentes se quedan hasta la próxima ejecución. Un esquema contiene la
+numeración de hilos, los identificadores de los dispositivos nuevos con sus formatos por letra de código, o ambos. El
+panel *Esquemas* edita, copia, exporta e importa esquemas; un esquema importado en otro proyecto numera igual. Son
+elementos de biblioteca: una norma del proyecto puede aportarlos. Un esquema también puede contener solo un filtro:
+elegido junto a *Numerar hilos* (`renumber_wires --filter Control`), limita esa ejecución, y todas las demás
+conexiones conservan sus números. Comandos: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
 
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de

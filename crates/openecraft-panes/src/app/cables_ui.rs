@@ -395,9 +395,9 @@ pub fn open_numbering(session: &mut Session, after: WireNumbering) -> Result<(),
 }
 
 /// Numbers the wires by the command `renumber_wires` of the wiring plugin, as one undo step after an edit still
-/// open. Gives how many connections or wires were numbered.
-pub fn number_wires(session: &mut Session, plugins: &Plugins, overwrite: bool) -> Result<usize, String> {
-    let answer = super::plugins_ui::run_named(session, plugins, "renumber_wires", serde_json::json!({ "overwrite_fixed": overwrite }))?;
+/// open: those the filter of the scheme `filter` keeps, all when it is empty. Gives how many connections or wires were numbered.
+pub fn number_wires(session: &mut Session, plugins: &Plugins, overwrite: bool, filter: &str) -> Result<usize, String> {
+    let answer = super::plugins_ui::run_named(session, plugins, "renumber_wires", serde_json::json!({ "overwrite_fixed": overwrite, "filter": filter }))?;
     Ok(answer["renumbered"].as_u64().unwrap_or(0) as usize)
 }
 

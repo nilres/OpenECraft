@@ -10,6 +10,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::{cable_numbering, cable_selection, cablegen};
+use openecraft_core::cable_selection::Lack;
 use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::core_rules;
 use openecraft_core::model::connection::ConnectionKey;
@@ -2051,6 +2052,7 @@ fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     let why = |m| match m {
         core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Pair => "pair",
         core_rules::Misfit::Color => "color",
         core_rules::Misfit::CrossSection => "cross_section",
         core_rules::Misfit::NoneFree => "none_free",
@@ -2243,7 +2245,15 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some(numbers) => numbers.split_whitespace().map(|n| cable_part_named(prj, n).map(|p| CableChoice { part: p.number, ..Default::default() })).collect::<Result<_, _>>()?,
         None => set.list.clone(),
     };
-    let found = cable_selection::Choices::of(prj, &list).find(&need).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.used() + need.spares))?;
+    let choices = cable_selection::Choices::of(prj, &list);
+    let found = choices.find(&need).ok_or_else(|| {
+        let cores = need.used() + need.spares;
+        match choices.lack(&need) {
+            Lack::Cores => tr_fmt!("No cable part of the list has {} cores", cores),
+            Lack::CrossSection => tr_fmt!("No cable part of the list with {} cores has at least {} mm²", cores, need.cross_section.unwrap_or_default()),
+            Lack::Voltage => tr_fmt!("No cable part of the list with {} cores and enough cross-section is for {} V", cores, need.voltage.unwrap_or_default()),
+        }
+    })?;
     let out = choice_json(&tag, &need, Some(&found));
     if a.flag("dry_run") {
         return Ok(out);
