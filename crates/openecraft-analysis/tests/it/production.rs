@@ -21,7 +21,9 @@ fn ferrules_in_wire_list_and_bom() {
     assert!(list.rows[first_unrouted..].iter().all(|r| r[len].is_empty()));
     let bom = &an.report(&prj, openecraft_core::model::ReportKind::BillOfMaterials).unwrap();
     let row = bom.rows.iter().find(|r| r[3] == "GEN.FER-0.75").expect("ferrules in the BOM");
-    assert_eq!(row[1], (2 * an.wiring.iter().filter(|w| w.cross_section == "0.75 mm²").count()).to_string());
+    // And those of the harness wires that leave the panel.
+    let outside = openecraft_core::harness::wires(&prj, &an, "-WH1").iter().filter(|w| !w.routed && w.cross_section == "0.75 mm²").count();
+    assert_eq!(row[1], (2 * (outside + an.wiring.iter().filter(|w| w.cross_section == "0.75 mm²").count())).to_string());
     assert!(!row[6].contains("not in project"), "described from the catalog");
     prj.layout.ferrules = false;
     let an = openecraft_analysis::checked_analysis(&prj);

@@ -82,6 +82,8 @@ Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
+**Brücken aus der Zeichnung** (Leistenfenster, *Zwischen Klemmen gezeichnete Linien*): Eine Linie zwischen zwei Klemmen einer Leiste, die nebeneinander auf einer Etage stehen und denselben Artikel haben, wird mit *Linien zu Brücken machen* eine Sattelbrücke, eine Steckbrücke oder eine Sammelschiene (`jumpers_from_drawing`). Das Fenster nennt jede Linie, die ein Draht bleibt, und warum: andere Klemmen oder ein Abschlussdeckel dazwischen, verschiedene Etagen, verschiedene Artikel oder eine Klemme, die diese Art Brücke nicht aufnimmt. Die Linien bleiben in der Zeichnung und werden dann als diese Brücke geführt.
+
 **Artikel einer Klemme**: Eine Klemme kann statt des Artikels der Leiste einen eigenen haben. Im Reiter *Artikel* einer Klemme sagt *Gilt für*, ob ein gewählter Artikel für diese Klemme, die ausgewählten Klemmen oder die ganze Leiste ist, und *Zurück zum Artikel der Leiste* nimmt der Klemme ihren eigenen Artikel; mehrere ausgewählte Klemmen zeigen dieselbe Karte. Die anderen Klemmen behalten ihren Artikel; nur Klemmen ganz ohne Artikel nehmen den ersten, den die Leiste erhält, was eine Meldung sagt. Ein Artikel, der keine Klemme ist, etwa ein Endhalter, ein Abschlussdeckel oder eine Brücke, wird abgelehnt. Befehl: `set_terminal_part`, mit `terminals`, `ids` oder `whole_strip` und `part` (ohne: wieder der Artikel der Leiste).
 
 **Klemmenplan: Verdrahtung, Sammelschienen, Farben.** Neben allen Betriebsmitteln seines
@@ -120,7 +122,12 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
-**Brücken aus der Zeichnung** (Leistenfenster, *Zwischen Klemmen gezeichnete Linien*): Eine Linie zwischen zwei Klemmen einer Leiste, die nebeneinander auf einer Etage stehen und denselben Artikel haben, wird mit *Linien zu Brücken machen* eine Sattelbrücke, eine Steckbrücke oder eine Sammelschiene (`jumpers_from_drawing`). Das Fenster nennt jede Linie, die ein Draht bleibt, und warum: andere Klemmen oder ein Abschlussdeckel dazwischen, verschiedene Etagen, verschiedene Artikel oder eine Klemme, die diese Art Brücke nicht aufnimmt. Die Linien bleiben in der Zeichnung und werden dann als diese Brücke geführt.
+**Typ einer Klemme** (Eigenschaft *Klemmentyp*: Durchgang, Trennklemme, Sicherung, Schaltklemme, Diode, PE, N …): Das Leistenfenster hat ihn in
+der Spalte *Typ*, `get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten
+`Terminal type` des Artikels, sonst ist es eine Durchgangsklemme. Die Prüfung der Leiste nennt auch eine Klemme, deren Anschlüsse innen verbunden
+sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Anschlüsse).
+
+**SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
 
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
 die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der

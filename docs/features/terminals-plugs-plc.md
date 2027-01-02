@@ -75,6 +75,8 @@ takes no second wire to them; a cable core stays a core. A wire between two term
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
+**Jumpers from the drawing** (strip window, *Lines drawn between terminals*): a line drawn between two terminals of one strip that stand side by side on one level and have the same part becomes a saddle jumper, a plug-in jumper or a busbar with *Make jumpers of the lines* (`jumpers_from_drawing`). The window names every line that stays a wire and why: other terminals or an end plate between the two, different levels, different parts, or a terminal that does not take this kind of jumper. The lines stay in the drawing and are then listed as that jumper.
+
 **Part of one terminal**: a terminal can have a part of its own instead of that of the strip. On the *Parts* tab of a terminal *Applies to* says whether a chosen part is for this terminal, the selected terminals or the whole strip, and *Back to the part of the strip* takes the terminal's own part away; several selected terminals show the same card. The other terminals keep their part, except that terminals without any part take the first one the strip gets, which a message says. A part that is no terminal, such as an end bracket, an end plate or a jumper, is refused. Command: `set_terminal_part`, with `terminals`, `ids` or `whole_strip`, and `part` (without it: the part of the strip again).
 
 **Terminal diagram: wiring, busbars, colours.** Beside every device of its potential the
@@ -109,7 +111,12 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
-**Jumpers from the drawing** (strip window, *Lines drawn between terminals*): a line drawn between two terminals of one strip that stand side by side on one level and have the same part becomes a saddle jumper, a plug-in jumper or a busbar with *Make jumpers of the lines* (`jumpers_from_drawing`). The window names every line that stays a wire and why: other terminals or an end plate between the two, different levels, different parts, or a terminal that does not take this kind of jumper. The lines stay in the drawing and are then listed as that jumper.
+**Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
+the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
+`Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
+it but have different potential types (attribute `potential_type` of the points).
+
+**PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
 
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
