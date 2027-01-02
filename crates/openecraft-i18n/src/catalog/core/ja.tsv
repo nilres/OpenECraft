@@ -2263,6 +2263,9 @@ Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	機械が各電線の終端に印字するテキスト（text_from と同様）
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	機械が各電線の始端に印字するテキスト、例: {wire} {to}。{wire}, {from}, {to}, {harness}, {color}、{section} は電線の値を表します
+Text the machine prints between the ends of every wire (as text_from)	機械が各電線の両端の間に印字するテキスト（text_from と同様）
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2602,6 +2605,7 @@ Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
 Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不明なプレースホルダー {} があります。使用できるもの: {}
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
@@ -3250,7 +3254,3 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
-Text the machine prints at the end of every wire (as text_from)	機械が各電線の終端に印字するテキスト（text_from と同様）
-Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	機械が各電線の始端に印字するテキスト、例: {wire} {to}。{wire}, {from}, {to}, {harness}, {color}、{section} は電線の値を表します
-Text the machine prints between the ends of every wire (as text_from)	機械が各電線の両端の間に印字するテキスト（text_from と同様）
-Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不明なプレースホルダー {} があります。使用できるもの: {}

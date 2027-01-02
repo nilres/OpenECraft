@@ -2346,6 +2346,9 @@ Termination (to)	Sonlandırma (bitiş)
 Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaikleme kalitesi
 Text file	Metin dosyası
 Text sizes are heights of the capitals (ISO 3098)	Metin boyutları büyük harf yükseklikleridir (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Makinenin her telin sonuna bastığı metin (text_from gibi)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Makinenin her telin başına bastığı metin, örn. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} ve {section} telin değerlerini temsil eder
+Text the machine prints between the ends of every wire (as text_from)	Makinenin her telin uçları arasına bastığı metin (text_from gibi)
 Texts of further placements dropped, as their functions have others: {}	Fonksiyonlarında başka metinler olduğundan ek yerleştirmelerin metinleri silindi: {}
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2719,6 +2722,7 @@ Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
+Unknown placeholder {} in the text of a wire, use {}	Bir telin metninde bilinmeyen yer tutucu {}, kullanılabilecekler: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
@@ -3396,7 +3400,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-Text the machine prints at the end of every wire (as text_from)	Makinenin her telin sonuna bastığı metin (text_from gibi)
-Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Makinenin her telin başına bastığı metin, örn. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} ve {section} telin değerlerini temsil eder
-Text the machine prints between the ends of every wire (as text_from)	Makinenin her telin uçları arasına bastığı metin (text_from gibi)
-Unknown placeholder {} in the text of a wire, use {}	Bir telin metninde bilinmeyen yer tutucu {}, kullanılabilecekler: {}

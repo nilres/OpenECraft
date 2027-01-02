@@ -2339,6 +2339,9 @@ Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Текст, который станок печатает в конце каждого провода (как text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Текст, который станок печатает в начале каждого провода, напр. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} и {section} обозначают значения провода
+Text the machine prints between the ends of every wire (as text_from)	Текст, который станок печатает между концами каждого провода (как text_from)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
@@ -2707,6 +2710,7 @@ Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of a wire, use {}	Неизвестный заполнитель {} в тексте провода, используйте {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
@@ -3376,7 +3380,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
-Text the machine prints at the end of every wire (as text_from)	Текст, который станок печатает в конце каждого провода (как text_from)
-Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Текст, который станок печатает в начале каждого провода, напр. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} и {section} обозначают значения провода
-Text the machine prints between the ends of every wire (as text_from)	Текст, который станок печатает между концами каждого провода (как text_from)
-Unknown placeholder {} in the text of a wire, use {}	Неизвестный заполнитель {} в тексте провода, используйте {}
