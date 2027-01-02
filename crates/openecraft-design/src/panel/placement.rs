@@ -249,7 +249,7 @@ pub(super) fn span(it: &PanelItem, horizontal: bool) -> (f32, f32) {
 }
 
 /// Whether two spans share more than an edge.
-fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
+pub(super) fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
     a.0 < b.1 - 0.01 && b.0 < a.1 - 0.01
 }
 
@@ -287,6 +287,25 @@ fn in_the_way(on: &Supports, it: &PanelItem, o: &PanelItem) -> bool {
 /// Whether `o` is in the way of `i` where the two are.
 pub(super) fn meets(on: &Supports, i: &PanelItem, o: &PanelItem) -> bool {
     [true, false].into_iter().all(|x| overlap(span(i, x), span(o, x))) && in_the_way(on, i, o)
+}
+
+/// The free space along x or y round the middle of an item inside `area`, between those of `others` in its way; `None` where
+/// one of them is there already.
+pub(super) fn free_space(on: &Supports, it: &PanelItem, horizontal: bool, area: (f32, f32), others: &[&PanelItem]) -> Option<(f32, f32)> {
+    let (from, to) = span(it, horizontal);
+    let middle = (from + to) / 2.0;
+    let (mut low, mut high) = area;
+    for o in others.iter().filter(|o| overlap(span(o, !horizontal), span(it, !horizontal)) && in_the_way(on, it, o)) {
+        let (a, b) = span(o, horizontal);
+        if b <= middle {
+            low = low.max(b);
+        } else if a >= middle {
+            high = high.min(a);
+        } else {
+            return None;
+        }
+    }
+    Some((low, high))
 }
 
 /// The area an item has to stay in: its mounting plate, else that of its face, on the door that of the leaf it is on.
@@ -393,7 +412,7 @@ pub fn fit(e: &mut Enclosure, ids: &[u64], ends: &[End], gap: f32) -> Vec<u64> {
 }
 
 /// Where a rail, duct or busbar begins and ends when it is fitted in.
-fn fitted(e: &Enclosure, on: &Supports, it: &PanelItem, ends: &[End], gap: f32) -> Option<(f32, f32)> {
+pub(super) fn fitted(e: &Enclosure, on: &Supports, it: &PanelItem, ends: &[End], gap: f32) -> Option<(f32, f32)> {
     let horizontal = it.horizontal();
     let (from, to) = span(it, horizontal);
     let middle = (from + to) / 2.0;

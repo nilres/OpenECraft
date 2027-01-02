@@ -202,6 +202,7 @@ impl App {
         self.import_kept_window(ctx);
         self.drawing_insert_ask(ctx);
         self.page_move_window(ctx);
+        self.adapt_pages_window(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);

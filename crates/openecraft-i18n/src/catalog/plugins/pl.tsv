@@ -122,6 +122,8 @@ Bend radius of tubes as a multiple of the diameter	Promień gięcia węży jako 
 Bend radius of wires as a multiple of the diameter	Promień gięcia przewodów jako wielokrotność średnicy
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Gięcia między odcinkami: kąt, e dla gięcia na płask, r<promień>, np. 90; -90 e; 45 r10
 Between page and column (default .)	Między stroną a kolumną (domyślnie .)
+Bill of materials to edit (CSV)	Zestawienie materiałów do edycji (CSV)
+Bill of materials to edit (Excel)	Zestawienie materiałów do edycji (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Wiąże symbol ekranu kabla z ekranem kabla: jego połączenia są połączeniami ekranu
 Black on white, as printed in black and white	Czarne na białym, jak w druku czarno-białym
 Bonding point	Punkt połączenia wyrównawczego
@@ -170,6 +172,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Przestawia urządzenia z wycofywanymi lub wycofanymi artykułami na artykuły następcze (następcy muszą być artykułami projektu)
 Changes name, description or structure of a page	Zmienia nazwę, opis lub strukturę strony
 Changes name, description, function, location or parent of a segment	Zmienia nazwę, opis, funkcję, miejsce montażu lub element nadrzędny segmentu
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Zmiany pojedynczych kopii: [{page, name, description, function, location, …, document}]; page to strona w źródle. Urządzenia strony przechodzą razem z jej strukturą
 Changes position, face, fastening or anchors of a panel item	Zmienia położenie, ścianę, mocowanie lub zakotwiczenia elementu zabudowy
 Changes project properties	Zmienia właściwości projektu
 Changes the device, connection and terminal tables	Zmienia tabele urządzeń, połączeń i zacisków
@@ -338,6 +341,7 @@ Device tag within the segment, e.g. -M1	Oznaczenie urządzenia w segmencie, np. 
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Oznaczenie urządzenia, np. -K1; brakujące identyfikatory struktury pochodzą ze strony lub z ramki struktury w danym punkcie (-K1 na stronie z +MP to +MP-K1)
 Device tag: the accessories that can still be added to its parts	Oznaczenie urządzenia: akcesoria, które można jeszcze dodać do jego części
 Device tags (text)	Oznaczenia urządzeń (tekst)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Oznaczenia urządzeń kopii: {\"oznaczenie w źródle\": \"oznaczenie kopii\"}, pełne wraz ze strukturą
 Device tags of the members in slot order, separated by commas or blanks	Oznaczenia urządzeń członków w kolejności miejsc, oddzielone przecinkami lub spacjami
 Device {} already exists; with merge, {} joins it	Urządzenie {} już istnieje; z merge {} zostanie z nim połączone
 Device {} is not numbered: it is on a released page or not among the devices to number	Urządzenie {} nie jest numerowane: znajduje się na wydanej stronie lub nie należy do numerowanych urządzeń
@@ -369,6 +373,7 @@ Distance of two numbers (default 1)	Odstęp dwóch numerów (domyślnie 1)
 Distribute vertically (default horizontally)	Rozmieść w pionie (domyślnie w poziomie)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rozmieszcza symbole, teksty i grafikę równomiernie między pierwszym a ostatnim
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Współczynnik jednoczesności odbiorników (0: IEC 61439-1, tabela 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Rodzaj dokumentu (&) wszystkich kopii; puste: brak; pominięte: pozostaje
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Rodzaj dokumentu (&) strony, np. EFS (kody: list_structure); puste: brak
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Drzwi i okna: left_in (domyślnie, zawiasy z lewej patrząc od wewnątrz, otwiera się do pomieszczenia), right_in, left_out, right_out, slide_left lub slide_right
 Draw a circuit	Narysuj obwód
@@ -470,6 +475,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Uziom fundamentowy: jego największe oczko, mm (domyślnie 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Ramka wyjściowa dla nowej ramki (domyślnie: A3 landscape)
 Free space between two devices in mm (0 by default)	Wolna przestrzeń między dwoma urządzeniami w mm (domyślnie 0)
+Free space between two of them in mm (0 by default)	Wolna przestrzeń między dwoma z nich w mm (domyślnie 0)
 Free space in front of every device on the plate	Wolna przestrzeń przed każdym urządzeniem na płycie
 Freestanding PV arrays stand on posts (mounting ground)	Naziemne pola PV stoją na słupach (montaż ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Pole naziemne: wysokość dolnej krawędzi modułów nad gruntem w mm (domyślnie 800)
@@ -574,6 +580,7 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko poni�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
+How many are placed (1 by default); those that find no room are left out	Ile sztuk umieścić (domyślnie 1); te, dla których brak miejsca, są pomijane
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali
@@ -603,6 +610,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Natężenie oświetlenia pod otwartym, pochmurnym niebem w lx, powyżej 0 (domyślnie 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Natężenie oświetlenia pod otwartym, pochmurnym niebem w lx; bez: wartość działki
 In front of the page name (default /)	Przed nazwą strony (domyślnie /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Pośrodku wolnego miejsca, między sąsiadami, w przeciwnym razie na szynie lub powierzchni: wzdłuż szyny, rzędu lub własnej długości, w pozostałych przypadkach od lewej do prawej
 Inner height in mm (0 = no limit)	Wysokość wewnętrzna w mm (0 = bez ograniczenia)
 Inner radius as a multiple of the thickness	Promień wewnętrzny jako wielokrotność grubości
 Inner width in mm (0 = no limit)	Szerokość wewnętrzna w mm (0 = bez ograniczenia)
@@ -875,6 +883,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Przesuwa symbole, przewody i teksty; podłączone końce przewodów podążają za nimi
 Moves the page before this page of its section (or of the section given)	Przenosi stronę przed tę stronę jej sekcji (lub podanej sekcji)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Przenosi sekcję przed tę sekcję jej sekcji nadrzędnej (lub podanej); sekcja zachowuje swój numer, chyba że jest tam już zajęty (przenumerowanie: renumber_pages sections)
+Moves what is placed from there down, in mm	Przesuwa umieszczany element w dół, w mm
+Moves what is placed from there to the right, in mm	Przesuwa umieszczany element w prawo, w mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Przesuwa, obraca lub zmienia rozmiar mebla w pomieszczeniu, unosi go nad podłogę (półka na ścianie) albo zmienia jego nazwę lub współczynnik odbicia
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Przesuwa, obraca lub zmienia rozmiar obszaru zadania wzrokowego pomieszczenia albo zmienia jego nazwę, wysokość, przeznaczenie lub wartości, które musi osiągnąć
 NC data of a sheet (DWG)	Dane NC blachy (DWG)
@@ -1062,6 +1072,7 @@ Only shows what would change	Tylko pokazuje, co zostałoby zmienione
 Only the area around the items, in the middle	Tylko obszar wokół elementów, pośrodku
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Tylko urządzenia tej struktury i tego, co leży poniżej, np. =A1, +L1 lub =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Tylko urządzenia wklejone do późniejszej numeracji (-K1?); wszystkie inne zachowują swoje oznaczenia
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Tylko identyfikatory aspektu mają pole dodatkowe, kody aspektu strony nie
 Only the items of this kind, e.g. part, symbol or title_block	Tylko elementy tego rodzaju, np. part, symbol lub title_block
 Only the items whose number starts with these segments, e.g. 1.10	Tylko elementy, których numer zaczyna się od tych segmentów, np. 1.10
 Only the objects of this work area	Tylko obiekty tego obszaru roboczego
@@ -1119,6 +1130,7 @@ Page template (list_page_templates) instead of kind	Szablon strony (list_page_te
 Page to move it to (default: its page)	Strona, na którą ma zostać przeniesiony (domyślnie: jego strona)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Strona {} nie może przyjąć typu strony {}: nie opiera się on na typie jej rodzaju ({})
 Page {} holds functions, which a graphic page type does not take: {}	Strona {} zawiera funkcje, których graficzny typ strony nie przyjmuje: {}
+Page {} is not among the pages to copy	Strona {} nie należy do stron do skopiowania
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Strony, których numer jest używany w nowej strukturze, dostają tam następny wolny; bez tego przeniesienie jest odrzucane (domyślnie false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Strony z przyrostkiem (3.a) pozostają podstronami poprzedniej strony (domyślnie true)
 Panel layout checks	Kontrole zabudowy szafy
@@ -1202,6 +1214,7 @@ Plugin {}: unknown event {}	Wtyczka {}: nieznane zdarzenie {}
 Plugin {}: unknown kind of change or object {}	Wtyczka {}: nieznany rodzaj zmiany lub obiektu {}
 Plugin {}: {}	Wtyczka {}: {}
 Plugs and their pins	Wtyki i ich piny
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Punkt (pierwszego) elementu, który trafia na x / y, o nazwach jak w mount_panel_item; domyślnie lewy górny róg
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Punkt elementu lub powierzchni: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Punkt elementu: origin (jego lewy górny róg na powierzchni montażowej, domyślnie), start, center lub end zaczepu szynowego urządzenia lub szyny, albo punkt jego tylnej strony lub otwór o nazwie jak w mount_panel_item
 Points in between: [[x, y], …]	Punkty pośrednie: [[x, y], …]
@@ -1252,6 +1265,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Umieszcza zawartość opcji projektu zachowaną bez strony (podaje ją check_project_data) na stronie, a zachowaną stronę za nią; zawartość nieaktywnej opcji pozostaje tam wyłączona
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Umieszcza naraz kilka urządzeń schematu w szafie, w kolejności tags, każde obok poprzedniego: wzdłuż szyny, na której leży pierwsze, w przeciwnym razie na powierzchni. To, co stoi na drodze, jest pomijane, urządzenia już umieszczone są przenoszone, a te, dla których brak miejsca, pozostają bez zmian i są wymienione w left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Umieszcza na suficie pomieszczenia najmniejsze regularne pole opraw danego artykułu, które osiąga wymagane natężenie oświetlenia (zob. estimate_luminaires), w miejsce wiszących tam opraw; podaje pole i umieszczone elementy
+Quantities of the bill of materials (.csv, .xlsx)	Ilości z zestawienia materiałów (.csv, .xlsx)
 Quantity (default 1)	Ilość (domyślnie 1)
 Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
@@ -1260,6 +1274,7 @@ Rail id (action rail)	Identyfikator szyny (akcja rail)
 Rail id; the nearest rail on the face of the device by default	ID szyny; domyślnie najbliższa szyna na płaszczyźnie urządzenia
 Rated current of the supply in A (0: not limited)	Prąd znamionowy zasilania w A (0: bez ograniczenia)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Moc znamionowa transformatora zasilającego w kVA (0: brak, prądy zwarciowe są podane)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Wczytuje z powrotem edytowaną tabelę eksportu bill_quantities_csv: podaje ilości i numery pozycji, które zmienia, oraz wiersze, których nie można przejąć, z powodem; z dry_run false wprowadza zmiany w jednym kroku cofania. import_into czyta sam plik, także jako skoroszyt programu Excel
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
 Rear left corner of the line-up in mm, towards the front	Tylny lewy narożnik szeregu szaf w mm, do przodu
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Odnotowuje przewody listy obróbki jako przekazane maszynie do przewodów, aby następna lista ze scope=new zawierała tylko nowe lub zmienione
@@ -1392,7 +1407,7 @@ Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zaci
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Określa zakończenie końców przewodów bez wybranego zakończenia: z tulejkami lub gołe, oraz z tulejkami podwójnymi tam, gdzie dwa przewody dzielą punkt połączenia
 Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Ustawia lub usuwa numer pozycji artykułu w zestawieniu materiałów i wymienia artykuły z tym samym numerem. Gdy choć jeden artykuł ma numer, raport nie pokazuje pozycji artykułów bez numeru
 Sets property values of an object; an empty value removes it	Ustawia wartości właściwości obiektu; pusta wartość ją usuwa
-Sets the aspects the pages use	Ustawia aspekty używane przez strony
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Ustawia aspekty używane przez strony i te z nich, które tylko opisują stronę. Odrzucane, jeśli dwie strony miałyby potem tę samą pełną nazwę
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Ustawia kod, który otrzymują nowe urządzenia klasy kodu literowego (np. przekaźnik KF, stycznik QA); system staje się własnym systemem projektu, zaczynając od kodów wybranego wcześniej, a szablon projektu przekazuje go dalej
 Sets the collision class of a panel item (empty: automatic)	Ustawia klasę kolizji elementu zabudowy (puste: automatycznie)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Ustawia światło dzienne działki dla obliczeń oświetlenia: natężenie oświetlenia pod otwartym, pochmurnym niebem, przy którym pomieszczenia są obliczane z ich oprawami i światłem dziennym razem, oraz natężenie oświetlenia na zewnątrz, które w tym miejscu osiąga połowa godzin dziennych w roku. Przy drugim pomieszczenie, którego przeznaczenie wymaga światła dziennego, wymaga współczynnika światła dziennego, który daje przy nim 300 lx; podaje obie wartości i ten współczynnik światła dziennego
@@ -1496,6 +1511,7 @@ Smallest inner radius as a multiple of the thickness	Najmniejszy promień wewnę
 Smallest room kept, m² (default 1; kept with the floor plan)	Najmniejsze zachowane pomieszczenie, m² (domyślnie 1; zapisywane z rzutem)
 Smallest web at cutouts	Najmniejszy mostek przy wycięciach
 Smallest web between holes	Najmniejszy mostek między otworami
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sortuje identyfikatory aspektu, poziom po poziomie, lub kody aspektu strony; potem można je znów przesuwać ręcznie, a nic nie jest przenumerowywane
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortuje strony według ich oznaczenia w obrębie sekcji: według poziomów drzewa stron (bez nich według wszystkich aspektów), według kodów aspektu strony w kolejności ich definicji, następnie według numeru strony
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Źródło połączenia: placement (koniec umieszczony jako pierwszy) lub tag_order (koniec, którego oznaczenie urządzenia jest pierwsze)
 Spare terminals at the end of the strip	Zaciski rezerwowe na końcu listwy
@@ -1529,6 +1545,7 @@ Structure of the target page: different (default), always or never	Struktura str
 Subprojects, model options and the project data check	Podprojekty, opcje modelu i kontrola danych projektu
 Suggest parts	Zaproponuj artykuły
 Suggests parts for the devices that have none	Proponuje artykuły dla urządzeń, które ich nie mają
+Supplementary field: a second text beside the description; not for a code of a page aspect	Pole dodatkowe: drugi tekst obok opisu; nie dla kodu aspektu strony
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Zasilanie (napięcie, układ sieci, prądy zwarciowe) i warunki ułożenia przewodów; zmienia podane wartości
 Switch checks off, change message levels, accept messages as checked	Wyłącz kontrole, zmień poziomy komunikatów, zaakceptuj komunikaty jako sprawdzone
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Włącza lub wyłącza kontrolę, ustawia poziom jej komunikatów lub jej kategorię w schemacie kontroli używanym przez projekt (nazwy wyświetlane przez list_checks)
@@ -1602,6 +1619,7 @@ The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji
 The clocks run in the time zone of the longitude of the plot again	Zegary znów chodzą w strefie czasowej długości geograficznej działki
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Zawartość pliku CSV z kolumnami id, part_number, quantity oraz, aby zmienić także pozycje, position
 The content of the file (JSON)	Zawartość pliku (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
 The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta
@@ -1632,6 +1650,7 @@ The library items of the project with their IDs and content hashes	Elementy bibl
 The line of a crossing is vertical or horizontal, not {}	Linia skrzyżowania to vertical lub horizontal, nie {}
 The linked file, relative to the project folder or absolute	Powiązany plik, względem folderu projektu lub bezwzględny
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Oprawy na suficie pomieszczenia pozostają i świecą razem z polem; bez: pole zajmuje ich miejsce
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Maszyna wykonuje otwory i wycięcia (false: są pominięte we wzorze wierceń i programach)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro lub biblioteka makr, która je zawiera (JSON); potrzebne dla makra bez parametrów, którego projekt nie przechowuje
 The message text, kept for the list of accepted messages	Tekst komunikatu, zachowywany na liście zaakceptowanych komunikatów
 The name must not be empty	Nazwa nie może być pusta
@@ -1643,6 +1662,7 @@ The number of cores must be from 1 to 60	Liczba żył musi wynosić od 1 do 60
 The number of the first rung of the ladder (default 1)	Numer pierwszego szczebla drabinki (domyślnie 1)
 The numbers given begin again elsewhere: leave restart out, or number all parts anew	Nadane numery zaczynają się od nowa gdzie indziej: pomiń restart lub ponumeruj wszystkie artykuły od nowa
 The ordered standards of the project that library items are looked up in, first match down to General	Uporządkowane normy projektu, w których szuka się elementów biblioteki, od pierwszego trafienia aż do General
+The pages do not use the aspect {}	Strony nie używają aspektu {}
 The pages to move (names separated by commas)	Strony do przeniesienia (nazwy oddzielone przecinkami)
 The plinth height must not be negative	Wysokość cokołu nie może być ujemna
 The plot frame {} is in use	Ramka rysunku {} jest używana
@@ -1707,6 +1727,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Widok {} nie ma grupy {}
 The walls of a room have doors and windows, no cutouts	Ściany pomieszczenia mają drzwi i okna, nie wycięcia
 The way the row goes: right (default), left, top or bottom	Kierunek rzędu: right (domyślnie), left, top lub bottom
+The way they go: right (default), left, top or bottom	Kierunek, w którym następują po sobie: right (domyślnie), left, top lub bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Cały formularz w postaci dla set_report_scheme, z layout dla rysowanego; bez niego raport wraca do wbudowanego formularza
 The width factor must be from 0.1 to 10	Współczynnik szerokości musi wynosić od 0,1 do 10
 The wire has no length	Połączenie nie ma długości
@@ -1716,6 +1737,7 @@ There is another machine {} already: replace it, or give the new one another id	
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Symulacja termiczna płyty montażowej: temperatury powietrza, gorący punkt, źródła ciepła i temperatura przy każdym urządzeniu
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grubość ścian zewnętrznych w mm, od 0 do 2000 (domyślnie 300): tak głębokie są otwory okien
 This format needs an output file (path)	Ten format wymaga pliku wyjściowego (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Te z aspektów, które tylko opisują stronę, oddzielone przecinkami: pozostają na stronie i dziedziczą je jej urządzenia, ale pełna nazwa je pomija (puste: wszystkie aspekty nazywają stronę)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Nachylenie modułów na dachu płaskim lub stołów pola naziemnego w stopniach
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina tego momentu na zegarach miejsca, w godzinach od północy (13.5 to 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina na zegarach miejsca, w godzinach od północy (13.5 to 13:30)
@@ -1904,6 +1926,7 @@ copper or aluminium	copper lub aluminium
 device (default), position, cross_section or number	device (domyślnie), position, cross_section lub number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
 dx and dy are both 0: the functions would lie on each other	dx i dy są równe 0: funkcje leżałyby jedna na drugiej
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (domyślnie): podana długość; free: długość wolnego miejsca, w którym leży; neighbour: długość najbliższej szyny, kanału lub systemu szyn zbiorczych o tym samym kierunku, z oboma końcami, jeśli leży obok
 error, warning, info, off, or default to take the change back	error, warning, info, off lub default, aby cofnąć zmianę
 false takes the acceptance back (default true)	false cofa akceptację (domyślnie true)
 foundation, ring or rod	foundation, ring lub rod
@@ -1912,6 +1935,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (uchwyt iglicy na dachu) lub concrete_base (na dachach płaskich)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical lub aligned (prosto między punktami, domyślnie)
 hose, tube or pipe	hose, tube lub pipe
+identifier (default) or description (those without one last)	identifier (identyfikator, domyślnie) lub description (opis; te bez opisu na końcu)
 identifiers, descriptions or both (default)	identifiers, descriptions lub both (domyślnie)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (maszyny, przewody fazowe BK) lub iec60445 (przewody fazowe BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (domyślnie), csv lub xlsx (Excel, wymaga path)
@@ -1986,6 +2010,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is the name of a built-in view	{} to nazwa wbudowanego widoku
 {} is the source language	{} jest językiem źródłowym
 {} must be 0 or one of {}	{} musi wynosić 0 lub jedną z wartości {}
+{} must be a list of objects	{} musi być listą obiektów
 {} must be at least {}	{} musi wynosić co najmniej {}
 {} must be between {} and {}	{} musi mieścić się w zakresie od {} do {}
 {} names several reference drawings; give its id	{} wskazuje kilka rysunków referencyjnych; podaj jego id

@@ -2642,17 +2642,17 @@ impl PageMove {
         dt
     }
 
-    /// The designation the page gets.
-    fn designation(&self, page: &Page) -> String {
+    /// The designation the page gets, with every aspect; in `prj` the one that names it there.
+    fn designation(&self, prj: Option<&Project>, page: &Page) -> String {
         let mut moved = Page::default();
         moved.designation.clone_from(&page.designation);
         self.structure(page).apply_to(&mut moved);
-        crate::structure::page_designation(&moved)
+        prj.map_or_else(|| crate::structure::page_designation(&moved), |prj| prj.page_designation(&moved))
     }
 
     /// The pages whose structure changes, in project order.
     pub fn moving(&self, prj: &Project) -> BTreeSet<usize> {
-        self.pages.iter().copied().filter(|&i| prj.pages.get(i).is_some_and(|pg| self.designation(pg) != crate::structure::page_designation(pg))).collect()
+        self.pages.iter().copied().filter(|&i| prj.pages.get(i).is_some_and(|pg| self.designation(None, pg) != crate::structure::page_designation(pg))).collect()
     }
 
     /// The moving pages whose number another page has in the new structure: one that is there, or one that moves there
@@ -2663,8 +2663,8 @@ impl PageMove {
         }
         let moving = self.moving(prj);
         let stay = prj.pages.iter().enumerate().filter(|(i, _)| !moving.contains(i));
-        let mut used: HashSet<(String, &str)> = stay.map(|(_, pg)| (crate::structure::page_designation(pg), pg.name.as_str())).collect();
-        moving.into_iter().filter(|&i| !used.insert((self.designation(&prj.pages[i]), prj.pages[i].name.as_str()))).collect()
+        let mut used: HashSet<(String, &str)> = stay.map(|(_, pg)| (prj.page_designation(pg), pg.name.as_str())).collect();
+        moving.into_iter().filter(|&i| !used.insert((self.designation(Some(prj), &prj.pages[i]), prj.pages[i].name.as_str()))).collect()
     }
 }
 
@@ -2677,10 +2677,10 @@ pub fn move_pages(prj: &mut Project, m: &PageMove) -> Result<PagesMoved, String>
     }
     let clashes = m.clashes(prj);
     if !clashes.is_empty() && !m.renumber {
-        let names: Vec<String> = clashes.iter().map(|&i| crate::structure::page_full_name(&prj.pages[i])).collect();
+        let names: Vec<String> = clashes.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect();
         return Err(openecraft_base::error_kind::coded(openecraft_base::error_kind::ErrorKind::NameConflict, tr_fmt!("Page numbers already used there: {}", names.join(", "))));
     }
-    let before: Vec<String> = clashes.iter().map(|&i| crate::structure::page_full_name(&prj.pages[i])).collect();
+    let before: Vec<String> = clashes.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect();
     let mut done = PagesMoved::default();
     for i in moving {
         let structure = m.structure(&prj.pages[i]);
@@ -2689,7 +2689,7 @@ pub fn move_pages(prj: &mut Project, m: &PageMove) -> Result<PagesMoved, String>
     // Once all are there, so that no page gets the number of one that keeps its own.
     for (i, before) in clashes.into_iter().zip(before) {
         prj.give_page_number(i, sections::next_name_like(prj, i));
-        done.renumbered.push((before, crate::structure::page_full_name(&prj.pages[i])));
+        done.renumbered.push((before, prj.page_full_name(&prj.pages[i])));
     }
     // A device kept for the first of its pages may have gone along with another one.
     let tags = prj.all_tags();

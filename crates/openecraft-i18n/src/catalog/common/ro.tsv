@@ -11,6 +11,7 @@
 3D routing	Pozare 3D
 3D view	Vedere 3D
 A connection class needs a name	O clasă de conexiune are nevoie de un nume
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	O copie înlocuiește pagina cu același nume la locul ei; aparatele desenate pe acea pagină își păstrează identificatorii
 A cutout needs a width and a height	Un decupaj are nevoie de o lățime și o înălțime
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un corp de iluminat este calculat numai după fluxul său luminos: atribuiți articolului său o distribuție luminoasă
 A motion named {} already exists	Există deja o mișcare cu numele {}
@@ -647,6 +648,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
 Page	Pagină
 Page description	Descrierea paginii
+Page name	Nume pagină
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
 Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
@@ -707,6 +709,7 @@ Poles	Poli
 Ports	Porturi
 Pos	Poz.
 Position	Poziție
+Position number	Număr de poziție
 Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Position switches	Limitatoare de cursă
 Potential	Potențial
@@ -930,6 +933,7 @@ Subproject name	Nume subproiect
 Subsystem	Subsistem
 Successor	Succesor
 Summary	Rezumat
+Supplementary field	Câmp suplimentar
 Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
@@ -967,6 +971,7 @@ The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Copiile primesc numărul următor celui mai mare din structura sau secțiunea lor
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
@@ -1036,6 +1041,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
