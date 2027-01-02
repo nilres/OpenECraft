@@ -826,6 +826,8 @@ Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)
 Force	Síla
 Fork terminal	Vidlicové oko
+Form of the report {}: nothing fills in the placeholder {}	Formulář sestavy {}: zástupný symbol {} nic nevyplňuje
+Form of the report {}: the report has no column {}	Formulář sestavy {}: sestava nemá sloupec {}
 Form {}	Forma {}
 Format (placeholders)	Formát (zástupné symboly)
 Forms documentation	Dokumentace formulářů
@@ -1751,6 +1753,7 @@ Pipe	Potrubí
 Piston diameter	Průměr pístu
 Piston rod diameter	Průměr pístnice
 Placed macros	Umístěná makra
+Placeholders and columns of the forms	Zástupné symboly a sloupce formulářů
 Planned	Plánováno
 Plant	Zařízení
 Plant number	Číslo zařízení
@@ -1762,6 +1765,7 @@ Plate {}	Deska {}
 Plot frame documentation	Dokumentace rámečků výkresu
 Plot frame of the page	Rámeček výkresu stránky
 Plot frame {} comes from standard {}, further down the list than {}	Rámeček výkresu {} pochází z normy {}, níže v seznamu než {}
+Plot frame {}: nothing fills in the placeholder {}	Rámeček {}: zástupný symbol {} nic nevyplňuje
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Konektory s jejich díly: senzor na M12 a ventil na M8, ventilátor a jeho termostat na leteckých konektorech GX16 a GX12, bzučák na D-sub 9 a ovládací panel na plochém kabelu mezi dvěma konektory IDC; okno konektorů ukazuje zapojení každého konektoru na jeho čelních stranách s barvami vodičů a žil.
 Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
@@ -1868,7 +1872,9 @@ Project property of the property database (by key)	Vlastnost projektu z databáz
 Project revision	Revize projektu
 Project symbols	Symboly projektu
 Proof test interval	Interval kontrolních zkoušek
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Vlastnosti přístroje na jeho stránce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každá s vlastním názvem za =, např. device.description=Účel (výchozí: nastavené u přístroje)
 Properties of an IFC file (.ifc)	Vlastnosti souboru IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Vlastnosti každého artiklu na stránce přístroje (jako device_properties), např. part.manufacturer; part.price (výchozí: technické údaje, bez cen a dodavatelů)
 Prospective short-circuit current	Předpokládaný zkratový proud
 Protection against electric shock: the measures and their components	Ochrana před úrazem elektrickým proudem: opatření a jejich části
 Protection class	Třída ochrany
@@ -2109,11 +2115,14 @@ Scenario	Scénář
 Scenario step	Krok scénáře
 Schematic (multi-line)	Schéma (vícepólové)
 Schematic A4 portrait	Schéma A4 na výšku
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schéma {} sestavy {}: zástupný symbol {} nic nevyplňuje
+Scheme {} of the report {}: the report has no column {}	Schéma {} sestavy {}: sestava nemá sloupec {}
 Screen fabric, 5 % open	Screenová tkanina, 5 % otevřená
 Search direction of tag adoption	Směr hledání pro převzetí označení
 Second	Sekunda
 Second end only	Jen druhý konec
 Secondary voltage	Sekundární napětí
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Oddíly stránek přístrojů v pořadí, oddělené čárkami: properties, parts, placements (výchozí: všechny)
 Segment definitions	Definice segmentů
 Segregation: {} run together with power conductors over {} mm	Oddělení: {} vede se silovými vodiči v délce {} mm
 Selective up to (A)	Selektivní do (A)
@@ -2260,6 +2269,7 @@ Square metre	Čtvereční metr
 Square millimetre	Čtvereční milimetr
 Stainless steel	Nerezová ocel
 Stainless steel V4A	Nerezová ocel V4A
+Stamp: nothing fills in the placeholder {}	Razítko: zástupný symbol {} nic nevyplňuje
 Star	Hvězda
 Star contactor	Stykač hvězdy
 Star time	Doba chodu do hvězdy
@@ -2461,6 +2471,7 @@ The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvý�
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The device pages have the property {} twice	Stránky přístrojů mají vlastnost {} dvakrát
 The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Výkres má více než {} MB
 The drawing has more than {} points	Výkres má více než {} bodů
@@ -2691,6 +2702,7 @@ This project is not a subproject	Tento projekt není podprojekt
 This quantity is counted by the program: change what it counts	Toto množství počítá program: změňte to, co počítá
 Thousand circular mils	Tisíc kruhových milů
 Threads	Závity
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tři odkazy na každém symbolu: vlevo na další místo jeho přístroje, vpravo na předchozí, uprostřed na hlavní funkci, odtud na stránku přístroje (s device_pages)
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový
@@ -2718,6 +2730,7 @@ Timer coil, on-delay	Cívka časového relé, zpožděný přítah
 Timer relay coil, off-delay	Cívka časového relé, zpožděný odpad
 Timer relay coil, on-delay	Cívka časového relé, zpožděný přítah
 Title block {} comes from standard {}, further down the list than {}	Rohové razítko {} pochází z normy {}, níže v seznamu než {}
+Title block {}: nothing fills in the placeholder {}	Popisové pole {}: zástupný symbol {} nic nevyplňuje
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 Title page	Titulní strana
 To order	K objednání
@@ -2816,6 +2829,7 @@ Unknown placeholder {} in the text of a wire, use {}	Neznámý zástupný symbol
 Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new
+Unknown section of the device pages: {}, use properties, parts or placements	Neznámý oddíl stránek přístrojů: {}, použijte properties, parts nebo placements
 Unknown separator {}, use semicolon, comma or tab	Neznámý oddělovač {}, použijte semicolon, comma nebo tab
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown source {}, use panel, harness or all	Neznámý zdroj {}, použijte panel, harness nebo all
@@ -3345,6 +3359,7 @@ yellow	žlutá
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo
 {}: no part assigned	{}: není přiřazen žádný artikl
+{}: no report has a scheme {}, so its pages take that of the report block	{}: žádná sestava nemá schéma {}, stránky proto použijí schéma bloku sestavy
 {}: no second program can cut the holding tabs, its program format names no path	{}: žádný druhý program nemůže odříznout přídržné můstky, formát programu neuvádí dráhu
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: žádný druhý program nemůže odříznout přídržné můstky, šablona nemá sekci [rework] s řádkem, který zastaví stroj
 {}: no service space of {} mm in front of {} (the door is too close)	{}: před {1} není servisní prostor {0} mm (dveře jsou příliš blízko)

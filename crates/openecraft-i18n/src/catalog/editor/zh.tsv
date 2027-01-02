@@ -70,6 +70,7 @@ A box that shades the light and reflects it	一个遮挡并反射光线的长方
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
 A built-in machine is as it was again	内置机器恢复原样
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手动绘制的电缆定义线会为其穿过的连接分配此电缆中合适的线芯。新电缆不采用其部件和类型。画在某电缆的导线上时，该线延续该电缆。
+A cable for each symbol of a device	设备的每个符号一根电缆
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
@@ -227,6 +228,8 @@ Aligned	对齐
 Alignment	对齐
 All	全部
 All aspects	所有方面
+All cables are numbered already.	所有电缆均已编号。
+All connections of the selected devices	所选设备的所有连接
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	所有设备位于这些高度之间 (11.2.1)；0 … 0 关闭该检查
@@ -443,6 +446,8 @@ Cable from	电缆来自
 Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
 Cables and tubes	电缆和管子
+Cables between the same devices one after another	相同设备之间的电缆连续编号
+Cables made by hand before the generated ones	手动创建的电缆排在自动生成的电缆之前
 Cables…	电缆…
 Calculate in the Lighting tab starts the calculation again	在“照明”选项卡中点击“计算”可重新开始计算
 Calculating the daylight of a year	计算全年日光
@@ -673,6 +678,9 @@ Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
+Connections between locations, current page	位置之间的连接，当前页
+Connections between locations, whole project	位置之间的连接，整个项目
+Connections left without a cable, as they end on released pages: {}	因终止于已发布页面而未分配电缆的连接：{}
 Connections of four or more wires always have a dot.	四根及以上导线的连接始终带有圆点。
 Connections whose two ends are both on selected wires	两端都位于所选导线上的连接
 Connections without a defined potential	没有定义电位的连接
@@ -823,6 +831,7 @@ Delete device	删除设备
 Delete earth electrode	删除接地极
 Delete enclosure	删除机柜
 Delete enclosure {} with everything placed in it?	删除机柜 {} 及其中放置的所有内容？
+Delete generated cables	删除生成的电缆
 Delete group	删除组
 Delete harness (its wires are removed from it)	删除线束（其导线将从中移除）
 Delete its content too	同时删除其内容
@@ -1000,6 +1009,7 @@ Draw	绘制
 Draw a line across the wires that are cores of this cable	画一条线穿过作为此电缆芯线的导线
 Draw another line for this cable	为此电缆再画一条线
 Draw cable definition	绘制电缆定义
+Draw cable definition lines	绘制电缆定义线
 Draw connections	绘制连接
 Draw connections between facing connection points when symbols are placed or moved	放置或移动符号时，在相对的连接点之间绘制连接
 Draw inner walls	绘制内墙
@@ -1041,6 +1051,7 @@ Drop {} onto {} to add it to the device	将 {0} 放到 {1} 上以添加到该设
 Duct fill	线槽填充
 Duct fill limit	线槽填充限值
 Duplicate	复制
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例如电机一根、其制动器一根；否则每对设备一根电缆
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
@@ -1297,6 +1308,8 @@ Gap	间隙
 Gap between devices	设备间距
 Gather windows	集中窗口
 Generate all	全部生成
+Generate cables	生成电缆
+Generate cables…	生成电缆…
 Generate pages	生成页
 Generate pages from macros by options and rules	按选项和规则从宏生成页
 Generate report pages per strip, plug, cable or device	按端子排、插头、电缆或设备生成报表页
@@ -1570,11 +1583,15 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	接
 K, Q, MM …	K、Q、MM …
 Keep	保留
 Keep a wire out of it	使导线避开此处
+Keep as manual cable	保留为手动电缆
+Keep as manual cables	全部保留为手动电缆
 Keep connections	保持连接
+Keep existing cable tags	保留现有电缆标识符
 Keep its content	保留其内容
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
+Keep the identifying letters of each cable	保留每根电缆的标识字母
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the numbers given	保留已分配的编号
@@ -1614,6 +1631,8 @@ Last released revision	最后发布的修订
 Last save confirmed by the project server: {}	项目服务器确认的上次保存：{}
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
+Later runs leave the cables generated so far alone	之后的运行不再改动目前已生成的电缆
+Later runs of Generate cables leave it alone	之后运行“生成电缆”时不再改动它
 Latitude, longitude	纬度、经度
 Layer {}	图层 {}
 Layer: {}	图层：{}
@@ -1750,6 +1769,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	使此项目中的所选元素与比较对象一致
 Maker	制造商
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	为场地所在地合成一年，由晴天、多云和阴天组成：足以比较房间，但不代表当地的气象
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	为没有电缆的连接创建电缆。再次运行会替换此处创建的电缆；手动创建的电缆保持不变。
 Makes the current page content of the option	将当前页设为该选项的内容
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	在深色主题中使界面文字更浅，在浅色主题中使其更深
 Manage plugins	管理插件
@@ -1988,6 +2008,7 @@ No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
 No changes since revision {}.	自修订 {} 以来没有更改。
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	此处没有缺少电缆的连接。位置之间的连接要求两个设备的标识符中都有位置 (+)。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No designation changes.	没有标识发生变化。
 No device has its main function in the box.	没有设备的主功能位于框内。
@@ -2098,6 +2119,7 @@ Nothing is measured here	此处没有测量内容
 Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
 Nothing left in this list.	此列表中没有剩余项。
 Nothing to change	没有需要更改的内容
+Nothing to generate	没有可生成的内容
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	没有要加工的内容：机柜中没有元件需要孔或开孔。
 Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
@@ -2105,6 +2127,8 @@ Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
 Nothing was taken over	没有接受任何内容
 Number by rule…	按规则编号…
+Number cables	电缆编号
+Number cables…	电缆编号…
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
@@ -2119,6 +2143,7 @@ Number the parts	为部件编号
 Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
+Numbers the cables per structure and identifying letters in the order of the drawing.	按图纸顺序，根据结构和标识字母为电缆编号。
 Numeric	数值
 Observer	观察者
 Of an identifier only the text of its own level is searched	标识符中只搜索其自身层级的文本
@@ -2658,6 +2683,7 @@ Remove {}	删除 {}
 Remove {} library items	删除 {} 个库项目
 Remove {} old marks	移除 {} 个旧标记
 Removed in the target	已在目标中删除
+Removed: {}	已移除：{}
 Removes the definitions no page or device uses	移除没有页或设备使用的定义
 Removes the device with its data, its parts and its place in the panel layout	删除该设备及其数据、部件和在柜体布局中的位置
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
@@ -3517,6 +3543,7 @@ The project has no data of this part	项目中没有该部件的数据
 The project has no reference drawings	项目没有参考图纸
 The project has no rooms	项目没有房间
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。
+The project is being analysed…	正在分析项目…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	项目在页面旁的 worker 中检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，指向某个位置的消息在项目再次检查之前会被隐藏。
 The project keeps its revision of this item: unpin it to take the source's	项目保留此项的修订版本：取消固定后才能采用来源的版本
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
@@ -3717,6 +3744,7 @@ UGR {}, at most {}	UGR {}，至多 {}
 UI scale	界面缩放
 UTC {} h	UTC {} h
 UTC; first at {}	UTC；最早 {}
+Unchanged, on released pages: {}	未更改，位于已发布页面：{}
 Understood	知道了
 Undo brings it back.	撤销可将其恢复。
 Undo list	撤销列表
@@ -3904,6 +3932,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	包括其下的所
 With its middle where the roof was clicked in the 3D view	中心位于在 3D 视图中单击屋顶的位置
 With the current pages; the approvals so far become void	使用当前页；之前的审批将失效
 With the levels below	包括下面的层级
+With their definition lines, in the whole project	连同其定义线，在整个项目中
 With values only	仅显示有值的
 Withdraw	撤回
 Without a part	无部件
@@ -3962,6 +3991,8 @@ automatic, or e.g. {report} {from} – {to}	自动，或例如 {report} {from} �
 both ends	两端
 built-in	内置
 by hand	手动
+cable changes	电缆将更改
+cable stays as it is	电缆保持不变
 changed in the library	已在库中更改
 computed	计算值
 connection point	连接点
@@ -4016,6 +4047,7 @@ max. {} °C	最高 {} °C
 may overlap	允许重叠
 model	模型
 name	名称
+new cable	新电缆
 no	否
 no answer	没有响应
 no electrical data of the module	无组件电气数据

@@ -16,7 +16,11 @@ project on A4; comments made on it are read back at their place), links that ope
 in several languages of the project in one file
 (`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
-main function in the drawing leads there), on request read-only (`read_only`: readers refuse changes
+main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`;
+`device_areas` chooses its sections and their order, `device_properties` and `part_properties` the properties in them, each
+under a name of its own on request, e.g. `device.description=Purpose; device.width`),
+on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes
 and comments, a rule and no lock) or with a password to open it (`password`: encrypted with AES-256; a saved export profile
 never keeps it) or for fast web view (`fast_web_view`: a viewer shows the pages of a file on a web server before it has
 loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
