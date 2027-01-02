@@ -196,6 +196,7 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let sel = with_points(prj, from, &BTreeSet::from([id]));
     if from == page {
         routing::move_selection(prj, page, &sel, d);
+        crate::adoption::after_move(prj, page, &sel);
         return Ok(0);
     }
     let mut symbols: Vec<SymbolInst> = prj.pages[from].symbols.iter().filter(|s| sel.contains(&s.id)).cloned().collect();
@@ -204,6 +205,7 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
         s.pos = s.pos + d;
     }
     prj.pages[page].symbols.extend(symbols);
+    crate::adoption::after_move(prj, page, &sel);
     Ok(routing::insert_into_wires(prj, page, &sel))
 }
 
@@ -411,17 +413,64 @@ pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
 /// placements show (one of them would take it over: [`remove`]), and what is no function of a device or has its own
 /// numbering.
 pub fn unplace(prj: &mut Project, id: u64) -> Result<(), String> {
+    let page = unplace_page(prj, id)?;
+    released(prj, [page])?;
+    take_off(prj, page, id);
+    Ok(())
+}
+
+/// What [`unplace_all`] did: the functions taken off their pages and the symbols left there with the reason.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Unplaced {
+    pub functions: Vec<u64>,
+    pub left: Vec<(u64, String)>,
+}
+
+/// Takes the functions of the symbols `ids` off their pages as [`unplace`] does. What cannot be kept unplaced is left as
+/// it is; nothing is changed when that is all of them or when one of the pages is released.
+pub fn unplace_all(prj: &mut Project, ids: &BTreeSet<u64>) -> Result<Unplaced, String> {
+    let mut done = Unplaced::default();
+    let mut found = Vec::new();
+    for &id in ids {
+        match unplace_page(prj, id) {
+            Ok(page) => found.push((page, id)),
+            Err(why) => done.left.push((id, why)),
+        }
+    }
+    if found.is_empty() {
+        return Err(done.left.into_iter().next().map_or_else(|| tr("Only a function of a device can be kept unplaced").to_string(), |(_, why)| why));
+    }
+    released(prj, found.iter().map(|f| f.0).collect::<BTreeSet<_>>())?;
+    for (page, id) in found {
+        take_off(prj, page, id);
+        done.functions.push(id);
+    }
+    Ok(done)
+}
+
+/// The page [`unplace`] takes the function of the symbol `id` from, or why it does not.
+fn unplace_page(prj: &Project, id: u64) -> Result<usize, String> {
     let (page, s, def) = drawn(prj, id)?;
+    if !prj.pages[page].kind.is_drawing() {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name));
+    }
     keepable(s, &def)?;
     if s.is_placement() || placements::every(prj).any(|o| o.function == id) {
         return Err(tr_fmt!("{}: the function is drawn more than once; remove_placement removes one of its drawings", s.tag));
     }
-    released(prj, [page])?;
-    let s = s.clone();
+    Ok(page)
+}
+
+fn take_off(prj: &mut Project, page: usize, id: u64) {
+    let Some(s) = prj.pages[page].symbols.iter().find(|s| s.id == id).cloned() else { return };
     ops::delete(&mut prj.pages[page], &BTreeSet::from([id]));
     let from = prj.pages[page].id;
     prj.keep_unplaced(s, from);
-    Ok(())
+}
+
+/// `s` is a symbol [`unplace`] may take off its page, as far as the symbol itself tells.
+pub fn may_unplace(prj: &Project, s: &SymbolInst) -> bool {
+    !s.is_placement() && prj.symbol(&s.sym).is_some_and(|def| keepable(s, &def).is_ok())
 }
 
 /// Why a symbol of the definition `def` is not kept unplaced.

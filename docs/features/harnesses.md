@@ -94,6 +94,12 @@ starts without the record. *Taken out*
 (`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
 them all. The production wire list (`wire_list`) always holds every wire.
 
+**Only the wires selected:** *Save selected wires…* in the same place saves the list of the
+wires selected on the page shown; parameter `wires` names them in the four lists. They are not
+recorded as exported. The general list also names the bundle of each wire, the direction it
+leaves its ends in and the ducts and routing paths it runs through, and takes another
+separator and character set (`separator`, `encoding`).
+
 ## Nailboard drawings
 
 Formboards to scale: the bundle as branches from a common node to the connectors, each

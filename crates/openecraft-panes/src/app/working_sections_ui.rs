@@ -49,10 +49,10 @@ impl WorkingSectionsUi {
 }
 
 /// What a result was made of: the state of the project (`Prj::generation`), the language and the definition evaluated.
-type Of = (u64, Lang, ViewDef);
+pub(super) type Of = (u64, Lang, ViewDef);
 
 /// A result a job makes of the project, kept until what it is made of changes.
-struct Made<T> {
+pub(super) struct Made<T> {
     /// What it is wanted of, and since when (the time of the window, seconds).
     wanted: Option<(Of, f64)>,
     job: Option<(Of, Job<Result<T, String>>)>,
@@ -68,7 +68,7 @@ impl<T> Default for Made<T> {
 impl<T: Send + 'static> Made<T> {
     /// Takes the result a job has made and has it made again of `of` by `work` when that changed, once it did not for
     /// [`PAUSE`]; one job at a time. Answers whether the result is the one of `of`.
-    fn refresh(&mut self, of: Of, prj: &Project, ctx: &egui::Context, now: f64, work: fn(&Project, &ViewDef) -> Result<T, String>) -> bool {
+    pub(super) fn refresh(&mut self, of: Of, prj: &Project, ctx: &egui::Context, now: f64, work: fn(&Project, &ViewDef) -> Result<T, String>) -> bool {
         if self.wanted.as_ref().is_none_or(|(wanted, _)| *wanted != of) {
             self.wanted = Some((of.clone(), now));
         }
@@ -91,7 +91,7 @@ impl<T: Send + 'static> Made<T> {
         false
     }
 
-    fn result(&self) -> Option<&Result<T, String>> {
+    pub(super) fn result(&self) -> Option<&Result<T, String>> {
         self.made.as_ref().map(|(_, result)| result)
     }
 }
