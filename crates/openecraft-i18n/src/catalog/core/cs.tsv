@@ -448,7 +448,9 @@ Copper-bonded steel	Poměděná ocel
 Copy ({}) of the archive of {}	Kopie ({}) archivu z {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) archivu z {}: {}
 Core {}	Žíla {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Žíla {} a toto spojení nejsou stejného druhu (vodič, ochranný vodič nebo stínění)
 Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
+Core {} of cable {} is not free	Žíla {} kabelu {} není volná
 Cores and cross-section	Žíly a průřez
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
@@ -2375,6 +2377,8 @@ The comparison scheme {} has no usable matching key for the kind {}	Schéma poro
 The computer ID does not belong to project {}	ID počítače nepatří k projektu {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Podmínky voleb {} a {} jsou obě splněny, ale aktivní může být jen jedna volba skupiny {}
 The configuration is not a JSON object	Konfigurace není objekt JSON
+The connection is a wire of harness {}	Spojení je vodičem svazku {}
+The connection is on core {} of cable {} already	Spojení už je na žíle {} kabelu {}
 The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
 The coordinates of the reference point must be numbers	Souřadnice referenčního bodu musí být čísla
@@ -3244,6 +3248,7 @@ yellow	žlutá
 {}: room {} stands outside the plot boundary	{}: místnost {} stojí mimo hranici pozemku
 {}: routing path {} is full ({} % of its usable cross-section)	{}: trasa vedení {} je plná ({} % jejího využitelného průřezu)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: proud druhé poruchy {} A v {} neodpojí do {} s (potřeba {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tímto vodičem vede více spojení; zvolte úsek, který používá jen jedno
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: stínění {} je nakresleno v {} bodech, ale jeho konce jsou nastaveny na: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým krátkodobým výdržným proudem {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: jednopólový symbol '{}' neodpovídá schématu zapojení ('{}')
@@ -3312,6 +3317,7 @@ yellow	žlutá
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
+{}: this wire is part of no connection yet	{}: tento vodič zatím nepatří k žádnému spojení
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %
@@ -3380,9 +3386,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
-Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Žíla {} a toto spojení nejsou stejného druhu (vodič, ochranný vodič nebo stínění)
-Core {} of cable {} is not free	Žíla {} kabelu {} není volná
-The connection is a wire of harness {}	Spojení je vodičem svazku {}
-The connection is on core {} of cable {} already	Spojení už je na žíle {} kabelu {}
-{}: several connections run over this wire; take a piece of wire that only one uses	{}: tímto vodičem vede více spojení; zvolte úsek, který používá jen jedno
-{}: this wire is part of no connection yet	{}: tento vodič zatím nepatří k žádnému spojení

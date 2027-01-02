@@ -76,6 +76,7 @@ Cable duct	Kablo kanalı
 Cable overview	Kablo genel bakışı
 Cable tag	Kablo etiketi
 Cable tag, e.g. -W20	Kablo etiketi, ör. -W20
+Cable {} has no free core	{} kablosunda boş damar yok
 Cables	Kablolar
 Calculate	Hesapla
 Calculating …	Hesaplanıyor …
@@ -1168,4 +1169,3 @@ yes	evet
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} zemine konmaz, zemine konan bir parça seçin
 {}: {} is too large	{}: {} çok büyük
 ➕ Add accessory	➕ Aksesuar ekle
-Cable {} has no free core	{} kablosunda boş damar yok

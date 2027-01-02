@@ -422,7 +422,9 @@ Copper-bonded steel	동피복강
 Copy ({}) of the archive of {}	{1} 아카이브의 사본({0})
 Copy ({}) of the archive of {}: {}	{1} 아카이브의 사본({0}): {2}
 Core {}	심선 {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	심선 {}과(와) 이 연결은 종류가 다릅니다(도체, 보호 도체 또는 차폐)
 Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
+Core {} of cable {} is not free	심선 {}(케이블 {})은(는) 비어 있지 않습니다
 Cores and cross-section	심선 및 단면적
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
@@ -2270,6 +2272,8 @@ The comparison scheme {} has more than one rule for the kind {}	비교 스키마
 The comparison scheme {} has no usable matching key for the kind {}	비교 스키마 {}에 종류 {}에 사용할 수 있는 일치 키가 없습니다
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	옵션 {} 및 {}의 조건이 모두 충족되지만 그룹 {}에서는 옵션 하나만 활성일 수 있습니다
 The configuration is not a JSON object	구성이 JSON 개체가 아닙니다
+The connection is a wire of harness {}	이 연결은 하네스 {}의 전선입니다
+The connection is on core {} of cable {} already	이 연결은 이미 심선 {}(케이블 {})에 있습니다
 The connection point at {} has no name.	{}의 연결 지점에 이름이 없습니다.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
@@ -3102,6 +3106,7 @@ yellow	노랑
 {}: room {} stands outside the plot boundary	{}: 실 {}이(가) 부지 경계 밖에 있습니다
 {}: routing path {} is full ({} % of its usable cross-section)	{0}: 배선 경로 {1}이(가) 가득 참(사용 가능 단면적의 {2} %)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2}에서 이중 고장 전류 {1} A로는 {3} s 이내에 차단되지 않습니다({4} A 필요)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: 이 전선에 여러 연결이 지나갑니다. 하나만 사용하는 부분을 선택하십시오
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: 실드 {}이(가) {}개 지점에 그려져 있지만 끝 설정은 다음과 같습니다: {}
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: 단선 심볼 '{}'이(가) 회로도('{}')와 일치하지 않습니다
 {}: slot {} of rack {} is used by {} and {}	{0}: 랙 {2}의 슬롯 {1}을(를) {3}와(과) {4}이(가) 사용합니다
@@ -3166,6 +3171,7 @@ yellow	노랑
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {}의 두께는 {} mm이며, {}은(는) 최대 {} mm까지 가공합니다
 {}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 주 기능의 유일한 배치입니다. set_main_function으로 역할을 옮기거나 delete_device로 장치를 삭제하십시오
+{}: this wire is part of no connection yet	{}: 이 전선은 아직 어느 연결에도 속하지 않습니다
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: 전압 강하를 {} A로 확인했습니다. 이는 {} 및 상위 보호 장치의 정격 전류에 따른 최대 전류입니다
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 전원에서 {1}까지의 전압 강하가 확인되지 않음: 최대 전류에서 {2} %로 {3} %를 초과함
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함
@@ -3230,9 +3236,3 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
-Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	심선 {}과(와) 이 연결은 종류가 다릅니다(도체, 보호 도체 또는 차폐)
-Core {} of cable {} is not free	심선 {}(케이블 {})은(는) 비어 있지 않습니다
-The connection is a wire of harness {}	이 연결은 하네스 {}의 전선입니다
-The connection is on core {} of cable {} already	이 연결은 이미 심선 {}(케이블 {})에 있습니다
-{}: several connections run over this wire; take a piece of wire that only one uses	{}: 이 전선에 여러 연결이 지나갑니다. 하나만 사용하는 부분을 선택하십시오
-{}: this wire is part of no connection yet	{}: 이 전선은 아직 어느 연결에도 속하지 않습니다

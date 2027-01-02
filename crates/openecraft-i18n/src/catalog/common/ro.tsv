@@ -76,6 +76,7 @@ Cable duct	Canal de cablu
 Cable overview	Prezentare cabluri
 Cable tag	Identificator cablu
 Cable tag, e.g. -W20	Identificatorul cablului, de ex. -W20
+Cable {} has no free core	Cablul {} nu are niciun conductor liber
 Cables	Cabluri
 Calculate	Calculați
 Calculating …	Se calculează …
@@ -1164,4 +1165,3 @@ yes	da
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nu stă pe pardoseală, alegeți un articol care stă pe pardoseală
 {}: {} is too large	{}: {} este prea mare
 ➕ Add accessory	➕ Adăugare accesoriu
-Cable {} has no free core	Cablul {} nu are niciun conductor liber

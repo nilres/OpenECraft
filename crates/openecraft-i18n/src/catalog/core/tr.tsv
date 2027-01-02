@@ -448,7 +448,9 @@ Copper-bonded steel	Bakır kaplı çelik
 Copy ({}) of the archive of {}	{1} tarihli arşivin kopyası ({0})
 Copy ({}) of the archive of {}: {}	{1} tarihli arşivin kopyası ({0}): {2}
 Core {}	Damar {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	{} damarı ile bu bağlantı aynı türde değil (iletken, koruma iletkeni veya ekran)
 Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var
+Core {} of cable {} is not free	{} damarı ({} kablosu) boş değil
 Cores and cross-section	Damarlar ve kesit
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
@@ -2382,6 +2384,8 @@ The comparison scheme {} has no usable matching key for the kind {}	{} karşıla
 The computer ID does not belong to project {}	Bilgisayar kimliği {} projesine ait değil
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	{} ve {} seçeneklerinin koşullarının ikisi de sağlanıyor, ancak {} grubunun yalnızca bir seçeneği etkin olabilir
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
+The connection is a wire of harness {}	Bağlantı, {} kablo demetinin bir telidir
+The connection is on core {} of cable {} already	Bağlantı zaten {} damarında ({} kablosu)
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
@@ -3260,6 +3264,7 @@ yellow	sarı
 {}: room {} stands outside the plot boundary	{}: {} odası arsa sınırının dışında
 {}: routing path {} is full ({} % of its usable cross-section)	{}: {} yönlendirme yolu dolu (kullanılabilir kesitinin %{} kadarı)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2} noktasında {1} A ikinci arıza akımı {3} s içinde açmıyor ({4} A gerekli)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: bu telden birden fazla bağlantı geçiyor; yalnızca birinin kullandığı bir tel parçası seçin
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: {} ekranı {} noktada çizilmiş, ancak uçlarının ayarı: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA kısa devre akımı, {} bara sisteminin {} kA anma kısa süreli dayanım akımının üzerinde
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: tek hatlı sembol '{}' şemayla eşleşmiyor ('{}')
@@ -3328,6 +3333,7 @@ yellow	sarı
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: bu, ana fonksiyonun tek yerleştirmesi; rolü set_main_function ile taşıyın veya cihazı delete_device ile silin
+{}: this wire is part of no connection yet	{}: bu tel henüz hiçbir bağlantının parçası değil
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: gerilim düşümü {} A ile kontrol edildi; bu, {} ve öndeki koruma cihazının anma akımlarına göre en yüksek akımdır
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: beslemeden {1} yüküne kadar gerilim düşümü doğrulanmadı: yükler en yüksek akımlarını çektiğinde %{2}, %{3} sınırının üzerinde
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
@@ -3396,9 +3402,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	{} damarı ile bu bağlantı aynı türde değil (iletken, koruma iletkeni veya ekran)
-Core {} of cable {} is not free	{} damarı ({} kablosu) boş değil
-The connection is a wire of harness {}	Bağlantı, {} kablo demetinin bir telidir
-The connection is on core {} of cable {} already	Bağlantı zaten {} damarında ({} kablosu)
-{}: several connections run over this wire; take a piece of wire that only one uses	{}: bu telden birden fazla bağlantı geçiyor; yalnızca birinin kullandığı bir tel parçası seçin
-{}: this wire is part of no connection yet	{}: bu tel henüz hiçbir bağlantının parçası değil

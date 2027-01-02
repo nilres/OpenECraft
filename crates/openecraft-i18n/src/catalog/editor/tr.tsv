@@ -230,6 +230,7 @@ All	Tümü
 All aspects	Tüm yönler
 All bodies	Tüm gövdeler
 All connections take the values of their connection definition points	Tüm bağlantılar, bağlantı tanım noktalarının değerlerini alır
+All cores of cable {} are placed	{} kablosunun tüm damarları yerleştirildi
 All devices are numbered already.	Tüm cihazlar zaten numaralandırılmış.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tüm cihazlar bu yükseklikler arasında (11.2.1); 0 … 0 kontrolü kapatır
 All devices fit	Tüm cihazlar uyuyor
@@ -571,10 +572,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	{} binasının bir çatısına tıklayın
 Click on a wall	Bir duvara tıklayın
 Click on a wire to place the connection definition point	Bağlantı tanım noktasını yerleştirmek için bir tele tıklayın
+Click on a wire to place the core	Damarı yerleştirmek için bir tele tıklayın
 Click on the 4 mm grid	4 mm ızgarada tıklayın
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Montaj plakasına, bir duvara, üste veya panonun tabanına tıklayın
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Montaj plakasına, bir duvara, üste veya tabana tıklayın: montaj düzlemini önüne yerleştir · Esc: bitir · sürükle: yörünge · tekerlek: yakınlaştır
 Click on the wall: the part goes there at its mounting height	Duvara tıklayın: parça orada montaj yüksekliğine yerleşir
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	{} damarı ({} kablosu) için tele tıklayın · {} sonraki damar · Shift teli başka bir damardan alır · Bitirmek için Esc veya sağ tık
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Koordinatların göre gösterileceği temel noktayı tıklayın veya yazın (yazılan x y geçerli temel noktadan, sayfada !x y) · İptal için Esc
 Click or window: add to the selection or take out of it	Tıklama veya pencere: seçime ekle veya seçimden çıkar
 Click start and end point	Başlangıç ve bitiş noktasına tıklayın
@@ -586,6 +589,7 @@ Click the corners of a machine or building, double-click to finish	Bir makinenin
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
+Click the wires one after the other: each takes the next free core of the cable	Tellere art arda tıklayın: her biri kablonun sonraki boş damarını alır
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
@@ -2448,6 +2452,7 @@ Place all	Tümünü yerleştir
 Place an enclosure, device or machine location at this node	Bu düğüme bir pano, cihaz veya makine konumu yerleştirin
 Place connection definition point	Bağlantı tanım noktası yerleştir
 Place connection points	Bağlantı noktalarını yerleştir
+Place cores one by one	Damarları tek tek yerleştir
 Place functions of this device	Bu cihazın fonksiyonlarını yerleştir
 Place in another representation	Başka bir gösterimde yerleştir
 Place in schematic	Şemaya yerleştir
@@ -4503,13 +4508,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Collect connections	Bağlantıları topla
-Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
-No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
-There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı
-All cores of cable {} are placed	{} kablosunun tüm damarları yerleştirildi
-Click on a wire to place the core	Damarı yerleştirmek için bir tele tıklayın
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	{} damarı ({} kablosu) için tele tıklayın · {} sonraki damar · Shift teli başka bir damardan alır · Bitirmek için Esc veya sağ tık
-Click the wires one after the other: each takes the next free core of the cable	Tellere art arda tıklayın: her biri kablonun sonraki boş damarını alır
-Place cores one by one	Damarları tek tek yerleştir

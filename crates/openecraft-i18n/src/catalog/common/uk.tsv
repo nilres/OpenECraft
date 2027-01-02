@@ -76,6 +76,7 @@ Cable duct	Кабельний канал
 Cable overview	Огляд кабелів
 Cable tag	Позначення кабелю
 Cable tag, e.g. -W20	Позначення кабелю, напр. -W20
+Cable {} has no free core	Кабель {} не має вільної жили
 Cables	Кабелі
 Calculate	Обчислити
 Calculating …	Розраховується …
@@ -1164,4 +1165,3 @@ yes	так
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не встановлюється на підлогу, виберіть виріб, що стоїть на підлозі
 {}: {} is too large	{}: {} завелике
 ➕ Add accessory	➕ Додати аксесуар
-Cable {} has no free core	Кабель {} не має вільної жили

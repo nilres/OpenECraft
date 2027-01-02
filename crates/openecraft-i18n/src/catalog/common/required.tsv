@@ -100,6 +100,7 @@ Cable duct	Kabelkanal	Goulotte	Canaleta
 Cable overview	Kabelübersicht	Vue d'ensemble des câbles	Resumen de cables
 Cable tag	Kabel-BMK	Repère du câble	Identificador del cable
 Cable tag, e.g. -W20	Kabelkennzeichen, z. B. -W20	Repère du câble, p. ex. -W20	Identificador del cable, p. ej. -W20
+Cable {} has no free core	Kabel {} hat keine freie Ader	Le câble {} n'a pas de conducteur libre	El cable {} no tiene ningún conductor libre
 Cables	Kabel	Câbles	Cables
 Calculate	Berechnen	Calculer	Calcular
 Calculating …	Wird berechnet …	Calcul en cours …	Calculando …
@@ -498,6 +499,7 @@ Limit of the glare rating	Grenzwert der Blendungsbewertung	Limite de l'indice d'
 Limits	Grenzwerte	Limites	Límites
 Line	Linie	Ligne	Línea
 Line types	Linientypen	Types de trait	Tipos de línea
+Line {} carries hoses, not connections	Leitung {} führt Schläuche, keine Verbindungen	La ligne {} porte des flexibles, pas des liaisons	La línea {} lleva mangueras, no conexiones
 Linear motor	Linearmotor	Moteur linéaire	Motor lineal
 Lines	Linien	Lignes	Líneas
 Lines run in the zone	Leitungen verlaufen in der Zone	Les lignes passent dans la zone	Las líneas van por la zona
@@ -1382,4 +1384,3 @@ yes	ja	oui	sí
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio
-Cable {} has no free core	Kabel {} hat keine freie Ader	Le câble {} n'a pas de conducteur libre	El cable {} no tiene ningún conductor libre

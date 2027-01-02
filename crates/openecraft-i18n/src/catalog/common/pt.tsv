@@ -76,6 +76,7 @@ Cable duct	Canaleta
 Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
 Cable tag, e.g. -W20	Identificação do cabo, p. ex. -W20
+Cable {} has no free core	O cabo {} não tem condutor livre
 Cables	Cabos
 Calculate	Calcular
 Calculating …	Calculando …
@@ -1164,4 +1165,3 @@ yes	sim
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} não fica no piso, escolha uma peça apoiada no piso
 {}: {} is too large	{}: {} é grande demais
 ➕ Add accessory	➕ Adicionar acessório
-Cable {} has no free core	O cabo {} não tem condutor livre

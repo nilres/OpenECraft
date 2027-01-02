@@ -77,6 +77,7 @@ Cable duct	Kábelcsatorna
 Cable overview	Kábeláttekintés
 Cable tag	Kábelazonosító
 Cable tag, e.g. -W20	Kábel jelölése, pl. -W20
+Cable {} has no free core	A(z) {} kábelnek nincs szabad ere
 Cables	Kábelek
 Calculate	Számítás
 Calculating …	Számítás …
@@ -1168,4 +1169,3 @@ yes	igen
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nem a padlón áll, válasszon padlón álló alkatrészt
 {}: {} is too large	{}: a(z) {} túl nagy
 ➕ Add accessory	➕ Tartozék hozzáadása
-Cable {} has no free core	A(z) {} kábelnek nincs szabad ere

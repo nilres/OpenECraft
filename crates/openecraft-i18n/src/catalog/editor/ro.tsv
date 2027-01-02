@@ -227,6 +227,7 @@ All	Toate
 All aspects	Toate aspectele
 All bodies	Toate corpurile
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
+All cores of cable {} are placed	Toate conductoarele cablului {} sunt plasate
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Toate dispozitivele între aceste înălțimi (11.2.1); 0 … 0 dezactivează verificarea
 All devices fit	Toate dispozitivele corespund
@@ -554,10 +555,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Faceți clic pe un acoperiș al clădirii {}
 Click on a wall	Faceți clic pe un perete
 Click on a wire to place the connection definition point	Faceți clic pe un conductor pentru a plasa punctul de definire a conexiunii
+Click on a wire to place the core	Faceți clic pe un fir pentru a plasa conductorul
 Click on the 4 mm grid	Faceți clic pe grila de 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Faceți clic pe placa de montaj, pe un perete, pe plafon sau pe baza dulapului
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Faceți clic pe placa de montaj, pe un perete, pe plafon sau pe bază: plasează planul de montaj în fața acesteia · Esc: oprire · glisare: orbitare · rotiță: zoom
 Click on the wall: the part goes there at its mounting height	Faceți clic pe perete: piesa se așază acolo la înălțimea ei de montaj
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Faceți clic pe firul pentru conductorul {} al cablului {} · {} conductorul următor · Shift ia firul de pe alt conductor · Esc sau clic dreapta pentru a termina
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Faceți clic sau tastați punctul de bază față de care sunt afișate coordonatele (x y tastate de la punctul de bază curent, !x y pe pagină) · Esc pentru anulare
 Click or window: add to the selection or take out of it	Clic sau fereastră: adăugare la selecție sau scoatere din ea
 Click start and end point	Faceți clic pe punctul de start și pe cel final
@@ -569,6 +572,7 @@ Click the corners of a machine or building, double-click to finish	Faceți clic 
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Faceți clic pe colțurile limitei terenului · clic pe primul, dublu clic sau Enter: închidere · Backspace: înapoi · Esc: oprire
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Faceți clic pe capetele pereților interiori; fiecare clic îl începe pe următorul, capetele de lângă un perete se lipesc de el. Esc, Enter sau un dublu clic încheie lanțul, încă un Esc instrumentul.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Faceți clic pe punctele prin care trece curba · dublu clic, {} sau clic dreapta încheie spline-ul · Esc pentru a termina
+Click the wires one after the other: each takes the next free core of the cable	Faceți clic pe fire unul după altul: fiecare primește următorul conductor liber al cablului
 Click to add a node of the route network	Faceți clic pentru a adăuga un nod al rețelei de trasee
 Click to add to the selected text.	Faceți clic pentru a adăuga la textul selectat.
 Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
@@ -2372,6 +2376,7 @@ Place all	Plasează toate
 Place an enclosure, device or machine location at this node	Plasați o carcasă, un dispozitiv sau un loc al mașinii la acest nod
 Place connection definition point	Plasare punct de definire a conexiunii
 Place connection points	Plasează puncte de conexiune
+Place cores one by one	Plasează conductoarele unul câte unul
 Place functions of this device	Plasare funcții ale acestui dispozitiv
 Place in another representation	Plasare în altă reprezentare
 Place in schematic	Plasare în schemă
@@ -4362,13 +4367,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
-Collect connections	Colectează conexiunile
-Connections added to the cable: {}.	Conexiuni adăugate la cablu: {}.
-No connection fits a free core of the cable.	Nicio conexiune nu se potrivește unui conductor liber al cablului.
-There is no other connection between the devices of the cable.	Nu există altă conexiune între aparatele cablului.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Firele fără cablu dintre aceleași aparate ca acest cablu primesc conductoarele lui libere, fiecare unul potrivit
-All cores of cable {} are placed	Toate conductoarele cablului {} sunt plasate
-Click on a wire to place the core	Faceți clic pe un fir pentru a plasa conductorul
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Faceți clic pe firul pentru conductorul {} al cablului {} · {} conductorul următor · Shift ia firul de pe alt conductor · Esc sau clic dreapta pentru a termina
-Click the wires one after the other: each takes the next free core of the cable	Faceți clic pe fire unul după altul: fiecare primește următorul conductor liber al cablului
-Place cores one by one	Plasează conductoarele unul câte unul

@@ -1220,6 +1220,7 @@ Property {} needs a text or a number	属性 {} 需要文本或数字
 Put in front of the numbers, e.g. W	放在编号前面，例如 W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	将原理图中的设备放入机柜（安装板上、其导轨上或柜门上）：尺寸取自其部件，卡装到合适的导轨上；若之前放在别处，则会被移动
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	将其他专业的图纸（以 DXF 文本给出）作为参考图纸放在页或楼层下方（工具 add_reference_drawing 从 DXF 或 DWG 文件读取）
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	为照明计算在房间中放置家具：一个遮挡并反射光线的长方体（办公桌、搁板、隔断、机器），除非另行给出，否则采用其类型的尺寸；list_lighting 显示房间的家具
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	为保护设备在设施某点的房间中放置插座、开关、灯具、加热元件、接线盒或设备接线盒（吸顶灯放在该处顶部，其他放在最近墙面的安装高度处；在房间外则放在最近墙面的外侧），并加入原理图：在回路的安装页上新增设备，电缆来自前一个设备或指定设备；不指定保护设备时只放入房间（数据和天线插座、烟雾报警器）
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	在房间中放置观察者：在某处、具有眼睛高度和视线方向、其灯具眩光被评级 (UGR) 的人；没有观察者的房间按网格上的假定座位评级，座位沿房间两轴方向看
@@ -1513,6 +1514,7 @@ Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
 Take the blind away	移除遮阳帘
+Take the connection off the core it is on; otherwise it is refused then	将连接从其所在线芯取下；否则会被拒绝
 Take the cut lengths over as cable lengths	将下料长度采用为电缆长度
 Take the light distribution away	移除配光
 Take the year of weather away	移除气象年
@@ -1949,10 +1951,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
-Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	查找与电缆已绘制连接位于相同设备之间且不属于电缆的连接，并按 reassign_cores 的规则将每个连接放到合适的空闲线芯上。电缆已有的连接保留在其线芯上。列出没有合适空闲线芯的连接，它们仍为单根导线
-Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
-Only these of the connections found, keys separated by spaces; without it all of them	仅限找到的连接中的这些，键以空格分隔；不指定时为全部
-{}: none of its connections is drawn yet, so its devices are not known	{}：其连接尚未绘制，因此其设备未知
-Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
-Take the connection off the core it is on; otherwise it is refused then	将连接从其所在线芯取下；否则会被拒绝

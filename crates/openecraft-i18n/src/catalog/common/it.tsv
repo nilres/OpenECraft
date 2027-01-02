@@ -76,6 +76,7 @@ Cable duct	Canalina
 Cable overview	Panoramica cavi
 Cable tag	Sigla cavo
 Cable tag, e.g. -W20	Sigla del cavo, ad es. -W20
+Cable {} has no free core	Il cavo {} non ha conduttori liberi
 Cables	Cavi
 Calculate	Calcola
 Calculating …	Calcolo in corso …
@@ -1164,4 +1165,3 @@ yes	sì
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} non poggia sul pavimento, scegli un articolo a pavimento
 {}: {} is too large	{}: {} è troppo grande
 ➕ Add accessory	➕ Aggiungi accessorio
-Cable {} has no free core	Il cavo {} non ha conduttori liberi

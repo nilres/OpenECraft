@@ -227,6 +227,7 @@ All	Alle
 All aspects	Alle aspecten
 All bodies	Alle lichamen
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
+All cores of cable {} are placed	Alle aders van kabel {} zijn geplaatst
 All devices are numbered already.	Alle apparaten zijn al genummerd.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle apparaten tussen deze hoogten (11.2.1); 0 … 0 schakelt de controle uit
 All devices fit	Alle apparaten passen
@@ -555,10 +556,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Klik op een dak van gebouw {}
 Click on a wall	Klik op een wand
 Click on a wire to place the connection definition point	Klik op een draad om het verbindingsdefinitiepunt te plaatsen
+Click on a wire to place the core	Klik op een draad om de ader te plaatsen
 Click on the 4 mm grid	Klik op het raster van 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik op de montageplaat, een wand, het dak of de bodem van de kast
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klik op de montageplaat, een wand, het dak of de bodem: het montagevlak ervoor plaatsen · Esc: stoppen · slepen: draaien · wiel: zoomen
 Click on the wall: the part goes there at its mounting height	Klik op de wand: het onderdeel komt daar op zijn montagehoogte
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klik op de draad voor ader {} van kabel {} · {} volgende ader · Shift haalt de draad van een andere ader · Esc of rechtsklik om te stoppen
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klik of typ het basispunt waarop de coördinaten betrekking hebben (getypte x y vanaf het huidige basispunt, !x y op de pagina) · Esc om te annuleren
 Click or window: add to the selection or take out of it	Klik of venster: aan de selectie toevoegen of eruit halen
 Click start and end point	Klik op begin- en eindpunt
@@ -570,6 +573,7 @@ Click the corners of a machine or building, double-click to finish	Klik op de ho
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik op de punten waar de kromme door loopt · dubbelklik, {} of rechtsklik voltooit de spline · Esc om te stoppen
+Click the wires one after the other: each takes the next free core of the cable	Klik de draden na elkaar aan: elk krijgt de volgende vrije ader van de kabel
 Click to add a node of the route network	Klik om een knooppunt van het tracénetwerk toe te voegen
 Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voegen.
 Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
@@ -2373,6 +2377,7 @@ Place all	Alles plaatsen
 Place an enclosure, device or machine location at this node	Behuizing, apparaat of machineplaats bij dit knooppunt plaatsen
 Place connection definition point	Verbindingsdefinitiepunt plaatsen
 Place connection points	Aansluitpunten plaatsen
+Place cores one by one	Aders een voor een plaatsen
 Place functions of this device	Functies van dit apparaat plaatsen
 Place in another representation	In een andere weergave plaatsen
 Place in schematic	In schema plaatsen
@@ -4367,13 +4372,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
-Collect connections	Verbindingen verzamelen
-Connections added to the cable: {}.	Verbindingen aan de kabel toegevoegd: {}.
-No connection fits a free core of the cable.	Geen verbinding past op een vrije ader van de kabel.
-There is no other connection between the devices of the cable.	Er is geen andere verbinding tussen de apparaten van de kabel.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Draden zonder kabel tussen dezelfde apparaten als deze kabel krijgen zijn vrije aders, elk een passende
-All cores of cable {} are placed	Alle aders van kabel {} zijn geplaatst
-Click on a wire to place the core	Klik op een draad om de ader te plaatsen
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klik op de draad voor ader {} van kabel {} · {} volgende ader · Shift haalt de draad van een andere ader · Esc of rechtsklik om te stoppen
-Click the wires one after the other: each takes the next free core of the cable	Klik de draden na elkaar aan: elk krijgt de volgende vrije ader van de kabel
-Place cores one by one	Aders een voor een plaatsen

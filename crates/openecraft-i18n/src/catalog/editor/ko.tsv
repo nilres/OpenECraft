@@ -223,6 +223,7 @@ Alignment	정렬
 All	모두
 All aspects	모든 측면
 All connections take the values of their connection definition points	모든 연결이 해당 연결 정의점의 값을 받습니다
+All cores of cable {} are placed	케이블 {}의 모든 심선이 배치되었습니다
 All devices are numbered already.	모든 장치에 이미 번호가 매겨져 있습니다.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	모든 장치가 이 높이 사이에 있어야 함(11.2.1). 0 … 0이면 검사 안 함
 All devices fit	모든 장치가 맞습니다
@@ -539,10 +540,12 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	페이지를 클릭하여 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지) · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 취소
 Click on a roof of building {}	건물 {}의 지붕을 클릭하세요
 Click on a wire to place the connection definition point	전선을 클릭하여 연결 정의점 배치
+Click on a wire to place the core	전선을 클릭하여 심선을 배치하십시오
 Click on the 4 mm grid	4mm 그리드를 클릭하세요
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	캐비닛의 장착 플레이트, 벽, 지붕 또는 바닥을 클릭하십시오
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	장착 플레이트, 벽, 지붕 또는 바닥을 클릭: 그 앞에 장착면 배치 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
 Click on the wall: the part goes there at its mounting height	벽을 클릭하십시오: 부품이 설치 높이에 놓입니다
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	심선 {}(케이블 {})의 전선을 클릭 · {} 다음 심선 · Shift는 다른 심선에서 전선을 분리 · Esc 또는 오른쪽 클릭으로 종료
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	좌표의 기준이 되는 기준점을 클릭하거나 입력 (입력한 x y 는 현재 기준점에서, !x y 는 페이지의 점) · Esc로 취소
 Click or window: add to the selection or take out of it	클릭 또는 창: 선택에 추가하거나 선택에서 제거
 Click start and end point	시작점과 끝점을 클릭하세요
@@ -554,6 +557,7 @@ Click the corners of a machine or building, double-click to finish	기계 또는
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	부지 경계의 꼭짓점 클릭 · 첫 번째 클릭, 더블클릭 또는 Enter: 닫기 · Backspace: 뒤로 · Esc: 중지
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	내벽의 끝점을 클릭하십시오. 클릭할 때마다 다음 내벽이 시작되며, 벽 근처의 끝점은 벽에 맞춰집니다. Esc, Enter 또는 두 번 클릭으로 연속 그리기를 끝내고, Esc를 한 번 더 누르면 도구가 끝납니다.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
+Click the wires one after the other: each takes the next free core of the cable	전선을 차례로 클릭하면 각각 케이블의 다음 빈 심선을 받습니다
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
@@ -2305,6 +2309,7 @@ Place all	모두 배치
 Place an enclosure, device or machine location at this node	이 노드에 외함, 장치 또는 기계 위치 배치
 Place connection definition point	연결 정의점 배치
 Place connection points	연결 지점 배치
+Place cores one by one	심선을 하나씩 배치
 Place functions of this device	이 장치의 기능 배치
 Place in another representation	다른 표현으로 배치
 Place in schematic	회로도에 배치
@@ -4228,13 +4233,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Collect connections	연결 모으기
-Connections added to the cable: {}.	케이블에 추가된 연결: {}.
-No connection fits a free core of the cable.	케이블의 빈 심선에 맞는 연결이 없습니다.
-There is no other connection between the devices of the cable.	케이블의 장치 사이에 다른 연결이 없습니다.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	이 케이블과 같은 장치 사이에 있고 케이블에 속하지 않은 전선이 맞는 빈 심선을 받습니다
-All cores of cable {} are placed	케이블 {}의 모든 심선이 배치되었습니다
-Click on a wire to place the core	전선을 클릭하여 심선을 배치하십시오
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	심선 {}(케이블 {})의 전선을 클릭 · {} 다음 심선 · Shift는 다른 심선에서 전선을 분리 · Esc 또는 오른쪽 클릭으로 종료
-Click the wires one after the other: each takes the next free core of the cable	전선을 차례로 클릭하면 각각 케이블의 다음 빈 심선을 받습니다
-Place cores one by one	심선을 하나씩 배치

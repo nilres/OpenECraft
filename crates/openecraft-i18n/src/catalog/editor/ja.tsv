@@ -223,6 +223,7 @@ Alignment	整列
 All	すべて
 All aspects	すべてのアスペクト
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
+All cores of cable {} are placed	ケーブル {} の芯線はすべて配置されました
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	すべてのデバイスをこの高さの範囲内に配置 (11.2.1)。0 … 0 でチェックをオフ
 All devices fit	すべてのデバイスが適合しています
@@ -541,10 +542,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	建物 {} の屋根をクリックしてください
 Click on a wall	壁をクリック
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
+Click on a wire to place the core	電線をクリックして芯線を配置してください
 Click on the 4 mm grid	4 mm グリッド上をクリックします
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	取付板、壁、天板または底板をクリック: その前に取付面を配置 · Esc: 終了 · ドラッグ: 回転 · ホイール: ズーム
 Click on the wall: the part goes there at its mounting height	壁をクリック: 部品はその取付高さに置かれます
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	芯線 {} (ケーブル {}) の電線をクリック · {} 次の芯線 · Shift で他の芯線から電線を外す · Esc または右クリックで終了
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	座標の基準となる基点をクリックまたは入力（入力した x y は現在の基点から、!x y はページ上の点） · Esc でキャンセル
 Click or window: add to the selection or take out of it	クリックまたは窓：選択に追加または選択から除外
 Click start and end point	始点と終点をクリックします
@@ -556,6 +559,7 @@ Click the corners of a machine or building, double-click to finish	機械また�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
+Click the wires one after the other: each takes the next free core of the cable	電線を順にクリックすると、それぞれにケーブルの次の空き芯線が付きます
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
@@ -2307,6 +2311,7 @@ Place all	すべて配置
 Place an enclosure, device or machine location at this node	このノードにエンクロージャー、デバイス、または機械の取付場所を配置
 Place connection definition point	接続定義ポイントを配置
 Place connection points	接続ポイントを配置
+Place cores one by one	芯線を 1 本ずつ配置
 Place functions of this device	このデバイスの機能を配置
 Place in another representation	別の表現で配置
 Place in schematic	回路図に配置
@@ -4233,13 +4238,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Collect connections	接続を集める
-Connections added to the cable: {}.	ケーブルに追加した接続: {}。
-No connection fits a free core of the cable.	ケーブルの空き芯線に合う接続はありません。
-There is no other connection between the devices of the cable.	このケーブルの機器の間に他の接続はありません。
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	このケーブルと同じ機器の間にあるケーブルなしの電線に、合う空き芯線を割り当てます
-All cores of cable {} are placed	ケーブル {} の芯線はすべて配置されました
-Click on a wire to place the core	電線をクリックして芯線を配置してください
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	芯線 {} (ケーブル {}) の電線をクリック · {} 次の芯線 · Shift で他の芯線から電線を外す · Esc または右クリックで終了
-Click the wires one after the other: each takes the next free core of the cable	電線を順にクリックすると、それぞれにケーブルの次の空き芯線が付きます
-Place cores one by one	芯線を 1 本ずつ配置

@@ -227,6 +227,7 @@ All	Vše
 All aspects	Všechny aspekty
 All bodies	Všechna tělesa
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
+All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
 All devices fit	Všechny přístroje odpovídají
@@ -554,10 +555,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Klikněte na střechu budovy {}
 Click on a wall	Klikněte na stěnu
 Click on a wire to place the connection definition point	Kliknutím na vodič umístíte bod definice spojení
+Click on a wire to place the core	Klikněte na vodič pro umístění žíly
 Click on the 4 mm grid	Klikněte na rastr 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klikněte na montážní desku, stěnu, střechu nebo dno: umístit před ně montážní rovinu · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on the wall: the part goes there at its mounting height	Klepněte na stěnu: díl se tam umístí ve své montážní výšce
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klikněte na vodič pro žílu {} kabelu {} · {} další žíla · Shift sejme vodič z jiné žíly · Esc nebo pravé tlačítko ukončí
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klikněte nebo zadejte základní bod, ke kterému se souřadnice vztahují (zadané x y od aktuálního základního bodu, !x y na stránce) · Esc zruší
 Click or window: add to the selection or take out of it	Klepnutí nebo okno: přidat do výběru nebo z něj odebrat
 Click start and end point	Klikněte na počáteční a koncový bod
@@ -569,6 +572,7 @@ Click the corners of a machine or building, double-click to finish	Klikněte na 
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klikněte na rohy hranice pozemku · klik na první, dvojklik nebo Enter: uzavřít · Backspace: zpět · Esc: ukončit
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
+Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
@@ -2372,6 +2376,7 @@ Place all	Umístit vše
 Place an enclosure, device or machine location at this node	Umístit skříň, přístroj nebo umístění stroje do tohoto uzlu
 Place connection definition point	Umístit bod definice spojení
 Place connection points	Umístit připojovací body
+Place cores one by one	Umístit žíly po jedné
 Place functions of this device	Umístit funkce tohoto přístroje
 Place in another representation	Umístit v jiném zobrazení
 Place in schematic	Umístit ve schématu
@@ -4363,13 +4368,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Collect connections	Shromáždit spojení
-Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
-No connection fits a free core of the cable.	Žádné spojení se nehodí na volnou žílu kabelu.
-There is no other connection between the devices of the cable.	Mezi přístroji kabelu není žádné další spojení.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Vodiče bez kabelu mezi stejnými přístroji jako tento kabel dostanou jeho volné žíly, každý vhodnou
-All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
-Click on a wire to place the core	Klikněte na vodič pro umístění žíly
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klikněte na vodič pro žílu {} kabelu {} · {} další žíla · Shift sejme vodič z jiné žíly · Esc nebo pravé tlačítko ukončí
-Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
-Place cores one by one	Umístit žíly po jedné

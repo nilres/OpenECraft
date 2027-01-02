@@ -76,6 +76,7 @@ Cable duct	Kabelgoot
 Cable overview	Kabeloverzicht
 Cable tag	Kabelaanduiding
 Cable tag, e.g. -W20	Kabelcode, bijv. -W20
+Cable {} has no free core	Kabel {} heeft geen vrije ader
 Cables	Kabels
 Calculate	Berekenen
 Calculating …	Berekenen …
@@ -1163,4 +1164,3 @@ yes	ja
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} staat niet op de vloer, kies een vloerstaand artikel
 {}: {} is too large	{}: {} is te groot
 ➕ Add accessory	➕ Toebehoren toevoegen
-Cable {} has no free core	Kabel {} heeft geen vrije ader

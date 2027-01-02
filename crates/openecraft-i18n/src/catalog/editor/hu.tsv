@@ -228,6 +228,7 @@ All	Összes
 All aspects	Minden aspektus
 All bodies	Minden test
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
+All cores of cable {} are placed	A(z) {} kábel minden ere el van helyezve
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
 All devices fit	Minden készülék illeszkedik
@@ -555,10 +556,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Kattintson a(z) {} épület egyik tetejére
 Click on a wall	Kattintson egy falra
 Click on a wire to place the connection definition point	Kattintson egy vezetékre az összeköttetés-definíciós pont elhelyezéséhez
+Click on a wire to place the core	Kattintson egy vezetékre az ér elhelyezéséhez
 Click on the 4 mm grid	Kattintson a 4 mm-es rácsra
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kattintson a szerelőlapra, egy falra, a tetőre vagy a szekrény fenekére
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Kattintson a szerelőlapra, egy falra, a tetőre vagy a fenékre: a szerelősík elé kerül · Esc: befejezés · húzás: körbeforgatás · görgő: nagyítás
 Click on the wall: the part goes there at its mounting height	Kattintson a falra: az alkatrész ott a szerelési magasságába kerül
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kattintson a vezetékre a(z) {} érhez, kábel: {} · {} következő ér · Shift leveszi a vezetéket egy másik érről · Esc vagy jobb kattintás a befejezéshez
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Kattintson vagy írja be a bázispontot, amelyhez a koordináták viszonyulnak (beírt x y a jelenlegi bázisponttól, !x y a lapon) · Esc a megszakításhoz
 Click or window: add to the selection or take out of it	Kattintás vagy ablak: hozzáadás a kijelöléshez vagy kivétel belőle
 Click start and end point	Kattintson a kezdő- és a végpontra
@@ -570,6 +573,7 @@ Click the corners of a machine or building, double-click to finish	Kattintson eg
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
+Click the wires one after the other: each takes the next free core of the cable	Kattintson egymás után a vezetékekre: mindegyik a kábel következő szabad erét kapja
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
@@ -2376,6 +2380,7 @@ Place all	Összes elhelyezése
 Place an enclosure, device or machine location at this node	Szekrény, készülék vagy géphely elhelyezése ezen a csomóponton
 Place connection definition point	Összeköttetés-definíciós pont elhelyezése
 Place connection points	Csatlakozási pontok elhelyezése
+Place cores one by one	Erek elhelyezése egyenként
 Place functions of this device	A készülék funkcióinak elhelyezése
 Place in another representation	Elhelyezés más ábrázolásban
 Place in schematic	Elhelyezés a kapcsolási rajzon
@@ -4368,13 +4373,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Collect connections	Kapcsolatok összegyűjtése
-Connections added to the cable: {}.	A kábelhez hozzáadott kapcsolatok: {}.
-No connection fits a free core of the cable.	Egyik kapcsolat sem illik a kábel szabad eréhez.
-There is no other connection between the devices of the cable.	A kábel készülékei között nincs más kapcsolat.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Az e kábellel azonos készülékek közötti, kábel nélküli vezetékek megkapják a szabad ereit, mindegyik a hozzá illőt
-All cores of cable {} are placed	A(z) {} kábel minden ere el van helyezve
-Click on a wire to place the core	Kattintson egy vezetékre az ér elhelyezéséhez
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kattintson a vezetékre a(z) {} érhez, kábel: {} · {} következő ér · Shift leveszi a vezetéket egy másik érről · Esc vagy jobb kattintás a befejezéshez
-Click the wires one after the other: each takes the next free core of the cable	Kattintson egymás után a vezetékekre: mindegyik a kábel következő szabad erét kapja
-Place cores one by one	Erek elhelyezése egyenként

@@ -1220,6 +1220,7 @@ Property {} needs a text or a number	속성 {}에는 텍스트나 숫자가 필�
 Put in front of the numbers, e.g. W	번호 앞에 붙는 문자(예: W)
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	회로도의 장치를 외함에 넣습니다(취부판, 그 위의 레일 또는 문): 크기는 부품에서 가져오고 맞는 레일에 장착합니다. 이전에 다른 곳에 배치된 경우 이동합니다
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	다른 공종의 도면을 DXF 텍스트로 주어 페이지 또는 층 아래에 참조 도면으로 놓습니다(add_reference_drawing 도구는 DXF 또는 DWG 파일에서 읽습니다)
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	페이지의 한 점에 있는 전선의 연결에 케이블의 빈 심선을 놓습니다. 첫 번째 빈 심선 또는 지정한 심선입니다. 보호 심선은 보호 도체에만, 차폐는 차폐에만 놓입니다. 아직 비어 있는 심선을 알려 줍니다
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	조명 계산을 위해 방에 가구를 놓습니다: 빛을 가리고 반사하는 상자(책상, 선반, 칸막이, 기계)이며, 다른 크기를 지정하지 않으면 해당 종류의 크기를 따릅니다. list_lighting이 방의 가구를 보여 줍니다
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	보호 장치용 콘센트, 스위치, 조명, 발열체, 정션 박스 또는 기기 연결 박스를 설비의 한 지점에서 방에 배치하고(천장 조명은 그곳 천장에, 나머지는 설치 높이에서 가장 가까운 벽에, 방 밖에서는 가장 가까운 벽의 바깥쪽에) 회로도에도 추가합니다: 회로의 설비 페이지에 앞의 장치 또는 지정한 장치에서 오는 케이블과 함께 새 장치를 만듭니다. 보호 장치 없이는 방에만 배치합니다(데이터 및 안테나 콘센트, 연기 감지기)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	관찰자를 방에 놓습니다: 조명기구의 눈부심(UGR)을 평가하는 사람으로, 위치, 눈의 높이, 시선 방향을 가집니다. 관찰자가 없는 방은 방의 두 축을 바라보는 그리드상의 가정한 좌석에서 평가됩니다
@@ -1513,6 +1514,7 @@ Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of the devices that move it back	후진시키는 장치의 태그
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	켜져 있거나 동작하는 동안 전진시키는 장치의 태그(공백으로 구분). 역회전하는 모터는 후진시킵니다
 Take the blind away	블라인드 제거
+Take the connection off the core it is on; otherwise it is refused then	연결을 현재 심선에서 분리합니다. 그렇지 않으면 거부됩니다
 Take the cut lengths over as cable lengths	절단 길이를 케이블 길이로 적용
 Take the light distribution away	배광 제거
 Take the year of weather away	기상 연도 제거
@@ -1949,10 +1951,3 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
-Connection {} is on a cable or does not run between the devices of cable {}	연결 {}은(는) 케이블에 있거나 케이블 {}의 장치 사이에 있지 않습니다
-Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	케이블에 그려진 연결과 같은 장치 사이에 있고 케이블에 속하지 않은 연결을 찾아 reassign_cores 규칙에 따라 맞는 빈 심선에 놓습니다. 케이블의 연결은 그 심선에 그대로 있습니다. 맞는 빈 심선이 없는 연결을 표시하며, 이들은 단일 전선으로 남습니다
-Only list the connections and their cores, change nothing	연결과 그 심선만 나열하고 아무것도 변경하지 않음
-Only these of the connections found, keys separated by spaces; without it all of them	찾은 연결 중 이것만, 키는 공백으로 구분; 지정하지 않으면 모두
-{}: none of its connections is drawn yet, so its devices are not known	{}: 아직 그려진 연결이 없어 장치를 알 수 없습니다
-Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	페이지의 한 점에 있는 전선의 연결에 케이블의 빈 심선을 놓습니다. 첫 번째 빈 심선 또는 지정한 심선입니다. 보호 심선은 보호 도체에만, 차폐는 차폐에만 놓입니다. 아직 비어 있는 심선을 알려 줍니다
-Take the connection off the core it is on; otherwise it is refused then	연결을 현재 심선에서 분리합니다. 그렇지 않으면 거부됩니다

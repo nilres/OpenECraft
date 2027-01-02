@@ -725,7 +725,9 @@ Copper-bonded steel	Kuparipinnoitettu teräs
 Copy ({}) of the archive of {}	Kopio ({}) arkistosta {}
 Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
 Core {}	Johdin {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Johdin {} ja tämä liitäntä eivät ole samaa lajia (johdin, suojajohdin tai suojavaippa)
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
+Core {} of cable {} is not free	Johdin {} kaapelissa {} ei ole vapaa
 Cores against the cable part	Johtimet kaapeliosaa vasten
 Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
@@ -3374,6 +3376,8 @@ The configuration {} has generated pages ({}): choose whether to keep or delete 
 The configuration {} has no component {}	Kokoonpanolla {} ei ole komponenttia {}
 The configurator has no rules to convert	Konfiguraattorissa ei ole muunnettavia sääntöjä
 The conflicts changed meanwhile: look at them again	Ristiriidat muuttuivat sillä välin: tarkastele niitä uudelleen
+The connection is a wire of harness {}	Liitäntä on johtosarjan {} johto
+The connection is on core {} of cable {} already	Liitäntä on jo johtimessa {} kaapelissa {}
 The connection point at {} has no name.	Kohdan {} liitäntäpisteellä ei ole nimeä.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
@@ -5078,6 +5082,7 @@ yellow	keltainen
 {}: set to {} A, above the {} A of {}	{}: asetettu arvoon {} A, yli arvon {} A ({})
 {}: set to {} A, below the {} A of {}: it trips before their rated load	{}: asetettu arvoon {} A, alle arvon {} A ({}): laukeaa ennen niiden nimelliskuormaa
 {}: set to {} A, {} takes {} A: no protection against overload (above {} times the current, a limit of OpenECraft, not of a standard)	{}: asetettu arvoon {} A, {} ottaa {} A: ei suojaa ylikuormitukselta (yli {} kertaa virta, OpenECraftin raja, ei standardin)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tämän johdon kautta kulkee useita liitäntöjä; valitse pätkä, jota vain yksi käyttää
 {}: shaft {} has no valid levels or size	{}: kuilulla {} ei ole kelvollisia kerroksia tai mittoja
 {}: shaft {} joins no two rooms	{}: kuilu {} ei yhdistä kahta tilaa
 {}: shield {} covers a core the cable does not have	{}: suojavaippa {} peittää johtimen, jota kaapelissa ei ole
@@ -5183,6 +5188,7 @@ yellow	keltainen
 {}: the {} outgoing circuits take {} A with the diversity factor {}, above the rated current of the assembly {} A	{}: {} lähtevää piiriä ottaa {} A samanaikaisuuskertoimella {}, mikä ylittää kojeiston mitoitusvirran {} A
 {}: there is no letter-code class {}	{}: kirjaintunnuksen luokkaa {} ei ole
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: tämä on päätoiminnon ainoa sijoitus; siirrä rooli komennolla set_main_function tai poista laite komennolla delete_device
+{}: this wire is part of no connection yet	{}: tämä johto ei vielä kuulu mihinkään liitäntään
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan
@@ -5293,9 +5299,3 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Johdin {} ja tämä liitäntä eivät ole samaa lajia (johdin, suojajohdin tai suojavaippa)
-Core {} of cable {} is not free	Johdin {} kaapelissa {} ei ole vapaa
-The connection is a wire of harness {}	Liitäntä on johtosarjan {} johto
-The connection is on core {} of cable {} already	Liitäntä on jo johtimessa {} kaapelissa {}
-{}: several connections run over this wire; take a piece of wire that only one uses	{}: tämän johdon kautta kulkee useita liitäntöjä; valitse pätkä, jota vain yksi käyttää
-{}: this wire is part of no connection yet	{}: tämä johto ei vielä kuulu mihinkään liitäntään

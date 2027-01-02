@@ -76,6 +76,7 @@ Cable duct	Kabelkanal
 Cable overview	Kabelöversikt
 Cable tag	Kabelbeteckning
 Cable tag, e.g. -W20	Kabelbeteckning, t.ex. -W20
+Cable {} has no free core	Kabel {} har ingen ledig ledare
 Cables	Kablar
 Calculate	Beräkna
 Calculating …	Beräknar …
@@ -1164,4 +1165,3 @@ yes	ja
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står inte på golvet, välj en golvstående artikel
 {}: {} is too large	{}: {} är för stort
 ➕ Add accessory	➕ Lägg till tillbehör
-Cable {} has no free core	Kabel {} har ingen ledig ledare

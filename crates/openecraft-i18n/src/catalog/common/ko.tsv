@@ -74,6 +74,7 @@ Cable duct	케이블 덕트
 Cable overview	케이블 개요
 Cable tag	케이블 태그
 Cable tag, e.g. -W20	케이블 태그, 예: -W20
+Cable {} has no free core	케이블 {}에 빈 심선이 없습니다
 Cables	케이블
 Calculate	계산
 Calculating …	계산 중…
@@ -1143,4 +1144,3 @@ yes	예
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {}은(는) 바닥 설치형이 아닙니다. 바닥 설치형 부품을 선택하십시오
 {}: {} is too large	{}: {}이(가) 너무 큽니다
 ➕ Add accessory	➕ 부속품 추가
-Cable {} has no free core	케이블 {}에 빈 심선이 없습니다

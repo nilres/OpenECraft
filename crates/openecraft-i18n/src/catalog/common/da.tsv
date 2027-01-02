@@ -76,6 +76,7 @@ Cable duct	Kabelkanal
 Cable overview	Kabeloversigt
 Cable tag	Kabelmærkning
 Cable tag, e.g. -W20	Kabelbetegnelse, f.eks. -W20
+Cable {} has no free core	Kabel {} har ingen fri leder
 Cables	Kabler
 Calculate	Beregn
 Calculating …	Beregner …
@@ -1163,4 +1164,3 @@ yes	ja
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står ikke på gulvet, vælg en gulvstående artikel
 {}: {} is too large	{}: {} er for stort
 ➕ Add accessory	➕ Tilføj tilbehør
-Cable {} has no free core	Kabel {} har ingen fri leder

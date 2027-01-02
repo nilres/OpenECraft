@@ -227,6 +227,7 @@ All	Усі
 All aspects	Усі аспекти
 All bodies	Усі тіла
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
+All cores of cable {} are placed	Усі жили кабелю {} розміщено
 All devices are numbered already.	Усі пристрої вже пронумеровано.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Усі пристрої між цими висотами (11.2.1); 0 … 0 вимикає перевірку
 All devices fit	Усі пристрої відповідають
@@ -554,10 +555,12 @@ Click on a page to draw the function once more, e.g. on a single-line or overvie
 Click on a roof of building {}	Клацніть по даху будівлі {}
 Click on a wall	Клацніть по стіні
 Click on a wire to place the connection definition point	Клацніть провід, щоб розмістити точку визначення з’єднання
+Click on a wire to place the core	Клацніть провід, щоб розмістити жилу
 Click on the 4 mm grid	Клацніть на сітці 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Клацніть по монтажній панелі, стінці, даху або дну шафи
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Клацніть по монтажній панелі, стінці, даху або дну: розмістити перед нею монтажну площину · Esc: завершити · перетягування: обертання · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Клацніть на стіну: виріб стане там на свою висоту монтажу
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Клацніть провід для жили {} кабелю {} · {} наступна жила · Shift знімає провід з іншої жили · Esc або права кнопка завершує
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Клацніть або введіть базову точку, від якої відраховуються координати (введені x y від поточної базової точки, !x y на сторінці) · Esc для скасування
 Click or window: add to the selection or take out of it	Клацання або рамка: додати до вибору або прибрати з нього
 Click start and end point	Клацніть початкову й кінцеву точки
@@ -569,6 +572,7 @@ Click the corners of a machine or building, double-click to finish	Клацай�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Клацайте по кутах межі ділянки · по першому, подвійне клацання або Enter: замкнути · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
+Click the wires one after the other: each takes the next free core of the cable	Клацайте проводи один за одним: кожен отримує наступну вільну жилу кабелю
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
 Click to insert · Esc cancel	Клацніть, щоб вставити · Esc – скасувати
@@ -2371,6 +2375,7 @@ Place all	Розмістити всі
 Place an enclosure, device or machine location at this node	Розмістити шафу, пристрій або місце на машині в цьому вузлі
 Place connection definition point	Розмістити точку визначення з’єднання
 Place connection points	Розмістити точки підключення
+Place cores one by one	Розміщувати жили по одній
 Place functions of this device	Розмістити функції цього пристрою
 Place in another representation	Розмістити в іншому поданні
 Place in schematic	Розмістити на схемі
@@ -4362,13 +4367,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
-Collect connections	Зібрати з'єднання
-Connections added to the cable: {}.	Додано з'єднань до кабелю: {}.
-No connection fits a free core of the cable.	Жодне з'єднання не підходить до вільної жили кабелю.
-There is no other connection between the devices of the cable.	Інших з'єднань між пристроями кабелю немає.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Проводи без кабелю між тими самими пристроями, що й у цього кабелю, отримують його вільні жили, кожен відповідну
-All cores of cable {} are placed	Усі жили кабелю {} розміщено
-Click on a wire to place the core	Клацніть провід, щоб розмістити жилу
-Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Клацніть провід для жили {} кабелю {} · {} наступна жила · Shift знімає провід з іншої жили · Esc або права кнопка завершує
-Click the wires one after the other: each takes the next free core of the cable	Клацайте проводи один за одним: кожен отримує наступну вільну жилу кабелю
-Place cores one by one	Розміщувати жили по одній

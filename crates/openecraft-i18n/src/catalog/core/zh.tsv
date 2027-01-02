@@ -418,7 +418,9 @@ Copper-bonded steel	铜包钢
 Copy ({}) of the archive of {}	{1} 的归档的副本（{0}）
 Copy ({}) of the archive of {}: {}	{1} 的归档的副本（{0}）：{2}
 Core {}	芯线 {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	线芯 {} 与此连接类型不同（导线、保护导线或屏蔽）
 Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
+Core {} of cable {} is not free	线芯 {}（电缆 {}）不空闲
 Cores and cross-section	芯线和截面积
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
@@ -2263,6 +2265,8 @@ The comparison scheme {} has more than one rule for the kind {}	比较方案 {} 
 The comparison scheme {} has no usable matching key for the kind {}	比较方案 {} 对类型 {} 没有可用的匹配键
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	选项 {} 和 {} 的条件同时成立，但组 {} 中只能激活一个选项
 The configuration is not a JSON object	配置不是 JSON 对象
+The connection is a wire of harness {}	该连接是线束 {} 的导线
+The connection is on core {} of cable {} already	该连接已在线芯 {}（电缆 {}）上
 The connection point at {} has no name.	位于 {} 的连接点没有名称。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	第一次发布后的输送机：已发布并锁定的修订、此后标记的更改、带红线标注的审查注释、一个变更请求、处于审批流程中的修订 B 以及用于比较的基线。
 The coordinates of the reference point must be numbers	参考点的坐标必须是数字
@@ -3091,6 +3095,7 @@ yellow	黄色
 {}: room {} stands outside the plot boundary	{}：房间 {} 位于场地边界之外
 {}: routing path {} is full ({} % of its usable cross-section)	{}：布线路径 {} 已满（占其可用截面积的 {} %）
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}：{2} 处的二次故障电流 {1} A 无法在 {3} s 内断开（需要 {4} A）
+{}: several connections run over this wire; take a piece of wire that only one uses	{}：多个连接经过此导线；请选择只有一个连接使用的一段
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: 屏蔽 {} 绘制在 {} 个点, 但其端部设置为: {}
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}：单线符号 '{}' 与原理图 ('{}') 不匹配
 {}: slot {} of rack {} is used by {} and {}	{0}：机架 {2} 的插槽 {1} 被 {3} 和 {4} 占用
@@ -3155,6 +3160,7 @@ yellow	黄色
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
+{}: this wire is part of no connection yet	{}：此导线尚不属于任何连接
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：已按 {} A 校验电压降，这是根据 {} 及其前级保护电器的额定电流得出的最大电流
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}：从电源到 {1} 的电压降未校验：按最大电流为 {2} %，超过 {3} %
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
@@ -3219,9 +3225,3 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
-Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	线芯 {} 与此连接类型不同（导线、保护导线或屏蔽）
-Core {} of cable {} is not free	线芯 {}（电缆 {}）不空闲
-The connection is a wire of harness {}	该连接是线束 {} 的导线
-The connection is on core {} of cable {} already	该连接已在线芯 {}（电缆 {}）上
-{}: several connections run over this wire; take a piece of wire that only one uses	{}：多个连接经过此导线；请选择只有一个连接使用的一段
-{}: this wire is part of no connection yet	{}：此导线尚不属于任何连接
