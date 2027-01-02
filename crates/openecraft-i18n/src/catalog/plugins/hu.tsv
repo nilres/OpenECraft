@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (alapértelmezett), üres, ha semmi, vagy más karakter, például -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: a bal / felső ágból egyenesen a másik ágba, majd a szárba · 2: ugyanez a jobb / alsó ágból · 3: a szárból a bal / felső ágba, majd a másikba · 4: a szárból először a jobb / alsó ágba (alapértelmezés 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: a vonal felső / bal vége keresztben a jobb / alsó ágba megy · 2: a bal / felső ágba (alapértelmezés 2)
+A break point has nothing to change	A törésponton nincs mit módosítani
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakori árnyékoló: screen, roller_blind, blackout, venetian_25 vagy louvres_80
 A connection needs two different connection points	Egy összeköttetéshez két különböző csatlakozási pont kell
@@ -502,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	A keret által beáll
 Functional assignment (==) the region gives; empty = inherited	A tartomány által adott funkcionális hozzárendelés (==); üres = öröklött
 Functional assignment aspect (==) of the page; the devices on the page move along	Az oldal funkcionális hozzárendelési aspektusa (==); az oldalon lévő készülékek vele mozognak
 Functional assignment filter (==)	Funkcionálishozzárendelés-szűrő (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Az átvett jelölésű funkciók megtartják azt, és nem veszik át az új szomszédjukét
 Furniture: its id as list_lighting shows it	Bútor: azonosítója, ahogy a list_lighting mutatja
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
@@ -1111,6 +1113,7 @@ Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási 
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
+Only the blocks of this report, e.g. terminal_diagram	Csak e kimutatás blokkjai, pl. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Csak egy aspektus azonosítóinak van kiegészítő mezője, egy oldalaspektus kódjainak nincs
@@ -1219,6 +1222,7 @@ Place of the second end on the face in mm, without other	A(z) második vég hely
 Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
 Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Töréspontot helyez el: az automatikus összeköttetések nem haladnak át rajta, és a rajta át rajzolt összeköttetés mindkét oldalon törlődik a következő csatlakozási pontig vagy elágazásig
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Hidat helyez el, ahol négy vezeték találkozik: a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez, majd a balhoz / felsőhöz, majd a jobbhoz / alsóhoz
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken annak azonosítója és a kezdetétől mért hosszaránya alapján; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
@@ -1551,7 +1555,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellák: a vissza
 Slats: their distance in mm	Lamellák: távolságuk mm-ben
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellák: dőlésszögük fokban, 0 lapos, 90 zárt, a külső él lent (negatív: a külső él fent)
 Slats: their width in mm	Lamellák: szélességük mm-ben
-Slot number	Slot száma
 Smallest bend radius in mm	Legkisebb hajlítási sugár mm-ben
 Smallest distance in mm	Legkisebb távolság mm-ben
 Smallest distance of holes from the sheet edge	Furatok legkisebb távolsága a lemezszéltől

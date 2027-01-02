@@ -401,6 +401,7 @@ Bottom right	오른쪽 아래
 Bottom right corner	오른쪽 아래 모서리
 Boundary	경계
 Boxes	박스
+Break point: automatic connections do not run across it; a connection drawn there is removed	분리점: 자동 연결이 이 점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	전원의 각 보호 장치에서 단락 전류 대비 차단 용량, 회로 끝의 최소 고장 전류에서의 차단, 케이블의 단락 내량 및 상위 장치와의 선택 차단.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	브리지: 네 연결선. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽으로 갑니다
 Bring forward	앞으로 가져오기
@@ -541,6 +542,7 @@ Clearance	이격 거리
 Click	클릭
 Click a text or a cross reference: follow its link	텍스트 또는 상호 참조 클릭: 링크 열기
 Click an element in the drawing to edit it.	도면의 요소를 클릭하여 편집하세요.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	두 연결점 사이를 클릭합니다: 자동 연결이 분리점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다 · Esc 또는 오른쪽 클릭으로 종료
 Click both ends of the diameter, then the side of the semicircle	지름의 양 끝을 클릭한 다음 반원의 방향을 클릭하세요
 Click centre, then a point on the circle	중심을 클릭한 후 원 위의 점을 클릭하세요
 Click in a room to place {}	방을 클릭하여 {} 배치
@@ -665,7 +667,6 @@ Connect an AI service…	AI 서비스 연결…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected to:	연결 대상:
 Connection classes	연결 클래스 목록
-Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
@@ -944,6 +945,7 @@ Do the gesture…	제스처를 하세요…
 Dock	도킹
 Dock pane	창 도킹
 Document {} embedded ({})	문서 {} 포함됨({})
+Does not apply to this project	이 프로젝트에 적용되지 않음
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	이번에 OpenECraft를 닫을 때 다운로드한 업데이트를 설치하지 않습니다. 다음 시작 시 다시 제안됩니다
 Does not offer this release of OpenECraft again; a newer one is offered as before	이 OpenECraft 릴리스를 다시 제안하지 않습니다. 더 새로운 릴리스는 이전처럼 제안됩니다
 Done ones too	완료된 항목 포함
@@ -1083,6 +1085,7 @@ Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
 End	끝
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	단자 부품의 기술 데이터(End bracket, End plate)에서 가져온 엔드 브래킷과 엔드 플레이트
+End of a move: adopted device tags stay as they are	이동 끝: 가져온 장치 태그가 그대로 유지됩니다
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
@@ -1488,7 +1491,6 @@ Index	인덱스
 Indices	인덱스
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	최초 검사 (IEC 60364-6, DIN VDE 0100-600): 회로도에서 채워지고 결과는 여기에 입력합니다
 Inner walls	내벽
-Input bytes	입력 바이트
 Input of the PLC	PLC의 입력
 Inputs	입력
 Insert	삽입
@@ -1527,6 +1529,7 @@ Invert the direction of panning by scrolling	스크롤 이동 방향 반전
 Invert vertically	세로 방향 반전
 Inverter or charge controller (devices with PV input data)	인버터 또는 충전 컨트롤러 (태양광 입력 데이터가 있는 장치)
 Isolines	등조도선
+It lies on a wire: the connection is not interrupted.	전선 위에 있습니다: 연결이 분리되지 않았습니다.
 It stands through the working plane: the points in it are no part of the plane	작업면을 관통해 서 있음: 그 안의 점은 작업면에 속하지 않습니다
 It takes the place of the bundled template of this name.	이 이름의 기본 제공 템플릿을 대신합니다.
 Items copied: {}	복사한 요소: {}
@@ -2001,6 +2004,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	필터에 맞는 매크로 박스가 없습니다.
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
+No neighbour to adopt the tag from; it keeps the one it had	태그를 가져올 이웃이 없습니다. 이전 태그를 유지합니다
 No numbers for	번호를 붙이지 않을 대상
 No option fits the filter.	필터와 일치하는 옵션이 없습니다.
 No other cabinet in the project	프로젝트에 다른 외함이 없음
@@ -2244,7 +2248,6 @@ Outer walls	외벽
 Outlets	콘센트
 Outlets, switches, heating	콘센트, 스위치, 난방
 Outlines	외곽선
-Output bytes	출력 바이트
 Output failed: {}	출력 실패: {}
 Output of the PLC	PLC의 출력
 Output to another project	다른 프로젝트로 출력
@@ -3321,6 +3324,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
+The connection was removed at the break point	분리점의 연결을 제거했습니다
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	연결은 레이어의 선 종류와 선 두께로 그려지고, 전선 색상을 표시하지 않는 곳에서는 레이어의 색상으로 그려집니다. 레이어를 숨겨도 연결은 숨겨지지 않습니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
@@ -3735,9 +3739,7 @@ Used on {} of {} pages	{1}개 페이지 중 {0}개에서 사용됨
 User / group	사용자 / 그룹
 User defined property	사용자 정의 속성
 User names, separated by commas	쉼표로 구분된 사용자 이름
-Value set	값 세트
 Value sets	값 세트
-Values	값
 Values (KEY=value; …)	값(KEY=값; …)
 Values separated by commas	쉼표로 구분된 값
 Values without a property definition (free project properties, removed definitions)	속성 정의가 없는 값(자유 프로젝트 속성, 제거된 정의)

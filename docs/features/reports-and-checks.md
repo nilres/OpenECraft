@@ -36,7 +36,10 @@ in the part's data `Stock length: 2000 mm`, else of the length of a part sold by
 piece, else of the panel rule *Stock length*; the pieces are cut from the bars longest
 first, a piece longer than a bar takes whole bars. The busbar systems are listed too
 with the panel rule *Busbar systems in the duct and rail totals*
-(`panel_rules --busbars_in_totals true`). Report forms filter them by any
+(`panel_rules --busbars_in_totals true`). Below them come the cable trays, ladders and conduits of the plant
+layout: 7.3 m of a tray with `Stock length: 3 m` in its data are three pieces, which the bill of materials
+counts too when the part is sold by the piece. A carrier without that data has no number of pieces, and the
+bill of materials gives its metres. Report forms filter them by any
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 
@@ -45,6 +48,14 @@ followed from device to device, through terminals, coupled plugs, poles and cont
 connection points, potential, wire number, cable, core and page. Every connection is on one path. Where a path
 branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A filter of
 the report form on *Connection path* or *Potential* shows one of them.
+
+**Assembly and PLC card overview**: *Assembly overview* (`assembly_overview`) lists the assemblies used with their
+components at any depth: how many one assembly has, how many the project needs. *PLC card overview*
+(`plc_card_overview`) lists the cards by station, rack and slot with their part, the inputs and outputs drawn and the
+bytes they take in the process image. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value
+(name, customer, plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own. *Placed macros* (`placed_macros`) lists the
+window macros on the pages with their variant and the values of their placeholders; the description and the value set are
+shown for the macros the project keeps (those with parameters), for the others both stay empty.
 
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
@@ -144,6 +155,13 @@ be renamed, and another one take its old name, without a page changing hands. Fr
 last page. *Least rows of a group* (`group_rows=`) is for several groups on one page: a group
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
+
+**Blocks that apply to some projects**: the *Condition* of a report block is a format of the
+project (`project.name = "Line 1"`, any property of the project). A block whose condition is
+not true has no pages, so that a template project can hold two title sheets or parts lists
+and each project generates the one for its customer or standard; a condition that fails
+stops the generation with its reason and leaves the pages as they are.
+`generate_report_blocks kind=terminal_diagram` generates all blocks of one report again.
 
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in

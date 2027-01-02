@@ -55,6 +55,8 @@ pub enum Step {
     NumberCores(usize, u64),
     /// The crossed wires of the cable definition at page row and id get cores.
     AssignCrossed(usize, u64),
+    /// The name of the shield drawn at the cable definition at page row and id.
+    NameShield(usize, u64, String),
     /// Side of the texts of interruption points (page row, symbol rows and ids), or with `true` reset to automatic.
     InterruptionSide(usize, Vec<(usize, u64)>, TextSide, bool),
     /// The texts of interruption points turned along their conductor, or horizontal again.
@@ -357,6 +359,12 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             let name = page_name(&session.prj, page)?;
             run_named(session, plugins, "apply_cable_definition", json!({ "page": name, "id": id }))?;
             Ok(assignment(&session.prj, page, id))
+        }
+        Step::NameShield(page, id, name) => {
+            check(&session.prj, page, id, |pg| pg.cable_defs.as_slice(), |c| c.id)?;
+            let page = page_name(&session.prj, page)?;
+            run_named(session, plugins, "show_shield", json!({ "page": page, "id": id, "name": name }))?;
+            Ok(Done::Nothing)
         }
         Step::InterruptionSide(page, rows, side, reset) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;

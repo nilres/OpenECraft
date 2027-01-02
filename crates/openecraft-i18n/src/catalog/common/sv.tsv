@@ -59,6 +59,7 @@ Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
 Brake	Broms
+Break point	Brytpunkt
 Breaking capacity	Brytförmåga
 Breaking capacity of {} below the fault current at the origin	Brytförmåga för {} under felströmmen vid matningspunkten
 Bridge	Brygga
@@ -142,6 +143,7 @@ Connected to	Ansluten till
 Connecting…	Ansluter…
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
+Connection definition point	Förbindelsedefinitionspunkt
 Connection point	Anslutningspunkt
 Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
@@ -296,6 +298,7 @@ Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat som säger om blocket gäller, t.ex. project.name = \"Line 1\"; ett block som inte gäller har inga sidor; tomt: det gäller
 Forms and frames	Formulär och ramar
 Frame	Ram
 Frequency	Frekvens
@@ -354,6 +357,7 @@ Inch	Tum
 Incomplete	Ofullständig
 Info	Information
 Input	Ingång
+Input bytes	Ingångsbyte
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
@@ -590,6 +594,7 @@ Not a title block file: {}	Inte en namnrutefil: {}
 Not a valid part: {}	Inte en giltig artikel: {}
 Not a valid rule set file: {}	Inte en giltig regelverksfil: {}
 Not applicable	Ej tillämplig
+Not imported	Inte importerat
 Not in the schematic	Inte i schemat
 Not passed	Underkänd
 Not placed	Inte placerad
@@ -631,6 +636,7 @@ Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Outline	Kontur
 Output	Utgång
+Output bytes	Utgångsbyte
 Output file; without it the content is returned	Utdatafil; utan den returneras innehållet
 Output voltage (V)	Utspänning (V)
 Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
@@ -911,6 +917,7 @@ Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
 Slot	Kortplats
+Slot number	Kortplatsnummer
 Smallest illuminance	Minsta belysningsstyrka
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
@@ -1031,6 +1038,7 @@ To check	Att kontrollera
 Tools	Verktyg
 Top	Överkant
 Total	Totalt
+Total quantity	Totalt antal
 Total weight	Total vikt
 Transformer	Transformator
 Tutorial	Handledning
@@ -1087,6 +1095,8 @@ User name	Användarnamn
 Users	Användare
 VAT ID	Momsregistreringsnummer
 Value	Värde
+Value set	Värdeuppsättning
+Values	Värden
 Variant	Variant
 Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version

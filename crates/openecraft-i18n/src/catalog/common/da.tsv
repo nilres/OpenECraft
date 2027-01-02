@@ -59,6 +59,7 @@ Bold	Fed
 Bottom	Bund
 Bottom with removable gland plate	Bund med aftagelig flangeplade
 Brake	Bremse
+Break point	Brudpunkt
 Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
@@ -142,6 +143,7 @@ Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
+Connection definition point	Forbindelsesdefinitionspunkt
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
@@ -296,6 +298,7 @@ Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Forms and frames	Formularer og rammer
 Frame	Ramme
 Frequency	Frekvens
@@ -354,6 +357,7 @@ Inch	Tomme
 Incomplete	Ufuldstændig
 Info	Info
 Input	Indgang
+Input bytes	Indgangsbytes
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
@@ -590,6 +594,7 @@ Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
+Not imported	Ikke importeret
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
 Not placed	Ikke placeret
@@ -631,6 +636,7 @@ Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
 Outline	Omrids
 Output	Udgang
+Output bytes	Udgangsbytes
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
 Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
@@ -911,6 +917,7 @@ Site	Grund
 Site plan	Situationsplan
 Size	Størrelse
 Slot	Slot
+Slot number	Slotnummer
 Smallest illuminance	Mindste belysningsstyrke
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
@@ -1030,6 +1037,7 @@ To check	Skal kontrolleres
 Tools	Værktøjer
 Top	Øverst
 Total	I alt
+Total quantity	Samlet antal
 Total weight	Samlet vægt
 Transformer	Transformer
 Tutorial	Selvstudium
@@ -1086,6 +1094,8 @@ User name	Brugernavn
 Users	Brugere
 VAT ID	Momsnummer
 Value	Værdi
+Value set	Værdisæt
+Values	Værdier
 Variant	Variant
 Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version

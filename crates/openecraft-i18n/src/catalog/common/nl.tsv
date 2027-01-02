@@ -59,6 +59,7 @@ Bold	Vet
 Bottom	Bodem
 Bottom with removable gland plate	Bodem met afneembare wartelplaat
 Brake	Rem
+Break point	Breekpunt
 Breaking capacity	Uitschakelvermogen
 Breaking capacity of {} below the fault current at the origin	Uitschakelvermogen van {} lager dan de foutstroom bij de oorsprong
 Bridge	Brug
@@ -142,6 +143,7 @@ Connected to	Verbonden met
 Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
+Connection definition point	Verbindingsdefinitiepunt
 Connection point	Aansluitpunt
 Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
@@ -296,6 +298,7 @@ Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Fluid power	Fluïdtechniek
 Format	Indeling
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formaat van het project dat zegt of het blok geldt, bijv. project.name = \"Line 1\"; een blok dat niet geldt heeft geen pagina's; leeg: het geldt
 Forms and frames	Formulieren en kaders
 Frame	Kader
 Frequency	Frequentie
@@ -354,6 +357,7 @@ Inch	Inch
 Incomplete	Onvolledig
 Info	Info
 Input	Ingang
+Input bytes	Ingangsbytes
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
 Inspection and test report	Inspectie- en testrapport
 Inspector	Inspecteur
@@ -590,6 +594,7 @@ Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
 Not applicable	Niet van toepassing
+Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
 Not passed	Afgekeurd
 Not placed	Niet geplaatst
@@ -631,6 +636,7 @@ Other aspect	Ander aspect
 Outer diameter	Buitendiameter
 Outline	Contour
 Output	Uitgang
+Output bytes	Uitgangsbytes
 Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Output voltage (V)	Uitgangsspanning (V)
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
@@ -911,6 +917,7 @@ Site	Terrein
 Site plan	Situatietekening
 Size	Grootte
 Slot	Sleuf
+Slot number	Slotnummer
 Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
@@ -1030,6 +1037,7 @@ To check	Te controleren
 Tools	Gereedschappen
 Top	Boven
 Total	Totaal
+Total quantity	Totaal aantal
 Total weight	Totaal gewicht
 Transformer	Transformator
 Tutorial	Tutorial
@@ -1086,6 +1094,8 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Value set	Waardenset
+Values	Waarden
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie

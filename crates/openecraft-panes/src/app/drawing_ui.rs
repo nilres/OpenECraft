@@ -1589,6 +1589,10 @@ impl PropertiesState<'_> {
     pub fn junction_tool_properties(&mut self, ui: &mut egui::Ui) {
         let mut j = self.editor.symbol_proto.clone();
         ui.label(RichText::new(junctions::kind_name(j.kind)).strong());
+        if j.is_break() {
+            ui.weak(junctions::describe(&j));
+            return;
+        }
         let mut tool = Object::Junction(Box::new(j.clone()));
         let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[Attr::Dot(false)], None);
         attrs::visit(&mut tool, &attrs::On::default(), &mut super::attrs::take_from(&chosen));
@@ -1628,6 +1632,13 @@ impl PropertiesState<'_> {
         let Some(before) = pg.junctions.iter().find(|j| j.id == id).cloned() else { return };
         ui.label(RichText::new(junctions::kind_name(before.kind)).strong());
         let fits = junctions::fits(&self.session.prj, pg, &before);
+        if before.is_break() {
+            ui.weak(junctions::describe(&before));
+            if !fits {
+                ui.colored_label(crate::style::warning(), tr("It lies on a wire: the connection is not interrupted."));
+            }
+            return;
+        }
         self.object_cards(ui, pi, vec![Object::Junction(Box::new(before.clone()))], &[], None);
         if !fits {
             ui.colored_label(
@@ -1635,7 +1646,7 @@ impl PropertiesState<'_> {
                 match before.kind {
                     JunctionKind::Tee => tr("Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order."),
                     JunctionKind::Corner => tr("Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it."),
-                    JunctionKind::Crossing | JunctionKind::Bridge => tr("Wires must leave here in all four directions. Until then the connection is chained in schematic order."),
+                    JunctionKind::Crossing | JunctionKind::Bridge | JunctionKind::Break => tr("Wires must leave here in all four directions. Until then the connection is chained in schematic order."),
                 },
             );
         }

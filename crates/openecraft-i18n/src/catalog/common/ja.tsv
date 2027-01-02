@@ -58,6 +58,7 @@ Bold	太字
 Bottom	底板
 Bottom with removable gland plate	取り外し可能なグランドプレート付きの底板
 Brake	ブレーキ
+Break point	切断点
 Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
@@ -138,6 +139,7 @@ Connected to	接続先
 Connecting…	接続中…
 Connection class	接続クラス
 Connection class {} already exists	接続クラス {} は既に存在します
+Connection definition point	接続定義ポイント
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
@@ -290,6 +292,7 @@ Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Fluid power	流体技術
 Format	書式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	ブロックが適用されるかを示すプロジェクトの書式 (例: project.name = \"Line 1\")。適用されないブロックにはページがありません。空: 適用
 Forms and frames	フォームと図枠
 Frame	枠
 Frequency	周波数
@@ -348,6 +351,7 @@ Inch	インチ
 Incomplete	未完了
 Info	情報
 Input	入力
+Input bytes	入力バイト
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
 Inspection and test report	点検・試験報告書
 Inspector	点検者
@@ -582,6 +586,7 @@ Not a title block file: {}	表題欄ファイルではありません: {}
 Not a valid part: {}	有効な部品ではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
 Not applicable	該当なし
+Not imported	未インポート
 Not in the schematic	回路図にありません
 Not passed	不合格
 Not placed	未配置
@@ -623,6 +628,7 @@ Other aspect	その他のアスペクト
 Outer diameter	外径
 Outline	輪郭
 Output	出力
+Output bytes	出力バイト
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
 Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
@@ -901,6 +907,7 @@ Site	敷地
 Site plan	敷地図
 Size	サイズ
 Slot	長穴
+Slot number	スロット番号
 Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
@@ -1015,6 +1022,7 @@ To check	要確認
 Tools	工具
 Top	上
 Total	合計
+Total quantity	合計数量
 Total weight	総重量
 Transformer	変圧器
 Tutorial	チュートリアル
@@ -1071,6 +1079,8 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Value set	値セット
+Values	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
