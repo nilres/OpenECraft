@@ -225,6 +225,13 @@ Les potentiels, le courant et la protection passent comme avant. `list_connectio
 traverse (`feedthroughs`), pour qui câble d'après la liste ; là où plusieurs liaisons partagent les fils d'un réseau, aucun n'est nommé. Sans ce réglage,
 les fils se terminent en P1 et P2.
 
+**Épissures et raccords de fil** (symboles *Épissure*, *Épissure, quatre raccordements* et *Raccord de fil* parmi les bornes) sont des appareils avec un
+repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tandis que le potentiel passe, contrairement à une pièce en T, qui dit seulement
+comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
+raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
+seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
+toujours à l'épissure.
+
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
 qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
@@ -647,3 +654,11 @@ fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
+
+*Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
+n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes, épissures,
+connecteurs, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole
+dont le repère a été saisi. *Numérotation des appareils…* avec *Aussi les appareils sans repère* numérote
+les fonctions principales sans repère sur les pages de schéma ; les contacts sans repère n'en reçoivent
+pas, car leur appareil n'est pas connu. D'ici là, le contrôle `open_tags` nomme ces appareils.
+Commandes : `device_tags` avec `insertion`, `renumber_devices` avec `untagged`.

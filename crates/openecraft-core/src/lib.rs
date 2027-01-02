@@ -22,6 +22,7 @@ pub use openecraft_design::{
     core_order,
     core_rules,
     device_boxes,
+    device_merge,
     drawn_jumpers,
     dxf_header,
     electrical,

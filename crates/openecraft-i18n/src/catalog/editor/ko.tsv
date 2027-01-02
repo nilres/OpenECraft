@@ -691,6 +691,7 @@ Connection classes	연결 클래스 목록
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
+Connection points both have: {}	둘 다 가진 연결점: {}
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
@@ -731,7 +732,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	플러그인의 심볼을 프로젝트 라이브러리에 복사하여 삽입 센터에서 제공합니다. 이후 프로젝트는 플러그인 없이 그립니다
 Copies to {}	{}(으)로 복사합니다
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
-Copy	복사
 Copy / cut / paste (devices get new tags)	복사 / 잘라내기 / 붙여넣기(장치에 새 태그가 지정됨)
 Copy as a new machine	새 기계로 복사
 Copy as new	새로 복사
@@ -914,6 +914,7 @@ Device markers	장치 마커
 Device number	장치 번호
 Device numbering	장치 번호 지정
 Device numbering…	장치 번호 지정…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	이 장치의 태그는 나중에 "장치 번호 지정…"에서 부여합니다. 단자, 플러그, PLC 카드, 장치 박스 및 배치된 부품에는 항상 태그가 부여됩니다.
 Device properties	장치 속성
 Device selection	장치 선택
 Device tags ({} of {} change)	장치 태그 ({} / {} 변경)
@@ -934,6 +935,7 @@ Devices placed: {}, no room here for {}	배치한 장치: {}, 여기에는 {}개
 Devices to place	배치할 장치
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	주 기능이 박스 안에 있는 장치는 여기에서 설정한 식별자를 가집니다. 비어 있는 측면은 페이지 또는 바깥 박스에서 상속됩니다.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	기호 없는 장치: 태그, 부품, 설명이 있는 하나 또는 번호가 이어지는 여러 장치를 만들어 나중에 장치 창에서 배치합니다
+Devices without a tag too	태그가 없는 장치도 포함
 Devices, connections and terminals: filter, fill, find and replace, CSV	장치, 연결 및 단자: 필터, 채우기, 찾기 및 바꾸기, CSV
 Dew point	이슬점
 Diameter	직경
@@ -988,7 +990,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	완료된 항목 포함
 Done.	완료.
 Door (front)	도어(앞면)
-Door (inside)	도어(안쪽)
 Door NC data (DWG)	도어 NC 데이터(DWG)
 Door NC data (DXF)	도어 NC 데이터(DXF)
 Door clearance	도어 이격 거리
@@ -1319,7 +1320,6 @@ Full screen	전체 화면
 Fullest stretch	가장 많이 찬 구간
 Function properties	기능 속성
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	이 열에서 자체 기능 텍스트가 없는 기능의 기능 텍스트(장치 목록, 단자, 플러그 및 PLC 다이어그램)
-Function texts	기능 텍스트
 Function texts of the device…	장치의 기능 텍스트…
 Function texts of {}	{}의 기능 텍스트
 Function {}	기능 {}
@@ -1353,6 +1353,7 @@ Generator junction box	접속함
 Generic	일반
 German zones (DIN 18015-3)	독일 구역 (DIN 18015-3)
 Getting started	시작하기
+Give a tag to be numbered later (-K1?)	나중에 번호를 매길 태그 부여 (-K1?)
 Give new ID	새 ID 부여
 Give these pages the next free numbers	이 페이지에 다음 빈 번호 부여
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	문자가 맞지 않는 장치에 해당 클래스의 코드를 지정합니다(모든 기능). 이미 사용 중인 태그는 다음 번호를 받습니다
@@ -1687,6 +1688,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D 보기에서
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D 보기에서 모든 케이블 덕트의 덮개를 생략합니다: 안의 전선이 보입니다
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
 Leave repeated values of the first column blank	첫 번째 열의 반복 값을 비워 둠
+Leave the device without a tag	장치를 태그 없이 두기
 Left / top edge	왼쪽 / 위쪽 가장자리
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	그대로 둠({}): 공간이 없거나, 케이블 덕트가 가로지르거나, 장착된 항목이 끝을 벗어납니다
 Left button	왼쪽 단추
@@ -1805,6 +1807,7 @@ Made by hand, as the machining strategy says: {}	가공 방식에 따라 수작�
 Made by machine	기계로 제작
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
+Main part: {} stays, {} becomes a further part	주 부품: {} 유지, {}은(는) 추가 부품이 됨
 Main working window	주 작업 창
 Make main terminals	주 단자로 지정
 Make ordinary terminals	일반 단자로 지정
@@ -1988,6 +1991,7 @@ New page	새 페이지
 New page after the current one	현재 페이지 다음에 새 페이지
 New page from template	템플릿에서 새 페이지
 New page in this section	이 구역에 새 페이지
+New page of type {}	유형 {}의 새 페이지
 New pages for every group (strip, plug, cable, device …)	각 그룹(단자대, 플러그, 케이블, 장치 …)마다 새 페이지
 New partition	격벽 새로 만들기
 New plate on stand-offs	스페이서 위의 판 새로 만들기
@@ -2118,6 +2122,7 @@ No stations: add one or use the automatic configuration.	스테이션이 없습�
 No string yet: the modules are not connected.	아직 스트링이 없습니다: 모듈이 연결되지 않았습니다.
 No subprojects were taken out of this project.	이 프로젝트에서 반출된 하위 프로젝트가 없습니다.
 No symbol found	심볼을 찾을 수 없음
+No tag	태그 없음
 No terminal strips: place terminals in a schematic first.	단자대 없음: 먼저 회로도에 단자를 배치하세요.
 No user symbols yet. Create one or copy a built-in symbol.	아직 사용자 심볼이 없습니다. 새로 만들거나 기본 제공 심볼을 복사하세요.
 No voltage: no source reaches this wire	전압 없음: 이 전선에 도달하는 전원이 없습니다
@@ -2191,6 +2196,7 @@ Number of uses	사용 횟수
 Number pins	핀 번호 지정
 Number prefix	번호 접두사
 Number terminals	단자 번호 지정
+Number the device	장치에 번호 매기기
 Number the pages with every generation	생성할 때마다 페이지 번호 매기기
 Number the parts	부품에 번호 지정
 Number wires	전선 번호 지정
@@ -2452,7 +2458,6 @@ Parts store	부품 저장소
 Parts with functions: the device gets the part, its first function is placed.	기능이 있는 부품: 장치가 부품을 받고 첫 번째 기능이 배치됩니다.
 Parts without a device ({})	장치가 없는 부품 ({})
 Parts: {}	부품: {}
-Paste	붙여넣기
 Paste and keep tags	태그를 유지하여 붙여넣기
 Paste pages adapted	페이지를 조정하여 붙여넣기
 Paste pages adapted…	페이지를 조정하여 붙여넣기…
@@ -3477,6 +3482,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	왼쪽에서 오른쪽으로 날, 아래에서 위로 각 날의 시간을, 작업면 평균 조도의 색으로 표시합니다. 선은 사용 시간을 나타냅니다
 The definition was changed meanwhile: Save replaces that version	그동안 정의가 변경되었습니다. 저장하면 그 버전이 바뀝니다
 The description and the values of the existing device stay; only missing ones are filled in.	기존 장치의 설명과 값은 유지되고 없는 것만 채워집니다.
+The device has {} main functions afterwards	이후 장치의 주 기능은 {}개입니다
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	다음 장치의 케이블이 시작되는 회로의 장치 또는 정션 박스: 회로가 그곳에서 분기됩니다
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of a page move along with its structure. An empty name takes the free name shown.	페이지의 장치는 구조와 함께 이동합니다. 이름이 비어 있으면 표시된 사용 가능한 이름을 사용합니다.
@@ -3904,6 +3910,7 @@ Uses of the properties	속성의 사용
 Value sets	값 세트
 Values (KEY=value; …)	값(KEY=값; …)
 Values separated by commas	쉼표로 구분된 값
+Values that differ: choose the one that stays	서로 다른 값: 유지할 값을 선택하세요
 Values without a property definition (free project properties, removed definitions)	속성 정의가 없는 값(자유 프로젝트 속성, 제거된 정의)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	밸브 터미널, 서비스 유닛 및 매니폴드: 해당 유체 장치를 자리 순서대로 공백으로 구분.
 Variable	변수
@@ -3978,6 +3985,7 @@ Wheel and touch	휠 및 터치
 Wheel: zoom · drag: move · click on a room: its floor plan	휠: 확대/축소 · 끌기: 이동 · 실 클릭: 평면도
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	휠: 확대/축소 · 드래그: 이동 · 실 클릭: 평면도 · 부지 경계의 꼭짓점 드래그
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	휠: 확대/축소 · 오른쪽 클릭: 취소 · 그래픽은 0.5mm, 연결 지점은 4mm 그리드에 맞춰짐
+When a symbol is placed	심볼을 배치할 때
 When it differs from the page	페이지와 다를 때
 Where	위치
 Where it is on its way; drag to put it there by hand	이동 경로상의 현재 위치. 끌어서 수동으로 해당 위치에 놓을 수 있습니다
@@ -4281,6 +4289,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	원본을 옆에 유지할 수 없으므로 {}을(를) 그 자리에서 변환할 수 없습니다: {}.
 {} catalog parts added	카탈로그 부품 {}개 추가됨
 {} cells changed	셀 {}개 변경됨
+{} cells changed, new: {}	셀 {}개 변경, 신규: {}
+{} cells changed, new: {}, {} problems: {}	셀 {}개 변경, 신규: {}, 문제 {}개: {}
 {} cells changed, {} problems: {}	셀 {}개 변경됨, 문제 {}개: {}
 {} change requests added, {} updated	변경 요청 {}개 추가됨, {}개 업데이트됨
 {} changed since mounted · {} problems	장착 후 {}개 변경됨 · 문제 {}개

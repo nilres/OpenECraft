@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	一般
 A connection needs two different connection points	接続には異なる 2 つの接続ポイントが必要です
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	制約は、盤内の 2 つの要素の位置関係を示します。要素は移動でき、自動では追従しません。対処: 要素を元に戻すか、制約の値を変更するか、制約を削除します。
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
+A device cannot join itself	デバイスを自分自身と結合することはできません
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
@@ -78,6 +79,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	許
 Allowed values separated by commas (empty: any value)	許可される値 (カンマ区切り、空: 任意の値)
 Also create a bus cable for every connection without cable	ケーブルのない接続ごとにバスケーブルも作成する
 Also give the daylight autonomy and the hours of sun at every point of the grid	グリッドの各点で昼光自律度と日照時間も返す
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	タグのないデバイスにもタグを付けます (回路図ページ上の主機能が対象)。only_open を指定した場合も同様です
 Also give the illuminance at every point of the grid	グリッドの各点で照度も返す
 Also properties without a value	値のないプロパティも含める
 Also remove entries the project no longer uses	プロジェクトで使用されなくなったエントリも削除する
@@ -97,9 +99,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
 Another machine id (snake_case) than the one of the file, to have both	両方を残すための、ファイルとは別の機械 ID (snake_case)
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	オブジェクトについてプロパティエディターに問い合わせます：提示する値、ダイアログのフィールド、または指定したフィールドの値。何も変更しません：値は set_properties で書き込みます
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	カンマ区切りのアスペクトと page_type、例: page_type,function,location,document。空欄: ページ識別子ごとに 1 レベル
 Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	デバイスに部品を割り当てます (プロジェクト、組み込みカタログ、または部品サーバーから)
 Asynchronous motors add to the short-circuit current	誘導電動機が短絡電流に寄与する
@@ -551,6 +553,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	別のエンクロージャーにあり、このエンクロージャーにない取付面、取付板の範囲、要素の設定 (固定方法、穴あけパターン、干渉クラス、閉止と優先のダクト) を追加します。要素は追加されず、手動で行うことは open に表示されます
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	プロジェクトのページテンプレートに、その種類の組み込みタイプに基づくページタイプを、そこから作成するページのために設定します。機能を含むテンプレートにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	壁の窓または天窓(または部屋のすべての窓)に、ある時刻の昼光計算用のブラインドを付けるか、付いているものを変更します: 光を通す割合と開口部の割合を持つ生地、または幅、間隔、傾き、反射率を持つスラット、そしてどこまで下ろすか。新しいブラインドはいっぱいまで下ろされます。ブラインドが覆う窓の部分は、ブラインドを通した分だけ太陽と空の光を通し、ブラインドを通った光の残りは部屋に散乱します。昼光率はブラインドなしで計算されます
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	端子から始まる領域に端子部品を割り当てます。この部品は 1 回だけ数え、領域の端子が端子台の順にその機能テンプレートを使用し、次の領域の端子は使用しません。その端子は主端子になります。get_strip は、各領域の空きテンプレートとテンプレートのない端子を一覧表示します
@@ -836,6 +839,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	マクロの更新スキームを一覧表示します。update_macro と update_macro_boxes がスキームで対象とするマクロボックス、名前に一致するボックスの数、プロジェクトに存在しない名前、およびスキームの元の規格 (general: プロジェクト自身のもの)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	照明計算で部屋が持てる用途を、それぞれが求める照度(lx)、均斉度、グレア評価の上限(UGR)とともに一覧にします
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	ビュー (組み込み、プラグイン、プロジェクトのナビゲーターとオブジェクトの一覧) を一覧表示します: run_view の名前、タイトル、入力
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	デバイスを別のデバイスに結合するとき (rename_device の merge) に合わない点を一覧表示します：プロパティの異なる値、2 つの主部品または主機能、両方にある接続点名称。何も変更しません
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	照明計算が部屋について把握している内容を一覧にします: 用途、必要照度(lx)、均斉度、作業面、反射率、そして照明器具について部屋の平面図での位置(x、z、mm)、床からの高さ、光束(lm)、電力(W)、配光の出所(file、flux: 光束のみ既知、none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	機器が現れる場所を一覧表示します。ページ上のシンボルと盤レイアウト内のアイテムを、それぞれ表現タイプとともに示します (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1186,8 +1190,6 @@ Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page the copies go to (default: the same page)	コピー先のページ (既定: 同じページ)
 Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
-Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is not among the pages to copy	ページ {} はコピーするページに含まれていません
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	番号が新しい構造で使用済みのページには次の空き番号が付きます。指定しない場合、移動は拒否されます（既定 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
@@ -1631,6 +1633,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	回�
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
 Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
+Tag of the device it joins	結合先のデバイスのタグ
+Tag of the device that joins	結合するデバイスのタグ
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	最初のデバイスのタグ。末尾の番号から連番になります (既定値: 部品の文字による次の空きタグ)
 Tag of the other device	もう一方のデバイスのタグ
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
@@ -1798,6 +1802,7 @@ The standard; empty takes the pin back	規格。空なら固定を解除しま�
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	シンボル {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	シンボル {}（規格 {}）はプログラムに付属しています。プロジェクトにコピーし (copy_symbol_to_project)、コピーを変更してから as = {} で規格にコピーしてください
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	タグを指定せずに配置したシンボルのタグ: number (次の番号、既定)、later (-K1?、後で番号を付ける) または empty (なし。端子、プラグ、PLC カード、機器ボックス、配置した部品には番号が付く)
 The text has no ladder rungs: give rungs	テキストにラダーのラングがありません: rungs を指定してください
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	ビューの各入力のテキスト (入力の名前ごと)、例: {\"text\": \"K1\"}
@@ -1927,6 +1932,7 @@ Unknown termination: {}	不明な端末処理：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	不明なテキストフィールド: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition)
 Unknown units: {} (mm, in or fraction)	不明な単位: {}（mm、in または fraction）
 Unknown usage {}: use used, unused or deprecated	不明な使用状態 {}: used、unused、deprecated のいずれかを指定してください
+Unknown value for insertion: {} (number, later or empty)	insertion の値が不明です: {} (number、later または empty)
 Unknown value for per: {} (connection or wire)	per の値が不明です: {}（connection または wire）
 Unknown vertical anchor: {}	不明な垂直アンカー: {}
 Unknown way of opening: {}	不明な開き方：{}
@@ -1988,6 +1994,7 @@ Wires crossing without connection: none, arc, bridge or gap	接続なしで交�
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	保護機器に対して細すぎる電線とケーブルの電圧降下 (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line が 0 のとき：接続の終点となる接続ポイント、<シンボル ID>:<ピン番号>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line が 0 のとき：接続の始点となる接続ポイント、<シンボル ID>:<ピン番号>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	merge とともに使用：既存のデバイスの値の代わりに、結合するデバイスの値を使うプロパティのキー (list_merge_conflicts)
 With pages for every group: one page without rows while no group has any (default false)	グループごとのページの場合: どのグループにも行がない間、行のないページを 1 つ (既定値 false)
 With sort_connected also the PE terminals (default: they stay where they are)	sort_connected を使う場合: PE 端子も含める (既定: 現在の位置のまま)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure が different の場合、対象ページの異なるアスペクトのみ：+CAB2/3.4（既定 false）
@@ -2066,6 +2073,8 @@ scale, scale_round or keep	scale、scale_round または keep
 sequential, page_column, potential or format	sequential、page_column、potential または format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium、または plastic
 source, target or none	source（ソース）、target（接続先）または none（なし）
+take is a list of property keys	take はプロパティキーのリストです
+take needs merge	take には merge が必要です
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text、multiline、integer、number、bool、choice、date、link、または quantity (既定は text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt、または it
 too long	長すぎます

@@ -690,6 +690,7 @@ Connection classes	连接类别列表
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
+Connection points both have: {}	两者都有的连接点：{}
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
@@ -730,7 +731,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	将插件的符号复制到项目库中，由插入中心提供；之后项目无需插件即可绘制它们
 Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
-Copy	复制
 Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
 Copy as a new machine	复制为新机器
 Copy as new	复制为新项
@@ -913,6 +913,7 @@ Device markers	设备标牌
 Device number	设备编号
 Device numbering	设备编号
 Device numbering…	设备编号…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	“设备编号…”稍后为这些设备分配标识符。端子、插头、PLC 卡件、设备框和放置的部件始终会获得标识符。
 Device properties	设备属性
 Device selection	设备选择
 Device tags ({} of {} change)	设备标识（{} / {} 个更改）
@@ -933,6 +934,7 @@ Devices placed: {}, no room here for {}	已放置设备：{}，此处放不下 {
 Devices to place	待放置的设备
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主功能位于框内的设备采用此处设置的标识符；空的结构部分继承自页或外围的框。
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	没有符号的设备：带标识符、部件和描述，一个或一组连续编号，以后从“设备”窗格放置
+Devices without a tag too	也包括没有标识符的设备
 Devices, connections and terminals: filter, fill, find and replace, CSV	设备、连接和端子：筛选、填充、查找和替换、CSV
 Dew point	露点
 Diameter	直径
@@ -987,7 +989,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	包括已完成的
 Done.	完成。
 Door (front)	柜门（正面）
-Door (inside)	柜门（内侧）
 Door NC data (DWG)	柜门 NC 数据 (DWG)
 Door NC data (DXF)	柜门 NC 数据 (DXF)
 Door clearance	柜门间隙
@@ -1318,7 +1319,6 @@ Full screen	全屏
 Fullest stretch	最满段
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
-Function texts	功能文本
 Function texts of the device…	设备的功能文本…
 Function texts of {}	{} 的功能文本
 Function {}	功能 {}
@@ -1352,6 +1352,7 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
+Give a tag to be numbered later (-K1?)	分配稍后编号的标识符 (-K1?)
 Give new ID	分配新 ID
 Give these pages the next free numbers	为这些页面分配下一个空闲页码
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
@@ -1686,6 +1687,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
+Leave the device without a tag	设备不带标识符
 Left / top edge	左 / 上边缘
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
@@ -1804,6 +1806,7 @@ Made by hand, as the machining strategy says: {}	按加工策略由手工制作�
 Made by machine	由机器制作
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
+Main part: {} stays, {} becomes a further part	主部件：保留 {}，{} 成为附加部件
 Main working window	主工作窗口
 Make main terminals	设为主端子
 Make ordinary terminals	设为普通端子
@@ -1987,6 +1990,7 @@ New page	新建页
 New page after the current one	在当前页之后新建页
 New page from template	从模板新建页
 New page in this section	在此分节中新建页
+New page of type {}	新建类型为 {} 的页
 New pages for every group (strip, plug, cable, device …)	每个组（端子排、插头、电缆、设备 …）的新页
 New partition	新建隔板
 New plate on stand-offs	新建支座上的板
@@ -2116,6 +2120,7 @@ No stations: add one or use the automatic configuration.	没有站：请添加�
 No string yet: the modules are not connected.	尚无组串：组件未连接。
 No subprojects were taken out of this project.	尚未从此项目中移出任何子项目。
 No symbol found	未找到符号
+No tag	无标识符
 No terminal strips: place terminals in a schematic first.	无端子排：请先在原理图中放置端子。
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 No voltage: no source reaches this wire	无电压：没有电源到达此导线
@@ -2189,6 +2194,7 @@ Number of uses	使用次数
 Number pins	引脚编号
 Number prefix	编号前缀
 Number terminals	端子编号
+Number the device	为设备编号
 Number the pages with every generation	每次生成时对页面编号
 Number the parts	为部件编号
 Number wires	为导线编号
@@ -2449,7 +2455,6 @@ Parts store	部件库
 Parts with functions: the device gets the part, its first function is placed.	带功能的部件：设备获得该部件，并放置其第一个功能。
 Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
-Paste	粘贴
 Paste and keep tags	粘贴并保留标识符
 Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
@@ -3474,6 +3479,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	各天从左到右，每天的各小时从下到上，以工作面平均照度的颜色表示；线条标出使用小时
 The definition was changed meanwhile: Save replaces that version	定义在此期间已更改：保存将替换该版本
 The description and the values of the existing device stay; only missing ones are filled in.	保留现有设备的说明和数值；仅添加缺少的内容。
+The device has {} main functions afterwards	合并后该设备有 {} 个主功能
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	下一个设备的电缆所来自的回路设备或接线盒：回路在此分支
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of a page move along with its structure. An empty name takes the free name shown.	页上的设备随其结构一起移动。名称为空时使用显示的可用名称。
@@ -3902,6 +3908,7 @@ Uses of the properties	属性的使用
 Value sets	值集
 Values (KEY=value; …)	值（KEY=值; …）
 Values separated by commas	值以逗号分隔
+Values that differ: choose the one that stays	不同的值：选择要保留的值
 Values without a property definition (free project properties, removed definitions)	无属性定义的值（自由项目属性、已删除的定义）
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	阀岛、气源处理单元和汇流板：其流体设备按位置顺序排列，以空格分隔。
 Variable	变量
@@ -3975,6 +3982,7 @@ Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
+When a symbol is placed	放置符号时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处
@@ -4278,6 +4286,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	无法在旁边保留原文件，因此不能就地转换 {}：{}。
 {} catalog parts added	已添加 {} 个目录部件
 {} cells changed	已更改 {} 个单元格
+{} cells changed, new: {}	已更改 {} 个单元格，新建：{}
+{} cells changed, new: {}, {} problems: {}	已更改 {} 个单元格，新建：{}，{} 个问题：{}
 {} cells changed, {} problems: {}	已更改 {} 个单元格，{} 个问题：{}
 {} change requests added, {} updated	已添加 {} 个变更请求，已更新 {} 个
 {} changed since mounted · {} problems	{} 个自安装后已更改 · {} 个问题

@@ -275,6 +275,19 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+Le *Type de page* peut aussi être un niveau de l'arborescence des pages, seul ou sous la structure
+(`set_page_tree`, niveau `page_type`). Les groupes portent les noms des types ; le tri des pages et la
+table des matières ignorent ce niveau.
+
+Là où un type de page est choisi (le menu d'une nouvelle page, les propriétés de la page et l'onglet
+*Modèles de page*), les types sont dans l'ordre alphabétique, chacun avec la marque *interactif* ou
+*automatique*. L'infobulle dit ce que fait un type : si ses pages sont analysées, connectent
+automatiquement, sont créées à partir d'un rapport ou ne contiennent qu'un dessin. Les types du projet
+(commande `define_page_type`) se trouvent parmi les types intégrés : tous pour une nouvelle page, ceux
+basés sur le type de son genre pour une page ou un modèle de page. Un modèle de page garde son type pour
+les pages créées à partir de lui (commande `set_page_template_type`). `list_pages` donne le type de chaque
+page et indique si la page est analysée.
+
 **Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
 les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
 l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
@@ -360,6 +373,12 @@ sur de nombreuses pages montre la page suivante et la précédente au lieu d'une
 liste. Si le conducteur arrive en plusieurs points de la page suivante, le point sortant
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
+
+*Points de ce nom* dans l'onglet *Affichage* d'un point d'interruption liste les points de son nom dans leur ordre, en montre un d'un
+clic et les déplace vers le haut et le bas : l'ordre décide des paires, de la source de l'étoile et du parcours de la chaîne. Sans ordre
+manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point placé plus tard vient après ceux
+triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
+`list_interruption_points`, `sort_interruption_points`.
 
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}`,
@@ -624,6 +643,10 @@ tournent avec une sélection pivotée ; l'import DXF / DWG conserve la rotation,
 l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eux aussi un
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
+
+*Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
+les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
+de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
 
 *Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
 appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
@@ -1014,6 +1037,12 @@ Les noms de produits, références et autres textes qui restent tels quels vont 
 dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une série. Un texte
 de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
 n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
+
+*Ce qui est traduit*, dans la même fenêtre, active et désactive des genres de textes entiers,
+comme les textes de fonction, les textes libres ou une propriété traduite, et les textes sur les
+pages d'un type, comme les pages graphiques. Ce qui n'est pas coché reste dans la langue source
+sur les pages et dans la sortie de chaque langue, et n'est pas signalé comme manquant. Ses
+traductions restent dans le dictionnaire.
 
 Une partie du projet se traduit par ses pages (ou une section de travail) dans la même fenêtre :
 *Aperçu de la traduction* cherche les textes ouverts dans le dictionnaire système, demande le

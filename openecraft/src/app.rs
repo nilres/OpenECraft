@@ -209,6 +209,8 @@ pub struct App {
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// What does not go together when the dialog merges two devices, and the values chosen.
+    device_merge: openecraft_panes::app::device_merge_ui::MergeConflicts,
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     /// The dialog with the function texts of a device.
@@ -807,6 +809,7 @@ impl App {
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            device_merge: Default::default(),
             new_device: None,
             function_texts: None,
             rename_cable: None,
@@ -1767,6 +1770,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
@@ -1813,6 +1817,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
@@ -2178,13 +2183,24 @@ impl App {
     // ------------------------------------------------------------------ pages
 
     fn add_page(&mut self, kind: PageKind) {
+        self.add_page_of(kind, "");
+    }
+
+    /// Adds a page of kind `kind` and the page type `key` (empty: the built-in one) after the page shown.
+    fn add_page_of(&mut self, kind: PageKind, key: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
-        let defaults = self.shell.mounting_defaults.clone();
+        let mounting_defaults = self.shell.mounting_defaults.clone();
+        let model_defaults = self.shell.model_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
             if matches!(kind, PageKind::Mounting(_)) {
-                prj.pages[page].mounting_defaults = defaults;
+                prj.pages[page].mounting_defaults = mounting_defaults;
+            } else if matches!(kind, PageKind::Model(_)) {
+                prj.pages[page].model.defaults = model_defaults;
+            }
+            if !key.is_empty() {
+                prj.pages[page].type_key = prj.type_key_for(kind, key, &prj.pages[page].name, &prj.pages[page].symbols)?;
             }
             Ok(())
         }) {

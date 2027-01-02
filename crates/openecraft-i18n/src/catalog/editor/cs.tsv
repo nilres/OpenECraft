@@ -709,6 +709,7 @@ Connection classes	Třídy spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
+Connection points both have: {}	Připojovací body, které mají oba: {}
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
@@ -750,7 +751,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Zkopíruje symboly pluginů do knihovny projektu, kde je nabízí Centrum vkládání; projekt je pak kreslí bez pluginů
 Copies to {}	Zkopíruje do {}
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
-Copy	Kopírovat
 Copy / cut / paste (devices get new tags)	Kopírovat / vyjmout / vložit (přístroje dostanou nová označení)
 Copy as a new machine	Kopírovat jako nový stroj
 Copy as new	Kopírovat jako nové
@@ -939,6 +939,7 @@ Device markers	Štítky přístrojů
 Device number	Číslo zařízení
 Device numbering	Číslování přístrojů
 Device numbering…	Číslování přístrojů…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Číslování přístrojů… přidělí těmto přístrojům označení později. Svorky, konektory, karty PLC, boxy zařízení a umístěné artikly dostanou označení vždy.
 Device properties	Vlastnosti přístroje
 Device selection	Výběr přístroje
 Device tags ({} of {} change)	Označení přístrojů (změní se {} z {})
@@ -960,6 +961,7 @@ Devices placed: {}, no room here for {}	Umístěné přístroje: {}, není zde m
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Přístroje bez symbolu: s označením, artiklem a popisem, jeden nebo číslovaná řada, k pozdějšímu umístění z panelu Přístroje
+Devices without a tag too	Také přístroje bez označení
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
 Dew point	Rosný bod
 Diameter	Průměr
@@ -1014,7 +1016,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	I vyřízené
 Done.	Hotovo.
 Door (front)	Dveře (přední strana)
-Door (inside)	Dveře (vnitřní strana)
 Door NC data (DWG)	Data NC dveří (DWG)
 Door NC data (DXF)	Data NC dveří (DXF)
 Door clearance	Volný prostor u dveří
@@ -1354,7 +1355,6 @@ Full screen	Celá obrazovka
 Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
-Function texts	Texty funkcí
 Function texts of the device…	Texty funkcí přístroje…
 Function texts of {}	Texty funkcí: {}
 Function {}	Funkce {}
@@ -1388,6 +1388,7 @@ Generator junction box	Generátorová přípojková skříň
 Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
+Give a tag to be numbered later (-K1?)	Přidělit označení k pozdějšímu očíslování (-K1?)
 Give new ID	Přidělit nové ID
 Give these pages the next free numbers	Dát těmto stránkám další volná čísla
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
@@ -1731,6 +1732,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
+Leave the device without a tag	Ponechat přístroj bez označení
 Left / top edge	Levý / horní okraj
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
@@ -1853,6 +1855,7 @@ Made by hand, as the machining strategy says: {}	Dělá se ručně, jak říká 
 Made by machine	Dělá se strojem
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
+Main part: {} stays, {} becomes a further part	Hlavní artikl: {} zůstává, {} se stane dalším artiklem
 Main working window	Hlavní pracovní okno
 Make main terminals	Změnit na hlavní svorky
 Make ordinary terminals	Změnit na běžné svorky
@@ -2039,6 +2042,7 @@ New page	Nová stránka
 New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
+New page of type {}	Nová stránka typu {}
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
 New partition	Nová přepážka
 New plate on stand-offs	Nová deska na distančních sloupcích
@@ -2175,6 +2179,7 @@ No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčlen�
 No symbol found	Nenalezen žádný symbol
 No symbol found. Change the search or switch a filter off.	Nebyl nalezen žádný symbol. Změňte hledání nebo vypněte filtr.
 No symbol that can be replaced is placed in the project.	V projektu není umístěn žádný symbol, který lze nahradit.
+No tag	Bez označení
 No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: nejprve umístěte svorky do schématu.
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
 No voltage: no source reaches this wire	Bez napětí: k tomuto vodiči nedosáhne žádný zdroj
@@ -2251,6 +2256,7 @@ Number of uses	Počet použití
 Number pins	Očíslovat piny
 Number prefix	Předpona čísla
 Number terminals	Očíslovat svorky
+Number the device	Očíslovat přístroj
 Number the pages with every generation	Číslovat stránky při každém vytvoření
 Number the parts	Očíslovat artikly
 Number wires	Očíslovat vodiče
@@ -2518,7 +2524,6 @@ Parts store	Kmen artiklů
 Parts with functions: the device gets the part, its first function is placed.	Artikly s funkcemi: přístroj dostane artikl, jeho první funkce se umístí.
 Parts without a device ({})	Artikly bez přístroje ({})
 Parts: {}	Artikly: {}
-Paste	Vložit ze schránky
 Paste and keep tags	Vložit a ponechat označení
 Paste pages adapted	Vložit stránky s úpravou
 Paste pages adapted…	Vložit stránky s úpravou…
@@ -3578,6 +3583,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dny zleva doprava, hodiny každého zdola nahoru, v barvách průměrné osvětlenosti přes pracovní rovinu; čáry vyznačují hodiny využití
 The definition was changed meanwhile: Save replaces that version	Definice se mezitím změnila: Uložit nahradí tuto verzi
 The description and the values of the existing device stay; only missing ones are filled in.	Popis a hodnoty existujícího přístroje zůstanou; doplní se jen chybějící.
+The device has {} main functions afterwards	Přístroj bude mít poté hlavních funkcí: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Přístroj nebo odbočná krabice obvodu, ze které vede kabel dalšího přístroje: tam se obvod větví
 The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of a page move along with its structure. An empty name takes the free name shown.	Přístroje stránky se přesunou s její strukturou. Prázdný název převezme zobrazený volný název.
@@ -4019,6 +4025,7 @@ Uses of the properties	Použití vlastností
 Value sets	Sady hodnot
 Values (KEY=value; …)	Hodnoty (KEY=hodnota; …)
 Values separated by commas	Hodnoty oddělené čárkami
+Values that differ: choose the one that stays	Rozdílné hodnoty: vyberte tu, která zůstane
 Values without a property definition (free project properties, removed definitions)	Hodnoty bez definice vlastnosti (volné vlastnosti projektu, odebrané definice)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilové terminály, jednotky úpravy vzduchu a rozvodové bloky: jejich tekutinové přístroje v pořadí míst, oddělené mezerami.
 Variable	Proměnná
@@ -4093,6 +4100,7 @@ Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys · tažení rohu hranice pozemku
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kolečko: zoom · pravé tlačítko: zrušit · grafika se přichytává na 0,5 mm, přípojné body na rastr 4 mm
+When a symbol is placed	Při umístění symbolu
 When it differs from the page	Pokud se liší od stránky
 Where	Poloha
 Where it is on its way; drag to put it there by hand	Kde se na své dráze nachází; tažením jej tam nastavíte ručně
@@ -4407,6 +4415,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nelze převést na místě, protože jeho originál nelze zachovat vedle: {}.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
+{} cells changed, new: {}	Změněné buňky: {}, nové: {}
+{} cells changed, new: {}, {} problems: {}	Změněné buňky: {}, nové: {}, problémy ({}): {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
 {} change requests added, {} updated	Požadavky na změnu: přidáno {}, aktualizováno {}
 {} changed since mounted · {} problems	Změněno od montáže: {} · problémy: {}

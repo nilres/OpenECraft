@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Een ga
 A connection needs two different connection points	Een verbinding heeft twee verschillende aansluitpunten nodig
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Een voorwaarde zegt hoe twee elementen van een kast ten opzichte van elkaar liggen. Elementen kunnen ervan weg worden geschoven: niets volgt vanzelf. Oplossing: schuif de elementen terug, wijzig de waarde van de voorwaarde of verwijder haar.
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
+A device cannot join itself	Een apparaat kan niet met zichzelf worden samengevoegd
 A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
 A new page type needs the built-in type it is based on: {}	Een nieuw paginatype heeft het ingebouwde type nodig waarop het gebaseerd is: {}
@@ -81,6 +82,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Toe
 Allowed values separated by commas (empty: any value)	Toegestane waarden, gescheiden door komma's (leeg: elke waarde)
 Also create a bus cable for every connection without cable	Ook een buskabel maken voor elke verbinding zonder kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Geef ook de daglichtautonomie en de zonuren in elk punt van het raster
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Ook de apparaten zonder aanduiding er een geven (hun hoofdfuncties op schemapagina's), ook met only_open
 Also give the illuminance at every point of the grid	Geef ook de verlichtingssterkte in elk punt van het raster
 Also properties without a value	Ook eigenschappen zonder waarde
 Also remove entries the project no longer uses	Ook items verwijderen die het project niet meer gebruikt
@@ -100,9 +102,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
 Another machine id (snake_case) than the one of the file, to have both	Een ander machine-id (snake_case) dan dat van het bestand, om beide te hebben
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Vraagt een eigenschapseditor naar een object: de waarden die hij aanbiedt, de velden van zijn dialoogvenster of de waarde van de opgegeven velden. Wijzigt niets: set_properties schrijft de waarde
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	Aspecten en page_type gescheiden door komma's, bijv. page_type,function,location,document; leeg: één niveau per pagina-aanduiding
 Aspects separated by commas, e.g. function,location	Aspecten gescheiden door komma's, bijv. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecten gescheiden door komma's, bijv. function,location,document (document: de documentsoort & van de pagina-aanduiding; weglaten verwijdert de codes ervan)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecten gescheiden door komma's, bijv. function,location,document; leeg: één niveau per pagina-aanduiding
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Wijst een functiedefinitie toe aan een geplaatst symbool (benamingen en schema worden overgenomen)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Wijst een artikel toe aan een apparaat (uit het project, de ingebouwde catalogus of de artikelserver)
 Asynchronous motors add to the short-circuit current	Asynchrone motoren dragen bij aan de kortsluitstroom
@@ -557,6 +559,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Geeft een gebouw een bliksembeveiliging of wijzigt die: de klasse, het aantal afleidingen en het artikel van de geleiders; opvanggeleiders op de nokken en hoekkepers (een maas op platte daken), afleidingen met meetverbindingen naar de aardelektroden; of verwijdert die
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Geeft een kast de montagevlakken, het oppervlak van de montageplaat en de instellingen van elementen (bevestiging, boorpatroon, botsingsklasse, afgesloten en voorkeurskabelgoten) die een andere kast heeft en die zij mist; er komt geen element bij en wat met de hand te doen blijft, staat in open
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Geeft een pagina een type op basis van het ingebouwde type van haar soort; een grafisch type wordt geweigerd voor een pagina met functies
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Geeft een paginasjabloon van het project een paginatype op basis van het ingebouwde type van zijn soort, voor de pagina's die ermee worden gemaakt; een grafisch type wordt geweigerd voor een sjabloon met functies
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Geeft een artikel van het project de lichtverdeling van zijn fabrikant uit de tekst van een EULUMDAT-bestand (.ldt) of IES-bestand (.ies), of neemt die weg; de verlichtingsberekening gebruikt die voor elk armatuur met dit artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Geeft een raam in een wand of een dakraam – of elk raam van een ruimte – een zonwering voor het daglicht op een moment, of wijzigt die die het heeft: een doek met het aandeel van het licht dat het doorlaat en het aandeel dat openingen zijn, of lamellen met hun breedte, afstand, kanteling en reflectiefactor, en hoe ver die is neergelaten. Een nieuwe zonwering is helemaal omlaag. Het deel van een raam dat de zonwering bedekt laat zon en hemel alleen door zoals de zonwering dat doet en verstrooit de rest van wat de zonwering doorlaat in de ruimte; de daglichtfactor wordt zonder zonwering berekend
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Geeft het gebied dat bij een klem begint een klemartikel, dat eenmaal telt en waarvan de functiesjablonen door de klemmen van het gebied in de volgorde van de strook worden gevuld, nooit door een van het volgende gebied; de klem wordt een hoofdklem. get_strip toont de gebieden met de nog vrije sjablonen en de klemmen zonder sjabloon
@@ -848,6 +851,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Geeft de updateschema's van macro's: welke macrokaders update_macro en update_macro_boxes met een schema nemen, op hoeveel kaders de namen passen, de namen die niets in het project heeft en de norm waaruit het komt (general: dat van het project)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Somt de gebruiken op die een ruimte voor de verlichtingsberekening kan hebben, met de verlichtingssterkte (lx), de gelijkmatigheid en de limiet van de verblindingswaarde (UGR) die elk vraagt
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Toont de weergaven (navigators en lijsten van objecten, ingebouwd, van plugins en van het project): naam voor run_view, titel en invoeren
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Toont wat niet samengaat wanneer een apparaat bij een ander komt (rename_device met merge): verschillende waarden van een eigenschap, twee hoofdartikelen of hoofdfuncties, aansluitpuntaanduidingen die beide hebben. Wijzigt niets
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Toont wat de schakeling in de simulatie beweegt: de bewegingen van het project en de bewegingen die voor de cilinders van het fluïdschema zijn aangemaakt, met de apparaten die ze bewegen en hun positieschakelaars
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Somt op wat de verlichtingsberekening van de ruimtes weet: gebruik, vereiste verlichtingssterkte (lx), gelijkmatigheid, werkvlak, reflectiefactoren en de armaturen met hun plaats in de plattegrond van de ruimte (x, z in mm), hoogte boven de vloer, lichtstroom (lm), vermogen (W) en waar hun lichtverdeling vandaan komt (file, flux: alleen de lichtstroom is bekend, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Toont waar een apparaat voorkomt: zijn symbolen op pagina's en zijn elementen in de kastopbouw, elk met zijn weergavetype (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1203,8 +1207,6 @@ Page of the target: full (default) or local (number within the section if both p
 Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page the copies go to (default: the same page)	Pagina waarop de kopieën komen (standaard: dezelfde pagina)
 Page to move it to (default: its page)	Pagina waarnaar het wordt verplaatst (standaard: zijn eigen pagina)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
-Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
 Page {} is not among the pages to copy	Pagina {} hoort niet bij de te kopiëren pagina's
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Pagina's waarvan het nummer in de nieuwe structuur in gebruik is, krijgen daar het volgende vrije; anders wordt het verplaatsen geweigerd (standaard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)
@@ -1651,6 +1653,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stuk: richting van de steel; brug: zijde waar de verbinding vandaan komt (left, right, up of down)
 Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens het formaat aanduiden (standaard uit: letter & n)
+Tag of the device it joins	Aanduiding van het apparaat waar het bij komt
+Tag of the device that joins	Aanduiding van het apparaat dat erbij komt
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Aanduiding van het eerste apparaat; het laatste nummer wordt doorgeteld (standaard: de volgende vrije aanduiding met de letters van het artikel)
 Tag of the other device	Aanduiding van het andere apparaat
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
@@ -1824,6 +1828,7 @@ The standard; empty takes the pin back	De norm; leeg haalt het vastzetten terug
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbool {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbool {} van norm {} wordt met het programma meegeleverd: kopieer het naar het project (copy_symbol_to_project), wijzig de kopie en kopieer die naar de norm met as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	De aanduiding van een symbool dat zonder opgegeven aanduiding wordt geplaatst: number (de volgende, standaard), later (-K1?, later te nummeren) of empty (geen; klemmen, stekkers, PLC-kaarten, apparaatboxen en geplaatste artikelen worden toch genummerd)
 The text has no ladder rungs: give rungs	De tekst heeft geen ladderrungen: geef rungs op
 The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	De tekst die in elke invoer van de weergave is getypt, op naam, bijv. {\"text\": \"K1\"}
@@ -1953,6 +1958,7 @@ Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)
 Unknown units: {} (mm, in or fraction)	Onbekende eenheden: {} (mm, in of fraction)
 Unknown usage {}: use used, unused or deprecated	Onbekend gebruik {}: gebruik used, unused of deprecated
+Unknown value for insertion: {} (number, later or empty)	Onbekende waarde voor insertion: {} (number, later of empty)
 Unknown value for per: {} (connection or wire)	Onbekende waarde voor per: {} (connection of wire)
 Unknown vertical anchor: {}	Onbekend verticaal ankerpunt: {}
 Unknown way of opening: {}	Onbekende manier van openen: {}
@@ -2014,6 +2020,7 @@ Wires crossing without connection: none, arc, bridge or gap	Draden die elkaar kr
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Draden die te dun zijn voor hun beveiliging en de spanningsval van de kabels (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding naartoe loopt, <symbool-id>:<pinindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding begint, <symbool-id>:<pinindex>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Met merge: de sleutels van de eigenschappen (list_merge_conflicts) waarvan de waarden van het toegevoegde apparaat worden overgenomen, in plaats van die van het bestaande
 With pages for every group: one page without rows while no group has any (default false)	Met pagina's voor elke groep: één pagina zonder rijen zolang geen groep er heeft (standaard false)
 With sort_connected also the PE terminals (default: they stay where they are)	Met sort_connected ook de PE-klemmen (standaard: ze blijven waar ze zijn)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Met structure different alleen de afwijkende aspecten van de doelpagina: +CAB2/3.4 (standaard false)
@@ -2092,6 +2099,8 @@ scale, scale_round or keep	scale, scale_round of keep
 sequential, page_column, potential or format	sequential, page_column, potential of format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium of plastic
 source, target or none	source (bron), target (doel) of none (geen)
+take is a list of property keys	take is een lijst met eigenschapssleutels
+take needs merge	take vereist merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link of quantity (standaard text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt of it
 too long	te lang

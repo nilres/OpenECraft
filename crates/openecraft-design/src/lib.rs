@@ -18,6 +18,7 @@ pub mod conndef;
 pub mod core_order;
 pub mod core_rules;
 pub mod device_boxes;
+pub mod device_merge;
 pub mod drawn_jumpers;
 pub mod dxf_header;
 pub mod electrical;
