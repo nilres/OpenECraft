@@ -497,6 +497,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	Filtr funkčního přiřazení (==)
 Furniture: its id as list_lighting shows it	Nábytek: jeho id, jak ho zobrazuje list_lighting
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Další stránky pro makro s více stránkami v pořadí, v jakém se vkládají za page: názvy stránek oddělené čárkami (ne s ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Další parametry exportu jako název=hodnota, oddělené čárkou (viz list_exports), např. harness=-WH1
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
@@ -512,6 +513,7 @@ Give a device tag or a part number	Zadejte označení přístroje nebo číslo d
 Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
+Give either ids or pages: a macro of several pages holds them whole	Zadejte buď ids, nebo pages: makro s více stránkami je obsahuje celé
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
 Give only one of {}	Zadejte jen jedno z {}

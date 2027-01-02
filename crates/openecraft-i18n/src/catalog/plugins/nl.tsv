@@ -497,6 +497,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	Filter functionele toewijzing (==)
 Furniture: its id as list_lighting shows it	Meubilair: zijn id zoals list_lighting het toont
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Verdere pagina's voor een macro van meerdere pagina's, in de volgorde waarin ze na page worden ingevoegd: paginanamen gescheiden door komma's (niet met ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
@@ -512,6 +513,7 @@ Give a device tag or a part number	Geef een apparaataanduiding of een artikelnum
 Give a macro box, the name of a macro or all	Geef een macrokader, de naam van een macro of alle op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
+Give either ids or pages: a macro of several pages holds them whole	Geef ids of pages op: een macro van meerdere pagina's bevat ze volledig
 Give either view or definition	Geef view of definition op, niet beide
 Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
 Give only one of {}	Geef slechts een van {} op

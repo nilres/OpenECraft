@@ -1751,6 +1751,7 @@ Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} inserted as page {}	Макрос {} вставлен как лист {}
+Macro {} inserted as {} pages, the first is {}	Макрос {} вставлен, листов: {}, первый: {}
 Macro {} saved	Макрос {} сохранён
 Macro, page or state	Макрос, страница или состояние
 Macros ({})	Макросы ({})
@@ -3021,6 +3022,7 @@ Settings scheme (JSON)	Схема настроек (JSON)
 Settings taken over: {}	Приняты настройки: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Настройки, затем раздел строк для каждого шага программы. Имена в фигурных скобках заменяются; прописными буквами записывается и текст.
 Settings…	Настройки…
+Several pages marked in the page list become one macro	Несколько листов, отмеченных в списке листов, становятся одним макросом
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести объекты, и перетащите их снова.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести лист, и перетащите лист снова.
 Shade every second row	Затенять каждую вторую строку
@@ -4425,6 +4427,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Изображение
 ➕ Insert (click into the page)	➕ Вставить (щёлкните на листе)
 ➕ Insert as new page	➕ Вставить как новый лист
+➕ Insert as new pages	➕ Вставить как новые листы
 ➕ Label	➕ Надпись
 ➕ Line	➕ Линия
 ➕ Place property	➕ Разместить свойство

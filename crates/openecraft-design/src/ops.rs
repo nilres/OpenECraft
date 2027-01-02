@@ -1791,8 +1791,8 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     };
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
-    let b = clip.bounds();
-    if !b.is_valid() {
+    // The pages of a macro can have cables without a symbol ([`paste_pages`]).
+    if !clip.bounds().is_valid() && (clip.anchor.is_none() || clip.cables.is_empty()) {
         return Pasted::default();
     }
     let library_keys = paste_symbol_definitions(prj,clip);
@@ -1838,23 +1838,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
     // Structure boxes first: the symbols take the structure of the place they land.
-    for x in &clip.structure_boxes {
-        let mut x = x.clone();
-        let old = x.id;
-        x.id = prj.new_id();
-        x.a = x.a + d;
-        x.b = x.b + d;
-        new_ids.push((old, x.id));
-        prj.pages[page_i].structure_boxes.push(x);
-    }
-    for x in &clip.regions {
-        let mut x = x.clone();
-        let old = x.id;
-        x.id = prj.new_id();
-        x.polygon.iter_mut().for_each(|q| *q = *q + d);
-        new_ids.push((old, x.id));
-        prj.pages[page_i].regions.push(x);
-    }
+    paste_structure_boxes(prj, page_i, clip, d, &mut new_ids);
     let joins = joined_plugs(prj, clip, &source, &target);
     // The devices that have a main function: with their tags kept, a pasted one joins them as an auxiliary one.
     let mut led: BTreeSet<String> = match tags {
@@ -1952,6 +1936,74 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     let mut renamed: Vec<(String, String)> = rename.into_iter().filter(|(from, to)| from != to).collect();
     renamed.sort();
     Pasted { items: new_ids.iter().map(|(_, id)| *id).collect(), ids: new_ids.into_iter().collect(), renamed }
+}
+
+/// Pastes the structure boxes and regions of the clip, moved by `d`.
+fn paste_structure_boxes(prj: &mut Project, page_i: usize, clip: &Clip, d: P, new_ids: &mut Vec<(u64, u64)>) {
+    for x in &clip.structure_boxes {
+        let mut x = x.clone();
+        let old = x.id;
+        x.id = prj.new_id();
+        x.a = x.a + d;
+        x.b = x.b + d;
+        new_ids.push((old, x.id));
+        prj.pages[page_i].structure_boxes.push(x);
+    }
+    for x in &clip.regions {
+        let mut x = x.clone();
+        let old = x.id;
+        x.id = prj.new_id();
+        x.polygon.iter_mut().for_each(|q| *q = *q + d);
+        new_ids.push((old, x.id));
+        prj.pages[page_i].regions.push(x);
+    }
+}
+
+/// Pastes the drawings `clips` where they are, each on a page of its own: the empty ones without a structure from
+/// `first` on, which take that of their drawing. What is drawn on several of them (a device and its contacts, a strip, a
+/// plug, a cable) stays one: it gets one new tag if the project has its tag already. The project data of all of them is in
+/// the first drawing, and their tags are complete, also in a structure box.
+pub(crate) fn paste_pages(prj: &mut Project, first: usize, clips: &[Clip]) {
+    let Some(data) = clips.first() else { return };
+    // The symbols as one clip without a structure, which leaves the complete tags as they are.
+    let all = Clip {
+        anchor: Some(P::default()),
+        assignment: String::new(),
+        function: String::new(),
+        installation: String::new(),
+        location: String::new(),
+        other: String::new(),
+        product: String::new(),
+        symbols: clips.iter().flat_map(|c| &c.symbols).cloned().collect(),
+        wires: Vec::new(),
+        texts: Vec::new(),
+        shapes: Vec::new(),
+        dimensions: Vec::new(),
+        images: Vec::new(),
+        conn_defs: Vec::new(),
+        cable_defs: Vec::new(),
+        junctions: Vec::new(),
+        structure_boxes: Vec::new(),
+        regions: Vec::new(),
+        ..data.clone()
+    };
+    let renamed: HashMap<String, String> = paste_mapped(prj, first, &all, P::default()).renamed.into_iter().collect();
+    let none = crate::structure::Dt::default();
+    let cable_tags: HashMap<String, String> = all.cables.iter().filter(|c| !c.tag.is_empty()).map(|c| {
+        let tag = none.complete(&c.tag);
+        (c.tag.clone(), renamed.get(&tag).cloned().unwrap_or(tag))
+    }).collect();
+    // A paste adds the symbols in the order of the clip.
+    let mut symbols = std::mem::take(&mut prj.pages[first].symbols).into_iter();
+    for (page_i, clip) in (first..).zip(clips) {
+        let page = &mut prj.pages[page_i];
+        clip.structure().apply_to(page);
+        page.symbols = symbols.by_ref().take(clip.symbols.len()).collect();
+        let mut new_ids = Vec::new();
+        paste_structure_boxes(prj, page_i, clip, P::default(), &mut new_ids);
+        paste_drawing_items(prj, page_i, clip, P::default(), &cable_tags, &mut new_ids);
+    }
+    prj.sync_device_ids();
 }
 
 /// The further placements among the pasted symbols belong to the pasted function, whose device tag they take; without

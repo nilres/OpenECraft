@@ -1419,7 +1419,10 @@ comme lors de son placement dans l'éditeur ; une macro d'une page entière est 
 page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
 page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
 articles qu'elle utilise, sans modifier le projet. `handle_x` et `handle_y` (mm sur cette page, les deux ou aucun) définissent sa poignée
-d'insertion, le point placé en `x` / `y` ; la macro la garde dans `clip.anchor`, absent sans poignée.
+d'insertion, le point placé en `x` / `y` ; la macro la garde dans `clip.anchor`, absent sans poignée. `pages` (noms de pages séparés par des
+virgules, pas avec `ids`) fait une macro de `page` et de ces pages : son `kind` est `Pages`, et `pages` contient les suivantes (`clip`,
+`page_description`, `representation`), dont les données de projet sont dans le `clip` de la première. `insert_macro` les insère toutes et
+les nomme dans `pages`, sans boîte de macro.
 
 Une macro peut contenir plusieurs types de représentation (`representations`) :
 multifilaire (ses propres éléments si `representation` ne nomme pas un autre type),

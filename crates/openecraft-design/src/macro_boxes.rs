@@ -345,6 +345,7 @@ pub fn updated(prj: &Project, lib: &MacroLibrary, page: usize, b: &MacroBox) -> 
 /// hand. Nothing changes when the macro does not take the values of the box. Gives whether data entered at the box were
 /// replaced ([`take_data`]).
 fn update_box(prj: &mut Project, lib: &MacroLibrary, pi: usize, b: &MacroBox, m: &Macro, was: &[openecraft_parts::Shared<Macro>], held: &BTreeSet<u64>) -> Result<bool, String> {
+    m.one_drawing()?;
     let same = source(m) == b.source && m.data.other_version(&b.data);
     if m.is_class() {
         if !same {
@@ -709,6 +710,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     if let Some(kept) = crate::macros::kept(prj, &b.name).filter(|_| lib.get(&b.name).is_none()) {
         lib.upsert(kept.clone());
     }
+    lib.get(&b.name).map_or(Ok(()), Macro::one_drawing)?;
     let known = lib.get(&b.name).is_some();
     // The box shows the macro's own items, not those of a further type.
     let own = lib.get(&b.name).is_none_or(|old| b.representation.is_empty() || b.representation == old.representation_key());

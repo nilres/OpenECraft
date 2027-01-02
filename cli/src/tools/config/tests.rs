@@ -155,6 +155,12 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     assert!(listed.to_string().contains(r#""reference":"D-17""#) && listed.to_string().contains(r#""version":"1.1""#), "{listed}");
     assert_eq!((b["new_macro"].as_bool(), b["replaced"].as_bool()), (Some(false), Some(false)));
     run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Feeder" })).unwrap();
+    let further = s.project().unwrap().pages[2].name.clone();
+    let both = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "pages": further, "name": "Both" })).unwrap();
+    assert_eq!(both["kind"], "pages");
+    let listed = run(&mut s, "list_macros", json!({ "macros": path })).unwrap();
+    assert!(listed["macros"].as_array().unwrap().iter().any(|m| m["name"] == "Both" && m["pages"] == 2), "{listed}");
+    run(&mut s, "delete_macro", json!({ "macros": path, "name": "Both" })).unwrap();
     assert!(run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Motor" })).unwrap_err().contains("Motor"));
     assert!(run(&mut s, "save_macro", json!({ "macros": path, "page": "nope", "name": "X" })).is_err());
 

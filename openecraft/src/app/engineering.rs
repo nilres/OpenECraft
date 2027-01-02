@@ -19,16 +19,26 @@ use openecraft_panes::app::engineering::steps::{self, Open, Step};
 mod representations;
 
 impl App {
-    /// Opens the save dialog for the selection (window macro) or the page (page macro).
-    pub(super) fn save_as_macro(&mut self, whole_page: bool) {
+    /// Opens the save dialog for the selection (window macro) or the page (page macro), with pages marked in the page
+    /// list for all of them.
+    pub(super) fn save_as_macro(&mut self, ctx: &egui::Context, whole_page: bool) {
         let items = self.editor.items(&self.session.prj, self.session.page);
-        let page = &self.session.prj.pages[self.session.page];
         let m = if whole_page {
-            macros::capture(&self.session.prj, self.session.page, None, &page.description)
+            let mut pages = self.chosen_pages();
+            if pages.is_empty() {
+                pages.push(self.session.page);
+            }
+            macros::capture_pages(&self.session.prj, &pages, &self.session.prj.pages[pages[0]].description)
         } else {
             macros::capture(&self.session.prj, self.session.page, Some(&items), "")
         };
-        let Ok(mut m) = m else { return };
+        let mut m = match m {
+            Ok(m) => m,
+            Err(e) => {
+                self.notify_warning(ctx, e);
+                return;
+            }
+        };
         m.data.source_project.clone_from(&self.session.prj.info.name);
         self.editor.macro_handle = None;
         self.eng.saving = Some(m);
@@ -46,7 +56,7 @@ impl App {
 
     /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
     pub(super) fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
-        if m.kind == MacroKind::Page {
+        if m.is_page() {
             let page = self.session.page;
             match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
                 Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
@@ -88,7 +98,12 @@ impl App {
 
     fn macro_page_inserted(&mut self, ctx: &egui::Context, m: &Macro, at: usize) {
         self.goto_page(at, 0);
-        self.notify(ctx, tr_fmt!("Macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+        let page = &self.session.prj.pages[at].name;
+        let text = match m.pages.len() {
+            0 => tr_fmt!("Macro {} inserted as page {}", m.name, page),
+            n => tr_fmt!("Macro {} inserted as {} pages, the first is {}", m.name, n + 1, page),
+        };
+        self.notify(ctx, text);
     }
 
     fn window_macro_ready(&mut self, ctx: &egui::Context, m: Macro) {
@@ -158,7 +173,11 @@ impl App {
         let (mut save, mut cancel, mut pick) = (false, false, false);
         let (window, esc) = self.dialogs.window(ctx, tr("Save as macro"), "save_macro", None);
         window.resizable(false).show(ctx, |ui| {
-            ui.label(if m.kind == MacroKind::Page { tr_fmt!("Whole page: {}", m.summary()) } else { tr_fmt!("Selection: {}", m.summary()) });
+            ui.label(match m.kind {
+                MacroKind::Window => tr_fmt!("Selection: {}", m.summary()),
+                MacroKind::Page => tr_fmt!("Whole page: {}", m.summary()),
+                MacroKind::Pages => m.summary(),
+            });
             egui::Grid::new("savemacro").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut m.name);
@@ -226,7 +245,7 @@ impl App {
     pub(super) fn macros_asked(&mut self, ctx: &egui::Context, out: MacrosOut) {
         out.refused.into_iter().for_each(|e| self.notify_warning(ctx, e));
         if let Some(whole_page) = out.save {
-            self.save_as_macro(whole_page);
+            self.save_as_macro(ctx, whole_page);
         }
         if let Some((i, key)) = out.take {
             self.add_macro_representation(ctx, i, key);

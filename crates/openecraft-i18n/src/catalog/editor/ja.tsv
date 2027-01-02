@@ -1706,6 +1706,7 @@ Macro boxes ({})	マクロボックス ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	マクロはプロジェクトにのみ保存されました。General に固定されており、マクロライブラリには同じ名前の別のマクロがあります
 Macro saved to the library	マクロをライブラリに保存しました
 Macro {} inserted as page {}	マクロ {} をページ {} として挿入しました
+Macro {} inserted as {} pages, the first is {}	マクロ {} を {} ページとして挿入しました。最初のページは {} です
 Macro {} saved	マクロ {} を保存しました
 Macro, page or state	マクロ、ページまたは状態
 Macros ({})	マクロ ({})
@@ -2935,6 +2936,7 @@ Settings scheme (JSON)	設定スキーム (JSON)
 Settings taken over: {}	設定を取り込みました: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	設定の後に、プログラムの各ステップの行のセクションが続きます。波括弧内の名前は置き換えられます。大文字で書くとテキストも大文字になります。
 Settings…	設定…
+Several pages marked in the page list become one macro	ページ一覧で選択した複数のページは 1 つのマクロになります
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	ポインターの下に複数のウィンドウがあります。オブジェクトをドロップするウィンドウをクリックしてから、もう一度ドラッグしてください。
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	ポインターの下に複数のウィンドウがあります。ページをドロップするウィンドウをクリックしてから、もう一度ページをドラッグしてください。
 Shade every second row	1 行おきに色を付ける
@@ -4296,6 +4298,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ 画像
 ➕ Insert (click into the page)	➕ 挿入 (ページ内をクリック)
 ➕ Insert as new page	➕ 新しいページとして挿入
+➕ Insert as new pages	➕ 新しいページとして挿入
 ➕ Label	➕ ラベル
 ➕ Line	➕ 線
 ➕ Place property	➕ プロパティを配置

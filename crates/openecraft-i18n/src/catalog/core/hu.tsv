@@ -1191,6 +1191,7 @@ Machine number	Gépszám
 Macro {} comes from standard {}, further down the list than {}	A(z) {} makró a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
 Macro {} has version {} and version {} (page {})	A(z) {} makrónak {} és {} verziója is van ({}. oldal)
+Macro {}: a macro of several pages cannot have parameters or components	{} makró: a több oldalas makrónak nem lehetnek paraméterei vagy összetevői
 Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
@@ -2465,6 +2466,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel l
 The machine cannot be read: {}	A gép nem olvasható: {}
 The macro box has no items left	A makródoboznak nem maradt eleme
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The macro {} holds several pages: it can only be inserted as pages	A(z) {} makró több oldalt tartalmaz: csak oldalakként szúrható be
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Az alkatrész {} makrójának neve megegyezik a(z) {} szabvány egy másik makrójáéval: a makrókeretek frissítése lecserélné a rajzát
 The maintenance factor is above 0 and at most 1	A karbantartási tényező 0 fölött van és legfeljebb 1
 The matching key {} cannot be computed for {}: {}	A(z) {} párosítási kulcs nem számítható ki ehhez: {}: {}

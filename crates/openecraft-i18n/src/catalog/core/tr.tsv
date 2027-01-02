@@ -1196,6 +1196,7 @@ Machine number	Makine numarası
 Macro {} comes from standard {}, further down the list than {}	Makro {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
 Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {} sürümü var (sayfa {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: birden çok sayfalı bir makronun parametreleri veya bileşenleri olamaz
 Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
@@ -2476,6 +2477,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} m
 The machine cannot be read: {}	Makine okunamıyor: {}
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The macro {} holds several pages: it can only be inserted as pages	{} makrosu birden çok sayfa içeriyor: yalnızca sayfalar olarak eklenebilir
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Parçanın {} makrosu, {} standardındaki başka bir makroyla aynı adı taşıyor: makro kutularını güncellemek çizimini değiştirir
 The maintenance factor is above 0 and at most 1	Bakım faktörü 0'ın üzerinde ve en çok 1'dir
 The matching key {} cannot be computed for {}: {}	{} eşleştirme anahtarı {} için hesaplanamıyor: {}

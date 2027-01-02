@@ -876,6 +876,7 @@ Functional assignment filter (==)	Toiminnallisen kohdistuksen suodatin (==)
 Furniture: its id as list_lighting shows it	Kaluste: sen tunnus, kuten list_lighting sen näyttää
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
 Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is taken only when named here: the project went back to its state, or the history does not show that the source's was made from it	Muut tapauksestaan huolimatta mukaan otettavat kohteet muodossa <kind>:<key> pilkuin erotettuina (vastauksen luettelemat nimet). Kohde, jonka merkintä on uncertain, otetaan vain, kun se nimetään tässä: projekti palasi tilaansa, tai historia ei osoita, että lähteen tila on tehty siitä
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Lisäsivut usean sivun makroon siinä järjestyksessä, jossa ne lisätään sivun page jälkeen: sivujen nimet pilkuilla erotettuina (ei yhdessä ids-parametrin kanssa)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Viennin muut parametrit muodossa nimi=arvo pilkuilla erotettuina (katso list_exports), esim. harness=-WH1
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
@@ -901,6 +902,7 @@ Give at least one point; remove_control_point leads the route back to the automa
 Give at least one setting: size, bold, italic, align, angle, layer or box_width	Anna vähintään yksi asetus: size, bold, italic, align, angle, layer tai box_width
 Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerros
 Give either a page or a segment	Anna joko sivu tai segmentti
+Give either ids or pages: a macro of several pages holds them whole	Anna joko ids tai pages: usean sivun makro sisältää ne kokonaan
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
 Give either view or definition	Anna joko view tai definition
 Give either {} or {}	Anna joko {} tai {}
@@ -2084,7 +2086,6 @@ Page to move it to (default: its page)	Sivu, jolle symboli siirretään (oletus:
 Page with the items (multi_line, single_line: a page; panel_2d: a mounting layout)	Sivu, jolla kohteet ovat (multi_line, single_line: sivu; panel_2d: asennuspiirustus)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})
 Page {} holds functions, which a graphic page type does not take: {}	Sivulla {} on toimintoja, joita graafinen sivutyyppi ei ota: {}
-Page {} is no drawing	Sivu {} ei ole piirustus
 Page {} is no installation plan	Sivu {} ei ole asennussuunnitelma
 Page {} is no model view	Sivu {} ei ole mallinäkymä
 Page {} is no mounting layout	Sivu {} ei ole asennuskuva

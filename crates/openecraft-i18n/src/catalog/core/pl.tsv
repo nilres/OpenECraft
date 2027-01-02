@@ -1203,6 +1203,7 @@ Machine number	Numer maszyny
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochodzi z normy {}, niżej na liście niż {}
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersję {} (strona {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: makro z kilkoma stronami nie może mieć parametrów ani komponentów
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
@@ -2488,6 +2489,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do
 The machine cannot be read: {}	Nie można odczytać maszyny: {}
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
+The macro {} holds several pages: it can only be inserted as pages	Makro {} zawiera kilka stron: można je wstawić tylko jako strony
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} artykułu ma nazwę innego makra w normie {}: aktualizacja ramek makr zastąpiłaby jego rysunek
 The maintenance factor is above 0 and at most 1	Współczynnik utrzymania jest powyżej 0 i co najwyżej 1
 The matching key {} cannot be computed for {}: {}	Klucza dopasowania {} nie można obliczyć dla {}: {}

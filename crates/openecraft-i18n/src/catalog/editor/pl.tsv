@@ -1754,6 +1754,7 @@ Macro boxes ({})	Ramki makr ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro zapisano tylko w projekcie: jest przypięte do General, a biblioteka makr ma inne o tej nazwie
 Macro saved to the library	Zapisano makro w bibliotece
 Macro {} inserted as page {}	Makro {} wstawiono jako stronę {}
+Macro {} inserted as {} pages, the first is {}	Makro {} wstawiono, liczba stron: {}, pierwsza to {}
 Macro {} saved	Zapisano makro {}
 Macro, page or state	Makro, strona lub stan
 Macros ({})	Makra ({})
@@ -3024,6 +3025,7 @@ Settings scheme (JSON)	Schemat ustawień (JSON)
 Settings taken over: {}	Przejęto ustawienia: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ustawienia, a potem sekcja wierszy dla każdego kroku programu. Nazwy w nawiasach klamrowych są zastępowane; wielkimi literami zapisywany jest wtedy także tekst.
 Settings…	Ustawienia…
+Several pages marked in the page list become one macro	Kilka stron zaznaczonych na liście stron tworzy jedno makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego mają trafić obiekty, i przeciągnij je ponownie.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego ma trafić strona, i przeciągnij stronę ponownie.
 Shade every second row	Cieniuj co drugi wiersz
@@ -4435,6 +4437,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Obraz
 ➕ Insert (click into the page)	➕ Wstaw (kliknij na stronie)
 ➕ Insert as new page	➕ Wstaw jako nową stronę
+➕ Insert as new pages	➕ Wstaw jako nowe strony
 ➕ Label	➕ Etykieta
 ➕ Line	➕ Linia
 ➕ Place property	➕ Umieść właściwość

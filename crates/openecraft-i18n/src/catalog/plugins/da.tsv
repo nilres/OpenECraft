@@ -497,6 +497,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	Filter for funktionel tilordning (==)
 Furniture: its id as list_lighting shows it	Møbel: dets id, som list_lighting viser det
 Further device tags of the loop, separated by commas or blanks	Yderligere enhedsmærkninger for sløjfen, adskilt af kommaer eller mellemrum
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Yderligere sider til en makro med flere sider i den rækkefølge, de indsættes efter page: sidenavne adskilt af kommaer (ikke med ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
 Fuse overview	Sikringsoversigt
 Gap between devices side by side	Afstand mellem enheder side om side
@@ -512,6 +513,7 @@ Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnum
 Give a macro box, the name of a macro or all	Angiv en makroboks, navnet på en makro eller alle
 Give a macro or the name of one the project has	Angiv en makro eller navnet på en af projektets makroer
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
+Give either ids or pages: a macro of several pages holds them whole	Angiv enten ids eller pages: en makro med flere sider indeholder dem hele
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
 Give only one of {}	Angiv kun én af {}

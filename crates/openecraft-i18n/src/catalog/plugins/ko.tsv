@@ -492,6 +492,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	기능 할당 필터(==)
 Furniture: its id as list_lighting shows it	가구: list_lighting이 표시하는 ID
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	여러 페이지의 매크로를 위한 추가 페이지, page 다음에 삽입되는 순서: 쉼표로 구분한 페이지 이름 (ids와 함께 사용할 수 없음)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
@@ -507,6 +508,7 @@ Give a device tag or a part number	장치 태그 또는 부품 번호를 입력�
 Give a macro box, the name of a macro or all	매크로 박스, 매크로 이름 또는 전체를 지정하세요
 Give a macro or the name of one the project has	매크로 또는 프로젝트에 있는 매크로의 이름을 지정하십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
+Give either ids or pages: a macro of several pages holds them whole	ids 또는 pages 중 하나를 지정하십시오. 여러 페이지의 매크로는 페이지 전체를 포함합니다
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give items to add or to release	추가하거나 해제할 항목을 지정하세요
 Give only one of {}	{} 중 하나만 지정하십시오

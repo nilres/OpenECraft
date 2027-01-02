@@ -1752,6 +1752,7 @@ Macro boxes ({})	Rámečky maker ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro uloženo jen do projektu: je připnuto ke General a knihovna maker má jiné makro tohoto názvu
 Macro saved to the library	Makro uloženo do knihovny
 Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
+Macro {} inserted as {} pages, the first is {}	Makro {} vloženo, počet stránek: {}, první je {}
 Macro {} saved	Makro {} uloženo
 Macro, page or state	Makro, stránka nebo stav
 Macros ({})	Makra ({})
@@ -3022,6 +3023,7 @@ Settings scheme (JSON)	Schéma nastavení (JSON)
 Settings taken over: {}	Nastavení převzata: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Nastavení, potom oddíl řádků pro každý krok programu. Názvy ve složených závorkách se nahradí; velkými písmeny se tak zapíše i text.
 Settings…	Nastavení…
+Several pages marked in the page list become one macro	Více stránek označených v seznamu stránek se stane jedním makrem
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete objekty pustit, a přetáhněte je znovu.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete stránku pustit, a přetáhněte stránku znovu.
 Shade every second row	Stínovat každý druhý řádek
@@ -4426,6 +4428,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Obrázek
 ➕ Insert (click into the page)	➕ Vložit (klikněte do stránky)
 ➕ Insert as new page	➕ Vložit jako novou stránku
+➕ Insert as new pages	➕ Vložit jako nové stránky
 ➕ Label	➕ Popisek
 ➕ Line	➕ Čára
 ➕ Place property	➕ Umístit vlastnost

@@ -1679,6 +1679,7 @@ Macro {} has version {} and version {} (page {})	Makrolla {} on versio {} ja ver
 Macro {} is defined as a page macro and as a window macro (page {})	Makro {} on määritetty sekä sivumakroksi että ikkunamakroksi (sivu {})
 Macro {} representation {} is defined twice (page {})	Makron {} esitystapa {} on määritetty kahdesti (sivu {})
 Macro {} variant {} is defined twice (page {})	Makron {} muunnelma {} on määritetty kahdesti (sivu {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: usean sivun makrolla ei voi olla parametreja eikä komponentteja
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: optio kytkee osan sen kohteista pois päältä. Kytke se päälle makron muuttamiseksi
 Macro {}: missing on the page: {}	Makro {}: puuttuu sivulta: {}
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro on muuttunut tämän laatikon sijoittamisen jälkeen. Päivitä ensin laatikko
@@ -3577,6 +3578,7 @@ The macro is empty	Makro on tyhjä
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The macro {} contains others, which the rule does not insert and a component would	Makro {} sisältää muita makroja, joita sääntö ei lisää mutta komponentti lisäisi
 The macro {} has more than {} components with these values	Makrolla {} on näillä arvoilla yli {} komponenttia
+The macro {} holds several pages: it can only be inserted as pages	Makro {} sisältää useita sivuja: sen voi lisätä vain sivuina
 The macro {} is a part of a page: components are macros of a whole page, or macros without a drawing that only contain others	Makro {} on osa sivua: komponentit ovat koko sivun makroja tai piirustuksettomia makroja, jotka sisältävät vain muita makroja
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Osan makrolla {} on sama nimi kuin toisella makrolla standardissa {}: makrokehysten päivitys korvaisi sen piirustuksen
 The macro {} reads a value named variant, which chooses the variant of a component	Makro {} lukee variant-nimisen arvon, joka valitsee komponentin variantin

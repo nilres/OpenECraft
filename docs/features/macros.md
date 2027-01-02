@@ -78,6 +78,13 @@ belongs to the variant, stays when a macro box is saved back, and is the point `
 `handle_y` (mm on the page) of `make_macro` and `save_macro`. The dialog also takes the version, the source project (filled in with the
 open project) and the source.
 
+**Macros of several pages**: with several pages marked in the page list, *Save page as macro…* saves them as one macro, and
+*➕ Insert as new pages* inserts all of them after the open page in one undo step. Each page keeps its structure, its description and
+whether it is an overview page; a device, cable, terminal strip or plug drawn on several of them stays one and gets one new tag where the
+project has its tag already. Such a macro is for drawing pages, has no parameters or components and leaves no macro box, so an update
+does not reach its pages. Configurations, pre-planning and representation types take macros of one page and say so. A version of
+OpenECraft that does not know these macros refuses a library file with one. Commands: `pages` of `make_macro` and `save_macro`.
+
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
 or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every

@@ -49,6 +49,10 @@ const MACRO_VERSION: Param = optional("version", Kind::Str, tr_const!("Version o
 const MACRO_PROJECT: Param = optional("source_project", Kind::Str, tr_const!("Project the macro was made in"));
 const MACRO_REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number"));
 const MACRO_DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description of the macro"));
+/// The further pages of a macro, as `captured_macro` reads them.
+const MACRO_PAGES: Param = optional("pages", Kind::Str, MACRO_PAGES_HELP);
+/// Help of the parameter `pages` of the commands and tools that make a macro.
+pub const MACRO_PAGES_HELP: &str = tr_const!("Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)");
 /// The insertion handle of a macro, as `given_handle` reads it.
 const HANDLE_X: Param = optional("handle_x", Kind::Num, HANDLE_X_HELP);
 const HANDLE_Y: Param = optional("handle_y", Kind::Num, HANDLE_Y_HELP);
@@ -242,6 +246,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             PAGE,
             optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page)")),
+            MACRO_PAGES,
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
@@ -2350,19 +2355,22 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
         (None, Some(segment)) => return plan_macro(prj, &m, &m.texts(&values)?, segment),
         (Some(page), None) => page,
     };
-    if m.kind != MacroKind::Page {
+    if !m.is_page() {
         if let PageKind::Mounting(enclosure) = prj.pages[page_index(prj, page)?].kind {
             return place_panel_macro(prj, &m, &m.texts(&values)?, enclosure, at);
         }
     }
     openecraft_core::macros::import_properties(prj, &m, false);
-    if m.kind == MacroKind::Page {
+    if m.is_page() {
         let definitions = m.clip.symbol_defs.len();
         let after = page_index(prj, page)?;
-        let variant = m.placed(prj, &values)?.variant;
-        let at = macros::insert_page(prj, after, &m, &values)?;
+        // That of several pages has no parameter that could choose another.
+        let variant = if m.kind == MacroKind::Pages { m.main_variant().to_string() } else { m.placed(prj, &values)?.variant };
+        let inserted = macros::insert_pages(prj, after, &m, &values)?;
+        let at = inserted.start;
+        let pages: Vec<&str> = inserted.map(|i| prj.pages[i].name.as_str()).collect();
         let macro_box = prj.pages[at].macro_boxes.first().map(|b| b.id);
-        return Ok(json!({ "page": prj.pages[at].name, "macro_box": macro_box, "variant": variant, "symbol_definitions": definitions }));
+        return Ok(json!({ "page": prj.pages[at].name, "pages": pages, "macro_box": macro_box, "variant": variant, "symbol_definitions": definitions }));
     }
     let page = editable(prj, page)?;
     place_window(prj, page, &m, &values, at, |_| ())
@@ -2751,21 +2759,35 @@ pub fn given_handle(a: &Args, m: &mut macros::Macro) -> Result<(), String> {
     }
 }
 
-fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
-    let i = page_index(prj, a.req("page"))?;
+/// The macro `name` of what the parameters `page`, `pages` and `ids` of `make_macro` and `save_macro` give.
+pub fn captured_macro(prj: &Project, a: &Args, name: &str) -> Result<macros::Macro, String> {
+    let mut pages = vec![page_index(prj, a.req("page"))?];
+    for i in super::devices::page_list(prj, a.str("pages"))? {
+        if !pages.contains(&i) {
+            pages.push(i);
+        }
+    }
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    match (ids.is_empty(), pages.len()) {
+        (true, _) => macros::capture_pages(prj, &pages, name),
+        (false, 1) => macros::capture(prj, pages[0], Some(&ids), name),
+        (false, _) => Err(tr("Give either ids or pages: a macro of several pages holds them whole").into()),
+    }
+}
+
+fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let name = a.req("name").trim();
     if name.is_empty() {
         return Err(tr("The macro needs a name").into());
     }
-    let mut m = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), name)?;
+    let mut m = captured_macro(prj, a, name)?;
     m.category = a.str("category").unwrap_or_default().trim().to_string();
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
     given_data(a, &mut m.data);
     given_handle(a, &mut m)?;
-    Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
+    Ok(json!({ "macro": m, "kind": m.kind_key(), "placeholders": m.placeholders() }))
 }
 
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {

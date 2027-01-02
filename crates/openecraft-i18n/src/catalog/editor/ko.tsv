@@ -1704,6 +1704,7 @@ Macro boxes ({})	매크로 박스({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	매크로를 프로젝트에만 저장했습니다. General에 고정되어 있고 매크로 라이브러리에 같은 이름의 다른 매크로가 있습니다
 Macro saved to the library	매크로를 라이브러리에 저장했습니다
 Macro {} inserted as page {}	매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
+Macro {} inserted as {} pages, the first is {}	매크로 {} 삽입됨: 페이지 {}개, 첫 페이지 {}
 Macro {} saved	매크로 {} 저장됨
 Macro, page or state	매크로, 페이지 또는 상태
 Macros ({})	매크로 ({})
@@ -2932,6 +2933,7 @@ Settings scheme (JSON)	설정 스키마(JSON)
 Settings taken over: {}	설정을 적용했습니다: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	설정 다음에 프로그램의 각 단계에 대한 줄 구역이 이어집니다. 중괄호 안의 이름은 바뀌며, 대문자로 쓰면 텍스트도 대문자가 됩니다.
 Settings…	설정…
+Several pages marked in the page list become one macro	페이지 목록에서 표시한 여러 페이지는 하나의 매크로가 됩니다
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	포인터 아래에 여러 창이 있습니다. 객체를 놓을 창을 클릭한 다음 다시 끌어 놓으십시오.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	포인터 아래에 여러 창이 있습니다. 페이지를 놓을 창을 클릭한 다음 페이지를 다시 끌어 놓으십시오.
 Shade every second row	한 줄 걸러 음영
@@ -4291,6 +4293,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ 이미지
 ➕ Insert (click into the page)	➕ 삽입(페이지 클릭)
 ➕ Insert as new page	➕ 새 페이지로 삽입
+➕ Insert as new pages	➕ 새 페이지로 삽입
 ➕ Label	➕ 레이블
 ➕ Line	➕ 선
 ➕ Place property	➕ 속성 배치

@@ -1123,6 +1123,7 @@ Machine number	机器编号
 Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
 Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {}（页 {}）
+Macro {}: a macro of several pages cannot have parameters or components	宏 {}：多页宏不能有参数或组件
 Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
@@ -2346,6 +2347,7 @@ The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板�
 The machine cannot be read: {}	无法读取机器：{}
 The macro box has no items left	宏边框中已没有元素
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The macro {} holds several pages: it can only be inserted as pages	宏 {} 包含多个页：只能作为页插入
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部件的宏 {} 与标准 {} 中的另一个宏同名：更新宏框会替换其图形
 The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多为 1
 The matching key {} cannot be computed for {}: {}	匹配键 {} 无法为 {} 计算：{}

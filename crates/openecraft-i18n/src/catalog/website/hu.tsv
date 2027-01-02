@@ -541,7 +541,6 @@ within the limit	a határértéken belül
 {} % is within the limit of {} %.	{}% a(z) {}%-os határértéken belül van.
 {} commands. Type help and a name for its parameters, for example: help rename_device	{} parancs. A paramétereihez írja be: help és egy név, például: help rename_device
 {} electrical symbols of the category {}, drawn by OpenECraft, the free open source electrical CAE: {}	{} villamos szimbólum a(z) {} kategóriából, az OpenECraft, az ingyenes, nyílt forráskódú villamos CAE rajzolta: {}
-{} pages	{} oldal
 {} projects that come with OpenECraft, from a lamp circuit to a whole building. Each has its sheets, its PDF and a link that opens it in the live demo.	{} projekt, amely az OpenECrafttal érkezik, a lámpaáramkörtől az egész épületig. Mindegyikhez tartoznak lapok, PDF és egy hivatkozás, amely megnyitja az élő bemutatóban.
 {} symbols	Szimbólumok: {}
 {} symbols of the category {} with their drawings, identifying letters and connection points. They come with OpenECraft, free to use in your schematics.	{} szimbólum a(z) {} kategóriából, rajzukkal, betűjelükkel és csatlakozási pontjaikkal. Az OpenECraft részei, és szabadon használhatók az Ön kapcsolási rajzaiban.

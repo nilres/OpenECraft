@@ -1195,6 +1195,7 @@ Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
 Macro {} has version {} and version {} (page {})	Makrot {} har version {} och version {} (sida {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: ett makro med flera sidor kan inte ha parametrar eller komponenter
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
@@ -2472,6 +2473,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till 
 The machine cannot be read: {}	Maskinen kan inte läsas: {}
 The macro box has no items left	Makrorutan har inga objekt kvar
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The macro {} holds several pages: it can only be inserted as pages	Makrot {} innehåller flera sidor: det kan bara infogas som sidor
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artikelns makro {} har samma namn som ett annat i standarden {}: en uppdatering av makrorutorna skulle ersätta dess ritning
 The maintenance factor is above 0 and at most 1	Underhållsfaktorn är över 0 och högst 1
 The matching key {} cannot be computed for {}: {}	Matchningsnyckeln {} kan inte beräknas för {}: {}

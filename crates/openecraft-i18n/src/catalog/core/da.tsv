@@ -1195,6 +1195,7 @@ Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
 Macro {} has version {} and version {} (page {})	Makroen {} har version {} og version {} (side {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: en makro med flere sider kan ikke have parametre eller komponenter
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
@@ -2472,6 +2473,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {
 The machine cannot be read: {}	Maskinen kan ikke læses: {}
 The macro box has no items left	Makroboksen har ikke flere elementer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The macro {} holds several pages: it can only be inserted as pages	Makroen {} indeholder flere sider: den kan kun indsættes som sider
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artiklens makro {} har samme navn som en anden i standarden {}: en opdatering af makroboksene ville erstatte dens tegning
 The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over 0 og højst 1
 The matching key {} cannot be computed for {}: {}	Tilordningsnøglen {} kan ikke beregnes for {}: {}

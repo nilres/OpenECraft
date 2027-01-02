@@ -1753,6 +1753,7 @@ Macro boxes ({})	Makrorutor ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makrot sparat endast i projektet: det är fäst vid General, och makrobiblioteket har ett annat med detta namn
 Macro saved to the library	Makrot sparat i biblioteket
 Macro {} inserted as page {}	Makro {} infogat som sida {}
+Macro {} inserted as {} pages, the first is {}	Makro {} infogat som {} sidor, den första är {}
 Macro {} saved	Makro {} sparat
 Macro, page or state	Makro, sida eller tillstånd
 Macros ({})	Makron ({})
@@ -3023,6 +3024,7 @@ Settings scheme (JSON)	Inställningsschema (JSON)
 Settings taken over: {}	Inställningar överförda: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Inställningar, sedan ett avsnitt med rader för varje steg i ett program. Namnen inom klammerparenteser ersätts; med versaler blir även texten det.
 Settings…	Inställningar…
+Several pages marked in the page list become one macro	Flera sidor som markerats i sidlistan blir ett makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Flera fönster ligger under pekaren: klicka på det som objekten ska släppas i och dra dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Flera fönster ligger under pekaren: klicka på det som sidan ska släppas i och dra sidan igen.
 Shade every second row	Skugga varannan rad
@@ -4430,6 +4432,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Bild
 ➕ Insert (click into the page)	➕ Infoga (klicka på sidan)
 ➕ Insert as new page	➕ Infoga som ny sida
+➕ Insert as new pages	➕ Infoga som nya sidor
 ➕ Label	➕ Etikett
 ➕ Line	➕ Linje
 ➕ Place property	➕ Placera egenskap

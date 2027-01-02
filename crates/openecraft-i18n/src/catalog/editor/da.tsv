@@ -1753,6 +1753,7 @@ Macro boxes ({})	Makrobokse ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makroen er kun gemt i projektet: den er fastgjort til General, og makrobiblioteket har en anden med dette navn
 Macro saved to the library	Makro gemt i biblioteket
 Macro {} inserted as page {}	Makroen {} er indsat som side {}
+Macro {} inserted as {} pages, the first is {}	Makroen {} er indsat som {} sider, den første er {}
 Macro {} saved	Makroen {} er gemt
 Macro, page or state	Makro, side eller tilstand
 Macros ({})	Makroer ({})
@@ -3023,6 +3024,7 @@ Settings scheme (JSON)	Indstillingsskema (JSON)
 Settings taken over: {}	Indstillinger overtaget: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Indstillinger, derefter et afsnit med linjer for hvert trin i et program. Navnene i krøllede parenteser erstattes; med store bogstaver bliver teksten det også.
 Settings…	Indstillinger…
+Several pages marked in the page list become one macro	Flere sider markeret i sidelisten bliver til én makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Der ligger flere vinduer under markøren: klik på det, objekterne skal slippes i, og træk dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Der ligger flere vinduer under markøren: klik på det, siden skal slippes i, og træk siden igen.
 Shade every second row	Skygge hver anden række
@@ -4430,6 +4432,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Billede
 ➕ Insert (click into the page)	➕ Indsæt (klik på siden)
 ➕ Insert as new page	➕ Indsæt som ny side
+➕ Insert as new pages	➕ Indsæt som nye sider
 ➕ Label	➕ Etiket
 ➕ Line	➕ Linje
 ➕ Place property	➕ Placer egenskab

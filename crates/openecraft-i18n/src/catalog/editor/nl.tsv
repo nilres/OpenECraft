@@ -1753,6 +1753,7 @@ Macro boxes ({})	Macrokaders ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro alleen in het project opgeslagen: hij is vastgezet op General en de macrobibliotheek heeft een andere met deze naam
 Macro saved to the library	Macro opgeslagen in de bibliotheek
 Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
+Macro {} inserted as {} pages, the first is {}	Macro {} ingevoegd als {} pagina's, de eerste is {}
 Macro {} saved	Macro {} opgeslagen
 Macro, page or state	Macro, pagina of status
 Macros ({})	Macro's ({})
@@ -3023,6 +3024,7 @@ Settings scheme (JSON)	Instellingenschema (JSON)
 Settings taken over: {}	Instellingen overgenomen: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Instellingen, daarna een sectie met regels voor elke stap van een programma. De namen tussen accolades worden vervangen; in hoofdletters wordt de tekst dat ook.
 Settings…	Instellingen…
+Several pages marked in the page list become one macro	Meerdere in de paginalijst gemarkeerde pagina's worden één macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Er liggen meerdere vensters onder de aanwijzer: klik op het venster waarin de objecten moeten worden neergezet en sleep ze opnieuw.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Er liggen meerdere vensters onder de aanwijzer: klik op het venster waarin de pagina moet worden neergezet en sleep de pagina opnieuw.
 Shade every second row	Elke tweede rij arceren
@@ -4430,6 +4432,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Afbeelding
 ➕ Insert (click into the page)	➕ Invoegen (klik in de pagina)
 ➕ Insert as new page	➕ Invoegen als nieuwe pagina
+➕ Insert as new pages	➕ Invoegen als nieuwe pagina's
 ➕ Label	➕ Label
 ➕ Line	➕ Lijn
 ➕ Place property	➕ Eigenschap plaatsen

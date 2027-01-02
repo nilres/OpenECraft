@@ -1338,7 +1338,10 @@ macro box (the answer's `macro_box`), as when placing it in the editor; a macro 
 whole page is inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
 devices, cables and parts it uses, without changing the project. `handle_x` and `handle_y` (mm on that page, both or none) set
-its insertion handle, the point that comes to `x` / `y`; the macro holds it as `clip.anchor`, left out when there is none.
+its insertion handle, the point that comes to `x` / `y`; the macro holds it as `clip.anchor`, left out when there is none. `pages` (page names
+separated by commas, not with `ids`) makes one macro of `page` and those pages: its `kind` is `Pages`, and `pages` holds the further ones
+(`clip`, `page_description`, `representation`), whose project data is in the `clip` of the first. `insert_macro` inserts them all and
+names them in `pages`, without a macro box.
 
 A macro may hold several representation types (`representations`): multi-line (its own
 items unless `representation` names another type), single-line, panel layout

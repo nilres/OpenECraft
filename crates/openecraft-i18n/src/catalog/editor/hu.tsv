@@ -1754,6 +1754,7 @@ Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
 Macro saved to the library	Makró mentve a könyvtárba
 Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
+Macro {} inserted as {} pages, the first is {}	A(z) {} makró {} oldalként beszúrva, az első: {}
 Macro {} saved	A(z) {} makró mentve
 Macro, page or state	Makró, oldal vagy állapot
 Macros ({})	Makrók ({})
@@ -3026,6 +3027,7 @@ Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Beállítások, majd a program minden lépéséhez egy sorokból álló szakasz. A kapcsos zárójelben lévő neveket a program helyettesíti; nagybetűvel írva a szöveg is nagybetűs lesz.
 Settings…	Beállítások…
+Several pages marked in the page list become one macro	Az oldallistában megjelölt több oldalból egy makró lesz
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az objektumokat el szeretné helyezni, és húzza át őket újra.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
 Shade every second row	Minden második sor árnyékolása
@@ -4431,6 +4433,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Kép
 ➕ Insert (click into the page)	➕ Beszúrás (kattintson az oldalra)
 ➕ Insert as new page	➕ Beszúrás új oldalként
+➕ Insert as new pages	➕ Beszúrás új oldalakként
 ➕ Label	➕ Felirat
 ➕ Line	➕ Vonal
 ➕ Place property	➕ Tulajdonság elhelyezése

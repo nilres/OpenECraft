@@ -541,7 +541,6 @@ within the limit	sınır içinde
 {} % is within the limit of {} %.	%{} değeri %{} sınırının içinde.
 {} commands. Type help and a name for its parameters, for example: help rename_device	{} komut. Parametreleri için help ve bir ad yazın, örneğin: help rename_device
 {} electrical symbols of the category {}, drawn by OpenECraft, the free open source electrical CAE: {}	{} elektrik sembolü, {} kategorisinden, ücretsiz ve açık kaynaklı elektrik CAE'si OpenECraft tarafından çizildi: {}
-{} pages	{} sayfa
 {} projects that come with OpenECraft, from a lamp circuit to a whole building. Each has its sheets, its PDF and a link that opens it in the live demo.	OpenECraft ile gelen {} proje; bir lamba devresinden bütün bir binaya kadar. Her birinin paftaları, PDF'i ve onu canlı demoda açan bir bağlantısı vardır.
 {} symbols	{} sembol
 {} symbols of the category {} with their drawings, identifying letters and connection points. They come with OpenECraft, free to use in your schematics.	{} sembol, {} kategorisinden; çizimleri, tanıtma harfleri ve bağlantı noktalarıyla. OpenECraft ile gelirler ve şemalarınızda serbestçe kullanılabilirler.

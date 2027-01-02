@@ -492,6 +492,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	功能分配筛选 (==)
 Furniture: its id as list_lighting shows it	家具：其 id，如 list_lighting 所示
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	多页宏的其他页，按其在 page 之后插入的顺序：以逗号分隔的页名（不与 ids 同用）
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1
 Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
@@ -507,6 +508,7 @@ Give a device tag or a part number	请给出设备标识或部件号
 Give a macro box, the name of a macro or all	请指定一个宏边框、宏的名称或全部
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
+Give either ids or pages: a macro of several pages holds them whole	请指定 ids 或 pages：多页宏包含完整的页
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个

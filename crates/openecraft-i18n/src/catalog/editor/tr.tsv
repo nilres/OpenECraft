@@ -1817,6 +1817,7 @@ Macro boxes ({})	Makro kutuları ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro yalnızca projeye kaydedildi: General'a sabitlenmiş ve makro kütüphanesinde bu adda başka bir makro var
 Macro saved to the library	Makro kütüphaneye kaydedildi
 Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
+Macro {} inserted as {} pages, the first is {}	{} makrosu {} sayfa olarak eklendi, ilki {}
 Macro {} saved	{} makrosu kaydedildi
 Macro, page or state	Makro, sayfa veya durum
 Macros ({})	Makrolar ({})
@@ -3109,6 +3110,7 @@ Settings scheme (JSON)	Ayar şeması (JSON)
 Settings taken over: {}	Devralınan ayarlar: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ayarlar, ardından programın her adımı için satırlardan oluşan bir bölüm. Süslü parantez içindeki adlar değiştirilir; büyük harfle yazılırsa metin de büyük harf olur.
 Settings…	Ayarlar…
+Several pages marked in the page list become one macro	Sayfa listesinde işaretlenen birden çok sayfa tek bir makro olur
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	İşaretçinin altında birden çok pencere var: nesnelerin bırakılacağı pencereye tıklayın ve onları yeniden sürükleyin.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	İşaretçinin altında birden çok pencere var: sayfanın bırakılacağı pencereye tıklayın ve sayfayı yeniden sürükleyin.
 Shade every second row	Her ikinci satırı gölgelendir
@@ -4566,6 +4568,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Görüntü
 ➕ Insert (click into the page)	➕ Ekle (sayfaya tıklayın)
 ➕ Insert as new page	➕ Yeni sayfa olarak ekle
+➕ Insert as new pages	➕ Yeni sayfalar olarak ekle
 ➕ Label	➕ Yazı
 ➕ Line	➕ Çizgi
 ➕ Place property	➕ Özellik yerleştir

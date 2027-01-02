@@ -1191,6 +1191,7 @@ Machine number	Номер машины
 Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
 Macro {} has version {} and version {} (page {})	Макрос {} имеет версию {} и версию {} (страница {})
+Macro {}: a macro of several pages cannot have parameters or components	Макрос {}: макрос из нескольких листов не может иметь параметров или компонентов
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
@@ -2466,6 +2467,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Светильник мож�
 The machine cannot be read: {}	Не удаётся прочитать станок: {}
 The macro box has no items left	В рамке макроса не осталось элементов
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
+The macro {} holds several pages: it can only be inserted as pages	Макрос {} содержит несколько листов: его можно вставить только как листы
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} изделия называется так же, как другой макрос в стандарте {}: обновление рамок макросов заменит его чертёж
 The maintenance factor is above 0 and at most 1	Коэффициент эксплуатации больше 0 и не более 1
 The matching key {} cannot be computed for {}: {}	Ключ сопоставления {} не удаётся вычислить для {}: {}

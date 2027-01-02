@@ -1422,7 +1422,9 @@ ein Makro einer ganzen Seite wird als neue Seite nach `page` eingefügt (`page` 
 `make_macro` gibt das Makro aus Elementen einer Seite (`ids`) oder der ganzen Seite mit
 den Symboldefinitionen, Betriebsmitteln, Kabeln und Artikeln zurück, die es verwendet,
 ohne das Projekt zu ändern. `handle_x` und `handle_y` (mm auf dieser Seite, beide oder keiner) setzen seinen Einfügegriff, den Punkt, der
-auf `x` / `y` kommt; das Makro hält ihn als `clip.anchor`, ohne Griff fehlt das Feld.
+auf `x` / `y` kommt; das Makro hält ihn als `clip.anchor`, ohne Griff fehlt das Feld. `pages` (Seitennamen durch Kommas getrennt, nicht mit
+`ids`) macht aus `page` und diesen Seiten ein Makro: Sein `kind` ist `Pages`, und `pages` enthält die weiteren (`clip`, `page_description`,
+`representation`), deren Projektdaten im `clip` der ersten stehen. `insert_macro` fügt alle ein und nennt sie in `pages`, ohne Makrokasten.
 
 Ein Makro kann mehrere Darstellungsarten enthalten (`representations`): mehrpolig
 (seine eigenen Elemente, wenn `representation` keine andere Art nennt), einpolig,

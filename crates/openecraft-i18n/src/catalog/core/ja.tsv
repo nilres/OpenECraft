@@ -1140,6 +1140,7 @@ Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
+Macro {}: a macro of several pages cannot have parameters or components	マクロ {}: 複数ページのマクロにはパラメータやコンポーネントを設定できません
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
@@ -2372,6 +2373,7 @@ The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 
 The machine cannot be read: {}	機械を読み取れません: {}
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The macro {} holds several pages: it can only be inserted as pages	マクロ {} には複数のページが含まれています。ページとしてのみ挿入できます
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部品のマクロ {} は規格 {} の別のマクロと同じ名前です。マクロ枠を更新すると、その図面が置き換えられます
 The maintenance factor is above 0 and at most 1	保守率は0より大きく1以下です
 The matching key {} cannot be computed for {}: {}	照合キー {} を {} について計算できません: {}

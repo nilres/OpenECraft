@@ -328,7 +328,7 @@ fn a_macro_is_saved_with_the_handle_that_was_clicked_and_hangs_there() {
     app.replace_project(prj, None);
     app.goto_page(1, 0);
     app.editor.selection = [app.session.prj.pages[1].symbols[0].id].into();
-    app.save_as_macro(false);
+    app.save_as_macro(&ctx, false);
     assert_eq!(app.eng.saving.as_ref().unwrap().data.source_project, "Standards");
     // The dialog waits while the page is clicked, and takes the point afterwards.
     let dialog = |app: &mut App| ctx.run_ui(Default::default(), |ui| app.save_macro_dialog(ui.ctx())).drop_without_applying_deltas();

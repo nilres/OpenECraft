@@ -2654,6 +2654,7 @@ Macro boxes ({})	Makrokästen ({})	Boîtes de macro ({})	Cajas de macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro nur im Projekt gespeichert: Es ist an General angeheftet, und die Makrobibliothek hat ein anderes dieses Namens	Macro enregistrée dans le projet seulement : elle est épinglée à General, et la bibliothèque de macros en a une autre de ce nom	Macro guardada solo en el proyecto: está fijada a General y la biblioteca de macros tiene otra con este nombre
 Macro saved to the library	Makro in der Bibliothek gespeichert	Macro enregistrée dans la bibliothèque	Macro guardada en la biblioteca
 Macro {} inserted as page {}	Makro {} als Seite {} eingefügt	Macro {} insérée comme page {}	Macro {} insertada como página {}
+Macro {} inserted as {} pages, the first is {}	Makro {} als {} Seiten eingefügt, die erste ist {}	Macro {} insérée comme {} pages, la première est {}	Macro {} insertada como {} páginas, la primera es {}
 Macro {} saved	Makro {} gespeichert	Macro {} enregistrée	Macro {} guardada
 Macro, page or state	Makro, Seite oder Zustand	Macro, page ou état	Macro, página o estado
 Macros (JSON, EMA, EDZ)	Makros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)
@@ -4478,6 +4479,7 @@ Settings › Parts database switches back to it.	Unter Einstellungen › Artikel
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Einstellungen, dann ein Abschnitt mit Zeilen für jeden Schritt eines Programms. Die Namen in geschweiften Klammern werden ersetzt; groß geschrieben wird es auch der Text.	Des réglages, puis une section de lignes pour chaque étape d'un programme. Les noms entre accolades sont remplacés ; en capitales, le texte l'est aussi.	Ajustes y después una sección de líneas para cada paso de un programa. Los nombres entre llaves se sustituyen; en mayúsculas, el texto también lo está.
 Settings…	Einstellungen…	Paramètres…	Ajustes…
 Several groups on one page: a group starts on a page only where this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Mehrere Gruppen auf einer Seite: Eine Gruppe beginnt nur dort auf einer Seite, wo so viele ihrer Zeilen oder alle Platz haben; 0: Die Zeilen laufen ohne Rücksicht auf die Gruppe weiter	Plusieurs groupes sur une page : un groupe ne commence sur une page que là où ce nombre de ses lignes, ou toutes, tiennent ; 0 : les lignes se suivent quel que soit leur groupe	Varios grupos en una página: un grupo solo empieza en una página donde caben estas filas suyas, o todas; 0: las filas continúan sea cual sea su grupo
+Several pages marked in the page list become one macro	Mehrere in der Seitenliste markierte Seiten werden ein Makro	Plusieurs pages marquées dans la liste des pages deviennent une seule macro	Varias páginas marcadas en la lista de páginas se convierten en una sola macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Unter dem Mauszeiger liegen mehrere Fenster: Klicken Sie das Fenster an, in das die Objekte sollen, und ziehen Sie sie erneut.	Plusieurs fenêtres se trouvent sous le pointeur : cliquez sur celle où déposer les objets et faites-les glisser à nouveau.	Hay varias ventanas bajo el puntero: haga clic en aquella donde soltar los objetos y arrástrelos de nuevo.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Unter dem Mauszeiger liegen mehrere Fenster: Klicken Sie das Fenster an, in das die Seite soll, und ziehen Sie die Seite erneut.	Plusieurs fenêtres se trouvent sous le pointeur : cliquez sur celle où déposer la page et faites glisser la page à nouveau.	Hay varias ventanas bajo el puntero: haga clic en aquella donde soltar la página y arrastre la página de nuevo.
 Shade every second row	Jede zweite Zeile hinterlegen	Ombrer une ligne sur deux	Sombrear una fila de cada dos
@@ -6687,6 +6689,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 ➕ Image	➕ Bild	➕ Image	➕ Imagen
 ➕ Insert (click into the page)	➕ Einfügen (in die Seite klicken)	➕ Insérer (cliquer dans la page)	➕ Insertar (clic en la página)
 ➕ Insert as new page	➕ Als neue Seite einfügen	➕ Insérer comme nouvelle page	➕ Insertar como página nueva
+➕ Insert as new pages	➕ Als neue Seiten einfügen	➕ Insérer comme nouvelles pages	➕ Insertar como páginas nuevas
 ➕ Label	➕ Beschriftung	➕ Libellé	➕ Etiqueta
 ➕ Line	➕ Linie	➕ Ligne	➕ Línea
 ➕ Place property	➕ Eigenschaft platzieren	➕ Placer une propriété	➕ Colocar propiedad

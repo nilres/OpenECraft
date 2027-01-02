@@ -1703,6 +1703,7 @@ Macro boxes ({})	宏边框 ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	宏仅保存到项目中：它已固定到 General，而宏库中有另一个同名的宏
 Macro saved to the library	宏已保存到库
 Macro {} inserted as page {}	已将宏 {} 插入为页 {}
+Macro {} inserted as {} pages, the first is {}	已将宏 {} 插入为 {} 页，第一页为 {}
 Macro {} saved	已保存宏 {}
 Macro, page or state	宏、页面或状态
 Macros ({})	宏 ({})
@@ -2929,6 +2930,7 @@ Settings scheme (JSON)	设置方案 (JSON)
 Settings taken over: {}	已采用设置：{}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	先是设置，然后是程序每个步骤的行段。大括号中的名称会被替换；用大写时文本也会变为大写。
 Settings…	设置…
+Several pages marked in the page list become one macro	页列表中标记的多个页成为一个宏
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	指针下有多个窗口：请单击要放入对象的窗口，然后再次拖动对象。
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	指针下有多个窗口：请单击要放入该页的窗口，然后再次拖动该页。
 Shade every second row	隔行加底色
@@ -4289,6 +4291,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ 图像
 ➕ Insert (click into the page)	➕ 插入（在页中单击）
 ➕ Insert as new page	➕ 作为新页插入
+➕ Insert as new pages	➕ 作为新页插入
 ➕ Label	➕ 标签
 ➕ Line	➕ 线
 ➕ Place property	➕ 放置属性

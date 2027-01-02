@@ -1194,6 +1194,7 @@ Machine number	Número da máquina
 Macro {} comes from standard {}, further down the list than {}	A macro {} vem da norma {}, mais abaixo na lista que {}
 Macro {} has no variant {}	A macro {} não tem a variante {}
 Macro {} has version {} and version {} (page {})	A macro {} tem a versão {} e a versão {} (página {})
+Macro {}: a macro of several pages cannot have parameters or components	Macro {}: uma macro de várias páginas não pode ter parâmetros nem componentes
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: a macro mudou desde que esta caixa foi colocada. Atualize a caixa primeiro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualize primeiro a caixa
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualizar a caixa desenha em seu lugar a da norma {}
@@ -2473,6 +2474,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A luminária pode ficar susp
 The machine cannot be read: {}	A máquina não pode ser lida: {}
 The macro box has no items left	A caixa de macro não tem mais itens
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The macro {} holds several pages: it can only be inserted as pages	A macro {} contém várias páginas: só pode ser inserida como páginas
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	A macro {} do artigo tem o nome de outra na norma {}: atualizar as caixas de macro substituiria o seu desenho
 The maintenance factor is above 0 and at most 1	O fator de manutenção é maior que 0 e no máximo 1
 The matching key {} cannot be computed for {}: {}	A chave de correspondência {} não pode ser calculada para {}: {}

@@ -1146,6 +1146,7 @@ yes	はい
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} on page {}	ページ {1} 上の {0}
+{} pages	{} ページ
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人

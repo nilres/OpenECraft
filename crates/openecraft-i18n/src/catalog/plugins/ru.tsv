@@ -496,6 +496,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	Фильтр функциональной принадлежности (==)
 Furniture: its id as list_lighting shows it	Мебель: её id, как его показывает list_lighting
 Further device tags of the loop, separated by commas or blanks	Другие обозначения устройств контура через запятую или пробел
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Дополнительные листы для макроса из нескольких листов в порядке вставки после page: имена листов через запятую (не вместе с ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
@@ -511,6 +512,7 @@ Give a device tag or a part number	Укажите обозначение уст�
 Give a macro box, the name of a macro or all	Укажите рамку макроса, имя макроса или все
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
+Give either ids or pages: a macro of several pages holds them whole	Укажите либо ids, либо pages: макрос из нескольких листов содержит их целиком
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}
