@@ -5,12 +5,12 @@ use super::kept::State;
 use super::{address_at, addresses_by_net, Addresses, Table};
 use openecraft_core::frame;
 use openecraft_core::model::{natural_cmp, Project, StripReport};
-use openecraft_core::netlist::{Connection, Netlist, PinRef};
+use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_core::symbols::Func;
 use openecraft_i18n::{tr, tr_const};
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// The columns of the diagram.
 const COLUMNS: usize = 14;
@@ -114,6 +114,75 @@ fn table(strips: &[StripRows]) -> Table {
     t.other_tag_columns = vec![0, 4, 5, 11, 12];
     for (row, target) in strips.iter().flat_map(|s| &s.rows) {
         t.push(row.clone(), *target);
+    }
+    t
+}
+
+/// The terminal diagram by connection point: a row for each pair of an external and an internal connection point, so
+/// that a terminal with more than two has several. A point is named by its designation, else by its place in the
+/// symbol; one without a connection has no target. Jumpers are no targets: the first row of a terminal has their number.
+pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
+    let mut t = Table::with_widths(&[
+        (tr_const!("Strip"), 0.8),
+        (tr_const!("Terminal"), 0.7),
+        (tr_const!("Level"), 0.4),
+        (tr_const!("Jumper"), 0.5),
+        (tr_const!("External target"), 1.6),
+        (tr_const!("External cable"), 1.0),
+        (tr_const!("External point"), 0.6),
+        (tr_const!("Internal point"), 0.6),
+        (tr_const!("Internal cable"), 1.0),
+        (tr_const!("Internal target"), 1.6),
+        (tr_const!("Potential"), 1.0),
+        (tr_const!("PLC address"), 0.8),
+        (tr_const!("Function text"), 1.6),
+        (tr_const!("Location"), 0.8),
+    ]);
+    t.other_tag_columns = vec![0, 4, 5, 8, 9];
+    let mut tags = strips::strip_tags(prj);
+    tags.retain(|strip| prj.strip_listed(strip, StripReport::TerminalDiagram));
+    let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
+    let mut targets = strips::NetTargets::new(prj, open);
+    let addresses = addresses_by_net(prj, nl);
+    let mut at: HashMap<PinRef, Vec<(PinRef, &Connection)>> = HashMap::new();
+    for c in conns.iter().filter(|c| c.joint.is_empty()) {
+        at.entry(c.a).or_default().push((c.b, c));
+        at.entry(c.b).or_default().push((c.a, c));
+    }
+    for strip in &tags {
+        let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+        for r in strips::rows_of(strip, nl, &mut targets) {
+            let number = |n: u32, from: u32| if n > from { n.to_string() } else { String::new() };
+            let mut row = vec![String::new(); t.headers.len()];
+            (row[0], row[1], row[2], row[3]) = (strip.clone(), r.label, number(r.level.into(), 1), number(r.jumper, 0));
+            (row[10], row[12], row[13]) = (r.potential, r.function_text, r.location);
+            let Some(term) = &r.terminal else {
+                (row[4], row[9]) = (r.external, r.internal);
+                t.push(row, None);
+                continue;
+            };
+            let s = &prj.pages[term.page].symbols[term.sym];
+            row[1].clone_from(&term.key);
+            row[11] = address_at(&addresses, nl, term.id);
+            // Designation, targets and cables with their cores of a connection point.
+            let point = |pin: usize| -> [String; 3] {
+                let ends = at.get(&PinRef { page: term.page, sym: term.sym, pin }).into_iter().flatten().filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym));
+                let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (pin_designation(prj, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
+                let name = s.pins.get(pin).filter(|d| !d.is_empty()).cloned().unwrap_or_else(|| (pin + 1).to_string());
+                [name, targets.join(", "), cables.into_iter().filter(|c| !c.is_empty()).collect::<Vec<_>>().join(", ")]
+            };
+            let side = |bottom: bool| -> Vec<[String; 3]> { prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom)).into_iter().map(point).collect() };
+            let (external, internal) = (side(below), side(!below));
+            for i in 0..external.len().max(internal.len()).max(1) {
+                let mut row = row.clone();
+                if i > 0 {
+                    row[3].clear();
+                }
+                [row[6], row[4], row[5]] = external.get(i).cloned().unwrap_or_default();
+                [row[7], row[9], row[8]] = internal.get(i).cloned().unwrap_or_default();
+                t.push(row, Some((term.page, term.id)));
+            }
+        }
     }
     t
 }

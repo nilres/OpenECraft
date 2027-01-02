@@ -42,6 +42,12 @@ también los sistemas de pletinas. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 
+**Diagrama de bornes por punto de conexión**: *Diagrama de bornes por punto de conexión* (`terminal_points`) tiene una fila
+por cada par de un punto externo y uno interno de un borne, es decir, dos para un borne de cuatro puntos. Cada fila nombra
+los dos puntos, lo que está conectado allí y el cable con el conductor. Un punto sin designación lleva su número, uno sin
+conexión no tiene destino. Un puente no es un destino: su número está en la primera fila del borne. Una regleta excluida del
+diagrama de bornes tampoco aparece aquí.
+
 **Seguimiento de conexiones**: *Seguimiento de conexiones* (`connection_tracking`) lista las conexiones en el orden en que
 se siguen de aparato en aparato, a través de bornes, conectores acoplados, polos y contactos (abiertos o cerrados): camino,
 paso, los dos puntos de conexión, potencial, número de hilo, cable, conductor y página. Cada conexión está en un solo
