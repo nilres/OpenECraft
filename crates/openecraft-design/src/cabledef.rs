@@ -121,7 +121,8 @@ pub fn core_notation(text: &str) -> Result<Option<(String, String)>, String> {
 
 /// A core designation of a protective conductor.
 pub fn is_protective_core(name: &str) -> bool {
-    matches!(crate::potentials::normalize_color(name).as_str(), "GNYE" | "YEGN" | "PE")
+    let bare: String = name.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_uppercase();
+    matches!(bare.as_str(), "GNYE" | "YEGN" | "PE")
 }
 
 /// The pair index of each of `cores` twisted in groups of `size` in their order. Protective conductors and the cores
