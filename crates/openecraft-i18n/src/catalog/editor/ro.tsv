@@ -2061,6 +2061,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nu există conductoare pozate: plasați dispozitivele în amplasarea în tablou.
 No saved views yet.	Încă nu există vederi salvate.
 No saved workspaces yet.	Încă nu există spații de lucru salvate.
+No scheme	Nicio schemă
 No segments yet: add one, or import a CSV / Excel file.	Încă nu există segmente: adăugați unul sau importați un fișier CSV / Excel.
 No segments yet: draw them in the plant layout.	Încă nu există segmente: desenați-le în planul de amplasare a instalației.
 No shortcut	Nicio comandă rapidă
@@ -2671,6 +2672,7 @@ Remove numbers	Eliminare numere
 Remove part	Eliminare articol
 Remove profile	Eliminare profil
 Remove property	Eliminare proprietate
+Remove scheme	Elimină schema
 Remove segment	Eliminare segment
 Remove station	Eliminare stație
 Remove the definition (pages and devices keep the identifier)	Eliminare definiție (paginile și dispozitivele păstrează identificatorul)
@@ -3606,6 +3608,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
 The same position number: {}	Același număr de poziție: {}
+The scheme has this rule already	Schema are deja această regulă
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng

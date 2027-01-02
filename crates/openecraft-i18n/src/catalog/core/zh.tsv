@@ -1412,6 +1412,7 @@ Number of sheets	图纸张数
 Number of switch positions	开关挡位数
 Number of symbols	符号数
 Number of undo steps	撤销步数
+Numbering schemes of terminals and pins	端子和引脚的编号方案
 Numbering schemes of the library items	库条目的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
@@ -2375,6 +2376,7 @@ The number of the simulation step is too large: {}	仿真步骤中的数值过�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	编号方案 {} 来自标准 {}：要更改项目自己的方案，请从标准中删除它，或将该标准从列表中移除
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称

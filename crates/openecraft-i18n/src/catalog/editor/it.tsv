@@ -2062,6 +2062,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nessun conduttore instradato: posiziona i dispositivi nel layout quadro.
 No saved views yet.	Ancora nessuna vista salvata.
 No saved workspaces yet.	Ancora nessuna area di lavoro salvata.
+No scheme	Nessuno schema
 No segments yet: add one, or import a CSV / Excel file.	Ancora nessun segmento: aggiungine uno o importa un file CSV / Excel.
 No segments yet: draw them in the plant layout.	Ancora nessun tratto: disegnali nel layout dell'impianto.
 No shortcut	Nessun tasto di scelta rapida
@@ -2672,6 +2673,7 @@ Remove numbers	Rimuovi numeri
 Remove part	Rimuovi articolo
 Remove profile	Rimuovi profilo
 Remove property	Rimuovi proprietà
+Remove scheme	Rimuovi schema
 Remove segment	Rimuovi segmento
 Remove station	Rimuovi stazione
 Remove the definition (pages and devices keep the identifier)	Rimuovi la definizione (pagine e dispositivi mantengono l'identificatore)
@@ -3611,6 +3613,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	I locali del piano affiancati; clicca di nuovo sul piano per tutto l'impianto
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	I locali con l'illuminamento e l'uniformità richiesti e raggiunti; un clic mostra il locale
 The same position number: {}	Stesso numero di posizione: {}
+The scheme has this rule already	Lo schema ha già questa regola
 The second fault is checked at the line-to-earth voltage	Il secondo guasto viene verificato alla tensione fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Il dispositivo selezionato è evidenziato in tutte le pagine: una bobina con tutti i suoi contatti, le altre funzioni del dispositivo
 The selected devices side by side on the selected rail, from its left end	I dispositivi selezionati affiancati sulla guida selezionata, a partire dalla sua estremità sinistra

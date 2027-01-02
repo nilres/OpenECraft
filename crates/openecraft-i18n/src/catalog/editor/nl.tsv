@@ -2062,6 +2062,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Geen gerouteerde draden: plaats de apparaten in de kastlay-out.
 No saved views yet.	Nog geen opgeslagen weergaven.
 No saved workspaces yet.	Nog geen opgeslagen werkruimten.
+No scheme	Geen schema
 No segments yet: add one, or import a CSV / Excel file.	Nog geen segmenten: voeg er een toe of importeer een CSV- / Excel-bestand.
 No segments yet: draw them in the plant layout.	Nog geen segmenten: teken ze in de installatielay-out.
 No shortcut	Geen sneltoets
@@ -2672,6 +2673,7 @@ Remove numbers	Nummers verwijderen
 Remove part	Artikel verwijderen
 Remove profile	Profiel verwijderen
 Remove property	Eigenschap verwijderen
+Remove scheme	Schema verwijderen
 Remove segment	Segment verwijderen
 Remove station	Station verwijderen
 Remove the definition (pages and devices keep the identifier)	De definitie verwijderen (pagina's en apparaten behouden de aanduiding)
@@ -3611,6 +3613,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	De ruimtes met de gevraagde en gehaalde verlichtingssterkte en gelijkmatigheid; een klik toont de ruimte
 The same position number: {}	Hetzelfde positienummer: {}
+The scheme has this rule already	Het schema heeft deze regel al
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Het geselecteerde apparaat wordt op alle pagina's gemarkeerd: een spoel met al zijn contacten, de andere functies van het apparaat
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde
