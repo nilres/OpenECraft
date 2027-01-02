@@ -1271,6 +1271,7 @@ Window	Ikkuna
 Wire	Johto
 Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen värikoodia {} käytetään {} kertaa (johtimet, potentiaalit, oletus)
 Wire colours	Johtovärit
+Wire list	Johtoluettelo
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi
 Wire type	Johdintyyppi
@@ -1361,6 +1362,7 @@ yes	kyllä
 {} parts	{} osaa
 {} projects	{} projektia
 {} users	{} käyttäjää
+{} wires have no length yet: they are not in the list of new wires	{} johdolla ei ole vielä pituutta: ne eivät ole uusien johtojen luettelossa
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: the project was read again from the program that has it open	{}: projekti luettiin uudelleen ohjelmasta, jossa se on auki

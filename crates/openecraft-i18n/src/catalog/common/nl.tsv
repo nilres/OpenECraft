@@ -1086,6 +1086,7 @@ Window	Raam
 Wire	Draad
 Wire colour code {} is used {} times (wires, potentials, wire default)	Draadkleurcode {} wordt {} keer gebruikt (draden, potentialen, standaard)
 Wire colours	Draadkleuren
+Wire list	Draadlijst
 Wire number	Draadnummer
 Wire numbering	Draadnummering
 Wired	Bedraad
@@ -1151,6 +1152,7 @@ yes	ja
 {} parts	{} artikelen
 {} projects	{} projecten
 {} users	{} gebruikers
+{} wires have no length yet: they are not in the list of new wires	{} draden hebben nog geen lengte: ze staan niet in de lijst met nieuwe draden
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, samen met de draad naar {}
 {}: {}	{}: {}

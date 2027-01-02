@@ -718,9 +718,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Odhadnuto
 Every page and all data of the project	Všechny stránky a všechna data projektu
 Every page but the report pages; the report blocks stay to generate them again	Všechny stránky kromě stránek výkazů; bloky výkazů zůstanou, aby je bylo možné znovu vygenerovat
+Every wire of the list was exported already and has not changed since	Každý vodič seznamu už byl exportován a od té doby se nezměnil
 Excel workbook	Sešit Excel
 Exhaust {} open to the atmosphere (no silencer)	Odfuk {} otevřený do atmosféry (bez tlumiče hluku)
 Explosion protection marking	Značení ochrany proti výbuchu
+Exported wires that were deleted or changed (CSV)	Exportované vodiče, které byly smazány nebo změněny (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exportuje kusovník s kmenovými daty položek; importuje čísla ERP, ceny, zásoby a dodací lhůty
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exportuje přístroje a spojení bod–bod pro návrh DPS; importuje přiřazení artiklů a popisy součástek
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exportuje přístroje a potenciály jako seznam sítí KiCad pro editor DPS; importuje čísla artiklů a popisy ze seznamu sítí nebo kusovníku KiCad (CSV)
@@ -2490,6 +2492,7 @@ The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Projekt ještě nemá ID, podle kterého se poznají jeho vodiče: nejprve jej uložte
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project has no report blocks	Projekt nemá žádné bloky výkazů
@@ -2696,6 +2699,7 @@ Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
 Unknown revision	Neznámá revize
+Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown source {}, use panel, harness or all	Neznámý zdroj {}, použijte panel, harness nebo all
 Unknown symbol '{}'	Neznámý symbol '{}'
@@ -2773,6 +2777,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Co
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Která vlastnost souboru vyplní kterou vlastnost projektu: Sada.Název=klíč vlastnosti, oddělené středníky (výchozí: vlastnosti stejného názvu definované v projektu)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Který odkaz pokračuje ve vodiči na druhém listu: počet dvojic odkazů spojených podle pořadí: {}
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Které vodiče: all (všechny, výchozí) nebo new, ty, které ještě žádný stroj nedostal nebo dostal jinak (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kdo schválil poslední revizi (kontrola); {rev.2.approved_by}: předchozí
 Whole drawing	Celý výkres
 Width (mm)	Šířka (mm)

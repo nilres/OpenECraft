@@ -1091,6 +1091,7 @@ Window	Pencere
 Wire	Tel
 Wire colour code {} is used {} times (wires, potentials, wire default)	{} tel renk kodu {} kez kullanılıyor (teller, potansiyeller, varsayılan)
 Wire colours	Tel renkleri
+Wire list	Tel listesi
 Wire number	Tel numarası
 Wire numbering	Tel numaralandırma
 Wired	Kablolandı
@@ -1156,6 +1157,7 @@ yes	evet
 {} parts	{} parça
 {} projects	{} proje
 {} users	{} kullanıcı
+{} wires have no length yet: they are not in the list of new wires	{} telin henüz uzunluğu yok: yeni teller listesinde değiller
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
 {}: {}	{}: {}

@@ -210,8 +210,13 @@ pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
 
 /// [`processing_list`] of the wires of `source`.
 pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Result<String, String> {
+    Ok(processing_text(&rows_of(prj, an, source)?))
+}
+
+/// The rows of [`rows_of`] as the processing list.
+pub fn processing_text(rows: &[Vec<String>]) -> String {
     let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in rows_of(prj, an, source)?.iter().enumerate() {
+    for (i, row) in rows.iter().enumerate() {
         out.push_str(&(i + 1).to_string());
         // Without the ID, the last field.
         for f in &row[..row.len() - 1] {
@@ -220,7 +225,7 @@ pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Resul
         }
         out.push('\n');
     }
-    Ok(out)
+    out
 }
 
 /// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing
@@ -271,6 +276,15 @@ pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>)
 /// field; the wire machine formats ([`crate::wire_machines`]) are built on them. An error if the
 /// panel layout is asked for and no wire is there.
 pub fn rows_of(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<String>>, String> {
+    let rows = rows_if_any(prj, an, source)?;
+    if rows.is_empty() && !matches!(source, Source::Harness(_)) {
+        return Err(openecraft_i18n::tr("No single wire is routed in the panel layout: place the devices and check the open wires").into());
+    }
+    Ok(rows)
+}
+
+/// [`rows_of`], none where no wire is there.
+pub(crate) fn rows_if_any(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<String>>, String> {
     let mut rows = match source {
         Source::Harness(tag) => harness_rows(prj, an, tag)?,
         Source::Panel(enclosure) => panel_rows(prj, an, enclosure),
@@ -280,9 +294,6 @@ pub fn rows_of(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<S
             rows
         }
     };
-    if rows.is_empty() && !matches!(source, Source::Harness(_)) {
-        return Err(openecraft_i18n::tr("No single wire is routed in the panel layout: place the devices and check the open wires").into());
-    }
     rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
     Ok(rows.into_iter().map(|r| r.4).collect())
 }

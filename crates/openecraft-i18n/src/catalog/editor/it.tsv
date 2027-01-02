@@ -2111,6 +2111,7 @@ Only tags with a question mark (pasted to number later)	Solo sigle con un punto 
 Only the devices of a structure	Solo i dispositivi di una struttura
 Only the largest body	Solo il corpo più grande
 Only the selected devices ({})	Solo i dispositivi selezionati ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Solo i fili nuovi o modificati dall'ultimo elenco, di tutti i cablaggi e armadi; una volta salvati vengono registrati come esportati
 Only when filled	Solo se compilato
 Only while the messages are of an earlier state and the project as it is now is analysed	Solo finché i messaggi sono di uno stato precedente e il progetto com'è ora è analizzato
 Only within the structure	Solo all'interno della struttura
@@ -2776,11 +2777,13 @@ Save locally	Salva in locale
 Save locally to {}	Salva in locale in {}
 Save locally; {} on the project server stays unchanged	Salva in locale; {} sul server dei progetti resta invariato
 Save machine…	Salva macchina…
+Save new wires…	Salva nuovi fili…
 Save or cancel the changes to edit another property.	Salva o annulla le modifiche per modificare un'altra proprietà.
 Save page as macro…	Salva pagina come macro…
 Save page as template	Salva pagina come modello
 Save page as template…	Salva pagina come modello…
 Save programs…	Salva programmi…
+Save removal list…	Salva elenco di rimozione…
 Save selection as macro…	Salva selezione come macro…
 Save shared projects to the project server automatically	Salva automaticamente i progetti condivisi sul server di progetto
 Save the box content as the macro in the library	Salva il contenuto del riquadro come macro nella libreria
@@ -3197,6 +3200,7 @@ Take the room out of the building; it stays where it stands	Togli il locale dall
 Take the selection into the macro box; an update of the box replaces it	Includere la selezione nel riquadro macro; un aggiornamento del riquadro la sostituisce
 Take the selection out of the macro box; its items stay on the page	Togliere la selezione dal riquadro macro; i suoi elementi restano nella pagina
 Taken into the drawing: drawn faded	Acquisito nel disegno: disegnato sbiadito
+Taken out	Rimossi
 Taken over: {} mounting plates and planes, {} items changed	Ripresi: {} piastre e piani di montaggio, {} elementi modificati
 Takes over the layers of a settings scheme, e.g. exported from another project	Riprende i livelli di uno schema delle impostazioni, ad es. esportato da un altro progetto
 Takes the comments as function texts (matched by address)	Usa i commenti come testi funzione (associati tramite l'indirizzo)
@@ -3525,6 +3529,7 @@ The wire tool routes around symbols and other wires	Lo strumento conduttore inst
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	I conduttori dopo i suoi poli (da 1 a 2, da 3 a 4, da N a N') prendono il potenziale precedente, con il suo colore e la sua sezione: il conduttore dopo un interruttore automatico resta L1
 The wires get the free cores of the cable in order (left to right)	I conduttori ricevono in ordine (da sinistra a destra) le anime libere del cavo
 The wires of the connection take these values again	I conduttori del collegamento assumono di nuovo questi valori
+The workshop has taken these wires out: they leave the removal list	L'officina ha rimosso questi fili: escono dall'elenco di rimozione
 The workspace file holds no workspace	Il file di aree di lavoro non contiene alcuna area di lavoro
 The workspace of the command line could not be opened: {}	Impossibile aprire l'area di lavoro della riga di comando: {}
 The year of the room is calculated sky patch by sky patch	L'anno del locale viene calcolato porzione di cielo per porzione di cielo
@@ -3794,6 +3799,7 @@ Wire {} – {}  {} mm	Conduttore {} – {}  {} mm
 Wires and potentials	Conduttori e potenziali
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	I conduttori tra gli attacchi dei simboli oleodinamici/pneumatici e P&ID sono tubi flessibili / tubazioni: reti proprie, numerate con la numerazione conduttori, elencate nella lista tubi flessibili.
 Wires crossing without connection	Fili che si incrociano senza collegamento
+Wires for wire machines	Fili per macchine per fili
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Da qui devono partire conduttori in tutte e quattro le direzioni. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	I conduttori di una classe ne assumono colore, sezione e tipo di conduttore se non impostati sul conduttore o sul suo punto di definizione collegamento; la classe non li collega mai.
 Wires of the connection	Fili del collegamento
@@ -4076,6 +4082,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} errori, {} avvisi
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} errori, {} avvisi, {} note nei dati del progetto; verifica di progettazione: {} errori, {} avvisi
 {} example catalog parts refreshed	{} articoli del catalogo di esempio aggiornati
+{} exported wires were deleted or changed	{} fili esportati sono stati eliminati o modificati
 {} favorites added	{} preferiti aggiunti
 {} field wiring problems (see Check)	{} problemi della cablatura di campo (vedi Verifica)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} file del progetto sono cambiati dall'ultimo salvataggio qui (un merge?) e il controllo dei dati del progetto ha trovato {} errori: verifica il progetto per vederli e ripararli
@@ -4141,6 +4148,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} spostato
 {} names were taken there and were given new ones.	{} nomi erano già in uso lì e ne hanno ricevuti di nuovi.
 {} new texts in the dictionary	{} nuovi testi nel dizionario
+{} new, {} changed, {} exported and unchanged	{} nuovi, {} modificati, {} esportati e invariati
 {} notes	{} note
 {} objects	{} oggetti
 {} objects copied to {}	{} oggetti copiati in {}
@@ -4232,6 +4240,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} tratti di conduttore uniti
 {} wires changed	{} conduttori modificati
 {} wires numbered	{} conduttori numerati
+{} wires recorded as exported	{} fili registrati come esportati
 {} wires, {} cables and {} tubes routed	{} conduttori, {} cavi e {} tubi instradati
 {} wires, {} – {} mm	{} conduttori, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} passa per i suoi punti di passaggio: {} mm

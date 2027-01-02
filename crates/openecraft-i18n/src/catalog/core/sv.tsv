@@ -718,9 +718,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Uppskattad
 Every page and all data of the project	Alla sidor och alla data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
+Every wire of the list was exported already and has not changed since	Varje ledning i listan har redan exporterats och har inte ändrats sedan dess
 Excel workbook	Excel-arbetsbok
 Exhaust {} open to the atmosphere (no silencer)	Avluft {} öppen mot atmosfären (ingen ljuddämpare)
 Explosion protection marking	Ex-märkning
+Exported wires that were deleted or changed (CSV)	Exporterade ledningar som tagits bort eller ändrats (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exporterar stycklistan med artikelregisterdata; importerar ERP-nummer, priser, lagersaldon och ledtider
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exporterar apparaterna och punkt-till-punkt-förbindelserna för kretskortskonstruktion; importerar artikeltilldelningar och beskrivningar av komponenterna
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exporterar apparaterna och potentialerna som KiCad-nätlista för kretskortsredigeraren; importerar artikelnummer och beskrivningar från en KiCad-nätlista eller -stycklista (CSV)
@@ -2491,6 +2493,7 @@ The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Projektet har ännu inget ID som dess ledningar känns igen på: spara det först
 The project has no device of this tag	Projektet har ingen apparat med denna beteckning
 The project has no panel layout	Projektet har ingen skåplayout
 The project has no report blocks	Projektet har inga rapportblock
@@ -2697,6 +2700,7 @@ Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
+Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown source {}, use panel, harness or all	Okänd källa {}, använd panel, harness eller all
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2774,6 +2778,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	De
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Var {} ledningar som slutar på en hänvisning fortsätter: ingen hänvisning på det andra bladet pekar tillbaka
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Vilken egenskap i filen som fyller vilken egenskap i projektet: Set.Namn=egenskapens nyckel, åtskilda med semikolon (standard: egenskaperna med samma namn som är definierade i projektet)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Vilken hänvisning som fortsätter en ledning på det andra bladet: {} par av hänvisningar har kopplats ihop i sin ordning
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Vilka ledningar: all (alla, standard) eller new, de som ingen maskin har fått än eller har fått annorlunda (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem som godkände den senaste revisionen (granskning); {rev.2.approved_by}: den före
 Whole drawing	Hela ritningen
 Width (mm)	Bredd (mm)

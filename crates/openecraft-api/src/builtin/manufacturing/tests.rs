@@ -167,7 +167,10 @@ fn the_cutting_list_names_the_profile_of_a_busbar_system_or_says_it_is_unknown()
 #[test]
 fn the_manufacturing_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::Chain;
-    let mut c = Chain::new(demo_project());
+    let mut prj = demo_project();
+    // The wires of a project without an ID are not recognised again.
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let mut c = Chain::new(prj);
     c.step("set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }));
     let file = machine_file::write(&machines::get(&c.prj, "my_mill").unwrap()).unwrap();
     c.step("import_cnc_machine", json!({ "text": file, "id": "my_second_mill" }));
@@ -183,6 +186,8 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
     c.step("manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }));
     c.step("production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;600\nCAB1-1;CAB1_door.nc;failed;\n" }));
     c.step("calibrate_machines", json!({ "apply": true }));
+    c.step("mark_wires_exported", json!({ "source": "all", "date": "2026-12-27" }));
+    c.step("forget_exported_wires", json!({ "all": true }));
     // The commands that read make no step.
     let reads = [
         ("cnc_machines", json!({})),
@@ -191,6 +196,7 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
         ("copper_bars", json!({})),
         ("copper_bar_program", json!({})),
         ("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })),
+        ("wire_export_status", json!({})),
         ("production_status", json!({})),
     ];
     c.reads(CTX_COMMANDS, &reads);
@@ -630,4 +636,30 @@ fn the_holding_tabs_are_cut_by_a_second_program() {
     assert!(second(&mut prj).unwrap_err().contains("[rework]"));
     let list = list(&prj);
     assert!(list.iter().all(|x| !x.rework) && list[0].problems.iter().any(|t| t.contains("[rework]")), "{:?}", list[0].problems);
+}
+
+#[test]
+fn a_second_wire_list_holds_only_what_is_new() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let export = |prj: &Project, name: &str, args: Value| {
+        let args = args.as_object().cloned().unwrap_or_default();
+        (p.exporter(name).unwrap().run)(prj, &openecraft_analysis::checked_analysis(prj), &Args(&args)).map(|x| x.text().unwrap())
+    };
+    assert!(run(&p, &mut prj, "mark_wires_exported", json!({ "source": "all" })).unwrap_err().contains("no ID"));
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let all = export(&prj, "harness_processing", json!({ "source": "all" })).unwrap();
+    assert_eq!(export(&prj, "harness_processing", json!({ "source": "all", "scope": "new" })).unwrap(), all, "nothing was exported yet");
+    // The harness first, then the rest.
+    let harness = run(&p, &mut prj, "mark_wires_exported", json!({ "source": "harness", "date": "2026-12-27" })).unwrap()["marked"].as_u64().unwrap();
+    let rest = export(&prj, "harness_processing", json!({ "source": "all", "scope": "new" })).unwrap();
+    assert_eq!(rest.lines().count() + harness as usize, all.lines().count());
+    run(&p, &mut prj, "mark_wires_exported", json!({ "source": "all", "date": "2026-12-28" })).unwrap();
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(export(&prj, name, json!({ "source": "all", "scope": "new" })).unwrap_err().contains("exported already"), "{name}");
+    }
+    assert!(export(&prj, "harness_processing", json!({ "scope": "some" })).is_err());
+    let status = run(&p, &mut prj, "wire_export_status", json!({})).unwrap();
+    assert_eq!((&status["new"], &status["changed"], &status["removals"]), (&json!(0), &json!(0), &json!([])));
+    assert_eq!(export(&prj, "wire_removals", json!({})).unwrap().lines().count(), 1);
 }

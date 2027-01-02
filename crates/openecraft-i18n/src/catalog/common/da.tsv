@@ -1086,6 +1086,7 @@ Window	Vindue
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
 Wire colours	Ledningsfarver
+Wire list	Ledningsliste
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering
 Wired	Trukket
@@ -1151,6 +1152,7 @@ yes	ja
 {} parts	{} artikler
 {} projects	{} projekter
 {} users	{} brugere
+{} wires have no length yet: they are not in the list of new wires	{} ledninger har endnu ingen længde: de er ikke på listen over nye ledninger
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, sammen med lederen til {}
 {}: {}	{}: {}

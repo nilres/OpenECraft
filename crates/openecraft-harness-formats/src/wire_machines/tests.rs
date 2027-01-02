@@ -134,7 +134,7 @@ fn a_renumbered_wire_keeps_its_id() {
     let row = after.iter().find(|r| ends(r) == ends(&first)).unwrap();
     assert_eq!(row[MARKING], "W999");
     assert_eq!(row[ID], first[ID]);
-    let (komax, _) = komax_in(&prj, &an, Source::Harness(None), None).unwrap();
+    let (komax, _) = komax_in(&prj, &an, Source::Harness(None).into(), None).unwrap();
     assert!(komax.lines().any(|l| l.ends_with(&format!(";W999;{}", first[ID]))), "{komax}");
     // A project without an ID writes none.
     prj.info.id.clear();

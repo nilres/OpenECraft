@@ -1087,6 +1087,7 @@ Window	Fereastră
 Wire	Conductor
 Wire colour code {} is used {} times (wires, potentials, wire default)	Codul de culoare a conductorului {} este folosit de {} ori (conductoare, potențiale, implicit)
 Wire colours	Culori de conductor
+Wire list	Listă de conductoare
 Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare
 Wired	Cablat
@@ -1152,6 +1153,7 @@ yes	da
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori
+{} wires have no length yet: they are not in the list of new wires	Conductoare fără lungime: {}; nu sunt în lista de conductoare noi
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, împreună cu conductorul spre {}
 {}: {}	{}: {}
