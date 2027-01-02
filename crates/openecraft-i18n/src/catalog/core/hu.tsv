@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A number for every level	Minden szinthez egy szám
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
 A page of the PDF file has no size or is too large	A PDF-fájl egyik oldalának nincs mérete, vagy túl nagy
@@ -160,7 +161,6 @@ Approvals	Engedélyek
 Approved by	Jóváhagyta
 Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
-As drawn	Ahogy rajzolva
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 Author of the last revision	Az utolsó revízió szerzője
@@ -249,6 +249,7 @@ Buzzer	Zümmer
 Buzzer BZ (JIS)	Zümmer BZ (JIS)
 By cross-section (thickest first)	Keresztmetszet szerint (először a legvastagabb)
 By device	Készülék szerint
+By external cables	Külső kábelek szerint
 By position (top left first)	Pozíció szerint (először bal felül)
 By wire number	Vezetékszám szerint
 CH (Switzerland)	CH (Svájc)
@@ -1001,6 +1002,7 @@ In engineering	Tervezés alatt
 In production	Gyártás alatt
 In the ceiling, along the walls	A mennyezetben, a falak mentén
 In the floor, along the walls	A padlóban, a falak mentén
+In the order shown	A megjelenített sorrendben
 Inches, decimal	Hüvelyk, tizedes
 Inches, fractions	Hüvelyk, törtek
 Incoming supply	Betáp
@@ -1090,6 +1092,7 @@ Junction box with terminals	Kötődoboz kapcsokkal
 Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
+Keep the letters, renew the number	Betűk megtartása, szám megújítása
 Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező
 Key switch NC, latching	Kulcsos kapcsoló, nyitóérintkező, reteszelő
@@ -1130,6 +1133,9 @@ Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
 Least height of the texts on the pages	Az oldalak szövegeinek alsó magassághatára
+Leave out	Kihagyás
+Leave these designations	E megnevezések meghagyása
+Leave, but count	Meghagyás, de beleszámolva
 Left door leaf	Bal ajtószárny
 Left door leaf (front view)	Bal ajtószárny (elölnézet)
 Left side panel	Bal oldalfal
@@ -1142,6 +1148,7 @@ Letter codes of the project	A projekt betűkódjai
 Letter landscape	Letter fekvő
 Letters (A, B, C)	Betűk (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
+Level by level	Szintenként egymás után
 Level sensor	Szintérzékelő
 Level switch	Szintkapcsoló
 Library items of the master library could not be put back: their former contents are in {}	A törzskönyvtár elemeit nem sikerült visszaállítani: korábbi tartalmuk itt van: {}
@@ -1471,6 +1478,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Semmi sem lett elküldve: {} nem írható ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Semmi sem lett elküldve: {} éppen könyvtárelemeket küld ebbe a törzskönyvtárba ({}). Próbálja újra egy pillanat múlva
 Nothing would be left in the macro box of {}: remove the box instead	A(z) {} makródobozában semmi sem maradna: inkább távolítsa el a dobozt
+Number like the others	Számozás a többivel együtt
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma
 Number of auxiliary functions	Segédfunkciók száma
@@ -1489,6 +1497,7 @@ Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Number of undo steps	Visszavonási lépések száma
+Numbering schemes of terminals and pins	Sorkapcsok és érintkezőtűk számozási sémái
 Numbering schemes of the library items	A könyvtárelemek számozási sémái
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
@@ -1502,7 +1511,9 @@ Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
 On another computer, not looked at	Másik számítógépen, nem vizsgálva
+One number per block	Blokkonként egy szám
 One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
+One number per designation	Megnevezésenként egy szám
 One number per wire (between two connection points)	Vezetékenként egy szám (két csatlakozási pont között)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Egy kapcsolási rajz oldal +24V / 0V potenciálokkal, nyomógombokkal, választókapcsolóval, jelzőlámpákkal és biztosítóval; alkatrészek és anyagjegyzék.
 One schematic page, the potentials of IEC 60204-1	Egy kapcsolásirajz-oldal, az IEC 60204-1 szerinti potenciálok
@@ -1624,6 +1635,7 @@ Pack to the left	Összetolás balra
 Pack to the right	Összetolás jobbra
 Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
+Page by page	Oldalanként egymás után
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
 Page list	Oldallista
@@ -1929,6 +1941,7 @@ Released pages cannot be deleted	A kiadott oldalak nem törölhetők
 Remote I/O	Decentralizált periféria
 Remote I/O {} has no controller	A(z) {} decentralizált perifériának nincs vezérlője
 Reopen the last project at start	Indításkor az utolsó projekt újbóli megnyitása
+Replace by the number	Csere a számra
 Replace needs the text to find	A cseréhez meg kell adni a keresendő szöveget
 Replacement part number	Helyettesítő cikkszám
 Replacement table {} comes from standard {}, further down the list than {}	A(z) {} helyettesítési táblázat a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
@@ -2483,6 +2496,7 @@ The number of the simulation step is too large: {}	A szimulációs lépés szám
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} számozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
@@ -2509,6 +2523,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The position numbers would go beyond {}: choose a smaller start or step	A pozíciószámok meghaladnák ezt: {}; válasszon kisebb kezdést vagy lépésközt
+The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	A(z) {} programnév nem szám, mint az első programé: adjon meg számjegyeket a végének (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
@@ -2569,6 +2584,7 @@ The separator of join stays its first argument	A join elválasztója az első ar
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
+The start is 0 to {}, the step 1 to {}	A kezdőérték 0 és {} között, a lépésköz 1 és {} között lehet
 The subproject needs a name	Az alprojekthez név szükséges
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	A szimbólum egy kábel árnyékolását csatlakoztatja, de nincs kábel kiválasztva, vagy az árnyékolást eltávolították. Megoldás: válassza ki a kábelt és az árnyékolását a szimbólum tulajdonságaiban, vagy törölje a szimbólumot.
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
@@ -3096,6 +3112,7 @@ yellow	sárga
 {} is not a connection point, e.g. -K1:13	{} nem csatlakozási pont, pl. -K1:13
 {} is not a name	{} nem név
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
+{} is not a terminal part	A(z) {} nem sorkapocs-alkatrész
 {} is not a time	A(z) {} nem időérték
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó
 {} is not an approver of this project	{} nem jóváhagyója ennek a projektnek

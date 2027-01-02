@@ -41,6 +41,7 @@ Approve	Avizare
 Approvers	Avizatori
 Archive	Arhivă
 Area	Zonă
+As drawn	Ca în desen
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
@@ -603,6 +604,7 @@ Number of cables	Număr de cabluri
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
+Numbers the slots of the cards of a rack in the order of its table	Numerotează sloturile cardurilor unui rack în ordinea tabelului său
 OK	OK
 Object	Obiect
 Off	Dezactivat
@@ -982,9 +984,11 @@ The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol 
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
 The glare rating UGR {} is above its limit of {}	Indicele de orbire UGR {} depășește limita sa de {}
 The identifier must not be empty	Identificatorul nu poate fi gol
+The line crosses no wire	Linia nu intersectează niciun conductor
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună
+The numbering scheme needs a name	Schema de numerotare are nevoie de un nume
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
 The part number must not be empty	Numărul de articol nu poate fi gol
 The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
@@ -994,6 +998,7 @@ The price refers to this many units	Prețul se referă la acest număr de unită
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
+The project has no numbering scheme {}	Proiectul nu are nicio schemă de numerotare {}
 The project is in no commit yet	Proiectul nu este încă în niciun commit
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The project name is empty	Numele proiectului este gol

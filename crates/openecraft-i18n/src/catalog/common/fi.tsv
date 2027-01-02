@@ -55,6 +55,7 @@ Approvers	Hyväksyjät
 Archive	Arkisto
 Archived copy	Arkistoitu kopio
 Area	Alue
+As drawn	Kuten piirretty
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
 Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
@@ -1143,10 +1144,12 @@ The history segment {} fails its hash chain or cannot be read; project_history l
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The import {} takes no import scheme	Tuonti {} ei käytä tuontimallia
 The key of this computer cannot be kept, so it is another one in each run: {}	Tämän tietokoneen avainta ei voida tallentaa, joten se on eri jokaisella suorituskerralla: {}
+The line crosses no wire	Viiva ei leikkaa yhtään johdinta
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
 The month is 1 to 12 and the day one of that month	Kuukausi on 1–12 ja päivä kyseisen kuukauden päivä
 The mounting layout shows no enclosure	Asennuskuva ei näytä yhtään koteloa
+The numbering scheme needs a name	Numerointikaava tarvitsee nimen
 The operation journal cannot be read: {}	Toimintolokia ei voida lukea: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
 The parameter {} is there twice	Parametri {} esiintyy kahdesti
@@ -1159,6 +1162,7 @@ The project changed: the simulation starts at rest again	Projekti muuttui: simul
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
 The project has no finding {} now: check it again	Projektissa ei ole nyt havaintoa {}: tarkista se uudelleen
+The project has no numbering scheme {}	Projektissa ei ole numerointikaavaa {}
 The project holds no number that keeps it from being saved or opened	Projekti ei sisällä numeroita, jotka estäisivät sen tallentamisen tai avaamisen
 The project is in no commit yet	Projekti ei ole vielä missään commitissa
 The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti

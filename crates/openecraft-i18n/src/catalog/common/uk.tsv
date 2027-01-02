@@ -41,6 +41,7 @@ Approve	Погодити
 Approvers	Погоджувачі
 Archive	Архів
 Area	Область
+As drawn	Як накреслено
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
 At rest	У спокої
@@ -603,6 +604,7 @@ Number of cables	Кількість кабелів
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
+Numbers the slots of the cards of a rack in the order of its table	Нумерує слоти плат стійки в порядку її таблиці
 OK	OK
 Object	Об’єкт
 Off	Вимк.
@@ -982,9 +984,11 @@ The freestanding PV array {} stands outside the plot boundary	Наземне ф�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
 The glare rating UGR {} is above its limit of {}	Оцінка засліплення UGR {} перевищує свою межу {}
 The identifier must not be empty	Позначення не може бути порожнім
+The line crosses no wire	Лінія не перетинає жодного проводу
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
+The numbering scheme needs a name	Схемі нумерації потрібна назва
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
 The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
@@ -994,6 +998,7 @@ The price refers to this many units	Ціна стосується такої к�
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The project has no collected file {}	У проєкті немає зібраного файлу {}
+The project has no numbering scheme {}	У проєкті немає схеми нумерації {}
 The project is in no commit yet	Проєкту ще немає в жодному коміті
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
 The project name is empty	Назва проєкту порожня
