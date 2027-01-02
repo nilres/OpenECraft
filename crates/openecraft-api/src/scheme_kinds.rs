@@ -4,7 +4,7 @@
 
 use openecraft_core::item_numbers;
 use openecraft_core::model::comparison::ComparisonScheme;
-use openecraft_core::model::{workflow_bundle, Project};
+use openecraft_core::model::{designation_schemes, workflow_bundle, Project};
 use openecraft_i18n::tr_const;
 use serde_json::{json, Map, Value};
 
@@ -20,6 +20,8 @@ pub enum Edit {
     Count(u64),
     /// One of these texts.
     Choice(&'static [Choice]),
+    /// A list of these texts, each at most once.
+    Choices(&'static [Choice]),
     /// A list of texts.
     Texts,
     /// Texts by their names.
@@ -66,8 +68,16 @@ pub struct SchemeKind {
     pub command: Command,
     /// The schemes the program ships, which one of the project takes the place of.
     pub shipped: fn() -> Vec<Value>,
-    /// The command that lets the project use the scheme of a name.
-    pub uses: Option<&'static str>,
+    /// How the project comes to use the scheme of a name.
+    pub uses: Option<Use>,
+}
+
+/// The command that lets the project use a scheme, with the button for it.
+#[derive(Clone, Copy, Debug)]
+pub struct Use {
+    pub command: &'static str,
+    pub button: &'static str,
+    pub help: &'static str,
 }
 
 const fn field(key: &'static str, title: &'static str, help: &'static str, edit: Edit) -> Field {
@@ -114,6 +124,78 @@ const CHARSET: &[Field] = &[
     field("max_len", tr_const!("Longest name"), tr_const!("0: any length"), Edit::Count(0)),
     field("no_leading_digit", tr_const!("No digit at the start"), "", Edit::Flag),
     field("collapse", tr_const!("No two replacements in a row"), "", Edit::Flag),
+];
+
+const POTENTIALS: &[Choice] = &[
+    ("L", tr_const!("Phase (L)")),
+    ("N", tr_const!("Neutral (N)")),
+    ("Pe", tr_const!("Protective earth (PE)")),
+    ("DcPlus", tr_const!("DC +")),
+    ("DcMinus", tr_const!("DC -")),
+    ("Signal", tr_const!("Signal")),
+    ("Other", tr_const!("Other")),
+];
+const TRADES: &[Choice] = &[("electrical", tr_const!("Electrical engineering")), ("fluid", tr_const!("Fluid power")), ("process", tr_const!("Process engineering"))];
+const CONDUCTORS: &[Choice] = &[("wire", tr_const!("Single wires")), ("cable", tr_const!("Cable cores")), ("bundle", tr_const!("Wires of harnesses"))];
+const SKIPPED: Field = field("skip_kinds", tr_const!("No numbers for"), "", Edit::Choices(POTENTIALS));
+const ONLY_TRADES: Field = field("trades", tr_const!("Only trades"), tr_const!("None chosen: all"), Edit::Choices(TRADES));
+const ONLY_FUNCTIONS: Field = field("functions", tr_const!("Only at function definitions"), tr_const!("The keys of the function definitions, one per line; empty: all"), Edit::Texts);
+const ONLY_CONDUCTORS: Field = field("conductors", tr_const!("Only conductors"), tr_const!("None chosen: all; hoses and pipes stay"), Edit::Choices(CONDUCTORS));
+const FILTER: &[Field] = &[SKIPPED, ONLY_TRADES, ONLY_FUNCTIONS, ONLY_CONDUCTORS];
+const WIRES: &[Field] = &[
+    field("per", tr_const!("Numbers"), "", Edit::Choice(&[("Connection", tr_const!("One number per connection (shared by its wires)")), ("Wire", tr_const!("One number per wire (between two connection points)"))])),
+    field(
+        "scheme",
+        tr_const!("Designation"),
+        "",
+        Edit::Choice(&[
+            ("Sequential", tr_const!("Sequential (1, 2, 3 …)")),
+            ("PageColumn", tr_const!("Page / column (3.4.1)")),
+            ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
+            ("Format", tr_const!("Format (placeholders)")),
+        ]),
+    ),
+    field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text),
+    field("prefix", tr_const!("Prefix"), "", Edit::Text),
+    field("start", tr_const!("Start at"), "", Edit::Count(1)),
+    field("step", tr_const!("Step"), "", Edit::Count(1)),
+    field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0)),
+    field("hidden", tr_const!("Do not show the numbers on the pages"), tr_const!("Labels placed on a wire still show them"), Edit::Flag),
+    SKIPPED,
+    ONLY_TRADES,
+    ONLY_FUNCTIONS,
+    ONLY_CONDUCTORS,
+];
+/// The groups of devices (`allocation::DeviceGroup`).
+const GROUPS: &[Choice] = &[
+    ("general", tr_const!("General devices")),
+    ("fluid", tr_const!("Fluid devices")),
+    ("boxes", tr_const!("Device boxes")),
+    ("terminals", tr_const!("Terminal strips")),
+    ("plugs", tr_const!("Plugs")),
+    ("plc", tr_const!("PLC cards")),
+];
+const DEVICES: &[Field] = &[
+    field("by_format", tr_const!("Tag new devices by format"), tr_const!("Off: identifying letters and a counter per structure (-K1, -K2)."), Edit::Flag),
+    field("format", tr_const!("Format"), tr_const!("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &"), Edit::Text),
+    field("letters", tr_const!("Formats per identifying letter"), tr_const!("letter = format, one per line, e.g. Q = letter & page & column"), Edit::Map),
+    field("start", tr_const!("Start at"), "", Edit::Count(1)),
+    field("step", tr_const!("Step"), "", Edit::Count(1)),
+    field("reuse", tr_const!("Numbers of deleted devices"), "", Edit::Choice(&[("never", tr_const!("A number once given is not given again")), ("fill_gaps", tr_const!("Fill the gaps of deleted devices"))])),
+    field(
+        "insertion",
+        tr_const!("When a symbol is placed"),
+        "",
+        Edit::Choice(&[("number", tr_const!("Number the device")), ("later", tr_const!("Give a tag to be numbered later (-K1?)")), ("empty", tr_const!("Leave the device without a tag"))]),
+    ),
+    field(
+        "paste",
+        tr_const!("When devices the project has already are pasted"),
+        "",
+        Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
+    ),
+    field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
+    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).
@@ -217,7 +299,21 @@ pub const KINDS: &[SchemeKind] = &[
         ],
         command: Command::Fields("set_workflow_bundle"),
         shipped: Vec::new,
-        uses: Some("use_workflow_bundle"),
+        uses: Some(Use { command: "use_workflow_bundle", button: tr_const!("Use schemes"), help: tr_const!("The project uses the schemes it names") }),
+    },
+    SchemeKind {
+        kind: designation_schemes::KIND,
+        title: tr_const!("Numbering schemes of wires and devices"),
+        name: NAME,
+        fields: &[
+            field("description", tr_const!("Description"), "", Edit::Text),
+            field("wires", tr_const!("Wire numbering"), "", Edit::Optional(WIRES)),
+            field("devices", tr_const!("Tags of new devices"), "", Edit::Optional(DEVICES)),
+            field("filter", tr_const!("Filter of a run"), tr_const!("Only the wires the filter of this scheme keeps are numbered, the others keep their numbers"), Edit::Optional(FILTER)),
+        ],
+        command: Command::Fields("set_designation_scheme"),
+        shipped: Vec::new,
+        uses: Some(Use { command: "use_designation_scheme", button: tr_const!("Use scheme"), help: tr_const!("The project numbers by a copy of this scheme; numbers and tags that exist stay until the next run") }),
     },
 ];
 
@@ -228,7 +324,7 @@ pub fn initial(edit: Edit) -> Value {
         Edit::Flag => json!(false),
         Edit::Count(n) => json!(n),
         Edit::Choice(all) => json!(all[0].0),
-        Edit::Texts | Edit::List(_) => json!([]),
+        Edit::Choices(_) | Edit::Texts | Edit::List(_) => json!([]),
         Edit::Map => json!({}),
         Edit::Group(fields) => object(fields),
         Edit::Optional(_) | Edit::Scheme(_) => Value::Null,
@@ -261,7 +357,7 @@ fn fits(fields: &[Field], v: &Value) -> bool {
             Edit::Text | Edit::Choice(_) => v.is_string(),
             Edit::Flag => v.is_boolean(),
             Edit::Count(_) => v.is_u64(),
-            Edit::Texts => v.as_array().is_some_and(|all| all.iter().all(Value::is_string)),
+            Edit::Choices(_) | Edit::Texts => v.as_array().is_some_and(|all| all.iter().all(Value::is_string)),
             Edit::Map => v.as_object().is_some_and(|all| all.values().all(Value::is_string)),
             Edit::Group(inner) => fits(inner, v),
             Edit::Optional(inner) => v.is_null() || fits(inner, v),
