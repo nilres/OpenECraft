@@ -649,13 +649,13 @@ pub fn color(code: &str) -> String {
     parts.filter(|p| !p.is_empty()).collect::<Vec<_>>().join("/")
 }
 
-/// Short colours of the settings of the potentials, as the connections write them.
-const SHORT_COLORS: [(&str, &str); 8] = [("sw", "BK"), ("bl", "BU"), ("or", "OG"), ("br", "BN"), ("gnge", "GNYE"), ("dbl", "DBl"), ("dblws", "DBl/WH"), ("vio", "VT")];
+/// Short names of colours in the settings of the potentials: behind `#` they are no print.
+const SHORT_COLORS: [&str; 8] = ["sw", "bl", "or", "br", "gnge", "dbl", "dblws", "vio"];
 
 /// The number printed on a core, where its code names no colour.
 fn print_of(code: &str) -> String {
     if let Some(t) = code.strip_prefix('#').filter(|_| !code.contains('|')) {
-        return if SHORT_COLORS.iter().any(|(k, _)| t.eq_ignore_ascii_case(k)) { String::new() } else { t.trim().to_owned() };
+        return if SHORT_COLORS.iter().any(|k| t.eq_ignore_ascii_case(k)) { String::new() } else { t.trim().to_owned() };
     }
     if code.split(['/', '|']).any(|t| !t.is_empty() && !t.starts_with('&')) {
         return String::new();

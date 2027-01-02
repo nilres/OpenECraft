@@ -13,9 +13,8 @@ pub type Point = (f64, f64);
 /// What was left out or drawn another way, with how often.
 pub type Counts = BTreeMap<String, usize>;
 
-/// Text size and line spacing where a style names none, and between the rows of a data block, in text sizes.
+/// Text size where a style names none.
 const SIZE: f64 = 2.5;
-const BLOCK_SPACING: f64 = 1.2;
 /// Advance of the characters and height of the text of the program's font, in text sizes.
 const ADVANCE: f64 = 0.6 * 0.933;
 const CURVE_STEPS: u32 = 16;
@@ -461,7 +460,7 @@ fn data_block(symbol: &Element, block: &Element, own: &str, out: &mut Vec<Shape>
     let mut style = style;
     style.0.push(("align", &bits));
     for (k, (row, role)) in rows.iter().enumerate() {
-        out.extend(texts(row, (x, y + k as f64 * BLOCK_SPACING * size), &style, role, None));
+        out.extend(texts(row, (x, y + k as f64 * size), &style, role, None));
     }
 }
 
