@@ -172,6 +172,7 @@ Add filter	Adăugare filtru
 Add folder…	Adăugare folder…
 Add furniture	Adăugare mobilier
 Add group	Adăugare grup
+Add heading	Adaugă titlu
 Add missing parts of the example catalog	Adăugare articole lipsă din catalogul exemplu
 Add observer	Adăugare observator
 Add pane	Adăugare panou
@@ -481,6 +482,7 @@ Cancel / select tool / clear selection	Anulare / selectare instrument / golire s
 Cannot be recovered	Nu poate fi recuperat
 Cards without station: {}	Carduri fără stație: {}
 Carries this function text over to all other functions of the device	Preia acest text de funcție la toate celelalte funcții ale dispozitivului
+Carry the sums over to the next page	Reportează sumele pe pagina următoare
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
 Centre on horizontal axis	Centrează pe axa orizontală
@@ -572,6 +574,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Golire
 Clear the search	Șterge căutarea
 Clearance	Distanță
+Clearances of the part	Distanțele articolului
 Click	Clic
 Click a text or a cross reference: follow its link	Clic pe un text sau o referință încrucișată: urmarea legăturii lui
 Click an element in the drawing to edit it.	Faceți clic pe un element din desen pentru a-l edita.
@@ -710,6 +713,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Denumiri puncte de conexiune
 Connection points 1 and 2 are connected inside	Punctele de conexiune 1 și 2 sunt conectate intern
 Connection points both have: {}	Puncte de conexiune prezente la ambele: {}
+Connection preview	Previzualizarea conexiunilor
 Connection:	Conexiune:
 Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
@@ -747,11 +751,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Copiază proiectele selectate într-un dosar, fiecare stocat ca originalul său
 Copies the selection for the following I/O points of the card	Copiază selecția pentru următoarele puncte I/O ale cardului
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copiază selecția paginii sau, fără selecție, pagina curentă într-un alt proiect deschis, cu ID-uri noi, desenată după standardul acelui proiect; selecția ajunge pe pagina afișată în fereastra celuilalt proiect (o pagină de schemă, de prezentare generală sau grafică), în același loc ca pe pagina sa; o pagină poate fi trasă și din lista de pagini pe fereastra celuilalt proiect. Necesită un al doilea proiect într-o fereastră proprie (Vizualizare › Ferestre › Deschide proiectul într-o fereastră nouă…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Copiază selecția de mai multe ori; dispozitivele primesc identificatori noi, bornele numere noi.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copiază simbolurile pluginurilor în biblioteca proiectului, unde Centrul de inserare le oferă; proiectul le desenează apoi fără pluginuri
 Copies to {}	Copiază în {}
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
-Copy / cut / paste (devices get new tags)	Copiere / decupare / lipire (dispozitivele primesc identificatori noi)
 Copy as a new machine	Copiază ca mașină nouă
 Copy as new	Copiere ca nou
 Copy built-in…	Copiere element integrat…
@@ -944,7 +946,9 @@ Device properties	Proprietăți dispozitiv
 Device selection	Selecție dispozitiv
 Device tags ({} of {} change)	Identificatorii aparatelor (se modifică {} din {})
 Device tags, separated by commas	Identificatori de dispozitiv, separați prin virgule
+Device tags…	Identificatori de dispozitiv…
 Device {} exists: {} joins it with its functions, parts and places.	Dispozitivul {} există: {} se unește cu el cu funcțiile, articolele și locurile sale.
+Device {} with part {} placed in {}	Dispozitivul {} cu articolul {} a fost plasat în {}
 Device, terminal, wire and cable markers for marking software	Marcaje de dispozitiv, bornă, conductor și cablu pentru software de marcare
 Devices ({})	Dispozitive ({})
 Devices are not copied: a device is placed once.	Dispozitivele nu se copiază: un dispozitiv se plasează o singură dată.
@@ -1096,6 +1100,7 @@ Drop between two buildings to move it there	Plasați între două clădiri pentr
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Plasați între două rânduri pentru a muta carcasa acolo; una alăturată se mută în rândul ei sau împreună cu el
 Drop between two rows to move the room there, onto a level to put it on that level	Plasați între două rânduri pentru a muta încăperea acolo, pe un nivel pentru a o pune pe acel nivel
 Drop {} here	Plasați {} aici
+Drop {} here as a new device	Plasați {} aici ca dispozitiv nou
 Drop {} onto one of the highlighted places	Plasați {} pe unul dintre locurile evidențiate
 Drop {} onto {} to add it to the device	Plasați {} pe {} pentru a-l adăuga la echipament
 Duct fill	Umplere canal
@@ -1179,6 +1184,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Fiecare gaură și fiecare decupaj se face așa cum este desenat.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every library item that can be judged is used.	Toate elementele de bibliotecă ce pot fi evaluate sunt folosite.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Fiecare valoare nouă a coloanei stă într-un titlu deasupra rândurilor sale, prima coloană la exterior; rândurile sunt sortate după ele
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Fiecare articol al proiectului cu cantitatea și dispozitivele sale, după producător, grupă de produse sau structură: modificarea cantităților, înlocuirea articolelor
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
@@ -1324,6 +1330,7 @@ Frame of all pages that do not choose one	Chenarul tuturor paginilor care nu î�
 Free air	Pozare liberă
 Free air factor	Factor de pozare liberă
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Spațiu liber în fața fiecărui dispozitiv de pe placă până la ușă; articolele îl adaugă pe al lor (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Spațiul liber din jurul elementului, respectat de verificări și de ce se plasează alături: cel al articolului sau dat manual
 Freestanding	La sol
 Freestanding PV array {}	Câmp PV la sol {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Câmp PV la sol {} plasat; clic pentru următorul · Esc: oprire
@@ -1428,7 +1435,7 @@ Half down	Pe jumătate coborâtă
 Hand off as a job	Predă ca o comandă de lucru
 Handed off as job {}	Predat ca o comandă de lucru {}
 Handle	Punct de prindere
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, distanțele, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
 Handle: {} · {}: next handle	Punct de prindere: {} · {}: punctul următor
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness navigator	Navigator de cablaje
@@ -1437,6 +1444,7 @@ Harness {} has blanks around its tag: remove them	Cablajul {} are spații în ju
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
+Headings	Titluri
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare
 Heating elements, heating circuit manifolds and control boxes	Elemente de încălzire, distribuitoare de încălzire și cutii de reglare
@@ -1671,6 +1679,7 @@ Keep the identifying letters of each cable	Păstrează literele de identificare 
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep the numbers given	Păstrează numerele atribuite
+Keep the tags	Păstrează identificatorii
 Keep the terminal designations	Păstrează denumirile bornelor
 Keep the values	Păstrează valorile
 Keep their part	Păstrează articolul lor
@@ -2075,6 +2084,7 @@ New subsection	Subsecțiune nouă
 New swing frame	Cadru rabatabil nou
 New symbol	Simbol nou
 New tag for {}	Identificator nou pentru {}
+New tags	Identificatori noi
 New terminal strip	Șir de borne nou
 New terminal strip…	Șir de borne nou…
 New title block	Indicator nou
@@ -2529,6 +2539,8 @@ Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri
 Paste to number later	Lipire pentru numerotare ulterioară
+Paste with new tags	Lipire cu identificatori noi
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Dispozitivele lipite pe care proiectul le are deja primesc identificatori noi sau ceea ce stabilește Identificatori de dispozitiv… pentru lipire
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
@@ -3310,6 +3322,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Un singur pas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboluri monofilare pentru dispozitivele de putere din schemă care nu au încă unul, pe o pagină de ansamblu nouă
 Site plan, building {}	Plan de situație, clădirea {}
+Size of the part	Dimensiunea articolului
 Size {} × {} mm	Dimensiune {} × {} mm
 Sizes at the scale of the page, {}	Dimensiuni la scara paginii, {}
 Skip	Omite
@@ -3421,6 +3434,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Subproiect sal
 Subproject {} inserted: {} pages replaced by {}	Subproiectul {} a fost inserat: {} pagini înlocuite cu {}
 Subprojects	Subproiecte
 Subsystem {}	Subsistemul {}
+Subtotals	Subtotaluri
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	De exemplu =A1+CAB1 sau =A*, cu nivelurile inferioare. Articolele, traducerile, aranjamentele de proprietăți și codurile de pagină nu au loc în structură și atunci rămân.
 Suffix	Sufix
 Suggested texts	Texte sugerate
@@ -3468,6 +3482,7 @@ Table import failed: {}	Importul tabelului nu a reușit: {}
 Tablet mode	Mod tabletă
 Tag field	Câmp de identificator
 Tag placed by hand	Identificator plasat manual
+Tags to be numbered later (-K1?)	Identificatori de numerotat ulterior (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Folosește numerele libere începând de la valoarea de start; altfel continuă după cel mai mare număr din ceea ce nu se numerotează
 Take multi-line from the open page	Preia multifilarul din pagina deschisă
 Take off all plastic covers	Scoate toate capacele din plastic
@@ -3696,6 +3711,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Jurnalul operațiilor proiectului nu poate fi scris, iar fișierele proiectului așteaptă: răspunsul dvs. despre cel mai nou format de fișier sau sfârșitul unei sarcini ori al unei îmbinări în dosar. Până atunci modificările sunt doar în memoria acestui program. Lăsați-l deschis; Salvează spune ce așteaptă fișierele.
 The order of the terminals on the strip changes	Ordinea bornelor pe șir se schimbă
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Standardele ordonate în care sunt căutate elementele de bibliotecă ale proiectului, listele tipurilor individuale și fiecare element cu standardul și fixarea lui
+The other paste commands go before this setting.	Celelalte comenzi de lipire au prioritate față de această setare.
 The other way round than the rules for cables say; the reports of the cable follow	Invers față de ce spun regulile pentru cabluri; rapoartele cablului urmează
 The page belongs to a switched-off option – read only	Pagina aparține unei opțiuni dezactivate – doar citire
 The page has changed	Pagina s-a schimbat
@@ -3712,6 +3728,7 @@ The part picture is no longer in the symbol	Imaginea articolului nu mai este în
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The parts of {} have no open function to place	Articolele lui {} nu au nicio funcție deschisă de plasat
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Dispozitivele lipite sunt noi, cu următorii identificatori liberi, indiferent ce stabilește proiectul pentru lipire
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Dispozitivele lipite primesc identificatori cu semn de întrebare (-K1?); numerotarea dispozitivelor le dă numerele
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
@@ -3831,6 +3848,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The status bar counts the coordinates in steps of the grid instead of mm	Bara de stare numără coordonatele în pași de grilă în loc de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Pasul tastelor săgeată care mută selecția sau cursorul de tastatură: dimensiunea grilei sau un pas propriu
+The sums of the total row below the rows of every heading	Sumele rândului de total sub rândurile fiecărui titlu
+The sums so far below the last row of a page that continues and above the first row of the next one	Sumele de până atunci sub ultimul rând al unei pagini care continuă și deasupra primului rând al următoarei
 The sun does not rise or set on this day	Soarele nu răsare și nu apune în această zi
 The sun is below the horizon	Soarele se află sub orizont
 The sun is seen from a seat	Soarele se vede de la un loc
@@ -4100,6 +4119,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Rotiță: zoom · t
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotiță: zoom · glisare: mutare · clic pe o încăpere: planul ei · glisați un colț al limitei terenului
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotiță: zoom · clic dreapta: anulare · grafica se aliniază la 0,5 mm, punctele de conexiune la grila de 4 mm
 When a symbol is placed	La plasarea unui simbol
+When devices the project has already are pasted	La lipirea dispozitivelor pe care proiectul le are deja
 When it differs from the page	Când diferă de pagină
 Where	Poziție
 Where it is on its way; drag to put it there by hand	Unde se află pe cursa ei; trageți pentru a o așeza acolo manual
@@ -4113,6 +4133,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Unde este folosită {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Dacă coloanele reîncep pe fiecare pagină sau continuă pe paginile proiectului sau ale aceleiași structuri
 Which representation types refer to each other	Ce tipuri de reprezentare se referă unul la altul
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Cât timp un dispozitiv este mutat sau plasat, linii subțiri către dispozitivele din dulap cu care este conectat
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Cât timp un instrument așteaptă un punct: tastați-l în mm ca x y de la punctul de bază, @dx dy sau @lungime<unghi de la ultimul punct, ori !x y pe pagină; acționează ca un clic
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Who deleted an object is shown once the changes are saved	Cine a șters un obiect se afișează după salvarea modificărilor
@@ -4133,6 +4154,7 @@ Width × depth	Lățime × adâncime
 Width × height	Lățime × înălțime
 Width × height (mm)	Lățime × înălțime (mm)
 Width × height × depth	Lățime × înălțime × adâncime
+Width, height and depth of its part again	Din nou lățimea, înălțimea și adâncimea articolului
 Window {}	Fereastra {}
 Windows	Ferestre
 Windows of the room	Ferestrele încăperii
