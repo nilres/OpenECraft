@@ -828,7 +828,6 @@ Segment {} already exists	规划段 {} 已存在
 Select	选择
 Select a part in the tree or create a new one.	在树中选择一个部件或新建一个部件。
 Selection list	选择列表
-Sensor	传感器
 Sensors, switches, pushbuttons	传感器、开关、按钮
 Separator text	分隔文本
 Server	服务器
@@ -836,6 +835,7 @@ Service space	维护空间
 Settings	设置
 Shape	形状
 Sheets	图纸
+Shield	屏蔽
 Short-circuit current	短路电流
 Short-circuit voltage	短路电压
 Show history	显示历史记录
