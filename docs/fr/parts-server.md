@@ -628,3 +628,9 @@ ZIP de son dossier d'articles, *Importer un ZIP…* en importe une et liste les 
 ont échoué) et *Utilisateurs* (administrateurs) les comptes et les
 rôles. *Logos* à côté du menu des langues affiche ou masque les logos dans la liste des
 catalogues (mémorisé).
+
+*Vérifier les articles* vérifie tous les articles du serveur comme le fait
+`check_parts --library true` de la [ligne de commande](command-line.md) et liste les
+constats ; un clic sur une ligne ouvre l'article. Les articles trouvés sont aussi marqués
+dans l'arborescence, et la liste suit chaque modification enregistrée tant qu'elle est
+ouverte. *Vérifications* désactive des vérifications une à une (mémorisé).
