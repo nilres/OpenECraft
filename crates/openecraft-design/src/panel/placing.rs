@@ -122,9 +122,11 @@ pub fn placed(prj: &Project, e: &Enclosure, mut it: PanelItem, opt: PlaceOptions
     let mut out = vec![it.clone()];
     while out.len() < count {
         let last = &out[out.len() - 1];
-        opt.to.begin(&mut it, opt.to.past(last, distance(prj, opt.to, last, &it, opt.gap)));
+        let start = opt.to.past(last, distance(prj, opt.to, last, &it, opt.gap));
+        opt.to.begin(&mut it, start);
         while let Some(o) = others.iter().find(|o| meets(&on, &it, o)) {
-            opt.to.begin(&mut it, opt.to.past(o, distance(prj, opt.to, o, &it, opt.gap)));
+            let start = opt.to.past(o, distance(prj, opt.to, o, &it, opt.gap));
+            opt.to.begin(&mut it, start);
         }
         settle(e, &prj.parts, &mut it);
         carried(e, &mut on, &it);
