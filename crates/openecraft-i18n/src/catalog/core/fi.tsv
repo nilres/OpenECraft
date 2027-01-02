@@ -2941,6 +2941,7 @@ Setting {} takes a single value, not a list or an object: its value is left out	
 Setting {} takes a whole number from {} to {}: {} is read as {}	Asetus {} ottaa kokonaisluvun {} ja {} väliltä: {} luetaan arvona {}
 Several cables have the same tag, so the lists cannot tell which one a wire belongs to. Fix: give each its own tag, or delete the one that is left over.	Usealla kaapelilla on sama tunnus, joten luetteloista ei näe, mihin kaapeliin johto kuuluu. Korjaus: anna jokaiselle oma tunnus tai poista ylimääräinen.
 Several combinations fit: give a value for {}	Usea yhdistelmä sopii: anna arvo kohteelle {}
+Several copper bars are named {}: use the id	Usean kuparikiskon nimi on {}: käytä ID:tä
 Several pages are named {}, give the full name: {}	Usean sivun nimi on {}, anna koko nimi: {}
 Several pages are named {}, rename one of them	Usean sivun nimi on {}, nimeä yksi niistä uudelleen
 Several pages would have the same full name: {}. Rename or renumber them first	Usealla sivulla olisi sama koko nimi: {}. Nimeä tai numeroi ne ensin uudelleen
@@ -3679,10 +3680,12 @@ The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio p�
 The project folder is too large for the daily backup (more than {} MB)	Projektikansio on liian suuri päivittäiseen varmuuskopioon (yli {} Mt)
 The project has another symbol of this name: this one is added beside it	Projektissa on jo toinen samanniminen symboli: tämä lisätään sen rinnalle
 The project has changes that are not committed: commit them first, then pull	Projektissa on muutoksia, joita ei ole commitoitu: tee commit ensin ja tee sitten pull
+The project has no copper bars	Projektissa ei ole kuparikiskoja
 The project has no device of this tag	Projektissa ei ole laitetta tällä tunnuksella
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
+The project has several copper bars: name one	Projektissa on useita kuparikiskoja: nimeä yksi
 The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}
 The project holds a number that is infinite or no number, from a file with one too large for its field or from another program. What is calculated from it cannot be right, and other checks may pass over it in silence; the project cannot be saved with it either. Fix: correct the value at the place named, or save a copy without it (Rescue copy).	Projekti sisältää luvun, joka on ääretön tai ei ole luku, kenttäänsä liian suuren luvun sisältävästä tiedostosta tai toisesta ohjelmasta. Siitä lasketut arvot eivät voi olla oikein, ja muut tarkistukset saattavat ohittaa sen hiljaisesti; projektia ei myöskään voi tallentaa sen kanssa. Korjaus: korjaa arvo mainitussa paikassa tai tallenna kopio ilman sitä (Pelastuskopio).
@@ -4516,6 +4519,7 @@ yellow	keltainen
 {} has neither a light distribution nor a luminous flux	{} ei ole valonjakoa eikä valovirtaa
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no accessory {}	Kohteella {} ei ole lisävarustetta {}
+{} has no copper bars	Kohteella {} ei ole kuparikiskoja
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
 {} has no expression	Kohteella {} ei ole lauseketta
 {} has no ferrule	Kohteella {} ei ole pääteholkkia
