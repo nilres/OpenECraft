@@ -82,6 +82,7 @@ mod buildings_ui;
 mod harness_ui;
 mod integration_ui;
 mod languages_ui;
+mod machining_ui;
 mod config_ui;
 mod templates_ui;
 mod transfer_ui;
@@ -227,7 +228,8 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
-    structure_ui: structure_ui::StructureUi,
+    /// The Structure pane of each project window.
+    structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
     projects_ui: projects_ui::ProjectsUi,
     pages_ui: pages_ui::PagesUi,
@@ -334,8 +336,8 @@ pub struct App {
     stopped_reopen: Option<(String, bool)>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
-    /// Export whose parameters are being entered: exporter, language, text per parameter.
-    export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// Export whose parameters are being entered.
+    export_form: Option<openecraft_panes::app::export_profile_ui::ExportForm>,
     /// The file of another program whose import is being set up.
     import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
@@ -371,7 +373,10 @@ pub struct App {
     inspection_ui: inspection_ui::InspectionUi,
     singleline_ui: singleline_ui::SingleLineUi,
     languages_ui: languages_ui::LanguagesUi,
+    machining_ui: machining_ui::MachiningUi,
     tables_ui: tables_ui::TablesUi,
+    bill_ui: openecraft_panes::app::bill_ui::BillUi,
+    monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -381,7 +386,7 @@ pub struct App {
     /// The pages marked in the page list with the current one.
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
-    page_clip: Option<transfer_ui::PageClip>,
+    page_clip: Option<Box<transfer_ui::PageClip>>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -876,7 +881,10 @@ impl App {
             inspection_ui: Default::default(),
             singleline_ui: Default::default(),
             languages_ui: Default::default(),
+            machining_ui: Default::default(),
             tables_ui: Default::default(),
+            bill_ui: Default::default(),
+            monitored_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1720,14 +1728,19 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
+        self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
+        self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         self.find_ui.clear_results();
@@ -1756,6 +1769,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
@@ -1763,8 +1777,12 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
+        self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
+        self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -1798,6 +1816,7 @@ impl App {
         let same = file_name.is_some() && self.session.file_name == file_name && self.session.prj.info.id == prj.info.id;
         if !same {
             self.projects.replaced(self.current);
+            self.eng.update_scheme.clear();
         }
         self.take_project(fs, read_only, prj, file_name);
         self.compare_ui.project_replaced(same);
@@ -2411,6 +2430,7 @@ impl App {
             (&mut self.harness_ui.open, Pane::Tool(T::Harnesses)),
             (&mut self.field_ui.open, Pane::Tool(T::FieldWiring)),
             (&mut self.buildings_ui.open, Pane::Tool(T::Buildings)),
+            (&mut self.machining_ui.open, Pane::Tool(T::Machining)),
             (&mut self.plugs_ui.open, Pane::Tool(T::Plugs)),
             (&mut self.plc_ui.open, Pane::Tool(T::PlcHardware)),
             (&mut self.integration_ui.open, Pane::Tool(T::Integration)),
@@ -2431,7 +2451,6 @@ impl App {
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
-            (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
             (&mut self.projects_ui.open, Pane::Tool(T::Projects)),
             (&mut self.parts_ui.open, Pane::Tool(T::Parts)),

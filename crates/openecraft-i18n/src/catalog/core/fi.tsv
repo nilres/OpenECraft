@@ -395,6 +395,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjo
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
 Bonding {}	Potentiaalintasaus {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Kirjanmerkit sivupuun mukaan (structure, oletus) tai ryhmänä sivutyyppiä kohti (page_type)
 Both ends	Molemmat päät
 Both sides have commits of their own, and without the merge driver git would merge the files line by line: set up the repository first, then pull	Molemmilla puolilla on omia committeja, ja ilman yhdistämisajuria (merge driver) git yhdistäisi tiedostot rivi riviltä: määritä tietovarasto ensin, sitten tee pull
 Bounce time	Värähtelyaika
@@ -1074,6 +1075,7 @@ Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
 Fan\n5.5 kW	Puhallin\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Nopea verkkonäyttö: katseluohjelma näyttää verkkopalvelimella olevan PDF:n sivut lataamatta ensin koko tiedostoa
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
@@ -1672,6 +1674,7 @@ Macro {}: the macro changed since this box was placed. Update the box first	Makr
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: projektissa ei ole sitä, joten sen arvoja ei voi muuttaa
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: päivityskaavio ottaa vain osan sen laatikoista, ja projekti säilyttää yhden makron nimeä kohti. Päivitä kaikki sen laatikot
 Macro {}: value {} of {}: {}	Makro {}: arvo {} parametrille {}: {}
 Macro {}: {}	Makro {}: {}
 Macro: name	Makro: nimi
@@ -1910,7 +1913,6 @@ No device connection point with this id on the page	Sivulla ei ole laitteen liit
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
 No document embedded - choose a file in the page properties	Dokumenttia ei ole upotettu - valitse tiedosto sivun ominaisuuksissa
 No enclosure has a hole or a cutout	Missään kotelossa ei ole reikää eikä aukkoa
-No enclosure in the panel layout yet.	Keskuksen asettelussa ei ole vielä koteloa.
 No enclosure: an open assembly	Ei koteloa: avoin kojeisto
 No ferrule for {} at {} (wire to {})	Ei pääteholkkia kohteelle {} kohdassa {} (johdin kohteeseen {})
 No ferrule of the colour code set for the project takes the cross-section of a wire, so the ferrule is missing in the bill of materials. Fix: choose a colour code with that size, another termination of the wire end, or another cross-section.	Mikään projektille asetetun värikoodin pääteholkki ei sovi johdon poikkipinta-alalle, joten pääteholkki puuttuu osaluettelosta. Korjaus: valitse värikoodi, jossa kyseinen koko on, toinen johdonpään päätetapa tai toinen poikkipinta-ala.
@@ -2032,6 +2034,7 @@ Not bounds as min..max: {}	Ei ole rajat muodossa min..max: {}
 Not connected	Ei kytketty
 Not every conflict is decided	Kaikkia ristiriitoja ei ole ratkaistu
 Not found	Ei löytynyt
+Not grouped	Ei ryhmitelty
 Not in the copy: the change of {} {} (line {} of the journal)	Ei kopiossa: kohteen {} {} muutos (lokin rivi {})
 Not in the copy: the step {} (line {} of the journal): {}	Ei kopiossa: vaihe {} (lokin rivi {}): {}
 Not in the file; it is used on pages or in the layout, so it is not deleted	Ei tiedostossa; sitä käytetään sivuilla tai asennussijoittelussa, joten sitä ei poisteta
@@ -2333,7 +2336,6 @@ Paper size	Paperikoko
 Parallel to the roof on roof hooks	Katon suuntaisesti kattokoukuilla
 Parameter {} must be between {} and {} (got {})	Parametrin {} on oltava välillä {}–{} (saatiin {})
 Parameter {} must be one of {} (got {})	Parametrin {} on oltava jokin arvoista {} (saatiin {})
-Parameter {} must be {} (got {})	Parametrin {} on oltava {} (saatiin {})
 Parking garage	Pysäköintihalli
 Part accessories	Osien lisävarusteet
 Part description	Osan kuvaus
@@ -2344,6 +2346,7 @@ Part numbers given twice	Kahdesti annetut osanumerot
 Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part variants that are their own base	Osamuunnelmat, jotka ovat oma kantansa
 Part {} contains itself: {}	Osa {} sisältää itsensä: {}
+Part {} has no position number in the bill of materials	Osalla {} ei ole positionumeroa osaluettelossa
 Part {} is a variant of itself: {}	Osa {} on oman itsensä muunnelma: {}
 Part {} is {} in the PLM system (used by {})	Osa {} on PLM-järjestelmässä tilassa {} (käyttäjä: {})
 Part {}, function {}: the project has no symbol {}	Osa {}, toiminto {}: projektissa ei ole symbolia {}
@@ -2395,6 +2398,8 @@ Passive components	Passiiviset komponentit
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Salasana, jota lukuohjelma kysyy ennen PDF-tiedoston avaamista, englantilaisen näppäimistön kirjaimin, numeroin ja merkein; tiedosto salataan AES-256:lla (ei pdfa:n kanssa)
 Path areas of the plot frames	Piirustuskehysten virtatiealueet
 Pattern and length must be numbers, the length from 0 to 1000 mm	Kuvion ja pituuden on oltava lukuja, pituus 0–1000 mm
+Per manufacturer	Valmistajittain
+Per product group	Tuoteryhmittäin
 Performance level (PL)	Suorituskykytaso (PL)
 Permissible (W)	Sallittu (W)
 Permissible power loss (10.10.4.2)	Sallittu häviöteho (10.10.4.2)
@@ -2468,9 +2473,10 @@ Pollution degree	Likaantumisaste
 Port size	Liitäntäkoko
 Port {} has more than {} cables	Portissa {} on enemmän kuin {} kaapelia
 Port {} is connected more than once	Portti {} on yhdistetty useammin kuin kerran
-Pos	Pos
 Position (mm)	Paikka (mm)
 Position as a cross reference	Sijainti ristiviittauksena
+Position number {} of the bill of materials is given to several parts: {}	Osaluettelon positionumero {} on annettu usealle osalle: {}
+Position numbers of the bill of materials	Osaluettelon positionumerot
 Position of the main function	Päätoiminnon sijainti
 Position switch NC	Rajakytkin avautuva
 Position switch NC LS (JIS)	Asentokytkin, avautuva LS (JIS)
@@ -2819,8 +2825,10 @@ Row without a key not taken: {}	Riviä ilman avainta ei otettu: {}
 Row {} not found	Riviä {} ei löytynyt
 Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
+Row {}: {}	Rivi {}: {}
 Rows of the device tables are not kept under the ids of their device names	Laitetaulukoiden rivejä ei säilytetä niiden laitenimien ID:iden alla
 Rows of the device tables moved under the ids of their device names	Laitetaulukoiden rivit siirretty niiden laitenimien ID:iden alle
+Rows {} and {} have the same identifier {}	Riveillä {} ja {} on sama tunnus {}
 Rule check {}	Sääntötarkastus {}
 Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
@@ -2937,6 +2945,7 @@ Several cables have the same tag, so the lists cannot tell which one a wire belo
 Several combinations fit: give a value for {}	Usea yhdistelmä sopii: anna arvo kohteelle {}
 Several pages are named {}, give the full name: {}	Usean sivun nimi on {}, anna koko nimi: {}
 Several pages are named {}, rename one of them	Usean sivun nimi on {}, nimeä yksi niistä uudelleen
+Several pages would have the same full name: {}. Rename or renumber them first	Usealla sivulla olisi sama koko nimi: {}. Nimeä tai numeroi ne ensin uudelleen
 Several parts have the same number in the ERP or the PDM system, so an exchange with that system takes them for one part. Fix: correct the number of the part that does not belong to it.	Usealla osalla on sama numero ERP- tai PDM-järjestelmässä, joten tiedonsiirto kyseisen järjestelmän kanssa tulkitsee ne yhdeksi osaksi. Korjaus: korjaa numero osalta, jolle se ei kuulu.
 Several routes laid before it are in its way, the first is {} at {} mm in {}.	Useita aiemmin reititettyjä reittejä on tiellä, ensimmäinen on {} kohdassa {} mm kohteessa {}.
 Share of the calculated loop impedance the measured one may reach	Osuus lasketusta silmukkaimpedanssista, jonka mitattu arvo saa saavuttaa
@@ -3241,6 +3250,7 @@ Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Test or derivation (10.10.2, 10.10.3)	Testaus tai johtaminen (10.10.2, 10.10.3)
 Text file	Tekstitiedosto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Jokaisen sivun kirjanmerkin teksti otsikkotaulujen paikkamerkeillä, esim. {sheet} {page.description}; {prop:…} mille tahansa sivun tai projektin ominaisuudelle (oletus: sivun koko nimi ja kuvaus)
 Text of the connected device	Kytketyn laitteen teksti
 Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
@@ -3574,6 +3584,8 @@ The netlist has no component {} with connected pins	Netlistassa ei ole komponent
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The new folder needs a name without / and \\	Uusi kansio tarvitsee nimen ilman merkkejä / ja \\
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
+The node {} does not lie between two segments	Solmu {} ei ole kahden osuuden välissä
+The node {} has connectors: its segments end there	Solmussa {} on liittimiä: sen osuudet päättyvät siihen
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
@@ -3636,6 +3648,7 @@ The plot boundary encloses no area	Tontin raja ei rajaa pinta-alaa
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tontin raja ei ole monikulmio: se leikkaa itsensä tai sillä on alle kolme kulmaa
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Piirustuskehys {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Piirtotyylitaulukko tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
+The position numbers would go beyond {}: choose a smaller start or step	Positionumerot ylittäisivät arvon {}: valitse pienempi aloitus tai askel
 The potential goes on through the poles of a device by the pairs of its function definition, and none of them fits the connection points of the symbol. The wires after the device fall back to the values of the project. Fix: correct the pairs or the connection point designations.	Potentiaali jatkuu laitteen napojen läpi sen toimintomäärityksen parien mukaan, eikä mikään niistä vastaa symbolin liitäntäpisteitä. Laitteen jälkeiset johdot palaavat projektin oletusarvoihin. Korjaus: korjaa parit tai liitäntäpisteiden merkinnät.
 The potentials {} and {} are joined: check that this is intended	Potentiaalit {} ja {} on yhdistetty: tarkista, että tämä on tarkoituksellista
 The power loss of the devices heats the enclosure above the highest temperature set for it. Fix: add the ventilation or cooling the message names, choose a larger enclosure, or correct the power loss of the parts and the ambient temperature.	Laitteiden tehohäviö lämmittää kotelon yli sille asetetun enimmäislämpötilan. Korjaus: lisää ilmoituksessa mainittu ilmanvaihto tai jäähdytys, valitse suurempi kotelo tai korjaa osien tehohäviöt ja ympäristön lämpötila.
@@ -3680,6 +3693,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in no commit yet: commit it first	Projekti ei ole vielä yhdessäkään commitissa: tee commit ensin
 The project is in the older file format {}: upgrade it first	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin
 The project is no macro project (project property Macro project)	Projekti ei ole makroprojekti (projektin ominaisuus Makroprojekti)
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projektissa on osaluettelon positionumerot, mutta jollakin osalla ei ole numeroa tai usealla osalla on sama, joten luettelo, joka nimeää osat position mukaan, on monitulkintainen. Korjaus: numeroi ilman numeroa olevat osat ruudussa Osaluettelo tai muuta siellä jokin numeroista.
 The project name must not contain these characters: {}	Projektin nimessä ei saa olla näitä merkkejä: {}
 The project name must not end in a dot or a space	Projektin nimi ei saa päättyä pisteeseen eikä välilyöntiin
 The project name must not start with a dot	Projektin nimi ei saa alkaa pisteellä
@@ -3749,6 +3763,7 @@ The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan o
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
 The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
 The section needs a name	Osio tarvitsee nimen
+The segment {} has no length to split there	Osuudella {} ei ole siinä jaettavaa pituutta
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
@@ -3795,6 +3810,7 @@ The text is gone	Tekstiä ei enää ole
 The text is on the list of the texts that are not translated	Teksti on kääntämättä jätettävien tekstien luettelossa
 The text is smaller than the height set for the project, so it cannot be read on a printed sheet. Fix: make the text larger, or change the least height in the project settings.	Teksti on pienempi kuin projektille asetettu korkeus, joten sitä ei voi lukea tulostetulta arkilta. Korjaus: suurenna tekstiä tai muuta vähimmäiskorkeutta projektin asetuksissa.
 The text reaches out of the space of the drawing and is covered or cut off in print. Fix: move it inwards, shorten it or break it into lines.	Teksti ulottuu piirustusalueen ulkopuolelle ja peittyy tai leikkautuu tulosteessa. Korjaus: siirrä sitä sisäänpäin, lyhennä sitä tai jaa se riveille.
+The text to find must not be empty	Etsittävä teksti ei saa olla tyhjä
 The time of day is 0 to 24 hours	Kellonaika on 0–24 tuntia
 The time zone is -12 to 14 hours from UTC	Aikavyöhyke on -12–14 tuntia UTC:stä
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nimiö {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -3805,6 +3821,8 @@ The translator {} gave {} answers for {} lines	Kääntäjä {} antoi {} vastaust
 The turn or the corner radius is not a number	Kierto tai kulman säde ei ole luku
 The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed	Kahdella puolella on {} yhdistämiskantaa: git yhdistää niistä kaikista yhden, kun taas tämä tarkistus vertaa vain kantaan {}, joten yhdistäminen voi poiketa luetellusta
 The type of a connection point is derived from its symbol and cannot be set	Liitäntäpisteen tyyppi määräytyy sen symbolin mukaan eikä sitä voi asettaa
+The update scheme needs a name	Päivityskaavio tarvitsee nimen
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Päivityskaavio {} tulee standardista {}: muuttaaksesi projektin omaa kaaviota poista se standardista tai poista standardi luettelosta
 The upstream branch has another name ({}): push with git, which asks which one is meant	Upstream-haaralla on toinen nimi ({}): tee push gitillä, joka kysyy mitä tarkoitetaan
 The upstream branch {} is on this computer too: there is no place to push to	Upstream-haara {} on myös tällä tietokoneella: ei ole kohdetta, johon tehdä push
 The value at {} does not match the pattern {}	Arvo kohdassa {} ei vastaa mallia {}
@@ -4030,11 +4048,13 @@ Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown object: {}	Tuntematon objekti: {}
+Unknown order of the bookmarks: {}	Tuntematon kirjanmerkkien järjestys: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
 Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown paper format {}	Tuntematon paperikoko {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
+Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} kirjanmerkkien tekstissä
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
@@ -4046,6 +4066,7 @@ Unknown type {}	Tuntematon tyyppi {}
 Unknown unit group: {}	Tuntematon yksikköryhmä: {}
 Unknown use of a room: {}	Tilan tuntematon käyttötarkoitus: {}
 Unknown variable {}	Tuntematon muuttuja {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Tuntematon zoomaus {}: keep, page tai 10–1600 prosenttia
 Unlock page {}	Avaa sivun {} lukitus
 Unsupported PDF filter {}	PDF-suodatinta {} ei tueta
 Unterminated symbol record	Päättämätön symbolitietue
@@ -4128,6 +4149,7 @@ Wearing part	Kulutusosa
 Weld stud	Hitsauspultti
 Weld studs	Hitsauspultit
 Wetted material	Väliaineen kanssa kosketuksissa oleva materiaali
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Mitä linkki sivun kohtaan näyttää: keep (katseluohjelman zoomaus, oletus), page (koko sivu) tai prosenttiosuus piirustuksen koosta, esim. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Se, minkä lika jättää päivänvalosta lasille, on yli 0 ja enintään 1
 What programs may change of the check settings is set by a person: in the check settings of the editor	Henkilö määrittää, mitä ohjelmat saavat muuttaa tarkistusasetuksista: editorin tarkistusasetuksissa
 What the floor plan sheets draw beside their rooms, such as legends and notes	Se, mitä pohjapiirroslehdet piirtävät tilojensa viereen, esimerkiksi selitteet ja huomautukset
