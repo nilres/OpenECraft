@@ -538,7 +538,9 @@ fn the_processing_list_takes_named_wires_a_separator_and_a_character_set() {
 
 #[test]
 fn the_wire_machine_lists_take_the_texts_to_print() {
-    let prj = demo_project();
+    let mut prj = demo_project();
+    // By it the new wires are recognised.
+    prj.info.id = "0198c0de-0000-7000-8000-000000000003".into();
     let an = Analysis::build(&prj);
     for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
         let e = builtin().into_iter().find(|e| e.name == name).unwrap();
