@@ -1,0 +1,1 @@
+- **Unplaced connections:** make a connection between two connection points in the Connections pane without drawing it; the connection drawn between them later takes over its number and values. *Delete placement* takes the wires of a drawn connection away and keeps it as an unplaced one. Commands `add_unplaced_connection`, `delete_unplaced_connection`, `unplace_connection`.

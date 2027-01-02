@@ -2,6 +2,7 @@
 
 mod climate;
 mod conndef;
+mod core_rules;
 pub(crate) mod device_boxes;
 mod electrical;
 mod harness;
@@ -52,5 +53,6 @@ mod routing3d_queries;
 pub(crate) mod routing3d_room;
 pub(crate) mod shortcircuit;
 pub(crate) mod sizing;
+mod strip_areas;
 pub(crate) mod strips;
 pub(crate) mod wirenum;

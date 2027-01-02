@@ -10,9 +10,12 @@ print dialog of the system, in the browser in its print dialog) with bookmarks p
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
-project on A4; comments made on it are read back at their place), on request read-only (`read_only`: readers refuse changes
+project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice
+(`bookmark_text`, e.g. `{sheet} {page.description}`), on request read-only (`read_only`: readers refuse changes
 and comments, a rule and no lock) or with a password to open it (`password`: encrypted with AES-256; a saved export profile
-never keeps it), **DXF** and **DWG** (AutoCAD 2004 in
+never keeps it) or for fast web view (`fast_web_view`: a viewer shows the pages of a file on a web server before it has
+loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
@@ -60,6 +63,17 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+**Export profiles**: the row *Export profile* of the export window keeps its settings in the project under a name
+(*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
+the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
+when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
@@ -271,6 +285,43 @@ one dragged on the page moves in the layout. The scale is what a text of the she
 draws beside its rooms (legends, notes) is not imported. A door or a wall drawn up to a
 millimetre beside the wall it belongs to is put onto it. The dialog of the import says
 how many sheets are floor plans and how many rooms, doors and devices each holds.
+
+## Projects of other CAD programs
+
+Projects of these programs are opened as projects of their own: *File › Import › Import
+project of another program…*, *File › Open*, or `import_project` on the command line. The
+file is read directly; the other program is not needed.
+
+| Program | Files |
+| --- | --- |
+| EPLAN Electric P8 | project backup (`.zw1`), export archive (`.epdz`), AutomationML export (`.aml`), project export with its symbol libraries (`.epj` and the `.sdb` folders in a ZIP file) |
+| WSCAD | project backup (`.wsPRAX`), project folder (ZIP file), a single page as a drawing (`.wsELD`, `.wsCBD` and others) |
+| AutoCAD Electrical | the project file with its drawings (`.wdp` and `.dwg` in a ZIP file) |
+| SEE Electrical | project (`.sep`) |
+| sPlan 8 | drawing (`.spl8`) |
+| QElectroTech | project (`.qet`, `.qetz`), element (`.elmt`), several elements (ZIP file) |
+| KiCad | schematic (`.kicad_sch`), the project folder with all its sheets (ZIP file) |
+| FluidSIM | circuit (`.circ`), several circuits of one plant (ZIP file) |
+| TIA Portal | tables of PLC tags (`.xlsx`, `.xml`) and blocks in LAD and FBD (`.xml`), one file or a ZIP file |
+
+The pages come with their symbols, wires, potentials, interruption points, terminals,
+cables, PLC addresses and parts, as far as the file holds them. Symbols the program does
+not have become symbols of the project with the drawing of the source.
+
+**What is connected.** A connection comes from what the file says: its list of
+connections if it has one, else the drawing by the rules of the program it is from. Where
+these leave it open, nothing is joined, and the message after the import says so: a
+missing wire is seen, a wrong one is not. The message names everything the project does
+not hold as the source has it, with the places: what is missing, what is a drawing only,
+what was not clear. `openecraft-cli import_project` writes the same list.
+
+**TIA Portal.** The tags and blocks become the PLC program of the project. Networks the
+program cannot hold are named in the message.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
 
 ## Projects of an EPLAN export
 

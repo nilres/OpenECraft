@@ -204,3 +204,13 @@ fn a_held_section_is_listed_with_its_branch_and_released_as_a_step() {
     let free = step(&p, &prj, "release_working_section", json!({ "name": "contactor" }), true, &[]);
     assert_eq!(listed(&p, &free)[0]["held_by"], Value::Null);
 }
+
+#[test]
+fn list_pages_is_limited_to_a_section() {
+    let (p, prj) = with_sections();
+    let pages = |args: Value| p.run(p.command("list_pages").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    assert_eq!(pages(json!({})).unwrap().as_array().unwrap().len(), prj.pages.len());
+    let of = pages(json!({ "working_section": "first_page" })).unwrap();
+    assert_eq!(of.as_array().unwrap().len(), 1);
+    assert_eq!(crate::kind_of(&pages(json!({ "working_section": "none" })).unwrap_err()), crate::ErrorKind::NotFound);
+}
