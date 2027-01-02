@@ -412,8 +412,14 @@ o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de
 artículo puede tener varias entradas; sus cantidades se suman. El panel muestra cuántos se usan y cuántos quedan, contados
 como en la lista de materiales, y muestra los artículos usados que no están en la lista. La comprobación
 `monitored_parts` avisa de un artículo usado más veces de lo permitido y señala lo que queda por usar. La lista no cambia
-ni los dispositivos ni la lista de materiales. Comandos: `list_monitored_parts`, `set_monitored_part`,
-`remove_monitored_part`.
+ni los dispositivos ni la lista de materiales.
+*Colocar dispositivo* en una entrada cuelga el artículo del puntero: el siguiente clic en una página coloca un dispositivo
+con él. Un artículo usado que no está en la lista también se puede arrastrar a una página. *Importar CSV / Excel* lee
+entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
+lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
+rechazar el archivo.
+Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
+`import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
 
 ## Importación y exportación
 

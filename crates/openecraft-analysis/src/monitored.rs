@@ -5,8 +5,11 @@ use crate::reports::bom_groups;
 use openecraft_core::harness::Wired;
 use openecraft_core::index::Index;
 use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::model::monitored::MonitoredPart;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::production::Ends;
+use openecraft_core::xlsx;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A part of the list with the sums of all its entries.
@@ -57,6 +60,61 @@ pub fn compare(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends) -> Monit
 /// A quantity without decimals where it has none.
 pub fn amount(n: f32) -> String {
     if n.fract().abs() < 1e-3 { format!("{n:.0}") } else { format!("{n:.2}") }
+}
+
+/// The columns of the list in a file. *Used* and *Remaining* only inform: reading leaves them out.
+const HEADER: [&str; 6] = ["Part", "Allowed", "Section", "Description", "Used", "Remaining"];
+
+/// The largest number allowed of an entry.
+pub const MAX_ALLOWED: u32 = 1_000_000;
+
+/// The list as the rows of a file, its columns first. The used and remaining quantities are those of all entries of
+/// the part together.
+pub fn sheet(prj: &Project, found: &Monitor) -> Vec<Vec<String>> {
+    let entry = |e: &MonitoredPart| {
+        let sum = |f: fn(&Balance) -> f32| found.of(&e.part).map(|b| amount(f(b))).unwrap_or_default();
+        vec![e.part.clone(), e.allowed.to_string(), e.section.clone(), e.description.clone(), sum(|b| b.used), sum(Balance::spare)]
+    };
+    std::iter::once(HEADER.map(String::from).to_vec()).chain(prj.monitored_parts.iter().map(entry)).collect()
+}
+
+/// The entries of a CSV file (`;` or `,`) or an Excel workbook (its first sheet) with the columns of [`sheet`], found by
+/// their names in any order; only *Part* is needed. An entry without a number is allowed once, as one added by hand.
+/// A row that cannot be read refuses the file: a list with a gap would look complete.
+pub fn read(bytes: &[u8]) -> Result<Vec<MonitoredPart>, String> {
+    let rows = if bytes.starts_with(b"PK") {
+        xlsx::read(bytes)?.into_iter().next().map(|(_, rows)| rows).unwrap_or_default()
+    } else {
+        let text = std::str::from_utf8(bytes).map_err(|_| tr("Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8").to_string())?;
+        xlsx::rows_of_csv(text.trim_start_matches('\u{feff}'))
+    };
+    let Some((header, data)) = rows.split_first() else { return Err(tr("The file is empty").to_string()) };
+    let column = |name: &str| header.iter().position(|h| h.trim().eq_ignore_ascii_case(name));
+    let part = column(HEADER[0]).ok_or_else(|| tr_fmt!("Column {} is missing", HEADER[0]))?;
+    let [allowed, section, description] = [HEADER[1], HEADER[2], HEADER[3]].map(column);
+    let mut entries = Vec::new();
+    for (i, row) in data.iter().enumerate().filter(|(_, r)| r.iter().any(|c| !c.trim().is_empty())) {
+        let cell = |at: Option<usize>| at.and_then(|c| row.get(c)).map(|c| c.trim()).unwrap_or_default();
+        let number = cell(Some(part));
+        if number.is_empty() {
+            return Err(tr_fmt!("Row {} has no part number", i + 2));
+        }
+        let allowed = match cell(allowed) {
+            "" => 1,
+            n => whole(n).ok_or_else(|| tr_fmt!("Row {}: {} is no number of parts", i + 2, n))?,
+        };
+        entries.push(MonitoredPart { part: number.into(), allowed, section: cell(section).into(), description: cell(description).into() });
+    }
+    if entries.is_empty() {
+        return Err(tr("The file names no part").to_string());
+    }
+    Ok(entries)
+}
+
+/// A number of parts as a spreadsheet writes it: `4`, also `4.0`.
+fn whole(text: &str) -> Option<u32> {
+    let n: f64 = text.replace(',', ".").parse().ok()?;
+    (n.fract() == 0.0 && (0.0..=f64::from(MAX_ALLOWED)).contains(&n)).then_some(n as u32)
 }
 
 /// The findings of the check: parts used more often than allowed, parts still to be placed and how many parts are used

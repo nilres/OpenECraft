@@ -2,10 +2,11 @@
 //! and left, and the parts used that are not on the list.
 
 use crate::session::Session;
-use openecraft_analysis::monitored::{amount, compare, Monitor};
+use openecraft_analysis::monitored::{self, amount, compare, Monitor, MAX_ALLOWED};
 use openecraft_api::Plugins;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::part_editor::drag_row;
 use openecraft_ui::row_menu::{self, Offered};
 use serde_json::{json, Value};
 
@@ -42,9 +43,38 @@ pub struct MonitoredUi {
 /// A change asked for: the command and its arguments.
 type Asked = Option<(&'static str, Value)>;
 
-/// The pane; what went wrong.
-pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut MonitoredUi, ui: &mut egui::Ui) -> Option<String> {
+/// What the pane asks of the window.
+#[derive(Default, Debug, PartialEq)]
+pub struct MonitoredOut {
+    pub error: Option<String>,
+    /// The part to be placed as a device by the next click on a page.
+    pub place: Option<String>,
+    /// Ask for a file with entries, which are added to the list or (`true`) take its place.
+    pub import: Option<bool>,
+    /// File name, filter and content to save.
+    pub export: Option<(String, (&'static str, &'static str), Vec<u8>)>,
+}
+
+/// Reads a CSV or Excel file into the list as one undo step: the number of its entries.
+pub fn import(session: &mut Session, bytes: &[u8], replace: bool) -> Result<usize, String> {
+    let entries = monitored::read(bytes)?;
+    let read = entries.len();
+    super::edit_copy(session, "import_monitored_parts", |prj| {
+        if replace {
+            prj.monitored_parts.clear();
+        }
+        prj.monitored_parts.extend(entries);
+        Ok(())
+    })?;
+    Ok(read)
+}
+
+/// The pane.
+pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut MonitoredUi, ui: &mut egui::Ui) -> MonitoredOut {
+    let mut out = MonitoredOut::default();
     let mut asked: Asked = None;
+    let mut export = None;
+    let listed = !session.prj.monitored_parts.is_empty();
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             let field = ui.add(egui::TextEdit::singleline(&mut st.new_part).hint_text(tr("Part number")).desired_width(200.0));
@@ -52,6 +82,24 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
             let ready = !st.new_part.trim().is_empty();
             if ui.add_enabled(ready, egui::Button::new(tr("Monitor this part"))).clicked() || (enter && ready) {
                 asked = Some(("set_monitored_part", json!({ "part": st.new_part.trim() })));
+            }
+            ui.separator();
+            if !listed {
+                out.import = ui.button(tr("Import CSV / Excel…")).clicked().then_some(false);
+            } else {
+                ui.menu_button(tr("Import CSV / Excel"), |ui| {
+                    for (text, replace) in [(tr("Add to the list…"), false), (tr("Replace the list…"), true)] {
+                        if ui.button(text).clicked() {
+                            out.import = Some(replace);
+                        }
+                    }
+                });
+            }
+            // The quantities of the file are those of the project as it is.
+            for (text, workbook) in [(tr("Export CSV…"), false), (tr("Export Excel…"), true)] {
+                if ui.add_enabled(listed && !session.analysis.behind, egui::Button::new(text)).clicked() {
+                    export = Some(workbook);
+                }
             }
         });
     });
@@ -64,7 +112,7 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
     egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
         if session.prj.monitored_parts.is_empty() {
             ui.weak(tr("Enter the parts the project is meant to use. The list then shows how many of each are used and how many are left."));
-        } else if let Some(edit) = entries(ui, session, st, &found) {
+        } else if let Some(edit) = entries(ui, session, st, &found, &mut out.place) {
             asked = Some(edit);
         }
         if !session.prj.monitored_parts.is_empty() && !found.unlisted.is_empty() {
@@ -73,7 +121,7 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
                 egui::Grid::new("unlisted_parts").num_columns(3).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
                     for (part, used) in &found.unlisted {
                         let menu = row_menu::begin(ui, ("unlisted", part));
-                        ui.monospace(part);
+                        drag_row(ui, true, part, |ui| ui.selectable_label(false, egui::RichText::new(part).monospace()));
                         ui.label(amount(*used));
                         if ui.small_button(tr("Monitor")).on_hover_text(tr("Puts the part on the list with the number used")).offered(tr("Monitor")).clicked() {
                             asked = Some(("set_monitored_part", json!({ "part": part, "allowed": used.ceil().max(0.0) as u32 })));
@@ -85,23 +133,31 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
             });
         }
     });
-    let (name, args) = asked?;
+    out.export = export.map(|workbook| {
+        let rows = monitored::sheet(&session.prj, &found);
+        if workbook {
+            ("monitored_parts.xlsx".into(), ("Excel", "xlsx"), openecraft_core::xlsx::write(&[("Monitored parts".into(), rows)]))
+        } else {
+            ("monitored_parts.csv".into(), ("CSV", "csv"), openecraft_core::tables::csv(&rows).into_bytes())
+        }
+    });
+    let Some((name, args)) = asked else { return out };
     match super::plugins_ui::run_named(session, plugins, name, args) {
         Ok(_) => {
             // The part typed is on the list now; another button leaves it.
             if session.prj.monitored_parts.last().is_some_and(|e| e.part == st.new_part.trim()) {
                 st.new_part.clear();
             }
-            None
         }
-        Err(e) => Some(e),
+        Err(e) => out.error = Some(e),
     }
+    out
 }
 
-fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &Monitor) -> Asked {
+fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &Monitor, place: &mut Option<String>) -> Asked {
     let mut asked = None;
-    egui::Grid::new("monitored_parts").num_columns(7).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
-        for title in [tr("Part number"), tr("Allowed"), tr("Used"), tr("Remaining"), tr("Part of the plant"), tr("Description"), ""] {
+    egui::Grid::new("monitored_parts").num_columns(8).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
+        for title in [tr("Part number"), tr("Allowed"), tr("Used"), tr("Remaining"), tr("Part of the plant"), tr("Description"), "", ""] {
             ui.strong(title);
         }
         ui.end_row();
@@ -110,7 +166,7 @@ fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &M
             let sum = found.of(&e.part);
             text_field(ui, &mut st.typed, i, Field::Part, &e.part, 170.0, &mut asked);
             let mut allowed = st.allowed.filter(|a| a.0 == i).map_or(e.allowed, |a| a.1);
-            let r = ui.add(egui::DragValue::new(&mut allowed).range(0..=1_000_000).clamp_existing_to_range(false));
+            let r = ui.add(egui::DragValue::new(&mut allowed).range(0..=MAX_ALLOWED).clamp_existing_to_range(false));
             if r.changed() {
                 st.allowed = Some((i, allowed));
             }
@@ -133,6 +189,9 @@ fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &M
             }
             text_field(ui, &mut st.typed, i, Field::Section, &e.section, 130.0, &mut asked);
             text_field(ui, &mut st.typed, i, Field::Description, &e.description, 180.0, &mut asked);
+            if ui.small_button(tr("Place device")).on_hover_text(tr("The next click on a page places a device with the part")).offered(tr("Place device")).clicked() {
+                *place = Some(e.part.clone());
+            }
             if icons::button(ui, Icon::Delete, tr("Take the part off the list")).clicked() {
                 asked = Some(("remove_monitored_part", json!({ "index": i + 1 })));
             }

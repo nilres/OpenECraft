@@ -296,6 +296,7 @@ Add the remote	Remote hinzufügen	Ajouter le dépôt distant	Añadir el remoto
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
 Add to project	Zum Projekt hinzufügen	Ajouter au projet	Añadir al proyecto
 Add to the device's parts	Zu den Artikeln des Betriebsmittels hinzufügen	Ajouter aux articles de l'appareil	Añadir a los artículos del dispositivo
+Add to the list…	Zur Liste hinzufügen…	Ajouter à la liste…	Añadir a la lista…
 Add to the pre-planning	In die Vorplanung übernehmen	Ajouter à la pré-étude	Añadir a la preplanificación
 Add user	Benutzer hinzufügen	Ajouter un utilisateur	Añadir usuario
 Add view	Ansicht hinzufügen	Ajouter une vue	Añadir vista
@@ -2188,6 +2189,7 @@ Image drawn when the part has no picture	Bild, das gezeichnet wird, wenn der Art
 Image…	Bild…	Image…	Imagen…
 Implicit junctions	Implizite Verbindungen	Jonctions implicites	Uniones implícitas
 Import AutomationML…	AutomationML importieren…	Importer AutomationML…	Importar AutomationML…
+Import CSV / Excel	CSV / Excel importieren	Importer CSV / Excel	Importar CSV / Excel
 Import CSV / Excel…	CSV / Excel importieren…	Importer CSV / Excel…	Importar CSV / Excel…
 Import CSV…	CSV importieren…	Importer un CSV…	Importar CSV…
 Import DXF / DWG as page…	DXF / DWG als Seite importieren…	Importer un DXF / DWG comme page…	Importar DXF / DWG como página…
@@ -2706,6 +2708,7 @@ Modules on top of each other on a table	Module übereinander auf einem Modultisc
 Moment	Zeitpunkt	Moment	Momento
 Monitor	Überwachen	Surveiller	Supervisar
 Monitor this part	Diesen Artikel überwachen	Surveiller cet article	Supervisar este artículo
+Monitored parts (CSV, Excel)	Überwachte Artikel (CSV, Excel)	Articles surveillés (CSV, Excel)	Artículos supervisados (CSV, Excel)
 Monospace	Festbreitenschrift	Chasse fixe	Monoespaciada
 Month	Monat	Mois	Mes
 Month/day/year	Monat/Tag/Jahr	Mois/jour/année	Mes/día/año
@@ -3516,6 +3519,7 @@ Place all: {}	Alle platzieren: {}	Tout placer : {}	Colocar todo: {}
 Place an enclosure, device or machine location at this node	Schaltschrank, Gerät oder Maschinenort an diesem Knoten platzieren	Placer une armoire, un appareil ou un emplacement de machine sur ce nœud	Colocar un armario, aparato o ubicación de máquina en este nodo
 Place connection definition point	Verbindungsdefinitionspunkt setzen	Placer un point de définition de liaison	Colocar punto de definición de conexión
 Place connection points	Anschlusspunkte setzen	Placer des points de connexion	Colocar puntos de conexión
+Place device	Betriebsmittel platzieren	Placer l'appareil	Colocar dispositivo
 Place functions of this device	Funktionen dieses Geräts platzieren	Placer des fonctions de cet appareil	Colocar funciones de este equipo
 Place in another representation	In anderer Darstellungsart platzieren	Placer dans une autre représentation	Colocar en otra representación
 Place in schematic	Im Schaltplan platzieren	Placer dans le schéma	Colocar en el esquema
@@ -3957,6 +3961,7 @@ Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo�
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
 Replace text	Text ersetzen	Remplacer du texte	Reemplazar texto
+Replace the list…	Liste ersetzen…	Remplacer la liste…	Sustituir la lista…
 Replace the machine	Maschine ersetzen	Remplacer la machine	Reemplazar la máquina
 Replace the project in this folder; it is kept beside it	Das Projekt in diesem Ordner ersetzen; es bleibt daneben erhalten	Remplacer le projet de ce dossier ; il est conservé à côté	Sustituir el proyecto de esta carpeta; se conserva al lado
 Replace the symbol of {}	Symbol von {} ersetzen	Remplacer le symbole de {}	Reemplazar el símbolo de {}
@@ -5139,6 +5144,7 @@ The names of the pages follow	Die Namen der Seiten ändern sich mit	Les noms des
 The nearest of 255 colours instead of the exact one; black and white become the line colour	Die nächste von 255 Farben statt der genauen; Schwarz und Weiß werden zur Linienfarbe	La plus proche de 255 couleurs au lieu de la couleur exacte ; le noir et le blanc deviennent la couleur de ligne	El más próximo de 255 colores en lugar del exacto; el negro y el blanco pasan a ser el color de línea
 The new features of every version of OpenECraft, one page per version	Die neuen Funktionen jeder Version von OpenECraft, eine Seite je Version	Les nouvelles fonctions de chaque version d'OpenECraft, une page par version	Las nuevas funciones de cada versión de OpenECraft, una página por versión
 The new symbol cuts {} wires	Das neue Symbol trennt {} Verbindungen	Le nouveau symbole coupe {} fils	El nuevo símbolo corta {} cables
+The next click on a page places a device with the part	Der nächste Klick auf eine Seite platziert ein Betriebsmittel mit dem Artikel	Le prochain clic sur une page place un appareil avec l'article	El siguiente clic en una página coloca un dispositivo con el artículo
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Der nächste Klick oder eingegebene Punkt wird Basispunkt dieser Seite: Die Statusleiste zeigt die Koordinaten relativ zu ihm, eingegebene x y beginnen bei ihm; !x y gibt einen Punkt der Seite ein	Le prochain clic ou point saisi devient le point de base de cette page : la barre d'état affiche les coordonnées par rapport à lui et les x y saisis partent de lui ; !x y saisit un point de la page	El siguiente clic o punto escrito pasa a ser el punto base de esta página: la barra de estado muestra las coordenadas respecto a él y los x y escritos parten de él; !x y escribe un punto de la página
 The next point is placed with this type; placed points keep theirs · {} other type · {} turns it	Der nächste Unterbrechungspunkt wird mit diesem Typ platziert; platzierte behalten ihren · {} anderer Typ · {} dreht ihn	Le prochain point est placé avec ce type ; les points placés gardent le leur · {} autre type · {} le tourne	El siguiente punto se coloca con este tipo; los colocados conservan el suyo · {} otro tipo · {} lo gira
 The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it	Das nächste Symbol wird mit dieser Verlegung platziert; platzierte Symbole behalten ihre · {} nächste Verlegung · {} dreht es	Le prochain symbole est placé avec ce cheminement ; les symboles placés gardent le leur · {} cheminement suivant · {} le tourne	El siguiente símbolo se coloca con este tendido; los símbolos colocados conservan el suyo · {} siguiente tendido · {} lo gira
@@ -6217,6 +6223,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} Ableitungen mit Trennstellen, {} m Leitungen	{} conducteurs de descente avec bornes de contrôle, {} m de conducteurs	{} bajantes con puntos de seccionamiento, {} m de conductores
 {} elements selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados
 {} entries in {}	{} Einträge in {}	{} entrées dans {}	{} entradas en {}
+{} entries read into the list of monitored parts	{} Einträge in die Liste der überwachten Artikel eingelesen	{} entrées lues dans la liste des articles surveillés	{} entradas leídas en la lista de artículos supervisados
 {} errors	{} Fehler	{} erreurs	{} errores
 {} errors, 1 warning	{} Fehler, 1 Warnung	{} erreurs, 1 avertissement	{} errores, 1 advertencia
 {} errors, {} warnings	{} Fehler, {} Warnungen	{} erreurs, {} avertissements	{} errores, {} advertencias

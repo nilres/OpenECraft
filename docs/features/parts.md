@@ -362,7 +362,12 @@ schematic is drawn, each with the number allowed, the part of the plant and a de
 entries; their numbers are added up. The pane shows how many are used and how many remain, counted as the bill of
 materials does, and lists the parts used without being on the list. The check `monitored_parts` warns of a part used more
 often than allowed and notes what is still to be used. The list changes neither devices nor the bill of materials.
-Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`.
+*Place device* at an entry hangs the part at the pointer: the next click on a page places a device with it. A part the
+project uses without being on the list can be dragged onto a page as well. *Import CSV / Excel* reads entries from a CSV file or an
+Excel workbook with the columns `Part`, `Allowed`, `Section` and `Description`, added to the list or in its place;
+the export writes them with the quantities used and remaining. A row that cannot be read refuses the file.
+Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; of the command line
+`import_monitored_parts`; exports `monitored_parts_csv` and `monitored_parts_xlsx`.
 
 ## Import and export
 

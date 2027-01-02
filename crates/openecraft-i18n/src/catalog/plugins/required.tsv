@@ -1614,6 +1614,8 @@ Model view: where the section plane cuts its axis in mm (what lies beyond is lef
 Modification time of the linked file, seconds since 1970	Änderungszeit der verknüpften Datei, Sekunden seit 1970	Date de modification du fichier lié, en secondes depuis 1970	Hora de modificación del archivo vinculado, segundos desde 1970
 Module spaces of the distribution to keep free, %	Frei zu haltende Teilungseinheiten der Verteilung, %	Modules de la distribution à garder libres, %	Módulos de la distribución que deben quedar libres, %
 Module spaces of the mounting rails of every enclosure: offered, taken and free	Teilungseinheiten der Hutschienen jedes Gehäuses: vorhanden, belegt und frei	Modules des rails de chaque coffret : disponibles, occupés et libres	Módulos de los carriles de cada envolvente: disponibles, ocupados y libres
+Monitored parts (CSV)	Überwachte Artikel (CSV)	Articles surveillés (CSV)	Artículos supervisados (CSV)
+Monitored parts (Excel)	Überwachte Artikel (Excel)	Articles surveillés (Excel)	Artículos supervisados (Excel)
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Monat des Zeitpunkts, zu dem das Tageslicht gezeigt wird, 1 bis 12; zusammen mit dem Tag angeben	Mois du moment auquel la lumière du jour est montrée, 1 à 12 ; à indiquer avec le jour	Mes del momento en el que se muestra la luz diurna, 1 a 12; indíquelo con el día
 Month, 1 to 12; give it with the day	Monat, 1 bis 12; zusammen mit dem Tag angeben	Mois, 1 à 12 ; à indiquer avec le jour	Mes, 1 a 12; indíquelo con el día
 Most lines to list (default 10)	Höchstens so viele Zeilen (Standard 10)	Nombre maximal de lignes (10 par défaut)	Número máximo de líneas (10 por defecto)

@@ -618,6 +618,7 @@ Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélec
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
+Column {} is missing	Spalte {} fehlt	La colonne {} manque	Falta la columna {}
 Comment {}	Kommentar {}	Commentaire {}	Comentario {}
 Comments	Kommentare	Commentaires	Comentarios
 Commercial building	Gewerbegebäude	Bâtiment commercial	Edificio comercial
@@ -2846,10 +2847,12 @@ Routing rule {}: the {} is closed, step {} is skipped	Verlegeregel {}: Gesperrt:
 Routing rule {}: what has control points or follows another route is not led by it: {}	Verlegeregel {}: Was Stützpunkte hat oder einer anderen Verlegung folgt, führt sie nicht: {}	Règle de routage {} : elle ne guide pas ce qui a des points de passage ou suit un autre tracé : {}	Regla de tendido {}: no guía lo que tiene puntos de paso o sigue otro recorrido: {}
 Routing rule {}: {} is no longer in the panel layout, its control points are kept	Verlegeregel {}: {} ist nicht mehr im Schaltschrankaufbau, die Stützpunkte bleiben erhalten	Règle de routage {} : {} n'est plus dans l'implantation de l'armoire, ses points de passage sont conservés	Regla de tendido {}: {} ya no está en el diseño del armario, sus puntos de paso se conservan
 Row without a key not taken: {}	Zeile ohne Schlüssel nicht übernommen: {}	Ligne sans clé non reprise : {}	Fila sin clave no aplicada: {}
+Row {} has no part number	Zeile {} hat keine Artikelnummer	La ligne {} n'a pas de numéro d'article	La fila {} no tiene número de artículo
 Row {} not found	Zeile {} nicht gefunden	Ligne {} introuvable	Fila {} no encontrada
 Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Row {}: {}	Zeile {}: {}	Ligne {} : {}	Fila {}: {}
+Row {}: {} is no number of parts	Zeile {}: {} ist keine Anzahl von Artikeln	Ligne {} : {} n'est pas un nombre d'articles	Fila {}: {} no es una cantidad de artículos
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
 Rows {} and {} have the same identifier {}	Die Zeilen {} und {} haben dasselbe Kennzeichen {}	Les lignes {} et {} ont le même identificateur {}	Las filas {} y {} tienen el mismo identificador {}
@@ -3475,6 +3478,7 @@ The file is named after client {}, which has no file {}	Die Datei ist nach dem C
 The file is no project archive	Die Datei ist kein Projektarchiv	Le fichier n'est pas une archive de projet	El archivo no es un archivo comprimido de proyecto
 The file is no weather file (EPW): its first line does not start with LOCATION	Die Datei ist keine Wetterdatei (EPW): Ihre erste Zeile beginnt nicht mit LOCATION	Le fichier n'est pas un fichier météo (EPW) : sa première ligne ne commence pas par LOCATION	El archivo no es un archivo meteorológico (EPW): su primera línea no empieza por LOCATION
 The file is not an SVG drawing	Die Datei ist keine SVG-Zeichnung	Le fichier n’est pas un dessin SVG	El archivo no es un dibujo SVG
+The file names no part	Die Datei nennt keinen Artikel	Le fichier ne nomme aucun article	El archivo no nombra ningún artículo
 The file names the ID {} more than once	Die Datei nennt die ID {} mehr als einmal	Le fichier nomme l'ID {} plus d'une fois	El archivo nombra el ID {} más de una vez
 The file names the device {} more than once	Die Datei nennt das Betriebsmittel {} mehr als einmal	Le fichier nomme l'appareil {} plus d'une fois	El archivo nombra el dispositivo {} más de una vez
 The file of the machine is too large	Die Datei der Maschine ist zu groß	Le fichier de la machine est trop grand	El archivo de la máquina es demasiado grande
